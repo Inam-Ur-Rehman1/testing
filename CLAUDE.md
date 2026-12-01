@@ -73,13 +73,13 @@ Always structure Dark Psychology batches as **linked pairs** so viewers binge ac
   short hair — under a single overhead spotlight, with a glowing paper calendar"), the same `audio`, and matching `visual` fallbacks.
 - **Part 1 — the trap:** hook (≤ 8 words) → name and explain the psychological trap → stop right before the counter-move.
   The last line is unfinished on purpose ("But one sentence breaks the spell. It's..."). No seamless loop on Part 1.
-  `"episode_badge": "PART 01"`, `"cliffhanger_cta": "Part 2 is live on {handle} ->"`.
+  `"episode_badge": "PART 01"`, `"cliffhanger_cta": "Part 2 is live on my profile →"`.
 - **Part 2 — the counter-move:** open by naming the counter-move immediately (viewers arrive from Part 1 — recap ≤ 4 words),
   give the **exact** counter-move (a sentence to say or a concrete action), end on a calm payoff.
-  `"episode_badge": "PART 02"`, `"cliffhanger_cta": "Save this before you forget ->"`.
+  `"episode_badge": "PART 02"`, `"cliffhanger_cta": "Save this before you forget →"`.
 - Each part 13–15 s (aim for 14): the end card adds a 1 s tail after the last line, so keep each part to ~26–30 spoken words.
-- `{handle}` is replaced with `WATERMARK` from `src/config.ts`; `->` renders as →. Post Part 1 first and Part 2 right after
-  (or pin it), so "Part 2 is live" is true.
+- Use exactly those two CTA texts. **Never put a handle, "@" mention or username in a CTA, caption, scene text or anywhere
+  on screen.** Post Part 1 first and Part 2 right after (or pin it), so "Part 2 is live on my profile" is true.
 - The end card occupies the final 1.5 s (0.5 s breath + 1 s tail) with a sub-drop hit and a crimson/white pulse; the badge
   sits top-left (160 px) for the whole video.
 
@@ -114,7 +114,7 @@ Avoid the same visual twice in one video.
   "series": "future-faking",          // optional: links Part 1 / Part 2
   "series_theme": "recurring motif…", // optional: shared art motif + characters for the series
   "episode_badge": "PART 01",         // optional: top-left glass pill
-  "cliffhanger_cta": "Part 2 is live on {handle} ->", // optional: final 1.5 s end card + sub-drop
+  "cliffhanger_cta": "Part 2 is live on my profile →", // optional: final 1.5 s end card + sub-drop
   "scenes": [
     { "text": "3 signs you're emotionally tired..." },
     { "text": "Small things... feel heavy.", "icon": "battery-low", "caption": "Small tasks feel huge" },
@@ -147,6 +147,7 @@ To use a custom track, drop an `.mp3` the user owns into `public/audio/` and set
 ## Brand
 - Background `#0D0D0F`, ink `#F4F4F0`, serif Cormorant Garamond, sans Inter (bundled in `public/fonts`).
 - Polish on every video: thin top progress bar (not on loops), slow ambient dust, film grain, vignette, line boil.
-- Watermark handle lives in `src/config.ts` (`WATERMARK`). Never use another creator's handle.
+- **No watermark and no handle on videos.** There is no bottom watermark component — never add one, and never add a
+  username or @-mention to scripts, CTAs, captions or components.
 - Paid keys (optional) live only in GitHub Secrets: `OPENAI_API_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `POLLINATIONS_TOKEN`. Never write keys into files.
 - Only use the generated/bundled audio (`public/audio`, `public/sfx`), or audio the user confirms they own. No copyrighted songs.

@@ -33,8 +33,8 @@ You can also re-render any time: Actions → Render videos → **Run workflow**.
 | `scripts/generate-audio-assets.py` | Synthesizes `public/sfx/` (soft-pop, air-whoosh, deep-hit, chime) + `public/audio/default-ambient.mp3` — royalty-free |
 | `public/sfx/` | 4-layer sound: whoosh on cuts, pops on captions, deep hit on the payoff, chime on the key line |
 | `src/scenes/` | 9 hand-drawn metaphors: two paths, mind tangle, tangle→calm, two souls one line, hand heart, rain cloud, broken hourglass, cliff, heart shield |
-| `src/components/` | Self-drawing strokes, line "boil", film grain, dust, progress bars, icons, word-by-word text, watermark |
-| `src/config.ts` | **Your handle (watermark)** and brand colours |
+| `src/components/` | Self-drawing strokes, line "boil", film grain, dust, progress bars, icons, word-by-word text, episode badge + end card |
+| `src/config.ts` | Brand colours and video format (videos carry no handle or watermark) |
 | `public/audio/` | 5 original copyright-free ambient tracks (`scripts/make-ambient.py` regenerates them) |
 | `public/fonts/` | Cormorant Garamond + Inter (SIL Open Font License) |
 | `scripts/render-all.mjs` | Renders all videos + writes `output/captions.md` |

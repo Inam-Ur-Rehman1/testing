@@ -50,7 +50,7 @@ export type VideoSpec = {
   series?: string; // links Part 1 / Part 2 of the same topic
   series_theme?: string; // shared art motif + character framing for every episode of the series
   episode_badge?: string; // e.g. "PART 01" — top-left glass pill
-  cliffhanger_cta?: string; // final 1.5 s end card + sub-drop; "{handle}" → WATERMARK
+  cliffhanger_cta?: string; // final 1.5 s end card + sub-drop, e.g. "Part 2 is live on my profile →"
   eleven_voice_id?: string; // optional ElevenLabs voice for this video
   scenes: Scene[];
   caption: string;

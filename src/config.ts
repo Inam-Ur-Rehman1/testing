@@ -1,5 +1,4 @@
-// ===== Brand settings — edit these =====
-export const WATERMARK = "@yourhandle"; // ← put YOUR TikTok handle here
+// ===== Brand colours (videos carry no handle or watermark) =====
 export const COLORS = {
   bg: "#0D0D0F", // deep charcoal / matte black
   ink: "#F4F4F0", // off-white line + text

@@ -1,6 +1,5 @@
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { WATERMARK } from "../config";
 import { sans } from "../fonts";
 
 const CRIMSON = "200, 22, 52";
@@ -24,11 +23,11 @@ export const EpisodeBadge: React.FC<{ text: string }> = ({ text }) => {
   );
 };
 
-// Final-1.5 s end card: sharp entrance, crimson/white pulse; "{handle}" → WATERMARK, "->" → "→"
+// Final-1.5 s end card: sharp entrance, crimson/white pulse ("->" renders as "→"). No handle is ever shown.
 export const CliffhangerCTA: React.FC<{ text: string }> = ({ text }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const label = text.split("{handle}").join(WATERMARK).replace(/->/g, "→");
+  const label = text.replace(/->/g, "→");
   const s = spring({ frame: f, fps, config: { damping: 12, stiffness: 200 } });
   const pulse = 0.5 + 0.5 * Math.sin(f / 3.2); // alternates crimson ↔ white glow
   const flash = interpolate(f, [0, 3, 12], [0, 1, 0], { extrapolateRight: "clamp" });

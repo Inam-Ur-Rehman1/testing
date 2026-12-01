@@ -4,7 +4,6 @@ import { COLORS, FPS } from "./config";
 import { TimeScale, scaleForScene } from "./components/Draw";
 import { Grain, Vignette } from "./components/Grain";
 import { Dust, ProgressBar, fadeInOut } from "./components/Polish";
-import { Watermark } from "./components/Watermark";
 import { CTA_SECONDS, HAS_CHIME, hasSfx, leadFor, sceneFrames, voFor, wordStarts } from "./timing";
 import { CliffhangerCTA, EpisodeBadge } from "./components/Episode";
 import type { SceneProps } from "./templates/common";
@@ -176,7 +175,6 @@ export const VideoComposition: React.FC<{ video: VideoSpec }> = ({ video }) => {
           <CliffhangerCTA text={video.cliffhanger_cta} />
         </Sequence>
       ) : null}
-      <Watermark />
       <Audio src={staticFile(`audio/${video.audio ?? "default-ambient.mp3"}`)} volume={musicVolume} loop />
     </AbsoluteFill>
   );
