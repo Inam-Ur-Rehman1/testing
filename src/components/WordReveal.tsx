@@ -6,11 +6,12 @@ import { serif, serifItalic } from "../fonts";
 // Smooth word-by-word reveal (fade + rise + de-blur)
 export const WordReveal: React.FC<{
   text: string;
-  start?: number;
-  perWord?: number;
+  starts: number[]; // frame each word appears
   size?: number;
   emphasis?: string[];
-}> = ({ text, start = 8, perWord = 4, size = 74, emphasis = [] }) => {
+  soft?: boolean; // slower, softer reveal (unsent-note)
+  padding?: number;
+}> = ({ text, starts, size = 74, emphasis = [], soft = false, padding = 90 }) => {
   const frame = useCurrentFrame();
   const words = text.split(/\s+/).filter(Boolean);
   const emph = emphasis.map((e) => e.toLowerCase().replace(/[^\p{L}\p{N}']/gu, ""));
@@ -23,16 +24,16 @@ export const WordReveal: React.FC<{
         lineHeight: 1.22,
         color: COLORS.ink,
         textAlign: "center",
-        padding: "0 90px",
+        padding: `0 ${padding}px`,
         letterSpacing: 0.3,
         textWrap: "balance",
       }}
     >
       {words.map((w, i) => {
-        const f = frame - start - i * perWord;
-        const o = interpolate(f, [0, 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+        const f = frame - (starts[i] ?? 0);
+        const o = interpolate(f, [0, soft ? 16 : 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
         const y = interpolate(f, [0, 12], [18, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-        const blur = interpolate(f, [0, 10], [6, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+        const blur = interpolate(f, [0, soft ? 16 : 10], [soft ? 9 : 6, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
         const isEm = emph.includes(w.toLowerCase().replace(/[^\p{L}\p{N}']/gu, ""));
         return (
           <span

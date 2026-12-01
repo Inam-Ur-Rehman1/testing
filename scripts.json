@@ -3,15 +3,48 @@
     {
       "id": "silent-heartbreak-01",
       "title": "The quiet kind of heartbreak",
+      "template": "metaphor",
       "audio": "ambient1.mp3",
+      "voice": "ava",
       "scenes": [
-        { "text": "Some heartbreaks don't make a sound.", "visual": "heavy-mind-tangle", "duration": 3.5, "emphasis": ["sound"] },
-        { "text": "You still laugh. You still reply. You still show up.", "visual": "lone-figure-on-cliff", "duration": 4 },
-        { "text": "But somewhere inside, a part of you stopped waiting.", "visual": "broken-hourglass", "duration": 4, "emphasis": ["stopped"] },
-        { "text": "And that's not weakness. That's you choosing peace.", "visual": "glowing-heart-shield", "duration": 4, "emphasis": ["peace"] }
+        {
+          "text": "Some heartbreaks... don't make a sound.",
+          "visual": "heavy-mind-tangle",
+          "emphasis": [
+            "sound."
+          ]
+        },
+        {
+          "text": "You still laugh. You still reply.",
+          "visual": "lone-figure-on-cliff"
+        },
+        {
+          "text": "But inside... you stopped waiting.",
+          "visual": "broken-hourglass",
+          "emphasis": [
+            "stopped"
+          ],
+          "key": true
+        },
+        {
+          "text": "That's not weakness... that's peace.",
+          "visual": "glowing-heart-shield",
+          "emphasis": [
+            "peace."
+          ]
+        }
       ],
       "caption": "Not every goodbye is loud. Some are just you, quietly choosing yourself. 🤍",
-      "hashtags": ["#heartbreak", "#healing", "#selflove", "#relationships", "#pov", "#moveon", "#innerpeace", "#fyp"]
+      "hashtags": [
+        "#heartbreak",
+        "#healing",
+        "#selflove",
+        "#relationships",
+        "#pov",
+        "#moveon",
+        "#innerpeace",
+        "#fyp"
+      ]
     }
   ]
 }

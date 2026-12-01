@@ -3,3 +3,4 @@ output/*
 !output/.gitkeep
 out/
 .DS_Store
+.cache/

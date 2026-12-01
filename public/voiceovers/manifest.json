@@ -1,0 +1,67 @@
+{
+ "_meta": {
+  "breath": 0.5,
+  "lead": {
+   "unsent-note": 0.6
+  },
+  "rate": "-10%",
+  "pitch": "-1Hz",
+  "chime": true
+ },
+ "silent-heartbreak-01": {
+  "voice": "en-US-AvaNeural",
+  "total": 14.22,
+  "scenes": [
+   {
+    "file": "voiceovers/silent-heartbreak-01-s1.mp3",
+    "duration": 3.072,
+    "words": [
+     0.1,
+     0.475,
+     1.558,
+     1.781,
+     1.947,
+     2.031
+    ],
+    "hash": "80dce8bb545b"
+   },
+   {
+    "file": "voiceovers/silent-heartbreak-01-s2.mp3",
+    "duration": 3.096,
+    "words": [
+     0.1,
+     0.364,
+     0.656,
+     1.536,
+     1.772,
+     2.106
+    ],
+    "hash": "833f2cfc986d"
+   },
+   {
+    "file": "voiceovers/silent-heartbreak-01-s3.mp3",
+    "duration": 3.024,
+    "words": [
+     0.1,
+     0.572,
+     1.544,
+     1.656,
+     2.114
+    ],
+    "hash": "95fec0539556"
+   },
+   {
+    "file": "voiceovers/silent-heartbreak-01-s4.mp3",
+    "duration": 3.024,
+    "words": [
+     0.1,
+     0.489,
+     0.781,
+     1.697,
+     2.017
+    ],
+    "hash": "a514b8644654"
+   }
+  ]
+ }
+}

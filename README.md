@@ -1,7 +1,9 @@
 # CoachFlow Studio
 
-Dark hand-drawn line-art vertical videos (1080×1920, 30 fps) built with [Remotion](https://remotion.dev),
-rendered in the cloud by GitHub Actions. No local PC needed.
+Dark hand-drawn line-art psychology / healing videos (1080×1920, 30 fps) built with [Remotion](https://remotion.dev),
+with a free warm female voiceover (edge-tts · Ava), rendered in the cloud by GitHub Actions. No local PC, no API keys.
+
+**5 templates:** `metaphor` · `split-comparison` · `three-signs-list` · `unsent-note` · `seamless-loop-diagram`
 
 ## Daily workflow (5 minutes, works from your phone)
 1. Open **claude.ai/code** with this repo and type:
@@ -15,9 +17,12 @@ You can also re-render any time: Actions → Render videos → **Run workflow**.
 ## What's inside
 | Path | What it is |
 |---|---|
-| `scripts.json` | The videos to render (3–4 scenes each, 12–16 s) |
+| `scripts.json` | The videos to render (3–4 scenes each, 11–15 s) — see `examples/template-examples.json` |
+| `scripts/generate-voice.py` | Free edge-tts voiceover (Ava; `--voice emma` optional) + exact durations/word timings → `public/voiceovers/manifest.json` |
+| `src/templates/` | The 5 video templates |
+| `public/sfx/chime.mp3` | Original bass-drop + chime on the key realization line (`"key": true`) |
 | `src/scenes/` | 6 hand-drawn metaphors: two paths, mind tangle, rain cloud, broken hourglass, cliff, heart shield |
-| `src/components/` | Self-drawing strokes, line "boil", film grain, word-by-word text, watermark |
+| `src/components/` | Self-drawing strokes, line "boil", film grain, dust, progress bars, icons, word-by-word text, watermark |
 | `src/config.ts` | **Your handle (watermark)** and brand colours |
 | `public/audio/` | 5 original copyright-free ambient tracks (`scripts/make-ambient.py` regenerates them) |
 | `public/fonts/` | Cormorant Garamond + Inter (SIL Open Font License) |
@@ -29,6 +34,7 @@ You can also re-render any time: Actions → Render videos → **Run workflow**.
 ## Local commands (optional)
 ```bash
 npm ci
+pip install edge-tts mutagen && python3 scripts/generate-voice.py
 npm run studio      # live preview, incl. the "scene-library" composition
 npm run render      # render everything to output/
 ```

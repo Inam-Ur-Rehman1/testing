@@ -1,53 +1,92 @@
 # CoachFlow Studio — instructions for Claude
 
-This repo makes vertical (1080×1920, 30 fps) dark hand-drawn line-art videos with Remotion.
-GitHub Actions renders every video in `scripts.json` when it changes on `main`.
+This repo makes vertical (1080×1920, 30 fps) dark hand-drawn line-art psychology / healing videos with Remotion,
+with a free warm female voiceover (edge-tts, en-US-AvaNeural). GitHub Actions generates the voice and renders every
+video in `scripts.json` when it changes on `main`.
 
 ## When the user says "generate N new videos about [topics]"
 1. Write N **new** video objects and **replace** the `videos` array in `scripts.json` with them
-   (old videos are already rendered; keeping them would re-render them).
-2. Follow the script formula below and the JSON rules exactly.
-3. Run `npx tsc --noEmit`, then render one still per new video to check layout:
-   `node scripts/render-stills.mjs <id> 1.5 6 11` and look at the PNGs in `output/stills/`.
-4. Commit on a branch, push, and open a PR. Tell the user: merge → Actions renders → download
-   the `rendered-videos` artifact.
+   (old videos are already rendered; keeping them would re-render them). Mix templates across the batch.
+2. Follow the viral rules, voice rules and JSON rules below exactly. See `examples/template-examples.json` for structure.
+3. Run `python3 scripts/generate-voice.py` — it prints each video's runtime and warns if it is outside **11–15 s**.
+   Shorten or lengthen lines until every video is inside 11–15 s.
+4. Run `npx tsc --noEmit`, then render stills to check layout: `node scripts/render-stills.mjs <id> 1.5 6 11`
+   and look at the PNGs in `output/stills/`.
+5. Commit (including `public/voiceovers/`) on a branch, push, and open a PR. Tell the user: merge → Actions renders →
+   download the `rendered-videos` artifact.
 
-## Script formula (emotional / relationship POV, high retention)
-- **Scene 1, the hook (≤ 2 s to read, 3–3.5 s on screen):** one short, piercing line, 4–8 words.
-  It must make someone stop scrolling. Examples: "Some heartbreaks don't make a sound." /
-  "You didn't lose them. You outgrew them."
-- **Scenes 2–3, relatable realization:** specific, everyday details the viewer recognises
-  ("You still reply. You still show up."). Second person ("you"). No clichés like "everything happens for a reason".
-- **Final scene, calm payoff:** reframes the pain as growth or peace. Gentle, not preachy. 6–12 words.
-- 3–4 scenes, **total 12–16 seconds**. Each scene 3–4.5 s (`duration`). Max ~14 words per scene.
-- Pick 1 word per scene to put in `emphasis` (shown in italics), usually the emotional key word.
-- Tone: calm, warm, honest. Never insult exes or a gender. No therapy/medical claims.
+## Viral hook & retention rules (strict)
+- **Hook (scene 1): under 8 words**, curiosity- or identity-driven. It must stop the scroll in the first second.
+  Proven patterns:
+  - "Nobody talks about this stage of healing..."
+  - "If you do these 3 things, you're emotionally tired..."
+  - "This is what avoidance actually looks like..."
+  - "You're not lazy... you're exhausted."
+  - "The quietest people... are hurting the most."
+- **Total runtime 11–15 seconds** (peak completion rate). Usually 3–4 scenes, 4–9 spoken words each.
+- One idea per video. Realization in the middle, calm payoff at the end. No lists longer than 3.
+- Mark exactly **one** scene `"key": true` — the key realization line. It gets the bass-drop + chime.
+- End on a line that makes people **replay or send it to someone** (identity: "this is you", or relief: "you're not broken").
+- **Share-triggering captions:** speak to a person the viewer will think of, or invite a tag. Examples:
+  "send this to the friend who always says 'I'm fine' 🤍" · "if this is you, you're healing, not failing 🕊️" ·
+  "for the ones who stopped explaining themselves 🌙". 1–2 short sentences, one emoji, no begging for likes.
+- Hashtags: 6–9, mix broad (#healing #fyp #pov) and niche (#avoidantattachment #emotionalexhaustion #innerchild).
 
-## Scene library (`visual` values) — pick the metaphor that matches the line
-| visual | shows | use for |
-|---|---|---|
-| `two-paths-diverging` | road splits, figure at the fork, one path glows | choices, growing apart, outgrowing people, new direction |
-| `heavy-mind-tangle` | head in profile with a scribble knot inside | overthinking, anxiety, mixed feelings, the hook about inner noise |
-| `rain-cloud-clearing` | rain cloud drifts away, sun appears, sprout grows | healing, hard times ending, hope |
-| `broken-hourglass` | hourglass cracks, sand leaks out | wasted time, waiting for someone, letting go of the past |
-| `lone-figure-on-cliff` | small figure at a cliff edge, moon, sea, birds | loneliness, silence, standing alone, quiet strength |
-| `glowing-heart-shield` | shield draws around a glowing heart | self-respect, boundaries, protecting your peace (great final scene) |
-Avoid using the same visual twice in one video.
+## Voice rules (warm, reflective, healing)
+- The `text` of every scene is **spoken by the voice and shown on screen** word by word, synced to the speech.
+- Write for the ear: **short sentences**, simple words, second person ("you"), present tense.
+- Use **natural pauses with "..."** where a calm speaker would breathe — usually once per line, never more than twice.
+  ✅ "Some heartbreaks... don't make a sound."  ✅ "You still laugh. You still reply."
+  ❌ "Some heartbreaks don't make a sound because you have learned to hide them from everyone around you."
+- Avoid abbreviations, emojis, symbols and numbers as digits inside `text` (write "three", except in list hooks like "3 signs").
+- Tone: calm, warm, honest. Never insult exes or a gender. No therapy/medical claims or diagnoses.
+
+## Templates (`template` field) — pick the one that fits the idea
+| template | looks like | scene fields | use for |
+|---|---|---|---|
+| `metaphor` (default) | one hand-drawn metaphor per line | `visual` | emotional stories, slow realizations |
+| `split-comparison` | vertical divider: "What it looks like" vs "What it really is", two drawn icons | comparison scenes need `left` + `right` (`{caption, icon, label?}`); hook/payoff scenes can be text-only or use `visual` | myths vs truth, "it looks like X, it's actually Y" |
+| `three-signs-list` | top story bar with 3 segments, big drawn icon + crisp micro-caption | hook (text only) + exactly 3 sign scenes with `icon` + `caption` (≤ 5 words); optional payoff | "3 signs you're…", "3 things that…" |
+| `unsent-note` | typing dots (…) then a soft reveal, slow breathing circle | text only (first person, like a message never sent) | letters to an ex / old friend / younger self |
+| `seamless-loop-diagram` | circular cycle diagram; last frame flows into frame 1 for endless loops | every scene needs `node` (1–2 word label); the last line must lead back into the first | cycles: overthinking, people-pleasing, avoidance |
+
+**Metaphor `visual` values:** `two-paths-diverging` (choices, outgrowing people) · `heavy-mind-tangle` (overthinking, anxiety) ·
+`rain-cloud-clearing` (healing, hope) · `broken-hourglass` (wasted time, waiting, letting go) ·
+`lone-figure-on-cliff` (loneliness, quiet strength) · `glowing-heart-shield` (boundaries, self-respect — great payoff).
+Avoid the same visual twice in one video.
+
+**Icon values** (split / three-signs): `phone`, `battery-low`, `smile-mask`, `bed`, `closed-door`, `message-bubble`, `eye`,
+`cloud-rain`, `cracked-heart`, `moon`, `shield`, `two-people-apart`, `clock`.
 
 ## JSON rules (`scripts.json`)
 ```json
 {
-  "id": "topic-words-01",          // lowercase, hyphens, unique, ends with a number
+  "id": "topic-words-01",            // lowercase, hyphens, unique, ends with a number
   "title": "Short human title",
-  "audio": "ambient1.mp3",          // ambient1–ambient5 in public/audio (rotate them)
-  "scenes": [ { "text": "...", "visual": "heavy-mind-tangle", "duration": 3.5, "emphasis": ["word"] } ],
-  "caption": "1–2 sentence TikTok caption + 1 emoji (🤍 🌙 🕊️)",
-  "hashtags": ["#healing", "#relationships", "#pov", "#fyp", "... 6–9 total, mix broad + niche"]
+  "template": "three-signs-list",    // metaphor | split-comparison | three-signs-list | unsent-note | seamless-loop-diagram
+  "audio": "ambient1.mp3",            // ambient1–5 in public/audio (rotate them)
+  "voice": "ava",                     // ava (default) | emma | none
+  "scenes": [
+    { "text": "3 signs you're emotionally tired..." },
+    { "text": "Small things... feel heavy.", "icon": "battery-low", "caption": "Small tasks feel huge" },
+    { "text": "And sleep... doesn't fix it.", "icon": "bed", "caption": "Rest doesn't restore you", "key": true }
+  ],
+  "caption": "Share-triggering caption + 1 emoji",
+  "hashtags": ["#healing", "#emotionalexhaustion", "#pov", "#fyp"]
 }
 ```
+`emphasis: ["word"]` (optional) shows a word in italics — copy the word exactly as written in `text`, including punctuation.
 Audio moods: ambient1 melancholic · ambient2 open/suspended · ambient3 heavy · ambient4 hopeful · ambient5 night.
+
+## How timing works (don't fight it)
+- Each scene lasts **exactly its voiceover length + 0.5 s breath** (`unsent-note` adds a 0.6 s typing lead-in).
+  The `duration` field is ignored when a voiceover exists.
+- Words appear exactly when spoken (edge-tts word timings in `public/voiceovers/manifest.json`).
+- Stroke drawings speed up or slow down with the scene length. Voice 100 %, music 16 % with fades,
+  final mix normalised to −14 LUFS.
 
 ## Brand
 - Background `#0D0D0F`, ink `#F4F4F0`, serif Cormorant Garamond, sans Inter (bundled in `public/fonts`).
+- Polish on every video: thin top progress bar (not on loops), slow ambient dust, film grain, vignette, line boil.
 - Watermark handle lives in `src/config.ts` (`WATERMARK`). Never use another creator's handle.
-- Only use the bundled original audio, or audio the user confirms they own. No copyrighted songs.
+- Only use the bundled original audio (`public/audio`, `public/sfx`), or audio the user confirms they own. No copyrighted songs.

@@ -1,56 +1,74 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, DEFAULT_SCENE_SECONDS, FPS } from "./config";
+import { COLORS, FPS } from "./config";
+import { TimeScale, scaleForScene } from "./components/Draw";
 import { Grain, Vignette } from "./components/Grain";
-import { WordReveal } from "./components/WordReveal";
+import { Dust, ProgressBar, fadeInOut } from "./components/Polish";
 import { Watermark } from "./components/Watermark";
-import { SCENES } from "./scenes";
-import type { Scene, VideoSpec } from "./types";
+import { HAS_CHIME, leadFor, sceneFrames, voFor, wordStarts } from "./timing";
+import type { SceneProps } from "./templates/common";
+import { MetaphorScene } from "./templates/Metaphor";
+import { SplitScene } from "./templates/SplitComparison";
+import { ThreeSignsScene } from "./templates/ThreeSigns";
+import { UnsentScene } from "./templates/UnsentNote";
+import { LoopScene } from "./templates/LoopDiagram";
+import type { Template, VideoSpec } from "./types";
 
-const SceneView: React.FC<{ scene: Scene; dur: number; index: number }> = ({ scene, dur, index }) => {
+const TEMPLATE_VIEWS: Record<Template, React.FC<SceneProps>> = {
+  metaphor: MetaphorScene,
+  "split-comparison": SplitScene,
+  "three-signs-list": ThreeSignsScene,
+  "unsent-note": UnsentScene,
+  "seamless-loop-diagram": LoopScene,
+};
+
+const MUSIC_VOLUME = 0.16; // background track under the voice
+const VOICE_VOLUME = 1.0;
+
+const SceneWrap: React.FC<{ dur: number; fade: boolean; children: React.ReactNode }> = ({ dur, fade, children }) => {
   const f = useCurrentFrame();
-  const fadeIn = interpolate(f, [0, 8], [0, 1], { extrapolateRight: "clamp" });
-  const fadeOut = interpolate(f, [dur - 8, dur], [1, 0], { extrapolateLeft: "clamp" });
-  const drift = interpolate(f, [0, dur], [1.0, 1.035]);
-  const Visual = SCENES[scene.visual];
-  const words = scene.text.split(/\s+/).length;
-  const perWord = Math.max(2, Math.min(5, Math.floor((dur * 0.45) / words)));
-  return (
-    <AbsoluteFill style={{ opacity: Math.min(fadeIn, fadeOut) }}>
-      <AbsoluteFill style={{ alignItems: "center", top: 210, height: 960, transform: `scale(${drift})` }}>
-        <Visual dur={dur} />
-      </AbsoluteFill>
-      <AbsoluteFill style={{ top: 1230, height: 420, justifyContent: "flex-start" }}>
-        <WordReveal text={scene.text} start={index === 0 ? 2 : 10} perWord={perWord} size={index === 0 ? 82 : 74} emphasis={scene.emphasis} />
-      </AbsoluteFill>
-    </AbsoluteFill>
-  );
+  return <AbsoluteFill style={{ opacity: fade ? fadeInOut(f, dur) : 1 }}>{children}</AbsoluteFill>;
 };
 
 export const VideoComposition: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const { durationInFrames } = useVideoConfig();
-  let from = 0;
+  const template: Template = video.template ?? "metaphor";
+  const isLoop = template === "seamless-loop-diagram";
+  const View = TEMPLATE_VIEWS[template];
+  const frames = sceneFrames(video);
+  const starts = frames.map((_, i) => frames.slice(0, i).reduce((a, b) => a + b, 0));
+  const lead = Math.round(leadFor(video) * FPS);
+  const fadeIn = isLoop ? 4 : Math.round(0.8 * FPS);
+  const fadeOut = isLoop ? 4 : Math.round(1.0 * FPS);
+  const musicVolume = (f: number) =>
+    MUSIC_VOLUME * interpolate(f, [0, fadeIn, durationInFrames - fadeOut, durationInFrames], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.bg }}>
-      {video.scenes.map((s, i) => {
-        const dur = Math.round((s.duration ?? DEFAULT_SCENE_SECONDS) * FPS);
-        const el = (
-          <Sequence key={i} from={from} durationInFrames={dur} premountFor={15}>
-            <SceneView scene={s} dur={dur} index={i} />
+      <Dust loopFrames={isLoop ? durationInFrames : undefined} />
+      {video.scenes.map((scene, i) => {
+        const vo = voFor(video, i);
+        const props: SceneProps = { video, scene, index: i, dur: frames[i], starts: wordStarts(video, i, frames[i]), sceneStart: starts[i], frames, totalFrames: durationInFrames };
+        return (
+          <Sequence key={i} from={starts[i]} durationInFrames={frames[i]} premountFor={15}>
+            <TimeScale.Provider value={scaleForScene(frames[i])}>
+              <SceneWrap dur={frames[i]} fade={!isLoop}>
+                <View {...props} />
+              </SceneWrap>
+            </TimeScale.Provider>
+            {vo ? (
+              <Sequence from={lead} layout="none">
+                <Audio src={staticFile(vo.file)} volume={VOICE_VOLUME} />
+              </Sequence>
+            ) : null}
+            {scene.key && HAS_CHIME ? <Audio src={staticFile("sfx/chime.mp3")} volume={0.5} /> : null}
           </Sequence>
         );
-        from += dur;
-        return el;
       })}
       <Vignette />
       <Grain />
+      {template !== "three-signs-list" && !isLoop ? <ProgressBar /> : null}
       <Watermark />
-      {video.audio ? (
-        <Audio
-          src={staticFile(`audio/${video.audio}`)}
-          volume={(f) => interpolate(f, [0, 15, durationInFrames - 20, durationInFrames], [0, 0.9, 0.9, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
-        />
-      ) : null}
+      {video.audio ? <Audio src={staticFile(`audio/${video.audio}`)} volume={musicVolume} loop /> : null}
     </AbsoluteFill>
   );
 };

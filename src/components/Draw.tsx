@@ -1,9 +1,13 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
 import { evolvePath } from "@remotion/paths";
 import { COLORS } from "../config";
 
 const ease = Easing.bezier(0.45, 0, 0.2, 1);
+
+// Time scale so stroke drawing follows the spoken pacing (1 = designed for ~3.7 s scenes)
+export const TimeScale = createContext(1);
+export const scaleForScene = (frames: number) => Math.max(0.75, Math.min(1.6, frames / 110));
 
 export const progress = (frame: number, start: number, dur: number) =>
   interpolate(frame, [start, start + dur], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
@@ -19,7 +23,8 @@ export const DrawPath: React.FC<{
   fill?: string;
 }> = ({ d, start = 0, dur = 30, width = 5, opacity = 1, color = COLORS.ink, fill = "none" }) => {
   const frame = useCurrentFrame();
-  const p = progress(frame, start, dur);
+  const k = useContext(TimeScale);
+  const p = progress(frame, start * k, Math.max(4, dur * k));
   if (p <= 0) return null;
   const { strokeDasharray, strokeDashoffset } = evolvePath(p, d);
   return (

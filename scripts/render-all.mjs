@@ -3,6 +3,7 @@
 //        node scripts/render-all.mjs id1 id2    (only these ids)
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
 
@@ -20,7 +21,11 @@ for (const [i, video] of list.entries()) {
   const inputProps = { video };
   const composition = await selectComposition({ serveUrl, id: video.id, inputProps });
   const out = path.join(root, "output", `${video.id}.mp4`);
-  await renderMedia({ composition, serveUrl, codec: "h264", crf: 18, outputLocation: out, inputProps, audioBitrate: "192k" });
+  const raw = path.join(root, "output", `${video.id}.raw.mp4`);
+  await renderMedia({ composition, serveUrl, codec: "h264", crf: 18, outputLocation: raw, inputProps, audioBitrate: "192k" });
+  // Normalize loudness for TikTok/Reels (-14 LUFS) using Remotion's bundled ffmpeg; video stream is copied untouched
+  execFileSync("npx", ["remotion", "ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], { stdio: "inherit" });
+  fs.rmSync(raw);
   console.log(`[${i + 1}/${list.length}] ${video.id} → ${out} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
 }
 

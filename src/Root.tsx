@@ -1,14 +1,12 @@
 import React from "react";
 import { Composition } from "remotion";
 import scripts from "../scripts.json";
-import { FPS, HEIGHT, WIDTH, DEFAULT_SCENE_SECONDS } from "./config";
+import { FPS, HEIGHT, WIDTH } from "./config";
+import { videoFrames } from "./timing";
 import { VideoComposition } from "./Video";
 import { SceneLibrary, LIBRARY_SECONDS_EACH } from "./SceneLibrary";
-import type { ScriptsFile, VideoSpec } from "./types";
+import type { ScriptsFile } from "./types";
 import { VISUALS } from "./types";
-
-export const videoFrames = (v: VideoSpec) =>
-  v.scenes.reduce((n, s) => n + Math.round((s.duration ?? DEFAULT_SCENE_SECONDS) * FPS), 0);
 
 export const RemotionRoot: React.FC = () => {
   const data = scripts as ScriptsFile;

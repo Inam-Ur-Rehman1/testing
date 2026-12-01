@@ -22,6 +22,10 @@ jobs:
           node-version: 22
           cache: npm
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Install dependencies
         run: npm ci
 
@@ -30,6 +34,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libxkbcommon0 \
             libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64
+
+      - name: Generate voiceovers (edge-tts, free)
+        run: |
+          pip install edge-tts mutagen
+          python scripts/generate-voice.py
 
       - name: Download Remotion's headless browser
         run: npx remotion browser ensure
