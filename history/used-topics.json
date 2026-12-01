@@ -1,40 +1,80 @@
 {
-  "note": "Every topic ever used (starter batch + daily runs). auto-generate-daily.py never repeats a key.",
+  "note": "Every video ever published or queued (starter batch + daily runs). auto-generate-daily.py reads it for the anti-repetition rules: topic / hook / payoff never repeat, archetype ≠ previous, metaphor not in the last 7, palette not in the last 2, intro ≠ previous.",
   "used": [
     {
       "key": "starter-01-same-block",
       "archetype": "day-1-to-100",
       "video_id": "starter-01-same-block",
       "date": "2026-12-01",
-      "source": "starter-batch"
+      "source": "starter-batch",
+      "metaphor": "stone-wheel",
+      "spotlight_palette": "warm-amber",
+      "intro": "none",
+      "principle": "action over planning",
+      "hook_style": "scenario",
+      "hook": "Same obstacle. One hundred days. Watch what separates the doer from the overthinker.",
+      "punchline": "PLANS DON'T SHAPE STONE. REPS DO.",
+      "punch_shape": "negation-flip"
     },
     {
       "key": "starter-02-perfectionism-vs-consistency",
       "archetype": "side-by-side-stack",
       "video_id": "starter-02-perfectionism-vs-consistency",
       "date": "2026-12-01",
-      "source": "starter-batch"
+      "source": "starter-batch",
+      "metaphor": "block-stack",
+      "spotlight_palette": "warm-amber",
+      "intro": "none",
+      "principle": "perfectionism",
+      "hook_style": "contrast",
+      "hook": "You don't need to be perfect. You just need to be consistent.",
+      "punchline": "IMPERFECT REPS STILL STACK.",
+      "punch_shape": "other"
     },
     {
       "key": "starter-03-compound-discipline",
       "archetype": "timeline-evolution",
       "video_id": "starter-03-compound-discipline",
       "date": "2026-12-01",
-      "source": "starter-batch"
+      "source": "starter-batch",
+      "metaphor": "rolling-timeline",
+      "spotlight_palette": "warm-amber",
+      "intro": "none",
+      "principle": "consistency compounding",
+      "hook_style": "observation",
+      "hook": "Day one feels heavy because you are pushing a square.",
+      "punchline": "CONSISTENCY TURNS EFFORT INTO SPEED.",
+      "punch_shape": "other"
     },
     {
       "key": "starter-04-silent-treatment",
       "archetype": "dark-psych-breakdown",
       "video_id": "starter-04-silent-treatment",
       "date": "2026-12-01",
-      "source": "starter-batch"
+      "source": "starter-batch",
+      "metaphor": "tension-line",
+      "spotlight_palette": "warm-amber",
+      "intro": "none",
+      "principle": "silent treatment",
+      "hook_style": "named-effect",
+      "hook": "When someone punishes you with silence, it isn't because they need space.",
+      "punchline": "SILENCE ISN'T PEACE. IT'S LEVERAGE.",
+      "punch_shape": "other"
     },
     {
       "key": "starter-05-false-urgency",
       "archetype": "dark-psych-breakdown",
       "video_id": "starter-05-false-urgency",
       "date": "2026-12-01",
-      "source": "starter-batch"
+      "source": "starter-batch",
+      "metaphor": "tension-line",
+      "spotlight_palette": "warm-amber",
+      "intro": "none",
+      "principle": "false urgency",
+      "hook_style": "question",
+      "hook": "Watch out for anyone who demands an answer right now.",
+      "punchline": "REAL RESPECT NEVER RUSHES YOUR MIND.",
+      "punch_shape": "other"
     }
   ]
 }

@@ -1,7 +1,7 @@
 name: Daily forever render
 
-# One standalone viral-archetype video per day: pick a fresh topic → voice → render → artifact (for TikTok/Reels)
-# → private YouTube Shorts upload (only if the YouTube secrets exist) → save the topic history.
+# One standalone viral-archetype video per day: compliance-gated topic pick → voice → render → artifact (TikTok/Reels)
+# → private YouTube Shorts upload (only if the YouTube secrets exist AND the compliance gate passed) → save the history.
 on:
   schedule:
     - cron: "37 13 * * *" # every day at 13:37 UTC
@@ -45,7 +45,14 @@ jobs:
       - name: Synthesize music + sound effects (royalty-free)
         run: python scripts/generate-audio-assets.py
 
-      - name: Pick today's topic (rotates the 4 archetypes, never repeats)
+      - name: Topic pool lint + compliance gate tests
+        run: |
+          python scripts/auto-generate-daily.py --check
+          python -m unittest discover -s tests
+
+      - name: Pick today's topic + YouTube compliance gate (stops the run if no script passes)
+        env:
+          YOUTUBE_SYNTHETIC_MEDIA: ${{ vars.YOUTUBE_SYNTHETIC_MEDIA || 'false' }}
         run: python scripts/auto-generate-daily.py
 
       - name: Deep male voiceover (ElevenLabs if the secret exists, else free Christopher)
@@ -67,6 +74,7 @@ jobs:
           path: |
             output/*.mp4
             output/captions.md
+            output/compliance.json
           retention-days: 30
 
       - name: Upload to YouTube Shorts (private by default)
@@ -75,6 +83,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY || 'private' }}
+          YOUTUBE_SYNTHETIC_MEDIA: ${{ vars.YOUTUBE_SYNTHETIC_MEDIA || 'false' }}
         run: python scripts/upload-youtube.py
 
       - name: Save topic history (so tomorrow picks a new topic)

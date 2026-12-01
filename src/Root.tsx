@@ -24,6 +24,17 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{ video: v }}
         />
       ))}
+      {/* any video passed as input props (test batches, the daily generator): duration follows the props */}
+      <Composition
+        id="preview"
+        component={VideoComposition}
+        durationInFrames={videoFrames(data.videos[0])}
+        calculateMetadata={({ props }) => ({ durationInFrames: videoFrames(props.video) })}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{ video: data.videos[0] }}
+      />
       <Composition
         id="scene-library"
         component={SceneLibrary}

@@ -125,3 +125,78 @@ export const Staircase: React.FC<{ x0: number; ground: number; p: number; levels
     </g>
   );
 };
+
+// Losing-side behaviours (bottom stage) for the newer metaphors
+export const Wanderer: React.FC<{ mode: "pace" | "hesitate" | "circle"; ground: number; scale: number; payoffAt: number; x0: number; x1: number }> = ({ mode, ground, scale, payoffAt, x0, x1 }) => {
+  const f = useCurrentFrame();
+  const after = f >= payoffAt;
+  const C = mode === "hesitate" ? 150 : 120;
+  const t = (after ? payoffAt : f) % C, u = t / C;
+  let x: number, facing: 1 | -1 = 1, moving = true, lean = 0, headDown = 0;
+  if (mode === "hesitate") {
+    // walk up to the edge, look down, back away
+    if (u < 0.35) { x = lerp(x0, x1, ease(u / 0.35)); facing = 1; }
+    else if (u < 0.6) { x = x1; moving = false; lean = 26 * Math.sin(((u - 0.35) / 0.25) * Math.PI); headDown = 22; }
+    else { x = lerp(x1, x0, ease((u - 0.6) / 0.4)); facing = -1; }
+  } else {
+    // pace / circle: back and forth between two points
+    const half = u < 0.5;
+    x = half ? lerp(x0, x1, ease(u / 0.5)) : lerp(x1, x0, ease((u - 0.5) / 0.5));
+    facing = half ? 1 : -1;
+  }
+  const ph = f / 5;
+  const pose: Pose = {
+    x, y: standY(ground, scale), scale, facing, torso: lean + (mode === "pace" ? 8 : 4), head: mode === "pace" ? 14 : headDown,
+    ...(moving && !after ? { legF: [Math.sin(ph) * 22, Math.max(0, -Math.cos(ph)) * 26], legB: [-Math.sin(ph) * 22, Math.max(0, Math.cos(ph)) * 26] } : {}),
+    armF: mode === "pace" ? [40, 120] : [10 + Math.sin(ph) * (moving ? 14 : 0), 18],
+    armB: after ? [168 + Math.sin(f / 2.6) * 8, 150] : [-6 - Math.sin(ph) * (moving ? 14 : 0), 18],
+  };
+  return (
+    <g>
+      {mode === "circle" && <ellipse cx={(x0 + x1) / 2} cy={ground + 2} rx={(x1 - x0) / 2 + 30} ry={16} fill="none" stroke="#fff" strokeOpacity={0.18} strokeDasharray="10 12" strokeWidth={3} />}
+      <Stickman pose={pose} groundY={ground} />
+      {after && (
+        <text x={x} y={standY(ground, scale) - 250 * scale - 6 * Math.sin(f / 6)} textAnchor="middle" fontFamily={sans} fontWeight={700} fontSize={64} fill="#fff"
+          opacity={Math.min(1, (f - payoffAt) / 12)}>??</text>
+      )}
+    </g>
+  );
+};
+
+// Map-drawing easel variant (dashed routes, X marks, arrows)
+export const MapEasel: React.FC<{ x: number; top: number; w: number; h: number; ground: number; frozen?: number }> = ({ x, top, w, h, ground, frozen }) => {
+  const f0 = useCurrentFrame();
+  const f = frozen !== undefined ? Math.min(f0, frozen) : f0;
+  const C = 200, cyc = Math.floor(f / C), t = f % C, R = rand(500 + cyc * 13);
+  const routes = Array.from({ length: 4 }).map((_, i) => {
+    const pts = Array.from({ length: 5 }).map(() => [x + 20 + R() * (w - 40), top + 18 + R() * (h - 36)]);
+    return { d: "M " + pts.map((p) => `${p[0].toFixed(0)} ${p[1].toFixed(0)}`).join(" L "), at: 6 + i * 40, end: pts[4] };
+  });
+  return (
+    <g>
+      <line x1={x + w * 0.2} y1={top + h} x2={x + w * 0.05} y2={ground} stroke="#8a8f97" strokeWidth={6} strokeLinecap="round" />
+      <line x1={x + w * 0.8} y1={top + h} x2={x + w * 0.95} y2={ground} stroke="#8a8f97" strokeWidth={6} strokeLinecap="round" />
+      <rect x={x} y={top} width={w} height={h} rx={6} fill="#EAE3D2" stroke="#B9BDC4" strokeWidth={5} />
+      {routes.map((r, i) => {
+        const k = Math.min(1, Math.max(0, (t - r.at) / 30));
+        if (k <= 0) return null;
+        return (
+          <g key={i}>
+            <path d={r.d} fill="none" stroke={i % 2 ? "#b3122e" : "#23262b"} strokeWidth={3} strokeDasharray="9 7" pathLength={100} strokeDashoffset={0}
+              opacity={1} style={{ clipPath: `inset(0 ${100 - k * 100}% 0 0)` }} />
+            {k >= 1 && <text x={r.end[0]} y={r.end[1]} fontFamily={sans} fontWeight={700} fontSize={22} fill="#b3122e" textAnchor="middle">X</text>}
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+// Faint maze plan behind the maze metaphor (seeded, so every render is identical)
+export const MazeBackdrop: React.FC<{ x: number; y: number; cols: number; rows: number; cell: number; seed: number; opacity?: number }> = ({ x, y, cols, rows, cell, seed, opacity = 0.16 }) => {
+  const R = rand(seed);
+  const segs: string[] = [];
+  for (let r = 0; r <= rows; r++) for (let c = 0; c < cols; c++) if (r === 0 || r === rows || R() < 0.42) segs.push(`M ${x + c * cell} ${y + r * cell} h ${cell}`);
+  for (let c = 0; c <= cols; c++) for (let r = 0; r < rows; r++) if (c === 0 || c === cols || R() < 0.42) segs.push(`M ${x + c * cell} ${y + r * cell} v ${cell}`);
+  return <path d={segs.join(" ")} fill="none" stroke="#ffffff" strokeOpacity={opacity} strokeWidth={3} strokeLinecap="square" />;
+};

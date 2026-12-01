@@ -1,4 +1,7 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
+
+// Safe-zone audit mode (scripts/audit-safe-zones.py): characters draw a pure-red body box, text a pure-green box
+export const SafeDebug = createContext(false);
 
 // Articulated, 3D-shaded stickman. Angles in degrees: 0 = hanging straight down, positive = toward the facing direction.
 export type Limb = [number, number]; // [upper segment angle, bend of the lower segment]
@@ -37,8 +40,14 @@ export const Stickman: React.FC<{ pose: Pose; groundY?: number; hand?: (h: numbe
     <path d={`M ${P(a[0], a[1])} L ${P(b[0], b[1])} L ${P(c[0], c[1])}`} fill="none" stroke={stroke} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />
   );
   const feetY = Math.max(j.lF.ft[1], j.lB.ft[1]);
+  const debug = useContext(SafeDebug);
+  const pts = [j.hip, j.sh, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft];
+  const r = L.head * j.s, pad = 9 * j.s;
+  const bx0 = Math.min(j.head[0] - r, ...pts.map((q) => q[0] - pad)), bx1 = Math.max(j.head[0] + r, ...pts.map((q) => q[0] + pad));
+  const by0 = Math.min(j.head[1] - r, ...pts.map((q) => q[1] - pad)), by1 = Math.max(j.head[1] + r, ...pts.map((q) => q[1] + pad));
   return (
     <g opacity={dim}>
+      {debug && <rect x={bx0} y={by0} width={bx1 - bx0} height={by1 - by0} fill="none" stroke="#FF0000" strokeWidth={3} />}
       {groundY !== undefined && (
         <ellipse cx={j.hip[0]} cy={groundY + 3} rx={64 * j.s} ry={10 * j.s} fill="url(#rgShadow)" opacity={Math.max(0.15, 1 - Math.abs(groundY - feetY) / 220)} />
       )}

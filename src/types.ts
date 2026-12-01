@@ -19,6 +19,18 @@ export type Icon = (typeof ICONS)[number];
 
 export const TEMPLATES = ["metaphor", "split-comparison", "seamless-loop-diagram", "three-signs-list", "unsent-note", "artwork", "split-contrast",
   "day-1-to-100", "side-by-side-stack", "timeline-evolution", "dark-psych-breakdown"] as const;
+// Visual metaphor library (archetype → metaphors)
+export const METAPHORS = {
+  "day-1-to-100": ["stone-wheel", "brick-staircase", "mountain-tunnel", "bridge-gap", "maze-breakthrough"],
+  "side-by-side-stack": ["block-stack", "balance-scale"],
+  "timeline-evolution": ["rolling-timeline", "seed-growth"],
+  "dark-psych-breakdown": ["tension-line", "puppet-strings"],
+} as const;
+export type Metaphor = (typeof METAPHORS)[keyof typeof METAPHORS][number] | "staircase";
+export const PALETTES = { "warm-amber": "255, 214, 160", "cool-cyan": "150, 228, 255", crimson: "255, 128, 140", emerald: "140, 238, 182", "silver-blue": "196, 210, 255" } as const;
+export type Palette = keyof typeof PALETTES;
+export const INTROS = ["push-in", "pull-back", "rise", "drift-left", "drift-right"] as const;
+export type Intro = (typeof INTROS)[number];
 // The 4 viral archetypes (current creative direction)
 export const VIRAL_TEMPLATES = ["day-1-to-100", "side-by-side-stack", "timeline-evolution", "dark-psych-breakdown"] as const;
 
@@ -63,7 +75,10 @@ export type VideoSpec = {
   left_label?: string; // side-by-side-stack: losing side (left)
   right_label?: string; // side-by-side-stack: winning side (right)
   rows?: string[]; // timeline-evolution row labels
-  metaphor?: "stone-wheel" | "staircase"; // day-1-to-100 progression
+  metaphor?: Metaphor; // visual metaphor (see METAPHORS)
+  debug_safe?: boolean; // dev only: draw safe-zone audit boxes (scripts/audit-safe-zones.py)
+  palette?: Palette; // spotlight colour accent, rotated per video
+  intro?: Intro; // opening camera move, rotated per video
   tactic?: "silence" | "pressure" | "loom"; // dark-psych-breakdown visual
   punchline?: string[]; // bold 2-line payoff
   end_card?: string; // e.g. "FOLLOW\nFOR MORE"

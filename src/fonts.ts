@@ -13,6 +13,7 @@ const faces: [string, string, string, "normal" | "italic"][] = [
   [sans, "fonts/inter-latin-400-normal.woff2", "400", "normal"],
   [sans, "fonts/inter-latin-500-normal.woff2", "500", "normal"],
   [sans, "fonts/inter-latin-700-normal.woff2", "700", "normal"],
+  [sans, "fonts/inter-latin-800-normal.woff2", "800", "normal"],
 ];
 for (const [family, file, weight, style] of faces) {
   loadFont({ family, url: staticFile(file), weight, style });

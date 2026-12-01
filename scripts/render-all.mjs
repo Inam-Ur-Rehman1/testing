@@ -31,8 +31,8 @@ for (const [i, video] of list.entries()) {
 
 const md = ["# Captions & hashtags", ""];
 for (const v of list) {
-  md.push(`## ${v.title ?? v.id}`, "", `**File:** \`${v.id}.mp4\``, "", "**Caption (copy-paste):**", "", "```", `${v.caption}`, "", v.hashtags.join(" "), "```", "", "**On-screen script:**", "");
-  v.scenes.forEach((s, n) => md.push(`${n + 1}. ${s.text}  _(${s.visual})_`));
+  md.push(`## ${v.title ?? v.id}`, "", `**File:** \`${v.id}.mp4\``, "", "**Caption (copy-paste):**", "", "```", `${v.description ?? v.caption}`, "", v.hashtags.join(" "), "```", "", "**On-screen script:**", "");
+  v.scenes.forEach((s, n) => md.push(`${n + 1}. ${s.text}  _(${s.caption ?? s.visual ?? ""})_`));
   md.push("", "---", "");
 }
 fs.writeFileSync(path.join(root, "output", "captions.md"), md.join("\n"));

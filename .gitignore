@@ -10,3 +10,5 @@ out/
 client_secret*.json
 token*.json
 *.key
+__pycache__/
+*.pyc
