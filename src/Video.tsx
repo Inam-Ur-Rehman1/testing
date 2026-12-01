@@ -14,10 +14,12 @@ import { UnsentScene } from "./templates/UnsentNote";
 import { LoopScene } from "./templates/LoopDiagram";
 import { ArtworkScene } from "./templates/Artwork";
 import { SplitContrastScene } from "./templates/SplitContrast";
+import { ViralContrast } from "./templates/viral/ViralContrast";
+import { isViral } from "./timing";
 import { ART_BG } from "./components/AnimatedArtworkScene";
 import type { Scene, Template, VideoSpec } from "./types";
 
-const TEMPLATE_VIEWS: Record<Template, React.FC<SceneProps>> = {
+const TEMPLATE_VIEWS: Partial<Record<Template, React.FC<SceneProps>>> = {
   metaphor: MetaphorScene,
   "split-comparison": SplitScene,
   "three-signs-list": ThreeSignsScene,
@@ -90,10 +92,15 @@ const Sfx: React.FC<{ name: string; at: number; volume: number }> = ({ name, at,
   ) : null;
 
 export const VideoComposition: React.FC<{ video: VideoSpec }> = ({ video }) => {
+  if (isViral(video)) return <ViralContrast video={video} />;
+  return <LegacyVideo video={video} />;
+};
+
+const LegacyVideo: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const { durationInFrames } = useVideoConfig();
   const template: Template = video.template ?? "metaphor";
   const isLoop = template === "seamless-loop-diagram";
-  const View = TEMPLATE_VIEWS[template];
+  const View = TEMPLATE_VIEWS[template] ?? MetaphorScene;
   const frames = sceneFrames(video);
   const starts = frames.map((_, i) => frames.slice(0, i).reduce((a, b) => a + b, 0));
   const lead = Math.round(leadFor(video) * FPS);

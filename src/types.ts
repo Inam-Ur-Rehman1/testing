@@ -17,7 +17,10 @@ export const ICONS = [
 ] as const;
 export type Icon = (typeof ICONS)[number];
 
-export const TEMPLATES = ["metaphor", "split-comparison", "seamless-loop-diagram", "three-signs-list", "unsent-note", "artwork", "split-contrast"] as const;
+export const TEMPLATES = ["metaphor", "split-comparison", "seamless-loop-diagram", "three-signs-list", "unsent-note", "artwork", "split-contrast",
+  "day-1-to-100", "side-by-side-stack", "timeline-evolution", "dark-psych-breakdown"] as const;
+// The 4 viral archetypes (current creative direction)
+export const VIRAL_TEMPLATES = ["day-1-to-100", "side-by-side-stack", "timeline-evolution", "dark-psych-breakdown"] as const;
 
 export const MOTIONS = ["slow-push-in", "pull-back-reveal", "pan-left", "pan-right", "dramatic-pan-left", "dramatic-pan-right", "subtle-float"] as const;
 export type Motion = (typeof MOTIONS)[number];
@@ -35,6 +38,8 @@ export type Scene = {
   emphasis?: string[]; // words shown in italic
   key?: boolean; // the key realization line → bass-drop + chime
   hold?: number; // extra seconds to hold the scene after its voiceover (e.g. let a split screen sink in)
+  day_start?: number; // viral archetypes: counter value when this beat starts
+  day_end?: number; // viral archetypes: counter value when this beat ends
   left?: Side; // split-comparison: "What it looks like"
   right?: Side; // split-comparison: "What it really is"
   icon?: Icon; // three-signs-list: the sign's icon
@@ -54,7 +59,14 @@ export type VideoSpec = {
   audio?: string; // background track in public/audio/ (default: default-ambient.mp3)
   voice?: "ava" | "emma" | "christopher" | "andrew" | "eleven" | "none";
   series?: string; // links Part 1 / Part 2 of the same topic
-  top_label?: string; // split-contrast: e.g. "THE OVERTHINKER" (muted red tag)
+  top_label?: string; // split-contrast: e.g. "THE OVERTHINKER" (muted red tag) · day-1-to-100 / dark-psych: top stage label
+  left_label?: string; // side-by-side-stack: losing side (left)
+  right_label?: string; // side-by-side-stack: winning side (right)
+  rows?: string[]; // timeline-evolution row labels
+  metaphor?: "stone-wheel" | "staircase"; // day-1-to-100 progression
+  tactic?: "silence" | "pressure" | "loom"; // dark-psych-breakdown visual
+  punchline?: string[]; // bold 2-line payoff
+  end_card?: string; // e.g. "FOLLOW\nFOR MORE"
   bottom_label?: string; // split-contrast: e.g. "THE CALM MIND" (white/cyan tag)
   series_theme?: string; // shared art motif + character framing for every episode of the series
   episode_badge?: string; // e.g. "PART 01" — top-left glass pill

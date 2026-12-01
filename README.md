@@ -1,5 +1,7 @@
 # CoachFlow Studio
 
+**Current direction:** 4 viral stickman archetypes — `day-1-to-100`, `side-by-side-stack`, `timeline-evolution`, `dark-psych-breakdown` — with a deep male voiceover, a bold 2-line payoff and a blurred FOLLOW / FOR MORE end card. One new video renders every day (`.github/workflows/daily-forever-render.yml`) and can upload to YouTube Shorts as private (`scripts/upload-youtube.py`). See CLAUDE.md.
+
 Dark hand-drawn line-art psychology / healing videos (1080×1920, 30 fps) built with [Remotion](https://remotion.dev),
 with a free warm female voiceover (edge-tts · Ava), rendered in the cloud by GitHub Actions. No local PC, no API keys.
 

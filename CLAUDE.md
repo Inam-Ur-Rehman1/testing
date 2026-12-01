@@ -1,172 +1,93 @@
 # CoachFlow Studio — instructions for Claude
 
-This repo makes vertical (1080×1920, 30 fps) dark hand-drawn line-art psychology / healing videos with Remotion,
-with a free warm female voiceover (edge-tts, en-US-AvaNeural). GitHub Actions generates the voice and renders every
-video in `scripts.json` when it changes on `main`.
+Vertical **1080×1920, 30 fps** psychology / mindset Shorts built with Remotion and rendered by GitHub Actions.
+One standalone video is generated, voiced, rendered and (optionally) uploaded to YouTube **every day**.
 
 ## Memory
 Study notes live in `memory/` (start with `memory/MEMORY.md`). Read the relevant note before building a new format.
 Notes marked "studied only" are not built yet — build them only when the user clearly says create / make it / start.
 
-## When the user says "generate N new videos about [topics]"
-1. Write N **new** video objects and **replace** the `videos` array in `scripts.json` with them
-   (old videos are already rendered; keeping them would re-render them). Mix templates across the batch.
-2. Follow the viral rules, voice rules and JSON rules below exactly. See `examples/template-examples.json` for structure.
-3. Run `python3 scripts/generate-voice.py` — it prints each video's runtime and warns if it is outside **11–15 s**.
-   Shorten or lengthen lines until every video is inside 11–15 s.
-4. Run `npx tsc --noEmit`, then render stills to check layout: `node scripts/render-stills.mjs <id> 1.5 6 11`
-   and look at the PNGs in `output/stills/`.
-5. Commit (including `public/voiceovers/`) on a branch, push, and open a PR. Tell the user: merge → Actions renders →
-   download the `rendered-videos` artifact.
-
-## Viral hook & retention rules (strict)
-- **Hook (scene 1): under 8 words**, curiosity- or identity-driven. It must stop the scroll in the first second.
-  Proven patterns:
-  - "Nobody talks about this stage of healing..."
-  - "If you do these 3 things, you're emotionally tired..."
-  - "This is what avoidance actually looks like..."
-  - "You're not lazy... you're exhausted."
-  - "The quietest people... are hurting the most."
-- **Total runtime 11–15 seconds** (peak completion rate). Usually 3–4 scenes, 4–9 spoken words each.
-- One idea per video. Realization in the middle, calm payoff at the end. No lists longer than 3.
-- Mark exactly **one** scene `"key": true` — the key realization line. It gets the bass-drop + chime.
-- End on a line that makes people **replay or send it to someone** (identity: "this is you", or relief: "you're not broken").
-- **Share-triggering captions:** speak to a person the viewer will think of, or invite a tag. Examples:
-  "send this to the friend who always says 'I'm fine' 🤍" · "if this is you, you're healing, not failing 🕊️" ·
-  "for the ones who stopped explaining themselves 🌙". 1–2 short sentences, one emoji, no begging for likes.
-- Hashtags: 6–9, mix broad (#healing #fyp #pov) and niche (#avoidantattachment #emotionalexhaustion #innerchild).
-
-## Voice rules (warm, reflective, healing)
-- The `text` of every scene is **spoken by the voice and shown on screen** word by word, synced to the speech.
-- Write for the ear: **short sentences**, simple words, second person ("you"), present tense.
-- Use **natural pauses with "..."** where a calm speaker would breathe — usually once per line, never more than twice.
-  ✅ "Some heartbreaks... don't make a sound."  ✅ "You still laugh. You still reply."
-  ❌ "Some heartbreaks don't make a sound because you have learned to hide them from everyone around you."
-- **ElevenLabs via the Claude connector** (when there is no `ELEVENLABS_API_KEY` secret): generate each scene line with
-  the connector (`eleven_multilingual_v2`, voice **Brian** `nPczCjzI2devNBz1zQrb` — deep, resonant, calm), pick a take, then
-  `python3 scripts/import-voice.py <video-id> <scene-number> "<content_url>" elevenlabs:connector:brian` — it trims dead air,
-  times every word from the audio's pauses, and `generate-voice.py` keeps the clip while the scene text is unchanged.
-  Brian speaks faster than the free voices: Dark Psychology parts need ~30–33 words to land at 13–15 s. Free ElevenLabs
-  tier = no commercial license (attribution required) — tell the user before monetized posting.
-- Avoid abbreviations, emojis, symbols and numbers as digits inside `text` (write "three", except in list hooks like "3 signs").
-- Tone: calm, warm, honest. Never insult exes or a gender. No therapy/medical claims or diagnoses.
-
-## Dark Psychology & Human Behavior videos (`artwork` template) — strict rules
-- **Runtime 13–15 s**, exactly **3 scenes**, ~30–40 spoken words total (fewer is better — the narrator is calm and slow).
-- **Scene 1 = curiosity hook, spoken in under 2 s** (≤ 8 words): a surprising claim, a question, or "they" framing.
-  e.g. "Stop talking... and watch what people reveal." · "Perfect people are hard to like."
-- **Scene 2 = the principle**: name it (Spotlight effect, Zeigarnik effect…) and explain it in one plain sentence.
-- **Scene 3 = takeaway + seamless loop**: the last sentence must flow straight back into the first line when the video
-  restarts (end on "...because remember," / "...which is why" / an unfinished thought that the hook completes).
-  Exception: in 2-part pairs, Part 1 ends on the cliffhanger instead (see below).
-- Framing: awareness and self-protection, not instructions to harm. Accurate psychology — no invented statistics or
-  absolute claims ("always", "everything"). Soften with "most people", "often".
-- `voice: "eleven"` (deep calm male; falls back to free `christopher` without a key). Captions are synced 2–3 word chunks
-  automatically — leave `caption` out unless you want one fixed caption for the whole scene.
-- Each scene: `art_prompt` (a concrete, distinct scene — characters, pose, setting, light; never text in the image; the
-  editorial ink style is added automatically), `motion` (vary: `slow-push-in`, `pull-back-reveal`, `pan-left`, `pan-right`,
-  `subtle-float`), and `visual` (the hand-drawn SVG used if no art is generated).
-- High-save captions: "Save this before your next argument 🧠", "Send this to someone who overthinks", one emoji, 6–9 hashtags
-  (#psychology #darkpsychology #humanbehavior #psychologyfacts + topic tags).
-- Art: generated by OpenAI gpt-image-1 when `OPENAI_API_KEY` is set (cached by hash, never re-billed); otherwise the SVG fallback.
-
-## Split-Screen Contrast videos (`split-contrast`) — current priority format
-- "X vs Y" in the same situation (like "Overthinker vs Doer: Same Stone"): the **same trigger**, two reactions, shown at once.
-  Top = reactive/chaotic side, bottom = composed/winning side. Keep the 2-part cliffhanger structure and 13–15 s.
-- One artwork per scene = a **top/bottom diptych** (one 9:16 image, two stacked panels). The template crops each half and
-  animates it separately; `scripts/art_prompts.py` builds the exact prompt (never put label words like "THE OVERTHINKER"
-  in prompts — the image model would draw them as text). Describe both characters in `series_theme` so they stay identical.
-- Labels are 2–3 words in caps (`"THE OVERTHINKER"` / `"THE CALM MIND"`, `"THE MANIPULATOR"` / `"HIGH SELF-RESPECT"`).
-- Use `hold` (e.g. 0.4 on scene 1) to let the split image sink in when a part runs short of 13 s.
-- **Art without an OpenAI key:** generate each scene's diptych with the ElevenLabs connector (`gpt-image-2.5-sunburst`,
-  aspect 9:16, resolution 2K, quality **medium** ≈ 85 credits/image — high costs ~3×), then
-  `python3 scripts/import-art.py <video-id> <scene-number> "<content_url>" elevenlabs-gptimage`.
-  `generate-art.py` **fails loudly** in the cloud if any scene's art is missing (no silent SVG fallback) unless
-  `ALLOW_SVG_FALLBACK=1` is set.
-
-## 2-Part Cliffhanger Pairs (every Dark Psychology batch)
-Always structure Dark Psychology batches as **linked pairs** so viewers binge across the profile:
-- Two consecutive entries per topic: ids `<topic>-p1` and `<topic>-p2`, the same `series` id, the same `series_theme`
-  (recurring art motif + character framing, e.g. "two silhouetted figures — one tall in a long coat, one shorter with
-  short hair — under a single overhead spotlight, with a glowing paper calendar"), the same `audio`, and matching `visual` fallbacks.
-- **Part 1 — the trap:** hook (≤ 8 words) → name and explain the psychological trap → stop right before the counter-move.
-  The last line is unfinished on purpose ("But one sentence breaks the spell. It's..."). No seamless loop on Part 1.
-  `"episode_badge": "PART 01"`, `"cliffhanger_cta": "Part 2 is live on my profile →"`.
-- **Part 2 — the counter-move:** open by naming the counter-move immediately (viewers arrive from Part 1 — recap ≤ 4 words),
-  give the **exact** counter-move (a sentence to say or a concrete action), end on a calm payoff.
-  `"episode_badge": "PART 02"`, `"cliffhanger_cta": "Save this before you forget →"`.
-- Each part 13–15 s (aim for 14): the end card adds a 1 s tail after the last line, so keep each part to ~26–30 spoken words.
-- Use exactly those two CTA texts. **Never put a handle, "@" mention or username in a CTA, caption, scene text or anywhere
-  on screen.** Post Part 1 first and Part 2 right after (or pin it), so "Part 2 is live on my profile" is true.
-- The end card occupies the final 1.5 s (0.5 s breath + 1 s tail) with a sub-drop hit and a crimson/white pulse; the badge
-  sits top-left (160 px) for the whole video.
-
-## Templates (`template` field) — pick the one that fits the idea
-| template | looks like | scene fields | use for |
+## Creative direction (mandatory) — the 4 viral archetypes
+Every new video uses exactly one of these templates. The benchmark videos are references for **mechanics only**.
+| `template` | Benchmark model (mechanics) | What it shows | Fields |
 |---|---|---|---|
-| `metaphor` (default) | one hand-drawn metaphor per line | `visual` | emotional stories, slow realizations |
-| `split-comparison` | vertical divider: "What it looks like" vs "What it really is", two drawn icons | comparison scenes need `left` + `right` (`{caption, icon, label?}`); hook/payoff scenes can be text-only or use `visual` | myths vs truth, "it looks like X, it's actually Y" |
-| `three-signs-list` | top story bar with 3 segments, big drawn icon or metaphor + crisp micro-caption | hook + exactly 3 sign scenes with `caption` (≤ 5 words) and an `icon` **or** a `visual`; optional payoff | "3 signs you're…", "3 things that…" |
-| `unsent-note` | typing dots (…) then a soft reveal, slow breathing circle | text only (first person, like a message never sent) | letters to an ex / old friend / younger self |
-| `artwork` | editorial black-and-white illustration with 2.5D camera, embers, light sweep, bold synced pill captions | `art_prompt`, `motion`, `visual` (fallback), optional `image`/`caption` | Dark Psychology & human behavior |
-| `split-contrast` | **top vs bottom split screen**: reactive side on top (muted red tag), composed side below (white/cyan tag), glowing white divider, synced bold captions in the centre band, opposing 2.5D camera moves | video: `top_label`, `bottom_label`; each scene: `top` + `bottom` = `{prompt, motion, visual}`; optional `hold` | "X vs Y" contrasts: Overthinker vs Calm Mind, Manipulator vs High Self-Respect, Reactivity vs Strategic Silence |
-| `seamless-loop-diagram` | circular cycle diagram; last frame flows into frame 1 for endless loops | every scene needs `node` (1–2 word label); the last line must lead back into the first | cycles: overthinking, people-pleasing, avoidance |
+| `day-1-to-100` | "Overthinker vs Doer: Same Stone" — STICK TO IT, 13.5M views, 26 s | Top vs bottom split on pure `#000000`, warm overhead spotlights, centre bar with the shared challenge + live **DAY 1 → DAY 100** counter, continuous 3D-shaded stickmen: the top one works on a progressive metaphor (`stone-wheel` = rough square chipped into a rolling wheel, `staircase` = bricks laid and climbed), the bottom one draws endless flowcharts and "??" beside the untouched object | `title`, `top_label` (winning side), `bottom_label` (losing side), `metaphor` |
+| `side-by-side-stack` | "You don't need to be perfect — just be consistent" — The Mind Power, 12.3M, 15 s | Left vs right: the left stickman polishes one block, judges it, knocks it down and restarts; the right one throws imperfect blocks onto a growing tower, climbs it and plants a flag at the goal line | `title`, `left_label` (losing), `right_label` (winning) |
+| `timeline-evolution` | "Discipline is success" — Starreman, 4.4M, 10–15 s | Four stacked rows TODAY / IN A WEEK / IN A MONTH / IN A YEAR: the same stickman pushes a square that gets rounder and faster each row until it is a fast-rolling wheel; rows appear as the voice names them | `title`, optional `rows` |
+| `dark-psych-breakdown` | "Manipulation Tricks" (Darkful Mind) / "Silent Treatment" (NO SHOW.), 1.1–1.8M, 25–30 s | Top: the manipulator under crimson light (`tactic`: `silence` = back turned + "…", `pressure` = pointing + fast clock, `loom` = looming figure); bottom: the calm response. Centre bar: tactic name + step THE TACTIC → WHY IT WORKS → THE COUNTER-MOVE; a red tension line snaps when the counter-move starts | `title`, `top_label`, `bottom_label`, `tactic` |
 
-**Metaphor `visual` values:** `two-paths-diverging` (choices, outgrowing people) · `heavy-mind-tangle` (overthinking, anxiety) ·
-`overthinking-tangle-to-calm` (overthinking → peace, stopping the spiral) · `two-souls-one-line` (connection, attachment, soulmates, "they see you") ·
-`hand-heart-glow` (self-care, holding yourself gently, compassion) ·
-`rain-cloud-clearing` (healing, hope) · `broken-hourglass` (wasted time, waiting, letting go) ·
-`lone-figure-on-cliff` (loneliness, quiet strength) · `glowing-heart-shield` (boundaries, self-respect — great payoff).
-Avoid the same visual twice in one video.
+**Originality (strict):** never copy a benchmark creator's titles, exact lines, characters or signature concepts verbatim
+(e.g. "SAME STONE", "IDEAS DON'T ROLL. MOTION DOES."). Use the mechanics with our own words. Generic motifs (square wheels,
+"today vs in a year") are fine.
 
-**Icon values** (split / three-signs): `phone`, `battery-low`, `smile-mask`, `bed`, `closed-door`, `message-bubble`, `eye`,
-`cloud-rain`, `cracked-heart`, `moon`, `shield`, `two-people-apart`, `clock`.
+## Every video — strict rules
+- **Standalone, 15–26 s** including the end card. No Part 1 / Part 2, no episode badges, no cliffhanger CTAs.
+- **Deep male voiceover on every video** (`"voice": "eleven"`): ElevenLabs (default Adam `pNInz6obpgDQGcFmaJgB`, or the
+  `ELEVENLABS_VOICE_ID` secret) when `ELEVENLABS_API_KEY` is set; free edge-tts `en-US-ChristopherNeural` otherwise.
+  Inside a Claude session the ElevenLabs connector can voice lines instead (Brian `nPczCjzI2devNBz1zQrb`, deep and calm):
+  `python3 scripts/import-voice.py <id> <scene#> "<content_url>" elevenlabs:connector:brian`.
+- **3 beats synced to the counter:** hook (`day_start` 1 → `day_end` ~22, ≤ 14 words) → contrast (~23 → 95: what the
+  winner does vs what the loser does / why the tactic works + the exact counter-move) → payoff (96 → 100: a short line
+  that says the same words as the 2-line on-screen punchline). Each beat has a short on-screen `caption`.
+- **Ending:** bold 2-line `punchline` + heavy bass drop on the payoff line, then a **1.5 s blurred end card**
+  `"FOLLOW\nFOR MORE"`.
+- **Sound:** voice 100 %, `cinematic-rise.mp3` 18 % (its hard cut at 20.0 s is aligned to the payoff automatically),
+  `day100-drop` on the payoff, small work SFX (taps, scribbles, clock ticks, whooshes). Only generated / owned audio.
+- **Never** output "@yourhandle" or any handle / @-mention / username / watermark, Part 1 / Part 2 labels, or static
+  wireframe icons.
+- Dark psychology: awareness and self-protection framing, accurate psychology, no invented statistics, no diagnoses;
+  soften absolutes ("often", "most people").
 
-## JSON rules (`scripts.json`)
+## scripts.json schema (viral archetypes)
 ```json
 {
-  "id": "topic-words-01",            // lowercase, hyphens, unique, ends with a number
-  "title": "Short human title",
-  "template": "three-signs-list",    // metaphor | split-comparison | three-signs-list | unsent-note | seamless-loop-diagram | artwork | split-contrast
-  "audio": "ambient1.mp3",            // ambient1–5 or default-ambient.mp3 (rotate them)
-  "voice": "ava",                     // ava (default) | emma | christopher | andrew | eleven | none
-  "series": "future-faking",          // optional: links Part 1 / Part 2
-  "series_theme": "recurring motif…", // optional: shared art motif + characters for the series
-  "episode_badge": "PART 01",         // optional: top-left glass pill
-  "cliffhanger_cta": "Part 2 is live on my profile →", // optional: final 1.5 s end card + sub-drop
+  "id": "discipline-vs-motivation-20261202",
+  "title": "SAME STAIRCASE",
+  "template": "day-1-to-100",
+  "top_label": "DISCIPLINE", "bottom_label": "MOTIVATION", "metaphor": "staircase",
+  "audio": "cinematic-rise.mp3", "voice": "eleven",
+  "punchline": ["MOTIVATION DOESN'T CLIMB.", "DISCIPLINE DOES."],
+  "end_card": "FOLLOW\nFOR MORE",
   "scenes": [
-    { "text": "3 signs you're emotionally tired..." },
-    { "text": "Small things... feel heavy.", "icon": "battery-low", "caption": "Small tasks feel huge" },
-    { "text": "And sleep... doesn't fix it.", "icon": "bed", "caption": "Rest doesn't restore you", "key": true }
+    { "text": "Same staircase. One hundred days. One waits to feel ready.", "caption": "Same stairs. 100 days.", "day_start": 1, "day_end": 22 },
+    { "text": "Motivation shows up when the mood is right... discipline lays one brick every single day.", "caption": "Moods quit. Bricks don't.", "day_start": 23, "day_end": 95 },
+    { "text": "Motivation doesn't climb. Discipline does.", "caption": "MOTIVATION DOESN'T CLIMB. DISCIPLINE DOES.", "day_start": 96, "day_end": 100, "hold": 0.8 }
   ],
-  "caption": "Share-triggering caption + 1 emoji",
-  "hashtags": ["#healing", "#emotionalexhaustion", "#pov", "#fyp"]
+  "caption": "Which one is carrying you right now? 🧱",
+  "hashtags": ["#mindset", "#discipline", "#stickman", "#shorts"],
+  "youtube_title": "Discipline vs Motivation: Day 1 to Day 100"
 }
 ```
-`emphasis: ["word"]` (optional) shows a word in italics — copy the word exactly as written in `text`, including punctuation.
-Audio moods: ambient1 melancholic · ambient2 open/suspended · ambient3 heavy · ambient4 hopeful · ambient5 night.
+side-by-side-stack uses `left_label` / `right_label`; timeline-evolution optional `rows`; dark-psych-breakdown `tactic`.
 
-## How timing works (don't fight it)
-- Each scene lasts **exactly its voiceover length + 0.5 s breath** (`unsent-note` adds a 0.6 s typing lead-in).
-  The `duration` field is ignored when a voiceover exists.
-- Words appear exactly when spoken (edge-tts word timings in `public/voiceovers/manifest.json`).
-- Strokes draw with a spring (damping 14, stiffness 120) scaled to the scene length; every scene springs in,
-  breathes slightly, has a soft white glow and a slow 1.0 → 1.06 camera push (no push/breathing on loops).
+## Daily automation
+- `.github/workflows/daily-forever-render.yml` (daily 13:37 UTC + manual run): synthesize audio → 
+  `scripts/auto-generate-daily.py` (rotates the 4 archetypes, picks the next unused topic from `config/viral-topics.json`,
+  logs it in `history/used-topics.json`, writes a one-video `scripts.json`) → voice → render → artifact
+  (`daily-video-N`, for TikTok / Reels) → `scripts/upload-youtube.py` → commits only the history file.
+- **Topic pool:** when fewer than ~8 topics remain unused, or when asked, write new topics in the same format —
+  original lines, accurate, varied labels; keep each video 15–26 s (check with `python3 scripts/generate-voice.py`).
+- **YouTube upload:** secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` (OAuth refresh token
+  for the upload-only scope `youtube.upload`), passed only to the upload step. Privacy = repo variable `YOUTUBE_PRIVACY`
+  (default **private** → review in YouTube Studio). Skips cleanly when the secrets are missing.
+- **Batch renders** (like the starter batch): edit `scripts.json` → `.github/workflows/render-videos.yml` renders all.
 
-## 4-layer sound (automatic — never add copyrighted audio)
-| layer | what | volume | when |
-|---|---|---|---|
-| 1 | voiceover: Ava (`-10%`, `-2Hz`) or ElevenLabs Adam / free Christopher for `"eleven"` | 100 % | every line |
-| 2 | ambient bed (`audio`, default `default-ambient.mp3`) | 16 %, ducks to ~10 % under the voice, 1 s fades | whole video |
-| 3 | `air-whoosh` / `soft-pop` | 35 % | whoosh on every scene cut; pop when split captions, sign captions, unsent lines or loop nodes appear |
-| 4 | `deep-hit` (final payoff line; `sub-drop` on artwork videos) / `chime` (`"key": true` line if it isn't the last) | 45 % | realization moments |
-All SFX + the default ambient are synthesized by `scripts/generate-audio-assets.py` (also run in GitHub Actions).
-To use a custom track, drop an `.mp3` the user owns into `public/audio/` and set `"audio"`.
+## When asked for new videos / topics
+1. Write them in the schema above (or add topics to `config/viral-topics.json` for the daily rotation).
+2. `python3 scripts/generate-voice.py` (runtime check: 15–26 s incl. end card), `npx tsc --noEmit`, then stills:
+   `node scripts/render-stills.mjs <id> 1.5 8 <payoff+0.7> <end-0.5>` and look at them.
+3. Commit (with `public/voiceovers/`) on a branch, push, open a PR — only once the repo is private.
 
-## Brand
-- Background `#0D0D0F`, ink `#F4F4F0`, serif Cormorant Garamond, sans Inter (bundled in `public/fonts`).
-- Polish on every video: thin top progress bar (not on loops), slow ambient dust, film grain, vignette, line boil.
-- **No watermark and no handle on videos.** There is no bottom watermark component — never add one, and never add a
-  username or @-mention to scripts, CTAs, captions or components.
-- Paid keys (optional) live only in GitHub Secrets: `OPENAI_API_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `POLLINATIONS_TOKEN`. Never write keys into files.
-- Only use the generated/bundled audio (`public/audio`, `public/sfx`), or audio the user confirms they own. No copyrighted songs.
+## Technical notes
+- Timing: each beat = voiceover length + 0.5 s breath (+ `hold`); the counter follows `day_start`/`day_end` while each
+  line is spoken and ticks to 100 at the start of the payoff line; total = beats + 1.5 s end card.
+- Keys live only in GitHub Secrets (`ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `OPENAI_API_KEY`, `YOUTUBE_*`). Never
+  write, print or log keys; `.gitignore` blocks `.env`, `client_secret*.json`, `token*.json`, `*.key`.
+- Fonts bundled in `public/fonts` (Inter, Cormorant Garamond). All SFX / music are synthesized by
+  `scripts/generate-audio-assets.py`.
+- Free ElevenLabs tier = no commercial license (attribution required) — tell the user before monetized posting.
+
+## Legacy (retired — never use for new or daily videos)
+`metaphor`, `split-comparison`, `three-signs-list`, `unsent-note`, `seamless-loop-diagram`, `artwork`, `split-contrast`
+and the Part 1 / Part 2 cliffhanger system (`episode_badge`, `cliffhanger_cta`) remain in the code only so the archived
+examples in `examples/` still render. Static wireframe icons are banned.

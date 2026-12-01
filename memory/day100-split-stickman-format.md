@@ -1,7 +1,8 @@
 # Day 1 → Day 100 Split-Screen Stickman Contrast ("Overthinker vs Doer") — study notes
 
-**Status: STUDIED ONLY — not built.** The user said "study only and add to memory" (2026-12-01). Build only when the
-user clearly says create / make it / start.
+**Status: BUILT (2026-12-01)** as the `day-1-to-100` template (plus `side-by-side-stack`, `timeline-evolution`,
+`dark-psych-breakdown`) with a deep male voiceover on every video — see CLAUDE.md "Creative direction". Starter batch of 5
+rendered; daily rotation in `scripts/auto-generate-daily.py`.
 
 **Sources:** two specs the user pasted (written by another AI) describing STICK TO IT's YouTube Shorts
 "Overthinker vs Doer: Same Stone" (verified: 13.5M views, 25 s, 2160×3840, 60 fps) and its follow-up "Same Tunnel"

@@ -84,7 +84,7 @@ async def main():
     eleven_voice = os.environ.get("ELEVENLABS_VOICE_ID") or ELEVEN_DEFAULT
     data = json.load(open(os.path.join(ROOT, "scripts.json"), encoding="utf-8"))
     old = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}
-    sfx = {k: os.path.exists(os.path.join(ROOT, "public", "sfx", f"{k}.mp3")) for k in ("soft-pop", "air-whoosh", "whoosh", "deep-hit", "sub-drop", "chime")}
+    sfx = {k: os.path.exists(os.path.join(ROOT, "public", "sfx", f"{k}.mp3")) for k in ("soft-pop", "air-whoosh", "whoosh", "deep-hit", "sub-drop", "chime", "day100-drop", "tap", "scribble", "tick")}
     manifest = {"_meta": {"breath": BREATH, "lead": LEAD, "chime": sfx["chime"], "sfx": sfx, "ctaTail": CTA_TAIL}}
     for v in data["videos"]:
         key = args.voice or v.get("voice", "ava")
@@ -119,7 +119,10 @@ async def main():
         holds = sum(float(sc.get("hold", 0)) for sc in v["scenes"])
         total = round(sum(lead + s["duration"] + BREATH for s in scenes) + holds + (CTA_TAIL if v.get("cliffhanger_cta") else 0), 2)
         manifest[v["id"]] = {"total": total, "scenes": scenes}
-        flag = "" if TARGET[0] <= total <= TARGET[1] else f"  ⚠ outside {TARGET[0]:.0f}–{TARGET[1]:.0f}s target"
+        viral = v.get("template") in ("day-1-to-100", "side-by-side-stack", "timeline-evolution", "dark-psych-breakdown")
+        if viral: total = round(total + 1.5, 2)                     # + blurred end card
+        lo, hi = (15.0, 26.0) if viral else TARGET
+        flag = "" if lo <= total <= hi else f"  ⚠ outside {lo:.0f}–{hi:.0f}s target"
         print(f"→ {v['id']}: {total}s total{flag}")
     keep = {s["file"].split("/")[-1] for k, m in manifest.items() if not k.startswith("_") for s in m["scenes"] if s}
     # paid ElevenLabs clips are never deleted: they move to the manifest's _archive so they can be reused later

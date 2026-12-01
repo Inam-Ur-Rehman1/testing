@@ -11,67 +11,398 @@
    "whoosh": true,
    "deep-hit": true,
    "sub-drop": true,
-   "chime": true
+   "chime": true,
+   "day100-drop": true,
+   "tap": true,
+   "scribble": true,
+   "tick": true
   },
   "ctaTail": 1.0
  },
- "same-message-p1": {
-  "total": 13.28,
+ "starter-01-same-block": {
+  "total": 22.6,
   "scenes": [
    {
-    "file": "voiceovers/same-message-p1-s1.mp3",
-    "duration": 2.31,
-    "words": [
-     0.0,
-     0.258,
-     1.02,
-     1.187,
-     1.41,
-     1.911
-    ],
-    "text": "Same message. Two very different minds.",
-    "hash": "07d0123363b4",
-    "provider": "elevenlabs:connector:brian"
-   },
-   {
-    "file": "voiceovers/same-message-p1-s2.mp3",
-    "duration": 4.79,
+    "file": "voiceovers/starter-01-same-block-s1.mp3",
+    "duration": 7.184,
     "words": [
      0.04,
-     0.25,
-     1.02,
-     1.51,
-     1.86,
-     2.58,
-     2.776,
-     3.168,
-     3.364,
-     3.821,
-     4.082,
-     4.409
+     0.496,
+     2.125,
+     2.399,
+     2.803,
+     4.274,
+     4.651,
+     4.873,
+     5.498,
+     5.641,
+     6.019,
+     6.175,
+     6.292
     ],
-    "text": "The overthinker replays every word... and drafts ten replies they never send.",
-    "hash": "3f3c9594536b",
-    "provider": "elevenlabs:connector:brian"
+    "hash": "5151b8dbd91c",
+    "text": "Same obstacle. One hundred days. Watch what separates the doer from the overthinker.",
+    "provider": "edge:christopher"
    },
    {
-    "file": "voiceovers/same-message-p1-s3.mp3",
-    "duration": 3.28,
+    "file": "voiceovers/starter-01-same-block-s2.mp3",
+    "duration": 9.613,
     "words": [
      0.04,
-     0.258,
-     0.548,
-     0.838,
-     1.128,
-     1.346,
-     1.781,
-     2.144,
-     2.652,
-     2.87
+     0.222,
+     0.873,
+     1.251,
+     1.55,
+     1.915,
+     2.019,
+     2.449,
+     2.761,
+     2.892,
+     3.673,
+     3.829,
+     3.959,
+     4.259,
+     4.571,
+     4.728,
+     5.444,
+     5.756,
+     6.069,
+     6.355,
+     6.759,
+     6.837,
+     6.902,
+     7.644,
+     7.761,
+     7.996,
+     8.491,
+     8.816,
+     8.92
     ],
-    "text": "The calm mind does one simple thing instead. And it's...",
-    "hash": "eb6008dc9443",
-    "provider": "elevenlabs:connector:brian"
+    "hash": "06c9b549bc4f",
+    "text": "The overthinker spends months drawing the perfect plan on paper... while the doer shows up ugly, chips away one corner at a time, and lets momentum shape the stone.",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/starter-01-same-block-s3.mp3",
+    "duration": 3.5,
+    "words": [
+     0.04,
+     0.496,
+     0.756,
+     1.108,
+     2.568,
+     2.946
+    ],
+    "hash": "ab233e8666e7",
+    "text": "Plans don't shape stone. Reps do.",
+    "provider": "edge:christopher"
+   }
+  ]
+ },
+ "starter-02-perfectionism-vs-consistency": {
+  "total": 17.5,
+  "scenes": [
+   {
+    "file": "voiceovers/starter-02-perfectionism-vs-consistency-s1.mp3",
+    "duration": 4.232,
+    "words": [
+     0.04,
+     0.196,
+     0.405,
+     0.587,
+     0.665,
+     0.795,
+     2.386,
+     2.581,
+     2.842,
+     3.05,
+     3.115,
+     3.258
+    ],
+    "hash": "506316b68640",
+    "text": "You don't need to be perfect. You just need to be consistent.",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/starter-02-perfectionism-vs-consistency-s2.mp3",
+    "duration": 8.49,
+    "words": [
+     0.04,
+     0.912,
+     1.238,
+     1.59,
+     1.863,
+     2.228,
+     2.371,
+     2.931,
+     3.1,
+     3.465,
+     4.285,
+     4.506,
+     5.222,
+     5.652,
+     6.355,
+     6.967,
+     7.267,
+     7.553,
+     7.931
+    ],
+    "hash": "5cf49b2debec",
+    "text": "Perfectionism waits until every piece is spotless and barely moves... while consistency stacks messy, imperfect reps every single day.",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/starter-02-perfectionism-vs-consistency-s3.mp3",
+    "duration": 2.482,
+    "words": [
+     0.04,
+     0.704,
+     0.991,
+     1.29,
+     1.681,
+     1.785,
+     1.902
+    ],
+    "hash": "18fa64e78e41",
+    "text": "Imperfect reps still stack to the top.",
+    "provider": "edge:christopher"
+   }
+  ]
+ },
+ "starter-03-compound-discipline": {
+  "total": 17.43,
+  "scenes": [
+   {
+    "file": "voiceovers/starter-03-compound-discipline-s1.mp3",
+    "duration": 3.161,
+    "words": [
+     0.04,
+     0.326,
+     0.613,
+     1.004,
+     1.368,
+     1.733,
+     1.85,
+     1.98,
+     2.384,
+     2.449
+    ],
+    "hash": "bf69b8ffbb05",
+    "text": "Day one feels heavy because you are pushing a square.",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/starter-03-compound-discipline-s2.mp3",
+    "duration": 9.456,
+    "words": [
+     0.04,
+     0.209,
+     0.287,
+     0.951,
+     1.082,
+     1.524,
+     3.011,
+     3.18,
+     3.232,
+     3.896,
+     4.026,
+     4.469,
+     4.612,
+     5.98,
+     6.162,
+     6.201,
+     6.8,
+     6.93,
+     7.204,
+     7.373,
+     7.646,
+     7.724,
+     8.076,
+     8.232,
+     8.623,
+     8.753
+    ],
+    "hash": "3fc587ea80a3",
+    "text": "In a week, the edges soften. In a month, it starts to roll. In a year, the weight that used to stop you carries you forward.",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/starter-03-compound-discipline-s3.mp3",
+    "duration": 2.508,
+    "words": [
+     0.04,
+     0.834,
+     1.251,
+     1.59,
+     1.811
+    ],
+    "hash": "e34254a79706",
+    "text": "Consistency turns effort into speed.",
+    "provider": "edge:christopher"
+   }
+  ]
+ },
+ "starter-04-silent-treatment": {
+  "total": 21.71,
+  "scenes": [
+   {
+    "file": "voiceovers/starter-04-silent-treatment-s1.mp3",
+    "duration": 4.467,
+    "words": [
+     0.04,
+     0.3,
+     0.704,
+     1.251,
+     1.368,
+     1.537,
+     2.488,
+     2.592,
+     2.892,
+     3.243,
+     3.399,
+     3.66
+    ],
+    "hash": "0d0a05f21471",
+    "text": "When someone punishes you with silence, it isn't because they need space.",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/starter-04-silent-treatment-s2.mp3",
+    "duration": 10.867,
+    "words": [
+     0.04,
+     0.248,
+     0.326,
+     0.795,
+     1.212,
+     1.668,
+     1.746,
+     1.993,
+     2.123,
+     2.813,
+     3.517,
+     4.155,
+     4.285,
+     4.701,
+     5.04,
+     5.157,
+     5.509,
+     6.839,
+     7.112,
+     7.438,
+     7.542,
+     8.597,
+     8.714,
+     9.183,
+     9.313,
+     9.795,
+     9.925,
+     10.094,
+     10.276
+    ],
+    "hash": "9f3f92b0bfb6",
+    "text": "It's a control tactic designed to make you chase, apologize first, and accept blame you never earned. Don't chase the quiet—match it calmly and focus on your own lane.",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/starter-04-silent-treatment-s3.mp3",
+    "duration": 4.075,
+    "words": [
+     0.04,
+     0.17,
+     0.535,
+     0.665,
+     1.03,
+     1.42,
+     1.59,
+     1.655,
+     2.475,
+     2.657,
+     3.087
+    ],
+    "hash": "8756a64cf9be",
+    "text": "The moment you stop begging for a reply, their leverage disappears.",
+    "provider": "edge:christopher"
+   }
+  ]
+ },
+ "starter-05-false-urgency": {
+  "total": 18.99,
+  "scenes": [
+   {
+    "file": "voiceovers/starter-05-false-urgency-s1.mp3",
+    "duration": 3.082,
+    "words": [
+     0.04,
+     0.379,
+     0.6,
+     0.808,
+     1.186,
+     1.303,
+     1.798,
+     1.928,
+     2.332,
+     2.553
+    ],
+    "hash": "861a939360f4",
+    "text": "Watch out for anyone who demands an answer right now.",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/starter-05-false-urgency-s2.mp3",
+    "duration": 10.893,
+    "words": [
+     0.04,
+     0.47,
+     0.977,
+     1.394,
+     1.694,
+     2.162,
+     2.605,
+     2.748,
+     2.918,
+     3.191,
+     3.556,
+     3.725,
+     3.829,
+     4.311,
+     4.675,
+     4.793,
+     6.279,
+     6.748,
+     6.865,
+     7.164,
+     7.477,
+     7.62,
+     7.907,
+     8.74,
+     8.896,
+     9.131,
+     9.443,
+     9.586,
+     9.704,
+     9.873,
+     9.99,
+     10.172
+    ],
+    "hash": "97e9d016878f",
+    "text": "False urgency shuts down logical thinking so you say yes out of pressure instead of clarity. Slow the room down with one sentence: I'll think about it and let you know tomorrow.",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/starter-05-false-urgency-s3.mp3",
+    "duration": 2.717,
+    "words": [
+     0.04,
+     0.418,
+     0.912,
+     1.29,
+     1.668,
+     1.811
+    ],
+    "hash": "6be928a4a7bd",
+    "text": "Real respect never rushes your boundaries.",
+    "provider": "edge:christopher"
    }
   ]
  },
@@ -134,6 +465,66 @@
      ],
      "text": "But one simple sentence breaks the spell. And it's...",
      "hash": "db7bbdeec037",
+     "provider": "elevenlabs:connector:brian"
+    }
+   ]
+  },
+  "same-message-p1": {
+   "total": 13.28,
+   "scenes": [
+    {
+     "file": "voiceovers/same-message-p1-s1.mp3",
+     "duration": 2.31,
+     "words": [
+      0.0,
+      0.258,
+      1.02,
+      1.187,
+      1.41,
+      1.911
+     ],
+     "text": "Same message. Two very different minds.",
+     "hash": "07d0123363b4",
+     "provider": "elevenlabs:connector:brian"
+    },
+    {
+     "file": "voiceovers/same-message-p1-s2.mp3",
+     "duration": 4.79,
+     "words": [
+      0.04,
+      0.25,
+      1.02,
+      1.51,
+      1.86,
+      2.58,
+      2.776,
+      3.168,
+      3.364,
+      3.821,
+      4.082,
+      4.409
+     ],
+     "text": "The overthinker replays every word... and drafts ten replies they never send.",
+     "hash": "3f3c9594536b",
+     "provider": "elevenlabs:connector:brian"
+    },
+    {
+     "file": "voiceovers/same-message-p1-s3.mp3",
+     "duration": 3.28,
+     "words": [
+      0.04,
+      0.258,
+      0.548,
+      0.838,
+      1.128,
+      1.346,
+      1.781,
+      2.144,
+      2.652,
+      2.87
+     ],
+     "text": "The calm mind does one simple thing instead. And it's...",
+     "hash": "eb6008dc9443",
      "provider": "elevenlabs:connector:brian"
     }
    ]

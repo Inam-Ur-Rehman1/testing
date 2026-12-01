@@ -33,7 +33,10 @@ export const sceneFrames = (video: VideoSpec): number[] =>
     return Math.round((leadFor(video) + v.duration + BREATH + tail + hold) * FPS);
   });
 
-export const videoFrames = (video: VideoSpec) => sceneFrames(video).reduce((a, b) => a + b, 0);
+export const END_CARD_FRAMES = 45; // 1.5 s blurred "FOLLOW / FOR MORE" end card on the viral archetypes
+const VIRAL = ["day-1-to-100", "side-by-side-stack", "timeline-evolution", "dark-psych-breakdown"];
+export const isViral = (video: VideoSpec) => VIRAL.includes(video.template ?? "");
+export const videoFrames = (video: VideoSpec) => sceneFrames(video).reduce((a, b) => a + b, 0) + (isViral(video) ? END_CARD_FRAMES : 0);
 
 // Frame (inside the scene) at which each on-screen word is spoken
 export const wordStarts = (video: VideoSpec, i: number, dur: number): number[] => {

@@ -1,0 +1,804 @@
+{
+  "note": "Topic pool for scripts/auto-generate-daily.py. Original lines only — never copy other creators' titles or punchlines. Add more topics any time (ask Claude: 'add 20 new topics').",
+  "archetype_order": [
+    "day-1-to-100",
+    "side-by-side-stack",
+    "timeline-evolution",
+    "dark-psych-breakdown"
+  ],
+  "topics": [
+    {
+      "key": "discipline-vs-motivation",
+      "archetype": "day-1-to-100",
+      "title": "SAME STAIRCASE",
+      "beats": [
+        [
+          "Same staircase. One hundred days. One waits to feel ready.",
+          "Same stairs. 100 days."
+        ],
+        [
+          "Motivation shows up when the mood is right, then disappears for weeks... discipline lays one brick every single day, tired or not.",
+          "Moods quit. Bricks don't."
+        ],
+        [
+          "Motivation doesn't climb. Discipline does.",
+          "MOTIVATION DOESN'T CLIMB. DISCIPLINE DOES."
+        ]
+      ],
+      "punchline": [
+        "MOTIVATION DOESN'T CLIMB.",
+        "DISCIPLINE DOES."
+      ],
+      "caption": "Which one is carrying you right now? 🧱",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ],
+      "top_label": "DISCIPLINE",
+      "bottom_label": "MOTIVATION",
+      "metaphor": "staircase"
+    },
+    {
+      "key": "builder-vs-critic",
+      "archetype": "day-1-to-100",
+      "title": "SAME BLOCK",
+      "beats": [
+        [
+          "One hundred days. One builds. One only judges.",
+          "Builder vs Critic."
+        ],
+        [
+          "The critic studies every flaw in the stone and explains why it will never work... the builder keeps chipping, flaws and all, until it moves.",
+          "Judging moves nothing."
+        ],
+        [
+          "Critics don't carve. Builders do.",
+          "CRITICS DON'T CARVE. BUILDERS DO."
+        ]
+      ],
+      "punchline": [
+        "CRITICS DON'T CARVE.",
+        "BUILDERS DO."
+      ],
+      "caption": "Be the one with dust on your hands. 🪨",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ],
+      "top_label": "BUILDER",
+      "bottom_label": "CRITIC",
+      "metaphor": "stone-wheel"
+    },
+    {
+      "key": "action-vs-perfect-plan",
+      "archetype": "day-1-to-100",
+      "title": "SAME STAIRCASE",
+      "beats": [
+        [
+          "Same goal. One hundred days. One keeps redrawing the plan.",
+          "Same goal. 100 days."
+        ],
+        [
+          "The perfect plan gets erased and redrawn every morning... action lays a crooked brick, then another, and quietly rises above the noise.",
+          "Crooked bricks still rise."
+        ],
+        [
+          "Perfect plans don't climb. Imperfect steps do.",
+          "PERFECT PLANS DON'T CLIMB. IMPERFECT STEPS DO."
+        ]
+      ],
+      "punchline": [
+        "PERFECT PLANS DON'T CLIMB.",
+        "IMPERFECT STEPS DO."
+      ],
+      "caption": "Send this to the friend still perfecting the plan. 📐",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ],
+      "top_label": "ACTION",
+      "bottom_label": "PERFECT PLAN",
+      "metaphor": "staircase"
+    },
+    {
+      "key": "patience-vs-shortcuts",
+      "archetype": "day-1-to-100",
+      "title": "SAME BLOCK",
+      "beats": [
+        [
+          "Same rough start. One hundred days. One looks for a shortcut.",
+          "Same start. 100 days."
+        ],
+        [
+          "Shortcuts keep searching for a faster tool, a better trick, a secret method... patience just keeps showing up and lets the reps add up.",
+          "The reps are the secret."
+        ],
+        [
+          "Shortcuts shape nothing. Patience does.",
+          "SHORTCUTS SHAPE NOTHING. PATIENCE DOES."
+        ]
+      ],
+      "punchline": [
+        "SHORTCUTS SHAPE NOTHING.",
+        "PATIENCE DOES."
+      ],
+      "caption": "There is no hack for showing up. ⏳",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ],
+      "top_label": "PATIENCE",
+      "bottom_label": "SHORTCUTS",
+      "metaphor": "stone-wheel"
+    },
+    {
+      "key": "focus-vs-distraction",
+      "archetype": "day-1-to-100",
+      "title": "SAME STAIRCASE",
+      "beats": [
+        [
+          "Same hundred days. One keeps checking the phone.",
+          "Focus vs Distraction."
+        ],
+        [
+          "Distraction plans to start after one more scroll, one more video, one more break... focus stacks one quiet hour on top of another.",
+          "One quiet hour at a time."
+        ],
+        [
+          "Scrolling doesn't build. Focus does.",
+          "SCROLLING DOESN'T BUILD. FOCUS DOES."
+        ]
+      ],
+      "punchline": [
+        "SCROLLING DOESN'T BUILD.",
+        "FOCUS DOES."
+      ],
+      "caption": "Put the phone down after this one. 📵",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ],
+      "top_label": "FOCUS",
+      "bottom_label": "DISTRACTION",
+      "metaphor": "staircase"
+    },
+    {
+      "key": "doer-vs-dreamer",
+      "archetype": "day-1-to-100",
+      "title": "SAME BLOCK",
+      "beats": [
+        [
+          "Same block. Same hundred days. Very different endings.",
+          "Same block. 100 days."
+        ],
+        [
+          "The dreamer sketches what the finished wheel will look like... the doer picks up the hammer before feeling ready and lets every strike count.",
+          "Every strike counts."
+        ],
+        [
+          "Dreams don't turn wheels. Work does.",
+          "DREAMS DON'T TURN WHEELS. WORK DOES."
+        ]
+      ],
+      "punchline": [
+        "DREAMS DON'T TURN WHEELS.",
+        "WORK DOES."
+      ],
+      "caption": "Dream it. Then pick up the hammer. 🔨",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ],
+      "top_label": "DOER",
+      "bottom_label": "DREAMER",
+      "metaphor": "stone-wheel"
+    },
+    {
+      "key": "motivation-vs-systems",
+      "archetype": "side-by-side-stack",
+      "title": "PROGRESS",
+      "beats": [
+        [
+          "Motivation is a spark. Systems are the fire.",
+          "Motivation vs Systems."
+        ],
+        [
+          "Motivation builds fast on good days, then knocks it all down when the feeling fades... systems stack the same small block every day, on autopilot.",
+          "Small blocks on autopilot."
+        ],
+        [
+          "Moods fade. Systems stack.",
+          "MOODS FADE. SYSTEMS STACK."
+        ]
+      ],
+      "punchline": [
+        "MOODS FADE.",
+        "SYSTEMS STACK."
+      ],
+      "caption": "Build the system, not the mood. ⚙️",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ],
+      "left_label": "MOTIVATION",
+      "right_label": "SYSTEMS"
+    },
+    {
+      "key": "comparison-vs-focus",
+      "archetype": "side-by-side-stack",
+      "title": "GROWTH",
+      "beats": [
+        [
+          "Watching someone else's tower won't build yours.",
+          "Comparison vs Focus."
+        ],
+        [
+          "Comparison keeps measuring, doubting and starting over to copy someone else... focus ignores the noise and stacks its own imperfect blocks.",
+          "Ignore the noise. Stack."
+        ],
+        [
+          "Eyes on your own blocks.",
+          "EYES ON YOUR OWN BLOCKS."
+        ]
+      ],
+      "punchline": [
+        "EYES ON YOUR",
+        "OWN BLOCKS."
+      ],
+      "caption": "Your timeline is not their timeline. 👀",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ],
+      "left_label": "COMPARISON",
+      "right_label": "FOCUS"
+    },
+    {
+      "key": "overthinking-vs-starting",
+      "archetype": "side-by-side-stack",
+      "title": "CONFIDENCE",
+      "beats": [
+        [
+          "Confidence is not found. It is stacked.",
+          "Overthinking vs Starting."
+        ],
+        [
+          "Overthinking polishes one decision for weeks and still doesn't trust it... starting makes a messy move, learns, and stacks the next one higher.",
+          "Messy moves teach."
+        ],
+        [
+          "Confidence is built, not found.",
+          "CONFIDENCE IS BUILT. NOT FOUND."
+        ]
+      ],
+      "punchline": [
+        "CONFIDENCE IS BUILT.",
+        "NOT FOUND."
+      ],
+      "caption": "For everyone waiting to feel confident first. 🧱",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ],
+      "left_label": "OVERTHINKING",
+      "right_label": "STARTING"
+    },
+    {
+      "key": "fear-vs-daily-reps",
+      "archetype": "side-by-side-stack",
+      "title": "SKILL",
+      "beats": [
+        [
+          "The fear of failing keeps you at the bottom.",
+          "Fear vs Daily Reps."
+        ],
+        [
+          "Fear of failing tears down every attempt before anyone can see it... daily reps accept the ugly first tries and keep stacking.",
+          "Ugly first tries count."
+        ],
+        [
+          "Ugly reps still count.",
+          "UGLY REPS STILL COUNT."
+        ]
+      ],
+      "punchline": [
+        "UGLY REPS",
+        "STILL COUNT."
+      ],
+      "caption": "Your first attempts are supposed to be ugly. 💪",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ],
+      "left_label": "FEAR OF FAILING",
+      "right_label": "DAILY REPS"
+    },
+    {
+      "key": "waiting-vs-starting",
+      "archetype": "side-by-side-stack",
+      "title": "THE DREAM",
+      "beats": [
+        [
+          "Waiting for the right time is a quiet way of quitting.",
+          "Waiting vs Starting."
+        ],
+        [
+          "Waiting keeps polishing the first block until conditions feel perfect... starting stacks rough blocks today, and tomorrow, and the day after.",
+          "Rough blocks, every day."
+        ],
+        [
+          "Started beats ready.",
+          "STARTED BEATS READY."
+        ]
+      ],
+      "punchline": [
+        "STARTED",
+        "BEATS READY."
+      ],
+      "caption": "The right time is the time you start. ⏱️",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ],
+      "left_label": "WAITING",
+      "right_label": "STARTING"
+    },
+    {
+      "key": "approval-vs-self-respect",
+      "archetype": "side-by-side-stack",
+      "title": "PEACE",
+      "beats": [
+        [
+          "You can't build peace on everyone else's approval.",
+          "Approval vs Self-Respect."
+        ],
+        [
+          "People-pleasing rebuilds its tower every time someone frowns at it... self-respect stacks its own values and keeps them standing.",
+          "Your values stay standing."
+        ],
+        [
+          "Your values. Your tower.",
+          "YOUR VALUES. YOUR TOWER."
+        ]
+      ],
+      "punchline": [
+        "YOUR VALUES.",
+        "YOUR TOWER."
+      ],
+      "caption": "Stop rebuilding for people who never stay. 🤍",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ],
+      "left_label": "PEOPLE-PLEASING",
+      "right_label": "SELF-RESPECT"
+    },
+    {
+      "key": "ten-pages-a-day",
+      "archetype": "timeline-evolution",
+      "title": "TEN PAGES A DAY",
+      "beats": [
+        [
+          "Ten pages a day feels like pushing a square.",
+          "Day 1 feels heavy."
+        ],
+        [
+          "In a week, the habit gets lighter. In a month, the books start to stack up. In a year, the way you think has completely changed.",
+          "Weeks lighten it. Years change you."
+        ],
+        [
+          "Small pages become a new mind.",
+          "SMALL PAGES BECOME A NEW MIND."
+        ]
+      ],
+      "punchline": [
+        "SMALL PAGES BECOME",
+        "A NEW MIND."
+      ],
+      "caption": "Ten pages. Every day. Watch what happens. 📚",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ]
+    },
+    {
+      "key": "daily-training",
+      "archetype": "timeline-evolution",
+      "title": "DAILY TRAINING",
+      "beats": [
+        [
+          "Your first workout feels like pushing a square.",
+          "The first one is the hardest."
+        ],
+        [
+          "In a week, you recover faster. In a month, the weight moves easier. In a year, strength is just who you are.",
+          "It gets lighter every week."
+        ],
+        [
+          "Sore today. Strong next year.",
+          "SORE TODAY. STRONG NEXT YEAR."
+        ]
+      ],
+      "punchline": [
+        "SORE TODAY.",
+        "STRONG NEXT YEAR."
+      ],
+      "caption": "Show up sore. Leave stronger. 🏋️",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ]
+    },
+    {
+      "key": "saving-a-little",
+      "archetype": "timeline-evolution",
+      "title": "SAVING A LITTLE",
+      "beats": [
+        [
+          "Saving a little feels pointless on day one.",
+          "Day 1 feels pointless."
+        ],
+        [
+          "In a week, it becomes a habit. In a month, you stop missing it. In a year, that small amount quietly buys you options.",
+          "Small habits buy options."
+        ],
+        [
+          "Small amounts become freedom.",
+          "SMALL AMOUNTS BECOME FREEDOM."
+        ]
+      ],
+      "punchline": [
+        "SMALL AMOUNTS",
+        "BECOME FREEDOM."
+      ],
+      "caption": "Start with the amount you won't miss. 💰",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ]
+    },
+    {
+      "key": "staying-calm",
+      "archetype": "timeline-evolution",
+      "title": "STAYING CALM",
+      "beats": [
+        [
+          "Staying calm feels impossible the first time.",
+          "Day 1 feels impossible."
+        ],
+        [
+          "In a week, you pause before reacting. In a month, insults stop landing. In a year, calm is your default setting.",
+          "Pause. Breathe. Repeat."
+        ],
+        [
+          "Calm is a skill. Reps build it.",
+          "CALM IS A SKILL. REPS BUILD IT."
+        ]
+      ],
+      "punchline": [
+        "CALM IS A SKILL.",
+        "REPS BUILD IT."
+      ],
+      "caption": "Send this to someone working on their temper. 🧘",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation",
+        "#emotionalintelligence"
+      ]
+    },
+    {
+      "key": "daily-practice",
+      "archetype": "timeline-evolution",
+      "title": "DAILY PRACTICE",
+      "beats": [
+        [
+          "Every new skill starts as a heavy square.",
+          "Every skill starts heavy."
+        ],
+        [
+          "In a week, the basics stick. In a month, you stop thinking about every move. In a year, what was hard looks effortless.",
+          "Hard becomes effortless."
+        ],
+        [
+          "Practice turns hard into easy.",
+          "PRACTICE TURNS HARD INTO EASY."
+        ]
+      ],
+      "punchline": [
+        "PRACTICE TURNS",
+        "HARD INTO EASY."
+      ],
+      "caption": "Day 1 is supposed to feel clumsy. 🎯",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ]
+    },
+    {
+      "key": "waking-up-early",
+      "archetype": "timeline-evolution",
+      "title": "WAKING UP EARLY",
+      "beats": [
+        [
+          "The first early morning feels like a fight.",
+          "The first morning is a fight."
+        ],
+        [
+          "In a week, the alarm hurts less. In a month, your mornings feel like yours. In a year, those quiet hours built a different life.",
+          "Quiet hours add up."
+        ],
+        [
+          "Quiet mornings build loud results.",
+          "QUIET MORNINGS BUILD LOUD RESULTS."
+        ]
+      ],
+      "punchline": [
+        "QUIET MORNINGS",
+        "BUILD LOUD RESULTS."
+      ],
+      "caption": "Your quiet hours are your advantage. 🌅",
+      "hashtags": [
+        "#mindset",
+        "#discipline",
+        "#stickman",
+        "#selfimprovement",
+        "#motivation"
+      ]
+    },
+    {
+      "key": "guilt-tripping",
+      "archetype": "dark-psych-breakdown",
+      "title": "GUILT TRIPPING",
+      "beats": [
+        [
+          "If saying no makes you feel like a bad person, notice who taught you that.",
+          "When no feels like a crime."
+        ],
+        [
+          "Guilt tripping turns your boundary into their pain, so you give in just to make the feeling stop. Answer calmly: I understand you're upset, and my answer is still no.",
+          "Calm. Clear. Still no."
+        ],
+        [
+          "Guilt is their tool, not your debt.",
+          "GUILT IS THEIR TOOL. NOT YOUR DEBT."
+        ]
+      ],
+      "punchline": [
+        "GUILT IS THEIR TOOL.",
+        "NOT YOUR DEBT."
+      ],
+      "caption": "Saying no doesn't make you a bad person. 🧠",
+      "hashtags": [
+        "#darkpsychology",
+        "#psychology",
+        "#humanbehavior",
+        "#manipulation",
+        "#boundaries"
+      ],
+      "top_label": "GUILT TRIP",
+      "bottom_label": "CLEAR BOUNDARY",
+      "tactic": "loom"
+    },
+    {
+      "key": "love-bombing",
+      "archetype": "dark-psych-breakdown",
+      "title": "LOVE BOMBING",
+      "beats": [
+        [
+          "Too much, too fast, too soon is not always romance.",
+          "Too much, too fast."
+        ],
+        [
+          "Love bombing floods you with attention so you attach before you can see who they really are. Slow it down, and watch if the kindness stays when you set a limit.",
+          "Slow it down. Watch."
+        ],
+        [
+          "Fast intensity isn't real intimacy.",
+          "FAST INTENSITY ISN'T REAL INTIMACY."
+        ]
+      ],
+      "punchline": [
+        "FAST INTENSITY",
+        "ISN'T REAL INTIMACY."
+      ],
+      "caption": "Real interest survives a slower pace. 🧠",
+      "hashtags": [
+        "#darkpsychology",
+        "#psychology",
+        "#humanbehavior",
+        "#manipulation",
+        "#boundaries"
+      ],
+      "top_label": "LOVE BOMB",
+      "bottom_label": "SLOW TRUST",
+      "tactic": "loom"
+    },
+    {
+      "key": "gaslighting",
+      "archetype": "dark-psych-breakdown",
+      "title": "GASLIGHTING",
+      "beats": [
+        [
+          "If you keep doubting what you clearly remember, pay attention.",
+          "Doubting your own memory?"
+        ],
+        [
+          "Gaslighting rewrites events until you trust their version more than your own memory. Write things down, keep receipts, and stop debating facts you already know.",
+          "Write it down. Keep receipts."
+        ],
+        [
+          "Your memory is evidence.",
+          "YOUR MEMORY IS EVIDENCE."
+        ]
+      ],
+      "punchline": [
+        "YOUR MEMORY",
+        "IS EVIDENCE."
+      ],
+      "caption": "Save this for the next time someone rewrites the past. 📝",
+      "hashtags": [
+        "#darkpsychology",
+        "#psychology",
+        "#humanbehavior",
+        "#manipulation",
+        "#boundaries"
+      ],
+      "top_label": "GASLIGHTING",
+      "bottom_label": "YOUR RECORD",
+      "tactic": "loom"
+    },
+    {
+      "key": "triangulation",
+      "archetype": "dark-psych-breakdown",
+      "title": "TRIANGULATION",
+      "beats": [
+        [
+          "When they keep mentioning someone else, it is rarely an accident.",
+          "Why they mention someone else."
+        ],
+        [
+          "Triangulation brings a third person into the picture so you compete for attention and try harder. Refuse the race, because your worth isn't a contest you have to win.",
+          "Refuse the race."
+        ],
+        [
+          "Competing for love is the trap.",
+          "COMPETING FOR LOVE IS THE TRAP."
+        ]
+      ],
+      "punchline": [
+        "COMPETING FOR LOVE",
+        "IS THE TRAP."
+      ],
+      "caption": "You are not in a competition for basic respect. 🧠",
+      "hashtags": [
+        "#darkpsychology",
+        "#psychology",
+        "#humanbehavior",
+        "#manipulation",
+        "#boundaries"
+      ],
+      "top_label": "TRIANGULATION",
+      "bottom_label": "SELF-WORTH",
+      "tactic": "loom"
+    },
+    {
+      "key": "foot-in-the-door",
+      "archetype": "dark-psych-breakdown",
+      "title": "FOOT IN THE DOOR",
+      "beats": [
+        [
+          "The big request always starts with a tiny one.",
+          "It starts with a tiny yes."
+        ],
+        [
+          "Foot in the door gets a small yes first, so saying no later feels inconsistent. Judge every request on its own, and say: that one doesn't work for me.",
+          "Judge each request alone."
+        ],
+        [
+          "A small yes can be a hook.",
+          "A SMALL YES CAN BE A HOOK."
+        ]
+      ],
+      "punchline": [
+        "A SMALL YES",
+        "CAN BE A HOOK."
+      ],
+      "caption": "Every request deserves its own answer. 🎯",
+      "hashtags": [
+        "#darkpsychology",
+        "#psychology",
+        "#humanbehavior",
+        "#manipulation",
+        "#boundaries"
+      ],
+      "top_label": "SMALL ASKS",
+      "bottom_label": "CLEAR NO",
+      "tactic": "pressure"
+    },
+    {
+      "key": "moving-goalposts",
+      "archetype": "dark-psych-breakdown",
+      "title": "MOVING GOALPOSTS",
+      "beats": [
+        [
+          "If nothing you do is ever enough, the goal was never real.",
+          "Never enough?"
+        ],
+        [
+          "Moving goalposts keeps you chasing approval that is always one more step away. Decide what enough means for you, and stop running their race.",
+          "Define your own enough."
+        ],
+        [
+          "You can't win a game they keep changing.",
+          "YOU CAN'T WIN A GAME THEY KEEP CHANGING."
+        ]
+      ],
+      "punchline": [
+        "YOU CAN'T WIN A GAME",
+        "THEY KEEP CHANGING."
+      ],
+      "caption": "Send this to someone who is always trying harder. 🧠",
+      "hashtags": [
+        "#darkpsychology",
+        "#psychology",
+        "#humanbehavior",
+        "#manipulation",
+        "#boundaries"
+      ],
+      "top_label": "MOVING GOALS",
+      "bottom_label": "YOUR STANDARD",
+      "tactic": "pressure"
+    }
+  ]
+}

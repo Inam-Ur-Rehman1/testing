@@ -1,0 +1,40 @@
+{
+  "note": "Every topic ever used (starter batch + daily runs). auto-generate-daily.py never repeats a key.",
+  "used": [
+    {
+      "key": "starter-01-same-block",
+      "archetype": "day-1-to-100",
+      "video_id": "starter-01-same-block",
+      "date": "2026-12-01",
+      "source": "starter-batch"
+    },
+    {
+      "key": "starter-02-perfectionism-vs-consistency",
+      "archetype": "side-by-side-stack",
+      "video_id": "starter-02-perfectionism-vs-consistency",
+      "date": "2026-12-01",
+      "source": "starter-batch"
+    },
+    {
+      "key": "starter-03-compound-discipline",
+      "archetype": "timeline-evolution",
+      "video_id": "starter-03-compound-discipline",
+      "date": "2026-12-01",
+      "source": "starter-batch"
+    },
+    {
+      "key": "starter-04-silent-treatment",
+      "archetype": "dark-psych-breakdown",
+      "video_id": "starter-04-silent-treatment",
+      "date": "2026-12-01",
+      "source": "starter-batch"
+    },
+    {
+      "key": "starter-05-false-urgency",
+      "archetype": "dark-psych-breakdown",
+      "video_id": "starter-05-false-urgency",
+      "date": "2026-12-01",
+      "source": "starter-batch"
+    }
+  ]
+}
