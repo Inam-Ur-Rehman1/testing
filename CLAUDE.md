@@ -65,6 +65,9 @@ side-by-side-stack uses `left_label` / `right_label`; timeline-evolution optiona
   `scripts/auto-generate-daily.py` (rotates the 4 archetypes, picks the next unused topic from `config/viral-topics.json`,
   logs it in `history/used-topics.json`, writes a one-video `scripts.json`) → voice → render → artifact
   (`daily-video-N`, for TikTok / Reels) → `scripts/upload-youtube.py` → commits only the history file.
+- **Google Drive delivery:** a scheduled Claude task (daily 17:41 UTC) downloads the newest `daily-video-N` artifact and
+  uploads the MP4 + caption to Drive `Video Studio/coachflow-studio` (folder id `1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH`)
+  with the Google Drive connector, skipping files already there. YouTube upload is optional and currently not set up.
 - **Topic pool:** when fewer than ~8 topics remain unused, or when asked, write new topics in the same format —
   original lines, accurate, varied labels; keep each video 15–26 s (check with `python3 scripts/generate-voice.py`).
 - **YouTube upload:** secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` (OAuth refresh token
