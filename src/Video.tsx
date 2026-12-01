@@ -1,18 +1,18 @@
 import React from "react";
-import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, FPS } from "./config";
 import { TimeScale, scaleForScene } from "./components/Draw";
 import { Grain, Vignette } from "./components/Grain";
 import { Dust, ProgressBar, fadeInOut } from "./components/Polish";
 import { Watermark } from "./components/Watermark";
-import { HAS_CHIME, leadFor, sceneFrames, voFor, wordStarts } from "./timing";
+import { HAS_CHIME, hasSfx, leadFor, sceneFrames, voFor, wordStarts } from "./timing";
 import type { SceneProps } from "./templates/common";
 import { MetaphorScene } from "./templates/Metaphor";
 import { SplitScene } from "./templates/SplitComparison";
 import { ThreeSignsScene } from "./templates/ThreeSigns";
 import { UnsentScene } from "./templates/UnsentNote";
 import { LoopScene } from "./templates/LoopDiagram";
-import type { Template, VideoSpec } from "./types";
+import type { Scene, Template, VideoSpec } from "./types";
 
 const TEMPLATE_VIEWS: Record<Template, React.FC<SceneProps>> = {
   metaphor: MetaphorScene,
@@ -22,13 +22,56 @@ const TEMPLATE_VIEWS: Record<Template, React.FC<SceneProps>> = {
   "seamless-loop-diagram": LoopScene,
 };
 
-const MUSIC_VOLUME = 0.16; // background track under the voice
-const VOICE_VOLUME = 1.0;
+// ===== 4-layer audio stack =====
+const VOICE_VOLUME = 1.0; // layer 1: calm narration
+const MUSIC_VOLUME = 0.14; // layer 2: dark ambient bed (ducks under the voice)
+const MUSIC_DUCKED = 0.6; //          ducked to 60 % of the bed while the voice speaks
+const SFX_VOLUME = 0.35; // layer 3: micro-SFX (pop / whoosh)
+const HIT_VOLUME = 0.45; // layer 4: deep hit / chime on the realization
 
-const SceneWrap: React.FC<{ dur: number; fade: boolean; children: React.ReactNode }> = ({ dur, fade, children }) => {
+// Scene wrapper: fade, spring entrance, slow 1.0→1.06 camera push, idle breathing, soft white glow
+const SceneWrap: React.FC<{ dur: number; loop: boolean; children: React.ReactNode }> = ({ dur, loop, children }) => {
   const f = useCurrentFrame();
-  return <AbsoluteFill style={{ opacity: fade ? fadeInOut(f, dur) : 1 }}>{children}</AbsoluteFill>;
+  const { fps } = useVideoConfig();
+  if (loop) return <AbsoluteFill style={{ filter: "drop-shadow(0 0 8px rgba(255,255,255,0.25))" }}>{children}</AbsoluteFill>;
+  const enter = spring({ frame: f, fps, config: { damping: 14, stiffness: 120 } });
+  const push = interpolate(f, [0, dur], [1.0, 1.06]);
+  const breathe = Math.sin(f / 15);
+  return (
+    <AbsoluteFill
+      style={{
+        opacity: fadeInOut(f, dur),
+        transform: `translateY(${(1 - enter) * 24 + breathe * 2.5}px) scale(${push * (0.97 + 0.03 * enter) * (1 + breathe * 0.003)})`,
+        filter: "drop-shadow(0 0 8px rgba(255,255,255,0.25))",
+      }}
+    >
+      {children}
+    </AbsoluteFill>
+  );
 };
+
+// Frames (inside a scene) where a caption block / bullet springs in → soft pop
+const popFrames = (template: Template, scene: Scene, index: number, dur: number, lead: number): number[] => {
+  switch (template) {
+    case "split-comparison":
+      return scene.left && scene.right ? [14, Math.round(dur * 0.42)] : [];
+    case "three-signs-list":
+      return index > 0 && scene.caption && (scene.icon || scene.visual) ? [18] : [];
+    case "unsent-note":
+      return [lead];
+    case "seamless-loop-diagram":
+      return [1];
+    default:
+      return [];
+  }
+};
+
+const Sfx: React.FC<{ name: string; at: number; volume: number }> = ({ name, at, volume }) =>
+  hasSfx(name) || (name === "chime" && HAS_CHIME) ? (
+    <Sequence from={Math.max(0, at)} layout="none">
+      <Audio src={staticFile(`sfx/${name}.mp3`)} volume={volume} />
+    </Sequence>
+  ) : null;
 
 export const VideoComposition: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const { durationInFrames } = useVideoConfig();
@@ -38,10 +81,22 @@ export const VideoComposition: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const frames = sceneFrames(video);
   const starts = frames.map((_, i) => frames.slice(0, i).reduce((a, b) => a + b, 0));
   const lead = Math.round(leadFor(video) * FPS);
-  const fadeIn = isLoop ? 4 : Math.round(0.8 * FPS);
-  const fadeOut = isLoop ? 4 : Math.round(1.0 * FPS);
-  const musicVolume = (f: number) =>
-    MUSIC_VOLUME * interpolate(f, [0, fadeIn, durationInFrames - fadeOut, durationInFrames], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const last = video.scenes.length - 1;
+  // voice windows (global frames) for ducking the music bed
+  const windows = video.scenes
+    .map((_, i) => {
+      const v = voFor(video, i);
+      return v ? [starts[i] + lead, starts[i] + lead + v.duration * FPS] : null;
+    })
+    .filter(Boolean) as number[][];
+  const fadeIn = isLoop ? 4 : FPS; // 1 s fade-in
+  const fadeOut = isLoop ? 4 : FPS;
+  const musicVolume = (f: number) => {
+    const edge = interpolate(f, [0, fadeIn, durationInFrames - fadeOut, durationInFrames], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    let duck = 1;
+    for (const [a, b] of windows) duck = Math.min(duck, interpolate(f, [a - 8, a, b, b + 12], [1, MUSIC_DUCKED, MUSIC_DUCKED, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+    return MUSIC_VOLUME * edge * duck;
+  };
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.bg }}>
       <Dust loopFrames={isLoop ? durationInFrames : undefined} />
@@ -51,7 +106,7 @@ export const VideoComposition: React.FC<{ video: VideoSpec }> = ({ video }) => {
         return (
           <Sequence key={i} from={starts[i]} durationInFrames={frames[i]} premountFor={15}>
             <TimeScale.Provider value={scaleForScene(frames[i])}>
-              <SceneWrap dur={frames[i]} fade={!isLoop}>
+              <SceneWrap dur={frames[i]} loop={isLoop}>
                 <View {...props} />
               </SceneWrap>
             </TimeScale.Provider>
@@ -60,15 +115,22 @@ export const VideoComposition: React.FC<{ video: VideoSpec }> = ({ video }) => {
                 <Audio src={staticFile(vo.file)} volume={VOICE_VOLUME} />
               </Sequence>
             ) : null}
-            {scene.key && HAS_CHIME ? <Audio src={staticFile("sfx/chime.mp3")} volume={0.5} /> : null}
           </Sequence>
         );
       })}
+      {/* layer 3: whoosh on every scene transition, pops on caption/bullet entrances */}
+      {!isLoop && starts.slice(1).map((s, i) => <Sfx key={`w${i}`} name="air-whoosh" at={s - 4} volume={SFX_VOLUME} />)}
+      {video.scenes.map((scene, i) =>
+        popFrames(template, scene, i, frames[i], lead).map((p, k) => <Sfx key={`p${i}-${k}`} name="soft-pop" at={starts[i] + p} volume={SFX_VOLUME} />),
+      )}
+      {/* layer 4: chime on the key line (if not the last), deep hit on the final payoff line */}
+      {video.scenes.map((scene, i) => (scene.key && i !== last ? <Sfx key={`c${i}`} name="chime" at={starts[i] + lead} volume={HIT_VOLUME} /> : null))}
+      <Sfx name="deep-hit" at={starts[last] + lead} volume={HIT_VOLUME} />
       <Vignette />
       <Grain />
       {template !== "three-signs-list" && !isLoop ? <ProgressBar /> : null}
       <Watermark />
-      {video.audio ? <Audio src={staticFile(`audio/${video.audio}`)} volume={musicVolume} loop /> : null}
+      <Audio src={staticFile(`audio/${video.audio ?? "default-ambient.mp3"}`)} volume={musicVolume} loop />
     </AbsoluteFill>
   );
 };

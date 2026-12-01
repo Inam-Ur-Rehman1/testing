@@ -5,6 +5,9 @@ export const VISUALS = [
   "broken-hourglass",
   "lone-figure-on-cliff",
   "glowing-heart-shield",
+  "overthinking-tangle-to-calm",
+  "two-souls-one-line",
+  "hand-heart-glow",
 ] as const;
 export type Visual = (typeof VISUALS)[number];
 
@@ -36,7 +39,7 @@ export type VideoSpec = {
   id: string;
   title?: string;
   template?: Template; // default "metaphor"
-  audio: string; // background track in public/audio/
+  audio?: string; // background track in public/audio/ (default: default-ambient.mp3)
   voice?: "ava" | "emma" | "none";
   scenes: Scene[];
   caption: string;

@@ -20,8 +20,9 @@ You can also re-render any time: Actions → Render videos → **Run workflow**.
 | `scripts.json` | The videos to render (3–4 scenes each, 11–15 s) — see `examples/template-examples.json` |
 | `scripts/generate-voice.py` | Free edge-tts voiceover (Ava; `--voice emma` optional) + exact durations/word timings → `public/voiceovers/manifest.json` |
 | `src/templates/` | The 5 video templates |
-| `public/sfx/chime.mp3` | Original bass-drop + chime on the key realization line (`"key": true`) |
-| `src/scenes/` | 6 hand-drawn metaphors: two paths, mind tangle, rain cloud, broken hourglass, cliff, heart shield |
+| `scripts/generate-audio-assets.py` | Synthesizes `public/sfx/` (soft-pop, air-whoosh, deep-hit, chime) + `public/audio/default-ambient.mp3` — royalty-free |
+| `public/sfx/` | 4-layer sound: whoosh on cuts, pops on captions, deep hit on the payoff, chime on the key line |
+| `src/scenes/` | 9 hand-drawn metaphors: two paths, mind tangle, tangle→calm, two souls one line, hand heart, rain cloud, broken hourglass, cliff, heart shield |
 | `src/components/` | Self-drawing strokes, line "boil", film grain, dust, progress bars, icons, word-by-word text, watermark |
 | `src/config.ts` | **Your handle (watermark)** and brand colours |
 | `public/audio/` | 5 original copyright-free ambient tracks (`scripts/make-ambient.py` regenerates them) |
@@ -34,7 +35,8 @@ You can also re-render any time: Actions → Render videos → **Run workflow**.
 ## Local commands (optional)
 ```bash
 npm ci
-pip install edge-tts mutagen && python3 scripts/generate-voice.py
+pip install edge-tts mutagen numpy scipy
+python3 scripts/generate-audio-assets.py && python3 scripts/generate-voice.py
 npm run studio      # live preview, incl. the "scene-library" composition
 npm run render      # render everything to output/
 ```

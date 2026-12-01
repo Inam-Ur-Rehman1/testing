@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public", "voiceovers")
 MANIFEST = os.path.join(OUT, "manifest.json")
 VOICES = {"ava": "en-US-AvaNeural", "emma": "en-US-EmmaNeural"}
-RATE, PITCH = "-10%", "-1Hz"   # calm, warm, healing tone
+RATE, PITCH = "-10%", "-2Hz"   # calm, warm, healing tone
 BREATH = 0.5                    # pause after each scene (seconds) — must match src/timing.ts
 LEAD = {"unsent-note": 0.6}     # typing-dots lead-in before the voice, per template
 TARGET = (11.0, 15.0)           # ideal runtime for completion rate
@@ -62,7 +62,8 @@ async def main():
     data = json.load(open(os.path.join(ROOT, "scripts.json"), encoding="utf-8"))
     old = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}
     manifest = {"_meta": {"breath": BREATH, "lead": LEAD, "rate": RATE, "pitch": PITCH,
-                          "chime": os.path.exists(os.path.join(ROOT, "public", "sfx", "chime.mp3"))}}
+                          "chime": os.path.exists(os.path.join(ROOT, "public", "sfx", "chime.mp3")),
+                          "sfx": {k: os.path.exists(os.path.join(ROOT, "public", "sfx", f"{k}.mp3")) for k in ("soft-pop", "air-whoosh", "deep-hit", "chime")}}}
     warn = False
     for v in data["videos"]:
         key = v.get("voice", args.voice)

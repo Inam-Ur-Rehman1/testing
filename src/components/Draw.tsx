@@ -1,5 +1,5 @@
 import React, { createContext, useContext } from "react";
-import { Easing, interpolate, useCurrentFrame } from "remotion";
+import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { evolvePath } from "@remotion/paths";
 import { COLORS } from "../config";
 
@@ -23,8 +23,10 @@ export const DrawPath: React.FC<{
   fill?: string;
 }> = ({ d, start = 0, dur = 30, width = 5, opacity = 1, color = COLORS.ink, fill = "none" }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const k = useContext(TimeScale);
-  const p = progress(frame, start * k, Math.max(4, dur * k));
+  // spring-driven stroke (damping 14, stiffness 120), stretched to finish within the scene's pacing
+  const p = Math.min(1, Math.max(0, spring({ frame: frame - start * k, fps, config: { damping: 14, stiffness: 120 }, durationInFrames: Math.max(6, Math.round(dur * k)) })));
   if (p <= 0) return null;
   const { strokeDasharray, strokeDashoffset } = evolvePath(p, d);
   return (
@@ -58,7 +60,7 @@ export const SketchCanvas: React.FC<{ children: React.ReactNode; boil?: number }
           <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed={seed} result="n" />
           <feDisplacementMap in="SourceGraphic" in2="n" scale={boil} xChannelSelector="R" yChannelSelector="G" />
         </filter>
-        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+        <filter id="glow" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2000" height="2000">
           <feGaussianBlur stdDeviation="14" result="b" />
           <feMerge>
             <feMergeNode in="b" />
@@ -78,4 +80,17 @@ export const rand = (seed: number) => {
     s = (s * 16807) % 2147483647;
     return (s - 1) / 2147483646;
   };
+};
+
+// Smooth path through points (Catmull-Rom → cubic Bézier), for organic one-line drawings
+export const smoothPath = (pts: number[][], tension = 1): string => {
+  if (pts.length < 2) return "";
+  let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] ?? pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] ?? p2;
+    const c1 = [p1[0] + ((p2[0] - p0[0]) / 6) * tension, p1[1] + ((p2[1] - p0[1]) / 6) * tension];
+    const c2 = [p2[0] - ((p3[0] - p1[0]) / 6) * tension, p2[1] - ((p3[1] - p1[1]) / 6) * tension];
+    d += ` C ${c1[0].toFixed(1)} ${c1[1].toFixed(1)}, ${c2[0].toFixed(1)} ${c2[1].toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
 };

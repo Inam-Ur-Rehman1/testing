@@ -46,11 +46,13 @@ video in `scripts.json` when it changes on `main`.
 |---|---|---|---|
 | `metaphor` (default) | one hand-drawn metaphor per line | `visual` | emotional stories, slow realizations |
 | `split-comparison` | vertical divider: "What it looks like" vs "What it really is", two drawn icons | comparison scenes need `left` + `right` (`{caption, icon, label?}`); hook/payoff scenes can be text-only or use `visual` | myths vs truth, "it looks like X, it's actually Y" |
-| `three-signs-list` | top story bar with 3 segments, big drawn icon + crisp micro-caption | hook (text only) + exactly 3 sign scenes with `icon` + `caption` (≤ 5 words); optional payoff | "3 signs you're…", "3 things that…" |
+| `three-signs-list` | top story bar with 3 segments, big drawn icon or metaphor + crisp micro-caption | hook + exactly 3 sign scenes with `caption` (≤ 5 words) and an `icon` **or** a `visual`; optional payoff | "3 signs you're…", "3 things that…" |
 | `unsent-note` | typing dots (…) then a soft reveal, slow breathing circle | text only (first person, like a message never sent) | letters to an ex / old friend / younger self |
 | `seamless-loop-diagram` | circular cycle diagram; last frame flows into frame 1 for endless loops | every scene needs `node` (1–2 word label); the last line must lead back into the first | cycles: overthinking, people-pleasing, avoidance |
 
 **Metaphor `visual` values:** `two-paths-diverging` (choices, outgrowing people) · `heavy-mind-tangle` (overthinking, anxiety) ·
+`overthinking-tangle-to-calm` (overthinking → peace, stopping the spiral) · `two-souls-one-line` (connection, attachment, soulmates, "they see you") ·
+`hand-heart-glow` (self-care, holding yourself gently, compassion) ·
 `rain-cloud-clearing` (healing, hope) · `broken-hourglass` (wasted time, waiting, letting go) ·
 `lone-figure-on-cliff` (loneliness, quiet strength) · `glowing-heart-shield` (boundaries, self-respect — great payoff).
 Avoid the same visual twice in one video.
@@ -64,7 +66,7 @@ Avoid the same visual twice in one video.
   "id": "topic-words-01",            // lowercase, hyphens, unique, ends with a number
   "title": "Short human title",
   "template": "three-signs-list",    // metaphor | split-comparison | three-signs-list | unsent-note | seamless-loop-diagram
-  "audio": "ambient1.mp3",            // ambient1–5 in public/audio (rotate them)
+  "audio": "ambient1.mp3",            // ambient1–5 or default-ambient.mp3 (rotate them)
   "voice": "ava",                     // ava (default) | emma | none
   "scenes": [
     { "text": "3 signs you're emotionally tired..." },
@@ -82,11 +84,21 @@ Audio moods: ambient1 melancholic · ambient2 open/suspended · ambient3 heavy �
 - Each scene lasts **exactly its voiceover length + 0.5 s breath** (`unsent-note` adds a 0.6 s typing lead-in).
   The `duration` field is ignored when a voiceover exists.
 - Words appear exactly when spoken (edge-tts word timings in `public/voiceovers/manifest.json`).
-- Stroke drawings speed up or slow down with the scene length. Voice 100 %, music 16 % with fades,
-  final mix normalised to −14 LUFS.
+- Strokes draw with a spring (damping 14, stiffness 120) scaled to the scene length; every scene springs in,
+  breathes slightly, has a soft white glow and a slow 1.0 → 1.06 camera push (no push/breathing on loops).
+
+## 4-layer sound (automatic — never add copyrighted audio)
+| layer | what | volume | when |
+|---|---|---|---|
+| 1 | Ava voiceover (`-10%` rate, `-2Hz` pitch) | 100 % | every line |
+| 2 | ambient bed (`audio`, default `default-ambient.mp3`) | 14 %, ducks to ~8 % under the voice, 1 s fades | whole video |
+| 3 | `air-whoosh` / `soft-pop` | 35 % | whoosh on every scene cut; pop when split captions, sign captions, unsent lines or loop nodes appear |
+| 4 | `deep-hit` (final payoff line) / `chime` (`"key": true` line if it isn't the last) | 45 % | realization moments |
+All SFX + the default ambient are synthesized by `scripts/generate-audio-assets.py` (also run in GitHub Actions).
+To use a custom track, drop an `.mp3` the user owns into `public/audio/` and set `"audio"`.
 
 ## Brand
 - Background `#0D0D0F`, ink `#F4F4F0`, serif Cormorant Garamond, sans Inter (bundled in `public/fonts`).
 - Polish on every video: thin top progress bar (not on loops), slow ambient dust, film grain, vignette, line boil.
 - Watermark handle lives in `src/config.ts` (`WATERMARK`). Never use another creator's handle.
-- Only use the bundled original audio (`public/audio`, `public/sfx`), or audio the user confirms they own. No copyrighted songs.
+- Only use the generated/bundled audio (`public/audio`, `public/sfx`), or audio the user confirms they own. No copyrighted songs.

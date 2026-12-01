@@ -5,62 +5,177 @@
    "unsent-note": 0.6
   },
   "rate": "-10%",
-  "pitch": "-1Hz",
-  "chime": true
+  "pitch": "-2Hz",
+  "chime": true,
+  "sfx": {
+   "soft-pop": true,
+   "air-whoosh": true,
+   "deep-hit": true,
+   "chime": true
+  }
  },
- "silent-heartbreak-01": {
+ "viral-01-quiet-people": {
   "voice": "en-US-AvaNeural",
-  "total": 14.22,
+  "total": 12.95,
   "scenes": [
    {
-    "file": "voiceovers/silent-heartbreak-01-s1.mp3",
-    "duration": 3.072,
+    "file": "voiceovers/viral-01-quiet-people-s1.mp3",
+    "duration": 2.112,
     "words": [
      0.1,
-     0.475,
+     0.614,
+     1.031,
+     1.253
+    ],
+    "hash": "06c57834361c"
+   },
+   {
+    "file": "voiceovers/viral-01-quiet-people-s2.mp3",
+    "duration": 4.56,
+    "words": [
+     0.1,
+     0.336,
+     0.781,
+     1.586,
+     2.017,
+     2.656,
+     2.864,
+     3.364,
+     3.572
+    ],
+    "hash": "f485d2563802"
+   },
+   {
+    "file": "voiceovers/viral-01-quiet-people-s3.mp3",
+    "duration": 4.776,
+    "words": [
+     0.1,
+     0.517,
+     0.794,
+     0.933,
+     1.169,
+     1.308,
      1.558,
-     1.781,
-     1.947,
-     2.031
+     2.794,
+     2.961,
+     3.322,
+     3.503,
+     3.6,
+     3.697,
+     3.822
     ],
-    "hash": "80dce8bb545b"
-   },
+    "hash": "a563389445e9"
+   }
+  ]
+ },
+ "viral-02-cold-vs-exhausted": {
+  "voice": "en-US-AvaNeural",
+  "total": 12.3,
+  "scenes": [
    {
-    "file": "voiceovers/silent-heartbreak-01-s2.mp3",
-    "duration": 3.096,
-    "words": [
-     0.1,
-     0.364,
-     0.656,
-     1.536,
-     1.772,
-     2.106
-    ],
-    "hash": "833f2cfc986d"
-   },
-   {
-    "file": "voiceovers/silent-heartbreak-01-s3.mp3",
-    "duration": 3.024,
+    "file": "voiceovers/viral-02-cold-vs-exhausted-s1.mp3",
+    "duration": 2.256,
     "words": [
      0.1,
      0.572,
-     1.544,
-     1.656,
-     2.114
+     0.822,
+     0.975,
+     1.308
     ],
-    "hash": "95fec0539556"
+    "hash": "83a8eb8a6748"
    },
    {
-    "file": "voiceovers/silent-heartbreak-01-s4.mp3",
-    "duration": 3.024,
+    "file": "voiceovers/viral-02-cold-vs-exhausted-s2.mp3",
+    "duration": 3.792,
     "words": [
      0.1,
-     0.489,
-     0.781,
-     1.697,
-     2.017
+     0.322,
+     0.531,
+     0.711,
+     0.864,
+     1.128,
+     1.919,
+     2.058,
+     2.433,
+     2.517,
+     2.683
     ],
-    "hash": "a514b8644654"
+    "hash": "2d805cf2823f"
+   },
+   {
+    "file": "voiceovers/viral-02-cold-vs-exhausted-s3.mp3",
+    "duration": 4.752,
+    "words": [
+     0.1,
+     0.794,
+     1.058,
+     1.489,
+     2.225,
+     2.836,
+     3.031,
+     3.35
+    ],
+    "hash": "bdee8062ab02"
+   }
+  ]
+ },
+ "viral-03-three-signs-healing": {
+  "voice": "en-US-AvaNeural",
+  "total": 14.58,
+  "scenes": [
+   {
+    "file": "voiceovers/viral-03-three-signs-healing-s1.mp3",
+    "duration": 3.048,
+    "words": [
+     0.1,
+     0.461,
+     0.947,
+     1.392,
+     1.558,
+     2.031
+    ],
+    "hash": "d20c65b0723b"
+   },
+   {
+    "file": "voiceovers/viral-03-three-signs-healing-s2.mp3",
+    "duration": 3.072,
+    "words": [
+     0.1,
+     0.336,
+     0.781,
+     1.531,
+     1.669,
+     2.031,
+     2.169
+    ],
+    "hash": "fc18f8b83ecc"
+   },
+   {
+    "file": "voiceovers/viral-03-three-signs-healing-s3.mp3",
+    "duration": 3.36,
+    "words": [
+     0.1,
+     0.836,
+     1.183,
+     2.114,
+     2.406
+    ],
+    "hash": "f005f32ac9bf"
+   },
+   {
+    "file": "voiceovers/viral-03-three-signs-healing-s4.mp3",
+    "duration": 3.096,
+    "words": [
+     0.1,
+     0.35,
+     0.586,
+     0.794,
+     1.336,
+     1.683,
+     1.989,
+     2.156
+    ],
+    "hash": "4a1bdf7fda99"
    }
   ]
  }

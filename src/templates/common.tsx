@@ -30,7 +30,7 @@ export const FrameSvg: React.FC<{ children: React.ReactNode; boilSeed: number }>
         <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="2" seed={boilSeed} result="n" />
         <feDisplacementMap in="SourceGraphic" in2="n" scale={3} xChannelSelector="R" yChannelSelector="G" />
       </filter>
-      <filter id="fglow" x="-50%" y="-50%" width="200%" height="200%">
+      <filter id="fglow" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1480" height="2320">
         <feGaussianBlur stdDeviation="12" result="b" />
         <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
       </filter>
