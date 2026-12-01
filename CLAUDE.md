@@ -4,6 +4,10 @@ This repo makes vertical (1080×1920, 30 fps) dark hand-drawn line-art psycholog
 with a free warm female voiceover (edge-tts, en-US-AvaNeural). GitHub Actions generates the voice and renders every
 video in `scripts.json` when it changes on `main`.
 
+## Memory
+Study notes live in `memory/` (start with `memory/MEMORY.md`). Read the relevant note before building a new format.
+Notes marked "studied only" are not built yet — build them only when the user clearly says create / make it / start.
+
 ## When the user says "generate N new videos about [topics]"
 1. Write N **new** video objects and **replace** the `videos` array in `scripts.json` with them
    (old videos are already rendered; keeping them would re-render them). Mix templates across the batch.
