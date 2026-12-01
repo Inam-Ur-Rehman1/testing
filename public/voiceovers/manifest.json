@@ -12,584 +12,348 @@
    "deep-hit": true,
    "sub-drop": true,
    "chime": true
-  }
+  },
+  "ctaTail": 1.0
  },
- "spotlight-effect-01": {
-  "total": 13.31,
+ "future-faking-p1": {
+  "total": 13.67,
   "scenes": [
    {
-    "file": "voiceovers/spotlight-effect-01-s1.mp3",
-    "duration": 2.873,
+    "file": "voiceovers/future-faking-p1-s1.mp3",
+    "duration": 2.4,
     "words": [
      0.04,
-     0.561,
-     0.691,
-     1.147,
-     1.616,
-     1.811,
-     2.058,
-     2.215
+     0.264,
+     0.489,
+     0.657,
+     0.713,
+     1.48,
+     1.613,
+     2.08
     ],
-    "hash": "79bdc44c0146",
-    "provider": "edge:christopher"
+    "text": "They sell you a future... to control you.",
+    "hash": "2189b95e9c53",
+    "provider": "elevenlabs:connector:brian"
    },
    {
-    "file": "voiceovers/spotlight-effect-01-s2.mp3",
-    "duration": 5.825,
+    "file": "voiceovers/future-faking-p1-s2.mp3",
+    "duration": 6.09,
     "words": [
      0.04,
-     0.274,
-     0.405,
-     0.965,
-     2.451,
-     2.816,
-     3.141,
-     3.519,
-     3.636,
-     4.17,
-     4.469,
-     4.743,
-     4.912,
-     5.068
+     0.365,
+     0.852,
+     1.78,
+     2.047,
+     2.47,
+     2.856,
+     2.933,
+     3.242,
+     4.45,
+     4.979,
+     5.243,
+     5.573
     ],
-    "hash": "ba76c27a34a3",
-    "provider": "edge:christopher"
+    "text": "It's called future faking. Trips, plans, a life together... promises that never arrive.",
+    "hash": "bd6cc64b6e98",
+    "provider": "elevenlabs:connector:brian"
    },
    {
-    "file": "voiceovers/spotlight-effect-01-s3.mp3",
-    "duration": 3.109,
+    "file": "voiceovers/future-faking-p1-s3.mp3",
+    "duration": 2.68,
     "words": [
      0.04,
-     0.431,
-     0.782,
-     0.847,
-     1.043,
-     1.16,
-     1.524,
-     1.772,
-     2.123,
-     2.605
+     0.21,
+     0.381,
+     0.721,
+     1.175,
+     1.516,
+     1.686,
+     2.11,
+     2.303
     ],
-    "hash": "0ce7defdbbfd",
-    "provider": "edge:christopher"
+    "text": "But one simple sentence breaks the spell. And it's...",
+    "hash": "db7bbdeec037",
+    "provider": "elevenlabs:connector:brian"
    }
   ]
  },
- "strategic-silence-01": {
-  "total": 14.98,
+ "future-faking-p2": {
+  "total": 14.46,
   "scenes": [
    {
-    "file": "voiceovers/strategic-silence-01-s1.mp3",
-    "duration": 3.082,
-    "words": [
-     0.04,
-     0.522,
-     1.303,
-     1.472,
-     1.824,
-     2.019,
-     2.384
-    ],
-    "hash": "87b63641ad20",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/strategic-silence-01-s2.mp3",
-    "duration": 5.956,
-    "words": [
-     0.04,
-     0.769,
-     1.004,
-     1.277,
-     1.785,
-     1.98,
-     2.293,
-     3.857,
-     4.235,
-     4.586,
-     4.86,
-     4.977,
-     5.237,
-     5.355
-    ],
-    "hash": "e2808d71905b",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/strategic-silence-01-s3.mp3",
-    "duration": 4.441,
-    "words": [
-     0.04,
-     0.73,
-     1.121,
-     2.842,
-     3.141,
-     3.284,
-     3.401,
-     3.623,
-     3.714
-    ],
-    "hash": "d7c537a7c2e1",
-    "provider": "edge:christopher"
-   }
-  ]
- },
- "door-in-the-face-01": {
-  "total": 14.95,
-  "scenes": [
-   {
-    "file": "voiceovers/door-in-the-face-01-s1.mp3",
-    "duration": 2.116,
-    "words": [
-     0.04,
-     0.392,
-     0.548,
-     0.991,
-     1.394
-    ],
-    "hash": "05ad631016ac",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/door-in-the-face-01-s2.mp3",
-    "duration": 6.949,
-    "words": [
-     0.04,
-     0.313,
-     0.587,
-     1.904,
-     2.178,
-     2.412,
-     2.698,
-     3.206,
-     3.545,
-     4.977,
-     5.316,
-     5.446,
-     6.149
-    ],
-    "hash": "c75145639993",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/door-in-the-face-01-s3.mp3",
-    "duration": 4.389,
-    "words": [
-     0.04,
-     0.678,
-     1.082,
-     1.459,
-     2.829,
-     3.128,
-     3.297,
-     3.415,
-     3.584,
-     3.662
-    ],
-    "hash": "c1fa974e831c",
-    "provider": "edge:christopher"
-   }
-  ]
- },
- "pratfall-effect-01": {
-  "total": 13.44,
-  "scenes": [
-   {
-    "file": "voiceovers/pratfall-effect-01-s1.mp3",
-    "duration": 1.959,
-    "words": [
-     0.04,
-     0.509,
-     0.834,
-     0.965,
-     1.238,
-     1.355
-    ],
-    "hash": "b8e858b9d5a4",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/pratfall-effect-01-s2.mp3",
-    "duration": 6.06,
-    "words": [
-     0.04,
-     0.274,
-     0.392,
-     0.991,
-     2.477,
-     2.62,
-     2.998,
-     3.48,
-     3.883,
-     4.118,
-     4.209,
-     4.717,
-     5.081,
-     5.302
-    ],
-    "hash": "b65ab24e318a",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/pratfall-effect-01-s3.mp3",
-    "duration": 3.918,
-    "words": [
-     0.04,
-     0.535,
-     0.782,
-     0.938,
-     2.36,
-     2.763,
-     3.024,
-     3.206
-    ],
-    "hash": "67f9091aac8f",
-    "provider": "edge:christopher"
-   }
-  ]
- },
- "weaponized-incompetence-01": {
-  "total": 13.86,
-  "scenes": [
-   {
-    "file": "voiceovers/weaponized-incompetence-01-s1.mp3",
-    "duration": 2.821,
-    "words": [
-     0.04,
-     0.222,
-     0.496,
-     0.795,
-     0.977,
-     1.394,
-     1.59,
-     1.941,
-     2.071,
-     2.175,
-     2.397
-    ],
-    "hash": "9de096989a0d",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/weaponized-incompetence-01-s2.mp3",
-    "duration": 4.676,
-    "words": [
-     0.04,
-     0.73,
-     1.759,
-     2.058,
-     2.136,
-     2.579,
-     3.295,
-     3.451,
-     3.621,
-     3.959
-    ],
-    "hash": "bdc1b957d73f",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/weaponized-incompetence-01-s3.mp3",
-    "duration": 4.859,
-    "words": [
-     0.04,
-     0.535,
-     0.652,
-     1.056,
-     2.399,
-     2.698,
-     2.829,
-     2.985,
-     3.362,
-     3.701,
-     3.87,
-     4.3
-    ],
-    "hash": "99d13d091d34",
-    "provider": "edge:christopher"
-   }
-  ]
- },
- "zeigarnik-effect-01": {
-  "total": 14.25,
-  "scenes": [
-   {
-    "file": "voiceovers/zeigarnik-effect-01-s1.mp3",
-    "duration": 2.038,
-    "words": [
-     0.04,
-     0.287,
-     0.548,
-     0.652,
-     0.991,
-     1.329,
-     1.603
-    ],
-    "hash": "7147e82672bb",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/zeigarnik-effect-01-s2.mp3",
-    "duration": 6.766,
-    "words": [
-     0.04,
-     0.274,
-     0.392,
-     1.03,
-     2.516,
-     2.776,
-     3.141,
-     3.493,
-     3.753,
-     3.896,
-     4.521,
-     4.821,
-     5.12,
-     5.485,
-     5.654,
-     6.097
-    ],
-    "hash": "01b8198a283a",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/zeigarnik-effect-01-s3.mp3",
-    "duration": 3.944,
-    "words": [
-     0.04,
-     0.352,
-     0.86,
-     1.16,
-     1.29,
-     1.563,
-     2.201,
-     2.345,
-     2.631,
-     2.8,
-     2.983,
-     3.243
-    ],
-    "hash": "c07d44dddb82",
-    "provider": "edge:christopher"
-   }
-  ]
- },
- "mirroring-calm-01": {
-  "total": 14.59,
-  "scenes": [
-   {
-    "file": "voiceovers/mirroring-calm-01-s1.mp3",
-    "duration": 2.273,
-    "words": [
-     0.04,
-     0.196,
-     0.691,
-     1.082,
-     1.603,
-     1.72
-    ],
-    "hash": "6905cc435040",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/mirroring-calm-01-s2.mp3",
-    "duration": 6.426,
-    "words": [
-     0.04,
-     0.444,
-     1.212,
-     1.576,
-     1.915,
-     3.454,
-     3.909,
-     4.599,
-     4.808,
-     5.185,
-     5.511,
-     5.836
-    ],
-    "hash": "e44b79901662",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/mirroring-calm-01-s3.mp3",
-    "duration": 4.389,
-    "words": [
-     0.04,
-     0.496,
-     1.264,
-     1.433,
-     1.72,
-     1.941,
-     3.336,
-     3.61,
-     3.766
-    ],
-    "hash": "30525672a810",
-    "provider": "edge:christopher"
-   }
-  ]
- },
- "contrast-principle-01": {
-  "total": 14.8,
-  "scenes": [
-   {
-    "file": "voiceovers/contrast-principle-01-s1.mp3",
-    "duration": 3.03,
-    "words": [
-     0.04,
-     0.899,
-     1.199,
-     1.511,
-     1.655,
-     2.215,
-     2.332
-    ],
-    "hash": "e8a6914e2eb0",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/contrast-principle-01-s2.mp3",
-    "duration": 6.008,
-    "words": [
-     0.04,
-     0.222,
-     0.522,
-     2.23,
-     2.594,
-     3.011,
-     3.87,
-     4.365,
-     4.677,
-     5.068,
-     5.237,
-     5.316
-    ],
-    "hash": "f3d9396bddbc",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/contrast-principle-01-s3.mp3",
-    "duration": 4.258,
-    "words": [
-     0.04,
-     0.925,
-     1.264,
-     1.72,
-     3.115,
-     3.48
-    ],
-    "hash": "23275432c342",
-    "provider": "edge:christopher"
-   }
-  ]
- },
- "intermittent-reinforcement-01": {
-  "total": 13.41,
-  "scenes": [
-   {
-    "file": "voiceovers/intermittent-reinforcement-01-s1.mp3",
-    "duration": 2.717,
-    "words": [
-     0.04,
-     0.457,
-     0.925,
-     1.173,
-     1.316,
-     1.668,
-     1.837
-    ],
-    "hash": "4a6bc7da7404",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/intermittent-reinforcement-01-s2.mp3",
-    "duration": 5.329,
-    "words": [
-     0.04,
-     0.821,
-     1.329,
-     1.629,
-     1.733,
-     3.115,
-     3.349,
-     3.714,
-     4.274
-    ],
-    "hash": "77ec92832474",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/intermittent-reinforcement-01-s3.mp3",
-    "duration": 3.866,
-    "words": [
-     0.04,
-     0.222,
-     0.548,
-     1.251,
-     1.394,
-     1.472,
-     2.92,
-     3.271
-    ],
-    "hash": "791bd351cf62",
-    "provider": "edge:christopher"
-   }
-  ]
- },
- "gray-rock-method-01": {
-  "total": 14.95,
-  "scenes": [
-   {
-    "file": "voiceovers/gray-rock-method-01-s1.mp3",
-    "duration": 2.482,
-    "words": [
-     0.04,
-     0.548,
-     0.886,
-     1.238,
-     1.368,
-     1.498
-    ],
-    "hash": "5991b9232f8b",
-    "provider": "edge:christopher"
-   },
-   {
-    "file": "voiceovers/gray-rock-method-01-s2.mp3",
-    "duration": 6.139,
+    "file": "voiceovers/future-faking-p2-s1.mp3",
+    "duration": 2.325,
     "words": [
      0.04,
      0.209,
-     0.522,
-     0.886,
-     1.59,
-     1.928,
-     2.579,
-     2.944,
-     3.074,
-     4.534,
-     4.99,
-     5.107,
-     5.446
+     0.743,
+     0.951,
+     1.251,
+     1.668
     ],
-    "hash": "0d3bfd66451d",
+    "hash": "bea13c563f83",
     "provider": "edge:christopher"
    },
    {
-    "file": "voiceovers/gray-rock-method-01-s3.mp3",
-    "duration": 4.833,
+    "file": "voiceovers/future-faking-p2-s2.mp3",
+    "duration": 6.713,
     "words": [
      0.04,
-     0.261,
-     0.678,
-     1.121,
-     1.472,
-     2.084,
-     2.241,
-     3.649,
-     4.079
+     0.418,
+     1.264,
+     1.498,
+     1.85,
+     1.967,
+     2.11,
+     2.201,
+     3.779,
+     4.105,
+     4.469,
+     4.704,
+     5.42,
+     5.745,
+     5.927
     ],
-    "hash": "fc9c00df3064",
+    "hash": "5696e18049f9",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/future-faking-p2-s3.mp3",
+    "duration": 2.926,
+    "words": [
+     0.04,
+     0.444,
+     0.717,
+     1.069,
+     1.225,
+     1.928,
+     2.188
+    ],
+    "hash": "8426d34ad568",
+    "provider": "edge:christopher"
+   }
+  ]
+ },
+ "forced-choice-p1": {
+  "total": 15.27,
+  "scenes": [
+   {
+    "file": "voiceovers/forced-choice-p1-s1.mp3",
+    "duration": 2.508,
+    "words": [
+     0.04,
+     0.313,
+     0.47,
+     1.173,
+     1.355,
+     1.485,
+     1.772,
+     2.019
+    ],
+    "hash": "3ecb02a38d71",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/forced-choice-p1-s2.mp3",
+    "duration": 5.982,
+    "words": [
+     0.04,
+     0.366,
+     0.483,
+     0.86,
+     1.173,
+     2.542,
+     2.868,
+     3.362,
+     3.506,
+     4.157,
+     4.43,
+     4.808,
+     5.172
+    ],
+    "hash": "67a9ad105b4b",
+    "text": "That's the forced choice trap. Both options are theirs... so every answer loses.",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/forced-choice-p1-s3.mp3",
+    "duration": 4.284,
+    "words": [
+     0.04,
+     0.196,
+     0.899,
+     1.29,
+     1.55,
+     3.115,
+     3.284,
+     3.74
+    ],
+    "hash": "2fd0f2e6ce63",
+    "provider": "edge:christopher"
+   }
+  ]
+ },
+ "forced-choice-p2": {
+  "total": 14.12,
+  "scenes": [
+   {
+    "file": "voiceovers/forced-choice-p2-s1.mp3",
+    "duration": 2.717,
+    "words": [
+     0.04,
+     0.535,
+     0.639,
+     1.056,
+     1.433,
+     1.603,
+     1.902
+    ],
+    "hash": "adbde93baae1",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/forced-choice-p2-s2.mp3",
+    "duration": 5.956,
+    "words": [
+     0.04,
+     1.631,
+     3.076,
+     3.401,
+     4.092,
+     4.365,
+     4.586,
+     4.782,
+     5.12
+    ],
+    "hash": "b49a11aecef5",
+    "text": "Pause. Breathe. Then say: “Those aren't my only options.”",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/forced-choice-p2-s3.mp3",
+    "duration": 2.952,
+    "words": [
+     0.04,
+     0.209,
+     0.47,
+     0.652,
+     0.743,
+     1.524,
+     1.694,
+     2.188,
+     2.293
+    ],
+    "hash": "51eeb6534f7b",
+    "provider": "edge:christopher"
+   }
+  ]
+ },
+ "too-available-p1": {
+  "total": 14.73,
+  "scenes": [
+   {
+    "file": "voiceovers/too-available-p1-s1.mp3",
+    "duration": 2.978,
+    "words": [
+     0.04,
+     0.509,
+     1.329,
+     1.694,
+     2.071,
+     2.228
+    ],
+    "hash": "25624b9be740",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/too-available-p1-s2.mp3",
+    "duration": 5.016,
+    "words": [
+     0.04,
+     0.248,
+     0.691,
+     0.886,
+     1.251,
+     2.776,
+     3.297,
+     3.766,
+     4.196,
+     4.326
+    ],
+    "hash": "3583403df7aa",
+    "text": "We value what feels scarce. Constant access lowers your value.",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/too-available-p1-s3.mp3",
+    "duration": 4.232,
+    "words": [
+     0.04,
+     0.248,
+     0.548,
+     0.965,
+     1.433,
+     1.85,
+     1.967,
+     3.571
+    ],
+    "hash": "a1f031edf446",
+    "provider": "edge:christopher"
+   }
+  ]
+ },
+ "too-available-p2": {
+  "total": 14.31,
+  "scenes": [
+   {
+    "file": "voiceovers/too-available-p2-s1.mp3",
+    "duration": 2.638,
+    "words": [
+     0.04,
+     0.209,
+     0.782,
+     1.251,
+     1.655,
+     1.772
+    ],
+    "hash": "5ddf4d262a52",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/too-available-p2-s2.mp3",
+    "duration": 5.851,
+    "words": [
+     0.04,
+     0.522,
+     1.108,
+     2.659,
+     2.998,
+     3.076,
+     3.388,
+     3.688,
+     3.779,
+     4.013,
+     4.586,
+     4.73,
+     4.912,
+     5.094
+    ],
+    "hash": "cbc951248741",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/too-available-p2-s3.mp3",
+    "duration": 3.318,
+    "words": [
+     0.04,
+     0.235,
+     0.626,
+     0.873,
+     2.308,
+     2.685,
+     2.92
+    ],
+    "hash": "f73888b70505",
     "provider": "edge:christopher"
    }
   ]

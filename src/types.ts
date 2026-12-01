@@ -47,6 +47,10 @@ export type VideoSpec = {
   template?: Template; // default "metaphor"
   audio?: string; // background track in public/audio/ (default: default-ambient.mp3)
   voice?: "ava" | "emma" | "christopher" | "andrew" | "eleven" | "none";
+  series?: string; // links Part 1 / Part 2 of the same topic
+  series_theme?: string; // shared art motif + character framing for every episode of the series
+  episode_badge?: string; // e.g. "PART 01" — top-left glass pill
+  cliffhanger_cta?: string; // final 1.5 s end card + sub-drop; "{handle}" → WATERMARK
   eleven_voice_id?: string; // optional ElevenLabs voice for this video
   scenes: Scene[];
   caption: string;

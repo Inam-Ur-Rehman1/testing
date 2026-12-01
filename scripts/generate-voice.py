@@ -19,6 +19,7 @@ EDGE = {"ava": ("en-US-AvaNeural", "-10%", "-2Hz"), "emma": ("en-US-EmmaNeural",
 ELEVEN_DEFAULT = "pNInz6obpgDQGcFmaJgB"  # Adam — deep, calm, authoritative
 ELEVEN_SETTINGS = {"stability": 0.50, "similarity_boost": 0.80, "style": 0.30}
 BREATH = 0.5; LEAD = {"unsent-note": 0.6}; TARGET = (11.0, 15.0); PAD_IN, PAD_OUT = 0.04, 0.12
+CTA_TAIL = 1.0  # extra seconds after the last line for the cliffhanger end card (must match src/timing.ts via manifest)
 norm = lambda w: re.sub(r"[^a-z0-9']", "", w.lower().replace("’", "'"))
 ffmpeg = lambda: ["ffmpeg"] if shutil.which("ffmpeg") else ["npx", "remotion", "ffmpeg"]
 
@@ -84,7 +85,7 @@ async def main():
     data = json.load(open(os.path.join(ROOT, "scripts.json"), encoding="utf-8"))
     old = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}
     sfx = {k: os.path.exists(os.path.join(ROOT, "public", "sfx", f"{k}.mp3")) for k in ("soft-pop", "air-whoosh", "whoosh", "deep-hit", "sub-drop", "chime")}
-    manifest = {"_meta": {"breath": BREATH, "lead": LEAD, "chime": sfx["chime"], "sfx": sfx}}
+    manifest = {"_meta": {"breath": BREATH, "lead": LEAD, "chime": sfx["chime"], "sfx": sfx, "ctaTail": CTA_TAIL}}
     for v in data["videos"]:
         key = args.voice or v.get("voice", "ava")
         if key == "none": continue
@@ -99,6 +100,9 @@ async def main():
             prev = (old.get(v["id"], {}).get("scenes") or [])
             prev = prev[n - 1] if len(prev) >= n else None
             if prev and prev.get("hash") == h and os.path.exists(path): scenes.append(prev); continue
+            # clips imported with scripts/import-voice.py (e.g. ElevenLabs via the connector) are kept while the text is unchanged
+            if prev and str(prev.get("provider", "")).startswith("elevenlabs") and prev.get("text") == text and os.path.exists(path) and v.get("voice") == "eleven":
+                scenes.append(prev); continue
             with tempfile.TemporaryDirectory() as tmp:
                 raw = os.path.join(tmp, "raw.mp3")
                 if use_eleven: words = eleven_synth(text, vid, raw)
@@ -108,11 +112,11 @@ async def main():
                 else: shutil.copy(raw, path); cut = 0.0
             dur = round(MP3(path).info.length, 3)
             spoken = [(w, max(0.0, a - cut)) for w, a, _ in words]
-            scenes.append({"file": f"voiceovers/{fname}", "duration": dur, "words": align(text.split(), spoken, dur), "hash": h,
+            scenes.append({"file": f"voiceovers/{fname}", "duration": dur, "words": align(text.split(), spoken, dur), "hash": h, "text": text,
                            "provider": "elevenlabs" if use_eleven else f"edge:{key}"})
             print(f"{v['id']} s{n}: {dur:.2f}s [{scenes[-1]['provider']}] “{text}”")
         lead = LEAD.get(v.get("template", "metaphor"), 0.0)
-        total = round(sum(lead + s["duration"] + BREATH for s in scenes), 2)
+        total = round(sum(lead + s["duration"] + BREATH for s in scenes) + (CTA_TAIL if v.get("cliffhanger_cta") else 0), 2)
         manifest[v["id"]] = {"total": total, "scenes": scenes}
         flag = "" if TARGET[0] <= total <= TARGET[1] else f"  ⚠ outside {TARGET[0]:.0f}–{TARGET[1]:.0f}s target"
         print(f"→ {v['id']}: {total}s total{flag}")

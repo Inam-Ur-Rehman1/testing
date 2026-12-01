@@ -5,7 +5,8 @@ import { TimeScale, scaleForScene } from "./components/Draw";
 import { Grain, Vignette } from "./components/Grain";
 import { Dust, ProgressBar, fadeInOut } from "./components/Polish";
 import { Watermark } from "./components/Watermark";
-import { HAS_CHIME, hasSfx, leadFor, sceneFrames, voFor, wordStarts } from "./timing";
+import { CTA_SECONDS, HAS_CHIME, hasSfx, leadFor, sceneFrames, voFor, wordStarts } from "./timing";
+import { CliffhangerCTA, EpisodeBadge } from "./components/Episode";
 import type { SceneProps } from "./templates/common";
 import { MetaphorScene } from "./templates/Metaphor";
 import { SplitScene } from "./templates/SplitComparison";
@@ -161,10 +162,20 @@ export const VideoComposition: React.FC<{ video: VideoSpec }> = ({ video }) => {
       )}
       {/* layer 4: chime on the key line (if not the last), deep hit on the final payoff line */}
       {video.scenes.map((scene, i) => (scene.key && i !== last ? <Sfx key={`c${i}`} name="chime" at={starts[i] + lead} volume={HIT_VOLUME} /> : null))}
-      <Sfx name={isArt ? "sub-drop" : "deep-hit"} at={starts[last] + lead} volume={HIT_VOLUME} />
+      {video.cliffhanger_cta ? (
+        <Sfx name="sub-drop" at={durationInFrames - Math.round(CTA_SECONDS * FPS)} volume={0.6} /> // sharp hit on the end card
+      ) : (
+        <Sfx name={isArt ? "sub-drop" : "deep-hit"} at={starts[last] + lead} volume={HIT_VOLUME} />
+      )}
       <Vignette />
       <Grain />
       {template !== "three-signs-list" && !isLoop ? <ProgressBar /> : null}
+      {video.episode_badge ? <EpisodeBadge text={video.episode_badge} /> : null}
+      {video.cliffhanger_cta ? (
+        <Sequence from={durationInFrames - Math.round(CTA_SECONDS * FPS)} layout="none">
+          <CliffhangerCTA text={video.cliffhanger_cta} />
+        </Sequence>
+      ) : null}
       <Watermark />
       <Audio src={staticFile(`audio/${video.audio ?? "default-ambient.mp3"}`)} volume={musicVolume} loop />
     </AbsoluteFill>

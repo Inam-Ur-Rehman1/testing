@@ -4,7 +4,7 @@ import { AnimatedArtworkScene } from "../components/AnimatedArtworkScene";
 import { FPS } from "../config";
 import { sans } from "../fonts";
 import { SCENES } from "../scenes";
-import { artFor, captionChunks, leadFor } from "../timing";
+import { artFor, captionChunks, leadFor, voFor } from "../timing";
 import type { SceneProps } from "./common";
 
 // Bold white caption in a dark glowing pill, safe zone bottom 340px. Springs in at `at`, out at `until`.
@@ -35,7 +35,9 @@ export const ArtworkScene: React.FC<SceneProps & { pre?: number }> = ({ video, s
     pills = [{ text: scene.caption, at: pre + lead + 3, until: end }]; // fixed punchy caption
   } else {
     const ch = captionChunks(video, index, dur); // synced 2–3 word chunks
-    pills = ch.map((c, k) => ({ text: c.text, at: pre + c.at, until: k < ch.length - 1 ? pre + ch[k + 1].at : end - 2 }));
+    const vo = voFor(video, index);
+    const voiceEnd = vo ? pre + lead + Math.round(vo.duration * FPS) + 10 : end - 2;
+    pills = ch.map((c, k) => ({ text: c.text, at: pre + c.at, until: k < ch.length - 1 ? pre + ch[k + 1].at : Math.min(end - 2, voiceEnd) }));
   }
   return (
     <AbsoluteFill>

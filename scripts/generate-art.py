@@ -1,5 +1,6 @@
 """Studio artwork generator for the `artwork` template.
-For every scene with an `art_prompt` (and no uploaded `image`), it creates a consistent editorial illustration:
+For every scene with an `art_prompt` (and no uploaded `image`), it creates a consistent editorial illustration
+(prefixed with the video's optional `series_theme`, so Part 1 and Part 2 share the same motif and characters):
   1. OpenAI gpt-image-1 (1024x1536, quality high)  — if OPENAI_API_KEY is set (GitHub secret)
   2. Pollinations (flux, 1080x1920, nologo)         — if POLLINATIONS_TOKEN is set (free tier adds a watermark, so it is never used without a token)
   3. otherwise nothing is generated and Remotion uses the scene's hand-drawn SVG `visual` instead.
@@ -20,8 +21,13 @@ OUT_W, OUT_H = 1080, 1920
 def http(req, timeout=240):
     with urllib.request.urlopen(req, timeout=timeout) as r: return r.read()
 
-def openai_image(prompt):
-    body = json.dumps({"model": "gpt-image-1", "prompt": f"{STYLE}\n\nScene: {prompt}", "size": "1024x1536", "quality": "high", "n": 1}).encode()
+def full_prompt(prompt, theme):
+    """Style wrapper + optional series motif so every episode of a series looks drawn by the same artist."""
+    motif = f"\n\nRecurring series motif and characters (keep identical in every episode): {theme}" if theme else ""
+    return f"{STYLE}{motif}\n\nScene: {prompt}"
+
+def openai_image(prompt, theme=None):
+    body = json.dumps({"model": "gpt-image-1", "prompt": full_prompt(prompt, theme), "size": "1024x1536", "quality": "high", "n": 1}).encode()
     req = urllib.request.Request("https://api.openai.com/v1/images/generations", data=body, method="POST",
                                  headers={"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}", "Content-Type": "application/json"})
     for attempt in range(4):
@@ -36,8 +42,8 @@ def openai_image(prompt):
             print(f"  OpenAI error: {e}"); time.sleep(10 + attempt * 15)
     return None
 
-def pollinations_image(prompt, seed):
-    url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(f"{prompt}. {STYLE}")
+def pollinations_image(prompt, seed, theme=None):
+    url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote((f"{theme}. " if theme else "") + f"{prompt}. {STYLE}")
            + f"?width={OUT_W}&height={OUT_H}&nologo=true&seed={seed}&model=flux")
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {os.environ['POLLINATIONS_TOKEN']}", "User-Agent": "coachflow-studio/1.0"})
     for attempt in range(6):
@@ -67,16 +73,19 @@ def main():
                 out[key] = s["image"]; continue                       # uploaded artwork wins
             prompt = s.get("art_prompt")
             if not prompt: continue
-            # cache: any provider's existing render of this exact prompt+style is reused
-            existing = [f for f in os.listdir(ART) if f.startswith("art-" + hashlib.sha1(f"{STYLE}|{prompt}".encode()).hexdigest()[:12])]
+            theme = v.get("series_theme")
+            h = hashlib.sha1(f"{STYLE}|{theme or ''}|{prompt}".encode()).hexdigest()[:12]
+            # cache: any provider's existing render of this exact style + series motif + prompt is reused
+            existing = [f for f in os.listdir(ART) if f.startswith(f"art-{h}")]
             if existing:
                 out[key] = existing[0]; cached += 1; continue
             if not provider:
                 missing += 1; continue
-            h = hashlib.sha1(f"{STYLE}|{prompt}".encode()).hexdigest()[:12]
             fname = f"art-{h}-{provider}.png"
+            # one seed per series → related composition/noise across Part 1 and Part 2
+            seed = int(hashlib.sha1((theme or prompt).encode()).hexdigest()[:6], 16)
             print(f"{key}: generating with {provider} …")
-            img = openai_image(prompt) if provider == "openai" else pollinations_image(prompt, int(h[:6], 16))
+            img = openai_image(prompt, theme) if provider == "openai" else pollinations_image(prompt, seed, theme)
             if img is None:
                 print(f"  ! failed — SVG fallback will be used"); missing += 1; continue
             finish(img, os.path.join(ART, fname)); out[key] = fname; made += 1
