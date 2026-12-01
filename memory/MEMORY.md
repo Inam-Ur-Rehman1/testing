@@ -6,7 +6,7 @@ Read the relevant note before building anything new. These are study notes; buil
 | Note | What it holds |
 |---|---|
 | [day100-split-stickman-format.md](day100-split-stickman-format.md) | The "Overthinker vs Doer" DAY 1 → DAY 100 split-screen stickman format (no-voice and voiceover versions), originality rule, original metaphors, build plan, open decisions — **studied only, not built** |
-| [viral-shorts-research.md](viral-shorts-research.md) | Verified metadata of the viral Dark Psychology / stickman Shorts and lessons (25–31 s length, 4K/60 fps, story > list) |
+| [viral-shorts-research.md](viral-shorts-research.md) | Viral Dark Psychology / stickman Shorts data: silent comparisons (4–13M views, 10–26 s) vs narrated Dark Psychology (1–2M views, higher like rates, 29–58 s); story > list; suggested silent-vs-voice A/B test |
 
 ## Standing user rules (short)
 - "Learn / study / check" = study only; create only on a clear "create / make it / start". Act, then report.

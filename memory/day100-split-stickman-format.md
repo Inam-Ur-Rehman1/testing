@@ -63,7 +63,8 @@ Other label pairs for variety: BUILDER/PLANNER, DISCIPLINE/MOTIVATION, ACTION/PE
   Christopher voice.
 
 ## Open decisions for the user
-1. Voiceover on every video (latest message) or the language-free no-voice version (first message)?
+1. Voiceover on every video (latest message) or the language-free no-voice version (first message)? — data in
+   `viral-shorts-research.md` favours silent for reach and voice for engagement; suggested: A/B test both from one pipeline.
 2. Which metaphors — the originals above or others?
 3. Remove Part 1 / Part 2 logic, or keep it as an optional template?
 4. Daily voice in GitHub Actions: paid ElevenLabs plan + API key (free tier has no commercial license) or free edge-tts.
