@@ -12,6 +12,8 @@ import { SplitScene } from "./templates/SplitComparison";
 import { ThreeSignsScene } from "./templates/ThreeSigns";
 import { UnsentScene } from "./templates/UnsentNote";
 import { LoopScene } from "./templates/LoopDiagram";
+import { ArtworkScene } from "./templates/Artwork";
+import { ART_BG } from "./components/AnimatedArtworkScene";
 import type { Scene, Template, VideoSpec } from "./types";
 
 const TEMPLATE_VIEWS: Record<Template, React.FC<SceneProps>> = {
@@ -20,11 +22,13 @@ const TEMPLATE_VIEWS: Record<Template, React.FC<SceneProps>> = {
   "three-signs-list": ThreeSignsScene,
   "unsent-note": UnsentScene,
   "seamless-loop-diagram": LoopScene,
+  artwork: ArtworkScene,
 };
+const XFADE = 6; // artwork: frames of overlap on each side of a cut → 0.4 s cross-dissolve
 
 // ===== 4-layer audio stack =====
 const VOICE_VOLUME = 1.0; // layer 1: calm narration
-const MUSIC_VOLUME = 0.14; // layer 2: dark ambient bed (ducks under the voice)
+const MUSIC_VOLUME = 0.16; // layer 2: dark ambient bed (ducks under the voice)
 const MUSIC_DUCKED = 0.6; //          ducked to 60 % of the bed while the voice speaks
 const SFX_VOLUME = 0.35; // layer 3: micro-SFX (pop / whoosh)
 const HIT_VOLUME = 0.45; // layer 4: deep hit / chime on the realization
@@ -50,6 +54,14 @@ const SceneWrap: React.FC<{ dur: number; loop: boolean; children: React.ReactNod
   );
 };
 
+// Artwork: overlapping cross-dissolve (no glow/push — the camera preset moves the image)
+const DissolveWrap: React.FC<{ len: number; first: boolean; last: boolean; children: React.ReactNode }> = ({ len, first, last, children }) => {
+  const f = useCurrentFrame();
+  const a = first ? interpolate(f, [0, 8], [0, 1], { extrapolateRight: "clamp" }) : interpolate(f, [0, XFADE * 2], [0, 1], { extrapolateRight: "clamp" });
+  const b = last ? interpolate(f, [len - 10, len], [1, 0], { extrapolateLeft: "clamp" }) : 1; // outgoing scene stays opaque underneath
+  return <AbsoluteFill style={{ opacity: Math.min(a, b) }}>{children}</AbsoluteFill>;
+};
+
 // Frames (inside a scene) where a caption block / bullet springs in → soft pop
 const popFrames = (template: Template, scene: Scene, index: number, dur: number, lead: number): number[] => {
   switch (template) {
@@ -61,6 +73,8 @@ const popFrames = (template: Template, scene: Scene, index: number, dur: number,
       return [lead];
     case "seamless-loop-diagram":
       return [1];
+    case "artwork":
+      return scene.caption ? [lead + 3] : []; // fixed caption springs in (synced chunks stay quiet)
     default:
       return [];
   }
@@ -97,10 +111,32 @@ export const VideoComposition: React.FC<{ video: VideoSpec }> = ({ video }) => {
     for (const [a, b] of windows) duck = Math.min(duck, interpolate(f, [a - 8, a, b, b + 12], [1, MUSIC_DUCKED, MUSIC_DUCKED, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
     return MUSIC_VOLUME * edge * duck;
   };
+  const isArt = template === "artwork";
   return (
-    <AbsoluteFill style={{ backgroundColor: COLORS.bg }}>
-      <Dust loopFrames={isLoop ? durationInFrames : undefined} />
-      {video.scenes.map((scene, i) => {
+    <AbsoluteFill style={{ backgroundColor: isArt ? ART_BG : COLORS.bg }}>
+      {!isArt ? <Dust loopFrames={isLoop ? durationInFrames : undefined} /> : null}
+      {isArt
+        ? video.scenes.map((scene, i) => {
+            const vo = voFor(video, i);
+            const pre = i > 0 ? XFADE : 0;
+            const post = i < last ? XFADE : 0;
+            const len = frames[i] + pre + post;
+            const props: SceneProps = { video, scene, index: i, dur: frames[i], starts: [], sceneStart: starts[i], frames, totalFrames: durationInFrames };
+            return (
+              <Sequence key={i} from={starts[i] - pre} durationInFrames={len} premountFor={15}>
+                <DissolveWrap len={len} first={i === 0} last={i === last}>
+                  <ArtworkScene {...props} pre={pre} />
+                </DissolveWrap>
+                {vo ? (
+                  <Sequence from={pre + lead} layout="none">
+                    <Audio src={staticFile(vo.file)} volume={VOICE_VOLUME} />
+                  </Sequence>
+                ) : null}
+              </Sequence>
+            );
+          })
+        : null}
+      {!isArt && video.scenes.map((scene, i) => {
         const vo = voFor(video, i);
         const props: SceneProps = { video, scene, index: i, dur: frames[i], starts: wordStarts(video, i, frames[i]), sceneStart: starts[i], frames, totalFrames: durationInFrames };
         return (
@@ -119,13 +155,13 @@ export const VideoComposition: React.FC<{ video: VideoSpec }> = ({ video }) => {
         );
       })}
       {/* layer 3: whoosh on every scene transition, pops on caption/bullet entrances */}
-      {!isLoop && starts.slice(1).map((s, i) => <Sfx key={`w${i}`} name="air-whoosh" at={s - 4} volume={SFX_VOLUME} />)}
+      {!isLoop && starts.slice(1).map((s, i) => <Sfx key={`w${i}`} name={isArt ? "whoosh" : "air-whoosh"} at={s - (isArt ? XFADE : 4)} volume={SFX_VOLUME} />)}
       {video.scenes.map((scene, i) =>
         popFrames(template, scene, i, frames[i], lead).map((p, k) => <Sfx key={`p${i}-${k}`} name="soft-pop" at={starts[i] + p} volume={SFX_VOLUME} />),
       )}
       {/* layer 4: chime on the key line (if not the last), deep hit on the final payoff line */}
       {video.scenes.map((scene, i) => (scene.key && i !== last ? <Sfx key={`c${i}`} name="chime" at={starts[i] + lead} volume={HIT_VOLUME} /> : null))}
-      <Sfx name="deep-hit" at={starts[last] + lead} volume={HIT_VOLUME} />
+      <Sfx name={isArt ? "sub-drop" : "deep-hit"} at={starts[last] + lead} volume={HIT_VOLUME} />
       <Vignette />
       <Grain />
       {template !== "three-signs-list" && !isLoop ? <ProgressBar /> : null}

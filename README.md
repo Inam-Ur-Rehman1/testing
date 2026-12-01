@@ -3,7 +3,15 @@
 Dark hand-drawn line-art psychology / healing videos (1080×1920, 30 fps) built with [Remotion](https://remotion.dev),
 with a free warm female voiceover (edge-tts · Ava), rendered in the cloud by GitHub Actions. No local PC, no API keys.
 
-**5 templates:** `metaphor` · `split-comparison` · `three-signs-list` · `unsent-note` · `seamless-loop-diagram`
+**6 templates:** `artwork` (editorial illustrations + 2.5D camera — Dark Psychology) · `metaphor` · `split-comparison` · `three-signs-list` · `unsent-note` · `seamless-loop-diagram`
+
+## Optional paid upgrades (GitHub → Settings → Secrets and variables → Actions)
+| Secret | What it upgrades | Without it |
+|---|---|---|
+| `OPENAI_API_KEY` | gpt-image-1 editorial ink illustrations (1024×1536, high), cached by hash in `public/art/` | hand-drawn SVG line art inside the 2.5D camera |
+| `ELEVENLABS_API_KEY` | deep calm male narrator (eleven_multilingual_v2, Adam by default) for `"voice": "eleven"` | free edge-tts Christopher |
+| `ELEVENLABS_VOICE_ID` | use a different ElevenLabs voice | Adam `pNInz6obpgDQGcFmaJgB` |
+| `POLLINATIONS_TOKEN` | Pollinations images without watermark (alternative to OpenAI) | not used |
 
 ## Daily workflow (5 minutes, works from your phone)
 1. Open **claude.ai/code** with this repo and type:
@@ -18,7 +26,9 @@ You can also re-render any time: Actions → Render videos → **Run workflow**.
 | Path | What it is |
 |---|---|
 | `scripts.json` | The videos to render (3–4 scenes each, 11–15 s) — see `examples/template-examples.json` |
-| `scripts/generate-voice.py` | Free edge-tts voiceover (Ava; `--voice emma` optional) + exact durations/word timings → `public/voiceovers/manifest.json` |
+| `scripts/generate-voice.py` | Voiceover (ElevenLabs if key, else free edge-tts Ava/Emma/Christopher/Andrew), silence-trimmed, exact durations + word timings → `public/voiceovers/manifest.json` |
+| `scripts/generate-art.py` | Editorial artwork for `artwork` scenes (OpenAI gpt-image-1 / tokened Pollinations), hash-cached → `public/art/manifest.json` |
+| `src/components/AnimatedArtworkScene.tsx` | 2.5D Ken Burns camera presets, dark blend, embers, light sweep |
 | `src/templates/` | The 5 video templates |
 | `scripts/generate-audio-assets.py` | Synthesizes `public/sfx/` (soft-pop, air-whoosh, deep-hit, chime) + `public/audio/default-ambient.mp3` — royalty-free |
 | `public/sfx/` | 4-layer sound: whoosh on cuts, pops on captions, deep hit on the payoff, chime on the key line |
@@ -35,8 +45,8 @@ You can also re-render any time: Actions → Render videos → **Run workflow**.
 ## Local commands (optional)
 ```bash
 npm ci
-pip install edge-tts mutagen numpy scipy
-python3 scripts/generate-audio-assets.py && python3 scripts/generate-voice.py
+pip install edge-tts mutagen numpy scipy pillow
+python3 scripts/generate-audio-assets.py && python3 scripts/generate-art.py && python3 scripts/generate-voice.py
 npm run studio      # live preview, incl. the "scene-library" composition
 npm run render      # render everything to output/
 ```

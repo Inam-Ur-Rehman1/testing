@@ -4,178 +4,593 @@
   "lead": {
    "unsent-note": 0.6
   },
-  "rate": "-10%",
-  "pitch": "-2Hz",
   "chime": true,
   "sfx": {
    "soft-pop": true,
    "air-whoosh": true,
+   "whoosh": true,
    "deep-hit": true,
+   "sub-drop": true,
    "chime": true
   }
  },
- "viral-01-quiet-people": {
-  "voice": "en-US-AvaNeural",
-  "total": 12.95,
+ "spotlight-effect-01": {
+  "total": 13.31,
   "scenes": [
    {
-    "file": "voiceovers/viral-01-quiet-people-s1.mp3",
-    "duration": 2.112,
+    "file": "voiceovers/spotlight-effect-01-s1.mp3",
+    "duration": 2.873,
     "words": [
-     0.1,
-     0.614,
-     1.031,
-     1.253
-    ],
-    "hash": "06c57834361c"
-   },
-   {
-    "file": "voiceovers/viral-01-quiet-people-s2.mp3",
-    "duration": 4.56,
-    "words": [
-     0.1,
-     0.336,
-     0.781,
-     1.586,
-     2.017,
-     2.656,
-     2.864,
-     3.364,
-     3.572
-    ],
-    "hash": "f485d2563802"
-   },
-   {
-    "file": "voiceovers/viral-01-quiet-people-s3.mp3",
-    "duration": 4.776,
-    "words": [
-     0.1,
-     0.517,
-     0.794,
-     0.933,
-     1.169,
-     1.308,
-     1.558,
-     2.794,
-     2.961,
-     3.322,
-     3.503,
-     3.6,
-     3.697,
-     3.822
-    ],
-    "hash": "a563389445e9"
-   }
-  ]
- },
- "viral-02-cold-vs-exhausted": {
-  "voice": "en-US-AvaNeural",
-  "total": 12.3,
-  "scenes": [
-   {
-    "file": "voiceovers/viral-02-cold-vs-exhausted-s1.mp3",
-    "duration": 2.256,
-    "words": [
-     0.1,
-     0.572,
-     0.822,
-     0.975,
-     1.308
-    ],
-    "hash": "83a8eb8a6748"
-   },
-   {
-    "file": "voiceovers/viral-02-cold-vs-exhausted-s2.mp3",
-    "duration": 3.792,
-    "words": [
-     0.1,
-     0.322,
-     0.531,
-     0.711,
-     0.864,
-     1.128,
-     1.919,
+     0.04,
+     0.561,
+     0.691,
+     1.147,
+     1.616,
+     1.811,
      2.058,
-     2.433,
-     2.517,
-     2.683
+     2.215
     ],
-    "hash": "2d805cf2823f"
+    "hash": "79bdc44c0146",
+    "provider": "edge:christopher"
    },
    {
-    "file": "voiceovers/viral-02-cold-vs-exhausted-s3.mp3",
-    "duration": 4.752,
+    "file": "voiceovers/spotlight-effect-01-s2.mp3",
+    "duration": 5.825,
     "words": [
-     0.1,
-     0.794,
-     1.058,
-     1.489,
-     2.225,
-     2.836,
-     3.031,
-     3.35
+     0.04,
+     0.274,
+     0.405,
+     0.965,
+     2.451,
+     2.816,
+     3.141,
+     3.519,
+     3.636,
+     4.17,
+     4.469,
+     4.743,
+     4.912,
+     5.068
     ],
-    "hash": "bdee8062ab02"
+    "hash": "ba76c27a34a3",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/spotlight-effect-01-s3.mp3",
+    "duration": 3.109,
+    "words": [
+     0.04,
+     0.431,
+     0.782,
+     0.847,
+     1.043,
+     1.16,
+     1.524,
+     1.772,
+     2.123,
+     2.605
+    ],
+    "hash": "0ce7defdbbfd",
+    "provider": "edge:christopher"
    }
   ]
  },
- "viral-03-three-signs-healing": {
-  "voice": "en-US-AvaNeural",
-  "total": 14.58,
+ "strategic-silence-01": {
+  "total": 14.98,
   "scenes": [
    {
-    "file": "voiceovers/viral-03-three-signs-healing-s1.mp3",
-    "duration": 3.048,
+    "file": "voiceovers/strategic-silence-01-s1.mp3",
+    "duration": 3.082,
     "words": [
-     0.1,
-     0.461,
-     0.947,
-     1.392,
-     1.558,
-     2.031
+     0.04,
+     0.522,
+     1.303,
+     1.472,
+     1.824,
+     2.019,
+     2.384
     ],
-    "hash": "d20c65b0723b"
+    "hash": "87b63641ad20",
+    "provider": "edge:christopher"
    },
    {
-    "file": "voiceovers/viral-03-three-signs-healing-s2.mp3",
-    "duration": 3.072,
+    "file": "voiceovers/strategic-silence-01-s2.mp3",
+    "duration": 5.956,
     "words": [
-     0.1,
-     0.336,
-     0.781,
-     1.531,
-     1.669,
-     2.031,
-     2.169
+     0.04,
+     0.769,
+     1.004,
+     1.277,
+     1.785,
+     1.98,
+     2.293,
+     3.857,
+     4.235,
+     4.586,
+     4.86,
+     4.977,
+     5.237,
+     5.355
     ],
-    "hash": "fc18f8b83ecc"
+    "hash": "e2808d71905b",
+    "provider": "edge:christopher"
    },
    {
-    "file": "voiceovers/viral-03-three-signs-healing-s3.mp3",
-    "duration": 3.36,
+    "file": "voiceovers/strategic-silence-01-s3.mp3",
+    "duration": 4.441,
     "words": [
-     0.1,
-     0.836,
-     1.183,
-     2.114,
-     2.406
+     0.04,
+     0.73,
+     1.121,
+     2.842,
+     3.141,
+     3.284,
+     3.401,
+     3.623,
+     3.714
     ],
-    "hash": "f005f32ac9bf"
+    "hash": "d7c537a7c2e1",
+    "provider": "edge:christopher"
+   }
+  ]
+ },
+ "door-in-the-face-01": {
+  "total": 14.95,
+  "scenes": [
+   {
+    "file": "voiceovers/door-in-the-face-01-s1.mp3",
+    "duration": 2.116,
+    "words": [
+     0.04,
+     0.392,
+     0.548,
+     0.991,
+     1.394
+    ],
+    "hash": "05ad631016ac",
+    "provider": "edge:christopher"
    },
    {
-    "file": "voiceovers/viral-03-three-signs-healing-s4.mp3",
-    "duration": 3.096,
+    "file": "voiceovers/door-in-the-face-01-s2.mp3",
+    "duration": 6.949,
     "words": [
-     0.1,
-     0.35,
-     0.586,
-     0.794,
-     1.336,
-     1.683,
-     1.989,
-     2.156
+     0.04,
+     0.313,
+     0.587,
+     1.904,
+     2.178,
+     2.412,
+     2.698,
+     3.206,
+     3.545,
+     4.977,
+     5.316,
+     5.446,
+     6.149
     ],
-    "hash": "4a1bdf7fda99"
+    "hash": "c75145639993",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/door-in-the-face-01-s3.mp3",
+    "duration": 4.389,
+    "words": [
+     0.04,
+     0.678,
+     1.082,
+     1.459,
+     2.829,
+     3.128,
+     3.297,
+     3.415,
+     3.584,
+     3.662
+    ],
+    "hash": "c1fa974e831c",
+    "provider": "edge:christopher"
+   }
+  ]
+ },
+ "pratfall-effect-01": {
+  "total": 13.44,
+  "scenes": [
+   {
+    "file": "voiceovers/pratfall-effect-01-s1.mp3",
+    "duration": 1.959,
+    "words": [
+     0.04,
+     0.509,
+     0.834,
+     0.965,
+     1.238,
+     1.355
+    ],
+    "hash": "b8e858b9d5a4",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/pratfall-effect-01-s2.mp3",
+    "duration": 6.06,
+    "words": [
+     0.04,
+     0.274,
+     0.392,
+     0.991,
+     2.477,
+     2.62,
+     2.998,
+     3.48,
+     3.883,
+     4.118,
+     4.209,
+     4.717,
+     5.081,
+     5.302
+    ],
+    "hash": "b65ab24e318a",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/pratfall-effect-01-s3.mp3",
+    "duration": 3.918,
+    "words": [
+     0.04,
+     0.535,
+     0.782,
+     0.938,
+     2.36,
+     2.763,
+     3.024,
+     3.206
+    ],
+    "hash": "67f9091aac8f",
+    "provider": "edge:christopher"
+   }
+  ]
+ },
+ "weaponized-incompetence-01": {
+  "total": 13.86,
+  "scenes": [
+   {
+    "file": "voiceovers/weaponized-incompetence-01-s1.mp3",
+    "duration": 2.821,
+    "words": [
+     0.04,
+     0.222,
+     0.496,
+     0.795,
+     0.977,
+     1.394,
+     1.59,
+     1.941,
+     2.071,
+     2.175,
+     2.397
+    ],
+    "hash": "9de096989a0d",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/weaponized-incompetence-01-s2.mp3",
+    "duration": 4.676,
+    "words": [
+     0.04,
+     0.73,
+     1.759,
+     2.058,
+     2.136,
+     2.579,
+     3.295,
+     3.451,
+     3.621,
+     3.959
+    ],
+    "hash": "bdc1b957d73f",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/weaponized-incompetence-01-s3.mp3",
+    "duration": 4.859,
+    "words": [
+     0.04,
+     0.535,
+     0.652,
+     1.056,
+     2.399,
+     2.698,
+     2.829,
+     2.985,
+     3.362,
+     3.701,
+     3.87,
+     4.3
+    ],
+    "hash": "99d13d091d34",
+    "provider": "edge:christopher"
+   }
+  ]
+ },
+ "zeigarnik-effect-01": {
+  "total": 14.25,
+  "scenes": [
+   {
+    "file": "voiceovers/zeigarnik-effect-01-s1.mp3",
+    "duration": 2.038,
+    "words": [
+     0.04,
+     0.287,
+     0.548,
+     0.652,
+     0.991,
+     1.329,
+     1.603
+    ],
+    "hash": "7147e82672bb",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/zeigarnik-effect-01-s2.mp3",
+    "duration": 6.766,
+    "words": [
+     0.04,
+     0.274,
+     0.392,
+     1.03,
+     2.516,
+     2.776,
+     3.141,
+     3.493,
+     3.753,
+     3.896,
+     4.521,
+     4.821,
+     5.12,
+     5.485,
+     5.654,
+     6.097
+    ],
+    "hash": "01b8198a283a",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/zeigarnik-effect-01-s3.mp3",
+    "duration": 3.944,
+    "words": [
+     0.04,
+     0.352,
+     0.86,
+     1.16,
+     1.29,
+     1.563,
+     2.201,
+     2.345,
+     2.631,
+     2.8,
+     2.983,
+     3.243
+    ],
+    "hash": "c07d44dddb82",
+    "provider": "edge:christopher"
+   }
+  ]
+ },
+ "mirroring-calm-01": {
+  "total": 14.59,
+  "scenes": [
+   {
+    "file": "voiceovers/mirroring-calm-01-s1.mp3",
+    "duration": 2.273,
+    "words": [
+     0.04,
+     0.196,
+     0.691,
+     1.082,
+     1.603,
+     1.72
+    ],
+    "hash": "6905cc435040",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/mirroring-calm-01-s2.mp3",
+    "duration": 6.426,
+    "words": [
+     0.04,
+     0.444,
+     1.212,
+     1.576,
+     1.915,
+     3.454,
+     3.909,
+     4.599,
+     4.808,
+     5.185,
+     5.511,
+     5.836
+    ],
+    "hash": "e44b79901662",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/mirroring-calm-01-s3.mp3",
+    "duration": 4.389,
+    "words": [
+     0.04,
+     0.496,
+     1.264,
+     1.433,
+     1.72,
+     1.941,
+     3.336,
+     3.61,
+     3.766
+    ],
+    "hash": "30525672a810",
+    "provider": "edge:christopher"
+   }
+  ]
+ },
+ "contrast-principle-01": {
+  "total": 14.8,
+  "scenes": [
+   {
+    "file": "voiceovers/contrast-principle-01-s1.mp3",
+    "duration": 3.03,
+    "words": [
+     0.04,
+     0.899,
+     1.199,
+     1.511,
+     1.655,
+     2.215,
+     2.332
+    ],
+    "hash": "e8a6914e2eb0",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/contrast-principle-01-s2.mp3",
+    "duration": 6.008,
+    "words": [
+     0.04,
+     0.222,
+     0.522,
+     2.23,
+     2.594,
+     3.011,
+     3.87,
+     4.365,
+     4.677,
+     5.068,
+     5.237,
+     5.316
+    ],
+    "hash": "f3d9396bddbc",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/contrast-principle-01-s3.mp3",
+    "duration": 4.258,
+    "words": [
+     0.04,
+     0.925,
+     1.264,
+     1.72,
+     3.115,
+     3.48
+    ],
+    "hash": "23275432c342",
+    "provider": "edge:christopher"
+   }
+  ]
+ },
+ "intermittent-reinforcement-01": {
+  "total": 13.41,
+  "scenes": [
+   {
+    "file": "voiceovers/intermittent-reinforcement-01-s1.mp3",
+    "duration": 2.717,
+    "words": [
+     0.04,
+     0.457,
+     0.925,
+     1.173,
+     1.316,
+     1.668,
+     1.837
+    ],
+    "hash": "4a6bc7da7404",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/intermittent-reinforcement-01-s2.mp3",
+    "duration": 5.329,
+    "words": [
+     0.04,
+     0.821,
+     1.329,
+     1.629,
+     1.733,
+     3.115,
+     3.349,
+     3.714,
+     4.274
+    ],
+    "hash": "77ec92832474",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/intermittent-reinforcement-01-s3.mp3",
+    "duration": 3.866,
+    "words": [
+     0.04,
+     0.222,
+     0.548,
+     1.251,
+     1.394,
+     1.472,
+     2.92,
+     3.271
+    ],
+    "hash": "791bd351cf62",
+    "provider": "edge:christopher"
+   }
+  ]
+ },
+ "gray-rock-method-01": {
+  "total": 14.95,
+  "scenes": [
+   {
+    "file": "voiceovers/gray-rock-method-01-s1.mp3",
+    "duration": 2.482,
+    "words": [
+     0.04,
+     0.548,
+     0.886,
+     1.238,
+     1.368,
+     1.498
+    ],
+    "hash": "5991b9232f8b",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/gray-rock-method-01-s2.mp3",
+    "duration": 6.139,
+    "words": [
+     0.04,
+     0.209,
+     0.522,
+     0.886,
+     1.59,
+     1.928,
+     2.579,
+     2.944,
+     3.074,
+     4.534,
+     4.99,
+     5.107,
+     5.446
+    ],
+    "hash": "0d3bfd66451d",
+    "provider": "edge:christopher"
+   },
+   {
+    "file": "voiceovers/gray-rock-method-01-s3.mp3",
+    "duration": 4.833,
+    "words": [
+     0.04,
+     0.261,
+     0.678,
+     1.121,
+     1.472,
+     2.084,
+     2.241,
+     3.649,
+     4.079
+    ],
+    "hash": "fc9c00df3064",
+    "provider": "edge:christopher"
    }
   ]
  }

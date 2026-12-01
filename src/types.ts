@@ -17,7 +17,10 @@ export const ICONS = [
 ] as const;
 export type Icon = (typeof ICONS)[number];
 
-export const TEMPLATES = ["metaphor", "split-comparison", "seamless-loop-diagram", "three-signs-list", "unsent-note"] as const;
+export const TEMPLATES = ["metaphor", "split-comparison", "seamless-loop-diagram", "three-signs-list", "unsent-note", "artwork"] as const;
+
+export const MOTIONS = ["slow-push-in", "pull-back-reveal", "pan-left", "pan-right", "dramatic-pan-left", "dramatic-pan-right", "subtle-float"] as const;
+export type Motion = (typeof MOTIONS)[number];
 export type Template = (typeof TEMPLATES)[number];
 
 export type Side = { label?: string; caption: string; icon: Icon };
@@ -31,8 +34,11 @@ export type Scene = {
   left?: Side; // split-comparison: "What it looks like"
   right?: Side; // split-comparison: "What it really is"
   icon?: Icon; // three-signs-list: the sign's icon
-  caption?: string; // three-signs-list: crisp micro-caption under the icon
+  caption?: string; // three-signs-list micro-caption · artwork: optional fixed 2–3 word caption (default: synced word chunks)
   node?: string; // seamless-loop-diagram: short label of this step in the cycle
+  image?: string; // artwork: file in public/art/ (auto-generated from art_prompt if missing)
+  art_prompt?: string; // artwork: black-and-white illustration prompt for the fallback generator
+  motion?: Motion; // artwork: camera preset
 };
 
 export type VideoSpec = {
@@ -40,7 +46,8 @@ export type VideoSpec = {
   title?: string;
   template?: Template; // default "metaphor"
   audio?: string; // background track in public/audio/ (default: default-ambient.mp3)
-  voice?: "ava" | "emma" | "none";
+  voice?: "ava" | "emma" | "christopher" | "andrew" | "eleven" | "none";
+  eleven_voice_id?: string; // optional ElevenLabs voice for this video
   scenes: Scene[];
   caption: string;
   hashtags: string[];

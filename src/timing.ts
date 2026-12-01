@@ -1,4 +1,5 @@
 import manifest from "../public/voiceovers/manifest.json";
+import artManifest from "../public/art/manifest.json";
 import { DEFAULT_SCENE_SECONDS, FPS } from "./config";
 import type { VideoSpec } from "./types";
 
@@ -38,4 +39,24 @@ export const wordStarts = (video: VideoSpec, i: number, dur: number): number[] =
   if (v && v.words.length === words.length) return v.words.map((t) => Math.max(0, Math.round(lead + t * FPS) - 2));
   const per = Math.max(2, Math.min(5, Math.floor((dur * 0.45) / words.length)));
   return words.map((_, k) => Math.round(lead) + 4 + k * per);
+};
+
+// Artwork image for a scene (generated, cached or uploaded) — undefined → hand-drawn SVG fallback
+const ART = artManifest as Record<string, string>;
+export const artFor = (video: VideoSpec, i: number): string | undefined => ART[`${video.id}#${i}`];
+
+// Spoken word groups (2–3 words) with the frame each group starts — for synced bold captions
+export const captionChunks = (video: VideoSpec, i: number, dur: number): { text: string; at: number }[] => {
+  const words = video.scenes[i].text.split(/\s+/).filter(Boolean);
+  const starts = wordStarts(video, i, dur);
+  const chunks: { text: string; at: number }[] = [];
+  let k = 0;
+  while (k < words.length) {
+    let n = words.length - k <= 3 ? words.length - k : 2 + (k % 2); // groups of 2–3, never a lonely last word
+    if (words.length - k - n === 1) n += 1;
+    const grp = words.slice(k, k + n);
+    chunks.push({ text: grp.join(" ").replace(/\.\.\./g, "…"), at: starts[k] });
+    k += n;
+  }
+  return chunks;
 };

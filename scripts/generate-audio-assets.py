@@ -3,6 +3,8 @@
   public/sfx/air-whoosh.mp3     smooth low-passed noise sweep (250 ms) — scene transitions
   public/sfx/deep-hit.mp3       cinematic 55 Hz sub pulse + soft chime (1.2 s) — final payoff line
   public/sfx/chime.mp3          soft bass-drop + glass chime — key realization line (if not the last scene)
+  public/sfx/whoosh.mp3         same whoosh under the short name used by the artwork pipeline
+  public/sfx/sub-drop.mp3       deep sub-bass drop (no chime) — final psychological reveal (artwork template)
   public/audio/default-ambient.mp3  dark slow pad, Dm9 -> Bbmaj7 — used when a video has no "audio"
 Run: python scripts/generate-audio-assets.py   (numpy, scipy, ffmpeg or `npx remotion ffmpeg`)
 """
@@ -70,6 +72,12 @@ def key_chime():
     bell *= np.minimum(1, t / 0.004) * 0.35
     return norm(fade(reverb(bass + bell, 2.5, 0.3), 0.002, 0.4), 0.85)
 
+def sub_drop():
+    t = t_(1.8)
+    sub = np.sin(2 * np.pi * np.cumsum(32 + 70 * np.exp(-t * 5)) / SR) * np.exp(-t * 1.9)
+    body = np.tanh(2.2 * sub) * 0.8 + lp(rng.standard_normal(len(t)), 180) * np.exp(-t * 8) * 0.3
+    return norm(fade(reverb(body, 1.2, 0.15, 900), 0.003, 0.3))
+
 def default_ambient(dur=24.0):
     t = t_(dur)
     def hz(m): return 440 * 2 ** ((m - 69) / 12)
@@ -90,7 +98,8 @@ def default_ambient(dur=24.0):
 
 if __name__ == "__main__":
     save(soft_pop(), "public/sfx/soft-pop.mp3", 0)
-    save(air_whoosh(), "public/sfx/air-whoosh.mp3", 6)
+    w = air_whoosh(); save(w, "public/sfx/air-whoosh.mp3", 6); save(w, "public/sfx/whoosh.mp3", 6)
+    save(sub_drop(), "public/sfx/sub-drop.mp3", 0)
     save(deep_hit(), "public/sfx/deep-hit.mp3", 9)
     save(key_chime(), "public/sfx/chime.mp3", 9)
     save(default_ambient(), "public/audio/default-ambient.mp3", 11)
