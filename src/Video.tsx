@@ -13,6 +13,7 @@ import { ThreeSignsScene } from "./templates/ThreeSigns";
 import { UnsentScene } from "./templates/UnsentNote";
 import { LoopScene } from "./templates/LoopDiagram";
 import { ArtworkScene } from "./templates/Artwork";
+import { SplitContrastScene } from "./templates/SplitContrast";
 import { ART_BG } from "./components/AnimatedArtworkScene";
 import type { Scene, Template, VideoSpec } from "./types";
 
@@ -23,6 +24,7 @@ const TEMPLATE_VIEWS: Record<Template, React.FC<SceneProps>> = {
   "unsent-note": UnsentScene,
   "seamless-loop-diagram": LoopScene,
   artwork: ArtworkScene,
+  "split-contrast": SplitContrastScene,
 };
 const XFADE = 6; // artwork: frames of overlap on each side of a cut → 0.4 s cross-dissolve
 
@@ -111,7 +113,8 @@ export const VideoComposition: React.FC<{ video: VideoSpec }> = ({ video }) => {
     for (const [a, b] of windows) duck = Math.min(duck, interpolate(f, [a - 8, a, b, b + 12], [1, MUSIC_DUCKED, MUSIC_DUCKED, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
     return MUSIC_VOLUME * edge * duck;
   };
-  const isArt = template === "artwork";
+  const isArt = template === "artwork" || template === "split-contrast"; // image templates: overlapping cross-dissolves
+  const ArtView = template === "split-contrast" ? SplitContrastScene : ArtworkScene;
   return (
     <AbsoluteFill style={{ backgroundColor: isArt ? ART_BG : COLORS.bg }}>
       {!isArt ? <Dust loopFrames={isLoop ? durationInFrames : undefined} /> : null}
@@ -125,7 +128,7 @@ export const VideoComposition: React.FC<{ video: VideoSpec }> = ({ video }) => {
             return (
               <Sequence key={i} from={starts[i] - pre} durationInFrames={len} premountFor={15}>
                 <DissolveWrap len={len} first={i === 0} last={i === last}>
-                  <ArtworkScene {...props} pre={pre} />
+                  <ArtView {...props} pre={pre} />
                 </DissolveWrap>
                 {vo ? (
                   <Sequence from={pre + lead} layout="none">

@@ -116,11 +116,21 @@ async def main():
                            "provider": "elevenlabs" if use_eleven else f"edge:{key}"})
             print(f"{v['id']} s{n}: {dur:.2f}s [{scenes[-1]['provider']}] “{text}”")
         lead = LEAD.get(v.get("template", "metaphor"), 0.0)
-        total = round(sum(lead + s["duration"] + BREATH for s in scenes) + (CTA_TAIL if v.get("cliffhanger_cta") else 0), 2)
+        holds = sum(float(sc.get("hold", 0)) for sc in v["scenes"])
+        total = round(sum(lead + s["duration"] + BREATH for s in scenes) + holds + (CTA_TAIL if v.get("cliffhanger_cta") else 0), 2)
         manifest[v["id"]] = {"total": total, "scenes": scenes}
         flag = "" if TARGET[0] <= total <= TARGET[1] else f"  ⚠ outside {TARGET[0]:.0f}–{TARGET[1]:.0f}s target"
         print(f"→ {v['id']}: {total}s total{flag}")
-    keep = {s["file"].split("/")[-1] for k, m in manifest.items() if k != "_meta" for s in m["scenes"]}
+    keep = {s["file"].split("/")[-1] for k, m in manifest.items() if not k.startswith("_") for s in m["scenes"] if s}
+    # paid ElevenLabs clips are never deleted: they move to the manifest's _archive so they can be reused later
+    archive = old.get("_archive", {})
+    for vid_old, m in old.items():
+        if vid_old.startswith("_") or vid_old in manifest: continue
+        paid = [s for s in (m.get("scenes") or []) if s and str(s.get("provider", "")).startswith("elevenlabs")]
+        if paid: archive[vid_old] = m
+    for m in archive.values():
+        keep |= {s["file"].split("/")[-1] for s in m.get("scenes", []) if s}
+    if archive: manifest["_archive"] = archive
     for f in os.listdir(OUT):
         if f.endswith(".mp3") and f not in keep: os.remove(os.path.join(OUT, f))
     json.dump(manifest, open(MANIFEST, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

@@ -7,7 +7,7 @@ export const ART_BG = "#0A0A0C";
 const ease = Easing.bezier(0.33, 0, 0.15, 1); // smooth, non-linear camera
 
 // Camera transform for each preset (u = 0→1 through the scene, t = seconds for organic drift)
-const camera = (motion: Motion, u: number, t: number) => {
+export const camera = (motion: Motion, u: number, t: number) => {
   const e = ease(Math.min(1, Math.max(0, u)));
   switch (motion) {
     case "slow-push-in":

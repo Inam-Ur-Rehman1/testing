@@ -17,7 +17,7 @@ export const ICONS = [
 ] as const;
 export type Icon = (typeof ICONS)[number];
 
-export const TEMPLATES = ["metaphor", "split-comparison", "seamless-loop-diagram", "three-signs-list", "unsent-note", "artwork"] as const;
+export const TEMPLATES = ["metaphor", "split-comparison", "seamless-loop-diagram", "three-signs-list", "unsent-note", "artwork", "split-contrast"] as const;
 
 export const MOTIONS = ["slow-push-in", "pull-back-reveal", "pan-left", "pan-right", "dramatic-pan-left", "dramatic-pan-right", "subtle-float"] as const;
 export type Motion = (typeof MOTIONS)[number];
@@ -25,12 +25,16 @@ export type Template = (typeof TEMPLATES)[number];
 
 export type Side = { label?: string; caption: string; icon: Icon };
 
+// split-contrast: one panel of the top/bottom diptych
+export type Panel = { prompt: string; motion?: Motion; visual?: Visual };
+
 export type Scene = {
   text: string; // spoken + shown (word by word, synced to the voice)
   visual?: Visual; // metaphor drawing (metaphor template, or hook/payoff scenes of other templates)
   duration?: number; // seconds — only used when there is no voiceover
   emphasis?: string[]; // words shown in italic
   key?: boolean; // the key realization line → bass-drop + chime
+  hold?: number; // extra seconds to hold the scene after its voiceover (e.g. let a split screen sink in)
   left?: Side; // split-comparison: "What it looks like"
   right?: Side; // split-comparison: "What it really is"
   icon?: Icon; // three-signs-list: the sign's icon
@@ -39,6 +43,8 @@ export type Scene = {
   image?: string; // artwork: file in public/art/ (auto-generated from art_prompt if missing)
   art_prompt?: string; // artwork: black-and-white illustration prompt for the fallback generator
   motion?: Motion; // artwork: camera preset
+  top?: Panel; // split-contrast: reactive / chaotic side (upper half)
+  bottom?: Panel; // split-contrast: composed / winning side (lower half)
 };
 
 export type VideoSpec = {
@@ -48,6 +54,8 @@ export type VideoSpec = {
   audio?: string; // background track in public/audio/ (default: default-ambient.mp3)
   voice?: "ava" | "emma" | "christopher" | "andrew" | "eleven" | "none";
   series?: string; // links Part 1 / Part 2 of the same topic
+  top_label?: string; // split-contrast: e.g. "THE OVERTHINKER" (muted red tag)
+  bottom_label?: string; // split-contrast: e.g. "THE CALM MIND" (white/cyan tag)
   series_theme?: string; // shared art motif + character framing for every episode of the series
   episode_badge?: string; // e.g. "PART 01" — top-left glass pill
   cliffhanger_cta?: string; // final 1.5 s end card + sub-drop, e.g. "Part 2 is live on my profile →"

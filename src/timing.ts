@@ -28,8 +28,9 @@ export const sceneFrames = (video: VideoSpec): number[] =>
   video.scenes.map((s, i) => {
     const v = voFor(video, i);
     const tail = video.cliffhanger_cta && i === video.scenes.length - 1 ? CTA_TAIL : 0;
-    if (!v) return Math.round(((s.duration ?? DEFAULT_SCENE_SECONDS) + tail) * FPS);
-    return Math.round((leadFor(video) + v.duration + BREATH + tail) * FPS);
+    const hold = s.hold ?? 0;
+    if (!v) return Math.round(((s.duration ?? DEFAULT_SCENE_SECONDS) + tail + hold) * FPS);
+    return Math.round((leadFor(video) + v.duration + BREATH + tail + hold) * FPS);
   });
 
 export const videoFrames = (video: VideoSpec) => sceneFrames(video).reduce((a, b) => a + b, 0);
@@ -45,8 +46,18 @@ export const wordStarts = (video: VideoSpec, i: number, dur: number): number[] =
 };
 
 // Artwork image for a scene (generated, cached or uploaded) — undefined → hand-drawn SVG fallback
-const ART = artManifest as Record<string, string>;
-export const artFor = (video: VideoSpec, i: number): string | undefined => ART[`${video.id}#${i}`];
+type ArtEntry = string | { file: string; split?: number };
+const ART = artManifest as Record<string, ArtEntry>;
+const artEntry = (video: VideoSpec, i: number) => ART[`${video.id}#${i}`];
+export const artFor = (video: VideoSpec, i: number): string | undefined => {
+  const e = artEntry(video, i);
+  return typeof e === "string" ? e : e?.file;
+};
+// split-contrast: where the diptych's seam is (fraction of the image height)
+export const artSplit = (video: VideoSpec, i: number): number => {
+  const e = artEntry(video, i);
+  return typeof e === "object" && e?.split ? e.split : 0.5;
+};
 
 // Spoken word groups (≤ 3 words, broken at punctuation = the voice's natural pauses) with their start frame
 export const captionChunks = (video: VideoSpec, i: number, dur: number): { text: string; at: number }[] => {
