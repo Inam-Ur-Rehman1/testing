@@ -88,7 +88,7 @@ class LicenceTests(unittest.TestCase):
 
     def test_unlicensed_cached_clip_is_revoiced_and_licensed_clip_is_reused(self):
         c = ctx()
-        tag = f"eleven|{c['voice']}|{c['model']}|{json.dumps(voice.ELEVEN_SETTINGS, sort_keys=True)}|{va.STUDIO_VERSION}"
+        tag = voice.settings_tag(c)
         text = VIDEO["scenes"][0]["text"]
         clip = {"file": "voiceovers/unit-test-video-s1.mp3", "duration": 2.0, "words": [0.1] * 8, "text": text,
                 "hash": hashlib.sha1(f"{tag}|{text}".encode()).hexdigest()[:12], "provider": "edge:christopher"}
@@ -139,7 +139,7 @@ class LicenceTests(unittest.TestCase):
                 return 200, {"tier": tier, "status": "active"}
             if path.startswith("/voices/"):
                 return 200, {"name": "George"}
-            return 200, [{"model_id": "eleven_v3", "name": "Eleven v3"}]
+            return 200, [{"model_id": "eleven_v4", "name": "Eleven v4"}, {"model_id": "eleven_multilingual_v2", "name": "Multilingual v2"}]
         env = {"ELEVENLABS_API_KEY": "k", "ELEVENLABS_VOICE_ID": "", "ELEVENLABS_MODEL_ID": ""}
         for tier in ("starter", "free"):
             with mock.patch.object(voice, "_request", fake), mock.patch.dict(os.environ, env), \
@@ -164,11 +164,78 @@ class LicenceTests(unittest.TestCase):
 
 
 class VoiceTests(unittest.TestCase):
-    def test_humanized_defaults(self):
-        self.assertEqual(voice.ELEVEN_SETTINGS, {"stability": 0.30, "similarity_boost": 0.75, "style": 0.45, "use_speaker_boost": True})
-        self.assertEqual(voice.ELEVEN_MODEL, "eleven_v3")
+    def test_declan_sage_on_eleven_v4_defaults(self):
+        self.assertEqual(voice.ELEVEN_DEFAULT, "kqVT88a5QfII1HNAEPTJ")  # Declan Sage
+        self.assertEqual(voice.ELEVEN_MODEL, "eleven_v4")
         self.assertEqual(voice.FALLBACK_MODEL, "eleven_multilingual_v2")
-        self.assertNotIn(voice.ELEVEN_DEFAULT, ("pNInz6obpgDQGcFmaJgB", "nPczCjzI2devNBz1zQrb"))  # not Adam / Brian
+        self.assertEqual(voice.eleven_settings("eleven_v4"), {"stability": 0.32, "similarity_boost": 0.78})
+        self.assertEqual(voice.eleven_settings("eleven_multilingual_v2"),
+                         {"stability": 0.32, "similarity_boost": 0.78, "style": 0.42, "use_speaker_boost": True})
+        self.assertIn("Declan Sage", voice.KNOWN_VOICES[voice.ELEVEN_DEFAULT])
+
+    def test_voice_id_can_be_overridden(self):
+        env = {"ELEVENLABS_API_KEY": "", "ELEVENLABS_VOICE_ID": "JBFqnCBsd6RMkjVDRZzb", "ELEVENLABS_MODEL_ID": ""}
+        seen = {}
+        def fake_video(v, c, old):
+            seen.update(c)
+            raise voice.VoiceError("stop")
+        with mock.patch.dict(os.environ, env), mock.patch.object(sys, "argv", ["generate-voice.py"]), \
+                mock.patch.object(voice, "voice_video", fake_video):
+            with self.assertRaises(SystemExit):
+                voice.main()
+        self.assertEqual((seen["voice"], seen["model"]), ("JBFqnCBsd6RMkjVDRZzb", "eleven_v4"))
+
+    def test_raw_http_request_is_well_formed(self):
+        captured = {}
+        class Resp:
+            status = 200
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self): return json.dumps({"audio_base64": "", "alignment": {}}).encode()
+        def fake_urlopen(req, timeout=0):
+            captured.update(url=req.full_url, method=req.get_method(), headers=dict(req.header_items()), body=json.loads(req.data))
+            return Resp()
+        with mock.patch.object(voice.urllib.request, "urlopen", fake_urlopen), mock.patch("builtins.open", mock.mock_open()):
+            voice.eleven_synth("You're not lazy... you're overloaded.", voice.ELEVEN_DEFAULT, "eleven_v4", "/dev/null", "secret-key")
+        self.assertEqual(captured["url"], "https://api.elevenlabs.io/v1/text-to-speech/kqVT88a5QfII1HNAEPTJ/with-timestamps?output_format=mp3_44100_128")
+        self.assertEqual(captured["method"], "POST")
+        self.assertEqual(captured["headers"]["Content-type"], "application/json")
+        self.assertEqual(captured["headers"]["Xi-api-key"], "secret-key")
+        self.assertEqual(captured["body"], {"text": "You're not lazy... you're overloaded.", "model_id": "eleven_v4",
+                                            "voice_settings": {"stability": 0.32, "similarity_boost": 0.78}})
+
+    def test_fallback_payload_adds_style_and_speaker_boost(self):
+        sent = []
+        def fake(path, key, body=None, method="GET", timeout=120, raw=False):
+            sent.append(body)
+            return 200, {"audio_base64": base64.b64encode(b"mp3").decode(), "alignment": {}}
+        with mock.patch.object(voice, "_request", fake), mock.patch("builtins.open", mock.mock_open()):
+            voice.eleven_synth("Hello.", voice.ELEVEN_DEFAULT, "eleven_multilingual_v2", "/dev/null", "k")
+        self.assertEqual(sent[0]["model_id"], "eleven_multilingual_v2")
+        self.assertEqual(sent[0]["voice_settings"], {"stability": 0.32, "similarity_boost": 0.78, "style": 0.42, "use_speaker_boost": True})
+
+    def test_describe_falls_back_when_v4_is_not_offered(self):
+        def fake(path, key, *a, **k):
+            if path.startswith("/voices/"):
+                return 200, {"name": "Declan Sage - Wise, Deliberate, Captivating"}
+            return 200, [{"model_id": "eleven_multilingual_v2", "name": "Eleven Multilingual v2"}]
+        with mock.patch.object(voice, "_request", fake):
+            name, model, model_name = voice.describe(voice.ELEVEN_DEFAULT, "eleven_v4", "k")
+        self.assertEqual((model, model_name), ("eleven_multilingual_v2", "Eleven Multilingual v2"))
+
+    def test_library_voice_without_metadata_is_not_fatal_but_unusable_voice_is(self):
+        def fake(path, key, *a, **k):
+            if path.startswith("/voices/"):
+                return 404, {"detail": {"status": "voice_not_found", "message": "A voice with this id was not found."}}
+            return 200, [{"model_id": "eleven_v4", "name": "Eleven v4"}]
+        with mock.patch.object(voice, "_request", fake):
+            name, model, _ = voice.describe(voice.ELEVEN_DEFAULT, "eleven_v4", "k")
+        self.assertEqual((name, model), (voice.KNOWN_VOICES[voice.ELEVEN_DEFAULT], "eleven_v4"))
+        tts_404 = lambda *a, **k: (404, {"detail": {"status": "voice_not_found", "message": "A voice with the voice_id was not found."}})
+        with mock.patch.object(voice, "_request", tts_404):
+            with self.assertRaises(voice.VoiceError) as e:
+                voice.eleven_synth("Hello.", "unknownvoice", "eleven_multilingual_v2", "/dev/null", "k")
+        self.assertIn("My Voices", str(e.exception))
 
     def test_new_line_without_key_raises(self):
         with self.assertRaises(voice.VoiceError) as e:
@@ -195,8 +262,8 @@ class VoiceTests(unittest.TestCase):
             words, used = voice.eleven_synth("Hi you", voice.ELEVEN_DEFAULT, voice.ELEVEN_MODEL, "/dev/null", "k")
         path, body = sent[0]
         self.assertIn("/with-timestamps", path)
-        self.assertEqual(body["model_id"], voice.ELEVEN_MODEL)
-        self.assertEqual(body["voice_settings"], voice.ELEVEN_SETTINGS)
+        self.assertEqual(body["model_id"], "eleven_v4")
+        self.assertEqual(body["voice_settings"], {"stability": 0.32, "similarity_boost": 0.78})  # no style / speaker boost on v4
         self.assertEqual([w[0] for w in words], ["Hi", "you"])
 
     def test_api_error_is_raised_not_swallowed(self):
@@ -214,26 +281,27 @@ class VoiceTests(unittest.TestCase):
             return 200, {"audio_base64": base64.b64encode(b"mp3").decode(), "alignment": {}}
         with mock.patch.object(voice, "_request", fake), mock.patch("builtins.open", mock.mock_open()):
             _, used = voice.eleven_synth("Hello.", voice.ELEVEN_DEFAULT, "eleven_v3", "/dev/null", "k")
-        self.assertEqual(calls[0]["stability"], 0.30)
+        self.assertEqual(calls[0]["stability"], 0.32)
         self.assertEqual(used["stability"], 0.5)
 
-    def test_v3_unavailable_signals_fallback(self):
-        with mock.patch.object(voice, "_request", lambda *a, **k: (403, {"detail": {"message": "eleven_v3 is not available for this voice"}})):
-            with self.assertRaises(voice.ModelUnavailable):
-                voice.eleven_synth("Hello there.", voice.ELEVEN_DEFAULT, "eleven_v3", "/dev/null", "k")
+    def test_v4_rejection_signals_fallback(self):
+        for msg in ("eleven_v4 is not available for this voice", "This voice is not compatible with the selected model"):
+            with mock.patch.object(voice, "_request", lambda *a, m=msg, **k: (400, {"detail": {"message": m}})):
+                with self.assertRaises(voice.ModelUnavailable, msg=msg):
+                    voice.eleven_synth("Hello there.", voice.ELEVEN_DEFAULT, "eleven_v4", "/dev/null", "k")
 
     def test_video_is_revoiced_on_fallback_model(self):
         models = []
         def fake_synth(text, voice_id, model, path, key):
             models.append(model)
-            if model == "eleven_v3":
-                raise voice.ModelUnavailable("eleven_v3 can't be used here")
+            if model == "eleven_v4":
+                raise voice.ModelUnavailable("eleven_v4 can't be used here")
             raise voice.VoiceError("stop after the fallback call")  # no real audio needed for this check
-        c = ctx(model="eleven_v3")
+        c = ctx(model="eleven_v4")
         with mock.patch.object(voice, "eleven_synth", fake_synth):
             with self.assertRaises(voice.VoiceError):
                 voice.voice_video(VIDEO, c, {})
-        self.assertEqual(models, ["eleven_v3", "eleven_multilingual_v2"])
+        self.assertEqual(models, ["eleven_v4", "eleven_multilingual_v2"])
         self.assertEqual(c["model"], "eleven_multilingual_v2")
 
     def test_studio_mic_finish_runs_and_keeps_inner_pauses(self):

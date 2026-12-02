@@ -61,14 +61,17 @@ Every video uses exactly one archetype (`template`) and one of its metaphors (`m
   with the retired keys `ava` / `emma` / `christopher` / `andrew` get the ElevenLabs narrator. Read-only check (no
   credits): `python3 scripts/generate-voice.py --check-licence` or Actions → **Voice licence check** → Run workflow.
 - **Human studio-mic narrator on every video** (`"voice": "eleven"`, `scripts/generate-voice.py`): ElevenLabs only.
-  Narrator **George** `JBFqnCBsd6RMkjVDRZzb` (premade storyteller; override with `ELEVENLABS_VOICE_ID` — on the paid plan
-  Voice Library narrators such as "Christian - Warm Documentary Narrator" `KMLpM4tgKxYUlv81Ue0p` work too, after adding
-  them to My Voices). Model **`eleven_v3`**, automatic fallback to `eleven_multilingual_v2` when the
-  account / voice can't use v3 (`ELEVENLABS_MODEL_ID` overrides). Settings: stability 0.30, similarity_boost 0.75,
-  style 0.45, use_speaker_boost. **Studio-mic finish** on every clip (`scripts/voice_align.py`, needs a full ffmpeg —
+  Narrator **Declan Sage** `kqVT88a5QfII1HNAEPTJ` (user, 2026-12-02: deep, resonant, slightly husky documentary
+  narrator — Voice Library, works on the paid plan; `ELEVENLABS_VOICE_ID` overrides it). Model **`eleven_v4`**, automatic
+  fallback to `eleven_multilingual_v2` when the API or the voice rejects v4 — the whole video is then re-voiced on the
+  fallback, never mixed (`ELEVENLABS_MODEL_ID` overrides). `voice_settings` per model: **eleven_v4 = {stability 0.32,
+  similarity_boost 0.78} only** (v4 has no style / speaker boost — tone comes from the words, punctuation and "..."
+  beats); **eleven_multilingual_v2 fallback = + style 0.42 + use_speaker_boost true**. The log and the run summary print
+  the voice name + id, the model and the exact `voice_settings` sent. **Studio-mic finish** on every clip (`scripts/voice_align.py`, needs a full ffmpeg —
   Remotion's bundled one has no audio filters): level-matched to −20 dB speech, 80 Hz high-pass, +2 dB warmth at 180 Hz,
   light 2:1 compression (≈3–4 dB less loud-vs-soft spread), −1 dBFS limiter. Only leading / trailing dead air longer than
-  150 ms is trimmed — breaths and "..." pauses inside a line stay. The log prints the exact voice + model.
+  150 ms is trimmed — breaths and "..." pauses inside a line stay (checked 2026-12-02 on Declan Sage v4: the 0.8 s
+  pause after "line..." is kept).
   Connector clips can still be imported — only from the paid account (check the connector's `account_get_usage` tier
   first): `python3 scripts/import-voice.py <id> <scene#> "<content_url>" elevenlabs:connector:<name> --plan <tier>`
   (a free plan is refused).

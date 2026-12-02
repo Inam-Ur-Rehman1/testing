@@ -11,8 +11,8 @@ with a licensed ElevenLabs narrator (paid plan only — free voices were removed
 | Secret | What it upgrades | Without it |
 |---|---|---|
 | `OPENAI_API_KEY` | gpt-image-1 editorial ink illustrations (1024×1536, high), cached by hash in `public/art/` | hand-drawn SVG line art inside the 2.5D camera |
-| `ELEVENLABS_API_KEY` | **required** — key from the paid ElevenLabs account (commercial licence); the narrator George on eleven_v3 | the voice step stops (no free fallback) |
-| `ELEVENLABS_VOICE_ID` | use a different ElevenLabs voice | George `JBFqnCBsd6RMkjVDRZzb` |
+| `ELEVENLABS_API_KEY` | **required** — key from the paid ElevenLabs account (commercial licence); the narrator Declan Sage on eleven_v4 (fallback eleven_multilingual_v2) | the voice step stops (no free fallback) |
+| `ELEVENLABS_VOICE_ID` | use a different ElevenLabs voice | Declan Sage `kqVT88a5QfII1HNAEPTJ` |
 | `POLLINATIONS_TOKEN` | Pollinations images without watermark (alternative to OpenAI) | not used |
 
 ## Daily workflow (5 minutes, works from your phone)

@@ -8,12 +8,13 @@ Microsoft edge-tts voices were removed on 2026-12-02 because they are not licens
 
   ELEVENLABS_API_KEY    required for every line that has to be (re)voiced; a key from the paid account (needs "User: Read"
                         if the key is restricted, so the plan can be verified)
-  ELEVENLABS_VOICE_ID   default George JBFqnCBsd6RMkjVDRZzb — premade "Warm, Captivating Storyteller"; Voice Library
-                        narrators (e.g. Christian KMLpM4tgKxYUlv81Ue0p) also work on the paid plan
-  ELEVENLABS_MODEL_ID   default eleven_v3; falls back to eleven_multilingual_v2 automatically when the account or voice
-                        can't use v3 (stability is snapped to a v3 preset only if the API demands it)
-Voice settings: stability 0.30, similarity_boost 0.75, style 0.45, use_speaker_boost — breath variation, inflection,
-emotional weight. Studio-mic finish on every clip (scripts/voice_align.py): level-matched, 80 Hz high-pass, +2 dB warmth at
+  ELEVENLABS_VOICE_ID   default Declan Sage kqVT88a5QfII1HNAEPTJ — deep, slightly husky documentary narrator (Voice
+                        Library voice, paid plan); any other voice id overrides it
+  ELEVENLABS_MODEL_ID   default eleven_v4; falls back to eleven_multilingual_v2 automatically when the API or the voice
+                        rejects v4 (the whole video is then re-voiced on the fallback so it never mixes models)
+Voice settings per model: eleven_v4 {stability 0.32, similarity_boost 0.78} (v4 has no style / speaker boost — mood
+comes from the words, "..." beats and punctuation); eleven_multilingual_v2 fallback adds style 0.42 + use_speaker_boost.
+The log prints the voice name + id, the model and the settings actually sent. Studio-mic finish on every clip (scripts/voice_align.py): level-matched, 80 Hz high-pass, +2 dB warmth at
 180 Hz, light 2:1 compression, −1 dBFS limiter. Only leading / trailing dead air longer than 150 ms is trimmed; every
 breath and "..." beat pause inside a line is kept.
 
@@ -35,11 +36,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public", "voiceovers"); MANIFEST = os.path.join(OUT, "manifest.json")
 LICENCE_FILE = os.path.join(ROOT, "output", "voice-licence.txt")
 API = "https://api.elevenlabs.io/v1"
-ELEVEN_DEFAULT = "JBFqnCBsd6RMkjVDRZzb"  # George — warm, captivating storyteller (premade, not one of the overused faceless-channel voices)
-ELEVEN_MODEL = "eleven_v3"
-FALLBACK_MODEL = "eleven_multilingual_v2"  # used automatically when the account / voice can't run eleven_v3
-ELEVEN_SETTINGS = {"stability": 0.30, "similarity_boost": 0.75, "style": 0.45, "use_speaker_boost": True}
-KNOWN_VOICES = {ELEVEN_DEFAULT: "George - Warm, Captivating Storyteller", "pqHfZKP75CvOlQylNhV4": "Bill - Wise, Mature, Balanced",
+ELEVEN_DEFAULT = "kqVT88a5QfII1HNAEPTJ"  # Declan Sage — deep, resonant, slightly husky documentary narrator (Voice Library)
+ELEVEN_MODEL = "eleven_v4"
+FALLBACK_MODEL = "eleven_multilingual_v2"  # used automatically when the API / voice rejects eleven_v4
+ELEVEN_SETTINGS = {"stability": 0.32, "similarity_boost": 0.78}  # eleven_v4: only stability + similarity exist
+FALLBACK_SETTINGS = {**ELEVEN_SETTINGS, "style": 0.42, "use_speaker_boost": True}  # only on eleven_multilingual_v2
+KNOWN_VOICES = {ELEVEN_DEFAULT: "Declan Sage - Wise, Deliberate, Captivating", "JBFqnCBsd6RMkjVDRZzb": "George - Warm, Captivating Storyteller",
+                "pqHfZKP75CvOlQylNhV4": "Bill - Wise, Mature, Balanced",
                 "KMLpM4tgKxYUlv81Ue0p": "Christian - Warm Documentary Narrator", "nPczCjzI2devNBz1zQrb": "Brian", "pNInz6obpgDQGcFmaJgB": "Adam"}
 RETIRED_VOICES = ("ava", "emma", "christopher", "andrew")  # old free edge-tts voices — not licensed for monetised videos
 LICENSED_STATUS = ("active", "trialing", "past_due")  # subscription states of a paid plan
@@ -71,13 +74,17 @@ def warn(msg):
     print(f"⚠ {msg}")
 
 
+def summary(msg):
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+            fh.write(f"**Voiceover:** {msg}\n\n")
+
+
 def notice(msg):
     if GHA:
         print(f"::notice title=Voiceover::{msg}")
     print(msg)
-    if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
-            fh.write(f"**Voiceover:** {msg}\n\n")
+    summary(msg)
 
 
 def licensed(clip):
@@ -98,7 +105,13 @@ def voice_key(video, override=None):
 
 # ── ElevenLabs ────────────────────────────────────────────────────────────────────────────────────────────────────────
 def eleven_settings(model):
-    return dict(ELEVEN_SETTINGS)
+    """voice_settings sent with each request: style + speaker boost exist only on eleven_multilingual_v2."""
+    return dict(FALLBACK_SETTINGS if model == FALLBACK_MODEL else ELEVEN_SETTINGS)
+
+
+def settings_tag(ctx):
+    """Cache key part: a clip is reused only while voice, model, settings and the studio finish are unchanged."""
+    return f"eleven|{ctx['voice']}|{ctx['model']}|{json.dumps(eleven_settings(ctx['model']), sort_keys=True)}|{STUDIO_VERSION}"
 
 
 def payload(text, model, settings):
@@ -167,9 +180,10 @@ def describe(voice_id, model, key):
         name = KNOWN_VOICES.get(voice_id, voice_id)  # key without voices_read — the TTS call still validates the voice
     elif code == 401:
         raise VoiceError(f"ElevenLabs rejected ELEVENLABS_API_KEY (HTTP 401: {msg})")
-    elif code in (400, 404):
-        raise VoiceError(f"voice {voice_id} is not available to this ElevenLabs account (HTTP {code}: {msg}). "
-                         "Use a voice from My Voices or a premade voice in ELEVENLABS_VOICE_ID.")
+    elif code in (400, 404):  # Voice Library voices can be usable without readable metadata — the TTS call decides
+        name = KNOWN_VOICES.get(voice_id, voice_id)
+        warn(f"voice {voice_id} has no readable metadata here (HTTP {code}: {msg}); the first text-to-speech call will "
+             "confirm it")
     else:
         raise VoiceError(f"could not reach ElevenLabs (HTTP {code}: {msg})")
     code, d = _request("/models", key, timeout=30)
@@ -207,8 +221,11 @@ def eleven_synth(text, voice_id, model, path, key):
             warn(f"{model} has no word timestamps ({msg}); timing the line from the audio instead")
             endpoint, timestamps = f"/text-to-speech/{voice_id}?output_format=mp3_44100_128", False
             continue
-        if model != FALLBACK_MODEL and code in (400, 402, 403, 404, 422) and re.search(r"model|v3|not (?:supported|available)|upgrade|plan", msg, re.I):
+        if model != FALLBACK_MODEL and code in (400, 402, 403, 404, 422) and re.search(r"model|v[34]|not (?:supported|available|compatible)|upgrade|plan", msg, re.I):
             raise ModelUnavailable(f"{model} can't be used here (HTTP {code}: {msg})")
+        if code in (400, 404) and re.search(r"voice", msg, re.I):
+            raise VoiceError(f"voice {voice_id} can't be used by this ElevenLabs account (HTTP {code}: {msg}). In ElevenLabs "
+                             "open Voice Library, search the voice and add it to My Voices, or set ELEVENLABS_VOICE_ID.")
         raise VoiceError(f"ElevenLabs text-to-speech failed (HTTP {code}: {msg})")
     else:
         raise VoiceError("ElevenLabs text-to-speech kept failing after retries")
@@ -271,10 +288,10 @@ def trim(src, dst, t0, t1):
 # ── main ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 def voice_video(v, ctx, old):
     """Returns the manifest scenes for one video, all commercially licensed (reused or freshly voiced)."""
-    settings_tag = f"eleven|{ctx['voice']}|{ctx['model']}|{json.dumps(ELEVEN_SETTINGS, sort_keys=True)}|{STUDIO_VERSION}"
+    tag = settings_tag(ctx)
     scenes = []
     for n, s in enumerate(v["scenes"], 1):
-        text = s["text"]; h = hashlib.sha1(f"{settings_tag}|{text}".encode()).hexdigest()[:12]
+        text = s["text"]; h = hashlib.sha1(f"{tag}|{text}".encode()).hexdigest()[:12]
         fname = f"{v['id']}-s{n}.mp3"; path = os.path.join(OUT, fname)
         prev = (old.get(v["id"], {}).get("scenes") or [])
         prev = prev[n - 1] if len(prev) >= n else None
@@ -294,7 +311,9 @@ def voice_video(v, ctx, old):
             try:
                 words, used = eleven_synth(text, ctx["voice"], ctx["model"], raw, ctx["key"])
             except ModelUnavailable as e:  # re-voice the whole video on the fallback model so it never mixes models
-                warn(f"{e} — falling back to {FALLBACK_MODEL} for this run")
+                msg = (f"{e} — re-voicing {v['id']} and the rest of this run on {FALLBACK_MODEL} with voice_settings "
+                       f"{json.dumps(eleven_settings(FALLBACK_MODEL), sort_keys=True)}")
+                warn(msg); summary(msg)
                 ctx["model"] = FALLBACK_MODEL
                 return voice_video(v, ctx, old)
             if words:
@@ -305,7 +324,8 @@ def voice_video(v, ctx, old):
                 dur, starts = trim_and_time(raw, path, text, pad_in=DEAD_AIR, pad_out=DEAD_AIR)
         provider = f"elevenlabs:{ctx['voice']}:{ctx['model']}"
         scenes.append({"file": f"voiceovers/{fname}", "duration": dur, "words": starts, "hash": h, "text": text, "provider": provider,
-                       "voice_name": ctx["voice_name"], "model": ctx["model"], "licence": ctx["licence"],
+                       "voice_name": ctx["voice_name"], "voice_id": ctx["voice"], "model": ctx["model"], "settings": used,
+                       "licence": ctx["licence"],
                        "licensed_on": time.strftime("%Y-%m-%d", time.gmtime())})
         print(f"{v['id']} s{n}: {dur:.2f}s [{provider} · {ctx['licence']}] “{text}”")
     return scenes
@@ -345,12 +365,16 @@ def main():
             name, model, model_name = describe(ctx["voice"], ctx["model"], key)
         except VoiceError as e:
             fail(str(e))
-        notice(f"Licence check passed — {plan} · narrator {name} ({ctx['voice']}) · model {model} ({model_name}). "
-               "Daily videos will be voiced with a commercial licence.")
+        notice(f"Licence check passed — {plan} · narrator {name} · voice id {ctx['voice']} · model {model} ({model_name}) · "
+               f"voice_settings {json.dumps(eleven_settings(model), sort_keys=True)}. Daily videos will be voiced with a commercial licence.")
         return
     os.makedirs(OUT, exist_ok=True)
-    data = json.load(open(os.path.join(ROOT, "scripts.json"), encoding="utf-8"))
-    old = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}
+    with open(os.path.join(ROOT, "scripts.json"), encoding="utf-8") as fh:
+        data = json.load(fh)
+    old = {}
+    if os.path.exists(MANIFEST):
+        with open(MANIFEST, encoding="utf-8") as fh:
+            old = json.load(fh)
     keys = {v["id"]: voice_key(v, args.voice) for v in data["videos"]}
     if "eleven" in keys.values() and key:
         try:
@@ -363,10 +387,9 @@ def main():
                 ctx["voice_name"], ctx["model"], model_name = describe(ctx["voice"], ctx["model"], key)
             except VoiceError as e:
                 fail(str(e))
-            s = ELEVEN_SETTINGS
-            notice(f"ElevenLabs narrator: {ctx['voice_name']} ({ctx['voice']}) · model: {ctx['model']} ({model_name}) · "
-                   f"licence: {plan} · stability {s['stability']} · similarity {s['similarity_boost']} · style {s['style']} · "
-                   f"speaker boost {'on' if s['use_speaker_boost'] else 'off'} · studio-mic finish (80 Hz HPF, +2 dB @ 180 Hz, 2:1 comp)")
+            notice(f"ElevenLabs narrator: {ctx['voice_name']} · voice id {ctx['voice']} · model {ctx['model']} ({model_name}) · "
+                   f"voice_settings {json.dumps(eleven_settings(ctx['model']), sort_keys=True)} · licence: {plan} · "
+                   "studio-mic finish (80 Hz HPF, +2 dB @ 180 Hz, 2:1 comp, edges trimmed only past 150 ms)")
     elif "eleven" in keys.values():
         print(f"ELEVENLABS_API_KEY not set — reusing licensed ElevenLabs clips only (narrator {ctx['voice_name']}, {ctx['model']})")
     sfx = {k: os.path.exists(os.path.join(ROOT, "public", "sfx", f"{k}.mp3")) for k in ("soft-pop", "air-whoosh", "whoosh", "deep-hit", "sub-drop", "chime", "day100-drop", "tap", "scribble", "tick")}
@@ -408,7 +431,8 @@ def main():
     for f in os.listdir(OUT):
         if f.endswith(".mp3") and f not in keep:
             os.remove(os.path.join(OUT, f))
-    json.dump(manifest, open(MANIFEST, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    with open(MANIFEST, "w", encoding="utf-8") as fh:
+        json.dump(manifest, fh, indent=1, ensure_ascii=False)
     write_licence_file(data["videos"], keys, manifest)
     print("wrote public/voiceovers/manifest.json + output/voice-licence.txt")
 

@@ -33,7 +33,7 @@ rendered; daily rotation in `scripts/auto-generate-daily.py`.
 - The counter must follow the voice: Day 100 lands exactly when beat 3 starts (counter speed = voice-driven, not fixed).
 - Voice: deep male. In our setup that is ElevenLabs **Brian** (`nPczCjzI2devNBz1zQrb`) via the connector — the premade
   "Adam" is now described as a bright, brash tenor. (The free edge-tts fallback was removed on 2026-12-02 — not
-  licensed for monetised videos; daily narrator is now George on a paid plan, see CLAUDE.md.)
+  licensed for monetised videos; daily narrator is now Declan Sage on eleven_v4, paid plan, see CLAUDE.md.)
 - Cost estimate via the connector: 3 lines × 2 takes ≈ 150–300 credits per video (free tier: 10,000 / month).
 
 ## Originality rule (important)

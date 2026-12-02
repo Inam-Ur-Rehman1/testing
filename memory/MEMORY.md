@@ -12,9 +12,9 @@ Read the relevant note before building anything new. These are study notes; buil
 ## Standing user rules (short)
 - "Learn / study / check" = study only; create only on a clear "create / make it / start". Act, then report.
 - No handle, no @-mention, no watermark, no Part 1 / Part 2. Every video ends with a 2-line payoff + 1.5 s "FOLLOW / FOR MORE" card.
-- Narration must sound like a real person on a studio mic: ElevenLabs George (JBFqnCBsd6RMkjVDRZzb), eleven_v3 with
-  automatic fallback to eleven_multilingual_v2, stability .30 / similarity .75 / style .45, studio-mic finish (80 Hz HPF,
-  +2 dB @ 180 Hz, light comp).
+- Narration must sound like a real person on a studio mic: ElevenLabs **Declan Sage** (kqVT88a5QfII1HNAEPTJ, user's
+  pick 2026-12-02) on **eleven_v4** {stability .32, similarity .78}; automatic fallback to eleven_multilingual_v2 with
+  + style .42 + speaker boost; studio-mic finish (80 Hz HPF, +2 dB @ 180 Hz, light comp, edges trimmed only past 150 ms).
 - **Licensed narration only** (user, 2026-12-02: "use only licensed"): paid ElevenLabs plan verified every run, no
   fallback voice; edge-tts removed from code + repo; unlicensed clips are re-voiced. All edge-tts videos were removed
   from Drive on 2026-12-02 (14 MP4s, incl. the 4 starters the Apps Script had already posted to YouTube).
