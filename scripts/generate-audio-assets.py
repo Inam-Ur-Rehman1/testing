@@ -6,8 +6,9 @@
   public/sfx/whoosh.mp3         same whoosh under the short name used by the artwork pipeline
   public/sfx/sub-drop.mp3       deep sub-bass drop (no chime) — final psychological reveal (artwork template)
   public/audio/default-ambient.mp3  dark slow pad, Dm9 -> Bbmaj7 — used when a video has no "audio"
-  public/audio/cinematic-rise.mp3   rising tense pulse for the viral archetypes; HARD CUT at exactly 20.0 s (aligned to
-                                     the Day 100 payoff in Remotion), then a low aftermath pad until 28 s
+  public/audio/cinematic-rise.mp3   rising tense pulse for the viral archetypes, 30 s: the build peaks at 20.0 s (lined up
+                                     with the Day 100 payoff in Remotion), then the bed carries on at a steady level — no
+                                     hard cut — and Remotion fades it out over the last 0.5 s of the video
   public/sfx/day100-drop.mp3     heavy cinematic bass drop + impact for the payoff line
   public/sfx/tap.mp3, scribble.mp3, tick.mp3   small work sounds (hammer/brick tap, marker scribble, clock tick)
 Run: python scripts/generate-audio-assets.py   (numpy, scipy, ffmpeg or `npx remotion ffmpeg`)
@@ -83,46 +84,50 @@ def sub_drop():
     body = np.tanh(2.2 * sub) * 0.8 + lp(rng.standard_normal(len(t)), 180) * np.exp(-t * 8) * 0.3
     return norm(fade(reverb(body, 1.2, 0.15, 900), 0.003, 0.3))
 
-def cinematic_rise(dur=28.0, cut=20.0):
-    t = t_(dur); x = np.zeros_like(t); n_cut = int(cut * SR)
+def cinematic_rise(dur=30.0, peak=20.0, sustain=0.7, settle=0.35):
+    """Rising tense pulse for the viral archetypes. The build peaks at `peak` s — Remotion lines that moment up with the
+    payoff frame — and then the same bed carries on, settling smoothly (`settle` s) to a steady `sustain` level: no hard
+    cut, so it runs under the payoff and the COACHFLOW sting, and Remotion fades it out over the last 0.5 s of the video.
+    `dur` covers any video up to 25 s (user, 2026-12-02). The shared random draws happen in the same order as the old
+    hard-cut version, so every other asset this script writes stays byte-identical."""
+    t = t_(dur); x = np.zeros_like(t); n = len(t); n_peak = int(peak * SR)
     hz = lambda m: 440 * 2 ** ((m - 69) / 12)
-    bpm = 108; beat = 60 / bpm; tr = t[:n_cut]; u = tr / cut                           # 0..1 build
+    bpm = 108; beat = 60 / bpm; u = np.minimum(t / peak, 1.0)                          # 0..1 build, then holds at the peak
     # sub drone + slowly rising low strings
-    x[:n_cut] += np.sin(2 * np.pi * hz(26) * tr) * (0.25 + 0.35 * u)
+    x += np.sin(2 * np.pi * hz(26) * t) * (0.25 + 0.35 * u)
     for m, a in [(50, .5), (53, .35), (57, .3)]:
-        f = hz(m) * 2 ** (np.floor(u * 4) / 12)                                          # steps up a semitone every quarter
+        f = hz(m) * 2 ** (np.minimum(np.floor(u * 4), 3) / 12)                         # a semitone up every quarter, then holds
         for det in (-0.12, 0.0, 0.1):
-            x[:n_cut] += signal.sawtooth(2 * np.pi * f * (1 + det / 100) * tr) * a * 0.05 * (0.3 + 0.7 * u)
-    # staccato pulse on eighths, filter opening as it builds
-    pulse = np.zeros(n_cut); step = beat / 2; k = 0
-    while k * step < cut:
-        s0 = int(k * step * SR); L = int(0.11 * SR); seg = np.arange(min(L, n_cut - s0)) / SR
+            x += signal.sawtooth(2 * np.pi * f * (1 + det / 100) * t) * a * 0.05 * (0.3 + 0.7 * u)
+    # staccato pulse on eighths, filter opening as it builds (fully open from the peak on)
+    pulse = np.zeros(n); step = beat / 2; k = 0
+    while k * step < dur:
+        s0 = int(k * step * SR); L = int(0.11 * SR); seg = np.arange(min(L, n - s0)) / SR
         m = 38 if (k % 8) not in (3, 7) else 41
-        pulse[s0:s0 + len(seg)] += signal.sawtooth(2 * np.pi * hz(m) * seg) * np.exp(-seg * 26) * (0.35 + 0.65 * (k * step / cut))
+        pulse[s0:s0 + len(seg)] += signal.sawtooth(2 * np.pi * hz(m) * seg) * np.exp(-seg * 26) * (0.35 + 0.65 * min(k * step / peak, 1))
         k += 1
     blocks = []
-    for i in range(0, n_cut, 2205):
-        fc = 300 + 3200 * (i / n_cut) ** 1.6
+    for i in range(0, n, 2205):
+        fc = 300 + 3200 * min(i / n_peak, 1) ** 1.6
         blocks.append(lp(pulse[max(0, i - 2000): i + 2205], fc)[-len(pulse[i:i + 2205]):])
-    x[:n_cut] += np.concatenate(blocks) * 0.5
-    # ticking clock that gets denser: quarters → eighths → sixteenths
-    for i in range(int(cut / (beat / 4))):
-        tt = i * beat / 4; dens = 4 if tt < cut * 0.4 else 2 if tt < cut * 0.75 else 1
+    x += np.concatenate(blocks) * 0.5
+    # ticking clock that gets denser into the peak: quarters → eighths → sixteenths
+    for i in range(int(peak / (beat / 4))):
+        tt = i * beat / 4; dens = 4 if tt < peak * 0.4 else 2 if tt < peak * 0.75 else 1
         if i % dens: continue
         s0 = int(tt * SR); L = int(0.03 * SR); seg = np.arange(L) / SR
-        x[s0:s0 + L] += hp(rng.standard_normal(L), 3500) * np.exp(-seg * 300) * (0.12 + 0.2 * tt / cut)
-    # noise riser into the cut
-    r0 = int((cut - 3.0) * SR); rn = hp(rng.standard_normal(n_cut - r0), 1500) * np.linspace(0, 1, n_cut - r0) ** 2.2 * 0.22
-    x[r0:n_cut] += rn
-    x[:n_cut] = reverb(x[:n_cut], 1.8, 0.2, 5000)
-    x[n_cut - int(0.01 * SR):n_cut] *= np.linspace(1, 0, int(0.01 * SR))                # the hard cut
-    # aftermath: low dark chord, slow fade (sits under the payoff and the end card)
-    ta = t[n_cut:] - cut; aft = np.zeros_like(ta)
-    for m, a in [(38, .5), (45, .3), (50, .25), (53, .18)]:
-        aft += np.sin(2 * np.pi * hz(m) * ta) * a
-    aft = lp(aft, 900) * np.minimum(1, ta / 0.6) * np.exp(-ta * 0.25) * 0.5
-    x[n_cut:] = aft
-    return norm(x)
+        x[s0:s0 + L] += hp(rng.standard_normal(L), 3500) * np.exp(-seg * 300) * (0.12 + 0.2 * tt / peak)
+    # noise riser into the peak, then it falls away over 0.8 s instead of stopping dead
+    r0, r1 = int((peak - 3.0) * SR), min(n, n_peak + int(0.8 * SR))
+    x[r0:n_peak] += hp(rng.standard_normal(n_peak - r0), 1500) * np.linspace(0, 1, n_peak - r0) ** 2.2 * 0.22
+    tail = np.random.default_rng(20261202).standard_normal(r1 - n_peak)                # own seed: shared draws unchanged
+    x[n_peak:r1] += hp(tail, 1500) * np.linspace(1, 0, r1 - n_peak) ** 2 * 0.22
+    x = reverb(x, 1.8, 0.2, 5000)
+    # after the peak the bed eases down to a steady level that carries the payoff line and the COACHFLOW sting
+    g = np.ones(n); ns = int(settle * SR)
+    g[n_peak:n_peak + ns] = sustain + (1 - sustain) * 0.5 * (1 + np.cos(np.linspace(0, np.pi, ns)))
+    g[n_peak + ns:] = sustain
+    return norm(fade(x * g, 0, 0.5))                                                    # 0.5 s safety fade at the file's end
 
 def day100_drop():
     t = t_(3.2)

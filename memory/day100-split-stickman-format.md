@@ -56,7 +56,8 @@ Other label pairs for variety: BUILDER/PLANNER, DISCIPLINE/MOTIVATION, ACTION/PE
   (scribbles accumulate, wipe, repeat; head-scratch + glance every few seconds), Day 100 payoff, blurred end card.
 - Layout draft: top label y≈90, top ground y≈800 · centre bar 850–1050 · bottom label y≈1105, bottom ground y≈1650
   (keep everything important above the TikTok/Reels bottom UI, roughly the lowest 15 %).
-- Audio to synthesize (no copyright): `cinematic-rise.mp3` (25 s, rising pulse, hard cut at Day 100, quiet aftermath),
+- Audio to synthesize (no copyright): `cinematic-rise.mp3` (30 s, rising pulse that peaks at Day 100 and then carries on — no hard cut — to the last
+  frame, with a smooth 0.5 s fade-out over the end of the COACHFLOW sting; user, 2026-12-02),
   `day100-drop.mp3`, small work SFX (brick tap / scribble / water).
 - Daily generator: no LLM needed — a pool of contrasts in a config file (metaphor + labels + punchline + caption +
   hashtags) and `history/used-topics.json`; a daily cron workflow picks the next unused topic, renders, uploads the MP4
