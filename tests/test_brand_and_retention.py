@@ -75,5 +75,22 @@ class ZeroDelayHookTests(unittest.TestCase):
         self.assertNotRegex(stage, r"interpolate\(f, \[0, \d+\], \[0, 1\]")  # no fade-in from black at the start
 
 
+class BarTextTests(unittest.TestCase):
+    """Dark-psych videos: the puppet strings / tension line pass behind the centre-bar words and the bottom label, never
+    through the letters (user, 2026-12-02)."""
+
+    def test_lines_pass_behind_the_centre_bar_words(self):
+        stage = read("src/templates/viral/stage.tsx")
+        self.assertIn("plate?: boolean", stage)
+        self.assertRegex(stage, r"\{plate && <rect [^>]*fill=\{BLACK\} />\}\s*\n\s*<text ")  # the plate sits under the text
+        dp = read("src/templates/viral/DarkPsychBreakdown.tsx")
+        title = 'text={video.title ?? "THE TACTIC"}'
+        for label in (title, "text={steps[step]}", 'text={video.bottom_label ?? "CALM RESPONSE"}'):
+            self.assertIn(" plate", next(line for line in dp.splitlines() if label in line), label)
+        # the strings and the tension line are drawn before the bar labels, so the plates cover them
+        self.assertLess(dp.index("puppet && snapT < 1"), dp.index(title))
+        self.assertLess(dp.index("!puppet && tension > 0.01"), dp.index(title))
+
+
 if __name__ == "__main__":
     unittest.main()

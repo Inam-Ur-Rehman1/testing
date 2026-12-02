@@ -59,8 +59,12 @@ export const Ground: React.FC<{ y: number; x1?: number; x2?: number; id: string 
   </g>
 );
 
+// Black backing behind a label, so lines that cross it (puppet strings, the tension line) pass behind the words instead of
+// through the letters. Same colour as the stage background, so it only shows where it hides something.
+export const PLATE_PAD = { x: 18, y: 10 };
+
 // Tracked uppercase label (SVG)
-export const Label: React.FC<{ text: string; x: number; y: number; size?: number; opacity?: number; anchor?: "middle" | "start"; maxWidth?: number; tracking?: number; fill?: string }> = ({ text, x, y, size = 40, opacity = 0.92, anchor = "middle", maxWidth = SCENE_TEXT_W, tracking = 0.32, fill = "#FFFFFF" }) => {
+export const Label: React.FC<{ text: string; x: number; y: number; size?: number; opacity?: number; anchor?: "middle" | "start"; maxWidth?: number; tracking?: number; fill?: string; plate?: boolean }> = ({ text, x, y, size = 40, opacity = 0.92, anchor = "middle", maxWidth = SCENE_TEXT_W, tracking = 0.32, fill = "#FFFFFF", plate = false }) => {
   const debug = useContext(SafeDebug);
   const fit = fitLabel(text, size, tracking, maxWidth);
   // SVG adds the letter-spacing after the last glyph too: shift centred labels by half of it so they stay optically centred
@@ -68,6 +72,7 @@ export const Label: React.FC<{ text: string; x: number; y: number; size?: number
   const w = textWidth(text, fit.size, fit.spacing), x0 = anchor === "middle" ? x - w / 2 : x;
   return (
     <>
+      {plate && <rect x={x0 - PLATE_PAD.x} y={y - fit.size * 0.78 - PLATE_PAD.y} width={w + 2 * PLATE_PAD.x} height={fit.size * 0.86 + 2 * PLATE_PAD.y} fill={BLACK} />}
       <text x={x + dx} y={y} textAnchor={anchor} fontFamily={sans} fontWeight={700} fontSize={fit.size} letterSpacing={fit.spacing} fill={fill} opacity={opacity}>{text}</text>
       {debug && <rect x={x0} y={y - fit.size * 0.78} width={w} height={fit.size * 0.86} fill="none" stroke="#00FF00" strokeWidth={3} />}
     </>
