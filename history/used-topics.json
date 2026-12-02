@@ -90,6 +90,23 @@
       "video_id": "progress-principle-stairs-20261202",
       "date": "2026-12-02",
       "source": "daily"
+    },
+    {
+      "key": "present-bias-scale",
+      "pillar": "consistency-vs-perfectionism",
+      "keyword": "self discipline",
+      "archetype": "side-by-side-stack",
+      "metaphor": "balance-scale",
+      "spotlight_palette": "crimson",
+      "intro": "pull-back",
+      "principle": "present bias",
+      "hook_style": "observation",
+      "hook": "Now always feels heavier than later.",
+      "punchline": "ADD WEIGHT NOW. LATER WINS.",
+      "punch_shape": "other",
+      "video_id": "present-bias-scale-20261202",
+      "date": "2026-12-02",
+      "source": "daily"
     }
   ]
 }
