@@ -23,7 +23,8 @@ with a licensed ElevenLabs narrator (paid plan only — free voices were removed
    ElevenLabs credits, so it never starts by itself).
 4. Download the **rendered-videos** artifact (each `.mp4` with its matching `.json`) and post.
 
-The daily video needs nothing from you: one video a day renders at 13:37 UTC and lands in Google Drive at 17:41 UTC.
+The daily video needs nothing from you: one video a day renders at 13:37 UTC, the "CoachFlow Drive delivery" Apps Script
+(`apps-script/coachflow-drive-delivery.gs`) copies it into Google Drive within the hour, and the YouTube uploader posts it.
 
 ## What's inside
 | Path | What it is |
