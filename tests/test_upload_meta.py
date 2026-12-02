@@ -1,4 +1,5 @@
-"""Upload-metadata sidecars: output/<video-id>.json must pair with output/<video-id>.mp4 for the Apps Script uploader.
+"""Upload-metadata sidecars: output/<video-id>.json must pair with output/<video-id>.mp4 for the Apps Script uploader and
+carry the Shorts / TikTok SEO format (keyword + curiosity title, 3-line description, 5 tags, pinned comment).
 Run: python3 -m unittest discover -s tests -v
 """
 import importlib.util
@@ -20,19 +21,39 @@ POOL = json.loads((ROOT / "config" / "viral-topics.json").read_text(encoding="ut
 
 
 class UploadMetaTests(unittest.TestCase):
-    def test_every_daily_video_gets_valid_metadata(self):
+    def test_every_daily_video_gets_seo_metadata(self):
         for t in POOL:
             v = gen.build_video(t, "2026-12-02", "warm-amber", "push-in")
             m = v["upload_meta"]
-            self.assertEqual(upload_meta.validate(m), [], t["key"])
+            self.assertEqual(upload_meta.validate(m, keyword=t["keyword"]), [], t["key"])
+            # title: keyword + curiosity hook, under 62 characters + " #shorts"
             self.assertTrue(m["title"].endswith(" #shorts"))
+            self.assertLessEqual(len(m["title"]) - len(" #shorts"), 61, m["title"])
             self.assertLess(len(m["title"]), 70, m["title"])
-            hook, takeaway = m["description"].split("\n\n")[0].split("\n")
-            self.assertEqual(hook, t["caption"])
-            self.assertTrue(takeaway.startswith("Try this: "))
-            self.assertIn(len(m["description"].split("\n\n")[1].split()), (3, 4))
-            self.assertEqual(m["tags"][:3], ["shorts", "psychology", "mindset"])
-            self.assertEqual(len(m["tags"]), 4)
+            self.assertTrue(upload_meta._stem_hit(m["title"], t["keyword"]), f"{t['key']}: keyword missing from {m['title']}")
+            self.assertRegex(m["title"], gen.CURIOSITY)
+            # description: SEO sentence with the keyword / Try this / 3–4 hashtags
+            line1, line2, line3 = m["description"].split("\n")
+            self.assertEqual(line1, t["seo_line"])
+            self.assertIn(t["keyword"].lower(), line1.lower())
+            self.assertTrue(line2.startswith("Try this: "))
+            tags = line3.split()
+            self.assertIn(len(tags), (3, 4))
+            self.assertEqual(tags[-1], "#shorts")
+            # 5 tags: 2 broad, 2 niche, 1 exact topic keyword
+            self.assertEqual(m["tags"], ["shorts", "psychology", "dark psychology", "mindset", t["keyword"]])
+            # pinned comment: one short debate / reflection question
+            self.assertEqual(m["pinned_comment"], t["pinned_comment"])
+            self.assertTrue(m["pinned_comment"].endswith("?"))
+            self.assertNotIn("\n", m["pinned_comment"])
+
+    def test_apps_script_fields_are_unchanged(self):
+        """The owner's Apps Script reads meta.title, meta.description and meta.tags (array) — keep them top-level."""
+        m = gen.build_video(POOL[0], "2026-12-02", "warm-amber", "push-in")["upload_meta"]
+        self.assertIsInstance(m["title"], str)
+        self.assertIsInstance(m["description"], str)
+        self.assertIsInstance(m["tags"], list)
+        self.assertLessEqual(len(m["title"]), 100)  # the script cuts titles at 100 characters
 
     def test_sidecar_name_matches_the_mp4_exactly(self):
         v = gen.build_video(POOL[0], "2026-12-02", "warm-amber", "push-in")
@@ -43,7 +64,7 @@ class UploadMetaTests(unittest.TestCase):
             self.assertEqual(path.stem, mp4.stem)
             self.assertEqual(path.suffix, ".json")
             data = json.loads(path.read_text(encoding="utf-8"))
-            self.assertEqual(set(data), {"title", "description", "tags"})
+            self.assertEqual(set(data), {"title", "description", "tags", "pinned_comment"})
 
     def test_cli_writes_one_sidecar_per_video_including_older_batches(self):
         videos = json.loads((ROOT / "scripts.json").read_text(encoding="utf-8"))["videos"]
@@ -53,16 +74,23 @@ class UploadMetaTests(unittest.TestCase):
             names = sorted(p.name for p in Path(tmp).glob("*.json"))
             self.assertEqual(names, sorted(f"{v['id']}.json" for v in videos))
             for p in Path(tmp).glob("*.json"):
-                self.assertEqual(upload_meta.validate(json.loads(p.read_text(encoding="utf-8"))), [], p.name)
+                meta = json.loads(p.read_text(encoding="utf-8"))
+                self.assertEqual(upload_meta.validate(meta), [], p.name)
+                self.assertEqual(len(meta["tags"]), 5)
+                self.assertTrue(meta["pinned_comment"].endswith("?"))
 
     def test_validation_catches_broken_metadata(self):
         bad = {"title": "A title that is far too long for a YouTube Short and has no hashtag at the end at all", "description": "one line only",
-               "tags": ["psychology"]}
-        problems = " | ".join(upload_meta.validate(bad))
+               "tags": ["psychology"], "pinned_comment": "Follow me"}
+        problems = " | ".join(upload_meta.validate(bad, keyword="overthinking"))
         self.assertIn("#shorts", problems)
         self.assertIn("under 70", problems)
-        self.assertIn("2 lines", problems)
+        self.assertIn("3 lines", problems)
         self.assertIn("tags", problems)
+        self.assertIn("pinned_comment", problems)
+        self.assertIn("keys must be exactly", " | ".join(upload_meta.validate({"title": "x", "description": "y", "tags": []})))
+        meta = gen.build_video(POOL[0], "2026-12-02", "warm-amber", "push-in")["upload_meta"]
+        self.assertIn("keyword", " | ".join(upload_meta.validate(meta, keyword="silent treatment")))
 
 
 if __name__ == "__main__":

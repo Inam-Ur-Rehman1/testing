@@ -81,7 +81,7 @@ export type VideoSpec = {
   intro?: Intro; // opening camera move, rotated per video
   tactic?: "silence" | "pressure" | "loom"; // dark-psych-breakdown visual
   punchline?: string[]; // bold 2-line payoff
-  end_card?: string; // e.g. "FOLLOW\nFOR MORE"
+  end_card?: string; // brand sting text — "COACHFLOW" (never a handle / @-mention)
   bottom_label?: string; // split-contrast: e.g. "THE CALM MIND" (white/cyan tag)
   series_theme?: string; // shared art motif + character framing for every episode of the series
   episode_badge?: string; // e.g. "PART 01" — top-left glass pill

@@ -144,7 +144,7 @@ export const TimelineEvolutionScene: React.FC<{ video: VideoSpec }> = ({ video }
         const top = ROW_TOP + k * ROW_H, ground = top + ROW_GROUND;
         const tr = f - reveals[k];
         if (tr < 0) return <line key={k} x1={110} y1={top} x2={970} y2={top} stroke="#fff" strokeWidth={2} opacity={0.25} />;
-        const inK = interpolate(tr, [0, 10], [0, 1], { extrapolateRight: "clamp" });
+        const inK = k === 0 ? 1 : interpolate(tr, [0, 10], [0, 1], { extrapolateRight: "clamp" }); // row 0: visible on frame 0
         return (
           <g key={k} opacity={inK} transform={`translate(${(1 - inK) * 120} 0)`}>
             <line x1={110} y1={top} x2={970} y2={top} stroke="#fff" strokeWidth={2} opacity={0.6} />

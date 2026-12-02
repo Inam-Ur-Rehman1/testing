@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output/safe-audit"
 SAFE = {"top": 190, "bottom": 1560, "left": 140, "right": 940}
-SECS = ["0", "0.1", "3", "11", "16.8", "17.6", "21.6"]  # payoff at 16.5 s, end card at 20.8 s
+SECS = ["0", "0.1", "3", "11", "16.8", "17.6", "21.6"]  # payoff at 16.5 s, COACHFLOW sting 20.8–21.7 s
 
 
 def scenes(c1, c2, c3):
@@ -33,7 +33,7 @@ def scenes(c1, c2, c3):
 
 def v(id, template, intro, palette, punch, caps, **kw):
     return {"id": f"audit-{id}", "template": template, "intro": intro, "palette": palette, "punchline": punch, "voice": "none",
-            "debug_safe": True, "audio": "cinematic-rise.mp3", "end_card": "FOLLOW\nFOR MORE", "scenes": scenes(*caps), **kw}
+            "debug_safe": True, "audio": "cinematic-rise.mp3", "end_card": "COACHFLOW", "scenes": scenes(*caps), **kw}
 
 
 SPLIT_CAPS = ("Your brain underestimates every road.", "One swing a day outlasts a perfect map.", "x")

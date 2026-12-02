@@ -4,7 +4,7 @@ import { sans } from "../../fonts";
 import { hasSfx, voFor } from "../../timing";
 import type { VideoSpec } from "../../types";
 import { PALETTES, type Intro } from "../../types";
-import { BLACK, BigText, EndCard, PaletteCtx, blurFor } from "./stage";
+import { BLACK, BRAND, BigText, EndCard, PaletteCtx, blurFor } from "./stage";
 import { SafeDebug } from "./rig";
 import { HEAD, SAFE, SPLIT, metaphorFor } from "./layout";
 import { fitLabel } from "./textfit";
@@ -84,7 +84,8 @@ export const ViralContrast: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const zoom = Math.min(L.cam.maxZoom, (1 + 0.012 * p + punch) * intro.s);
   const blur = blurFor(f, b.endStart);
   const lines = video.punchline ?? ["KEEP GOING.", "IT COMPOUNDS."];
-  const caps = video.scenes.slice(0, b.last).map((s, i) => ({ text: s.caption ?? "", at: b.starts[i] + 2, until: b.starts[i + 1] - 2 }));
+  // the hook caption is fully on screen on frame 0 (zero-delay hook); later captions spring in as their line starts
+  const caps = video.scenes.slice(0, b.last).map((s, i) => ({ text: s.caption ?? "", at: i === 0 ? 0 : b.starts[i] + 2, until: b.starts[i + 1] - 2, instant: i === 0 }));
   // work SFX (only until the payoff)
   const m = metaphorFor(video);
   const work: { name: string; at: number }[] = [];
@@ -113,18 +114,18 @@ export const ViralContrast: React.FC<{ video: VideoSpec }> = ({ video }) => {
         <AbsoluteFill style={{ filter: softBlur }}>
           {split ? (
             <>
-              {caps.map((c, i) => <BigText key={i} lines={[c.text]} at={c.at} until={c.until} wrap anchor="bottom" top={SPLIT.captionBottom} size={CAPTION.split.size} minSize={CAPTION.split.min} />)}
+              {caps.map((c, i) => <BigText key={i} lines={[c.text]} at={c.at} until={c.until} instant={c.instant} wrap anchor="bottom" top={SPLIT.captionBottom} size={CAPTION.split.size} minSize={CAPTION.split.min} />)}
               {f < b.payoffStart && <Tracked text={video.top_label ?? "DOER"} top={SPLIT.topLabel} size={38} tracking={0.32} opacity={0.92} />}
             </>
           ) : (
             <>
               <Header title={video.title ?? "SAME GOAL"} video={video} payoffAt={b.payoffStart} />
-              {caps.map((c, i) => <BigText key={i} lines={[c.text]} at={c.at} until={c.until} wrap top={HEAD.caption} size={CAPTION.header.size} minSize={CAPTION.header.min} />)}
+              {caps.map((c, i) => <BigText key={i} lines={[c.text]} at={c.at} until={c.until} instant={c.instant} wrap top={HEAD.caption} size={CAPTION.header.size} minSize={CAPTION.header.min} />)}
             </>
           )}
           <BigText lines={lines} at={b.payoffStart} until={b.endStart + 2} top={L.payoff.top} size={L.payoff.size} />
         </AbsoluteFill>
-        <EndCard from={b.endStart} text={video.end_card ?? "FOLLOW\nFOR MORE"} />
+        <EndCard from={b.endStart} text={video.end_card || BRAND} />
         {/* layer 1: voice beats */}
         {video.scenes.map((_, i) => {
           const vo = voFor(video, i);

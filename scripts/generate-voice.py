@@ -46,7 +46,8 @@ KNOWN_VOICES = {ELEVEN_DEFAULT: "Declan Sage - Wise, Deliberate, Captivating", "
                 "KMLpM4tgKxYUlv81Ue0p": "Christian - Warm Documentary Narrator", "nPczCjzI2devNBz1zQrb": "Brian", "pNInz6obpgDQGcFmaJgB": "Adam"}
 RETIRED_VOICES = ("ava", "emma", "christopher", "andrew")  # old free edge-tts voices — not licensed for monetised videos
 LICENSED_STATUS = ("active", "trialing", "past_due")  # subscription states of a paid plan
-BREATH = 0.5; LEAD = {"unsent-note": 0.6}; TARGET = (11.0, 15.0)
+BREATH = 0.35; LEAD = {"unsent-note": 0.6}; TARGET = (11.0, 15.0)
+END_CARD_SECONDS, VIRAL_TARGET = 0.9, (15.0, 22.0)  # brand sting (27 frames) · daily sweet spot incl. the sting
 CTA_TAIL = 1.0  # extra seconds after the last line for the cliffhanger end card (must match src/timing.ts via manifest)
 VIRAL = ("day-1-to-100", "side-by-side-stack", "timeline-evolution", "dark-psych-breakdown")
 norm = lambda w: re.sub(r"[^a-z0-9']", "", w.lower().replace("’", "'"))
@@ -410,8 +411,8 @@ def main():
         manifest[v["id"]] = {"total": total, "scenes": scenes}
         viral = v.get("template") in VIRAL
         if viral:
-            total = round(total + 1.5, 2)  # + blurred end card
-        lo, hi = (15.0, 26.0) if viral else TARGET
+            total = round(total + END_CARD_SECONDS, 2)  # + 0.9 s COACHFLOW brand sting
+        lo, hi = VIRAL_TARGET if viral else TARGET
         flag = "" if lo <= total <= hi else f"  ⚠ outside {lo:.0f}–{hi:.0f}s target"
         print(f"→ {v['id']}: {total}s total{flag}")
     keep = {s["file"].split("/")[-1] for k, m in manifest.items() if not k.startswith("_") for s in m["scenes"] if s}
