@@ -82,7 +82,12 @@ function gh_(url, opts) {
   }, opts || {}));
   const code = res.getResponseCode();
   if (code === 401 || code === 403 || code === 404) {
-    throw new Error('GitHub refused the request (HTTP ' + code + '). Check the GITHUB_TOKEN: repository "testing", Actions: Read-only, not expired.');
+    let why = '';
+    try { why = JSON.parse(res.getContentText()).message || ''; } catch (e) { /* not JSON */ }
+    const fix = code === 401 ? 'The token is wrong or expired — create a new one and replace the GITHUB_TOKEN property.'
+      : code === 403 ? 'The token can see the repository but lacks "Actions: Read" — edit the token at github.com/settings/personal-access-tokens and add Actions → Read.'
+      : 'The token cannot see the repository — edit the token: Repository access → Only select repositories → "testing".';
+    throw new Error('GitHub refused the request (HTTP ' + code + (why ? ': ' + why : '') + '). ' + fix);
   }
   return res;
 }
