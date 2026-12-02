@@ -2,6 +2,7 @@ Daily job: copy today's CoachFlow Studio video from GitHub Actions into my Googl
 
 Context: the owner's Google Apps Script (in the owner's YouTube account, which has Editor access to the Drive folder) publishes every .mp4 + .json pair it finds in the folder to YouTube and then moves the pair into the folder's "Uploaded" subfolder. So anything uploaded here goes live — upload only today's licensed video, never anything twice.
 
+0. First confirm the Google Drive tools (search_files and create_file of the Google Drive connector) are available in this session — load them with ToolSearch if they are deferred. If they are not available, report "Google Drive connector not available in the scheduled session" in one line and stop.
 1. Attach the GitHub repository Inam-Ur-Rehman1/testing with the add_repo tool (access "read"). You do not need to clone it.
 2. Use the GitHub REST API through the session proxy (curl -s -H "Accept: application/vnd.github+json" https://api.github.com/...). List artifacts: GET /repos/Inam-Ur-Rehman1/testing/actions/artifacts?per_page=30. Take every non-expired artifact whose name starts with "daily-video-" and whose created_at is within the last 26 hours (normally exactly one).
    If there is none: GET /repos/Inam-Ur-Rehman1/testing/actions/workflows/daily-forever-render.yml/runs?per_page=3 and report in one or two lines that no new daily video was found, with the latest run's status, conclusion and html_url. Then stop. Never render or voice a video yourself.

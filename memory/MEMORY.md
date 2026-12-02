@@ -29,8 +29,9 @@ Read the relevant note before building anything new. These are study notes; buil
 - Delivery = each MP4 + a matching `<video-id>.json` (title < 70 chars incl. #shorts, 2-line description + 3–4 hashtags,
   tags shorts/psychology/mindset/<topic>) to Google Drive `Video Studio/coachflow-studio`; the owner's Google Apps Script
   uploads to YouTube from there (2026-12-02). No YouTube upload from GitHub. The upload to Drive is automatic: scheduled
-  Claude task "CoachFlow daily Drive delivery" (17:41 UTC, created 2026-12-02 on the user's "upload automatically to
-  drive"). The Apps Script lives in the owner's YouTube channel account and moves posted pairs into "Uploaded".
+  Claude task "CoachFlow daily Drive delivery" (`trig_01ReSbjoi9BNm3sUzsQFbBQQ`, 17:41 UTC, created 2026-12-02 on the
+  user's "upload automatically to drive"); it resumes the session with the Drive connector — fresh-session tasks can't
+  carry connectors in this org. The Apps Script lives in the owner's YouTube channel account and moves posted pairs into "Uploaded".
 - YouTube upload is switched off **for now** (user, 2026-12-02). To bring it back, restore `scripts/upload-youtube.py`,
   the workflow upload step and `docs/youtube-setup.md` from commit `975533a`. The Drive folder is shared (Editor) with the
   owner's YouTube channel account.

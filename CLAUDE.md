@@ -152,9 +152,11 @@ The generator turns a topic into a `scripts.json` video (adds `id`, `template`, 
   tests → `auto-generate-daily.py` (schedule + compliance gate → one-video `scripts.json`, history entry, run-page
   summary, `output/<id>.json`) → licensed voice → render → `write-upload-meta.py` → artifact `daily-video-N`
   (**`<id>.mp4` + `<id>.json`** + `voice-licence.txt`, not `compliance.json`) → commits only the history file.
-- **Google Drive delivery (automatic):** the scheduled Claude task "CoachFlow daily Drive delivery" (daily 17:41 UTC,
-  fresh session, Google Drive connector; created 2026-12-02) downloads today's `daily-video-N` artifact (created in the
-  last 26 h) and uploads the pair to Drive `Video Studio/coachflow-studio` (folder id `1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH`)
+- **Google Drive delivery (automatic):** the scheduled Claude task "CoachFlow daily Drive delivery"
+  (`trig_01ReSbjoi9BNm3sUzsQFbBQQ`, daily 17:41 UTC, created 2026-12-02) resumes the Claude Code session that holds the
+  Google Drive connector (scheduled tasks that start a fresh session can't carry connectors in this organization — if
+  that session is ever archived, re-create the task from a session that has the Drive connector). It downloads today's
+  `daily-video-N` artifact (created in the last 26 h) and uploads the pair to Drive `Video Studio/coachflow-studio` (folder id `1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH`)
   — the `.json` first, then the `.mp4`, identical base names — only if `voice-licence.txt` says `commercial:<plan>` for
   that video and the `.mp4` is not already anywhere in the folder tree (incl. "Uploaded" and the trash).
   Prompt: `docs/drive-delivery-routine-prompt.txt`.
