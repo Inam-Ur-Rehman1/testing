@@ -44,6 +44,7 @@ The daily video needs nothing from you: one video a day renders at 13:37 UTC, th
 | `scripts/render-all.mjs` | Renders all videos + writes `output/captions.md` |
 | `scripts/render-stills.mjs` | Renders preview PNGs: `node scripts/render-stills.mjs <id> 1 6 11` |
 | `.github/workflows/render-videos.yml` | Batch render of `scripts.json` — manual only (Actions → Render videos → Run workflow) |
+| `.github/workflows/daily-forever-render.yml` | One video a day (13:37 UTC). Manual run: tick **force** for an extra video, or **remake** to re-render today's after a fix (same topic and file name) |
 | `CLAUDE.md` | The niche instructions Claude follows when writing new videos |
 
 ## Local commands (optional)

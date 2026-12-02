@@ -17,7 +17,7 @@ Every video uses exactly one archetype (`template`) and one of its metaphors (`m
 |---|---|---|---|
 | `day-1-to-100` | "Overthinker vs Doer" — STICK TO IT, 13.5M, 26 s | Top (winner) vs bottom (loser) on pure black, overhead spotlights, centre bar with the principle + live **DAY 1 → DAY 100** counter | `title`, `top_label`, `bottom_label`, `metaphor` |
 | `side-by-side-stack` | "Just be consistent" — The Mind Power, 12.3M, 15 s | Left (losing) vs right (winning) under a title + DAY header | `title`, `left_label`, `right_label`, `metaphor` |
-| `timeline-evolution` | "Discipline is success" — Starreman, 4.4M, 10–15 s | Four stacked rows that appear as the voice names them | `title`, optional `rows`, `metaphor` |
+| `timeline-evolution` | "Discipline is success" — Starreman, 4.4M, 10–15 s | Four stacked rows (DAY 1 → DAY 100) that appear as the voice names them | `title`, optional `rows`, `metaphor` |
 | `dark-psych-breakdown` | "Manipulation Tricks" / "Silent Treatment", 1.1–1.8M, 25–30 s | Top: manipulator under crimson light; bottom: calm response; centre bar THE TACTIC → WHY IT WORKS → THE COUNTER-MOVE | `title`, `top_label`, `bottom_label`, `tactic`, `metaphor` |
 
 **Metaphor library** (`src/templates/viral/*`, routed by `metaphor`; `staircase` is an alias of `brick-staircase`):
@@ -184,7 +184,10 @@ or rendered (it keeps the videos safe to monetize if the user posts them by hand
 ```
 Hook ≤ 7 words · payoff calls back to the hook ("plan" → "Plans guess") · 35–50 spoken words · no `hashtags` field (the
 hashtag line and tags are a fixed set in `scripts/upload_meta.py`). Extra fields: side-by-side `left_label` / `right_label`; timeline optional `rows`; dark
-psych `tactic`. The generator turns a topic into a `scripts.json` video (adds `id`, `template`, `palette`, `intro`,
+psych `tactic`.
+- **Timeline `rows`** (4 labels) count up inside the header's DAY 1 → DAY 100 counter: start on `DAY 1`, finish on
+  `DAY 100`, only `DAY n` or `Nth TRY` — never WEEK / MONTH / YEAR or DAY 365 (user, 2026-12-02; gate rule `structure`).
+  The template default (no `rows`) is `DAY 1 · DAY 7 · DAY 30 · DAY 100`. The generator turns a topic into a `scripts.json` video (adds `id`, `template`, `palette`, `intro`,
 `voice: "eleven"`, `audio`, `end_card: "COACHFLOW"`, `scenes[]` with `day_start` / `day_end` / `hold`, `seo_line`,
 `pinned_comment`, `keyword`, `pillar`, `upload_meta`, `#shorts`).
 - When fewer than ~8 topics remain unused (the generator warns), or when asked, write new topics — **only inside the 4
@@ -201,6 +204,11 @@ psych `tactic`. The generator turns a topic into a `scripts.json` video (adds `i
   tests → `auto-generate-daily.py` (schedule + compliance gate → one-video `scripts.json`, history entry, run-page
   summary, `output/<id>.json`) → licensed voice → render → `write-upload-meta.py` → artifact `daily-video-N`
   (**`<id>.mp4` + `<id>.json`** + `voice-licence.txt`, not `compliance.json`) → commits only the history file.
+- **Remake today's video after a fix:** Actions → **Daily forever render** → Run workflow → tick **remake**
+  (`--remake-today`): today's topic again with the same palette, camera move and file name, re-checked by the gate and
+  re-voiced (≈ 225 characters), no new history entry. The Drive delivery skips a file name that is already in the folder
+  or "Uploaded", so the old pair must be deleted from Drive first — by the owner: files the delivery script made belong to
+  the channel account, which Claude's Drive connector can't delete.
 - **Google Drive delivery (automatic, no Claude / chat dependency):** the owner's Apps Script project "CoachFlow Drive
   delivery" (`apps-script/coachflow-drive-delivery.gs`, in the YouTube channel account, hourly trigger) reads GitHub
   Actions with a read-only fine-grained token (script property `GITHUB_TOKEN`: repo `testing`, Actions: Read-only),

@@ -680,10 +680,10 @@
    "hook_style": "observation",
    "title": "THE POWER LAW OF PRACTICE",
    "rows": [
-    "TODAY",
-    "IN A WEEK",
-    "IN A MONTH",
-    "IN A YEAR"
+    "DAY 1",
+    "DAY 7",
+    "DAY 30",
+    "DAY 100"
    ],
    "beats": [
     [
@@ -691,7 +691,7 @@
      "First tries are clunky."
     ],
     [
-     "It's the power law of practice. Every rep makes the next one a little smoother... A week rounds the edges. A month starts rolling. A year flies.",
+     "It's the power law of practice. Every rep makes the next one smoother... A week rounds the edges. A month starts rolling. By day one hundred, it flies.",
      "Reps round the edges."
     ],
     [
@@ -720,9 +720,9 @@
    "title": "SOCIAL COMPARISON",
    "rows": [
     "DAY 1",
-    "MONTH 1",
-    "YEAR 1",
-    "YEAR 10"
+    "DAY 10",
+    "DAY 50",
+    "DAY 100"
    ],
    "beats": [
     [
@@ -731,7 +731,7 @@
     ],
     [
      "That's social comparison at its worst. You're measuring your first push... against someone's hundredth, so of course yours looks slow. Their wheel was a square once too.",
-     "Day one vs their year ten."
+     "Your day 1 vs their day 100."
     ],
     [
      "Started square. Keep rolling.",
@@ -743,10 +743,10 @@
     "KEEP ROLLING."
    ],
    "insight": "Write down where you were a month ago and compare today only against that.",
-   "caption": "Their year ten isn't your day one.",
-   "seo_line": "Comparison feels unfair because you're measuring your day one against someone else's year ten, so compare only with your past self.",
-   "pinned_comment": "Whose year ten are you comparing your day one to?",
-   "youtube_title": "Your Day 1 vs Their Year 10: Stop Comparing"
+   "caption": "Their day 100 isn't your day 1.",
+   "seo_line": "Comparison feels unfair because you're measuring your day one against someone else's day one hundred, so compare only with your past self.",
+   "pinned_comment": "Whose day 100 are you comparing your day 1 to?",
+   "youtube_title": "Your Day 1 vs Their Day 100: Stop Comparing"
   },
   {
    "key": "automaticity-seed",
@@ -761,7 +761,7 @@
     "DAY 1",
     "DAY 21",
     "DAY 66",
-    "DAY 365"
+    "DAY 100"
    ],
    "beats": [
     [
@@ -798,9 +798,9 @@
    "title": "PRESENT BIAS",
    "rows": [
     "DAY 1",
-    "WEEK 3",
-    "MONTH 6",
-    "YEAR 2"
+    "DAY 21",
+    "DAY 60",
+    "DAY 100"
    ],
    "beats": [
     [
@@ -837,9 +837,9 @@
    "title": "IF-THEN HABITS",
    "rows": [
     "DAY 1",
-    "WEEK 2",
-    "MONTH 2",
-    "MONTH 6"
+    "DAY 14",
+    "DAY 60",
+    "DAY 100"
    ],
    "beats": [
     [
@@ -877,8 +877,8 @@
    "rows": [
     "DAY 1",
     "DAY 2",
-    "MONTH 1",
-    "MONTH 3"
+    "DAY 30",
+    "DAY 100"
    ],
    "beats": [
     [

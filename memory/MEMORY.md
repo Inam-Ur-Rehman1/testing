@@ -30,12 +30,15 @@ Read the relevant note before building anything new. These are study notes; buil
   pinned_comment.
 - Every script teaches one named psychology principle with an actionable takeaway and passes the compliance gate.
 - All text and characters stay inside the 9:16 safe window (y 190–1560, text x 140–940).
+- Timeline rows count up inside the DAY 1 → DAY 100 counter and finish on DAY 100 (user, 2026-12-02, after a "DAY 365"
+  row under "DAY 100" that I had written on 2026-12-01). To fix a video already made today: daily workflow → **remake**
+  (same topic, colours, camera move and file name); the owner deletes the old pair from Drive first.
 - Never use Google Flow. Don't copy another creator's exact concepts or text — use the format with original ideas.
 - ElevenLabs credits are OK to use where needed. The account is on the paid **Starter** plan (annual, since
   2026-12-02): commercial licence, ~37.8k credits/month (a daily video ≈ 350), Voice Library narrators usable via API.
 - The GitHub repo must be private before pushing.
-- Delivery = each MP4 + a matching `<video-id>.json` (title < 70 chars incl. #shorts, 2-line description + 3–4 hashtags,
-  tags shorts/psychology/mindset/<topic>) to Google Drive `Video Studio/coachflow-studio`; the owner's Google Apps Script
+- Delivery = each MP4 + a matching `<video-id>.json` (title / 3-line description / 5 tags / pinned_comment — see the SEO
+  rule above) to Google Drive `Video Studio/coachflow-studio`; the owner's Google Apps Script
   uploads to YouTube from there (2026-12-02). No YouTube upload from GitHub. The upload to Drive is automatic and independent: the owner's Apps Script "CoachFlow Drive delivery"
   (apps-script/coachflow-drive-delivery.gs, hourly) pulls each new daily artifact from GitHub with a read-only token —
   no chat or Claude task involved (user, 2026-12-02: "don't leave any dependency"). The YouTube uploader Apps Script

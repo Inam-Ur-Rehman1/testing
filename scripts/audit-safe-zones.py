@@ -58,7 +58,7 @@ VARIANTS = [
       ("Day 1 always feels heavy.", "Weeks soften it. Months roll it.", "x"), metaphor="rolling-timeline", title="THE COMPOUND EFFECT"),
     v("seed-growth", "timeline-evolution", "drift-left", "emerald", ["WATER IT DAILY.", "HARVEST LATER."],
       ("Nothing shows for weeks.", "Roots grow before anything you can see.", "x"), metaphor="seed-growth", title="HABIT AUTOMATICITY",
-      rows=["DAY 1", "DAY 21", "DAY 66", "DAY 365"]),
+      rows=["DAY 1", "DAY 21", "DAY 66", "DAY 100"]),
     v("tension-silence", "dark-psych-breakdown", "drift-right", "crimson", ["SILENCE ISN'T PEACE.", "IT'S LEVERAGE."],
       ("Silence used as a weapon.", "Name it calmly, then stop chasing.", "x"), metaphor="tension-line", tactic="silence",
       title="STONEWALLING", top_label="THE SILENCE", bottom_label="YOUR MOVE"),

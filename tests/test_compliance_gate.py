@@ -187,6 +187,48 @@ class RetentionAndSeoTests(unittest.TestCase):
         self.assertNotIn("FOLLOW", json.dumps(v).upper().replace("FOLLOWS", ""))
 
 
+class TimelineRowTests(unittest.TestCase):
+    """Timeline rows count up inside the header's DAY 1 → DAY 100 counter (user, 2026-12-02: no DAY 365 under DAY 100)."""
+
+    def test_every_timeline_topic_counts_up_to_day_100(self):
+        seen = 0
+        for t in POOL:
+            if t["archetype"] != "timeline-evolution" or "rows" not in t:
+                continue
+            seen += 1
+            days = [gen.row_day(r) for r in t["rows"]]
+            self.assertEqual((days[0], days[-1]), (1, 100), t["key"])
+            self.assertEqual(days, sorted(set(days)), t["key"])
+        self.assertGreater(seen, 0)
+
+    def test_gate_rejects_rows_past_the_counter(self):
+        cases = {("DAY 1", "DAY 21", "DAY 66", "DAY 365"): "outside the DAY 1 → DAY 100 counter",
+                 ("TODAY", "IN A WEEK", "IN A MONTH", "IN A YEAR"): "outside the DAY 1 → DAY 100 counter",
+                 ("DAY 1", "WEEK 3", "MONTH 6", "YEAR 2"): "outside the DAY 1 → DAY 100 counter",
+                 ("DAY 1", "DAY 21", "DAY 66", "DAY 90"): "finish on DAY 100",
+                 ("DAY 1", "DAY 60", "DAY 30", "DAY 100"): "count up",
+                 ("DAY 1", "DAY 30", "DAY 100"): "exactly 4 rows"}
+        for rows, msg in cases.items():
+            t = base("automaticity-seed")
+            t["rows"] = list(rows)
+            self.assertIn(msg, " | ".join(failures(t).get("structure", [])), rows)
+
+    def test_day_labels_and_try_counts_are_read_as_counter_days(self):
+        self.assertEqual([gen.row_day(r) for r in ["DAY 1", "day 66", "FIRST TRY", "TENTH TRY", "50TH TRY", "100TH TRY"]],
+                         [1, 66, 1, 10, 50, 100])
+        for other in ("IN A YEAR", "MONTH 3", "WEEK 2", "TODAY"):
+            self.assertIsNone(gen.row_day(other), other)
+
+    def test_template_default_and_audit_rows_end_on_day_100(self):
+        tsx = (ROOT / "src" / "templates" / "viral" / "TimelineEvolution.tsx").read_text(encoding="utf-8")
+        self.assertIn("export const DEFAULT_ROWS = " + json.dumps(gen.DEFAULT_ROWS) + ";", tsx)
+        self.assertIn("video.rows ?? DEFAULT_ROWS", tsx)
+        self.assertEqual(gen.rule_rows(gen.DEFAULT_ROWS), [])
+        audit = (ROOT / "scripts" / "audit-safe-zones.py").read_text(encoding="utf-8")
+        self.assertNotIn('"DAY 365"', audit)
+        self.assertNotRegex(tsx + audit, r'"(?:IN A YEAR|YEAR \d+|MONTH \d+|WEEK \d+)"')
+
+
 class SpeechTests(unittest.TestCase):
     def test_rejects_term_first_openings(self):
         for opener in ("Reciprocity. Most of us feel a strong urge to repay what we get.",
