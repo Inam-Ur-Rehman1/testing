@@ -18,6 +18,7 @@ Read the relevant note before building anything new. These are study notes; buil
 - Never use Google Flow. Don't copy another creator's exact concepts or text — use the format with original ideas.
 - ElevenLabs credits are OK to use where needed (free tier, 10,000/month; no commercial license on free tier). Voice: Brian.
 - The GitHub repo must be private before pushing.
-- Delivery = only the MP4 videos to Google Drive (`Video Studio/coachflow-studio`), no captions / titles files (2026-12-02).
-- Claude uploads the daily videos to the owner's YouTube channel (separate Google account) via GitHub Actions once the
-  owner finishes `docs/youtube-setup.md`. The Drive folder is shared (viewer) with that channel account.
+- Delivery = only the MP4 videos to Google Drive (`Video Studio/coachflow-studio`). No captions / titles files (2026-12-02).
+- YouTube upload is switched off **for now** (user, 2026-12-02). To bring it back, restore `scripts/upload-youtube.py`,
+  the workflow upload step and `docs/youtube-setup.md` from commit `975533a`. The Drive folder is shared (viewer) with the
+  owner's YouTube channel account.

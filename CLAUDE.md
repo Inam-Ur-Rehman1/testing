@@ -1,8 +1,8 @@
 # CoachFlow Studio — instructions for Claude
 
 Vertical **1080×1920, 30 fps** psychology / mindset Shorts built with Remotion and rendered by GitHub Actions.
-One standalone video is generated, compliance-checked, voiced, rendered, delivered to Google Drive (**MP4 only**) and
-uploaded to the owner's YouTube channel **every day**. No captions / titles / description files are produced.
+One standalone video is generated, compliance-checked, voiced, rendered and delivered to Google Drive **every day**.
+**Delivery = the MP4 video only** — no YouTube upload, no captions / titles / description files.
 
 ## Memory
 Study notes live in `memory/` (start with `memory/MEMORY.md`). Read the relevant note before building a new format.
@@ -91,10 +91,9 @@ or rendered (it keeps the videos safe to monetize if the user posts them by hand
 4. **Honest metadata:** `youtube_title` names the principle the video teaches, ≤ 92 characters (+ " #Shorts"), no
    ALL-CAPS words, exclamation marks, emoji or clickbait; description = one honest sentence + "Principle / Try this";
    **3–5 relevant hashtags** including `#shorts`, from the allowed list (no tag stuffing, no hashtags in the sentence).
-5. **Upload metadata:** `status.selfDeclaredMadeForKids = false`; `status.containsSyntheticMedia` = repo variable
-   `YOUTUBE_SYNTHETIC_MEDIA` (default **false** — the 2D stickman animation is clearly non-realistic; `true` only if
-   realistic AI-generated people, places or events are ever used). Category 27 (Education). The uploader prints a
-   compliance summary and refuses any video the gate did not pass.
+5. **No automatic upload anywhere** except the MP4 to Google Drive (the YouTube uploader was removed on the user's
+   request). If the user posts to YouTube by hand: "Made for kids" = No; "Altered or synthetic content" = No for these
+   clearly non-realistic 2D stickman videos (Yes only if realistic AI-generated people, places or events are used).
 6. **Voice licence:** the free ElevenLabs tier has no commercial licence (attribution required) and edge-tts is an
    unofficial use of Microsoft's read-aloud service — use a paid ElevenLabs plan before monetized posting.
 
@@ -123,18 +122,12 @@ The generator turns a topic into a `scripts.json` video (adds `id`, `template`, 
 ## Daily automation
 - `.github/workflows/daily-forever-render.yml` (daily 13:37 UTC + manual run): synthesize audio → topic lint + gate
   tests → `auto-generate-daily.py` (schedule + compliance gate → one-video `scripts.json`, history entry, run-page
-  summary) → voice → render → artifact `daily-video-N` (**the MP4 only**) → `upload-youtube.py` (owner's channel) →
-  commits only the history file.
+  summary) → voice → render → artifact `daily-video-N` (**the MP4 only**) → commits only the history file.
 - **Google Drive delivery:** a scheduled Claude task (daily 17:41 UTC) downloads the newest `daily-video-N` artifact and
   uploads **only the MP4** to Drive `Video Studio/coachflow-studio` (folder id `1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH`)
   with the Google Drive connector, skipping files already there. Prompt: `docs/drive-delivery-routine-prompt.txt`.
-- **YouTube upload** to the owner's channel (a separate Google account from the Drive one; the address is in the chat
-  history, not stored here). One-time setup by the owner: `docs/youtube-setup.md` → secrets `YOUTUBE_CLIENT_ID`,
-  `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` (upload-only scope, passed only to the upload step). Privacy = repo
-  variable `YOUTUBE_PRIVACY` (default **private**; `public` publishes automatically). The step skips until the secrets
-  exist. Never ask for passwords; never paste the secrets into chat.
-- No captions / titles / hashtag files are delivered anywhere (user decision, 2026-12-02); YouTube only gets the
-  generated title, one-line description and hashtags as upload metadata.
+- **No YouTube upload for now** and no captions / titles / hashtag files are produced or delivered (user decision,
+  2026-12-02). The uploader and its setup guide can be restored from commit `975533a` when the owner asks.
 - **Batch renders:** edit `scripts.json` → `.github/workflows/render-videos.yml` renders all (MP4-only artifact).
 
 ## When asked for new videos / topics
@@ -151,7 +144,7 @@ The generator turns a topic into a `scripts.json` video (adds `id`, `template`, 
 - Caption fit: `src/templates/viral/textfit.ts` and the generator share `inter-metrics.json`
   (`python3 scripts/font-metrics.py` regenerates it after a font change).
 - Any video in any JSON renders through the `preview` composition (duration follows the props).
-- Keys live only in GitHub Secrets (`ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `OPENAI_API_KEY`, `YOUTUBE_*`). Never
+- Keys live only in GitHub Secrets (`ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `OPENAI_API_KEY`). Never
   write, print or log keys; `.gitignore` blocks `.env`, `client_secret*.json`, `token*.json`, `*.key`.
 - Fonts bundled in `public/fonts` (Inter 400/500/700/800, Cormorant Garamond). All SFX / music are synthesized by
   `scripts/generate-audio-assets.py`.
