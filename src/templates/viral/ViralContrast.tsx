@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Easing, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { sans } from "../../fonts";
 import { hasSfx, voFor } from "../../timing";
 import type { VideoSpec } from "../../types";
@@ -15,7 +15,15 @@ import { TimelineEvolutionScene, rowRevealFrames } from "./TimelineEvolution";
 import { DarkPsychScene, counterFrame, tacticFor } from "./DarkPsychBreakdown";
 
 const VOICE = 1.0, MUSIC = 0.18, DROP = 0.9, WORK = 0.22;
-const MUSIC_CUT = 600; // cinematic-rise.mp3 hard-cuts at 20.0 s → aligned to the payoff frame
+// Music bed (cinematic-rise.mp3 from scripts/generate-audio-assets.py, 30 s): the build peaks at 20.0 s and the bed then
+// carries on — no hard cut. The peak is lined up with the payoff frame, and the bed plays from frame 0 to the very last
+// frame of any video up to 25 s: 0.4 s fade-in, smooth 0.5 s fade-out over the end of the COACHFLOW sting (user, 2026-12-02).
+export const MUSIC_PEAK = 600, MUSIC_LENGTH = 900, MUSIC_FADE_IN = 12, MUSIC_FADE_OUT = 15;
+const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const musicStart = (payoffStart: number) => Math.max(0, MUSIC_PEAK - payoffStart); // file offset at frame 0
+export const musicGain = (f: number, total: number) =>
+  interpolate(f, [0, MUSIC_FADE_IN], [0, 1], CLAMP) *
+  interpolate(f, [total - 1 - MUSIC_FADE_OUT, total - 1], [1, 0], { ...CLAMP, easing: Easing.inOut(Easing.sin) });
 
 // Spoken captions: +20 % vs. the first batch (50 → 60 px split, 44 → 53 px header), ExtraBold, ≤ 2 balanced lines,
 // always inside the safe text column (x 140–940, y ≥ 190).
@@ -72,7 +80,7 @@ const introMove = (intro: Intro | undefined, f: number) => {
 
 export const ViralContrast: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const b = viralBeats(video);
   const T = video.template;
   const split = T === "day-1-to-100" || T === "dark-psych-breakdown";
@@ -98,7 +106,6 @@ export const ViralContrast: React.FC<{ video: VideoSpec }> = ({ video }) => {
     work.push({ name: "soft-pop", at: counterFrame(video) });
   }
   const Scene = T === "day-1-to-100" ? DayOneToHundredScene : T === "side-by-side-stack" ? SideBySideStackScene : T === "timeline-evolution" ? TimelineEvolutionScene : DarkPsychScene;
-  const musicDelay = Math.max(0, b.payoffStart - MUSIC_CUT);
   const softBlur = blur ? `blur(${blur}px)` : undefined;
   return (
     <SafeDebug.Provider value={!!video.debug_safe}>
@@ -135,11 +142,9 @@ export const ViralContrast: React.FC<{ video: VideoSpec }> = ({ video }) => {
             </Sequence>
           ) : null;
         })}
-        {/* layer 2: rising cinematic beat, hard cut aligned to the payoff */}
-        <Sequence from={musicDelay} layout="none">
-          <Audio src={staticFile(`audio/${video.audio ?? "cinematic-rise.mp3"}`)} startFrom={Math.max(0, MUSIC_CUT - b.payoffStart)}
-            volume={(fr) => MUSIC * interpolate(fr, [0, 12], [0, 1], { extrapolateRight: "clamp" })} />
-        </Sequence>
+        {/* layer 2: rising cinematic bed — peaks on the payoff, runs to the last frame, smooth 0.5 s fade-out at the very end */}
+        <Audio src={staticFile(`audio/${video.audio ?? "cinematic-rise.mp3"}`)} startFrom={musicStart(b.payoffStart)}
+          volume={(fr) => MUSIC * musicGain(fr, durationInFrames)} />
         {/* layer 3: work sounds · layer 4: bass drop on the payoff line */}
         {work.map((w, i) => <Sfx key={i} name={w.name} at={w.at} volume={w.name === "scribble" ? 0.1 : WORK} />)}
         <Sfx name="day100-drop" at={b.payoffStart} volume={DROP} />

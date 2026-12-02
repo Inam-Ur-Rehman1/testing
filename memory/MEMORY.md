@@ -13,6 +13,8 @@ Read the relevant note before building anything new. These are study notes; buil
 - "Learn / study / check" = study only; create only on a clear "create / make it / start". Act, then report.
 - No handle, no @-mention, no watermark, no Part 1 / Part 2. Every video ends with a 2-line payoff that loops back into the
   hook + a 0.9 s "COACHFLOW" brand sting (user, 2026-12-02; replaced the 1.5 s "FOLLOW / FOR MORE" card).
+- Music bed: no hard cut — `cinematic-rise.mp3` peaks on the payoff, plays to the last frame (videos up to 25 s) and
+  fades out smoothly over the final 0.5 s of the COACHFLOW sting (user, 2026-12-02).
 - Narration must sound like a real person on a studio mic: ElevenLabs **Declan Sage** (kqVT88a5QfII1HNAEPTJ, user's
   pick 2026-12-02) on **eleven_v4** {stability .32, similarity .78}; automatic fallback to eleven_multilingual_v2 with
   + style .42 + speaker boost; studio-mic finish (80 Hz HPF, +2 dB @ 180 Hz, light comp, edges trimmed only past 150 ms).

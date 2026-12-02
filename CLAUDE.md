@@ -116,7 +116,9 @@ fixed tags (discipline, motivation, mindset).
   rgba(255,255,255,0.35))`, springs in with `spring({ damping: 16, stiffness: 180 })` — scale 0.94 → 1.0, tracking 0.34em
   → 0.20em (fades in over frames 1–5 while the blur sets) — between two 3 px white hairlines (matching the centre bar)
   that grow outward 0 → 140 px. Kept to 27 frames so viewers reach the loop before they swipe. No handle / @ / watermark.
-- **Sound:** voice 100 %, `cinematic-rise.mp3` 18 % (hard cut at 20.0 s aligned to the payoff), `day100-drop` on the
+- **Sound:** voice 100 %, `cinematic-rise.mp3` 18 % (a 30 s bed: the build peaks on the payoff frame, then carries on — no
+  hard cut — to the last frame of any video up to 25 s, with a smooth 0.5 s fade-out over the end of the COACHFLOW sting;
+  user, 2026-12-02), `day100-drop` on the
   payoff, small work SFX (taps, scribbles, clock ticks, whooshes). Only generated / owned audio.
 - **Never** output "@yourhandle" or any handle / @-mention / username / watermark, Part labels or static wireframe icons.
 - Dark psychology: awareness and self-protection framing, accurate psychology, no invented statistics, no diagnoses or
