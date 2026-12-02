@@ -1,10 +1,10 @@
 name: Render videos
 
+# Manual only (Actions → Render videos → Run workflow): a batch render re-voices every video in scripts.json with paid
+# ElevenLabs credits, so it never starts by itself (it used to run on every scripts.json change — 2026-12-02 it re-voiced
+# the 5 retired starters for nothing).
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ["scripts.json"]
 
 concurrency:
   group: render-videos

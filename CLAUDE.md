@@ -188,7 +188,11 @@ psych `tactic`. The generator turns a topic into a `scripts.json` video (adds `i
   8 days, day-1-to-100 metaphors every 20). `--simulate 30` must report 0 hard-rule violations.
 
 ## Daily automation
-- `.github/workflows/daily-forever-render.yml` (daily 13:37 UTC + manual run): synthesize audio → topic lint + gate
+- **No unneeded runs (user, 2026-12-02: "stop things which are not needed"):** spend credits / minutes only on what is
+  delivered. The daily workflow makes **one video a day** — a `check` job stops the run before any install or credit when
+  history already has a video for today (`--made-today-check`); tick **force** on a manual run to make another. Batch
+  renders are manual only. Before triggering anything that voices or renders, ask whether its output will be used.
+- `.github/workflows/daily-forever-render.yml` (daily 13:37 UTC + manual run): one-a-day check → synthesize audio → topic lint + gate
   tests → `auto-generate-daily.py` (schedule + compliance gate → one-video `scripts.json`, history entry, run-page
   summary, `output/<id>.json`) → licensed voice → render → `write-upload-meta.py` → artifact `daily-video-N`
   (**`<id>.mp4` + `<id>.json`** + `voice-licence.txt`, not `compliance.json`) → commits only the history file.
@@ -207,7 +211,8 @@ psych `tactic`. The generator turns a topic into a `scripts.json` video (adds `i
   the `.json` sidecar. The old GitHub uploader and its setup guide can be restored from commit `975533a` if asked.
 - Every rendered MP4 gets its sidecar: `python3 scripts/write-upload-meta.py` (both workflows run it after the render;
   daily videos carry `upload_meta` in `scripts.json`, older batches are derived from their fields).
-- **Batch renders:** edit `scripts.json` → `.github/workflows/render-videos.yml` renders all (artifact: MP4 + `.json` pairs).
+- **Batch renders (manual only):** edit `scripts.json`, then Actions → **Render videos** → Run workflow renders all
+  (artifact: MP4 + `.json` pairs). It never starts on a push — every run re-voices the batch with paid credits.
 
 ## When asked for new videos / topics
 1. Write topics in the schema above → `python3 scripts/auto-generate-daily.py --check` and `--simulate 30`

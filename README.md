@@ -19,10 +19,11 @@ with a licensed ElevenLabs narrator (paid plan only — free voices were removed
 1. Open **claude.ai/code** with this repo and type:
    > Generate 5 new videos about silent heartbreak, avoidant attachment and outgrowing old friends.
 2. Claude updates `scripts.json` and opens a pull request → **Merge** it.
-3. GitHub Actions renders everything (Actions tab → latest "Render videos" run, a few minutes).
-4. Download the **rendered-videos** artifact (ZIP with all `.mp4` files + `captions.md`) and post.
+3. Start the batch: Actions → **Render videos** → **Run workflow** (manual only — it re-voices the batch with paid
+   ElevenLabs credits, so it never starts by itself).
+4. Download the **rendered-videos** artifact (each `.mp4` with its matching `.json`) and post.
 
-You can also re-render any time: Actions → Render videos → **Run workflow**.
+The daily video needs nothing from you: one video a day renders at 13:37 UTC and lands in Google Drive at 17:41 UTC.
 
 ## What's inside
 | Path | What it is |
@@ -41,7 +42,7 @@ You can also re-render any time: Actions → Render videos → **Run workflow**.
 | `public/fonts/` | Cormorant Garamond + Inter (SIL Open Font License) |
 | `scripts/render-all.mjs` | Renders all videos + writes `output/captions.md` |
 | `scripts/render-stills.mjs` | Renders preview PNGs: `node scripts/render-stills.mjs <id> 1 6 11` |
-| `.github/workflows/render-videos.yml` | Cloud rendering on every `scripts.json` change on `main` |
+| `.github/workflows/render-videos.yml` | Batch render of `scripts.json` — manual only (Actions → Render videos → Run workflow) |
 | `CLAUDE.md` | The niche instructions Claude follows when writing new videos |
 
 ## Local commands (optional)
