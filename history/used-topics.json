@@ -107,6 +107,23 @@
       "video_id": "present-bias-scale-20261202",
       "date": "2026-12-02",
       "source": "daily"
+    },
+    {
+      "key": "automaticity-seed",
+      "pillar": "consistency-vs-perfectionism",
+      "keyword": "habits",
+      "archetype": "timeline-evolution",
+      "metaphor": "seed-growth",
+      "spotlight_palette": "emerald",
+      "intro": "rise",
+      "principle": "habit automaticity",
+      "hook_style": "you-statement",
+      "hook": "You quit right before it gets easy.",
+      "punchline": "WATER IT DAILY. EASY COMES LATER.",
+      "punch_shape": "other",
+      "video_id": "automaticity-seed-20261202",
+      "date": "2026-12-02",
+      "source": "daily"
     }
   ]
 }
