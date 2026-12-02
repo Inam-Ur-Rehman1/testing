@@ -1,0 +1,11 @@
+Daily job: copy today's CoachFlow Studio video from GitHub Actions into my Google Drive. This task already runs on a schedule — do not create, offer or change any schedule. Do not modify the repository, and never print tokens or secrets.
+
+1. Attach the GitHub repository Inam-Ur-Rehman1/testing with the add_repo tool (access "read"). You do not need to clone it.
+2. Use the GitHub REST API through the session proxy (curl -s -H "Accept: application/vnd.github+json" https://api.github.com/...). List artifacts: GET /repos/Inam-Ur-Rehman1/testing/actions/artifacts?per_page=30. Take every non-expired artifact whose name starts with "daily-video-" and whose created_at is within the last 26 hours (normally exactly one).
+   If there is none: GET /repos/Inam-Ur-Rehman1/testing/actions/workflows/daily-forever-render.yml/runs?per_page=3 and report in one or two lines that no new daily video was found, with the latest run's status, conclusion and html_url (if the workflow is not found, say the pull request that adds it has not been merged into main yet). Then stop. Never render a video yourself.
+3. For each artifact: download its archive_download_url with curl -L into a new empty folder in your scratchpad and unzip it there. It contains <video-id>.mp4.
+4. Google Drive (connector): destination folder "Video Studio/coachflow-studio", folder id 1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH.
+   For each .mp4: first search the folder (search_files with query: title = '<file name>' and parentId = '1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH' and trashed = false). If it already exists, skip it. Otherwise upload it with create_file: title = the file name, parentId = the folder id, contentMimeType "video/mp4", disableConversionToGoogleType true, and base64Content set to a file reference "sha256:<sha256 of the file>:<absolute path>" (compute the hash with sha256sum).
+   Upload only the .mp4 video files — no captions, titles, descriptions or any other files.
+   If the Google Drive tools are not available in this session, say so in one line and stop.
+5. Finish with one short line per uploaded file: its title and its Drive link (viewUrl). If anything failed, say which step and why in one line.

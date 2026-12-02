@@ -59,11 +59,9 @@ jobs:
       - name: Render all videos in scripts.json
         run: node scripts/render-all.mjs
 
-      - name: Upload videos + captions
+      - name: Save the videos (only the MP4s)
         uses: actions/upload-artifact@v4
         with:
           name: rendered-videos
-          path: |
-            output/*.mp4
-            output/captions.md
+          path: output/*.mp4
           retention-days: 14

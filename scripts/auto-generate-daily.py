@@ -2,7 +2,8 @@
 """Daily video generator: anti-repetition scheduler + YouTube monetization & AI compliance gate.
 
 Writes ONE standalone viral-archetype video into scripts.json, logs it in history/used-topics.json and writes
-output/compliance.json (read by upload-youtube.py and shown on the GitHub Actions run page).
+output/compliance.json (shown on the GitHub Actions run page). Delivery is the MP4 only (Google Drive); nothing is
+uploaded to YouTube.
 
 Scheduling (hard rules are never relaxed):
   hard  archetype ≠ the previous video's archetype            (least-recently-used archetype first)
