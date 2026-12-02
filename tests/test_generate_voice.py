@@ -21,6 +21,20 @@ spec.loader.exec_module(voice)
 sys.path.insert(0, str(ROOT / "scripts"))
 import voice_align as va  # noqa: E402
 
+# Simulated failures in these tests must not show up as real ::warning / ::error annotations or step-summary lines on the
+# GitHub Actions run page (the daily workflow runs this suite before the real voice step).
+_quiet = mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": "", "GITHUB_ACTIONS": ""})
+
+
+def setUpModule():
+    _quiet.start()
+    voice.GHA = False
+
+
+def tearDownModule():
+    _quiet.stop()
+
+
 VIDEO = {"id": "unit-test-video", "voice": "eleven", "scenes": [{"text": "A brand new line that has never been voiced."}]}
 PAID = "commercial:starter"
 
@@ -245,7 +259,7 @@ class VoiceTests(unittest.TestCase):
     def test_script_stops_loudly_without_key(self):
         manifest = ROOT / "public" / "voiceovers" / "manifest.json"
         before = hashlib.sha1(manifest.read_bytes()).hexdigest()
-        env = {k: v for k, v in os.environ.items() if k != "ELEVENLABS_API_KEY"}
+        env = {k: v for k, v in os.environ.items() if k not in ("ELEVENLABS_API_KEY", "GITHUB_ACTIONS", "GITHUB_STEP_SUMMARY")}
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "generate-voice.py")], env=env, capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("ELEVENLABS_API_KEY", r.stderr + r.stdout)

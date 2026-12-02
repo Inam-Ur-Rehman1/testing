@@ -35,6 +35,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = ROOT / "config" / "viral-topics.json"
+PILLARS_CFG = ROOT / "config" / "topic-pillars.json"
 HIST = ROOT / "history" / "used-topics.json"
 REPORT = ROOT / "output" / "compliance.json"
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -57,6 +58,14 @@ LABELS = {"day-1-to-100": ["top_label", "bottom_label"], "dark-psych-breakdown":
           "side-by-side-stack": ["left_label", "right_label"], "timeline-evolution": []}
 DAYS = [(1, 22), (23, 95), (96, 100)]
 METAPHOR_WINDOW, PALETTE_WINDOW, HOOK_OPENING_WINDOW, PRINCIPLE_WINDOW = 7, 2, 10, 14
+# retention + pacing (user, 2026-12-02): zero-delay hook, 35–50 spoken words, 15–22 s, short brand sting so the video loops
+HOOK_MAX_WORDS, TOTAL_WORDS, RUNTIME = 7, (35, 50), (15.0, 22.0)
+BREATH, PAYOFF_HOLD, END_CARD_SECONDS, BRAND = 0.35, 0.4, 0.9, "COACHFLOW"
+# Declan Sage / eleven_v4, fitted on 6 real clips (2026-12-02): clip ≈ 0.51 s + 0.439 s × words (≈ 2.28 words/s, ±0.9 s on
+# long lines). The estimate is set slightly slower so a script that passes really ends ≤ 22 s → in practice 35–39 words.
+SEC_PER_WORD, CLIP_FIXED, BEAT_PAUSE = 0.45, 0.55, 0.2
+PILLARS = json.loads(PILLARS_CFG.read_text(encoding="utf-8"))
+PILLAR = {p["id"]: p for p in PILLARS["pillars"]}
 
 # Named principles the channel teaches: name → words that must appear in the voiceover or title to show it is explained
 PRINCIPLES = {
@@ -73,6 +82,7 @@ PRINCIPLES = {
     "scarcity principle": ["scarcity"], "darvo": ["darvo"], "intermittent reinforcement": ["intermittent reinforcement"],
     "reciprocity principle": ["reciprocity"], "fog (fear, obligation, guilt)": ["fog", "fear, obligation"],
     "love bombing": ["love bombing"], "moving the goalposts": ["moving the goalposts"],
+    "silent treatment": ["silent treatment", "ostracism", "stonewalling"], "strategic silence": ["strategic silence"],
 }
 
 # ── rule vocabularies ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -106,9 +116,18 @@ ALLOWED_TAGS = {"#psychology", "#mindset", "#selfimprovement", "#motivation", "#
                 "#procrastination", "#learning", "#studytips", "#goals", "#confidence", "#resilience", "#perfectionism", "#identity", "#change",
                 "#decisionmaking", "#growthmindset", "#boundaries", "#persuasion", "#relationships", "#communication", "#redflags",
                 "#marketing", "#negotiation", "#gaslighting", "#lossaversion", "#planningfallacy", "#stickman", "#darkpsychology", "#shorts"}
+ALLOWED_TAGS |= set(PILLARS["shared_hashtags"]) | {h for p in PILLARS["pillars"] for h in p["hashtags"]}
+# SEO title: a searchable keyword + a curiosity hook ("Why …", "How …", "… vs …", "Stop …", a question)
+CURIOSITY = re.compile(r"\b(?:why|how|what|when|who|vs\.?|versus|stop|the real|the hidden|the quiet|here'?s)\b|\?", re.I)
+# a payoff that ends the video instead of handing back to the hook
+LOOP_BREAKERS = _rx([r"follow", r"subscribe", r"like and", r"comment", r"share this", r"the end", r"that'?s it", r"part \d", r"see you"])
+DEAD_INTRO = re.compile(r"^\s*(?:hey|hi|so,?|okay|today(?: we| i)?|in this video|let'?s talk|welcome|did you know)\b", re.I)
+LOOP_STOP = {"your", "you're", "that", "this", "with", "they", "them", "their", "then", "than", "what", "when", "isn't", "don't",
+             "doesn't", "won't", "it's", "just", "only", "more", "less", "keep", "every", "some", "here", "there", "have", "been"}
 ACTION_START = _rx([r"pick", r"write", r"set", r"add", r"limit", r"keep", r"make", r"save", r"change", r"track", r"spend", r"review", r"practice",
                     r"begin", r"start", r"end", r"define", r"choose", r"break", r"do", r"post", r"share", r"look", r"ask", r"when", r"before",
-                    r"pause", r"name", r"agree", r"schedule", r"shrink", r"separate", r"notice", r"thank", r"wait", r"plan", r"commit"])
+                    r"pause", r"name", r"agree", r"schedule", r"shrink", r"separate", r"notice", r"thank", r"wait", r"plan", r"commit",
+                    r"block", r"count", r"protect", r"restart"])
 EXPLAINS = _rx([r"because", r"so", r"which", r"means", r"makes?", r"tends?", r"often", r"can", r"most people", r"research", r"study", r"studies",
                 r"suggests", r"feels?", r"until", r"each", r"every"])
 OLD_TEMPLATE = re.compile(r"^\s*same \w+\.\s+(?:one hundred|100) days", re.I)
@@ -184,10 +203,15 @@ def words(s):
     return len(norm(s))
 
 
+def total_words(t):
+    return sum(words(b[0]) for b in t["beats"])
+
+
 def est_runtime(t):
-    w = sum(words(b[0]) for b in t["beats"])
+    """Runtime estimate calibrated on the narrator: speech + "..." pauses + clip edges + breaths + payoff hold + brand sting."""
+    w = total_words(t)
     beats = sum(len(BEAT.findall(b[0])) for b in t["beats"])
-    return w / 2.6 + 0.35 * beats + 0.5 * 3 + 0.8 + 1.5  # speech + "..." pauses + breaths + payoff hold + end card
+    return w * SEC_PER_WORD + BEAT_PAUSE * beats + CLIP_FIXED * 3 + BREATH * 3 + PAYOFF_HOLD + END_CARD_SECONDS
 
 
 def all_text(t):
@@ -206,7 +230,8 @@ def description(t):
 # ── compliance rules (each returns a list of human-readable failures) ─────────────────────────────────────────────────
 def rule_structure(t):
     f = []
-    for k in ("key", "archetype", "metaphor", "principle", "hook_style", "insight", "title", "beats", "punchline", "caption", "hashtags", "youtube_title"):
+    for k in ("key", "pillar", "keyword", "archetype", "metaphor", "principle", "hook_style", "insight", "title", "beats", "punchline",
+              "caption", "seo_line", "pinned_comment", "hashtags", "youtube_title"):
         if not t.get(k):
             f.append(f"missing field '{k}'")
     if f:
@@ -323,22 +348,92 @@ def title_is_on_topic(t):
 
 
 def topic_upload_meta(t):
-    return upload_meta.build({"id": t["key"], "youtube_title": t["youtube_title"], "caption": t["caption"], "insight": t["insight"],
-                              "hashtags": t["hashtags"] + ["#shorts"], "principle": t["principle"]})
+    return upload_meta.build({"id": t["key"], "youtube_title": t["youtube_title"], "caption": t["caption"], "seo_line": t.get("seo_line"),
+                              "insight": t["insight"], "hashtags": t["hashtags"] + ["#shorts"], "principle": t["principle"],
+                              "keyword": t.get("keyword"), "pinned_comment": t.get("pinned_comment")})
+
+
+def stems(text):
+    """Content-word stems (≥ 4 letters) for keyword / loop matching: 'silence' ~ 'silent', 'thinking' ~ 'think'."""
+    out = set()
+    for w in re.findall(r"[a-z][a-z'-]+", text.lower().replace("’", "'")):
+        w = w.strip("'-")
+        if len(w) >= 4 and w not in LOOP_STOP:
+            out.add(w[:5] if len(w) >= 5 else w)
+    return out
+
+
+def shares_stem(a, b):
+    sa, sb = stems(a), stems(b)
+    return any(x == y or (len(x) == 4 and y.startswith(x)) or (len(y) == 4 and x.startswith(y)) for x in sa for y in sb)
+
+
+def rule_pillar(t):
+    """Proven topics only: one of the 4 pillars, one of its principles and search keywords, hashtags from its lists."""
+    f = []
+    pil = PILLAR.get(t.get("pillar"))
+    if not pil:
+        return [f"pillar must be one of {sorted(PILLAR)} (config/topic-pillars.json)"]
+    p = t["principle"].lower()
+    if p in PILLARS.get("excluded_principles", []):
+        f.append(f"“{t['principle']}” is a dry academic topic — excluded from the daily pool")
+    elif p not in pil["principles"]:
+        f.append(f"principle “{t['principle']}” is not part of the {pil['name']} pillar")
+    if t["keyword"].lower() not in pil["keywords"]:
+        f.append(f"keyword “{t['keyword']}” is not one of the {pil['name']} search keywords {pil['keywords']}")
+    allowed = set(pil["hashtags"]) | set(PILLARS["shared_hashtags"])
+    off = [h for h in t["hashtags"] if h not in allowed]
+    if off:
+        f.append(f"hashtags {off} are not in the {pil['name']} / shared hashtag lists")
+    return f
+
+
+def rule_loop(t):
+    """Seamless loop: the payoff hands back to the hook on replay (shares a key word with it), never signs off,
+    and the hook starts on the point — no intro that wastes the first 1.5 s."""
+    f = []
+    hook, payoff = t["beats"][0][0], t["beats"][2][0]
+    if not shares_stem(hook, payoff):
+        f.append(f"payoff “{payoff}” doesn't call back to the hook “{hook}” — reuse one of its key words so the replay flows")
+    m = LOOP_BREAKERS.search(payoff + " " + " ".join(t["punchline"]))
+    if m:
+        f.append(f"payoff signs off (“{m.group(0)}”) — it must loop straight back into the hook")
+    if DEAD_INTRO.search(hook):
+        f.append(f"hook opens with an intro (“{DEAD_INTRO.search(hook).group(0).strip()}”) — start on the point at frame 0")
+    return f
 
 
 def rule_metadata(t):
-    """Honest metadata: punchy, curiosity-driven but accurate title (< 70 chars incl. #shorts), no clickbait;
-    3–5 relevant hashtags; the upload sidecar (title / description / tags) is complete and valid."""
+    """Honest Shorts / TikTok SEO: the title joins a searchable keyword with a curiosity hook (≤ 61 chars + ' #shorts', no
+    dry label, no ALL-CAPS, no clickbait); description line 1 is ONE natural sentence with the exact keyword and the takeaway,
+    line 2 'Try this: …', line 3 3–4 hashtags; tags = shorts, psychology, dark psychology, mindset + the keyword;
+    a one-line pinned-comment question."""
     f = []
     title = t["youtube_title"]
+    kw = t["keyword"].lower()
     if len(title) > upload_meta.TITLE_TEXT_MAX:
         f.append(f"youtube_title is {len(title)} chars — keep it ≤ {upload_meta.TITLE_TEXT_MAX} so it stays under 70 with ' #shorts'")
     p = t["principle"].lower()
     keys = PRINCIPLES.get(p, [p]) + [p]
     if not title_is_on_topic(t):
         f.append("youtube_title must be about this video (echo a word from the narration or the principle)")
-    f += [f"upload sidecar: {x}" for x in upload_meta.validate(topic_upload_meta(t))]
+    if not shares_stem(title, kw) and kw not in title.lower():
+        f.append(f"youtube_title must contain the search keyword “{t['keyword']}”")
+    if not CURIOSITY.search(title):
+        f.append("youtube_title needs a curiosity hook (Why … / How … / … vs … / Stop … / a question), not a dry label")
+    if len(title.split()) < 4:
+        f.append("youtube_title is a dry label — add the curiosity hook (≥ 4 words)")
+    seo = t["seo_line"].strip()
+    if kw not in seo.lower():
+        f.append(f"description line 1 must contain the exact keyword “{t['keyword']}”")
+    if len(re.findall(r"[.!?](?=\s+\S)", seo)) or not re.search(r"[.?]$", seo):
+        f.append("description line 1 must be ONE natural sentence ending with . or ?")
+    if not 8 <= words(seo) <= 30 or len(seo) > 170:
+        f.append(f"description line 1 is {words(seo)} words / {len(seo)} chars — keep it 8–30 words, ≤ 170 chars")
+    pin = t["pinned_comment"].strip()
+    if not pin.endswith("?") or "\n" in pin or not 4 <= words(pin) <= 16 or re.search(r"@|https?://|subscribe|like and", pin, re.I):
+        f.append("pinned_comment must be one short debate / reflection question (4–16 words, ends with ?, no links / @ / CTA)")
+    f += [f"upload sidecar: {x}" for x in upload_meta.validate(topic_upload_meta(t), keyword=t["keyword"])]
     caps = [w for w in re.findall(r"[A-Za-z']+", title) if len(w) > 4 and w.isupper() and w.lower() not in " ".join(keys)]  # acronyms that ARE the principle (DARVO) are fine
     if caps:
         f.append(f"ALL-CAPS clickbait words in the title: {caps}")
@@ -349,8 +444,8 @@ def rule_metadata(t):
     if len(re.findall(r"[\U0001F300-\U0001FAFF]", title)) > 0:
         f.append("no emoji in the title")
     tags = list(dict.fromkeys(t["hashtags"] + ["#shorts"]))
-    if not 3 <= len(tags) <= 5:
-        f.append(f"{len(tags)} hashtags incl. #shorts (must be 3–5)")
+    if not 3 <= len(tags) <= 4:
+        f.append(f"{len(tags)} hashtags incl. #shorts (must be 3–4)")
     for h in tags:
         if not re.fullmatch(r"#[a-z0-9]+", h):
             f.append(f"hashtag {h} must be lowercase letters / digits")
@@ -385,8 +480,11 @@ def rule_fit(t):
         if fit_label(r, 26, 0.28, 330) < 22:
             f.append(f"row label “{r}” too long")
     hw, cw, pw = words(t["beats"][0][0]), words(t["beats"][1][0]), words(t["beats"][2][0])
-    if hw > 14:
-        f.append(f"hook has {hw} words (≤ 14)")
+    if hw > HOOK_MAX_WORDS:
+        f.append(f"hook has {hw} words — the frame-0 hook must be ≤ {HOOK_MAX_WORDS} words")
+    tw = total_words(t)
+    if not TOTAL_WORDS[0] <= tw <= TOTAL_WORDS[1]:
+        f.append(f"script has {tw} spoken words — keep it {TOTAL_WORDS[0]}–{TOTAL_WORDS[1]}")
     if cw > 34:
         f.append(f"contrast has {cw} words (≤ 34)")
     if pw > 8:
@@ -394,8 +492,9 @@ def rule_fit(t):
     if norm(t["beats"][2][0]) != norm(" ".join(t["punchline"])):
         f.append("payoff voice line must say exactly the words of the 2-line punchline")
     rt = est_runtime(t)
-    if not 15 <= rt <= 26:
-        f.append(f"estimated runtime {rt:.1f}s outside 15–26 s")
+    if not RUNTIME[0] <= rt <= RUNTIME[1]:
+        f.append(f"estimated runtime {rt:.1f}s outside {RUNTIME[0]:.0f}–{RUNTIME[1]:.0f} s at the narrator's pace "
+                 f"(≈ {1 / SEC_PER_WORD:.1f} words/s) — trim the contrast line")
     return f
 
 
@@ -429,8 +528,9 @@ def rule_speech(t):
     return f
 
 
-RULES = [("inauthentic_content", None), ("educational_value", rule_educational), ("advertiser_friendly", rule_safety),
-         ("honest_metadata", rule_metadata), ("safe_zone_text_fit", rule_fit), ("natural_speech", rule_speech)]
+RULES = [("inauthentic_content", None), ("topic_pillar", rule_pillar), ("educational_value", rule_educational),
+         ("advertiser_friendly", rule_safety), ("honest_metadata", rule_metadata), ("safe_zone_text_fit", rule_fit),
+         ("natural_speech", rule_speech), ("seamless_loop", rule_loop)]
 
 
 def validate(t, hist, plan=None, pool=None):
@@ -507,16 +607,18 @@ def build_video(t, date, palette, intro):
         if t.get(k):
             v[k] = t[k]
     v["punchline"] = t["punchline"]
-    v["end_card"] = "FOLLOW\nFOR MORE"
+    v["end_card"] = BRAND  # 0.9 s COACHFLOW brand sting, then the video loops
     v["scenes"] = [{"text": txt, "caption": cap, "day_start": DAYS[i][0], "day_end": DAYS[i][1]} for i, (txt, cap) in enumerate(t["beats"])]
-    v["scenes"][-1]["hold"] = 0.8
+    v["scenes"][-1]["hold"] = PAYOFF_HOLD
     v["caption"] = t["caption"]
-    v["description"] = description({**t, "principle_display": display_principle(t["principle"])})
+    v["pillar"], v["keyword"] = t["pillar"], t["keyword"]
+    v["seo_line"], v["pinned_comment"] = t["seo_line"], t["pinned_comment"]
     v["hashtags"] = list(dict.fromkeys(t["hashtags"] + ["#shorts"]))
     v["youtube_title"] = t["youtube_title"]
     v["principle"] = t["principle"]
     v["insight"] = t["insight"]
     v["upload_meta"] = upload_meta.build(v)  # written to output/<id>.json next to output/<id>.mp4
+    v["description"] = v["upload_meta"]["description"]
     return v
 
 
@@ -526,7 +628,8 @@ def display_principle(p):
 
 
 def history_entry(t, v, date, source="daily"):
-    return {"key": t["key"], "archetype": t["archetype"], "metaphor": t["metaphor"], "spotlight_palette": v["palette"], "intro": v["intro"],
+    return {"key": t["key"], "pillar": t["pillar"], "keyword": t["keyword"], "archetype": t["archetype"], "metaphor": t["metaphor"],
+            "spotlight_palette": v["palette"], "intro": v["intro"],
             "principle": t["principle"], "hook_style": t["hook_style"], "hook": t["beats"][0][0], "punchline": " ".join(t["punchline"]),
             "punch_shape": "negation-flip" if NEGATION_FLIP.search(" ".join(t["punchline"]).upper()) else "other",
             "video_id": v["id"], "date": date, "source": source}
@@ -569,6 +672,7 @@ def cmd_check(cfg, hist):
     unused = [t for t in cfg["topics"] if not any(h.get("key") == t.get("key") for h in hist["used"])]
     per = {f"{a}/{m}": sum(1 for t in unused if t.get("archetype") == a and t.get("metaphor") == m) for a in ARCHETYPES for m in METAPHORS[a]}
     print(f"\n{len(cfg['topics']) - bad}/{len(cfg['topics'])} topics pass · unused per metaphor: " + ", ".join(f"{k.split('/')[1]} {n}" for k, n in per.items()))
+    print("unused per pillar: " + ", ".join(f"{p['name']} {sum(1 for t in unused if t.get('pillar') == p['id'])}" for p in PILLARS["pillars"]))
     low = [k for k, n in per.items() if n < 2]
     if low:
         print("⚠ fewer than 2 unused topics for: " + ", ".join(low) + " — add topics soon")

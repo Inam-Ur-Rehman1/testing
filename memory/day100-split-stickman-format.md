@@ -21,7 +21,7 @@ rendered; daily rotation in `scripts/auto-generate-daily.py`.
 | Top action | a progressive metaphor that physically evolves from Day 1 to Day 100 (the doer works on it) |
 | Bottom action | whiteboard easel with endless flowcharts, arrows and "??"; scratches head; glances at the untouched object |
 | Day 100 payoff | freeze / slow motion + heavy bass drop + bold 2-line punchline in the pattern "X DON'T VERB. / Y DOES." |
-| End card | final 1.5 s: dim + blur the scene, centered "FOLLOW / FOR MORE" |
+| End card | final 0.9 s COACHFLOW brand sting over the dimmed + blurred scene (2026-12-02; was 1.5 s "FOLLOW / FOR MORE") |
 | Sound (no-voice version) | rising tense cinematic beat building to Day 100, physical work SFX (chipping, scribbling), bass drop at Day 100 — works in any language |
 
 ## Voiceover version (user's latest preference: voice on every video)

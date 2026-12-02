@@ -3,7 +3,8 @@
 Vertical **1080×1920, 30 fps** psychology / mindset Shorts built with Remotion and rendered by GitHub Actions.
 One standalone video is generated, compliance-checked, voiced, rendered and delivered to Google Drive **every day**.
 **Delivery = the MP4 + a matching `<video-id>.json`** (same base name, character for character) holding
-`{"title", "description", "tags"}` for the owner's Google Apps Script YouTube uploader. No YouTube upload from GitHub.
+`{"title", "description", "tags", "pinned_comment"}` for the owner's Google Apps Script YouTube uploader (it reads title /
+description / tags; the pinned comment is pinned by hand). No YouTube upload from GitHub.
 
 ## Memory
 Study notes live in `memory/` (start with `memory/MEMORY.md`). Read the relevant note before building a new format.
@@ -37,6 +38,17 @@ Every video uses exactly one archetype (`template`) and one of its metaphors (`m
 **Originality (strict):** never copy a benchmark creator's titles, exact lines, characters or signature concepts verbatim
 (e.g. "SAME STONE", "IDEAS DON'T ROLL. MOTION DOES."). Generic motifs (square wheels, "today vs in a year") are fine.
 
+## Topic pillars (mandatory) — `config/topic-pillars.json`
+Daily topics come ONLY from 4 proven, high-demand clusters (user, 2026-12-02); dry academic / study-technique topics are
+excluded (spacing effect, mere-exposure, endowed progress, temptation bundling, deliberate practice). Every topic names its
+`pillar`, a principle from that pillar and a search `keyword` from its list (gate rule `topic_pillar`):
+| `pillar` | Principles (examples) | Search keywords |
+|---|---|---|
+| `overthinking-vs-action` | analysis paralysis, behavioral activation, planning fallacy, Zeigarnik, loss aversion, status quo bias, choice overload, learned helplessness | overthinking, procrastination, motivation, fear of failure, comfort zone, indecision, feeling stuck |
+| `consistency-vs-perfectionism` | progress principle, if-then plans, self-efficacy, all-or-nothing, self-perception, fresh start, present bias, goal gradient, growth mindset, power law of practice, habit automaticity | consistency, perfectionism, habits, self discipline, self confidence, starting over, progress |
+| `covert-manipulation-defense` | silent treatment, DARVO, gaslighting, false urgency (scarcity), intermittent reinforcement, FOG / guilt tripping, love bombing, moving the goalposts, foot-in-the-door, reciprocity | silent treatment, darvo, gaslighting, false urgency, mixed signals, guilt tripping, love bombing, manipulation |
+| `social-power-focus` | strategic silence, spotlight effect, scarcity, social comparison | strategic silence, spotlight effect, focus, comparison, confidence |
+
 ## Anti-repetition (enforced by `scripts/auto-generate-daily.py`, tracked in `history/used-topics.json`)
 - **Hard:** archetype ≠ previous video · metaphor not in the last **7** videos · a topic, hook or payoff phrasing is
   never repeated (payoff word overlap ≥ 70 % counts as a repeat) · the retired "Same X. One hundred days." hook is banned ·
@@ -44,10 +56,17 @@ Every video uses exactly one archetype (`template`) and one of its metaphors (`m
 - **Rotated:** spotlight `palette` (`warm-amber`, `cool-cyan`, `crimson`, `emerald`, `silver-blue`; not in the last 2) and
   opening camera `intro` (`push-in`, `pull-back`, `rise`, `drift-left`, `drift-right`; ≠ previous).
 - **Soft:** hook style ≠ previous, hook opening (first 3 words) not in the last 10, principle not in the last 14.
-- History entries record `key, archetype, metaphor, spotlight_palette, intro, principle, hook_style, hook, punchline`.
+- History entries record `key, pillar, keyword, archetype, metaphor, spotlight_palette, intro, principle, hook_style, hook, punchline`.
 
 ## Every video — strict rules
-- **Standalone, 15–26 s** including the end card. No Part 1 / Part 2, no episode badges, no cliffhanger CTAs.
+- **Standalone, 15–22 s** (retention sweet spot, > 100 % average view duration) including the 0.9 s brand sting:
+  **35–50 spoken words** — Declan Sage is deliberate (fitted on 6 real clips: ≈ 0.51 s + 0.44 s per word per clip,
+  ≈ 2.3 words/s), so in practice **35–39 words** fit; the gate estimates (slightly conservative)
+  the runtime and rejects anything outside 15–22 s. No Part 1 / Part 2, no episode badges, no cliffhanger CTAs.
+- **Zero-delay frame-0 hook:** the hook caption is fully on screen on frame 0 (no spring / fade), stickman action, the
+  spotlight snap-on + swing and the camera move all start on frame 0, and the spoken hook is **≤ 7 words** with no intro
+  ("Today we…", "In this video…", "Hey…" are rejected). The voice starts ~0.15 s in, so the hook lands in the first
+  ~1.5–2.5 s; the caption carries it from the very first frame (which is also the feed preview).
 - **Teaches one named psychological principle, bias or dynamic** (from `PRINCIPLES` in the generator) with an accurate
   one-sentence mechanism and a concrete, actionable `insight`. Fresh hook structure each day (`hook_style`: question,
   named-effect, myth-bust, you-statement, scenario, contrast, observation, warning, instruction). No generic filler.
@@ -80,14 +99,21 @@ Every video uses exactly one archetype (`template`) and one of its metaphors (`m
   open with the term** — no "Social comparison theory: …", "Reciprocity: …", "Scarcity makes …", "Gaslighting means …".
   Lead with the situation, then name it ("That's reciprocity.", "It's called…", "Psychologists call it…"). No colons /
   semicolons, no "theory", "refers to", "is defined as".
-- **3 beats synced to the counter:** hook (`day_start` 1 → `day_end` ~22, ≤ 14 words) → contrast (~23 → 95, ≤ 34 words:
+- **3 beats synced to the counter:** hook (`day_start` 1 → `day_end` ~22, ≤ 7 words) → contrast (~23 → 95, ≤ 34 words:
   the mechanism + what the winner does / the exact counter-move) → payoff (96 → 100, ≤ 8 words, says exactly the words of
   the 2-line on-screen punchline). Each beat has a short on-screen `caption`.
 - **Captions (+20 %):** spoken captions are Inter ExtraBold **60 px** (split layouts) / **53 px** (header layouts), at most
   **2 balanced lines** (breaks after a clause), measured with the real font metrics (`inter-metrics.json`). Keep captions
   ≤ ~40 characters and punchline lines ≤ ~17 characters — the linter rejects anything that does not fit.
-- **Ending:** bold 2-line `punchline` + heavy bass drop on the payoff line, then a **1.5 s blurred end card**
-  `"FOLLOW\nFOR MORE"`, centred in the safe window (y ≈ 770–980).
+- **Seamless loop ending:** the payoff line calls back to the hook (shares one of its key words, e.g. hook "Thinking harder
+  makes starting harder." ← payoff "Stop thinking. Start chipping."), never signs off ("follow", "subscribe", "the end"),
+  so the replay reads as one thought (gate rule `seamless_loop`). Bold 2-line `punchline` + heavy bass drop, 0.4 s hold.
+- **COACHFLOW brand sting (`end_card: "COACHFLOW"`, final 0.9 s = 27 frames, `EndCard` in `stage.tsx`):** the final scene
+  stays behind, dimmed (68 %) + blurred (13 px, 6-frame ramp) under a subtle radial spotlight glow in the palette colour,
+  centred on the safe window (y 875). "COACHFLOW" in Inter 700 uppercase, #FFFFFF, `drop-shadow(0 0 18px
+  rgba(255,255,255,0.35))`, springs in with `spring({ damping: 16, stiffness: 180 })` — scale 0.94 → 1.0, tracking 0.34em
+  → 0.20em (fades in over frames 1–5 while the blur sets) — between two 3 px white hairlines (matching the centre bar)
+  that grow outward 0 → 140 px. Kept to 27 frames so viewers reach the loop before they swipe. No handle / @ / watermark.
 - **Sound:** voice 100 %, `cinematic-rise.mp3` 18 % (hard cut at 20.0 s aligned to the payoff), `day100-drop` on the
   payoff, small work SFX (taps, scribbles, clock ticks, whooshes). Only generated / owned audio.
 - **Never** output "@yourhandle" or any handle / @-mention / username / watermark, Part labels or static wireframe icons.
@@ -115,11 +141,17 @@ or rendered (it keeps the videos safe to monetize if the user posts them by hand
 3. **Advertiser-friendly & safety:** no profanity, self-harm, violence / death / abuse wording, harassment or insults,
    medical / therapy claims or diagnoses, sexual or drug references, or financial / get-rich-quick promises.
 4. **Natural speech:** see "Spoken lines" above — the gate rejects stiff, breathless or impersonal narration.
-5. **Honest metadata** (`scripts/upload_meta.py` builds it, the gate validates it): `youtube_title` is punchy and
-   curiosity-driven but accurate — ≤ 61 characters so `title` = `youtube_title + " #shorts"` stays **under 70**, it must
-   echo a word from the narration or the principle, no ALL-CAPS words (principle acronyms like DARVO are fine), "!",
-   emoji or clickbait. `description` = 2 lines (the topic `caption` as the hook + "Try this: <insight>") + a line of
-   **3–4 hashtags** ending in `#shorts`, from the allowed list. `tags` = `["shorts", "psychology", "mindset", <topic>]`.
+5. **Honest Shorts / TikTok SEO** (`scripts/upload_meta.py` builds `<id>.json`, the gate validates it):
+   - `title` = `youtube_title` (**≤ 61 chars**) + `" #shorts"` (under 70): a **searchable keyword + a curiosity hook**
+     ("Overthinking vs Action: Why Thinking Harder Backfires", "Silent Treatment: Why They Punish You With Silence") —
+     must contain the topic `keyword` (or a close form), a curiosity marker (Why / How / What / vs / Stop / a question),
+     ≥ 4 words (no dry labels), echo the narration, no ALL-CAPS words (acronyms like DARVO are fine), "!", emoji, clickbait.
+   - `description` = exactly 3 lines: **line 1** one natural SEO sentence (`seo_line`) with the exact keyword + the core
+     takeaway · **line 2** `Try this: <insight>` · **line 3** 3–4 niche hashtags ending in `#shorts` (pillar + shared lists,
+     e.g. `#darkpsychology #psychologyfacts #shorts`).
+   - `tags` = **5**: `["shorts", "psychology", "dark psychology", "mindset", <exact topic keyword>]` (2 broad, 2 niche, 1 exact).
+   - `pinned_comment` = one short debate / reflection question ("Which side are you on right now?"), 4–16 words, ends
+     with "?", no links / @ / CTA — the owner pins it by hand (YouTube's API can't pin comments).
 6. **Nothing uploads to YouTube from GitHub** — only the MP4 + its `.json` go to Google Drive; the owner's Apps Script
    publishes from there. When posting: "Made for kids" = No; "Altered or synthetic content" = No for these clearly
    non-realistic 2D stickman videos (Yes only if realistic AI-generated people, places or events are used).
@@ -129,26 +161,31 @@ or rendered (it keeps the videos safe to monetize if the user posts them by hand
    OFL fonts (Inter, Cormorant Garamond), our own stickman art. On 2026-12-02 every edge-tts video was removed from Drive.
 
 ## Topic pool & schemas
-`config/viral-topics.json` (one topic = one video; written for one archetype + metaphor):
+`config/viral-topics.json` (one topic = one video; written for one archetype + metaphor; `--check` validates the pool):
 ```json
-{ "key": "planning-fallacy-tunnel", "archetype": "day-1-to-100", "metaphor": "mountain-tunnel",
-  "principle": "planning fallacy", "hook_style": "you-statement", "title": "THE PLANNING FALLACY",
-  "top_label": "ACTION", "bottom_label": "OVER-PLANNING",
-  "beats": [["Your brain almost always underestimates how long the road is.", "Every road is longer."],
-            ["The planning fallacy: we picture the best case, so perfect maps keep failing. One swing a day ignores the forecast and still breaks through.", "Swings beat forecasts."],
-            ["Maps don't dig. Swings do.", "MAPS DON'T DIG. SWINGS DO."]],
-  "punchline": ["MAPS DON'T DIG.", "SWINGS DO."],
+{ "key": "planning-fallacy-tunnel", "pillar": "overthinking-vs-action", "keyword": "planning fallacy",
+  "archetype": "day-1-to-100", "metaphor": "mountain-tunnel", "principle": "planning fallacy", "hook_style": "contrast",
+  "title": "THE PLANNING FALLACY", "top_label": "ACTION", "bottom_label": "OVER-PLANNING",
+  "beats": [["Your plan isn't wrong. Your forecast is.", "Every road is longer."],
+            ["It's called the planning fallacy. You picture the best case... so the perfect map keeps failing. One swing a day ignores the forecast and still breaks through.", "Swings beat forecasts."],
+            ["Plans guess. Swings dig.", "PLANS GUESS. SWINGS DIG."]],
+  "punchline": ["PLANS GUESS.", "SWINGS DIG."],
   "insight": "Add a buffer to every estimate and commit to a small daily amount instead of a finish date.",
   "caption": "Your plan isn't wrong. Your forecast is just optimistic.",
-  "hashtags": ["#psychology", "#planningfallacy", "#productivity"],
-  "youtube_title": "The Planning Fallacy: Why Everything Takes Longer Than Planned" }
+  "seo_line": "The planning fallacy makes every project look shorter than it is, so commit to daily swings instead of a finish date.",
+  "pinned_comment": "Be honest, how late is your current plan running?",
+  "hashtags": ["#planningfallacy", "#productivity", "#psychologyfacts"],
+  "youtube_title": "The Planning Fallacy: Why Your Plans Always Run Late" }
 ```
-Extra fields: side-by-side `left_label` / `right_label`; timeline optional `rows`; dark psych `tactic`.
-The generator turns a topic into a `scripts.json` video (adds `id`, `template`, `palette`, `intro`, `voice: "eleven"`,
-`audio`, `end_card`, `scenes[]` with `day_start` / `day_end` / `hold`, `description`, `#shorts`).
-- When fewer than ~8 topics remain unused (the generator warns), or when asked, write new topics: original lines, a new
-  named principle (add it to `PRINCIPLES` only if it is real and well-established), varied hook styles and labels, and
-  spread across all 11 metaphors (B / C / D metaphors appear every 8 days, day-1-to-100 metaphors every 20).
+Hook ≤ 7 words · payoff calls back to the hook ("plan" → "Plans guess") · 35–50 spoken words · `hashtags` = 2–3 niche tags
+(the generator adds `#shorts`). Extra fields: side-by-side `left_label` / `right_label`; timeline optional `rows`; dark
+psych `tactic`. The generator turns a topic into a `scripts.json` video (adds `id`, `template`, `palette`, `intro`,
+`voice: "eleven"`, `audio`, `end_card: "COACHFLOW"`, `scenes[]` with `day_start` / `day_end` / `hold`, `seo_line`,
+`pinned_comment`, `keyword`, `pillar`, `upload_meta`, `#shorts`).
+- When fewer than ~8 topics remain unused (the generator warns), or when asked, write new topics — **only inside the 4
+  pillars**: original lines, a principle from the pillar (add a new one to `PRINCIPLES` + the pillar only if it is real and
+  well-established), varied hook styles and labels, and spread across all 11 metaphors (B / C / D metaphors appear every
+  8 days, day-1-to-100 metaphors every 20). `--simulate 30` must report 0 hard-rule violations.
 
 ## Daily automation
 - `.github/workflows/daily-forever-render.yml` (daily 13:37 UTC + manual run): synthesize audio → topic lint + gate
@@ -175,14 +212,15 @@ The generator turns a topic into a `scripts.json` video (adds `id`, `template`, 
 ## When asked for new videos / topics
 1. Write topics in the schema above → `python3 scripts/auto-generate-daily.py --check` and `--simulate 30`
    (both must pass), `python3 -m unittest discover -s tests`.
-2. For a batch: `python3 scripts/generate-voice.py` (runtime 15–26 s incl. end card), `npx tsc --noEmit`, stills with
+2. For a batch: `python3 scripts/generate-voice.py` (runtime 15–22 s incl. the 0.9 s COACHFLOW sting), `npx tsc --noEmit`, stills with
    `node scripts/render-stills.mjs <id>=1.5,8,<payoff+0.7>,<end-0.5>` (add `--json file` for other batches) and look.
 3. Layout changes: `python3 scripts/audit-safe-zones.py` must pass.
 4. Commit (with `public/voiceovers/`) on a branch, push, open a PR — the repo must stay private.
 
 ## Technical notes
-- Timing: each beat = voiceover length + 0.5 s breath (+ `hold`); the counter follows `day_start`/`day_end` while each
-  line is spoken and ticks to 100 at the start of the payoff line; total = beats + 1.5 s end card.
+- Timing: each beat = voiceover length + 0.35 s breath (+ `hold`, 0.4 s on the payoff); the counter follows
+  `day_start`/`day_end` while each line is spoken and ticks to 100 at the start of the payoff line; total = beats + 0.9 s
+  COACHFLOW sting (`END_CARD_FRAMES = 27` in `src/timing.ts`).
 - Caption fit: `src/templates/viral/textfit.ts` and the generator share `inter-metrics.json`
   (`python3 scripts/font-metrics.py` regenerates it after a font change).
 - Any video in any JSON renders through the `preview` composition (duration follows the props).

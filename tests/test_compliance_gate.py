@@ -93,6 +93,87 @@ class GateTests(unittest.TestCase):
         self.assertIn("exactly the words", f)
 
 
+class RetentionAndSeoTests(unittest.TestCase):
+    """Proven-format rules (2026-12-02): 4 pillars, frame-0 hook, 35–50 words in 15–22 s, loop ending, Shorts / TikTok SEO."""
+
+    def test_hook_must_be_seven_words_or_fewer(self):
+        t = base()
+        t["beats"][0][0] = "Your brain almost always underestimates how long the road is."
+        self.assertIn("frame-0 hook", " | ".join(failures(t)["safe_zone_text_fit"]))
+
+    def test_word_budget_and_runtime(self):
+        t = base()
+        t["beats"][1][0] = "It's called the planning fallacy. You picture the best case... so the map fails."
+        self.assertIn("spoken words", " | ".join(failures(t)["safe_zone_text_fit"]))
+        t = base()
+        t["beats"][1][0] = ("It's called the planning fallacy. You picture the best case... so the perfect map keeps failing you. "
+                            "One swing a day ignores the forecast. And it still breaks through the rock, slowly, every single day.")
+        f = " | ".join(failures(t)["safe_zone_text_fit"])
+        self.assertIn("estimated runtime", f)
+        for t in POOL:  # the whole pool fits the 15–22 s sweet spot at the narrator's pace
+            self.assertTrue(15 <= gen.est_runtime(t) <= 22, t["key"])
+            self.assertTrue(35 <= gen.total_words(t) <= 50, t["key"])
+
+    def test_only_the_four_proven_pillars(self):
+        self.assertEqual(sorted(gen.PILLAR), ["consistency-vs-perfectionism", "covert-manipulation-defense", "overthinking-vs-action",
+                                              "social-power-focus"])
+        t = base()
+        t["pillar"] = "study-tips"
+        self.assertIn("pillar must be one of", " | ".join(failures(t)["topic_pillar"]))
+        t = base()
+        t["principle"] = "spacing effect"
+        self.assertIn("dry academic", " | ".join(failures(t)["topic_pillar"]))
+        t = base()
+        t["keyword"] = "study hacks"
+        t["hashtags"] = ["#studytips", "#psychology", "#mindset"]
+        f = " | ".join(failures(t)["topic_pillar"])
+        self.assertIn("search keywords", f)
+        self.assertIn("hashtag lists", f)
+        for t in POOL:
+            self.assertIn(t["principle"], gen.PILLAR[t["pillar"]]["principles"], t["key"])
+
+    def test_seo_title_needs_keyword_and_curiosity_hook(self):
+        t = base()
+        t["youtube_title"] = "The Planning Fallacy"
+        f = " | ".join(failures(t)["honest_metadata"])
+        self.assertIn("curiosity hook", f)
+        self.assertIn("dry label", f)
+        t = base()
+        t["youtube_title"] = "Why Every Single Road Always Takes So Much Longer Than You Expect It To"
+        self.assertGreater(len(t["youtube_title"]), 61)
+        f = " | ".join(failures(t)["honest_metadata"])
+        self.assertIn("search keyword", f)
+        self.assertIn("≤ 61", f)
+
+    def test_seo_line_and_pinned_comment(self):
+        t = base()
+        t["seo_line"] = "Plans run late. Swings dig anyway."
+        t["pinned_comment"] = "Tell me your plan."
+        f = " | ".join(failures(t)["honest_metadata"])
+        self.assertIn("exact keyword", f)
+        self.assertIn("ONE natural sentence", f)
+        self.assertIn("pinned_comment", f)
+
+    def test_payoff_loops_back_into_the_hook(self):
+        t = base()
+        t["beats"][2][0], t["punchline"] = "Rocks break slowly.", ["ROCKS BREAK", "SLOWLY."]
+        self.assertIn("call back to the hook", " | ".join(failures(t)["seamless_loop"]))
+        t = base()
+        t["beats"][2][0], t["punchline"] = "Plans guess. Follow for more.", ["PLANS GUESS.", "FOLLOW FOR MORE."]
+        self.assertIn("signs off", " | ".join(failures(t)["seamless_loop"]))
+        t = base()
+        t["beats"][0][0] = "Today we talk about your plan."
+        self.assertIn("intro", " | ".join(failures(t)["seamless_loop"]))
+
+    def test_daily_video_ends_on_the_coachflow_sting(self):
+        v = gen.build_video(base(), "2026-12-03", "emerald", "rise")
+        self.assertEqual(v["end_card"], "COACHFLOW")
+        self.assertEqual(gen.BRAND, "COACHFLOW")
+        self.assertEqual(v["scenes"][-1]["hold"], gen.PAYOFF_HOLD)
+        self.assertNotIn("@", json.dumps(v))
+        self.assertNotIn("FOLLOW", json.dumps(v).upper().replace("FOLLOWS", ""))
+
+
 class SpeechTests(unittest.TestCase):
     def test_rejects_term_first_openings(self):
         for opener in ("Reciprocity. Most of us feel a strong urge to repay what we get.",

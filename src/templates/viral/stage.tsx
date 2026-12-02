@@ -6,6 +6,7 @@ import { LINE_HEIGHT, TRACKING, fitCaption, fitLabel, fitLines } from "./textfit
 import { SAFE, SCENE_TEXT_W } from "./layout";
 import { SafeDebug } from "./rig";
 import { textWidth } from "./textfit";
+export const BRAND = "COACHFLOW"; // end-card brand sting (no handles, no watermarks)
 const DBG: React.CSSProperties = { outline: "3px solid #00FF00" };
 
 export const BLACK = "#000000";
@@ -14,12 +15,16 @@ export const WARM = "255, 214, 160";
 export const PaletteCtx = createContext<string>(WARM);
 export const usePalette = () => useContext(PaletteCtx);
 
-// Warm overhead volumetric spotlight: lamp, cone and floor pool
+// Warm overhead volumetric spotlight: lamp, cone and floor pool.
+// Frame 0 is already in motion: the lamp snaps on bright and the cone swings a little as it settles (first ~1.3 s),
+// so the opening frame never looks static — no fade-in from black.
 export const Spotlight: React.FC<{ cx: number; top: number; ground: number; spread?: number; id: string; power?: number; cord?: number; poolRy?: number }> = ({ cx, top, ground, spread = 280, id, power = 1, cord = 60, poolRy = 30 }) => {
   const f = useCurrentFrame();
   const WARM = usePalette();
   const flick = 0.96 + 0.04 * Math.sin(f / 7 + cx);
-  const k = power * flick;
+  const snap = Math.max(0, 1 - f / 12);
+  const k = power * flick * (1 + 0.45 * snap * snap);
+  const sway = 16 * Math.sin(f / 5) * Math.max(0, 1 - f / 40);
   return (
     <g>
       <defs>
@@ -33,8 +38,8 @@ export const Spotlight: React.FC<{ cx: number; top: number; ground: number; spre
         </radialGradient>
         <filter id={`soft-${id}`} x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="14" /></filter>
       </defs>
-      <polygon points={`${cx - 26},${top + 18} ${cx + 26},${top + 18} ${cx + spread},${ground} ${cx - spread},${ground}`} fill={`url(#cone-${id})`} filter={`url(#soft-${id})`} />
-      <ellipse cx={cx} cy={ground + 6} rx={spread * 1.08} ry={poolRy} fill={`url(#pool-${id})`} />
+      <polygon points={`${cx - 26},${top + 18} ${cx + 26},${top + 18} ${cx + spread + sway},${ground} ${cx - spread + sway},${ground}`} fill={`url(#cone-${id})`} filter={`url(#soft-${id})`} />
+      <ellipse cx={cx + sway * 0.7} cy={ground + 6} rx={spread * 1.08} ry={poolRy} fill={`url(#pool-${id})`} />
       <path d={`M ${cx - 34} ${top + 18} L ${cx - 18} ${top} L ${cx + 18} ${top} L ${cx + 34} ${top + 18} Z`} fill="#2a2a2a" />
       <ellipse cx={cx} cy={top + 20} rx={22} ry={6} fill={`rgb(${WARM})`} opacity={0.95 * k} />
       {cord > 0 && <line x1={cx} y1={top - cord} x2={cx} y2={top} stroke="#333" strokeWidth={3} />}
@@ -87,13 +92,14 @@ export const Debris: React.FC<{ x: number; y: number; t: number; seed: number; n
 // Spoken caption / payoff text block (HTML) — ExtraBold, spring-in, soft glow.
 // `wrap` = caption mode: lines[0] is laid out in at most 2 balanced lines (real font metrics, see textfit.ts).
 // `anchor="bottom"` pins the block's bottom edge at `top`, so 1- and 2-line captions keep the same gap to what sits below.
+// `instant` = fully on screen at `at` (the frame-0 hook caption: readable on the very first frame, no spring-in).
 export const BigText: React.FC<{ lines: string[]; at: number; until?: number; top: number; size?: number; minSize?: number; color?: string;
-  wrap?: boolean; anchor?: "top" | "bottom"; weight?: number }> = ({ lines, at, until, top, size = 70, minSize, color = "#FFFFFF", wrap = false, anchor = "top", weight = 800 }) => {
+  wrap?: boolean; anchor?: "top" | "bottom"; weight?: number; instant?: boolean }> = ({ lines, at, until, top, size = 70, minSize, color = "#FFFFFF", wrap = false, anchor = "top", weight = 800, instant = false }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const debug = useContext(SafeDebug);
   if (f < at || (until !== undefined && f >= until)) return null;
-  const s = spring({ frame: f - at, fps, config: { damping: 12, stiffness: 170 } });
+  const s = instant ? 1 : spring({ frame: f - at, fps, config: { damping: 12, stiffness: 170 } });
   const laid = wrap ? fitCaption(lines.join(" "), size, minSize ?? Math.round(size * 0.9)) : { lines, size: fitLines(lines, size) };
   const y = anchor === "bottom" ? top - laid.lines.length * laid.size * LINE_HEIGHT : top;
   const out = until !== undefined ? interpolate(f, [until - 6, until], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
@@ -106,21 +112,46 @@ export const BigText: React.FC<{ lines: string[]; at: number; until?: number; to
   );
 };
 
-// Final 1.5 s: dim + blur the scene (via the wrapper) and show FOLLOW / FOR MORE
-export const EndCard: React.FC<{ from: number; text?: string }> = ({ from, text = "FOLLOW\nFOR MORE" }) => {
+// Final 0.9 s (27 frames): the COACHFLOW brand sting. The final scene stays behind it, dimmed + blurred (via the wrapper),
+// under a subtle radial spotlight glow; the wordmark springs in (scale 0.94 → 1, tracking 0.34em → 0.20em) between two
+// hairlines that grow outward (0 → 140 px) like the centre challenge bar. Short on purpose: the video loops before anyone swipes.
+const STING_TRACK = [0.34, 0.2], STING_LINE = 140, STING_GAP = 26;
+// largest size (≤ 104 px) whose widest state — 0.34em tracking — still fits the 800 px safe text column
+const stingSize = (text: string) => {
+  const longest = text.split("\n").reduce((a, l) => (l.length > a.length ? l : a), "");
+  let s = 104;
+  while (s > 48 && textWidth(longest, s, 0) + STING_TRACK[0] * s * longest.length > SAFE.textW - 24) s -= 2;
+  return s;
+};
+export const EndCard: React.FC<{ from: number; text?: string }> = ({ from, text = BRAND }) => {
   const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const debug = useContext(SafeDebug);
+  const glowC = usePalette();
   if (f < from) return null;
-  const k = interpolate(f, [from, from + 10], [0, 1], { extrapolateRight: "clamp" });
-  const lines = text.split("\n"), size = 96, lh = 1.1, h = lines.length * size * lh;
+  const t = f - from;
+  const dim = interpolate(t, [0, 6], [0, 1], { extrapolateRight: "clamp" });
+  const s = spring({ frame: t, fps, config: { damping: 16, stiffness: 180 } });
+  const k = Math.min(1, s);
+  const track = STING_TRACK[0] + (STING_TRACK[1] - STING_TRACK[0]) * k;
+  const lines = text.split("\n"), size = stingSize(text), lh = 1.1, h = lines.length * size * lh;
+  const hair = (y: number) => (
+    <div style={{ position: "absolute", left: 540 - (STING_LINE * k) / 2, top: y, width: STING_LINE * k, height: 3, background: "#FFFFFF", opacity: 0.9 * dim }} />
+  );
   return (
-    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.62 * k})` }}>
-      {/* centred on the middle of the safe window (y 875), not the frame, so no platform overlay covers it */}
-      <div style={{ position: "absolute", left: SAFE.left, width: SAFE.textW, top: SAFE.mid - h / 2, fontFamily: sans, fontWeight: 800, fontSize: size, lineHeight: lh,
-        letterSpacing: 10, color: "#FFFFFF", textAlign: "center", opacity: k, transform: `scale(${0.92 + 0.08 * k})`, textShadow: "0 0 30px rgba(255,255,255,0.35)" }}>
+    <AbsoluteFill style={{ background: `rgba(0,0,0,${0.68 * dim})` }}>
+      {/* subtle radial spotlight glow, centred on the middle of the safe window (y 875) */}
+      <AbsoluteFill style={{ background: `radial-gradient(circle at 540px ${SAFE.mid}px, rgba(${glowC},${0.2 * dim}) 0%, rgba(${glowC},${0.07 * dim}) 26%, rgba(0,0,0,0) 52%)` }} />
+      {hair(SAFE.mid - h / 2 - STING_GAP)}
+      <div style={{ position: "absolute", left: SAFE.left, width: SAFE.textW, top: SAFE.mid - h / 2, fontFamily: sans, fontWeight: 700, fontSize: size, lineHeight: lh,
+        letterSpacing: `${track}em`, textIndent: `${track}em`, color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap", textTransform: "uppercase",
+        opacity: interpolate(t, [1, 5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), transform: `scale(${0.94 + 0.06 * s})`,
+        filter: "drop-shadow(0 0 18px rgba(255,255,255,0.35))" }}>
         {lines.map((l, i) => <div key={i}><span style={debug ? DBG : undefined}>{l}</span></div>)}
       </div>
+      {hair(SAFE.mid + h / 2 + STING_GAP - 3)}
     </AbsoluteFill>
   );
 };
-export const blurFor = (f: number, from: number) => (f < from ? 0 : interpolate(f, [from, from + 10], [0, 10], { extrapolateRight: "clamp" }));
+// the final scene dims + blurs fast (6 frames) so the 27-frame sting reads immediately
+export const blurFor = (f: number, from: number) => (f < from ? 0 : interpolate(f, [from, from + 6], [0, 13], { extrapolateRight: "clamp" }));
