@@ -1,7 +1,8 @@
 name: Daily forever render
 
-# One standalone viral-archetype video per day: compliance-gated topic pick → voice → render → MP4 artifact
-# (picked up by the daily Google Drive delivery) → save the history. No YouTube upload, no captions / titles files.
+# One standalone viral-archetype video per day: compliance-gated topic pick → voice → render → MP4 artifact (picked up
+# by the daily Google Drive delivery) → upload to the channel's YouTube account (only when the YouTube secrets exist AND
+# the compliance gate passed) → save the history. No captions / titles files are produced.
 on:
   schedule:
     - cron: "37 13 * * *" # every day at 13:37 UTC
@@ -40,7 +41,7 @@ jobs:
             libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64
 
       - name: Install Python tools
-        run: pip install edge-tts mutagen numpy scipy pillow
+        run: pip install edge-tts mutagen numpy scipy pillow google-api-python-client google-auth
 
       - name: Synthesize music + sound effects (royalty-free)
         run: python scripts/generate-audio-assets.py
@@ -50,7 +51,9 @@ jobs:
           python scripts/auto-generate-daily.py --check
           python -m unittest discover -s tests
 
-      - name: Pick today's topic + compliance gate (stops the run if no script passes)
+      - name: Pick today's topic + YouTube compliance gate (stops the run if no script passes)
+        env:
+          YOUTUBE_SYNTHETIC_MEDIA: ${{ vars.YOUTUBE_SYNTHETIC_MEDIA || 'false' }}
         run: python scripts/auto-generate-daily.py
 
       - name: Deep male voiceover (ElevenLabs if the secret exists, else free Christopher)
@@ -72,6 +75,14 @@ jobs:
           path: output/*.mp4
           retention-days: 30
 
+      - name: Upload to the YouTube channel (skips until the YouTube secrets are added)
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY || 'private' }}
+          YOUTUBE_SYNTHETIC_MEDIA: ${{ vars.YOUTUBE_SYNTHETIC_MEDIA || 'false' }}
+        run: python scripts/upload-youtube.py
 
       - name: Save topic history (so tomorrow picks a new topic)
         run: |
