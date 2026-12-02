@@ -23,8 +23,11 @@ Read the relevant note before building anything new. These are study notes; buil
 - Daily videos use the 4 viral archetypes × 11 metaphors (see CLAUDE.md), topics ONLY from the 4 proven pillars
   (config/topic-pillars.json: overthinking vs action, consistency vs perfectionism, covert manipulation defense, social
   power & focus). Retention format (2026-12-02): hook ≤ 7 words on screen at frame 0, 35–50 words in 15–22 s, loop ending.
-- Shorts / TikTok SEO sidecar: keyword + curiosity title (≤ 61 + #shorts), 3-line description (SEO sentence with the
-  keyword / Try this / 3–4 hashtags), 5 tags (shorts, psychology, dark psychology, mindset, <keyword>), pinned_comment.
+- Shorts / TikTok SEO sidecar (user, 2026-12-02, modelled on 10M+ stickman Shorts): title = a contrast ("Excuses vs Daily
+  Habits: 100 Days") or a Why / How question with an everyday keyword — never jargon ("Present Bias") or "Problem? /
+  Explained / Signs" framing; description = SEO sentence / Try this / #discipline #motivation #mindset #stickman #shorts
+  (#darkpsychology for manipulation videos); tags = discipline, motivation, mindset, stickman / dark psychology, <keyword>;
+  pinned_comment.
 - Every script teaches one named psychology principle with an actionable takeaway and passes the compliance gate.
 - All text and characters stay inside the 9:16 safe window (y 190–1560, text x 140–940).
 - Never use Google Flow. Don't copy another creator's exact concepts or text — use the format with original ideas.

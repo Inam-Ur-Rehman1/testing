@@ -1,5 +1,5 @@
 {
- "_doc": "Daily topic pool: 4 proven pillars (config/topic-pillars.json). Each topic = one video for one archetype + metaphor. Frame-0 hook ≤ 7 words, 35–50 spoken words (15–22 s), payoff loops back into the hook, SEO title + keyword + pinned comment. Validate: python3 scripts/auto-generate-daily.py --check",
+ "_doc": "Daily topic pool: 4 proven pillars (config/topic-pillars.json). Each topic = one video for one archetype + metaphor. Frame-0 hook ≤ 7 words, 35–50 spoken words (15–22 s), payoff loops back into the hook, contrast / Why-question title with an everyday keyword + pinned comment. Validate: python3 scripts/auto-generate-daily.py --check",
  "topics": [
   {
    "key": "analysis-paralysis-stone",
@@ -34,17 +34,12 @@
    "caption": "Overthinking feels productive. It rarely moves anything.",
    "seo_line": "Overthinking feels productive, but clarity usually comes from one rough first move, not one more plan.",
    "pinned_comment": "What are you overthinking right now instead of starting?",
-   "hashtags": [
-    "#overthinking",
-    "#mindset",
-    "#psychologyfacts"
-   ],
    "youtube_title": "Overthinking vs Action: Why Thinking Harder Backfires"
   },
   {
    "key": "behavioral-activation-stone",
    "pillar": "overthinking-vs-action",
-   "keyword": "motivation",
+   "keyword": "no motivation",
    "archetype": "day-1-to-100",
    "metaphor": "stone-wheel",
    "principle": "behavioral activation",
@@ -72,14 +67,9 @@
    ],
    "insight": "Schedule a two-minute version of the task and do it even when you don't feel like it.",
    "caption": "Waiting to feel ready is a plan that rarely starts.",
-   "seo_line": "Motivation usually follows action, so a two-minute start can create the drive you were waiting for.",
+   "seo_line": "No motivation usually means you're waiting to feel ready, but action tends to create the drive you were waiting for.",
    "pinned_comment": "What would you start today if motivation weren't required?",
-   "hashtags": [
-    "#motivation",
-    "#procrastination",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "No Motivation? Why It Shows Up After You Start"
+   "youtube_title": "Why Motivation Shows Up Only After You Start"
   },
   {
    "key": "implementation-intentions-stairs",
@@ -114,11 +104,6 @@
    "caption": "A plan without a when and where is just a wish.",
    "seo_line": "Habits stick better with an if-then plan that ties the action to a cue you already have every day.",
    "pinned_comment": "What's the cue you could attach your next habit to?",
-   "hashtags": [
-    "#habits",
-    "#consistency",
-    "#psychologyfacts"
-   ],
    "youtube_title": "Why Your Habits Fail: The If-Then Trick That Sticks"
   },
   {
@@ -154,17 +139,12 @@
    "caption": "Confidence is usually the result, not the requirement.",
    "seo_line": "Self confidence grows from self-efficacy, the proof you build with small wins, not from waiting to feel ready.",
    "pinned_comment": "What small win could you stack today?",
-   "hashtags": [
-    "#confidence",
-    "#selfimprovement",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "Low Self Confidence? Why It Grows After the Climb"
+   "youtube_title": "Why Self Confidence Comes After the Climb"
   },
   {
    "key": "planning-fallacy-tunnel",
    "pillar": "overthinking-vs-action",
-   "keyword": "planning fallacy",
+   "keyword": "overplanning",
    "archetype": "day-1-to-100",
    "metaphor": "mountain-tunnel",
    "principle": "planning fallacy",
@@ -192,14 +172,9 @@
    ],
    "insight": "Add a buffer to every estimate and commit to a small daily amount instead of a finish date.",
    "caption": "Your plan isn't wrong. Your forecast is just optimistic.",
-   "seo_line": "The planning fallacy makes every project look shorter than it is, so commit to daily swings instead of a finish date.",
+   "seo_line": "Overplanning keeps every project looking shorter than it is, so commit to daily swings instead of a finish date.",
    "pinned_comment": "Be honest, how late is your current plan running?",
-   "hashtags": [
-    "#planningfallacy",
-    "#productivity",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "The Planning Fallacy: Why Your Plans Always Run Late"
+   "youtube_title": "Overplanning vs Digging: Why Plans Always Run Late"
   },
   {
    "key": "zeigarnik-tunnel",
@@ -234,11 +209,6 @@
    "caption": "The hardest part is often just opening the loop.",
    "seo_line": "To beat procrastination, start for five minutes and stop mid-step, because unfinished tasks keep pulling you back.",
    "pinned_comment": "Which task have you been putting off the longest?",
-   "hashtags": [
-    "#procrastination",
-    "#productivity",
-    "#psychologyfacts"
-   ],
    "youtube_title": "Why Unfinished Tasks Beat Procrastination"
   },
   {
@@ -274,12 +244,7 @@
    "caption": "Fear of losing is loud. The cost of never trying is quiet.",
    "seo_line": "Fear of failure grows from loss aversion, so shrink the next step until a mistake costs almost nothing.",
    "pinned_comment": "What would you try this week if failing cost nothing?",
-   "hashtags": [
-    "#fearoffailure",
-    "#mindset",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "Fear of Failure: Why Standing Still Feels Safer"
+   "youtube_title": "Fear of Failure vs Small Steps: 100 Days Later"
   },
   {
    "key": "status-quo-bridge",
@@ -314,12 +279,7 @@
    "caption": "The default wins until you change the default.",
    "seo_line": "Your comfort zone feels safe because of status quo bias, but one small change a day makes the new path familiar.",
    "pinned_comment": "What's one default you could change this week?",
-   "hashtags": [
-    "#comfortzone",
-    "#mindset",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "Stuck in Your Comfort Zone? Why Familiar Feels Safe"
+   "youtube_title": "Comfort Zone vs One Plank a Day: 100 Days Later"
   },
   {
    "key": "choice-overload-maze",
@@ -354,12 +314,7 @@
    "caption": "Circling feels safe. It just doesn't get you out.",
    "seo_line": "Indecision often comes from choice overload, so cap your options at three and pick the first good-enough one.",
    "pinned_comment": "What decision have you been circling for too long?",
-   "hashtags": [
-    "#decisionmaking",
-    "#overthinking",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "Indecision Trap: Why More Options Freeze You"
+   "youtube_title": "Why Indecision Keeps You Walking in Circles"
   },
   {
    "key": "learned-helplessness-maze",
@@ -394,12 +349,7 @@
    "caption": "Past setbacks describe yesterday, not today.",
    "seo_line": "Feeling stuck after setbacks is often learned helplessness, and one small controllable win can restart your sense of control.",
    "pinned_comment": "What wall have you stopped testing because of one old setback?",
-   "hashtags": [
-    "#resilience",
-    "#mindset",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "Feeling Stuck? Why Old Setbacks Stop You From Trying"
+   "youtube_title": "Why You Feel Stuck After Every Setback"
   },
   {
    "key": "all-or-nothing-stack",
@@ -434,12 +384,7 @@
    "caption": "A bad day done small still counts.",
    "seo_line": "Perfectionism turns one missed day into a ruined week, so define a tiny minimum that still counts on bad days.",
    "pinned_comment": "What's your minimum version for a bad day?",
-   "hashtags": [
-    "#perfectionism",
-    "#consistency",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "Perfectionism Trap: Why One Missed Day Feels Like Failure"
+   "youtube_title": "Perfection vs Consistency: Who Wins in 100 Days?"
   },
   {
    "key": "self-perception-stack",
@@ -474,12 +419,7 @@
    "caption": "Confidence often arrives after the reps, not before.",
    "seo_line": "Consistency shapes identity, because you judge who you are by watching what you repeatedly do.",
    "pinned_comment": "What do you want your daily reps to prove about you?",
-   "hashtags": [
-    "#consistency",
-    "#identity",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "Consistency Builds Identity: Why You Become What You Repeat"
+   "youtube_title": "Why Consistency Decides Who You Become"
   },
   {
    "key": "fresh-start-stack",
@@ -514,17 +454,12 @@
    "caption": "A fresh start doesn't need a calendar.",
    "seo_line": "Starting over doesn't need a new week, because the fresh start effect works on any day you choose to mark.",
    "pinned_comment": "What have you been waiting for Monday to start?",
-   "hashtags": [
-    "#consistency",
-    "#habits",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "Starting Over Again? Why You Don't Need a Monday"
+   "youtube_title": "Why Starting Over Never Needs a Monday"
   },
   {
    "key": "spotlight-effect-stack",
    "pillar": "social-power-focus",
-   "keyword": "spotlight effect",
+   "keyword": "people judging you",
    "archetype": "side-by-side-stack",
    "metaphor": "block-stack",
    "principle": "spotlight effect",
@@ -552,19 +487,14 @@
    ],
    "insight": "Share one imperfect attempt this week and notice how little attention it actually gets.",
    "caption": "The crowd you're performing for is mostly in your head.",
-   "seo_line": "The spotlight effect makes you overestimate how much people notice your mistakes, so share the messy version anyway.",
+   "seo_line": "People judging you notice your mistakes far less than you think, so share the messy version anyway.",
    "pinned_comment": "What would you post if nobody was judging?",
-   "hashtags": [
-    "#confidence",
-    "#mindset",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "The Spotlight Effect: Why Nobody Notices Your Mistakes"
+   "youtube_title": "Why People Judging You Is Mostly in Your Head"
   },
   {
    "key": "present-bias-scale",
    "pillar": "consistency-vs-perfectionism",
-   "keyword": "self discipline",
+   "keyword": "daily habits",
    "archetype": "side-by-side-stack",
    "metaphor": "balance-scale",
    "principle": "present bias",
@@ -592,14 +522,9 @@
    ],
    "insight": "Make the future reward visible today, like a streak chart, so the habit pays off now.",
    "caption": "Every excuse is light. The pile isn't.",
-   "seo_line": "Self discipline is hard because present bias makes now feel heavier than later, so make the future reward visible today.",
+   "seo_line": "Daily habits beat excuses because present bias makes now feel heavier than later, so make the future reward visible today.",
    "pinned_comment": "What excuse wins most often for you?",
-   "hashtags": [
-    "#discipline",
-    "#habits",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "Self Discipline Problem? Why Now Beats Later Every Time"
+   "youtube_title": "Excuses vs Daily Habits: 100 Days"
   },
   {
    "key": "social-comparison-scale",
@@ -634,12 +559,7 @@
    "caption": "Your only fair comparison is who you were last week.",
    "seo_line": "Comparison with other people's highlight reels makes you feel behind, so measure progress only against last week's you.",
    "pinned_comment": "Who do you catch yourself comparing yourself to most?",
-   "hashtags": [
-    "#mindset",
-    "#selfimprovement",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "Stop Comparing Yourself: Why Scrolling Makes You Feel Behind"
+   "youtube_title": "Comparing vs Improving: 100 Days Later"
   },
   {
    "key": "goal-gradient-scale",
@@ -674,11 +594,6 @@
    "caption": "Progress you can see pulls you forward.",
    "seo_line": "Visible progress speeds you up through the goal gradient effect, so track each step where you can see it.",
    "pinned_comment": "How do you track your progress right now?",
-   "hashtags": [
-    "#consistency",
-    "#goals",
-    "#psychologyfacts"
-   ],
    "youtube_title": "Why Visible Progress Makes You Move Faster"
   },
   {
@@ -714,11 +629,6 @@
    "caption": "Attention you protect is attention people respect.",
    "seo_line": "Your focus gains value when it's scarce, so block one protected hour a day instead of being always available.",
    "pinned_comment": "When was the last time you had one uninterrupted hour?",
-   "hashtags": [
-    "#focus",
-    "#productivity",
-    "#psychologyfacts"
-   ],
    "youtube_title": "Why Being Always Available Drains Your Focus"
   },
   {
@@ -758,12 +668,7 @@
    "caption": "Rough edges are part of the process, not proof you can't.",
    "seo_line": "A growth mindset keeps you practicing, because believing skills can grow turns every rough attempt into progress.",
    "pinned_comment": "What skill are you just early at, not bad at?",
-   "hashtags": [
-    "#growthmindset",
-    "#consistency",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "Growth Mindset: Why You're Not Bad at It, Just Early"
+   "youtube_title": "Fixed Talent vs Growth Mindset: 100 Tries Later"
   },
   {
    "key": "power-law-rolling",
@@ -802,11 +707,6 @@
    "caption": "Clunky is just what day one looks like.",
    "seo_line": "Consistency turns clunky first attempts into smooth skill, because practice makes each rep easier than the last.",
    "pinned_comment": "What feels clunky for you right now?",
-   "hashtags": [
-    "#consistency",
-    "#discipline",
-    "#psychologyfacts"
-   ],
    "youtube_title": "Why Consistency Makes Every Clunky Start Smooth"
   },
   {
@@ -846,12 +746,7 @@
    "caption": "Their year ten isn't your day one.",
    "seo_line": "Comparison feels unfair because you're measuring your day one against someone else's year ten, so compare only with your past self.",
    "pinned_comment": "Whose year ten are you comparing your day one to?",
-   "hashtags": [
-    "#mindset",
-    "#selfimprovement",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "Comparison Trap: Why Their Year Ten Isn't Your Day One"
+   "youtube_title": "Your Day 1 vs Their Year 10: Stop Comparing"
   },
   {
    "key": "automaticity-seed",
@@ -890,11 +785,6 @@
    "caption": "The early weeks feel like nothing is happening. That's the root phase.",
    "seo_line": "Habits can take around two months to feel automatic, so keep them tiny and tied to one daily cue.",
    "pinned_comment": "What habit are you on day one of right now?",
-   "hashtags": [
-    "#habits",
-    "#consistency",
-    "#psychologyfacts"
-   ],
    "youtube_title": "How Long Habits Take to Stick, and Why You Quit Early"
   },
   {
@@ -934,12 +824,7 @@
    "caption": "Today's water is tomorrow's shade.",
    "seo_line": "Self discipline gets easier when you make the future reward visible today, because present bias favors right now.",
    "pinned_comment": "What would future you thank you for starting today?",
-   "hashtags": [
-    "#discipline",
-    "#habits",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "Self Discipline Explained: Why Today Feels Bigger Than Later"
+   "youtube_title": "Why Your Brain Picks Comfort Over Discipline"
   },
   {
    "key": "cue-habit-seed",
@@ -978,11 +863,6 @@
    "caption": "The cue decides so you don't have to.",
    "seo_line": "Habits grow on cues, so link the new action to something you already do every day.",
    "pinned_comment": "What's one habit you'd attach to your morning coffee?",
-   "hashtags": [
-    "#habits",
-    "#consistency",
-    "#psychologyfacts"
-   ],
    "youtube_title": "Why Your Habits Need a Cue, Not More Willpower"
   },
   {
@@ -1022,12 +902,7 @@
    "caption": "One dry day doesn't undo the roots.",
    "seo_line": "Consistency survives a missed day, because all-or-nothing thinking, not the miss itself, is what usually ends a habit.",
    "pinned_comment": "What do you do the day after you miss a habit?",
-   "hashtags": [
-    "#consistency",
-    "#habits",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "Consistency Rule: Why Missing One Day Won't Ruin You"
+   "youtube_title": "Why Missing One Day Won't Ruin Your Consistency"
   },
   {
    "key": "gaslighting-tension",
@@ -1063,17 +938,12 @@
    "caption": "If your memory is always the problem, check the pattern.",
    "seo_line": "Gaslighting makes you doubt your own memory, so keep dated notes and calmly stick to your record.",
    "pinned_comment": "Has someone ever made you doubt what you clearly saw?",
-   "hashtags": [
-    "#darkpsychology",
-    "#gaslighting",
-    "#redflags"
-   ],
-   "youtube_title": "Gaslighting Signs: Why You Doubt Your Own Memory"
+   "youtube_title": "Why Gaslighting Makes You Doubt Your Own Memory"
   },
   {
    "key": "darvo-tension",
    "pillar": "covert-manipulation-defense",
-   "keyword": "darvo",
+   "keyword": "manipulation",
    "archetype": "dark-psych-breakdown",
    "metaphor": "tension-line",
    "principle": "darvo",
@@ -1102,14 +972,9 @@
    ],
    "insight": "Name the flip once, then bring it back to what happened first and leave tone for later.",
    "caption": "When the topic keeps flipping, bring it back gently.",
-   "seo_line": "DARVO is a deny, attack and flip pattern, so calmly bring the conversation back to the original issue.",
+   "seo_line": "This manipulation tactic denies, attacks and flips the blame, so calmly bring the conversation back to the original issue.",
    "pinned_comment": "Have you ever ended up apologizing for bringing up a problem?",
-   "hashtags": [
-    "#darkpsychology",
-    "#communication",
-    "#boundaries"
-   ],
-   "youtube_title": "DARVO Explained: Why You End Up Apologizing"
+   "youtube_title": "How Manipulators Flip the Blame Onto You"
   },
   {
    "key": "breadcrumbing-tension",
@@ -1145,12 +1010,7 @@
    "caption": "Consistency tells you more than the occasional good day.",
    "seo_line": "Mixed signals work through intermittent reinforcement, so judge someone by their consistent pattern, not their best moment.",
    "pinned_comment": "Have you ever stayed for the crumbs?",
-   "hashtags": [
-    "#darkpsychology",
-    "#relationships",
-    "#redflags"
-   ],
-   "youtube_title": "Mixed Signals: Why Random Attention Hooks You Harder"
+   "youtube_title": "Why Mixed Signals Keep You Hooked"
   },
   {
    "key": "scarcity-tension",
@@ -1186,12 +1046,7 @@
    "caption": "Urgency is a feeling someone else can manufacture.",
    "seo_line": "False urgency uses scarcity to rush your judgment, so any decision that's right today is still right after a pause.",
    "pinned_comment": "What's the last thing you bought because of a countdown?",
-   "hashtags": [
-    "#darkpsychology",
-    "#persuasion",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "False Urgency: Why 'Only 3 Left' Makes You Rush"
+   "youtube_title": "Why False Urgency Makes You Rush Every Decision"
   },
   {
    "key": "silent-treatment-tension",
@@ -1227,12 +1082,7 @@
    "caption": "You don't have to chase someone's silence.",
    "seo_line": "The silent treatment uses being ignored as pressure, so say one calm sentence about it and stop chasing.",
    "pinned_comment": "How do you respond when someone goes silent on you?",
-   "hashtags": [
-    "#darkpsychology",
-    "#relationships",
-    "#boundaries"
-   ],
-   "youtube_title": "Silent Treatment: Why They Punish You With Silence"
+   "youtube_title": "Why They Punish You With the Silent Treatment"
   },
   {
    "key": "foot-in-door-tension",
@@ -1268,12 +1118,7 @@
    "caption": "Saying yes once doesn't mean yes forever.",
    "seo_line": "This manipulation tactic turns one small yes into bigger asks, so judge every request as if it were the first.",
    "pinned_comment": "What's a tiny yes that turned into a big ask for you?",
-   "hashtags": [
-    "#darkpsychology",
-    "#persuasion",
-    "#boundaries"
-   ],
-   "youtube_title": "Manipulation Tactic: How One Tiny Yes Becomes a Big Ask"
+   "youtube_title": "How One Tiny Yes Turns Into Manipulation"
   },
   {
    "key": "strategic-silence-tension",
@@ -1309,12 +1154,7 @@
    "caption": "The calmest person in the room usually has the most room.",
    "seo_line": "Strategic silence gives you power under pressure, because a calm pause shifts you from reacting to deliberate thinking.",
    "pinned_comment": "Could you stay silent for three seconds under pressure?",
-   "hashtags": [
-    "#communication",
-    "#confidence",
-    "#psychologyfacts"
-   ],
-   "youtube_title": "Strategic Silence: Why the Calmest Person Wins the Room"
+   "youtube_title": "Pressure vs Strategic Silence: Who Wins the Room?"
   },
   {
    "key": "reciprocity-strings",
@@ -1350,11 +1190,6 @@
    "caption": "You can be grateful and still say no.",
    "seo_line": "Unasked favors can become manipulation through reciprocity, so thank the person and answer any request on its own merits.",
    "pinned_comment": "Have you ever said yes just because you owed someone?",
-   "hashtags": [
-    "#darkpsychology",
-    "#persuasion",
-    "#boundaries"
-   ],
    "youtube_title": "Why a Favor You Never Asked For Can Be Manipulation"
   },
   {
@@ -1391,11 +1226,6 @@
    "caption": "Strong feelings during a request are worth a second look.",
    "seo_line": "Guilt tripping pulls on fear, obligation and guilt, so answer the actual request instead of the feeling.",
    "pinned_comment": "Which string gets pulled on you most often?",
-   "hashtags": [
-    "#darkpsychology",
-    "#boundaries",
-    "#relationships"
-   ],
    "youtube_title": "How Guilt Tripping Works: Fear, Obligation, Guilt"
   },
   {
@@ -1432,12 +1262,7 @@
    "caption": "Healthy interest is patient.",
    "seo_line": "Love bombing uses intense early attention to create a sense of debt, so keep your own pace and routines.",
    "pinned_comment": "What's the biggest early red flag you've noticed?",
-   "hashtags": [
-    "#darkpsychology",
-    "#relationships",
-    "#redflags"
-   ],
-   "youtube_title": "Love Bombing: Why Too Much Too Fast Feels So Good"
+   "youtube_title": "Why Love Bombing Feels So Good at First"
   },
   {
    "key": "moving-goalposts-strings",
@@ -1473,12 +1298,7 @@
    "caption": "If the finish line keeps moving, it was never a finish line.",
    "seo_line": "Moving the goalposts keeps you chasing approval, so agree on clear terms up front and refer back when they shift.",
    "pinned_comment": "Have you ever chased a target that kept moving?",
-   "hashtags": [
-    "#darkpsychology",
-    "#boundaries",
-    "#communication"
-   ],
-   "youtube_title": "Moving the Goalposts: Why You Can Never Win Their Approval"
+   "youtube_title": "Why You Can't Win When They Move the Goalposts"
   }
  ]
 }

@@ -2,10 +2,13 @@
 
 The owner's Google Apps Script uploader pairs each .mp4 in Drive with the .json of exactly the same base name and reads
 title / description / tags (pinned_comment is for the owner to pin by hand — extra keys are ignored by the script):
-  {"title": "<keyword + curiosity hook, ≤ 61 chars> #shorts",
-   "description": "<one SEO sentence with the keyword + takeaway>\\nTry this: <insight>\\n#tag #tag #tag #shorts",
-   "tags": ["shorts", "psychology", "dark psychology", "mindset", "<exact topic keyword>"],
+  {"title": "<contrast 'A vs B: …' or 'Why / How …' question with the keyword, ≤ 61 chars> #shorts",
+   "description": "<one SEO sentence with the keyword + takeaway>\\nTry this: <insight>\\n#discipline #motivation #mindset #stickman #shorts",
+   "tags": ["discipline", "motivation", "mindset", "stickman", "<exact topic keyword>"],
    "pinned_comment": "<one-line debate / reflection question?>"}
+Hashtags and tags match the top 10M+ stickman / mindset Shorts so YouTube files ours alongside them; manipulation videos
+(pillar covert-manipulation-defense, or a dark-psych-breakdown batch video) swap #stickman / "stickman" for
+#darkpsychology / "dark psychology".
 """
 import json
 import re
@@ -14,11 +17,11 @@ from pathlib import Path
 SUFFIX = " #shorts"
 TITLE_MAX = 69  # whole title incl. " #shorts" — strictly under 70 characters
 TITLE_TEXT_MAX = TITLE_MAX - len(SUFFIX)  # 61 — "under 62 characters + ' #shorts'"
-BROAD_TAGS, NICHE_TAGS = ["shorts", "psychology"], ["dark psychology", "mindset"]
-FIXED_TAGS = BROAD_TAGS + NICHE_TAGS  # + 1 exact topic keyword = 5 tags
+CORE_HASHTAGS, CORE_TAGS = ["#discipline", "#motivation", "#mindset"], ["discipline", "motivation", "mindset"]
+STYLES = {"stickman": ("#stickman", "stickman"), "dark": ("#darkpsychology", "dark psychology")}
+MANIPULATION_PILLARS = {"covert-manipulation-defense"}
 KEYS = {"title", "description", "tags", "pinned_comment"}
 DEFAULT_PIN = "Which side are you on right now?"
-DEFAULT_HASHTAGS = ["#psychology", "#mindset", "#psychologyfacts"]
 TOPIC_TAG = {"fog (fear, obligation, guilt)": "guilt tripping", "darvo": "darvo"}
 
 
@@ -34,14 +37,19 @@ def _title_text(video):
     return t
 
 
-def _hashtag_line(video):
-    tags = [h for h in (video.get("hashtags") or []) if h.lower() != "#shorts"][:3]
-    for h in DEFAULT_HASHTAGS:  # older batches with fewer tags: top up to 3–4 incl. #shorts
-        if len(tags) >= 2:
-            break
-        if h not in tags:
-            tags.append(h)
-    return " ".join(tags + ["#shorts"])
+def style_of(video):
+    """'dark' for manipulation-defense videos (or an old dark-psych batch video without a pillar), else 'stickman'."""
+    pillar = video.get("pillar")
+    dark = pillar in MANIPULATION_PILLARS if pillar else video.get("template") == "dark-psych-breakdown"
+    return "dark" if dark else "stickman"
+
+
+def hashtags_for(video):
+    return CORE_HASHTAGS + [STYLES[style_of(video)][0], "#shorts"]
+
+
+def tags_for(video, keyword):
+    return CORE_TAGS + [STYLES[style_of(video)][1], keyword]
 
 
 def build(video):
@@ -56,8 +64,8 @@ def build(video):
         takeaway = f"Try this: {takeaway[:1].lower()}{takeaway[1:]}"
     return {
         "title": f"{_title_text(video)}{SUFFIX}",
-        "description": f"{line1}\n{takeaway}\n{_hashtag_line(video)}",
-        "tags": FIXED_TAGS + [keyword],
+        "description": f"{line1}\n{takeaway}\n{' '.join(hashtags_for(video))}",
+        "tags": tags_for(video, keyword),
         "pinned_comment": (video.get("pinned_comment") or DEFAULT_PIN).strip(),
     }
 
@@ -92,15 +100,20 @@ def validate(meta, keyword=None):
         if not lines[1].startswith("Try this: "):
             f.append("description line 2 must start with 'Try this: '")
         hashtags = lines[2].split()
-        if not 3 <= len(hashtags) <= 4 or not all(re.fullmatch(r"#[a-z0-9]+", h) for h in hashtags) or hashtags[-1] != "#shorts":
-            f.append(f"description line 3 must be 3–4 lowercase hashtags ending with #shorts (got {hashtags})")
+        allowed = [CORE_HASHTAGS + [style[0], "#shorts"] for style in STYLES.values()]
+        if hashtags not in allowed:
+            f.append(f"description line 3 must be {' '.join(allowed[0])} (or #darkpsychology instead of #stickman for "
+                     f"manipulation videos), got {hashtags}")
         if keyword and keyword.lower() not in lines[0].lower():
             f.append(f"description line 1 must contain the keyword “{keyword}”")
     if len(desc) > 5000:
         f.append("description over YouTube's 5000-character limit")
-    if not isinstance(tags, list) or len(tags) != 5 or tags[:4] != FIXED_TAGS or not tags[4] or tags[4] != tags[4].lower() \
-            or tags[4] in FIXED_TAGS:
-        f.append(f"tags must be {FIXED_TAGS} + one exact topic keyword (got {tags})")
+    styles = [s[1] for s in STYLES.values()]
+    if not isinstance(tags, list) or len(tags) != 5 or tags[:3] != CORE_TAGS or tags[3] not in styles or not tags[4] \
+            or tags[4] != tags[4].lower() or tags[4] in CORE_TAGS + styles:
+        f.append(f"tags must be {CORE_TAGS} + stickman / dark psychology + one exact topic keyword (got {tags})")
+    elif len(lines) == 3 and ("#stickman" in lines[2].split()) != (tags[3] == "stickman"):
+        f.append("tag 4 and the hashtag line must agree (stickman ↔ #stickman, dark psychology ↔ #darkpsychology)")
     elif sum(len(t) for t in tags) > 450:
         f.append("tags too long for YouTube")
     if keyword and (tags[4:5] != [keyword.lower()] or not _stem_hit(title, keyword.lower())):

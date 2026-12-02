@@ -116,9 +116,17 @@ ALLOWED_TAGS = {"#psychology", "#mindset", "#selfimprovement", "#motivation", "#
                 "#procrastination", "#learning", "#studytips", "#goals", "#confidence", "#resilience", "#perfectionism", "#identity", "#change",
                 "#decisionmaking", "#growthmindset", "#boundaries", "#persuasion", "#relationships", "#communication", "#redflags",
                 "#marketing", "#negotiation", "#gaslighting", "#lossaversion", "#planningfallacy", "#stickman", "#darkpsychology", "#shorts"}
-ALLOWED_TAGS |= set(PILLARS["shared_hashtags"]) | {h for p in PILLARS["pillars"] for h in p["hashtags"]}
-# SEO title: a searchable keyword + a curiosity hook ("Why …", "How …", "… vs …", "Stop …", a question)
-CURIOSITY = re.compile(r"\b(?:why|how|what|when|who|vs\.?|versus|stop|the real|the hidden|the quiet|here'?s)\b|\?", re.I)
+# Titles of the top 10M+ stickman Shorts: a CONTRAST ("Excuses vs Daily Habits: 100 Days") or a CURIOSITY QUESTION
+# ("Why Your Brain Picks Excuses Over Discipline") — never a clinical "X Problem? / X Explained / X Signs" label and never
+# academic jargon ("Present Bias", "Planning Fallacy", "Spotlight Effect", "DARVO").
+TITLE_SHAPE = re.compile(r"\bvs\.?(?=\s)|\bversus\b|^(?:why|how|what|when|who|is|are|do|does|can)\b", re.I)
+TITLE_JARGON = re.compile(r"\b(present bias|planning fallacy|zeigarnik|loss aversion|status quo bias|choice overload|learned helplessness|"
+                          r"behavio(?:u)?ral activation|implementation intentions?|self-efficacy|self-perception|fresh start effect|"
+                          r"goal gradient|power law of practice|automaticity|intermittent reinforcement|reciprocity|foot-in-the-door|"
+                          r"scarcity principle|spotlight effect|social comparison|progress principle|all-or-nothing thinking|darvo|fog|"
+                          r"mere-exposure|endowed progress|temptation bundling|spacing effect|deliberate practice|"
+                          r"effect|bias|principle|fallacy|theory|syndrome|phenomenon|paradox|hypothesis)\b", re.I)
+TITLE_CLINICAL = re.compile(r"\b(problems?|explained|disorders?|symptoms?|signs?|diagnos\w*|treatment for)\b", re.I)
 # a payoff that ends the video instead of handing back to the hook
 LOOP_BREAKERS = _rx([r"follow", r"subscribe", r"like and", r"comment", r"share this", r"the end", r"that'?s it", r"part \d", r"see you"])
 DEAD_INTRO = re.compile(r"^\s*(?:hey|hi|so,?|okay|today(?: we| i)?|in this video|let'?s talk|welcome|did you know)\b", re.I)
@@ -216,7 +224,7 @@ def est_runtime(t):
 
 def all_text(t):
     parts = [t.get("title", ""), t.get("caption", ""), t.get("youtube_title", ""), t.get("insight", ""), " ".join(t.get("punchline", [])),
-             " ".join(t.get("rows", []) or []), " ".join(t.get("hashtags", []))]
+             " ".join(t.get("rows", []) or [])]
     parts += [t.get(k, "") for k in ("top_label", "bottom_label", "left_label", "right_label")]
     for b in t.get("beats", []):
         parts += list(b)
@@ -231,7 +239,7 @@ def description(t):
 def rule_structure(t):
     f = []
     for k in ("key", "pillar", "keyword", "archetype", "metaphor", "principle", "hook_style", "insight", "title", "beats", "punchline",
-              "caption", "seo_line", "pinned_comment", "hashtags", "youtube_title"):
+              "caption", "seo_line", "pinned_comment", "youtube_title"):
         if not t.get(k):
             f.append(f"missing field '{k}'")
     if f:
@@ -349,7 +357,7 @@ def title_is_on_topic(t):
 
 def topic_upload_meta(t):
     return upload_meta.build({"id": t["key"], "youtube_title": t["youtube_title"], "caption": t["caption"], "seo_line": t.get("seo_line"),
-                              "insight": t["insight"], "hashtags": t["hashtags"] + ["#shorts"], "principle": t["principle"],
+                              "insight": t["insight"], "pillar": t.get("pillar"), "template": t.get("archetype"), "principle": t["principle"],
                               "keyword": t.get("keyword"), "pinned_comment": t.get("pinned_comment")})
 
 
@@ -369,7 +377,7 @@ def shares_stem(a, b):
 
 
 def rule_pillar(t):
-    """Proven topics only: one of the 4 pillars, one of its principles and search keywords, hashtags from its lists."""
+    """Proven topics only: one of the 4 pillars, one of its principles and search keywords."""
     f = []
     pil = PILLAR.get(t.get("pillar"))
     if not pil:
@@ -381,10 +389,6 @@ def rule_pillar(t):
         f.append(f"principle “{t['principle']}” is not part of the {pil['name']} pillar")
     if t["keyword"].lower() not in pil["keywords"]:
         f.append(f"keyword “{t['keyword']}” is not one of the {pil['name']} search keywords {pil['keywords']}")
-    allowed = set(pil["hashtags"]) | set(PILLARS["shared_hashtags"])
-    off = [h for h in t["hashtags"] if h not in allowed]
-    if off:
-        f.append(f"hashtags {off} are not in the {pil['name']} / shared hashtag lists")
     return f
 
 
@@ -404,10 +408,12 @@ def rule_loop(t):
 
 
 def rule_metadata(t):
-    """Honest Shorts / TikTok SEO: the title joins a searchable keyword with a curiosity hook (≤ 61 chars + ' #shorts', no
-    dry label, no ALL-CAPS, no clickbait); description line 1 is ONE natural sentence with the exact keyword and the takeaway,
-    line 2 'Try this: …', line 3 3–4 hashtags; tags = shorts, psychology, dark psychology, mindset + the keyword;
-    a one-line pinned-comment question."""
+    """Honest Shorts / TikTok SEO, modelled on the top 10M+ stickman Shorts: the title is a contrast ("A vs B: …") or a
+    curiosity question ("Why / How …") that carries the search keyword (≤ 61 chars + ' #shorts'; no academic jargon, no
+    clinical "Problem? / Explained / Signs" framing, no ALL-CAPS, no clickbait); description line 1 is ONE natural sentence
+    with the exact keyword and the takeaway, line 2 'Try this: …', line 3 #discipline #motivation #mindset #stickman
+    (#darkpsychology for manipulation videos) #shorts; tags = discipline, motivation, mindset, stickman / dark psychology +
+    the keyword; a one-line pinned-comment question."""
     f = []
     title = t["youtube_title"]
     kw = t["keyword"].lower()
@@ -419,10 +425,19 @@ def rule_metadata(t):
         f.append("youtube_title must be about this video (echo a word from the narration or the principle)")
     if not shares_stem(title, kw) and kw not in title.lower():
         f.append(f"youtube_title must contain the search keyword “{t['keyword']}”")
-    if not CURIOSITY.search(title):
-        f.append("youtube_title needs a curiosity hook (Why … / How … / … vs … / Stop … / a question), not a dry label")
+    if not TITLE_SHAPE.search(title):
+        f.append("youtube_title must be a contrast (“Excuses vs Daily Habits: 100 Days”) or a curiosity question "
+                 "(“Why Your Brain Picks Excuses Over Discipline”), not a dry / clinical label")
+    m = TITLE_JARGON.search(title)
+    if m:
+        f.append(f"academic jargon “{m.group(0)}” in the title — say it in everyday words (the principle is named in the video)")
+    m = TITLE_CLINICAL.search(title)
+    if m:
+        f.append(f"clinical / label framing “{m.group(0)}” in the title — use a contrast or a Why / How question")
     if len(title.split()) < 4:
-        f.append("youtube_title is a dry label — add the curiosity hook (≥ 4 words)")
+        f.append("youtube_title is a dry label (≥ 4 words)")
+    if kw in upload_meta.CORE_TAGS + [s[1] for s in upload_meta.STYLES.values()]:
+        f.append(f"keyword “{t['keyword']}” repeats one of the fixed tags — pick a more specific search term")
     seo = t["seo_line"].strip()
     if kw not in seo.lower():
         f.append(f"description line 1 must contain the exact keyword “{t['keyword']}”")
@@ -443,15 +458,7 @@ def rule_metadata(t):
         f.append("clickbait phrase in title / description")
     if len(re.findall(r"[\U0001F300-\U0001FAFF]", title)) > 0:
         f.append("no emoji in the title")
-    tags = list(dict.fromkeys(t["hashtags"] + ["#shorts"]))
-    if not 3 <= len(tags) <= 4:
-        f.append(f"{len(tags)} hashtags incl. #shorts (must be 3–4)")
-    for h in tags:
-        if not re.fullmatch(r"#[a-z0-9]+", h):
-            f.append(f"hashtag {h} must be lowercase letters / digits")
-        elif h not in ALLOWED_TAGS and h != "#" + re.sub(r"[^a-z0-9]", "", p):
-            f.append(f"hashtag {h} is not in the relevant-tag list")
-    if "#" in t["caption"]:
+    if "#" in t["caption"] or "#" in t["seo_line"]:
         f.append("hashtags belong in the hashtag list, not in the description sentence")
     if len(t["caption"]) > 160 or re.search(r"link in bio|sub4sub|follow4follow|like and subscribe", t["caption"], re.I):
         f.append("description must be one honest sentence (≤ 160 chars, no spam CTA)")
@@ -613,7 +620,7 @@ def build_video(t, date, palette, intro):
     v["caption"] = t["caption"]
     v["pillar"], v["keyword"] = t["pillar"], t["keyword"]
     v["seo_line"], v["pinned_comment"] = t["seo_line"], t["pinned_comment"]
-    v["hashtags"] = list(dict.fromkeys(t["hashtags"] + ["#shorts"]))
+    v["hashtags"] = upload_meta.hashtags_for(v)
     v["youtube_title"] = t["youtube_title"]
     v["principle"] = t["principle"]
     v["insight"] = t["insight"]

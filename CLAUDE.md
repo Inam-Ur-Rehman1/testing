@@ -44,10 +44,12 @@ excluded (spacing effect, mere-exposure, endowed progress, temptation bundling, 
 `pillar`, a principle from that pillar and a search `keyword` from its list (gate rule `topic_pillar`):
 | `pillar` | Principles (examples) | Search keywords |
 |---|---|---|
-| `overthinking-vs-action` | analysis paralysis, behavioral activation, planning fallacy, Zeigarnik, loss aversion, status quo bias, choice overload, learned helplessness | overthinking, procrastination, motivation, fear of failure, comfort zone, indecision, feeling stuck |
-| `consistency-vs-perfectionism` | progress principle, if-then plans, self-efficacy, all-or-nothing, self-perception, fresh start, present bias, goal gradient, growth mindset, power law of practice, habit automaticity | consistency, perfectionism, habits, self discipline, self confidence, starting over, progress |
-| `covert-manipulation-defense` | silent treatment, DARVO, gaslighting, false urgency (scarcity), intermittent reinforcement, FOG / guilt tripping, love bombing, moving the goalposts, foot-in-the-door, reciprocity | silent treatment, darvo, gaslighting, false urgency, mixed signals, guilt tripping, love bombing, manipulation |
-| `social-power-focus` | strategic silence, spotlight effect, scarcity, social comparison | strategic silence, spotlight effect, focus, comparison, confidence |
+| `overthinking-vs-action` | analysis paralysis, behavioral activation, planning fallacy, Zeigarnik, loss aversion, status quo bias, choice overload, learned helplessness | overthinking, analysis paralysis, procrastination, no motivation, overplanning, fear of failure, comfort zone, indecision, feeling stuck |
+| `consistency-vs-perfectionism` | progress principle, if-then plans, self-efficacy, all-or-nothing, self-perception, fresh start, present bias, goal gradient, growth mindset, power law of practice, habit automaticity | consistency, perfectionism, habits, daily habits, self discipline, self confidence, starting over, progress, growth mindset |
+| `covert-manipulation-defense` | silent treatment, DARVO, gaslighting, false urgency (scarcity), intermittent reinforcement, FOG / guilt tripping, love bombing, moving the goalposts, foot-in-the-door, reciprocity | silent treatment, gaslighting, false urgency, mixed signals, guilt tripping, love bombing, moving the goalposts, manipulation |
+| `social-power-focus` | strategic silence, spotlight effect, scarcity, social comparison | strategic silence, people judging you, focus, comparison, confidence, scarcity |
+Keywords are everyday search terms (never jargon like "planning fallacy", "spotlight effect", "DARVO") and never one of the
+fixed tags (discipline, motivation, mindset).
 
 ## Anti-repetition (enforced by `scripts/auto-generate-daily.py`, tracked in `history/used-topics.json`)
 - **Hard:** archetype ≠ previous video · metaphor not in the last **7** videos · a topic, hook or payoff phrasing is
@@ -142,14 +144,18 @@ or rendered (it keeps the videos safe to monetize if the user posts them by hand
    medical / therapy claims or diagnoses, sexual or drug references, or financial / get-rich-quick promises.
 4. **Natural speech:** see "Spoken lines" above — the gate rejects stiff, breathless or impersonal narration.
 5. **Honest Shorts / TikTok SEO** (`scripts/upload_meta.py` builds `<id>.json`, the gate validates it):
-   - `title` = `youtube_title` (**≤ 61 chars**) + `" #shorts"` (under 70): a **searchable keyword + a curiosity hook**
-     ("Overthinking vs Action: Why Thinking Harder Backfires", "Silent Treatment: Why They Punish You With Silence") —
-     must contain the topic `keyword` (or a close form), a curiosity marker (Why / How / What / vs / Stop / a question),
-     ≥ 4 words (no dry labels), echo the narration, no ALL-CAPS words (acronyms like DARVO are fine), "!", emoji, clickbait.
+   - `title` = `youtube_title` (**≤ 61 chars**) + `" #shorts"` (under 70), shaped like the top 10M+ stickman Shorts:
+     a **contrast** ("Excuses vs Daily Habits: 100 Days", "Overplanning vs Digging: Why Plans Always Run Late") or a
+     **curiosity question** starting Why / How / What… ("Why Your Brain Picks Comfort Over Discipline") — user, 2026-12-02.
+     It must carry the topic `keyword` (or a close form), echo the narration (honest), ≥ 4 words; **never academic jargon**
+     (principle names like "Present Bias", "Planning Fallacy", "Spotlight Effect", "DARVO", or effect / bias / principle /
+     fallacy / theory) and **never clinical label framing** ("Problem?", "Explained", "Signs", "Disorder"); no ALL-CAPS,
+     "!", emoji or clickbait. Never copy a benchmark's title (e.g. "Overthinker vs Doer") — use an original contrast.
    - `description` = exactly 3 lines: **line 1** one natural SEO sentence (`seo_line`) with the exact keyword + the core
-     takeaway · **line 2** `Try this: <insight>` · **line 3** 3–4 niche hashtags ending in `#shorts` (pillar + shared lists,
-     e.g. `#darkpsychology #psychologyfacts #shorts`).
-   - `tags` = **5**: `["shorts", "psychology", "dark psychology", "mindset", <exact topic keyword>]` (2 broad, 2 niche, 1 exact).
+     takeaway · **line 3** `#discipline #motivation #mindset #stickman #shorts` — manipulation videos (pillar
+     `covert-manipulation-defense`) use `#darkpsychology` instead of `#stickman`, so YouTube files us with the top
+     stickman / mindset Shorts. **line 2** stays `Try this: <insight>`.
+   - `tags` = **5**: `["discipline", "motivation", "mindset", "stickman" | "dark psychology", <exact topic keyword>]`.
    - `pinned_comment` = one short debate / reflection question ("Which side are you on right now?"), 4–16 words, ends
      with "?", no links / @ / CTA — the owner pins it by hand (YouTube's API can't pin comments).
 6. **Nothing uploads to YouTube from GitHub** — only the MP4 + its `.json` go to Google Drive; the owner's Apps Script
@@ -163,7 +169,7 @@ or rendered (it keeps the videos safe to monetize if the user posts them by hand
 ## Topic pool & schemas
 `config/viral-topics.json` (one topic = one video; written for one archetype + metaphor; `--check` validates the pool):
 ```json
-{ "key": "planning-fallacy-tunnel", "pillar": "overthinking-vs-action", "keyword": "planning fallacy",
+{ "key": "planning-fallacy-tunnel", "pillar": "overthinking-vs-action", "keyword": "overplanning",
   "archetype": "day-1-to-100", "metaphor": "mountain-tunnel", "principle": "planning fallacy", "hook_style": "contrast",
   "title": "THE PLANNING FALLACY", "top_label": "ACTION", "bottom_label": "OVER-PLANNING",
   "beats": [["Your plan isn't wrong. Your forecast is.", "Every road is longer."],
@@ -172,13 +178,12 @@ or rendered (it keeps the videos safe to monetize if the user posts them by hand
   "punchline": ["PLANS GUESS.", "SWINGS DIG."],
   "insight": "Add a buffer to every estimate and commit to a small daily amount instead of a finish date.",
   "caption": "Your plan isn't wrong. Your forecast is just optimistic.",
-  "seo_line": "The planning fallacy makes every project look shorter than it is, so commit to daily swings instead of a finish date.",
+  "seo_line": "Overplanning keeps every project looking shorter than it is, so commit to daily swings instead of a finish date.",
   "pinned_comment": "Be honest, how late is your current plan running?",
-  "hashtags": ["#planningfallacy", "#productivity", "#psychologyfacts"],
-  "youtube_title": "The Planning Fallacy: Why Your Plans Always Run Late" }
+  "youtube_title": "Overplanning vs Digging: Why Plans Always Run Late" }
 ```
-Hook ≤ 7 words · payoff calls back to the hook ("plan" → "Plans guess") · 35–50 spoken words · `hashtags` = 2–3 niche tags
-(the generator adds `#shorts`). Extra fields: side-by-side `left_label` / `right_label`; timeline optional `rows`; dark
+Hook ≤ 7 words · payoff calls back to the hook ("plan" → "Plans guess") · 35–50 spoken words · no `hashtags` field (the
+hashtag line and tags are a fixed set in `scripts/upload_meta.py`). Extra fields: side-by-side `left_label` / `right_label`; timeline optional `rows`; dark
 psych `tactic`. The generator turns a topic into a `scripts.json` video (adds `id`, `template`, `palette`, `intro`,
 `voice: "eleven"`, `audio`, `end_card: "COACHFLOW"`, `scenes[]` with `day_start` / `day_end` / `hold`, `seo_line`,
 `pinned_comment`, `keyword`, `pillar`, `upload_meta`, `#shorts`).
