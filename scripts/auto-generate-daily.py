@@ -627,6 +627,33 @@ def display_principle(p):
     return special.get(p.lower(), p if p.endswith(("thinking", "bias", "aversion", "overload", "paralysis", "helplessness", "mindset", "practice", "self-efficacy", "gaslighting", "bombing", "bundling", "comparison", "intentions", "activation", "reinforcement", "automaticity")) else "the " + p)
 
 
+def made_today(hist, date):
+    """Daily videos already made on this date (manual runs included) — the workflow makes ONE video a day."""
+    return [h for h in hist["used"] if h.get("date") == date and h.get("source", "daily") == "daily"]
+
+
+def cmd_made_today(hist, date):
+    """Workflow gate: go=false when today's video exists (unless FORCE=true), so no credits or minutes are spent."""
+    done = made_today(hist, date)
+    force = os.getenv("FORCE", "").strip().lower() == "true"
+    go = force or not done
+    if done and not force:
+        msg = (f"Today's video is already made ({done[-1].get('video_id', done[-1]['key'])}) — nothing to do, no credits used. "
+               "Run the workflow manually with 'force' ticked to make another one.")
+    elif done:
+        msg = f"Today's video exists ({done[-1].get('video_id', done[-1]['key'])}), but 'force' is on — making another one."
+    else:
+        msg = f"No video for {date} yet — making today's video."
+    print(msg)
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+            fh.write(f"go={'true' if go else 'false'}\n")
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+            fh.write(f"**Daily video:** {msg}\n\n")
+    return 0
+
+
 def history_entry(t, v, date, source="daily"):
     return {"key": t["key"], "pillar": t["pillar"], "keyword": t["keyword"], "archetype": t["archetype"], "metaphor": t["metaphor"],
             "spotlight_palette": v["palette"], "intro": v["intro"],
@@ -718,9 +745,12 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--simulate", type=int)
+    ap.add_argument("--made-today-check", action="store_true", help="workflow gate: is today's video already made?")
     a = ap.parse_args()
     cfg = json.loads(CFG.read_text(encoding="utf-8"))
     hist = json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else {"used": []}
+    if a.made_today_check:
+        sys.exit(cmd_made_today(hist, a.date))
     if a.check:
         sys.exit(cmd_check(cfg, hist))
     if a.simulate:
