@@ -1,13 +1,15 @@
-"""Voiceover rules: ElevenLabs is required (no silent edge-tts fallback), natural-narrator settings, 150 ms dead-air trim.
+"""Voiceover rules: licensed ElevenLabs narration only (paid plan verified, no edge-tts), natural-narrator settings,
+150 ms dead-air trim, per-clip licence records.
 Run: python3 -m unittest discover -s tests -v
 """
-import asyncio
 import base64
 import hashlib
 import importlib.util
+import json
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -16,7 +18,149 @@ ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("voice", ROOT / "scripts" / "generate-voice.py")
 voice = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(voice)
+sys.path.insert(0, str(ROOT / "scripts"))
+import voice_align as va  # noqa: E402
+
 VIDEO = {"id": "unit-test-video", "voice": "eleven", "scenes": [{"text": "A brand new line that has never been voiced."}]}
+PAID = "commercial:starter"
+
+
+def ctx(**kw):
+    return {"key": "k", "voice": voice.ELEVEN_DEFAULT, "model": voice.ELEVEN_MODEL, "voice_name": "George",
+            "licence": PAID, "licence_error": None, **kw}
+
+
+def subscription(tier, status):
+    return lambda path, key, *a, **k: (200, {"tier": tier, "status": status}) if path == "/user/subscription" else (404, {})
+
+
+def make_mp3(path, seconds=2.0):
+    expr = "if(between(t,0.3,1.7),0.2*sin(2*PI*220*t)*(1+0.5*sin(2*PI*3*t)),0)"
+    subprocess.run(va.ffmpeg() + ["-loglevel", "error", "-y", "-f", "lavfi", "-i", f"aevalsrc=exprs='{expr}':s=44100:d={seconds}",
+                                  "-c:a", "libmp3lame", "-b:a", "160k", path], check=True)
+
+
+class LicenceTests(unittest.TestCase):
+    def test_paid_plan_is_a_commercial_licence(self):
+        with mock.patch.object(voice, "_request", subscription("starter", "active")):
+            lic, note = voice.check_licence("k")
+        self.assertEqual(lic, "commercial:starter")
+        self.assertIn("commercial licence", note)
+
+    def test_free_plan_is_refused(self):
+        for tier, status in (("free", "free"), ("free", "active"), ("starter", "free_disabled")):
+            with mock.patch.object(voice, "_request", subscription(tier, status)):
+                with self.assertRaises(voice.VoiceError) as e:
+                    voice.check_licence("k")
+            self.assertIn("no commercial licence", str(e.exception), (tier, status))
+
+    def test_inactive_subscription_is_refused(self):
+        with mock.patch.object(voice, "_request", subscription("creator", "incomplete")):
+            with self.assertRaises(voice.VoiceError) as e:
+                voice.check_licence("k")
+        self.assertIn("not active", str(e.exception))
+
+    def test_key_that_cannot_read_the_plan_is_refused(self):
+        denied = lambda *a, **k: (401, {"detail": {"status": "missing_permissions", "message": "The API key you used is missing the permission user_read to execute this operation."}})
+        with mock.patch.object(voice, "_request", denied):
+            with self.assertRaises(voice.VoiceError) as e:
+                voice.check_licence("k")
+        self.assertIn("User: Read", str(e.exception))
+
+    def test_unverified_plan_blocks_new_voiceovers(self):
+        called = []
+        with mock.patch.object(voice, "eleven_synth", lambda *a, **k: called.append(a)):
+            with self.assertRaises(voice.VoiceError) as e:
+                voice.voice_video(VIDEO, ctx(licence=None, licence_error="this ElevenLabs account is on the free plan"), {})
+        self.assertIn("free plan", str(e.exception))
+        self.assertEqual(called, [])
+
+    def test_edge_tts_is_gone_and_old_voice_keys_use_the_narrator(self):
+        for name in ("EDGE", "edge_synth", "edge_allowed"):
+            self.assertFalse(hasattr(voice, name), name)
+        source = (ROOT / "scripts" / "generate-voice.py").read_text(encoding="utf-8")
+        self.assertNotIn("import edge_tts", source)
+        self.assertNotIn("ALLOW_EDGE_TTS_FALLBACK", source)
+        for old in voice.RETIRED_VOICES:
+            self.assertEqual(voice.voice_key({"id": "x", "voice": old}), "eleven")
+        self.assertEqual(voice.voice_key({"id": "x", "voice": "none"}), "none")
+        self.assertEqual(voice.voice_key({"id": "x"}), "eleven")
+
+    def test_unlicensed_cached_clip_is_revoiced_and_licensed_clip_is_reused(self):
+        c = ctx()
+        tag = f"eleven|{c['voice']}|{c['model']}|{json.dumps(voice.ELEVEN_SETTINGS, sort_keys=True)}|{va.STUDIO_VERSION}"
+        text = VIDEO["scenes"][0]["text"]
+        clip = {"file": "voiceovers/unit-test-video-s1.mp3", "duration": 2.0, "words": [0.1] * 8, "text": text,
+                "hash": hashlib.sha1(f"{tag}|{text}".encode()).hexdigest()[:12], "provider": "edge:christopher"}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(voice, "OUT", tmp):
+            Path(tmp, "unit-test-video-s1.mp3").write_bytes(b"old")
+
+            def synth(*a, **k):
+                raise voice.VoiceError("synth called")
+            with mock.patch.object(voice, "eleven_synth", synth):
+                with self.assertRaises(voice.VoiceError) as e:  # same text + hash, but no licence → voiced again
+                    voice.voice_video(VIDEO, c, {VIDEO["id"]: {"scenes": [clip]}})
+                self.assertIn("synth called", str(e.exception))
+                licensed = {**clip, "provider": f"elevenlabs:{c['voice']}:{c['model']}", "licence": PAID}
+                self.assertEqual(voice.voice_video(VIDEO, c, {VIDEO["id"]: {"scenes": [licensed]}}), [licensed])
+                connector = {**clip, "provider": "elevenlabs:connector:george", "hash": "other", "licence": PAID}
+                self.assertEqual(voice.voice_video(VIDEO, c, {VIDEO["id"]: {"scenes": [connector]}}), [connector])
+                with self.assertRaises(voice.VoiceError):  # a connector clip without a licence is not kept either
+                    voice.voice_video(VIDEO, c, {VIDEO["id"]: {"scenes": [{**connector, "licence": None}]}})
+
+    def test_new_clip_records_its_licence(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(voice, "OUT", tmp):
+            src = os.path.join(tmp, "tone.mp3")
+            make_mp3(src)
+            words = [(w, 0.3 + i * 0.15, 0.4 + i * 0.15) for i, w in enumerate(VIDEO["scenes"][0]["text"].split())]
+
+            def synth(text, voice_id, model, path, key):
+                Path(path).write_bytes(Path(src).read_bytes())
+                return words, dict(voice.ELEVEN_SETTINGS)
+            with mock.patch.object(voice, "eleven_synth", synth):
+                [scene] = voice.voice_video(VIDEO, ctx(), {})
+        self.assertEqual(scene["licence"], PAID)
+        self.assertTrue(scene["provider"].startswith("elevenlabs:"))
+        self.assertRegex(scene["licensed_on"], r"^\d{4}-\d{2}-\d{2}$")
+
+    def test_licence_file_lists_every_video(self):
+        videos = [{"id": "a"}, {"id": "b"}, {"id": "c"}]
+        manifest = {"a": {"scenes": [{"licence": PAID}, {"licence": PAID}]}, "b": {"scenes": [{"licence": PAID}, {}]}}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(voice, "LICENCE_FILE", os.path.join(tmp, "voice-licence.txt")):
+            voice.write_licence_file(videos, {"a": "eleven", "b": "eleven", "c": "none"}, manifest)
+            lines = Path(tmp, "voice-licence.txt").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(lines[1:], ["a commercial:starter", "b UNLICENSED", "c no-voice"])
+
+    def test_check_licence_mode_uses_no_credits(self):
+        calls = []
+        def fake(path, key, body=None, method="GET", timeout=120, raw=False):
+            calls.append((method, path))
+            if path == "/user/subscription":
+                return 200, {"tier": tier, "status": "active"}
+            if path.startswith("/voices/"):
+                return 200, {"name": "George"}
+            return 200, [{"model_id": "eleven_v3", "name": "Eleven v3"}]
+        env = {"ELEVENLABS_API_KEY": "k", "ELEVENLABS_VOICE_ID": "", "ELEVENLABS_MODEL_ID": ""}
+        for tier in ("starter", "free"):
+            with mock.patch.object(voice, "_request", fake), mock.patch.dict(os.environ, env), \
+                    mock.patch.object(sys, "argv", ["generate-voice.py", "--check-licence"]):
+                if tier == "starter":
+                    self.assertIsNone(voice.main())
+                else:
+                    with self.assertRaises(SystemExit) as e:
+                        voice.main()
+                    self.assertIn("free plan", str(e.exception.code))
+        self.assertTrue(all(m == "GET" for m, _ in calls), calls)  # read-only: no text-to-speech request
+        with mock.patch.dict(os.environ, {"ELEVENLABS_API_KEY": ""}), mock.patch.object(sys, "argv", ["generate-voice.py", "--check-licence"]):
+            with self.assertRaises(SystemExit) as e:
+                voice.main()
+        self.assertIn("ELEVENLABS_API_KEY is not set", str(e.exception.code))
+
+    def test_import_refuses_free_plan_audio(self):
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "import-voice.py"), "x", "1", "clip.mp3", "elevenlabs:connector", "--plan", "free"],
+                           capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("no commercial licence", r.stderr + r.stdout)
 
 
 class VoiceTests(unittest.TestCase):
@@ -27,21 +171,14 @@ class VoiceTests(unittest.TestCase):
         self.assertNotIn(voice.ELEVEN_DEFAULT, ("pNInz6obpgDQGcFmaJgB", "nPczCjzI2devNBz1zQrb"))  # not Adam / Brian
 
     def test_new_line_without_key_raises(self):
-        ctx = {"key": "", "voice": voice.ELEVEN_DEFAULT, "model": voice.ELEVEN_MODEL, "voice_name": "George"}
         with self.assertRaises(voice.VoiceError) as e:
-            asyncio.run(voice.voice_video(VIDEO, "eleven", ctx, {}))
+            voice.voice_video(VIDEO, ctx(key=""), {})
         self.assertIn("ELEVENLABS_API_KEY", str(e.exception))
-
-    def test_edge_voice_needs_explicit_permission(self):
-        with mock.patch.dict(os.environ, {"ALLOW_EDGE_TTS_FALLBACK": "false"}):
-            with self.assertRaises(voice.VoiceError) as e:
-                asyncio.run(voice.voice_video({**VIDEO, "voice": "christopher"}, "christopher", {"key": ""}, {}))
-        self.assertIn("ALLOW_EDGE_TTS_FALLBACK", str(e.exception))
 
     def test_script_stops_loudly_without_key(self):
         manifest = ROOT / "public" / "voiceovers" / "manifest.json"
         before = hashlib.sha1(manifest.read_bytes()).hexdigest()
-        env = {k: v for k, v in os.environ.items() if k not in ("ELEVENLABS_API_KEY", "ALLOW_EDGE_TTS_FALLBACK")}
+        env = {k: v for k, v in os.environ.items() if k != "ELEVENLABS_API_KEY"}
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "generate-voice.py")], env=env, capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("ELEVENLABS_API_KEY", r.stderr + r.stdout)
@@ -92,18 +229,15 @@ class VoiceTests(unittest.TestCase):
             if model == "eleven_v3":
                 raise voice.ModelUnavailable("eleven_v3 can't be used here")
             raise voice.VoiceError("stop after the fallback call")  # no real audio needed for this check
-        ctx = {"key": "k", "voice": voice.ELEVEN_DEFAULT, "model": "eleven_v3", "voice_name": "George"}
+        c = ctx(model="eleven_v3")
         with mock.patch.object(voice, "eleven_synth", fake_synth):
             with self.assertRaises(voice.VoiceError):
-                asyncio.run(voice.voice_video(VIDEO, "eleven", ctx, {}))
+                voice.voice_video(VIDEO, c, {})
         self.assertEqual(models, ["eleven_v3", "eleven_multilingual_v2"])
-        self.assertEqual(ctx["model"], "eleven_multilingual_v2")
+        self.assertEqual(c["model"], "eleven_multilingual_v2")
 
     def test_studio_mic_finish_runs_and_keeps_inner_pauses(self):
-        import tempfile
-        sys.path.insert(0, str(ROOT / "scripts"))
         import numpy as np
-        import voice_align as va
         self.assertIn("highpass=f=80", va.STUDIO)
         self.assertIn("equalizer=f=180:t=q:w=1:g=2", va.STUDIO)
         self.assertIn("acompressor=", va.STUDIO)

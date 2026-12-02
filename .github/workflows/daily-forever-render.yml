@@ -1,8 +1,9 @@
 name: Daily forever render
 
-# One standalone viral-archetype video per day: compliance-gated topic pick → voice → render → artifact with the MP4 and a
-# matching <video-id>.json (title / description / tags for the owner's Apps Script uploader), picked up by the daily
-# Google Drive delivery → save the history. No YouTube upload from GitHub.
+# One standalone viral-archetype video per day: compliance-gated topic pick → licensed voice (paid ElevenLabs plan,
+# verified every run) → render → artifact with the MP4, a matching <video-id>.json (title / description / tags for the
+# owner's Apps Script uploader) and voice-licence.txt, picked up by the daily Google Drive delivery (17:41 UTC) → save
+# the history. No YouTube upload from GitHub.
 on:
   schedule:
     - cron: "37 13 * * *" # every day at 13:37 UTC
@@ -41,7 +42,7 @@ jobs:
             libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64
 
       - name: Install Python tools
-        run: pip install edge-tts mutagen numpy scipy pillow
+        run: pip install mutagen numpy scipy pillow
 
       - name: Synthesize music + sound effects (royalty-free)
         run: python scripts/generate-audio-assets.py
@@ -54,12 +55,11 @@ jobs:
       - name: Pick today's topic + compliance gate (stops the run if no script passes)
         run: python scripts/auto-generate-daily.py
 
-      - name: Documentary narrator voiceover (ElevenLabs required; stops if the key is missing)
+      - name: Licensed narrator voiceover (paid ElevenLabs plan verified; stops on a free plan or a missing key)
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID || vars.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
-          ALLOW_EDGE_TTS_FALLBACK: ${{ vars.ALLOW_EDGE_TTS_FALLBACK || 'false' }}
         run: python scripts/generate-voice.py
 
       - name: Download Remotion's headless browser
@@ -71,13 +71,14 @@ jobs:
       - name: Upload metadata (output/<video-id>.json next to each .mp4)
         run: python scripts/write-upload-meta.py
 
-      - name: Save the video + its matching .json (for the Drive delivery)
+      - name: Save the video + its matching .json + the voice licence record (for the Drive delivery)
         uses: actions/upload-artifact@v4
         with:
           name: daily-video-${{ github.run_number }}
           path: |
             output/*.mp4
             output/*.json
+            output/voice-licence.txt
             !output/compliance.json
           retention-days: 30
 

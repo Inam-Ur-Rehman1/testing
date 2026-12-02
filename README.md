@@ -1,9 +1,9 @@
 # CoachFlow Studio
 
-**Current direction:** 4 viral stickman archetypes — `day-1-to-100`, `side-by-side-stack`, `timeline-evolution`, `dark-psych-breakdown` — with a deep male voiceover, a bold 2-line payoff and a blurred FOLLOW / FOR MORE end card. One new video renders every day (`.github/workflows/daily-forever-render.yml`) and can upload to YouTube Shorts as private (`scripts/upload-youtube.py`). See CLAUDE.md.
+**Current direction:** 4 viral stickman archetypes — `day-1-to-100`, `side-by-side-stack`, `timeline-evolution`, `dark-psych-breakdown` — with a deep male voiceover, a bold 2-line payoff and a blurred FOLLOW / FOR MORE end card. One new video renders every day (`.github/workflows/daily-forever-render.yml`) with licensed ElevenLabs narration (paid plan, verified every run) and is delivered automatically to Google Drive with a matching `.json` for the owner's YouTube uploader. See CLAUDE.md.
 
 Dark hand-drawn line-art psychology / healing videos (1080×1920, 30 fps) built with [Remotion](https://remotion.dev),
-with a free warm female voiceover (edge-tts · Ava), rendered in the cloud by GitHub Actions. No local PC, no API keys.
+with a licensed ElevenLabs narrator (paid plan only — free voices were removed), rendered in the cloud by GitHub Actions.
 
 **6 templates:** `artwork` (editorial illustrations + 2.5D camera — Dark Psychology) · `metaphor` · `split-comparison` · `three-signs-list` · `unsent-note` · `seamless-loop-diagram`
 
@@ -11,8 +11,8 @@ with a free warm female voiceover (edge-tts · Ava), rendered in the cloud by Gi
 | Secret | What it upgrades | Without it |
 |---|---|---|
 | `OPENAI_API_KEY` | gpt-image-1 editorial ink illustrations (1024×1536, high), cached by hash in `public/art/` | hand-drawn SVG line art inside the 2.5D camera |
-| `ELEVENLABS_API_KEY` | deep calm male narrator (eleven_multilingual_v2, Adam by default) for `"voice": "eleven"` | free edge-tts Christopher |
-| `ELEVENLABS_VOICE_ID` | use a different ElevenLabs voice | Adam `pNInz6obpgDQGcFmaJgB` |
+| `ELEVENLABS_API_KEY` | **required** — key from the paid ElevenLabs account (commercial licence); the narrator George on eleven_v3 | the voice step stops (no free fallback) |
+| `ELEVENLABS_VOICE_ID` | use a different ElevenLabs voice | George `JBFqnCBsd6RMkjVDRZzb` |
 | `POLLINATIONS_TOKEN` | Pollinations images without watermark (alternative to OpenAI) | not used |
 
 ## Daily workflow (5 minutes, works from your phone)
@@ -28,7 +28,7 @@ You can also re-render any time: Actions → Render videos → **Run workflow**.
 | Path | What it is |
 |---|---|
 | `scripts.json` | The videos to render (3–4 scenes each, 11–15 s) — see `examples/template-examples.json` |
-| `scripts/generate-voice.py` | Voiceover (ElevenLabs if key, else free edge-tts Ava/Emma/Christopher/Andrew), silence-trimmed, exact durations + word timings → `public/voiceovers/manifest.json` |
+| `scripts/generate-voice.py` | Licensed ElevenLabs voiceover (paid plan verified; `--check-licence` = read-only check), studio-mic finish, exact durations + word timings → `public/voiceovers/manifest.json` + `output/voice-licence.txt` |
 | `scripts/generate-art.py` | Editorial artwork for `artwork` scenes (OpenAI gpt-image-1 / tokened Pollinations), hash-cached → `public/art/manifest.json` |
 | `src/components/AnimatedArtworkScene.tsx` | 2.5D Ken Burns camera presets, dark blend, embers, light sweep |
 | `src/templates/` | The 5 video templates |
@@ -47,7 +47,7 @@ You can also re-render any time: Actions → Render videos → **Run workflow**.
 ## Local commands (optional)
 ```bash
 npm ci
-pip install edge-tts mutagen numpy scipy pillow
+pip install mutagen numpy scipy pillow
 python3 scripts/generate-audio-assets.py && python3 scripts/generate-art.py && python3 scripts/generate-voice.py
 npm run studio      # live preview, incl. the "scene-library" composition
 npm run render      # render everything to output/

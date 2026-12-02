@@ -32,7 +32,8 @@ rendered; daily rotation in `scripts/auto-generate-daily.py`.
 - Mix: voice 100 %, `cinematic-rise.mp3` 18 %, `day100-drop.mp3` at Day 100.
 - The counter must follow the voice: Day 100 lands exactly when beat 3 starts (counter speed = voice-driven, not fixed).
 - Voice: deep male. In our setup that is ElevenLabs **Brian** (`nPczCjzI2devNBz1zQrb`) via the connector — the premade
-  "Adam" is now described as a bright, brash tenor. Free fallback: edge-tts `en-US-ChristopherNeural`.
+  "Adam" is now described as a bright, brash tenor. (The free edge-tts fallback was removed on 2026-12-02 — not
+  licensed for monetised videos; daily narrator is now George on a paid plan, see CLAUDE.md.)
 - Cost estimate via the connector: 3 lines × 2 takes ≈ 150–300 credits per video (free tier: 10,000 / month).
 
 ## Originality rule (important)
@@ -68,5 +69,5 @@ Other label pairs for variety: BUILDER/PLANNER, DISCIPLINE/MOTIVATION, ACTION/PE
    `viral-shorts-research.md` favours silent for reach and voice for engagement; suggested: A/B test both from one pipeline.
 2. Which metaphors — the originals above or others?
 3. Remove Part 1 / Part 2 logic, or keep it as an optional template?
-4. Daily voice in GitHub Actions: paid ElevenLabs plan + API key (free tier has no commercial license) or free edge-tts.
-5. Repo `Inam-Ur-Rehman1/testing` is still public — must be private before anything is pushed.
+4. ~~Daily voice in GitHub Actions~~ — decided 2026-12-02: paid ElevenLabs plan (Starter), licensed narration only.
+5. ~~Repo visibility~~ — the repo is private (checked 2026-12-02).

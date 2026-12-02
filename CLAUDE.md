@@ -51,17 +51,27 @@ Every video uses exactly one archetype (`template`) and one of its metaphors (`m
 - **Teaches one named psychological principle, bias or dynamic** (from `PRINCIPLES` in the generator) with an accurate
   one-sentence mechanism and a concrete, actionable `insight`. Fresh hook structure each day (`hook_style`: question,
   named-effect, myth-bust, you-statement, scenario, contrast, observation, warning, instruction). No generic filler.
+- **Licensed narration only** (user, 2026-12-02: "use only licensed"). Every line is voiced by ElevenLabs on a **paid
+  plan** (the account is on **Starter**, annual, since 2026-12-02 = commercial licence). Before any new line is voiced,
+  `generate-voice.py` reads the plan from `/v1/user/subscription` and **stops the run** on a free plan, an inactive
+  subscription, a key that can't read the plan (restricted keys need "User: Read"), a missing `ELEVENLABS_API_KEY` or any
+  ElevenLabs error. **No fallback voice of any kind** — edge-tts (free Microsoft voices) was removed from the code and the
+  repo. Every clip records `"licence": "commercial:<plan>"` in the manifest; a cached clip without it is voiced again; the
+  run writes `output/voice-licence.txt` (`<video-id> commercial:<plan>`), which the Drive delivery checks. Old batches
+  with the retired keys `ava` / `emma` / `christopher` / `andrew` get the ElevenLabs narrator. Read-only check (no
+  credits): `python3 scripts/generate-voice.py --check-licence` or Actions → **Voice licence check** → Run workflow.
 - **Human studio-mic narrator on every video** (`"voice": "eleven"`, `scripts/generate-voice.py`): ElevenLabs only.
-  A missing `ELEVENLABS_API_KEY` or any ElevenLabs error **stops the run** — no silent edge-tts fallback (repo variable
-  `ALLOW_EDGE_TTS_FALLBACK=true` only on purpose). Narrator **George** `JBFqnCBsd6RMkjVDRZzb` (premade storyteller, every
-  plan; override with `ELEVENLABS_VOICE_ID` — Voice Library narrators such as "Christian - Warm Documentary Narrator"
-  `KMLpM4tgKxYUlv81Ue0p` need a paid plan). Model **`eleven_v3`**, automatic fallback to `eleven_multilingual_v2` when the
+  Narrator **George** `JBFqnCBsd6RMkjVDRZzb` (premade storyteller; override with `ELEVENLABS_VOICE_ID` — on the paid plan
+  Voice Library narrators such as "Christian - Warm Documentary Narrator" `KMLpM4tgKxYUlv81Ue0p` work too, after adding
+  them to My Voices). Model **`eleven_v3`**, automatic fallback to `eleven_multilingual_v2` when the
   account / voice can't use v3 (`ELEVENLABS_MODEL_ID` overrides). Settings: stability 0.30, similarity_boost 0.75,
   style 0.45, use_speaker_boost. **Studio-mic finish** on every clip (`scripts/voice_align.py`, needs a full ffmpeg —
   Remotion's bundled one has no audio filters): level-matched to −20 dB speech, 80 Hz high-pass, +2 dB warmth at 180 Hz,
   light 2:1 compression (≈3–4 dB less loud-vs-soft spread), −1 dBFS limiter. Only leading / trailing dead air longer than
   150 ms is trimmed — breaths and "..." pauses inside a line stay. The log prints the exact voice + model.
-  Connector clips can still be imported: `python3 scripts/import-voice.py <id> <scene#> "<content_url>" elevenlabs:connector:<name>`.
+  Connector clips can still be imported — only from the paid account (check the connector's `account_get_usage` tier
+  first): `python3 scripts/import-voice.py <id> <scene#> "<content_url>" elevenlabs:connector:<name> --plan <tier>`
+  (a free plan is refused).
 - **Spoken lines sound like a creator talking to camera** (linted as `natural_speech`): short sentences (≤ 16 words, one
   breath each), contractions (you're, don't, isn't, that's), at least one natural "..." beat pause, "you / your". **Never
   open with the term** — no "Social comparison theory: …", "Reciprocity: …", "Scarcity makes …", "Gaslighting means …".
@@ -110,8 +120,10 @@ or rendered (it keeps the videos safe to monetize if the user posts them by hand
 6. **Nothing uploads to YouTube from GitHub** — only the MP4 + its `.json` go to Google Drive; the owner's Apps Script
    publishes from there. When posting: "Made for kids" = No; "Altered or synthetic content" = No for these clearly
    non-realistic 2D stickman videos (Yes only if realistic AI-generated people, places or events are used).
-7. **Voice licence:** the free ElevenLabs tier has no commercial licence (attribution required) and edge-tts is an
-   unofficial use of Microsoft's read-aloud service — use a paid ElevenLabs plan before monetized posting.
+7. **Voice licence (enforced):** only commercially licensed narration — a paid ElevenLabs plan, verified on every run
+   (see "Licensed narration only"). Free-plan ElevenLabs audio (non-commercial, attribution required) and edge-tts
+   (unofficial use of Microsoft's read-aloud service) are never used. Everything else is owned: synthesized music / SFX,
+   OFL fonts (Inter, Cormorant Garamond), our own stickman art. On 2026-12-02 every edge-tts video was removed from Drive.
 
 ## Topic pool & schemas
 `config/viral-topics.json` (one topic = one video; written for one archetype + metaphor):
@@ -138,12 +150,17 @@ The generator turns a topic into a `scripts.json` video (adds `id`, `template`, 
 ## Daily automation
 - `.github/workflows/daily-forever-render.yml` (daily 13:37 UTC + manual run): synthesize audio → topic lint + gate
   tests → `auto-generate-daily.py` (schedule + compliance gate → one-video `scripts.json`, history entry, run-page
-  summary, `output/<id>.json`) → voice → render → `write-upload-meta.py` → artifact `daily-video-N` (**`<id>.mp4` +
-  `<id>.json`**, not `compliance.json`) → commits only the history file.
-- **Google Drive delivery:** a scheduled Claude task (daily 17:41 UTC) downloads the newest `daily-video-N` artifact and
-  uploads each pair to Drive `Video Studio/coachflow-studio` (folder id `1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH`) with the
-  Google Drive connector — the `.json` first, then the `.mp4`, identical base names, skipping files already there.
-  Prompt: `docs/drive-delivery-routine-prompt.txt` (the scheduled task itself still has to be created by the owner).
+  summary, `output/<id>.json`) → licensed voice → render → `write-upload-meta.py` → artifact `daily-video-N`
+  (**`<id>.mp4` + `<id>.json`** + `voice-licence.txt`, not `compliance.json`) → commits only the history file.
+- **Google Drive delivery (automatic):** the scheduled Claude task "CoachFlow daily Drive delivery" (daily 17:41 UTC,
+  fresh session, Google Drive connector; created 2026-12-02) downloads today's `daily-video-N` artifact (created in the
+  last 26 h) and uploads the pair to Drive `Video Studio/coachflow-studio` (folder id `1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH`)
+  — the `.json` first, then the `.mp4`, identical base names — only if `voice-licence.txt` says `commercial:<plan>` for
+  that video and the `.mp4` is not already anywhere in the folder tree (incl. "Uploaded" and the trash).
+  Prompt: `docs/drive-delivery-routine-prompt.txt`.
+- **YouTube publishing:** the owner's Google Apps Script runs in the owner's YouTube channel account (Editor on the Drive
+  folder), publishes each `.mp4` + `.json` pair it finds and moves the pair into the folder's **"Uploaded"** subfolder.
+  Whatever lands in the folder goes live — never put test renders or previews there.
 - **No YouTube upload from GitHub for now** (user decision, 2026-12-02); the owner's Apps Script uploads from Drive using
   the `.json` sidecar. The old GitHub uploader and its setup guide can be restored from commit `975533a` if asked.
 - Every rendered MP4 gets its sidecar: `python3 scripts/write-upload-meta.py` (both workflows run it after the render;
@@ -165,7 +182,7 @@ The generator turns a topic into a `scripts.json` video (adds `id`, `template`, 
   (`python3 scripts/font-metrics.py` regenerates it after a font change).
 - Any video in any JSON renders through the `preview` composition (duration follows the props).
 - Keys live only in GitHub Secrets (`ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `OPENAI_API_KEY`); non-secret repo
-  variables: `ELEVENLABS_VOICE_ID`, `ELEVENLABS_MODEL_ID`, `ALLOW_EDGE_TTS_FALLBACK`. Never
+  variables: `ELEVENLABS_VOICE_ID`, `ELEVENLABS_MODEL_ID` (`ALLOW_EDGE_TTS_FALLBACK` is gone — delete it if set). Never
   write, print or log keys; `.gitignore` blocks `.env`, `client_secret*.json`, `token*.json`, `*.key`.
 - Fonts bundled in `public/fonts` (Inter 400/500/700/800, Cormorant Garamond). All SFX / music are synthesized by
   `scripts/generate-audio-assets.py`.

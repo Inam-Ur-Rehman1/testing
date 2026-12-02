@@ -16,6 +16,16 @@ video advertiser-friendly, and keep text + characters clear of TikTok / Shorts /
 - **Safe window** y 190–1560, text x 140–940 (≤ 800 px), characters ≤ x 940, end card centred at y ≈ 875.
   `scripts/audit-safe-zones.py` checks it automatically (debug boxes: red = characters, green = text).
 
+## Voice licence — BUILT 2026-12-02
+User: "use only licensed, remove from drive which are not licensed", then "eleven lab is now paid" (Starter, annual).
+- `generate-voice.py` verifies a paid plan via `/v1/user/subscription` before voicing; free plan / inactive subscription /
+  unreadable plan / missing key stop the run. Per-clip `licence: commercial:<plan>`; unlicensed cached clips re-voiced.
+- edge-tts removed (code, workflows, the 15 starter clips); the 6 free-plan connector clips of the retired Part-1
+  examples were deleted too. `output/voice-licence.txt` travels in the artifact; the Drive delivery checks it.
+- Read-only check: `.github/workflows/voice-licence-check.yml` (`generate-voice.py --check-licence`, no credits).
+- Drive: all 14 edge-tts MP4s trashed (10 in the folder, 4 already-posted ones in "Uploaded"). The 4 posted starters
+  (starter-01..04 safe-zone v2) are still on YouTube with the unlicensed voice — the owner removes them in YouTube Studio.
+
 ## Topic pool
 35 topics (2 per day-1-to-100 metaphor, 4–5 per other metaphor) → ~33 days of runway. Add more when the generator warns
 (< 8 unused). Keep principles accurate (no invented numbers; cite only well-known findings, softened).
