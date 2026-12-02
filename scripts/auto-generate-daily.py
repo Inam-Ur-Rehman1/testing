@@ -61,7 +61,9 @@ METAPHOR_WINDOW, PALETTE_WINDOW, HOOK_OPENING_WINDOW, PRINCIPLE_WINDOW = 7, 2, 1
 # retention + pacing (user, 2026-12-02): zero-delay hook, 35–50 spoken words, 15–22 s, short brand sting so the video loops
 HOOK_MAX_WORDS, TOTAL_WORDS, RUNTIME = 7, (35, 50), (15.0, 22.0)
 BREATH, PAYOFF_HOLD, END_CARD_SECONDS, BRAND = 0.35, 0.4, 0.9, "COACHFLOW"
-PACE_WPS, BEAT_PAUSE, CLIP_PAD = 2.45, 0.55, 0.27  # measured on Declan Sage / eleven_v4 (2026-12-02 daily video)
+# Declan Sage / eleven_v4, fitted on 6 real clips (2026-12-02): clip ≈ 0.51 s + 0.439 s × words (≈ 2.28 words/s, ±0.9 s on
+# long lines). The estimate is set slightly slower so a script that passes really ends ≤ 22 s → in practice 35–39 words.
+SEC_PER_WORD, CLIP_FIXED, BEAT_PAUSE = 0.45, 0.55, 0.2
 PILLARS = json.loads(PILLARS_CFG.read_text(encoding="utf-8"))
 PILLAR = {p["id"]: p for p in PILLARS["pillars"]}
 
@@ -209,7 +211,7 @@ def est_runtime(t):
     """Runtime estimate calibrated on the narrator: speech + "..." pauses + clip edges + breaths + payoff hold + brand sting."""
     w = total_words(t)
     beats = sum(len(BEAT.findall(b[0])) for b in t["beats"])
-    return w / PACE_WPS + BEAT_PAUSE * beats + CLIP_PAD * 3 + BREATH * 3 + PAYOFF_HOLD + END_CARD_SECONDS
+    return w * SEC_PER_WORD + BEAT_PAUSE * beats + CLIP_FIXED * 3 + BREATH * 3 + PAYOFF_HOLD + END_CARD_SECONDS
 
 
 def all_text(t):
@@ -491,7 +493,8 @@ def rule_fit(t):
         f.append("payoff voice line must say exactly the words of the 2-line punchline")
     rt = est_runtime(t)
     if not RUNTIME[0] <= rt <= RUNTIME[1]:
-        f.append(f"estimated runtime {rt:.1f}s outside {RUNTIME[0]:.0f}–{RUNTIME[1]:.0f} s (narrator pace {PACE_WPS} words/s)")
+        f.append(f"estimated runtime {rt:.1f}s outside {RUNTIME[0]:.0f}–{RUNTIME[1]:.0f} s at the narrator's pace "
+                 f"(≈ {1 / SEC_PER_WORD:.1f} words/s) — trim the contrast line")
     return f
 
 

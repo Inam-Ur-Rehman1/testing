@@ -60,7 +60,8 @@ excluded (spacing effect, mere-exposure, endowed progress, temptation bundling, 
 
 ## Every video — strict rules
 - **Standalone, 15–22 s** (retention sweet spot, > 100 % average view duration) including the 0.9 s brand sting:
-  **35–50 spoken words** — at Declan Sage's pace (≈ 2.45 words/s + "..." pauses) about 36–45 words fit; the gate estimates
+  **35–50 spoken words** — Declan Sage is deliberate (fitted on 6 real clips: ≈ 0.51 s + 0.44 s per word per clip,
+  ≈ 2.3 words/s), so in practice **35–39 words** fit; the gate estimates (slightly conservative)
   the runtime and rejects anything outside 15–22 s. No Part 1 / Part 2, no episode badges, no cliffhanger CTAs.
 - **Zero-delay frame-0 hook:** the hook caption is fully on screen on frame 0 (no spring / fade), stickman action, the
   spotlight snap-on + swing and the camera move all start on frame 0, and the spoken hook is **≤ 7 words** with no intro
