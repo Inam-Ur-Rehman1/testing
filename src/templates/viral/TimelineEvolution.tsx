@@ -10,7 +10,10 @@ import type { VideoSpec } from "../../types";
 // Four stacked rows inside the safe window: y 472 → 1516 (the camera tracks each walker, so nobody crosses x 900)
 export const ROW_TOP = HEAD.sceneTop, ROW_H = (HEAD.ground - HEAD.sceneTop) / 4, ROW_GROUND = 222;
 const SIZE = 108, SPEED = [0.2, 0.9, 2.3, 5.4], ROUND = [0.0, 0.2, 0.38, 0.5];
-// frame each row appears: row 0 from the start, rows 1–3 spread over the contrast beat (week → month → year)
+// Row labels count up inside the header's DAY 1 → DAY 100 counter and finish on DAY 100 (the gate enforces the same for
+// topic rows: DAY n or "Nth TRY", never WEEK / MONTH / YEAR).
+export const DEFAULT_ROWS = ["DAY 1", "DAY 7", "DAY 30", "DAY 100"];
+// frame each row appears: row 0 from the start, rows 1–3 spread over the contrast beat
 export const rowRevealFrames = (video: VideoSpec) => {
   const b = viralBeats(video);
   const vo = voFor(video, 1);
@@ -135,7 +138,7 @@ export const TimelineEvolutionScene: React.FC<{ video: VideoSpec }> = ({ video }
   const after = f >= b.payoffStart;
   const seed = metaphorFor(video) === "seed-growth";
   const reveals = rowRevealFrames(video);
-  const labels = video.rows ?? ["TODAY", "IN A WEEK", "IN A MONTH", "IN A YEAR"];
+  const labels = video.rows ?? DEFAULT_ROWS;
   const glow = after ? Math.min(1, (f - b.payoffStart) / 14) : 0;
   return (
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>

@@ -51,6 +51,48 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertEqual(gate("2099-01-01"), "go=true")         # a new day always gets its video
 
 
+class RemakeTests(unittest.TestCase):
+    """'remake' re-renders today's video after a fix: same topic, palette, camera move and file name, no new history entry."""
+
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        import json
+        spec = importlib.util.spec_from_file_location("gen", GEN)
+        cls.gen = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.gen)
+        cls.cfg = json.loads(read("config/viral-topics.json"))
+
+    def remake(self, hist, date):
+        import contextlib
+        import io
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = self.gen.cmd_remake(self.cfg, hist, date, dry=True)
+        return code, out.getvalue()
+
+    def test_workflow_has_a_remake_switch(self):
+        wf = read(".github/workflows/daily-forever-render.yml")
+        self.assertRegex(wf, r"remake:\s*\n\s*description: .+\n\s*type: boolean\n\s*default: false")
+        self.assertIn("FORCE: ${{ (inputs.force || inputs.remake) && 'true' || 'false' }}", wf)
+        self.assertIn("python scripts/auto-generate-daily.py ${{ inputs.remake && '--remake-today' || '' }}", wf)
+
+    def test_remake_keeps_the_topic_look_and_file_name(self):
+        t = next(x for x in self.cfg["topics"] if x["key"] == "automaticity-seed")
+        first = self.gen.build_video(t, "2030-05-05", "emerald", "rise")
+        hist = {"used": [self.gen.history_entry(t, first, "2030-05-05")]}
+        code, out = self.remake(hist, "2030-05-05")
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"remake: {first['id']}  [timeline-evolution / seed-growth · emerald · rise]", out)
+        self.assertIn("→ PASSED", out)
+        self.assertEqual(len(hist["used"]), 1)  # no new history entry
+
+    def test_remake_needs_a_video_made_that_day(self):
+        code, out = self.remake({"used": []}, "2030-05-05")
+        self.assertEqual(code, 1)
+        self.assertIn("nothing to remake", out)
+
+
 if __name__ == "__main__":
     unittest.main()
 

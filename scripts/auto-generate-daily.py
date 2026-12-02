@@ -22,6 +22,8 @@ Usage:
   python3 scripts/auto-generate-daily.py --dry-run       show the pick + compliance report, write nothing
   python3 scripts/auto-generate-daily.py --check         lint every topic in the pool (exit 1 on problems)
   python3 scripts/auto-generate-daily.py --simulate 30   schedule 30 days ahead on a copy of the history
+  python3 scripts/auto-generate-daily.py --remake-today  re-write today's video after a fix: same topic, palette, camera
+                                                         move and file name, re-checked by the gate, no new history entry
   options: --date YYYY-MM-DD  --archetype NAME  --metaphor NAME
 """
 import argparse
@@ -236,6 +238,39 @@ def description(t):
 
 
 # ── compliance rules (each returns a list of human-readable failures) ─────────────────────────────────────────────────
+# Timeline rows sit under the header's DAY 1 → DAY 100 counter, so they count in the same days and finish on DAY 100
+# (user, 2026-12-02: a "DAY 365" row under "DAY 100" read as a mistake). "Nth TRY" counts one try a day.
+DEFAULT_ROWS = ["DAY 1", "DAY 7", "DAY 30", "DAY 100"]  # same as DEFAULT_ROWS in src/templates/viral/TimelineEvolution.tsx
+ORDINALS = {"first": 1, "second": 2, "third": 3, "fifth": 5, "tenth": 10, "twentieth": 20, "fiftieth": 50, "hundredth": 100}
+
+
+def row_day(label):
+    """The counter day a timeline row stands for: 'DAY 66' → 66, '50TH TRY' / 'TENTH TRY' → 50 / 10; None for any other
+    unit (WEEK / MONTH / YEAR / IN A YEAR), which the DAY counter can't show."""
+    s = " ".join(str(label).upper().split())
+    m = re.fullmatch(r"DAY (\d{1,3})", s) or re.fullmatch(r"(\d{1,3})(?:ST|ND|RD|TH) TRY", s)
+    if m:
+        return int(m.group(1))
+    m = re.fullmatch(r"([A-Z]+) TRY", s)
+    return ORDINALS.get(m.group(1).lower()) if m else None
+
+
+def rule_rows(rows):
+    if len(rows) != 4:
+        return [f"timeline needs exactly 4 rows (got {len(rows)})"]
+    days = [row_day(r) for r in rows]
+    bad = [f"“{r}”" for r, d in zip(rows, days) if d is None or not 1 <= d <= 100]
+    if bad:
+        return [f"row {', '.join(bad)} goes outside the DAY 1 → DAY 100 counter — use “DAY n” (1–100) or “Nth TRY”, "
+                "never WEEK / MONTH / YEAR"]
+    f = []
+    if days[0] != 1 or days[-1] != 100:
+        f.append(f"rows must start on DAY 1 and finish on DAY 100 like the counter (got “{rows[0]}” … “{rows[-1]}”)")
+    if any(b <= a for a, b in zip(days, days[1:])):
+        f.append(f"rows must count up: {', '.join(rows)}")
+    return f
+
+
 def rule_structure(t):
     f = []
     for k in ("key", "pillar", "keyword", "archetype", "metaphor", "principle", "hook_style", "insight", "title", "beats", "punchline",
@@ -261,6 +296,8 @@ def rule_structure(t):
         f.append("punchline must be exactly 2 lines")
     if "@" in all_text(t) or re.search(r"\bpart\s*[12]\b|\bep(?:isode)?\.?\s*\d", all_text(t), re.I):
         f.append("no handles, @-mentions or Part / episode labels")
+    if t["archetype"] == "timeline-evolution" and t.get("rows") is not None:
+        f += rule_rows(t["rows"])
     return f
 
 
@@ -646,7 +683,7 @@ def cmd_made_today(hist, date):
     go = force or not done
     if done and not force:
         msg = (f"Today's video is already made ({done[-1].get('video_id', done[-1]['key'])}) — nothing to do, no credits used. "
-               "Run the workflow manually with 'force' ticked to make another one.")
+               "Run the workflow manually with 'force' ticked to make another one, or 'remake' to re-render today's after a fix.")
     elif done:
         msg = f"Today's video exists ({done[-1].get('video_id', done[-1]['key'])}), but 'force' is on — making another one."
     else:
@@ -684,13 +721,59 @@ def write_step_summary(rep):
         return
     rows = "\n".join(f"| {k.replace('_', ' ')} | {'✅' if v == 'passed' else '❌'} {v} |" for k, v in rep["checks"].items())
     with open(path, "a", encoding="utf-8") as fh:
+        if rep.get("remake_of"):
+            fh.write(f"**Remake of today's video** {rep['remake_of']} — same topic, palette, camera move and file name.\n\n")
         fh.write(f"## YouTube compliance gate: {'✅ PASSED' if rep['status'] == 'passed' else '❌ FAILED'}\n\n"
                  f"**{rep['video_id']}** · {rep['archetype']} / {rep['metaphor']} · palette {rep['spotlight_palette']} · intro {rep['intro']}  \n"
                  f"Principle: **{rep['principle']}** · hook style: {rep['hook_style']}  \nTitle: {rep['youtube_title']}  \n\n"
                  f"| check | result |\n|---|---|\n{rows}\n\n")
 
 
+def checks_line(rep):
+    return "compliance: " + " · ".join(f"{k} {'✓' if v == 'passed' else '✗'}" for k, v in rep["checks"].items()) + f"  → {rep['status'].upper()}"
+
+
+def write_video(video, rep):
+    """Writes the gate report (+ run-page summary) and — only when it passed — scripts.json and output/<id>.json."""
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text(json.dumps(rep, indent=2, ensure_ascii=False))
+    write_step_summary(rep)
+    if rep["status"] != "passed":
+        sys.exit("✗ COMPLIANCE GATE FAILED — scripts.json not written")
+    (ROOT / "scripts.json").write_text(json.dumps({"videos": [video]}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    sidecar = upload_meta.write(video, ROOT / "output")
+    print(f"upload metadata → {sidecar.relative_to(ROOT)} (pairs with output/{video['id']}.mp4)")
+
+
 # ── commands ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+def cmd_remake(cfg, hist, date, dry=False):
+    """Re-write today's video after a fix (user, 2026-12-02: the DAY 365 row): the same topic, palette, camera move and
+    file name, re-checked by the gate against the history that came before it. No new history entry, so the schedule and
+    tomorrow's pick don't change. The Drive delivery skips a file name that is already in Drive — delete the old pair first."""
+    done = made_today(hist, date)
+    if not done:
+        print(f"✗ nothing to remake — no daily video was made on {date}")
+        return 1
+    entry = done[-1]
+    t = next((x for x in cfg["topics"] if x.get("key") == entry["key"]), None)
+    if t is None:
+        print(f"✗ topic {entry['key']} is no longer in config/viral-topics.json")
+        return 1
+    before = {"used": hist["used"][:hist["used"].index(entry)]}
+    res = validate(t, before, plan=True)
+    video = build_video(t, date, entry["spotlight_palette"], entry["intro"])
+    rep = compliance_report(t, video, res, [], [], date)
+    rep["remake_of"] = entry.get("video_id", video["id"])
+    print(f"remake: {video['id']}  [{t['archetype']} / {t['metaphor']} · {video['palette']} · {video['intro']}]  principle: "
+          f"{t['principle']}  “{' / '.join(t['punchline'])}”  (same file name — no new history entry)")
+    print(checks_line(rep))
+    if dry:
+        print("upload sidecar:", json.dumps(video["upload_meta"], ensure_ascii=False))
+        return 0 if rep["status"] == "passed" else 1
+    write_video(video, rep)
+    return 0
+
+
 def cmd_check(cfg, hist):
     bad = 0
     keys = [t.get("key") for t in cfg["topics"]]
@@ -753,11 +836,15 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--simulate", type=int)
     ap.add_argument("--made-today-check", action="store_true", help="workflow gate: is today's video already made?")
+    ap.add_argument("--remake-today", action="store_true",
+                    help="re-write today's video after a fix (same topic, palette, camera move and file name; no new history entry)")
     a = ap.parse_args()
     cfg = json.loads(CFG.read_text(encoding="utf-8"))
     hist = json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else {"used": []}
     if a.made_today_check:
         sys.exit(cmd_made_today(hist, a.date))
+    if a.remake_today:
+        sys.exit(cmd_remake(cfg, hist, a.date, a.dry_run))
     if a.check:
         sys.exit(cmd_check(cfg, hist))
     if a.simulate:
@@ -776,7 +863,7 @@ def main():
     unused = sum(1 for x in cfg["topics"] if not any(h.get("key") == x.get("key") for h in hist["used"])) - 1
     print(f"today: {video['id']}  [{t['archetype']} / {t['metaphor']} · {palette} · {intro}]  principle: {t['principle']}  "
           f"“{' / '.join(t['punchline'])}”  ({unused} unused topics left)")
-    print("compliance: " + " · ".join(f"{k} {'✓' if v == 'passed' else '✗'}" for k, v in rep["checks"].items()) + f"  → {rep['status'].upper()}")
+    print(checks_line(rep))
     if relaxed:
         print("note: soft rule relaxed (no stricter candidate left): " + "; ".join(relaxed))
     if unused < 8:
@@ -784,14 +871,7 @@ def main():
     if a.dry_run:
         print("upload sidecar:", json.dumps(video["upload_meta"], ensure_ascii=False))
         return
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text(json.dumps(rep, indent=2, ensure_ascii=False))
-    write_step_summary(rep)
-    if rep["status"] != "passed":
-        sys.exit("✗ COMPLIANCE GATE FAILED — scripts.json not written")
-    (ROOT / "scripts.json").write_text(json.dumps({"videos": [video]}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    sidecar = upload_meta.write(video, ROOT / "output")
-    print(f"upload metadata → {sidecar.relative_to(ROOT)} (pairs with output/{video['id']}.mp4)")
+    write_video(video, rep)
     hist["used"].append(history_entry(t, video, a.date))
     HIST.parent.mkdir(parents=True, exist_ok=True)
     HIST.write_text(json.dumps(hist, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
