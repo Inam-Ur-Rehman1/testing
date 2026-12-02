@@ -20,9 +20,10 @@ VIDEO = {"id": "unit-test-video", "voice": "eleven", "scenes": [{"text": "A bran
 
 
 class VoiceTests(unittest.TestCase):
-    def test_natural_narrator_defaults(self):
-        self.assertEqual(voice.ELEVEN_SETTINGS, {"stability": 0.32, "similarity_boost": 0.78, "style": 0.42, "use_speaker_boost": True})
-        self.assertEqual(voice.ELEVEN_MODEL, "eleven_multilingual_v2")
+    def test_humanized_defaults(self):
+        self.assertEqual(voice.ELEVEN_SETTINGS, {"stability": 0.30, "similarity_boost": 0.75, "style": 0.45, "use_speaker_boost": True})
+        self.assertEqual(voice.ELEVEN_MODEL, "eleven_v3")
+        self.assertEqual(voice.FALLBACK_MODEL, "eleven_multilingual_v2")
         self.assertNotIn(voice.ELEVEN_DEFAULT, ("pNInz6obpgDQGcFmaJgB", "nPczCjzI2devNBz1zQrb"))  # not Adam / Brian
 
     def test_new_line_without_key_raises(self):
@@ -57,7 +58,7 @@ class VoiceTests(unittest.TestCase):
             words, used = voice.eleven_synth("Hi you", voice.ELEVEN_DEFAULT, voice.ELEVEN_MODEL, "/dev/null", "k")
         path, body = sent[0]
         self.assertIn("/with-timestamps", path)
-        self.assertEqual(body["model_id"], "eleven_multilingual_v2")
+        self.assertEqual(body["model_id"], voice.ELEVEN_MODEL)
         self.assertEqual(body["voice_settings"], voice.ELEVEN_SETTINGS)
         self.assertEqual([w[0] for w in words], ["Hi", "you"])
 
@@ -76,8 +77,48 @@ class VoiceTests(unittest.TestCase):
             return 200, {"audio_base64": base64.b64encode(b"mp3").decode(), "alignment": {}}
         with mock.patch.object(voice, "_request", fake), mock.patch("builtins.open", mock.mock_open()):
             _, used = voice.eleven_synth("Hello.", voice.ELEVEN_DEFAULT, "eleven_v3", "/dev/null", "k")
-        self.assertEqual(calls[0]["stability"], 0.32)
+        self.assertEqual(calls[0]["stability"], 0.30)
         self.assertEqual(used["stability"], 0.5)
+
+    def test_v3_unavailable_signals_fallback(self):
+        with mock.patch.object(voice, "_request", lambda *a, **k: (403, {"detail": {"message": "eleven_v3 is not available for this voice"}})):
+            with self.assertRaises(voice.ModelUnavailable):
+                voice.eleven_synth("Hello there.", voice.ELEVEN_DEFAULT, "eleven_v3", "/dev/null", "k")
+
+    def test_video_is_revoiced_on_fallback_model(self):
+        models = []
+        def fake_synth(text, voice_id, model, path, key):
+            models.append(model)
+            if model == "eleven_v3":
+                raise voice.ModelUnavailable("eleven_v3 can't be used here")
+            raise voice.VoiceError("stop after the fallback call")  # no real audio needed for this check
+        ctx = {"key": "k", "voice": voice.ELEVEN_DEFAULT, "model": "eleven_v3", "voice_name": "George"}
+        with mock.patch.object(voice, "eleven_synth", fake_synth):
+            with self.assertRaises(voice.VoiceError):
+                asyncio.run(voice.voice_video(VIDEO, "eleven", ctx, {}))
+        self.assertEqual(models, ["eleven_v3", "eleven_multilingual_v2"])
+        self.assertEqual(ctx["model"], "eleven_multilingual_v2")
+
+    def test_studio_mic_finish_runs_and_keeps_inner_pauses(self):
+        import tempfile
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import numpy as np
+        import voice_align as va
+        self.assertIn("highpass=f=80", va.STUDIO)
+        self.assertIn("equalizer=f=180:t=q:w=1:g=2", va.STUDIO)
+        self.assertIn("acompressor=", va.STUDIO)
+        with tempfile.TemporaryDirectory() as tmp:
+            src, dst = os.path.join(tmp, "in.mp3"), os.path.join(tmp, "out.mp3")
+            # 0.6 s silence · 0.8 s "speech" · 0.5 s mid-line pause · 0.8 s "speech" · 0.7 s silence
+            expr = "if(between(t,0.6,1.4)+between(t,1.9,2.7),0.2*sin(2*PI*220*t)*(1+0.5*sin(2*PI*3*t)),0)"
+            subprocess.run(va.ffmpeg() + ["-loglevel", "error", "-y", "-f", "lavfi", "-i", f"aevalsrc=exprs='{expr}':s=44100:d=3.4",
+                                          "-c:a", "libmp3lame", "-b:a", "160k", src], check=True)
+            cut = voice.trim(src, dst, 0.6, 2.7)
+            self.assertAlmostEqual(cut, 0.45, places=2)  # 600 ms lead-in → 150 ms kept
+            a = va.decode(dst)
+            self.assertAlmostEqual(len(a) / va.SR, 2.4, delta=0.08)  # 0.15 + 2.1 + 0.15
+            mid = a[int(1.05 * va.SR):int(1.35 * va.SR)]  # original 1.5–1.8 s: the pause inside the line is still there
+            self.assertLess(np.abs(mid).max(), 0.02)
 
     def test_only_dead_air_beyond_150ms_is_trimmed(self):
         self.assertEqual(voice.cut_points(0.50, 3.00, 3.60), (0.35, 3.15))  # 500 ms lead / 600 ms tail → keep 150 ms each

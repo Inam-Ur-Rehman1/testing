@@ -94,6 +94,22 @@ class GateTests(unittest.TestCase):
 
 
 class SpeechTests(unittest.TestCase):
+    def test_rejects_term_first_openings(self):
+        for opener in ("Reciprocity. Most of us feel a strong urge to repay what we get.",
+                       "Scarcity makes things look more valuable... so a countdown rushes you.",
+                       "The scarcity principle says limited things look better... so you rush."):
+            t = base("scarcity-tension")
+            t["beats"][1][0] = opener + " The counter-move? Wait a day before you buy."
+            self.assertIn("textbook opening", " | ".join(failures(t).get("natural_speech", [])), opener)
+
+    def test_requires_contractions_and_beat_pause(self):
+        t = base()
+        t["beats"][0][0] = "Your brain almost always underestimates the road."
+        t["beats"][1][0] = "People picture the best case. So the perfect map keeps failing. One swing a day still breaks through for you."
+        f = " | ".join(failures(t)["natural_speech"])
+        self.assertIn("contractions", f)
+        self.assertIn("beat pause", f)
+
     # 6 · natural documentary narration
     def test_rejects_textbook_colon_definition(self):
         t = base("social-comparison-scale")

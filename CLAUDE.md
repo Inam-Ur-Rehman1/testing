@@ -50,18 +50,22 @@ Every video uses exactly one archetype (`template`) and one of its metaphors (`m
 - **Teaches one named psychological principle, bias or dynamic** (from `PRINCIPLES` in the generator) with an accurate
   one-sentence mechanism and a concrete, actionable `insight`. Fresh hook structure each day (`hook_style`: question,
   named-effect, myth-bust, you-statement, scenario, contrast, observation, warning, instruction). No generic filler.
-- **Natural documentary narrator on every video** (`"voice": "eleven"`, `scripts/generate-voice.py`): ElevenLabs only.
-  A missing `ELEVENLABS_API_KEY` or any ElevenLabs error **stops the run** — no silent edge-tts fallback (set the repo
-  variable `ALLOW_EDGE_TTS_FALLBACK=true` only on purpose). Default narrator **George** `JBFqnCBsd6RMkjVDRZzb` (premade
-  "Warm, Captivating Storyteller", works on every plan; override with `ELEVENLABS_VOICE_ID` — Voice Library narrators such
-  as "Christian - Warm Documentary Narrator" `KMLpM4tgKxYUlv81Ue0p` need a paid plan for API use). Model
-  `eleven_multilingual_v2` (`ELEVENLABS_MODEL_ID=eleven_v3` optional). Settings: stability 0.32, similarity_boost 0.78,
-  style 0.42, use_speaker_boost. Only leading / trailing dead air longer than 150 ms is trimmed — breaths and pauses inside
-  a line stay. The log prints the exact voice name + model. Connector clips (Brian etc.) can still be imported with
-  `python3 scripts/import-voice.py <id> <scene#> "<content_url>" elevenlabs:connector:<name>`.
-- **Spoken lines sound like a person talking to the viewer** (linted as `natural_speech`): short sentences (≤ 16 words,
-  one breath each), contractions, "you / your", the principle named naturally ("It's called…", "Psychologists call it…",
-  "That's…") — never a textbook "Term: definition" line, no colons / semicolons, no "theory", "refers to", "is defined as".
+- **Human studio-mic narrator on every video** (`"voice": "eleven"`, `scripts/generate-voice.py`): ElevenLabs only.
+  A missing `ELEVENLABS_API_KEY` or any ElevenLabs error **stops the run** — no silent edge-tts fallback (repo variable
+  `ALLOW_EDGE_TTS_FALLBACK=true` only on purpose). Narrator **George** `JBFqnCBsd6RMkjVDRZzb` (premade storyteller, every
+  plan; override with `ELEVENLABS_VOICE_ID` — Voice Library narrators such as "Christian - Warm Documentary Narrator"
+  `KMLpM4tgKxYUlv81Ue0p` need a paid plan). Model **`eleven_v3`**, automatic fallback to `eleven_multilingual_v2` when the
+  account / voice can't use v3 (`ELEVENLABS_MODEL_ID` overrides). Settings: stability 0.30, similarity_boost 0.75,
+  style 0.45, use_speaker_boost. **Studio-mic finish** on every clip (`scripts/voice_align.py`, needs a full ffmpeg —
+  Remotion's bundled one has no audio filters): level-matched to −20 dB speech, 80 Hz high-pass, +2 dB warmth at 180 Hz,
+  light 2:1 compression (≈3–4 dB less loud-vs-soft spread), −1 dBFS limiter. Only leading / trailing dead air longer than
+  150 ms is trimmed — breaths and "..." pauses inside a line stay. The log prints the exact voice + model.
+  Connector clips can still be imported: `python3 scripts/import-voice.py <id> <scene#> "<content_url>" elevenlabs:connector:<name>`.
+- **Spoken lines sound like a creator talking to camera** (linted as `natural_speech`): short sentences (≤ 16 words, one
+  breath each), contractions (you're, don't, isn't, that's), at least one natural "..." beat pause, "you / your". **Never
+  open with the term** — no "Social comparison theory: …", "Reciprocity: …", "Scarcity makes …", "Gaslighting means …".
+  Lead with the situation, then name it ("That's reciprocity.", "It's called…", "Psychologists call it…"). No colons /
+  semicolons, no "theory", "refers to", "is defined as".
 - **3 beats synced to the counter:** hook (`day_start` 1 → `day_end` ~22, ≤ 14 words) → contrast (~23 → 95, ≤ 34 words:
   the mechanism + what the winner does / the exact counter-move) → payoff (96 → 100, ≤ 8 words, says exactly the words of
   the 2-line on-screen punchline). Each beat has a short on-screen `caption`.

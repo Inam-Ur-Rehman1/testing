@@ -12,8 +12,10 @@ Read the relevant note before building anything new. These are study notes; buil
 ## Standing user rules (short)
 - "Learn / study / check" = study only; create only on a clear "create / make it / start". Act, then report.
 - No handle, no @-mention, no watermark, no Part 1 / Part 2. Every video ends with a 2-line payoff + 1.5 s "FOLLOW / FOR MORE" card.
-- Natural documentary narrator on every video: ElevenLabs George (JBFqnCBsd6RMkjVDRZzb), tuned for human cadence; no
-  silent edge-tts fallback (2026-12-02). Scripts are short conversational lines that talk to the viewer.
+- Narration must sound like a real person on a studio mic: ElevenLabs George (JBFqnCBsd6RMkjVDRZzb), eleven_v3 with
+  automatic fallback to eleven_multilingual_v2, stability .30 / similarity .75 / style .45, studio-mic finish (80 Hz HPF,
+  +2 dB @ 180 Hz, light comp). No silent edge-tts fallback (2026-12-02).
+- Scripts: creator-to-camera lines — contractions, "..." beat pauses, situation first then the term; never "Term: …".
 - Daily videos use the 4 viral archetypes × 11 metaphors (see CLAUDE.md).
 - Every script teaches one named psychology principle with an actionable takeaway and passes the compliance gate.
 - All text and characters stay inside the 9:16 safe window (y 190–1560, text x 140–940).

@@ -1,11 +1,55 @@
-"""Word timing for voiceover audio that comes without timestamps (e.g. ElevenLabs via the connector).
-Finds speech pauses in the audio and anchors them to the script's punctuation, then spreads the words in
-each phrase by character length. Also trims leading/trailing dead air."""
-import re, shutil, subprocess
+"""Shared voiceover audio helpers.
+- Word timing for audio that comes without timestamps (e.g. ElevenLabs via the connector): finds speech pauses and anchors
+  them to the script's punctuation, then spreads the words in each phrase by character length.
+- Studio-mic finish for every narration clip: a fixed pre-gain to a reference speech level, a gentle 80 Hz high-pass,
+  +2 dB of low-mid warmth at 180 Hz and light compression (≈3–4 dB less loud-vs-soft spread), then a −1 dBFS safety limiter.
+- Only leading / trailing dead air longer than 150 ms is cut; breaths and pauses inside a line are kept."""
+import re, shutil, subprocess, sys
 import numpy as np
 
 SR = 16000
+DEAD_AIR = 0.15
+SPEECH_REF_DB = -20.0  # speech RMS the compressor is tuned for (ElevenLabs clips arrive around −23…−26 dBFS)
+STUDIO = ("highpass=f=80,equalizer=f=180:t=q:w=1:g=2,"
+          "acompressor=threshold=-20dB:ratio=2:attack=12:release=150:knee=6:makeup=2dB,"
+          "alimiter=limit=0.89:level=disabled")
+STUDIO_VERSION = "studio-v1"  # part of the voiceover cache key: changing the chain re-processes the clips
+NEEDED_FILTERS = ("highpass", "equalizer", "acompressor", "alimiter", "afade", "volume")
+_checked = []
+
+
 def ffmpeg(): return ["ffmpeg"] if shutil.which("ffmpeg") else ["npx", "remotion", "ffmpeg"]
+
+
+def require_studio_filters():
+    """Remotion's bundled ffmpeg has no audio filters — the studio finish needs a full ffmpeg (apt-get install ffmpeg)."""
+    if _checked:
+        return
+    out = subprocess.run(ffmpeg() + ["-hide_banner", "-filters"], capture_output=True, text=True).stdout
+    names = {ln.split()[1] for ln in out.splitlines() if len(ln.split()) > 2}
+    missing = [f for f in NEEDED_FILTERS if f not in names]
+    if missing:
+        sys.exit(f"✗ VOICEOVER STOPPED: this ffmpeg has no {', '.join(missing)} filter(s) for the studio-mic finish. "
+                 "Install a full ffmpeg (sudo apt-get install -y ffmpeg).")
+    _checked.append(True)
+
+
+def studio_chain(gain_db):
+    return f"volume={gain_db:.2f}dB,{STUDIO},afade=t=in:d=0.01"
+
+
+def speech_gain(path, t0=None, t1=None):
+    """dB of gain that brings the speech part of the clip to SPEECH_REF_DB (clamped to ±12 dB)."""
+    a = decode(path)
+    if t0 is not None:
+        a = a[int(max(0.0, t0) * SR): int(t1 * SR) if t1 else None]
+    m, hop = speech_mask(a) if len(a) > SR // 10 else (None, None)
+    n = int(0.01 * SR)
+    if m is None or not m.any():
+        return 0.0
+    frames = a[: len(m) * n].reshape(len(m), n)[m]
+    rms_db = 20 * np.log10(np.sqrt((frames ** 2).mean()) + 1e-9)
+    return float(np.clip(SPEECH_REF_DB - rms_db, -12.0, 12.0))
 
 def decode(path):
     raw = subprocess.run(ffmpeg() + ["-loglevel", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
@@ -60,12 +104,15 @@ def analyze(path, text, min_pause=0.12):
         seg_start_t, seg_first = g1, k + 1
     return s0, s1, starts
 
-def trim_and_time(src, dst, text, pad_in=0.15, pad_out=0.15):
-    """Writes the trimmed mp3 to dst; returns (duration, word_starts relative to the trimmed audio).
+def trim_and_time(src, dst, text, pad_in=DEAD_AIR, pad_out=DEAD_AIR, studio=True):
+    """Writes the trimmed (and studio-finished) mp3 to dst; returns (duration, word_starts relative to the trimmed audio).
     Only leading / trailing dead air longer than 150 ms is cut — breaths and pauses inside the line are kept."""
     s0, s1, starts = analyze(src, text)
     total = len(decode(src)) / SR
     a = max(0.0, s0 - pad_in); b = min(total, s1 + pad_out)
-    subprocess.run(ffmpeg() + ["-loglevel", "error", "-y", "-i", src, "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-af", "afade=t=in:d=0.01",
+    if studio:
+        require_studio_filters()
+    af = studio_chain(speech_gain(src, s0, s1)) if studio else "afade=t=in:d=0.01"
+    subprocess.run(ffmpeg() + ["-loglevel", "error", "-y", "-i", src, "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-af", af,
                                "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "160k", dst], check=True)
     return round(b - a, 3), [round(max(0.0, t - a), 3) for t in starts]

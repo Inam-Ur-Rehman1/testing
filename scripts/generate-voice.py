@@ -1,16 +1,18 @@
 """Voiceover generator → public/voiceovers/<id>-s<n>.mp3 + public/voiceovers/manifest.json (exact durations + word timings).
 
-Narration is ElevenLabs only — a natural, human documentary narrator. A missing ELEVENLABS_API_KEY or any ElevenLabs
-error stops the run with a clear message: there is NO silent fallback to flat edge-tts voices.
+Narration is ElevenLabs only and should sound like a real person on a studio mic, not recognizable AI TTS. A missing
+ELEVENLABS_API_KEY or any ElevenLabs error stops the run with a clear message: NO silent fallback to flat edge-tts voices.
 
   ELEVENLABS_API_KEY        required for every line that has to be (re)voiced
   ELEVENLABS_VOICE_ID       default George JBFqnCBsd6RMkjVDRZzb — premade "Warm, Captivating Storyteller" (works on every
                             ElevenLabs plan; Voice Library narrators need a paid plan for API use)
-  ELEVENLABS_MODEL_ID       default eleven_multilingual_v2 (eleven_v3 accepted: its stability is snapped to a preset if
-                            the API asks for one)
+  ELEVENLABS_MODEL_ID       default eleven_v3; falls back to eleven_multilingual_v2 automatically when the account or
+                            voice can't use v3 (stability is snapped to a v3 preset only if the API demands it)
   ALLOW_EDGE_TTS_FALLBACK   "true" = allow the free edge-tts voice on purpose (local tests, emergencies) — loud warning
-Voice settings: stability 0.32, similarity_boost 0.78, style 0.42, use_speaker_boost — human breath and inflection.
-Only leading / trailing dead air longer than 150 ms is trimmed; every breath and pause inside a line is kept.
+Voice settings: stability 0.30, similarity_boost 0.75, style 0.45, use_speaker_boost — breath variation, inflection,
+emotional weight. Studio-mic finish on every clip (scripts/voice_align.py): level-matched, 80 Hz high-pass, +2 dB warmth at
+180 Hz, light 2:1 compression, −1 dBFS limiter. Only leading / trailing dead air longer than 150 ms is trimmed; every
+breath and "..." beat pause inside a line is kept.
 Per video "voice": "eleven" (all daily videos) · "ava" / "emma" / "christopher" / "andrew" (edge-tts, only with
 ALLOW_EDGE_TTS_FALLBACK=true) · "none". Unchanged lines are reused (cached by text + voice + model + settings).
 """
@@ -18,17 +20,20 @@ import argparse, asyncio, base64, hashlib, json, os, re, shutil, subprocess, sys
 
 from mutagen.mp3 import MP3
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from voice_align import DEAD_AIR, STUDIO_VERSION, require_studio_filters, speech_gain, studio_chain, trim_and_time  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public", "voiceovers"); MANIFEST = os.path.join(OUT, "manifest.json")
 API = "https://api.elevenlabs.io/v1"
 ELEVEN_DEFAULT = "JBFqnCBsd6RMkjVDRZzb"  # George — warm, captivating storyteller (premade, not one of the overused faceless-channel voices)
-ELEVEN_MODEL = "eleven_multilingual_v2"
-ELEVEN_SETTINGS = {"stability": 0.32, "similarity_boost": 0.78, "style": 0.42, "use_speaker_boost": True}
+ELEVEN_MODEL = "eleven_v3"
+FALLBACK_MODEL = "eleven_multilingual_v2"  # used automatically when the account / voice can't run eleven_v3
+ELEVEN_SETTINGS = {"stability": 0.30, "similarity_boost": 0.75, "style": 0.45, "use_speaker_boost": True}
 KNOWN_VOICES = {ELEVEN_DEFAULT: "George - Warm, Captivating Storyteller", "pqHfZKP75CvOlQylNhV4": "Bill - Wise, Mature, Balanced",
                 "nPczCjzI2devNBz1zQrb": "Brian", "pNInz6obpgDQGcFmaJgB": "Adam"}
 EDGE = {"ava": ("en-US-AvaNeural", "-10%", "-2Hz"), "emma": ("en-US-EmmaNeural", "-10%", "-2Hz"),
         "christopher": ("en-US-ChristopherNeural", "-4%", "-3Hz"), "andrew": ("en-US-AndrewNeural", "-8%", "-2Hz")}
-DEAD_AIR = 0.15  # keep up to 150 ms of natural lead-in / tail around each line; only silence beyond that is cut
 BREATH = 0.5; LEAD = {"unsent-note": 0.6}; TARGET = (11.0, 15.0)
 CTA_TAIL = 1.0  # extra seconds after the last line for the cliffhanger end card (must match src/timing.ts via manifest)
 VIRAL = ("day-1-to-100", "side-by-side-stack", "timeline-evolution", "dark-psych-breakdown")
@@ -39,6 +44,10 @@ GHA = bool(os.environ.get("GITHUB_ACTIONS"))
 
 class VoiceError(RuntimeError):
     pass
+
+
+class ModelUnavailable(VoiceError):
+    """The requested model can't be used with this account / voice — retry the whole video on FALLBACK_MODEL."""
 
 
 def edge_allowed():
@@ -117,13 +126,16 @@ def describe(voice_id, model, key):
     else:
         raise VoiceError(f"could not reach ElevenLabs (HTTP {code}: {msg})")
     code, d = _request("/models", key, timeout=30)
-    model_name = model
     if code == 200 and isinstance(d, list):
-        m = next((x for x in d if x.get("model_id") == model), None)
+        m = next((x for x in d if x.get("model_id") == model and x.get("can_do_text_to_speech", True)), None)
+        if m is None and model != FALLBACK_MODEL:
+            warn(f"{model} is not available to this ElevenLabs account — using {FALLBACK_MODEL}")
+            model = FALLBACK_MODEL
+            m = next((x for x in d if x.get("model_id") == model), None)
         if m is None:
             raise VoiceError(f"model {model} is not available to this ElevenLabs account")
-        model_name = m.get("name") or model
-    return name, model_name
+        return name, model, m.get("name") or model
+    return name, model, model
 
 
 def eleven_synth(text, voice_id, model, path, key):
@@ -148,6 +160,8 @@ def eleven_synth(text, voice_id, model, path, key):
             warn(f"{model} has no word timestamps ({msg}); timing the line from the audio instead")
             endpoint, timestamps = f"/text-to-speech/{voice_id}?output_format=mp3_44100_128", False
             continue
+        if model != FALLBACK_MODEL and code in (400, 402, 403, 404, 422) and re.search(r"model|v3|not (?:supported|available)|upgrade|plan", msg, re.I):
+            raise ModelUnavailable(f"{model} can't be used here (HTTP {code}: {msg})")
         raise VoiceError(f"ElevenLabs text-to-speech failed (HTTP {code}: {msg})")
     else:
         raise VoiceError("ElevenLabs text-to-speech kept failing after retries")
@@ -217,11 +231,13 @@ def cut_points(first_word, last_word, total, keep=DEAD_AIR):
 
 
 def trim(src, dst, t0, t1):
-    """Cuts the clip to [t0 - 150 ms, t1 + 150 ms]; returns the seconds removed from the start."""
+    """Cuts the clip to [t0 - 150 ms, t1 + 150 ms] and applies the studio-mic finish; returns the seconds removed."""
+    require_studio_filters()
     total = MP3(src).info.length
     a, b = cut_points(t0, t1, total)
     subprocess.run(ffmpeg() + ["-loglevel", "error", "-y", "-i", src, "-ss", f"{a:.3f}", "-to", f"{b:.3f}",
-                               "-af", "afade=t=in:d=0.01", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "160k", dst], check=True, cwd=ROOT)
+                               "-af", studio_chain(speech_gain(src, t0, t1)), "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "160k", dst],
+                   check=True, cwd=ROOT)
     return a
 
 
@@ -229,8 +245,8 @@ def trim(src, dst, t0, t1):
 async def voice_video(v, key_name, ctx, old):
     """Returns the manifest scenes for one video. key_name: 'eleven' or an edge voice key."""
     eleven = key_name == "eleven"
-    settings_tag = (f"eleven|{ctx['voice']}|{ctx['model']}|{json.dumps(ELEVEN_SETTINGS, sort_keys=True)}" if eleven
-                    else "edge|" + "|".join(EDGE.get(key_name, EDGE["ava"])))
+    settings_tag = (f"eleven|{ctx['voice']}|{ctx['model']}|{json.dumps(ELEVEN_SETTINGS, sort_keys=True)}|{STUDIO_VERSION}" if eleven
+                    else "edge|" + "|".join(EDGE.get(key_name, EDGE["ava"])) + f"|{STUDIO_VERSION}")
     scenes = []
     for n, s in enumerate(v["scenes"], 1):
         text = s["text"]; h = hashlib.sha1(f"{settings_tag}|{text}".encode()).hexdigest()[:12]
@@ -247,7 +263,12 @@ async def voice_video(v, key_name, ctx, old):
             if eleven:
                 if not ctx["key"]:
                     raise VoiceError(f"{v['id']} line {n} needs a new voiceover but ELEVENLABS_API_KEY is not set")
-                words, used = eleven_synth(text, ctx["voice"], ctx["model"], raw, ctx["key"])
+                try:
+                    words, used = eleven_synth(text, ctx["voice"], ctx["model"], raw, ctx["key"])
+                except ModelUnavailable as e:  # re-voice the whole video on the fallback model so it never mixes models
+                    warn(f"{e} — falling back to {FALLBACK_MODEL} for this run")
+                    ctx["model"] = FALLBACK_MODEL
+                    return await voice_video(v, key_name, ctx, old)
                 provider = f"elevenlabs:{ctx['voice']}:{ctx['model']}"
             else:
                 if not edge_allowed():
@@ -258,9 +279,7 @@ async def voice_video(v, key_name, ctx, old):
                 cut = trim(raw, path, words[0][1], words[-1][2])
                 dur = round(MP3(path).info.length, 3)
                 starts = align(text.split(), [(w, max(0.0, a - cut)) for w, a, _ in words], dur)
-            else:  # no timestamps (e.g. eleven_v3 without them): find speech in the audio, same 150 ms margins
-                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-                from voice_align import trim_and_time
+            else:  # no timestamps (e.g. eleven_v3 without them): find speech in the audio, same 150 ms margins + studio finish
                 dur, starts = trim_and_time(raw, path, text, pad_in=DEAD_AIR, pad_out=DEAD_AIR)
         scenes.append({"file": f"voiceovers/{fname}", "duration": dur, "words": starts, "hash": h, "text": text, "provider": provider,
                        **({"voice_name": ctx["voice_name"], "model": ctx["model"]} if eleven else {})})
@@ -280,7 +299,7 @@ async def main():
     wants_eleven = any((args.voice or v.get("voice", "ava")) == "eleven" for v in data["videos"])
     if wants_eleven and key:
         try:
-            ctx["voice_name"], model_name = describe(ctx["voice"], ctx["model"], key)
+            ctx["voice_name"], ctx["model"], model_name = describe(ctx["voice"], ctx["model"], key)
         except VoiceError as e:
             if not edge_allowed():
                 fail(str(e))
@@ -290,7 +309,7 @@ async def main():
             s = ELEVEN_SETTINGS
             notice(f"ElevenLabs narrator: {ctx['voice_name']} ({ctx['voice']}) · model: {ctx['model']} ({model_name}) · "
                    f"stability {s['stability']} · similarity {s['similarity_boost']} · style {s['style']} · speaker boost "
-                   f"{'on' if s['use_speaker_boost'] else 'off'}")
+                   f"{'on' if s['use_speaker_boost'] else 'off'} · studio-mic finish (80 Hz HPF, +2 dB @ 180 Hz, 2:1 comp)")
     elif wants_eleven:
         print(f"ELEVENLABS_API_KEY not set — reusing existing ElevenLabs clips only (narrator {ctx['voice_name']}, {ctx['model']})")
     sfx = {k: os.path.exists(os.path.join(ROOT, "public", "sfx", f"{k}.mp3")) for k in ("soft-pop", "air-whoosh", "whoosh", "deep-hit", "sub-drop", "chime", "day100-drop", "tap", "scribble", "tick")}

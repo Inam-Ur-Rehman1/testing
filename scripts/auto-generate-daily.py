@@ -116,6 +116,10 @@ YOU = re.compile(r"\byou(?:'re|'ll|'ve|'d|r|rs|rself)?\b", re.I)
 STIFF = _rx([r"theory", r"is defined as", r"refers to", r"according to", r"in other words", r"it is important to", r"individuals",
              r"one must", r"furthermore", r"moreover", r"thus", r"hence"])
 MAX_SENTENCE_WORDS = 16
+CONTRACTION = re.compile(r"\b\w+(?:n't|'re|'s|'ll|'ve|'d|'m)\b", re.I)
+BEAT = re.compile(r"\.\.\.|…")
+TERM_SENTENCE = re.compile(r"^(?:the\s+)?(?:[\w-]+\s+){0,3}(?:theory|effect|principle|bias|fallacy|technique)\s+"
+                           r"(?:says|states|means|shows|suggests|is|describes|explains)\b", re.I)
 
 # ── text fit (mirror of src/templates/viral/textfit.ts) ───────────────────────────────────────────────────────────────
 _M = json.loads(METRICS.read_text(encoding="utf-8"))
@@ -180,7 +184,8 @@ def words(s):
 
 def est_runtime(t):
     w = sum(words(b[0]) for b in t["beats"])
-    return w / 2.6 + 0.5 * 3 + 0.8 + 1.5  # speech + breaths + payoff hold + end card (calibrated on the starter batch)
+    beats = sum(len(BEAT.findall(b[0])) for b in t["beats"])
+    return w / 2.6 + 0.35 * beats + 0.5 * 3 + 0.8 + 1.5  # speech + "..." pauses + breaths + payoff hold + end card
 
 
 def all_text(t):
@@ -372,10 +377,12 @@ def rule_fit(t):
 
 
 def rule_speech(t):
-    """Natural documentary narration: short spoken sentences (one breath each), no textbook "Term: definition" lines,
-    talks directly to the viewer."""
+    """Creator-to-camera narration: short spoken sentences (one breath each), contractions, at least one "..." beat
+    pause, talks to the viewer — and never a textbook opening ("Social comparison theory: …", "Reciprocity: …",
+    "Scarcity makes …", "Gaslighting means …"): lead with the situation, then name it ("That's …", "It's called …")."""
     f = []
     lines = [b[0] for b in t["beats"]]
+    terms = {k for name, aliases in PRINCIPLES.items() for k in [name, *aliases]} | {t["principle"].lower()}
     for i, line in enumerate(lines, 1):
         if re.search(r"[:;]", line):
             f.append(f"beat {i}: no colons / semicolons in spoken lines — say it as two short sentences (“{line[:45]}…”)")
@@ -383,11 +390,19 @@ def rule_speech(t):
             n = words(sent)
             if n > MAX_SENTENCE_WORDS:
                 f.append(f"beat {i}: “{sent[:45]}…” is {n} words — keep spoken sentences ≤ {MAX_SENTENCE_WORDS} words")
+            low = re.sub(r"^the\s+", "", sent.strip().lower().replace("’", "'"))
+            if any(low.startswith(k) for k in terms if len(k) > 2) or TERM_SENTENCE.search(sent.strip()):
+                f.append(f"beat {i}: textbook opening “{sent[:40]}…” — start with the situation, then name it (“That's …”)")
         m = STIFF.search(line)
         if m:
             f.append(f"beat {i}: textbook phrasing “{m.group(0)}” — say it the way you'd explain it to a friend")
-    if not YOU.search(lines[0] + " " + lines[1]):
+    spoken = lines[0] + " " + lines[1]
+    if not YOU.search(spoken):
         f.append("talk to the viewer: use “you / your” in the hook or the contrast line")
+    if not CONTRACTION.search(spoken.replace("’", "'")):
+        f.append("sounds read, not spoken: use contractions (you're, don't, isn't, that's)")
+    if not BEAT.search(spoken):
+        f.append("add a natural “...” beat pause in the hook or the contrast line")
     return f
 
 
