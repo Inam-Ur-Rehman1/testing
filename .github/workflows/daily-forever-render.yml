@@ -2,7 +2,7 @@ name: Daily forever render
 
 # One standalone viral-archetype video per day: compliance-gated topic pick → licensed voice (paid ElevenLabs plan,
 # verified every run) → render → artifact with the MP4, a matching <video-id>.json (title / description / tags for the
-# owner's Apps Script uploader) and voice-licence.txt, picked up by the daily Google Drive delivery (17:41 UTC) → save
+# owner's Apps Script uploader) and voice-licence.txt, picked up within the hour by the "CoachFlow Drive delivery" Apps Script → save
 # the history. No YouTube upload from GitHub.
 # ONE video a day: a small check job runs first and stops the run (before any install, credit or render) when today's
 # video is already in history/used-topics.json — e.g. a manual run already made it. Tick "force" on a manual run to make
