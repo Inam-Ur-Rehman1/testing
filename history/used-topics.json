@@ -75,6 +75,21 @@
       "hook": "Watch out for anyone who demands an answer right now.",
       "punchline": "REAL RESPECT NEVER RUSHES YOUR MIND.",
       "punch_shape": "other"
+    },
+    {
+      "key": "progress-principle-stairs",
+      "archetype": "day-1-to-100",
+      "metaphor": "brick-staircase",
+      "spotlight_palette": "cool-cyan",
+      "intro": "push-in",
+      "principle": "progress principle",
+      "hook_style": "you-statement",
+      "hook": "Your best days rarely feel big... They feel like progress.",
+      "punchline": "SMALL WINS BUILD STAIRS.",
+      "punch_shape": "other",
+      "video_id": "progress-principle-stairs-20261202",
+      "date": "2026-12-02",
+      "source": "daily"
     }
   ]
 }
