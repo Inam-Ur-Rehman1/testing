@@ -77,11 +77,11 @@ class GateTests(unittest.TestCase):
     def test_rejects_clickbait_title_and_tag_stuffing(self):
         t = base()
         t["youtube_title"] = "YOU WON'T BELIEVE THIS!!!"
-        t["hashtags"] = ["#psychology", "#mindset", "#viral", "#fyp", "#trending", "#foryou"]
         f = " | ".join(failures(t)["honest_metadata"])
         self.assertIn("about this video", f)
         self.assertIn("ALL-CAPS", f)
-        self.assertIn("hashtags", f)
+        self.assertIn("exclamation", f)
+        self.assertNotIn("hashtags", base())  # hashtags are a fixed set (upload_meta), never per topic — no tag stuffing possible
 
     # 5 · safe-zone text fit
     def test_rejects_caption_that_needs_three_lines_and_mismatched_payoff(self):
@@ -125,19 +125,32 @@ class RetentionAndSeoTests(unittest.TestCase):
         self.assertIn("dry academic", " | ".join(failures(t)["topic_pillar"]))
         t = base()
         t["keyword"] = "study hacks"
-        t["hashtags"] = ["#studytips", "#psychology", "#mindset"]
-        f = " | ".join(failures(t)["topic_pillar"])
-        self.assertIn("search keywords", f)
-        self.assertIn("hashtag lists", f)
+        self.assertIn("search keywords", " | ".join(failures(t)["topic_pillar"]))
         for t in POOL:
             self.assertIn(t["principle"], gen.PILLAR[t["pillar"]]["principles"], t["key"])
 
-    def test_seo_title_needs_keyword_and_curiosity_hook(self):
+    def test_title_is_a_contrast_or_question_without_jargon(self):
         t = base()
         t["youtube_title"] = "The Planning Fallacy"
         f = " | ".join(failures(t)["honest_metadata"])
-        self.assertIn("curiosity hook", f)
+        self.assertIn("contrast", f)
+        self.assertIn("academic jargon", f)
         self.assertIn("dry label", f)
+        for bad in ("Self Discipline Problem? Why Now Beats Later", "Overplanning Explained: Why Plans Run Late",
+                    "Why Present Bias Beats Your Plans", "Overplanning Signs You Should Know"):
+            t = base()
+            t["youtube_title"] = bad
+            self.assertTrue(failures(t).get("honest_metadata"), bad)
+        for good in ("Overplanning vs Digging: Why Plans Always Run Late", "Why Overplanning Makes Every Plan Run Late"):
+            t = base()
+            t["youtube_title"] = good
+            self.assertEqual(failures(t), {}, good)
+        for t in POOL:  # the whole pool: contrast or Why / How question, no jargon / clinical framing
+            self.assertRegex(t["youtube_title"], gen.TITLE_SHAPE, t["key"])
+            self.assertIsNone(gen.TITLE_JARGON.search(t["youtube_title"]), t["key"])
+            self.assertIsNone(gen.TITLE_CLINICAL.search(t["youtube_title"]), t["key"])
+
+    def test_seo_title_needs_the_keyword(self):
         t = base()
         t["youtube_title"] = "Why Every Single Road Always Takes So Much Longer Than You Expect It To"
         self.assertGreater(len(t["youtube_title"]), 61)
