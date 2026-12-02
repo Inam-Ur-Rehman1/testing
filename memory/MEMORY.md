@@ -12,11 +12,14 @@ Read the relevant note before building anything new. These are study notes; buil
 ## Standing user rules (short)
 - "Learn / study / check" = study only; create only on a clear "create / make it / start". Act, then report.
 - No handle, no @-mention, no watermark, no Part 1 / Part 2. Every video ends with a 2-line payoff + 1.5 s "FOLLOW / FOR MORE" card.
-- Deep male voiceover on every video. Daily videos use the 4 viral archetypes × 11 metaphors (see CLAUDE.md).
+- Natural documentary narrator on every video: ElevenLabs George (JBFqnCBsd6RMkjVDRZzb), tuned for human cadence; no
+  silent edge-tts fallback (2026-12-02). Scripts are short conversational lines that talk to the viewer.
+- Daily videos use the 4 viral archetypes × 11 metaphors (see CLAUDE.md).
 - Every script teaches one named psychology principle with an actionable takeaway and passes the compliance gate.
 - All text and characters stay inside the 9:16 safe window (y 190–1560, text x 140–940).
 - Never use Google Flow. Don't copy another creator's exact concepts or text — use the format with original ideas.
-- ElevenLabs credits are OK to use where needed (free tier, 10,000/month; no commercial license on free tier). Voice: Brian.
+- ElevenLabs credits are OK to use where needed (free tier, 10,000/month ≈ 30 daily videos; no commercial license on the
+  free tier; Voice Library voices need a paid plan for API use).
 - The GitHub repo must be private before pushing.
 - Delivery = only the MP4 videos to Google Drive (`Video Studio/coachflow-studio`). No captions / titles files (2026-12-02).
 - YouTube upload is switched off **for now** (user, 2026-12-02). To bring it back, restore `scripts/upload-youtube.py`,

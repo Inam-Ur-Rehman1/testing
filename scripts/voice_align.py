@@ -60,10 +60,12 @@ def analyze(path, text, min_pause=0.12):
         seg_start_t, seg_first = g1, k + 1
     return s0, s1, starts
 
-def trim_and_time(src, dst, text, pad_in=0.04, pad_out=0.12):
-    """Writes the trimmed mp3 to dst; returns (duration, word_starts relative to the trimmed audio)."""
+def trim_and_time(src, dst, text, pad_in=0.15, pad_out=0.15):
+    """Writes the trimmed mp3 to dst; returns (duration, word_starts relative to the trimmed audio).
+    Only leading / trailing dead air longer than 150 ms is cut — breaths and pauses inside the line are kept."""
     s0, s1, starts = analyze(src, text)
-    a = max(0.0, s0 - pad_in); b = s1 + pad_out
-    subprocess.run(ffmpeg() + ["-loglevel", "error", "-y", "-i", src, "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-af", "afade=t=in:d=0.015",
+    total = len(decode(src)) / SR
+    a = max(0.0, s0 - pad_in); b = min(total, s1 + pad_out)
+    subprocess.run(ffmpeg() + ["-loglevel", "error", "-y", "-i", src, "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-af", "afade=t=in:d=0.01",
                                "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "160k", dst], check=True)
     return round(b - a, 3), [round(max(0.0, t - a), 3) for t in starts]

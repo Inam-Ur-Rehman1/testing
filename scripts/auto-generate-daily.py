@@ -15,6 +15,7 @@ Compliance gate — every candidate is validated BEFORE scripts.json is written;
 next one is tried. If nothing passes, the run exits 1 and nothing is rendered or uploaded:
   1 inauthentic / repetitious content   2 original educational value   3 advertiser-friendly & safety
   4 honest metadata                     5 safe-zone text fit (captions ≤ 2 lines in the 800 px column) + runtime
+  6 natural speech (short conversational sentences that talk to the viewer — no "Term: definition" lines)
 
 Usage:
   python3 scripts/auto-generate-daily.py                 pick, validate and write today's video
@@ -110,6 +111,11 @@ EXPLAINS = _rx([r"because", r"so", r"which", r"means", r"makes?", r"tends?", r"o
                 r"suggests", r"feels?", r"until", r"each", r"every"])
 OLD_TEMPLATE = re.compile(r"^\s*same \w+\.\s+(?:one hundred|100) days", re.I)
 NEGATION_FLIP = re.compile(r"\b(?:DON'T|DOESN'T|ISN'T|AREN'T|NEVER|CAN'T)\b.*\b(?:DO|DOES|IS|ARE|CAN)\.\s*$")
+# natural narration: a person talking to the viewer, not a textbook definition
+YOU = re.compile(r"\byou(?:'re|'ll|'ve|'d|r|rs|rself)?\b", re.I)
+STIFF = _rx([r"theory", r"is defined as", r"refers to", r"according to", r"in other words", r"it is important to", r"individuals",
+             r"one must", r"furthermore", r"moreover", r"thus", r"hence"])
+MAX_SENTENCE_WORDS = 16
 
 # ── text fit (mirror of src/templates/viral/textfit.ts) ───────────────────────────────────────────────────────────────
 _M = json.loads(METRICS.read_text(encoding="utf-8"))
@@ -365,8 +371,28 @@ def rule_fit(t):
     return f
 
 
+def rule_speech(t):
+    """Natural documentary narration: short spoken sentences (one breath each), no textbook "Term: definition" lines,
+    talks directly to the viewer."""
+    f = []
+    lines = [b[0] for b in t["beats"]]
+    for i, line in enumerate(lines, 1):
+        if re.search(r"[:;]", line):
+            f.append(f"beat {i}: no colons / semicolons in spoken lines — say it as two short sentences (“{line[:45]}…”)")
+        for sent in re.split(r"(?<=[.!?…])\s+", line.strip()):
+            n = words(sent)
+            if n > MAX_SENTENCE_WORDS:
+                f.append(f"beat {i}: “{sent[:45]}…” is {n} words — keep spoken sentences ≤ {MAX_SENTENCE_WORDS} words")
+        m = STIFF.search(line)
+        if m:
+            f.append(f"beat {i}: textbook phrasing “{m.group(0)}” — say it the way you'd explain it to a friend")
+    if not YOU.search(lines[0] + " " + lines[1]):
+        f.append("talk to the viewer: use “you / your” in the hook or the contrast line")
+    return f
+
+
 RULES = [("inauthentic_content", None), ("educational_value", rule_educational), ("advertiser_friendly", rule_safety),
-         ("honest_metadata", rule_metadata), ("safe_zone_text_fit", rule_fit)]
+         ("honest_metadata", rule_metadata), ("safe_zone_text_fit", rule_fit), ("natural_speech", rule_speech)]
 
 
 def validate(t, hist, plan=None, pool=None):

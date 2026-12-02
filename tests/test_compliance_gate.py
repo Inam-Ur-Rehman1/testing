@@ -93,5 +93,24 @@ class GateTests(unittest.TestCase):
         self.assertIn("exactly the words", f)
 
 
+class SpeechTests(unittest.TestCase):
+    # 6 · natural documentary narration
+    def test_rejects_textbook_colon_definition(self):
+        t = base("social-comparison-scale")
+        t["beats"][1][0] = "Social comparison theory: we judge ourselves against others, and upward scrolling often leaves us feeling behind."
+        f = " | ".join(failures(t)["natural_speech"])
+        self.assertIn("colons", f)
+        self.assertIn("theory", f)
+
+    def test_rejects_breathless_sentences_and_no_viewer(self):
+        t = base()
+        t["beats"][0][0] = "Most people underestimate how long things take."
+        t["beats"][1][0] = ("People picture the best case for every project and every plan they ever make, so the plan keeps failing "
+                            "and the map keeps changing over and over again.")
+        f = " | ".join(failures(t)["natural_speech"])
+        self.assertIn("words", f)
+        self.assertIn("talk to the viewer", f)
+
+
 if __name__ == "__main__":
     unittest.main()

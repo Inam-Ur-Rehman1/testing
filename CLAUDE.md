@@ -50,10 +50,18 @@ Every video uses exactly one archetype (`template`) and one of its metaphors (`m
 - **Teaches one named psychological principle, bias or dynamic** (from `PRINCIPLES` in the generator) with an accurate
   one-sentence mechanism and a concrete, actionable `insight`. Fresh hook structure each day (`hook_style`: question,
   named-effect, myth-bust, you-statement, scenario, contrast, observation, warning, instruction). No generic filler.
-- **Deep male voiceover on every video** (`"voice": "eleven"`): ElevenLabs (default Adam `pNInz6obpgDQGcFmaJgB`, or the
-  `ELEVENLABS_VOICE_ID` secret) when `ELEVENLABS_API_KEY` is set; free edge-tts `en-US-ChristopherNeural` otherwise.
-  Inside a Claude session the ElevenLabs connector can voice lines instead (Brian `nPczCjzI2devNBz1zQrb`):
-  `python3 scripts/import-voice.py <id> <scene#> "<content_url>" elevenlabs:connector:brian`.
+- **Natural documentary narrator on every video** (`"voice": "eleven"`, `scripts/generate-voice.py`): ElevenLabs only.
+  A missing `ELEVENLABS_API_KEY` or any ElevenLabs error **stops the run** — no silent edge-tts fallback (set the repo
+  variable `ALLOW_EDGE_TTS_FALLBACK=true` only on purpose). Default narrator **George** `JBFqnCBsd6RMkjVDRZzb` (premade
+  "Warm, Captivating Storyteller", works on every plan; override with `ELEVENLABS_VOICE_ID` — Voice Library narrators such
+  as "Christian - Warm Documentary Narrator" `KMLpM4tgKxYUlv81Ue0p` need a paid plan for API use). Model
+  `eleven_multilingual_v2` (`ELEVENLABS_MODEL_ID=eleven_v3` optional). Settings: stability 0.32, similarity_boost 0.78,
+  style 0.42, use_speaker_boost. Only leading / trailing dead air longer than 150 ms is trimmed — breaths and pauses inside
+  a line stay. The log prints the exact voice name + model. Connector clips (Brian etc.) can still be imported with
+  `python3 scripts/import-voice.py <id> <scene#> "<content_url>" elevenlabs:connector:<name>`.
+- **Spoken lines sound like a person talking to the viewer** (linted as `natural_speech`): short sentences (≤ 16 words,
+  one breath each), contractions, "you / your", the principle named naturally ("It's called…", "Psychologists call it…",
+  "That's…") — never a textbook "Term: definition" line, no colons / semicolons, no "theory", "refers to", "is defined as".
 - **3 beats synced to the counter:** hook (`day_start` 1 → `day_end` ~22, ≤ 14 words) → contrast (~23 → 95, ≤ 34 words:
   the mechanism + what the winner does / the exact counter-move) → payoff (96 → 100, ≤ 8 words, says exactly the words of
   the 2-line on-screen punchline). Each beat has a short on-screen `caption`.
@@ -88,13 +96,14 @@ or rendered (it keeps the videos safe to monetize if the user posts them by hand
    quotes ("never give up", "trust the process", "level up") and no shock bait ("you won't believe", "insane", "100 %").
 3. **Advertiser-friendly & safety:** no profanity, self-harm, violence / death / abuse wording, harassment or insults,
    medical / therapy claims or diagnoses, sexual or drug references, or financial / get-rich-quick promises.
-4. **Honest metadata:** `youtube_title` names the principle the video teaches, ≤ 92 characters (+ " #Shorts"), no
+4. **Natural speech:** see "Spoken lines" above — the gate rejects stiff, breathless or impersonal narration.
+5. **Honest metadata:** `youtube_title` names the principle the video teaches, ≤ 92 characters (+ " #Shorts"), no
    ALL-CAPS words, exclamation marks, emoji or clickbait; description = one honest sentence + "Principle / Try this";
    **3–5 relevant hashtags** including `#shorts`, from the allowed list (no tag stuffing, no hashtags in the sentence).
-5. **No automatic upload anywhere** except the MP4 to Google Drive (the YouTube uploader was removed on the user's
+6. **No automatic upload anywhere** except the MP4 to Google Drive (the YouTube uploader was removed on the user's
    request). If the user posts to YouTube by hand: "Made for kids" = No; "Altered or synthetic content" = No for these
    clearly non-realistic 2D stickman videos (Yes only if realistic AI-generated people, places or events are used).
-6. **Voice licence:** the free ElevenLabs tier has no commercial licence (attribution required) and edge-tts is an
+7. **Voice licence:** the free ElevenLabs tier has no commercial licence (attribution required) and edge-tts is an
    unofficial use of Microsoft's read-aloud service — use a paid ElevenLabs plan before monetized posting.
 
 ## Topic pool & schemas
@@ -144,7 +153,8 @@ The generator turns a topic into a `scripts.json` video (adds `id`, `template`, 
 - Caption fit: `src/templates/viral/textfit.ts` and the generator share `inter-metrics.json`
   (`python3 scripts/font-metrics.py` regenerates it after a font change).
 - Any video in any JSON renders through the `preview` composition (duration follows the props).
-- Keys live only in GitHub Secrets (`ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `OPENAI_API_KEY`). Never
+- Keys live only in GitHub Secrets (`ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `OPENAI_API_KEY`); non-secret repo
+  variables: `ELEVENLABS_VOICE_ID`, `ELEVENLABS_MODEL_ID`, `ALLOW_EDGE_TTS_FALLBACK`. Never
   write, print or log keys; `.gitignore` blocks `.env`, `client_secret*.json`, `token*.json`, `*.key`.
 - Fonts bundled in `public/fonts` (Inter 400/500/700/800, Cormorant Garamond). All SFX / music are synthesized by
   `scripts/generate-audio-assets.py`.

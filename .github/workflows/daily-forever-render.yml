@@ -53,10 +53,12 @@ jobs:
       - name: Pick today's topic + compliance gate (stops the run if no script passes)
         run: python scripts/auto-generate-daily.py
 
-      - name: Deep male voiceover (ElevenLabs if the secret exists, else free Christopher)
+      - name: Documentary narrator voiceover (ElevenLabs required; stops if the key is missing)
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID || vars.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
+          ALLOW_EDGE_TTS_FALLBACK: ${{ vars.ALLOW_EDGE_TTS_FALLBACK || 'false' }}
         run: python scripts/generate-voice.py
 
       - name: Download Remotion's headless browser
