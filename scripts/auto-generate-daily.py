@@ -1,0 +1,590 @@
+#!/usr/bin/env python3
+"""Daily video generator: anti-repetition scheduler + YouTube monetization & AI compliance gate.
+
+Writes ONE standalone viral-archetype video into scripts.json, logs it in history/used-topics.json and writes
+output/compliance.json (read by upload-youtube.py and shown on the GitHub Actions run page).
+
+Scheduling (hard rules are never relaxed):
+  hard  archetype ≠ the previous video's archetype            (least-recently-used archetype first)
+  hard  metaphor not used in the last 7 videos                 (least-recently-used metaphor first)
+  hard  topic / hook / payoff never repeated from history
+  soft  palette not in the last 2 videos · opening camera move ≠ previous (always satisfiable by rotation)
+  soft  hook style ≠ previous · hook opening (first 3 words) not in the last 10 · principle not in the last 14
+Compliance gate — every candidate is validated BEFORE scripts.json is written; a failing candidate is skipped and the
+next one is tried. If nothing passes, the run exits 1 and nothing is rendered or uploaded:
+  1 inauthentic / repetitious content   2 original educational value   3 advertiser-friendly & safety
+  4 honest metadata                     5 safe-zone text fit (captions ≤ 2 lines in the 800 px column) + runtime
+
+Usage:
+  python3 scripts/auto-generate-daily.py                 pick, validate and write today's video
+  python3 scripts/auto-generate-daily.py --dry-run       show the pick + compliance report, write nothing
+  python3 scripts/auto-generate-daily.py --check         lint every topic in the pool (exit 1 on problems)
+  python3 scripts/auto-generate-daily.py --simulate 30   schedule 30 days ahead on a copy of the history
+  options: --date YYYY-MM-DD  --archetype NAME  --metaphor NAME
+"""
+import argparse
+import datetime as dt
+import json
+import math
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CFG = ROOT / "config" / "viral-topics.json"
+HIST = ROOT / "history" / "used-topics.json"
+REPORT = ROOT / "output" / "compliance.json"
+METRICS = ROOT / "src" / "templates" / "viral" / "inter-metrics.json"
+
+# ── library (keep in sync with src/types.ts) ──────────────────────────────────────────────────────────────────────────
+ARCHETYPES = ["day-1-to-100", "side-by-side-stack", "timeline-evolution", "dark-psych-breakdown"]
+METAPHORS = {
+    "day-1-to-100": ["stone-wheel", "brick-staircase", "mountain-tunnel", "bridge-gap", "maze-breakthrough"],
+    "side-by-side-stack": ["block-stack", "balance-scale"],
+    "timeline-evolution": ["rolling-timeline", "seed-growth"],
+    "dark-psych-breakdown": ["tension-line", "puppet-strings"],
+}
+PALETTES = ["warm-amber", "cool-cyan", "crimson", "emerald", "silver-blue"]
+INTROS = ["push-in", "pull-back", "rise", "drift-left", "drift-right"]
+HOOK_STYLES = ["question", "named-effect", "myth-bust", "you-statement", "scenario", "contrast", "observation", "warning", "instruction"]
+SPLIT = {"day-1-to-100", "dark-psych-breakdown"}
+LABELS = {"day-1-to-100": ["top_label", "bottom_label"], "dark-psych-breakdown": ["top_label", "bottom_label"],
+          "side-by-side-stack": ["left_label", "right_label"], "timeline-evolution": []}
+DAYS = [(1, 22), (23, 95), (96, 100)]
+METAPHOR_WINDOW, PALETTE_WINDOW, HOOK_OPENING_WINDOW, PRINCIPLE_WINDOW = 7, 2, 10, 14
+
+# Named principles the channel teaches: name → words that must appear in the voiceover or title to show it is explained
+PRINCIPLES = {
+    "analysis paralysis": ["analysis paralysis"], "behavioral activation": ["behavioral activation"],
+    "progress principle": ["progress principle"], "implementation intentions": ["implementation intentions", "if-then"],
+    "planning fallacy": ["planning fallacy"], "zeigarnik effect": ["zeigarnik"], "loss aversion": ["loss aversion"],
+    "goal gradient effect": ["goal gradient"], "choice overload": ["choice overload"], "learned helplessness": ["learned helplessness"],
+    "all-or-nothing thinking": ["all-or-nothing"], "self-perception theory": ["self-perception"], "spotlight effect": ["spotlight effect"],
+    "fresh start effect": ["fresh start effect"], "present bias": ["present bias"], "social comparison": ["social comparison"],
+    "temptation bundling": ["temptation bundling"], "status quo bias": ["status quo bias"], "power law of practice": ["power law of practice"],
+    "growth mindset": ["growth mindset"], "mere-exposure effect": ["mere-exposure"], "endowed progress effect": ["endowed progress"],
+    "habit automaticity": ["automatic"], "spacing effect": ["spacing effect"], "self-efficacy": ["self-efficacy"],
+    "deliberate practice": ["deliberate practice"], "gaslighting": ["gaslighting"], "foot-in-the-door technique": ["foot-in-the-door"],
+    "scarcity principle": ["scarcity"], "darvo": ["darvo"], "intermittent reinforcement": ["intermittent reinforcement"],
+    "reciprocity principle": ["reciprocity"], "fog (fear, obligation, guilt)": ["fog", "fear, obligation"],
+    "love bombing": ["love bombing"], "moving the goalposts": ["moving the goalposts"],
+}
+
+# ── rule vocabularies ─────────────────────────────────────────────────────────────────────────────────────────────────
+def _rx(words):
+    return re.compile(r"\b(" + "|".join(words) + r")\b", re.I)
+
+FILLER = _rx([r"believe in yourself", r"never give up", r"just do it", r"stay positive", r"good vibes", r"trust the process",
+              r"everything happens for a reason", r"hustle", r"grind", r"no excuses", r"rise and grind", r"you got this", r"level up",
+              r"game[- ]changer", r"life[- ]changing", r"unlock your (?:full )?potential", r"manifest\w*", r"the universe", r"high[- ]value",
+              r"alpha", r"sigma", r"mindset is everything", r"dream big", r"be unstoppable", r"winners never quit"])
+SHOCK_BAIT = _rx([r"you won'?t believe", r"shocking", r"insane", r"crazy", r"gone wrong", r"nobody talks about", r"they don'?t want you to know",
+                  r"secret trick", r"blow your mind", r"mind[- ]blowing", r"100 ?%", r"guaranteed", r"instantly", r"overnight", r"exposed",
+                  r"must watch", r"watch till the end", r"wait for it(?:\.\.\.|…)"])
+UNSAFE = {
+    "profanity": _rx([r"f+u+c+k\w*", r"sh[i1]t\w*", r"b[i1]tch\w*", r"bastard\w*", r"assholes?", r"damn\w*", r"crap\w*", r"dicks?", r"piss\w*",
+                      r"sluts?", r"whores?", r"wtf", r"stfu", r"hell no"]),
+    "self-harm": _rx([r"suicid\w*", r"self[- ]harm\w*", r"kill (?:your|my)self", r"kms", r"cutting (?:your|my)self", r"overdos\w*",
+                      r"end it all", r"want(?:s|ed)? to die"]),
+    "violence": _rx([r"kill\w*", r"murder\w*", r"blood\w*", r"guns?", r"shoot\w*", r"stab\w*", r"weapons?", r"beat (?:you|him|her|them) up",
+                     r"assault\w*", r"die", r"dies", r"dying", r"dead", r"death", r"abus\w*", r"victims?", r"trauma\w*", r"violen\w*"]),
+    "harassment": _rx([r"idiots?", r"stupid", r"losers?", r"morons?", r"dumb", r"ugly", r"pathetic", r"worthless", r"hate you",
+                       r"(?:women|men|girls|guys) are"]),
+    "medical-claim": _rx([r"cur(?:e|es|ed|ing)", r"heal(?:s|ed|ing)?", r"treat(?:s|ed|ing)? (?:anxiety|depression|adhd|ptsd|trauma)", r"diagnos\w*",
+                          r"disorders?", r"clinical(?:ly)?", r"medicat\w*", r"depression", r"adhd", r"ptsd", r"bipolar", r"ocd", r"narcissis\w*",
+                          r"psychopath\w*", r"sociopath\w*", r"therap(?:y|ist|ists)", r"mental illness"]),
+    "financial-promise": _rx([r"get rich", r"rich quick", r"millionaire", r"passive income", r"make money", r"earn \$?\d", r"\$\d", r"\d+k ?(?:a|per|/) ?month",
+                              r"guaranteed income", r"financial freedom", r"quit your job", r"crypto\w*", r"forex", r"double your (?:money|income)"]),
+    "adult/drugs": _rx([r"sex\w*", r"nude\w*", r"porn\w*", r"onlyfans", r"drunk", r"weed", r"cocaine", r"drugs?"]),
+}
+ALLOWED_TAGS = {"#psychology", "#mindset", "#selfimprovement", "#motivation", "#discipline", "#habits", "#productivity", "#overthinking",
+                "#procrastination", "#learning", "#studytips", "#goals", "#confidence", "#resilience", "#perfectionism", "#identity", "#change",
+                "#decisionmaking", "#growthmindset", "#boundaries", "#persuasion", "#relationships", "#communication", "#redflags",
+                "#marketing", "#negotiation", "#gaslighting", "#lossaversion", "#planningfallacy", "#stickman", "#darkpsychology", "#shorts"}
+ACTION_START = _rx([r"pick", r"write", r"set", r"add", r"limit", r"keep", r"make", r"save", r"change", r"track", r"spend", r"review", r"practice",
+                    r"begin", r"start", r"end", r"define", r"choose", r"break", r"do", r"post", r"share", r"look", r"ask", r"when", r"before",
+                    r"pause", r"name", r"agree", r"schedule", r"shrink", r"separate", r"notice", r"thank", r"wait", r"plan", r"commit"])
+EXPLAINS = _rx([r"because", r"so", r"which", r"means", r"makes?", r"tends?", r"often", r"can", r"most people", r"research", r"study", r"studies",
+                r"suggests", r"feels?", r"until", r"each", r"every"])
+OLD_TEMPLATE = re.compile(r"^\s*same \w+\.\s+(?:one hundred|100) days", re.I)
+NEGATION_FLIP = re.compile(r"\b(?:DON'T|DOESN'T|ISN'T|AREN'T|NEVER|CAN'T)\b.*\b(?:DO|DOES|IS|ARE|CAN)\.\s*$")
+
+# ── text fit (mirror of src/templates/viral/textfit.ts) ───────────────────────────────────────────────────────────────
+_M = json.loads(METRICS.read_text(encoding="utf-8"))
+_W, _FB = _M["widths"], _M["fallback"]
+TEXT_W, TRACK = 800, 1
+_ENDS = re.compile(r"[.,!?;:—–]$")
+
+
+def text_width(s, size, tracking=TRACK):
+    return sum(_W.get(c, _FB) for c in s) * size + tracking * max(0, len(s) - 1)
+
+
+def two_lines(text, size, maxw=TEXT_W - 16):
+    t = text.strip()
+    if text_width(t, size) <= maxw:
+        return [t]
+    words, best, best_score = t.split(), None, math.inf
+    for i in range(1, len(words)):
+        a, b = " ".join(words[:i]), " ".join(words[i:])
+        wa, wb = text_width(a, size), text_width(b, size)
+        if wa > maxw or wb > maxw:
+            continue
+        score = abs(wa - wb) + (0 if _ENDS.search(words[i - 1]) else 0.35 * maxw)
+        if score < best_score:
+            best, best_score = [a, b], score
+    return best
+
+
+def fit_lines(lines, size):
+    s = size
+    while s > 12 and max(text_width(l, s) for l in lines) > TEXT_W - 24:
+        s -= 1
+    return s
+
+
+def fit_label(text, size, tracking_em, maxw):
+    s, t = size, tracking_em
+    while text_width(text, s, s * t) > maxw and t > 0.12:
+        t = max(0.12, t - 0.02)
+    while text_width(text, s, s * t) > maxw and s > 12:
+        s -= 1
+    return s
+
+
+# ── helpers ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+def norm(s):
+    return re.sub(r"[^a-z0-9' ]+", " ", (s or "").lower().replace("’", "'")).split()
+
+
+def opening(s, n=3):
+    return " ".join(norm(s)[:n])
+
+
+def jaccard(a, b):
+    A, B = set(norm(a)), set(norm(b))
+    return len(A & B) / max(1, len(A | B))
+
+
+def words(s):
+    return len(norm(s))
+
+
+def est_runtime(t):
+    w = sum(words(b[0]) for b in t["beats"])
+    return w / 2.6 + 0.5 * 3 + 0.8 + 1.5  # speech + breaths + payoff hold + end card (calibrated on the starter batch)
+
+
+def all_text(t):
+    parts = [t.get("title", ""), t.get("caption", ""), t.get("youtube_title", ""), t.get("insight", ""), " ".join(t.get("punchline", [])),
+             " ".join(t.get("rows", []) or []), " ".join(t.get("hashtags", []))]
+    parts += [t.get(k, "") for k in ("top_label", "bottom_label", "left_label", "right_label")]
+    for b in t.get("beats", []):
+        parts += list(b)
+    return "\n".join(p for p in parts if p)
+
+
+def description(t):
+    return f"{t['caption']}\n\nPrinciple: {t['principle_display']}\nTry this: {t['insight']}"
+
+
+# ── compliance rules (each returns a list of human-readable failures) ─────────────────────────────────────────────────
+def rule_structure(t):
+    f = []
+    for k in ("key", "archetype", "metaphor", "principle", "hook_style", "insight", "title", "beats", "punchline", "caption", "hashtags", "youtube_title"):
+        if not t.get(k):
+            f.append(f"missing field '{k}'")
+    if f:
+        return f
+    if t["archetype"] not in ARCHETYPES:
+        f.append(f"unknown archetype {t['archetype']}")
+    elif t["metaphor"] not in METAPHORS[t["archetype"]]:
+        f.append(f"metaphor {t['metaphor']} is not one of {METAPHORS[t['archetype']]}")
+    for k in LABELS.get(t["archetype"], []):
+        if not t.get(k):
+            f.append(f"missing {k}")
+    if t["archetype"] == "dark-psych-breakdown" and t["metaphor"] == "tension-line" and t.get("tactic") not in ("silence", "pressure", "loom"):
+        f.append("tension-line needs tactic silence / pressure / loom")
+    if t["hook_style"] not in HOOK_STYLES:
+        f.append(f"hook_style must be one of {HOOK_STYLES}")
+    if len(t["beats"]) != 3 or any(len(b) != 2 for b in t["beats"]):
+        f.append("exactly 3 beats of [voice line, on-screen caption]")
+    if len(t["punchline"]) != 2:
+        f.append("punchline must be exactly 2 lines")
+    if "@" in all_text(t) or re.search(r"\bpart\s*[12]\b|\bep(?:isode)?\.?\s*\d", all_text(t), re.I):
+        f.append("no handles, @-mentions or Part / episode labels")
+    return f
+
+
+def rule_inauthentic(t, hist, plan=None, pool=None):
+    """Anti-repetitious / inauthentic content: never repeat a topic, hook or payoff; vary archetype, metaphor and structure."""
+    f = []
+    used = hist["used"]
+    hook, payoff = t["beats"][0][0], " ".join(t["punchline"])
+    if any(h.get("key") == t["key"] for h in used):
+        f.append(f"topic '{t['key']}' was already used")
+    for h in used:
+        if h.get("hook") and norm(h["hook"]) == norm(hook):
+            f.append(f"hook duplicates {h['video_id']}")
+        if h.get("punchline") and (norm(h["punchline"]) == norm(payoff) or jaccard(h["punchline"], payoff) >= 0.7):
+            f.append(f"payoff phrasing repeats {h['video_id']} (“{h['punchline']}”)")
+    recent_open = [opening(h.get("hook", "")) for h in used[-HOOK_OPENING_WINDOW:]]
+    if opening(hook) in recent_open:
+        f.append(f"hook opening “{opening(hook)}” was used in the last {HOOK_OPENING_WINDOW} videos")
+    if OLD_TEMPLATE.search(hook):
+        f.append("hook uses the retired 'Same X. One hundred days.' template")
+    if plan is not None:
+        prev = used[-1] if used else {}
+        if prev.get("archetype") == t["archetype"]:
+            f.append(f"archetype {t['archetype']} repeats the previous video")
+        recent_m = [h.get("metaphor") for h in used[-METAPHOR_WINDOW:]]
+        if t["metaphor"] in recent_m:
+            f.append(f"metaphor {t['metaphor']} was used in the last {METAPHOR_WINDOW} videos")
+        if prev.get("punch_shape") == "negation-flip" and NEGATION_FLIP.search(payoff.upper()):
+            f.append("payoff repeats yesterday's “X don't… Y do.” sentence shape")
+    if pool is not None:
+        for o in pool:
+            if o.get("key") == t.get("key"):
+                continue
+            if opening(o["beats"][0][0]) == opening(hook):
+                f.append(f"hook opening also used by pool topic {o['key']}")
+            if norm(" ".join(o["punchline"])) == norm(payoff):
+                f.append(f"payoff identical to pool topic {o['key']}")
+    return f
+
+
+def rule_educational(t):
+    """Original educational value: a named, real principle, explained in the voiceover, with a concrete takeaway."""
+    f = []
+    p = t["principle"].lower()
+    if p not in PRINCIPLES:
+        f.append(f"principle “{t['principle']}” is not in the curated list (add it to PRINCIPLES with care)")
+    vo = " ".join(b[0] for b in t["beats"])
+    if p in PRINCIPLES and not any(k in (vo + " " + t["title"]).lower() for k in PRINCIPLES[p]):
+        f.append(f"the voiceover / title never names or explains {t['principle']}")
+    contrast = t["beats"][1][0]
+    if words(contrast) < 16:
+        f.append("contrast beat is too thin to explain the mechanism (< 16 words)")
+    if not EXPLAINS.search(contrast):
+        f.append("contrast beat states no mechanism (because / so / tends / research …)")
+    if words(t["insight"]) < 8 or not ACTION_START.search(t["insight"].split()[0]):
+        f.append("insight must be a concrete action (≥ 8 words, starts with a verb like Pick / Write / Set)")
+    for field, txt in (("voiceover", vo), ("captions", " ".join(b[1] for b in t["beats"])), ("punchline", " ".join(t["punchline"]))):
+        if FILLER.search(txt):
+            f.append(f"vague filler in {field}: “{FILLER.search(txt).group(0)}”")
+        if SHOCK_BAIT.search(txt):
+            f.append(f"empty shock bait in {field}: “{SHOCK_BAIT.search(txt).group(0)}”")
+    starts = {norm(b[0])[0] for b in t["beats"] if norm(b[0])}
+    if len(starts) == 1:
+        f.append("all three beats start with the same word (template feel)")
+    if norm(t["beats"][0][0]) == norm(t["title"]):
+        f.append("hook only repeats the title")
+    return f
+
+
+def rule_safety(t):
+    """Advertiser-friendly & safety filter across every text field."""
+    f = []
+    txt = all_text(t)
+    for cat, rx in UNSAFE.items():
+        m = rx.search(txt)
+        if m:
+            f.append(f"{cat}: “{m.group(0)}”")
+    return f
+
+
+def rule_metadata(t):
+    """Honest metadata: accurate, non-clickbait title; 3–5 relevant hashtags; no tag stuffing."""
+    f = []
+    title = t["youtube_title"]
+    if len(title) + len(" #Shorts") > 100:
+        f.append("youtube_title too long (≤ 92 chars before ' #Shorts')")
+    p = t["principle"].lower()
+    keys = PRINCIPLES.get(p, [p]) + [p]
+    if not any(k in title.lower() for k in keys):
+        f.append("youtube_title must name the principle the video actually teaches")
+    caps = [w for w in re.findall(r"[A-Za-z']+", title) if len(w) > 4 and w.isupper() and w.lower() not in " ".join(keys)]  # acronyms that ARE the principle (DARVO) are fine
+    if caps:
+        f.append(f"ALL-CAPS clickbait words in the title: {caps}")
+    if re.search(r"[!?]{2,}|!", title):
+        f.append("no exclamation marks / stacked punctuation in the title")
+    if SHOCK_BAIT.search(title) or SHOCK_BAIT.search(t["caption"]):
+        f.append("clickbait phrase in title / description")
+    if len(re.findall(r"[\U0001F300-\U0001FAFF]", title)) > 0:
+        f.append("no emoji in the title")
+    tags = list(dict.fromkeys(t["hashtags"] + ["#shorts"]))
+    if not 3 <= len(tags) <= 5:
+        f.append(f"{len(tags)} hashtags incl. #shorts (must be 3–5)")
+    for h in tags:
+        if not re.fullmatch(r"#[a-z0-9]+", h):
+            f.append(f"hashtag {h} must be lowercase letters / digits")
+        elif h not in ALLOWED_TAGS and h != "#" + re.sub(r"[^a-z0-9]", "", p):
+            f.append(f"hashtag {h} is not in the relevant-tag list")
+    if "#" in t["caption"]:
+        f.append("hashtags belong in the hashtag list, not in the description sentence")
+    if len(t["caption"]) > 160 or re.search(r"link in bio|sub4sub|follow4follow|like and subscribe", t["caption"], re.I):
+        f.append("description must be one honest sentence (≤ 160 chars, no spam CTA)")
+    return f
+
+
+def rule_fit(t):
+    """Safe-zone text fit + runtime: captions ≤ 2 lines in the 800 px column, punchline / labels readable, 15–26 s."""
+    f = []
+    split = t["archetype"] in SPLIT
+    cap_size, pay_size, pay_min = (60, 72, 60) if split else (53, 66, 56)
+    for i, (_, cap) in enumerate(t["beats"][:2]):
+        if not two_lines(cap, cap_size):
+            f.append(f"caption {i + 1} “{cap}” needs > 2 lines at {cap_size}px in the 800 px safe column — shorten it")
+    s = fit_lines(t["punchline"], pay_size)
+    if s < pay_min:
+        f.append(f"punchline lines too long: shrink to {s}px (min {pay_min}px) — keep each line ≤ ~17 characters")
+    title_min = fit_label(t["title"], 42, 0.32, 740) if split else fit_label(t["title"], 54, 0.3, 800)
+    if title_min < (30 if split else 40):
+        f.append(f"title “{t['title']}” too long for the bar ({title_min}px)")
+    for k in LABELS.get(t["archetype"], []):
+        size, tr, w, mn = (38, 0.32, 740, 30) if split else (28, 0.24, 320, 22)
+        if fit_label(t[k], size, tr, w) < mn:
+            f.append(f"{k} “{t[k]}” too long ({fit_label(t[k], size, tr, w)}px)")
+    for r in t.get("rows") or []:
+        if fit_label(r, 26, 0.28, 330) < 22:
+            f.append(f"row label “{r}” too long")
+    hw, cw, pw = words(t["beats"][0][0]), words(t["beats"][1][0]), words(t["beats"][2][0])
+    if hw > 14:
+        f.append(f"hook has {hw} words (≤ 14)")
+    if cw > 34:
+        f.append(f"contrast has {cw} words (≤ 34)")
+    if pw > 8:
+        f.append(f"payoff line has {pw} words (≤ 8)")
+    if norm(t["beats"][2][0]) != norm(" ".join(t["punchline"])):
+        f.append("payoff voice line must say exactly the words of the 2-line punchline")
+    rt = est_runtime(t)
+    if not 15 <= rt <= 26:
+        f.append(f"estimated runtime {rt:.1f}s outside 15–26 s")
+    return f
+
+
+RULES = [("inauthentic_content", None), ("educational_value", rule_educational), ("advertiser_friendly", rule_safety),
+         ("honest_metadata", rule_metadata), ("safe_zone_text_fit", rule_fit)]
+
+
+def validate(t, hist, plan=None, pool=None):
+    out = {"structure": rule_structure(t)}
+    if out["structure"]:
+        return out
+    t = {**t, "principle_display": t["principle"]}
+    out["inauthentic_content"] = rule_inauthentic(t, hist, plan, pool)
+    for name, fn in RULES[1:]:
+        out[name] = fn(t)
+    return out
+
+
+def passed(res):
+    return all(not v for v in res.values())
+
+
+# ── scheduler ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+def last_index(used, key, value):
+    for i in range(len(used) - 1, -1, -1):
+        if used[i].get(key) == value:
+            return i
+    return -1
+
+
+def lru(options, used, key, exclude=()):
+    cands = [o for o in options if o not in exclude] or list(options)
+    return sorted(cands, key=lambda o: (last_index(used, key, o), options.index(o)))
+
+
+def soft_ok(t, used):
+    prev = used[-1] if used else {}
+    issues = []
+    if prev.get("hook_style") == t["hook_style"]:
+        issues.append("hook style repeats the previous video")
+    if t["principle"].lower() in [str(h.get("principle", "")).lower() for h in used[-PRINCIPLE_WINDOW:]]:
+        issues.append(f"principle used in the last {PRINCIPLE_WINDOW} videos")
+    return issues
+
+
+def plan_day(cfg, hist, force_arch=None, force_meta=None):
+    used = hist["used"]
+    prev_arch = used[-1]["archetype"] if used else None
+    arch_order = [force_arch] if force_arch else lru(ARCHETYPES, used, "archetype", exclude=(prev_arch,))
+    skipped = []
+    for strict_soft in (True, False):
+        for arch in arch_order:
+            if arch == prev_arch and not force_arch:
+                continue
+            recent = [h.get("metaphor") for h in used[-METAPHOR_WINDOW:]]
+            metas = [force_meta] if force_meta else [m for m in lru(METAPHORS[arch], used, "metaphor") if m not in recent]
+            for meta in metas:
+                for t in cfg["topics"]:
+                    if t.get("archetype") != arch or t.get("metaphor") != meta or any(h.get("key") == t.get("key") for h in used):
+                        continue
+                    res = validate(t, hist, plan=True)
+                    if not passed(res):
+                        skipped.append({"key": t["key"], "reasons": [f"{k}: {x}" for k, v in res.items() for x in v]})
+                        continue
+                    soft = soft_ok(t, used)
+                    if strict_soft and soft:
+                        skipped.append({"key": t["key"], "reasons": [f"soft: {s}" for s in soft]})
+                        continue
+                    palette = lru(PALETTES, used, "spotlight_palette", exclude=[h.get("spotlight_palette") for h in used[-PALETTE_WINDOW:]])[0]
+                    intro = lru(INTROS, used, "intro", exclude=[used[-1].get("intro")] if used else [])[0]
+                    return t, palette, intro, res, skipped, ([] if strict_soft else soft)
+    return None, None, None, None, skipped, []
+
+
+def build_video(t, date, palette, intro):
+    v = {"id": f"{t['key']}-{date.replace('-', '')}", "title": t["title"], "template": t["archetype"], "metaphor": t["metaphor"],
+         "palette": palette, "intro": intro, "audio": "cinematic-rise.mp3", "voice": "eleven"}
+    for k in ("top_label", "bottom_label", "left_label", "right_label", "tactic", "rows"):
+        if t.get(k):
+            v[k] = t[k]
+    v["punchline"] = t["punchline"]
+    v["end_card"] = "FOLLOW\nFOR MORE"
+    v["scenes"] = [{"text": txt, "caption": cap, "day_start": DAYS[i][0], "day_end": DAYS[i][1]} for i, (txt, cap) in enumerate(t["beats"])]
+    v["scenes"][-1]["hold"] = 0.8
+    v["caption"] = t["caption"]
+    v["description"] = description({**t, "principle_display": display_principle(t["principle"])})
+    v["hashtags"] = list(dict.fromkeys(t["hashtags"] + ["#shorts"]))
+    v["youtube_title"] = t["youtube_title"]
+    v["principle"] = t["principle"]
+    return v
+
+
+def display_principle(p):
+    special = {"darvo": "DARVO", "fog (fear, obligation, guilt)": "FOG (fear, obligation, guilt)", "zeigarnik effect": "the Zeigarnik effect", "moving the goalposts": "moving the goalposts"}
+    return special.get(p.lower(), p if p.endswith(("thinking", "bias", "aversion", "overload", "paralysis", "helplessness", "mindset", "practice", "self-efficacy", "gaslighting", "bombing", "bundling", "comparison", "intentions", "activation", "reinforcement", "automaticity")) else "the " + p)
+
+
+def history_entry(t, v, date, source="daily"):
+    return {"key": t["key"], "archetype": t["archetype"], "metaphor": t["metaphor"], "spotlight_palette": v["palette"], "intro": v["intro"],
+            "principle": t["principle"], "hook_style": t["hook_style"], "hook": t["beats"][0][0], "punchline": " ".join(t["punchline"]),
+            "punch_shape": "negation-flip" if NEGATION_FLIP.search(" ".join(t["punchline"]).upper()) else "other",
+            "video_id": v["id"], "date": date, "source": source}
+
+
+def compliance_report(t, v, res, skipped, soft_relaxed, date):
+    checks = {k: ("passed" if not res.get(k) else "failed") for k in ("structure",) + tuple(n for n, _ in RULES)}
+    return {"date": date, "video_id": v["id"], "status": "passed" if all(c == "passed" for c in checks.values()) else "failed",
+            "archetype": t["archetype"], "metaphor": t["metaphor"], "spotlight_palette": v["palette"], "intro": v["intro"],
+            "principle": t["principle"], "hook_style": t["hook_style"], "youtube_title": v["youtube_title"], "hashtags": v["hashtags"],
+            "checks": checks, "soft_rules_relaxed": soft_relaxed, "skipped_candidates": skipped[:20],
+            "made_for_kids": False, "contains_synthetic_media": os.getenv("YOUTUBE_SYNTHETIC_MEDIA", "false").lower() in ("1", "true", "yes")}
+
+
+def write_step_summary(rep):
+    path = os.getenv("GITHUB_STEP_SUMMARY")
+    if not path:
+        return
+    rows = "\n".join(f"| {k.replace('_', ' ')} | {'✅' if v == 'passed' else '❌'} {v} |" for k, v in rep["checks"].items())
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(f"## YouTube compliance gate: {'✅ PASSED' if rep['status'] == 'passed' else '❌ FAILED'}\n\n"
+                 f"**{rep['video_id']}** · {rep['archetype']} / {rep['metaphor']} · palette {rep['spotlight_palette']} · intro {rep['intro']}  \n"
+                 f"Principle: **{rep['principle']}** · hook style: {rep['hook_style']}  \nTitle: {rep['youtube_title']}  \n\n"
+                 f"| check | result |\n|---|---|\n{rows}\n\n")
+
+
+# ── commands ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+def cmd_check(cfg, hist):
+    bad = 0
+    keys = [t.get("key") for t in cfg["topics"]]
+    for k in {k for k in keys if keys.count(k) > 1}:
+        print(f"✗ duplicate key {k}")
+        bad += 1
+    for t in cfg["topics"]:
+        res = validate(t, {"used": [h for h in hist["used"] if h.get("key") != t.get("key")]}, pool=cfg["topics"])
+        probs = [f"{k}: {x}" for k, v in res.items() for x in v]
+        if probs:
+            bad += 1
+            print(f"✗ {t.get('key')}\n    " + "\n    ".join(probs))
+    unused = [t for t in cfg["topics"] if not any(h.get("key") == t.get("key") for h in hist["used"])]
+    per = {f"{a}/{m}": sum(1 for t in unused if t.get("archetype") == a and t.get("metaphor") == m) for a in ARCHETYPES for m in METAPHORS[a]}
+    print(f"\n{len(cfg['topics']) - bad}/{len(cfg['topics'])} topics pass · unused per metaphor: " + ", ".join(f"{k.split('/')[1]} {n}" for k, n in per.items()))
+    low = [k for k, n in per.items() if n < 2]
+    if low:
+        print("⚠ fewer than 2 unused topics for: " + ", ".join(low) + " — add topics soon")
+    return 1 if bad else 0
+
+
+def cmd_simulate(cfg, hist, days, start):
+    sim = {"used": list(hist["used"])}
+    date = dt.date.fromisoformat(start)
+    print(f"{'day':<11} {'archetype':<21} {'metaphor':<18} {'palette':<12} {'intro':<12} {'hook':<13} principle")
+    for d in range(days):
+        day = (date + dt.timedelta(days=d + 1)).isoformat()
+        t, pal, intro, res, skipped, relaxed = plan_day(cfg, sim)
+        if not t:
+            print(f"{day}  ✗ no compliant topic left (pool exhausted for the allowed archetypes / metaphors)")
+            return 1
+        v = build_video(t, day, pal, intro)
+        sim["used"].append(history_entry(t, v, day, "simulation"))
+        flag = "  (soft rule relaxed: " + "; ".join(relaxed) + ")" if relaxed else ""
+        print(f"{day:<11} {t['archetype']:<21} {t['metaphor']:<18} {pal:<12} {intro:<12} {t['hook_style']:<13} {t['principle']}{flag}")
+    seq = sim["used"][len(hist["used"]):]
+    full = sim["used"]
+    errs = []
+    for i in range(len(hist["used"]), len(full)):
+        cur, prev = full[i], full[i - 1]
+        if cur["archetype"] == prev.get("archetype"):
+            errs.append(f"{cur['date']}: archetype repeats")
+        if cur["metaphor"] in [h.get("metaphor") for h in full[max(0, i - METAPHOR_WINDOW):i]]:
+            errs.append(f"{cur['date']}: metaphor within {METAPHOR_WINDOW}")
+        if cur["spotlight_palette"] in [h.get("spotlight_palette") for h in full[max(0, i - PALETTE_WINDOW):i]]:
+            errs.append(f"{cur['date']}: palette within {PALETTE_WINDOW}")
+        if cur["intro"] == prev.get("intro"):
+            errs.append(f"{cur['date']}: intro repeats")
+    print(f"\n{len(seq)} days scheduled · hard-rule violations: {len(errs)}" + ("" if not errs else "\n  " + "\n  ".join(errs)))
+    return 1 if errs or len(seq) < days else 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--date", default=dt.date.today().isoformat())
+    ap.add_argument("--archetype", choices=ARCHETYPES)
+    ap.add_argument("--metaphor")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--simulate", type=int)
+    a = ap.parse_args()
+    cfg = json.loads(CFG.read_text(encoding="utf-8"))
+    hist = json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else {"used": []}
+    if a.check:
+        sys.exit(cmd_check(cfg, hist))
+    if a.simulate:
+        sys.exit(cmd_simulate(cfg, hist, a.simulate, a.date))
+    t, palette, intro, res, skipped, relaxed = plan_day(cfg, hist, a.archetype, a.metaphor)
+    if not t:
+        print("✗ COMPLIANCE GATE: no topic passes every rule for today's allowed archetypes / metaphors. Nothing will be rendered.")
+        for s in skipped[:12]:
+            print(f"  - {s['key']}: " + "; ".join(s["reasons"][:3]))
+        print("Add new topics to config/viral-topics.json (see CLAUDE.md → topic pool) and re-run.")
+        REPORT.parent.mkdir(parents=True, exist_ok=True)
+        REPORT.write_text(json.dumps({"date": a.date, "status": "failed", "reason": "no compliant topic", "skipped_candidates": skipped[:20]}, indent=2))
+        sys.exit(1)
+    video = build_video(t, a.date, palette, intro)
+    rep = compliance_report(t, video, res, skipped, relaxed, a.date)
+    unused = sum(1 for x in cfg["topics"] if not any(h.get("key") == x.get("key") for h in hist["used"])) - 1
+    print(f"today: {video['id']}  [{t['archetype']} / {t['metaphor']} · {palette} · {intro}]  principle: {t['principle']}  "
+          f"“{' / '.join(t['punchline'])}”  ({unused} unused topics left)")
+    print("compliance: " + " · ".join(f"{k} {'✓' if v == 'passed' else '✗'}" for k, v in rep["checks"].items()) + f"  → {rep['status'].upper()}")
+    if relaxed:
+        print("note: soft rule relaxed (no stricter candidate left): " + "; ".join(relaxed))
+    if unused < 8:
+        print(f"⚠ only {unused} unused topics left — add new topics to config/viral-topics.json")
+    if a.dry_run:
+        return
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text(json.dumps(rep, indent=2, ensure_ascii=False))
+    write_step_summary(rep)
+    if rep["status"] != "passed":
+        sys.exit("✗ COMPLIANCE GATE FAILED — scripts.json not written")
+    (ROOT / "scripts.json").write_text(json.dumps({"videos": [video]}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    hist["used"].append(history_entry(t, video, a.date))
+    HIST.parent.mkdir(parents=True, exist_ok=True)
+    HIST.write_text(json.dumps(hist, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

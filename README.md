@@ -1,3 +1,54 @@
 # CoachFlow Studio
 
-Vertical (1080x1920, 30fps) hand-drawn line-art video system built with Remotion. Renders in the cloud via GitHub Actions.
+**Current direction:** 4 viral stickman archetypes — `day-1-to-100`, `side-by-side-stack`, `timeline-evolution`, `dark-psych-breakdown` — with a deep male voiceover, a bold 2-line payoff and a blurred FOLLOW / FOR MORE end card. One new video renders every day (`.github/workflows/daily-forever-render.yml`) and can upload to YouTube Shorts as private (`scripts/upload-youtube.py`). See CLAUDE.md.
+
+Dark hand-drawn line-art psychology / healing videos (1080×1920, 30 fps) built with [Remotion](https://remotion.dev),
+with a free warm female voiceover (edge-tts · Ava), rendered in the cloud by GitHub Actions. No local PC, no API keys.
+
+**6 templates:** `artwork` (editorial illustrations + 2.5D camera — Dark Psychology) · `metaphor` · `split-comparison` · `three-signs-list` · `unsent-note` · `seamless-loop-diagram`
+
+## Optional paid upgrades (GitHub → Settings → Secrets and variables → Actions)
+| Secret | What it upgrades | Without it |
+|---|---|---|
+| `OPENAI_API_KEY` | gpt-image-1 editorial ink illustrations (1024×1536, high), cached by hash in `public/art/` | hand-drawn SVG line art inside the 2.5D camera |
+| `ELEVENLABS_API_KEY` | deep calm male narrator (eleven_multilingual_v2, Adam by default) for `"voice": "eleven"` | free edge-tts Christopher |
+| `ELEVENLABS_VOICE_ID` | use a different ElevenLabs voice | Adam `pNInz6obpgDQGcFmaJgB` |
+| `POLLINATIONS_TOKEN` | Pollinations images without watermark (alternative to OpenAI) | not used |
+
+## Daily workflow (5 minutes, works from your phone)
+1. Open **claude.ai/code** with this repo and type:
+   > Generate 5 new videos about silent heartbreak, avoidant attachment and outgrowing old friends.
+2. Claude updates `scripts.json` and opens a pull request → **Merge** it.
+3. GitHub Actions renders everything (Actions tab → latest "Render videos" run, a few minutes).
+4. Download the **rendered-videos** artifact (ZIP with all `.mp4` files + `captions.md`) and post.
+
+You can also re-render any time: Actions → Render videos → **Run workflow**.
+
+## What's inside
+| Path | What it is |
+|---|---|
+| `scripts.json` | The videos to render (3–4 scenes each, 11–15 s) — see `examples/template-examples.json` |
+| `scripts/generate-voice.py` | Voiceover (ElevenLabs if key, else free edge-tts Ava/Emma/Christopher/Andrew), silence-trimmed, exact durations + word timings → `public/voiceovers/manifest.json` |
+| `scripts/generate-art.py` | Editorial artwork for `artwork` scenes (OpenAI gpt-image-1 / tokened Pollinations), hash-cached → `public/art/manifest.json` |
+| `src/components/AnimatedArtworkScene.tsx` | 2.5D Ken Burns camera presets, dark blend, embers, light sweep |
+| `src/templates/` | The 5 video templates |
+| `scripts/generate-audio-assets.py` | Synthesizes `public/sfx/` (soft-pop, air-whoosh, deep-hit, chime) + `public/audio/default-ambient.mp3` — royalty-free |
+| `public/sfx/` | 4-layer sound: whoosh on cuts, pops on captions, deep hit on the payoff, chime on the key line |
+| `src/scenes/` | 9 hand-drawn metaphors: two paths, mind tangle, tangle→calm, two souls one line, hand heart, rain cloud, broken hourglass, cliff, heart shield |
+| `src/components/` | Self-drawing strokes, line "boil", film grain, dust, progress bars, icons, word-by-word text, episode badge + end card |
+| `src/config.ts` | Brand colours and video format (videos carry no handle or watermark) |
+| `public/audio/` | 5 original copyright-free ambient tracks (`scripts/make-ambient.py` regenerates them) |
+| `public/fonts/` | Cormorant Garamond + Inter (SIL Open Font License) |
+| `scripts/render-all.mjs` | Renders all videos + writes `output/captions.md` |
+| `scripts/render-stills.mjs` | Renders preview PNGs: `node scripts/render-stills.mjs <id> 1 6 11` |
+| `.github/workflows/render-videos.yml` | Cloud rendering on every `scripts.json` change on `main` |
+| `CLAUDE.md` | The niche instructions Claude follows when writing new videos |
+
+## Local commands (optional)
+```bash
+npm ci
+pip install edge-tts mutagen numpy scipy pillow
+python3 scripts/generate-audio-assets.py && python3 scripts/generate-art.py && python3 scripts/generate-voice.py
+npm run studio      # live preview, incl. the "scene-library" composition
+npm run render      # render everything to output/
+```
