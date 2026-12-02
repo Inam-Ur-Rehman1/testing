@@ -2,7 +2,8 @@
 
 Vertical **1080×1920, 30 fps** psychology / mindset Shorts built with Remotion and rendered by GitHub Actions.
 One standalone video is generated, compliance-checked, voiced, rendered and delivered to Google Drive **every day**.
-**Delivery = the MP4 video only** — no YouTube upload, no captions / titles / description files.
+**Delivery = the MP4 + a matching `<video-id>.json`** (same base name, character for character) holding
+`{"title", "description", "tags"}` for the owner's Google Apps Script YouTube uploader. No YouTube upload from GitHub.
 
 ## Memory
 Study notes live in `memory/` (start with `memory/MEMORY.md`). Read the relevant note before building a new format.
@@ -101,12 +102,14 @@ or rendered (it keeps the videos safe to monetize if the user posts them by hand
 3. **Advertiser-friendly & safety:** no profanity, self-harm, violence / death / abuse wording, harassment or insults,
    medical / therapy claims or diagnoses, sexual or drug references, or financial / get-rich-quick promises.
 4. **Natural speech:** see "Spoken lines" above — the gate rejects stiff, breathless or impersonal narration.
-5. **Honest metadata:** `youtube_title` names the principle the video teaches, ≤ 92 characters (+ " #Shorts"), no
-   ALL-CAPS words, exclamation marks, emoji or clickbait; description = one honest sentence + "Principle / Try this";
-   **3–5 relevant hashtags** including `#shorts`, from the allowed list (no tag stuffing, no hashtags in the sentence).
-6. **No automatic upload anywhere** except the MP4 to Google Drive (the YouTube uploader was removed on the user's
-   request). If the user posts to YouTube by hand: "Made for kids" = No; "Altered or synthetic content" = No for these
-   clearly non-realistic 2D stickman videos (Yes only if realistic AI-generated people, places or events are used).
+5. **Honest metadata** (`scripts/upload_meta.py` builds it, the gate validates it): `youtube_title` is punchy and
+   curiosity-driven but accurate — ≤ 61 characters so `title` = `youtube_title + " #shorts"` stays **under 70**, it must
+   echo a word from the narration or the principle, no ALL-CAPS words (principle acronyms like DARVO are fine), "!",
+   emoji or clickbait. `description` = 2 lines (the topic `caption` as the hook + "Try this: <insight>") + a line of
+   **3–4 hashtags** ending in `#shorts`, from the allowed list. `tags` = `["shorts", "psychology", "mindset", <topic>]`.
+6. **Nothing uploads to YouTube from GitHub** — only the MP4 + its `.json` go to Google Drive; the owner's Apps Script
+   publishes from there. When posting: "Made for kids" = No; "Altered or synthetic content" = No for these clearly
+   non-realistic 2D stickman videos (Yes only if realistic AI-generated people, places or events are used).
 7. **Voice licence:** the free ElevenLabs tier has no commercial licence (attribution required) and edge-tts is an
    unofficial use of Microsoft's read-aloud service — use a paid ElevenLabs plan before monetized posting.
 
@@ -135,13 +138,17 @@ The generator turns a topic into a `scripts.json` video (adds `id`, `template`, 
 ## Daily automation
 - `.github/workflows/daily-forever-render.yml` (daily 13:37 UTC + manual run): synthesize audio → topic lint + gate
   tests → `auto-generate-daily.py` (schedule + compliance gate → one-video `scripts.json`, history entry, run-page
-  summary) → voice → render → artifact `daily-video-N` (**the MP4 only**) → commits only the history file.
+  summary, `output/<id>.json`) → voice → render → `write-upload-meta.py` → artifact `daily-video-N` (**`<id>.mp4` +
+  `<id>.json`**, not `compliance.json`) → commits only the history file.
 - **Google Drive delivery:** a scheduled Claude task (daily 17:41 UTC) downloads the newest `daily-video-N` artifact and
-  uploads **only the MP4** to Drive `Video Studio/coachflow-studio` (folder id `1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH`)
-  with the Google Drive connector, skipping files already there. Prompt: `docs/drive-delivery-routine-prompt.txt`.
-- **No YouTube upload for now** and no captions / titles / hashtag files are produced or delivered (user decision,
-  2026-12-02). The uploader and its setup guide can be restored from commit `975533a` when the owner asks.
-- **Batch renders:** edit `scripts.json` → `.github/workflows/render-videos.yml` renders all (MP4-only artifact).
+  uploads each pair to Drive `Video Studio/coachflow-studio` (folder id `1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH`) with the
+  Google Drive connector — the `.json` first, then the `.mp4`, identical base names, skipping files already there.
+  Prompt: `docs/drive-delivery-routine-prompt.txt` (the scheduled task itself still has to be created by the owner).
+- **No YouTube upload from GitHub for now** (user decision, 2026-12-02); the owner's Apps Script uploads from Drive using
+  the `.json` sidecar. The old GitHub uploader and its setup guide can be restored from commit `975533a` if asked.
+- Every rendered MP4 gets its sidecar: `python3 scripts/write-upload-meta.py` (both workflows run it after the render;
+  daily videos carry `upload_meta` in `scripts.json`, older batches are derived from their fields).
+- **Batch renders:** edit `scripts.json` → `.github/workflows/render-videos.yml` renders all (artifact: MP4 + `.json` pairs).
 
 ## When asked for new videos / topics
 1. Write topics in the schema above → `python3 scripts/auto-generate-daily.py --check` and `--simulate 30`

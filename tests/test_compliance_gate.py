@@ -79,7 +79,7 @@ class GateTests(unittest.TestCase):
         t["youtube_title"] = "YOU WON'T BELIEVE THIS!!!"
         t["hashtags"] = ["#psychology", "#mindset", "#viral", "#fyp", "#trending", "#foryou"]
         f = " | ".join(failures(t)["honest_metadata"])
-        self.assertIn("name the principle", f)
+        self.assertIn("about this video", f)
         self.assertIn("ALL-CAPS", f)
         self.assertIn("hashtags", f)
 

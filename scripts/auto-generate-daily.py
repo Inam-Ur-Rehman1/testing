@@ -37,6 +37,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CFG = ROOT / "config" / "viral-topics.json"
 HIST = ROOT / "history" / "used-topics.json"
 REPORT = ROOT / "output" / "compliance.json"
+sys.path.insert(0, str(ROOT / "scripts"))
+import upload_meta  # noqa: E402  — output/<video-id>.json sidecar for the owner's Apps Script uploader
 METRICS = ROOT / "src" / "templates" / "viral" / "inter-metrics.json"
 
 # ── library (keep in sync with src/types.ts) ──────────────────────────────────────────────────────────────────────────
@@ -306,16 +308,37 @@ def rule_safety(t):
     return f
 
 
+TITLE_STOP = {"why", "your", "you're", "what", "when", "that", "this", "with", "from", "than", "more", "less", "really", "keep",
+              "keeps", "make", "makes", "about", "into", "just", "here", "here's", "there", "they", "them", "their", "have", "does",
+              "doesn't", "isn't", "after", "before", "every", "never", "always", "feel", "feels", "know", "need", "think", "comes"}
+
+
+def title_is_on_topic(t):
+    """The punchy title must still be about this video: one of its content words echoes the narration or the principle."""
+    names = [t["principle"], *PRINCIPLES.get(t["principle"].lower(), [])]
+    said = " ".join([*(b[0] for b in t["beats"]), *names, " ".join(t["punchline"]), t.get("caption", "")]).lower()
+    said_words = set(re.findall(r"[a-z][a-z'-]{3,}", said))
+    words = [w for w in re.findall(r"[a-z][a-z'-]{3,}", t["youtube_title"].lower()) if w not in TITLE_STOP]
+    return any(any(w[:4] == s[:4] and (w.startswith(s[:5]) or s.startswith(w[:5]) or w == s) for s in said_words) for w in words)
+
+
+def topic_upload_meta(t):
+    return upload_meta.build({"id": t["key"], "youtube_title": t["youtube_title"], "caption": t["caption"], "insight": t["insight"],
+                              "hashtags": t["hashtags"] + ["#shorts"], "principle": t["principle"]})
+
+
 def rule_metadata(t):
-    """Honest metadata: accurate, non-clickbait title; 3–5 relevant hashtags; no tag stuffing."""
+    """Honest metadata: punchy, curiosity-driven but accurate title (< 70 chars incl. #shorts), no clickbait;
+    3–5 relevant hashtags; the upload sidecar (title / description / tags) is complete and valid."""
     f = []
     title = t["youtube_title"]
-    if len(title) + len(" #Shorts") > 100:
-        f.append("youtube_title too long (≤ 92 chars before ' #Shorts')")
+    if len(title) > upload_meta.TITLE_TEXT_MAX:
+        f.append(f"youtube_title is {len(title)} chars — keep it ≤ {upload_meta.TITLE_TEXT_MAX} so it stays under 70 with ' #shorts'")
     p = t["principle"].lower()
     keys = PRINCIPLES.get(p, [p]) + [p]
-    if not any(k in title.lower() for k in keys):
-        f.append("youtube_title must name the principle the video actually teaches")
+    if not title_is_on_topic(t):
+        f.append("youtube_title must be about this video (echo a word from the narration or the principle)")
+    f += [f"upload sidecar: {x}" for x in upload_meta.validate(topic_upload_meta(t))]
     caps = [w for w in re.findall(r"[A-Za-z']+", title) if len(w) > 4 and w.isupper() and w.lower() not in " ".join(keys)]  # acronyms that ARE the principle (DARVO) are fine
     if caps:
         f.append(f"ALL-CAPS clickbait words in the title: {caps}")
@@ -492,6 +515,8 @@ def build_video(t, date, palette, intro):
     v["hashtags"] = list(dict.fromkeys(t["hashtags"] + ["#shorts"]))
     v["youtube_title"] = t["youtube_title"]
     v["principle"] = t["principle"]
+    v["insight"] = t["insight"]
+    v["upload_meta"] = upload_meta.build(v)  # written to output/<id>.json next to output/<id>.mp4
     return v
 
 
@@ -616,6 +641,7 @@ def main():
     if unused < 8:
         print(f"⚠ only {unused} unused topics left — add new topics to config/viral-topics.json")
     if a.dry_run:
+        print("upload sidecar:", json.dumps(video["upload_meta"], ensure_ascii=False))
         return
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps(rep, indent=2, ensure_ascii=False))
@@ -623,6 +649,8 @@ def main():
     if rep["status"] != "passed":
         sys.exit("✗ COMPLIANCE GATE FAILED — scripts.json not written")
     (ROOT / "scripts.json").write_text(json.dumps({"videos": [video]}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    sidecar = upload_meta.write(video, ROOT / "output")
+    print(f"upload metadata → {sidecar.relative_to(ROOT)} (pairs with output/{video['id']}.mp4)")
     hist["used"].append(history_entry(t, video, a.date))
     HIST.parent.mkdir(parents=True, exist_ok=True)
     HIST.write_text(json.dumps(hist, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

@@ -1,7 +1,8 @@
 name: Daily forever render
 
-# One standalone viral-archetype video per day: compliance-gated topic pick → voice → render → MP4 artifact
-# (picked up by the daily Google Drive delivery) → save the history. No YouTube upload, no captions / titles files.
+# One standalone viral-archetype video per day: compliance-gated topic pick → voice → render → artifact with the MP4 and a
+# matching <video-id>.json (title / description / tags for the owner's Apps Script uploader), picked up by the daily
+# Google Drive delivery → save the history. No YouTube upload from GitHub.
 on:
   schedule:
     - cron: "37 13 * * *" # every day at 13:37 UTC
@@ -67,11 +68,17 @@ jobs:
       - name: Render
         run: node scripts/render-all.mjs
 
-      - name: Save the video (only the MP4)
+      - name: Upload metadata (output/<video-id>.json next to each .mp4)
+        run: python scripts/write-upload-meta.py
+
+      - name: Save the video + its matching .json (for the Drive delivery)
         uses: actions/upload-artifact@v4
         with:
           name: daily-video-${{ github.run_number }}
-          path: output/*.mp4
+          path: |
+            output/*.mp4
+            output/*.json
+            !output/compliance.json
           retention-days: 30
 
 

@@ -61,9 +61,15 @@ jobs:
       - name: Render all videos in scripts.json
         run: node scripts/render-all.mjs
 
-      - name: Save the videos (only the MP4s)
+      - name: Upload metadata (output/<video-id>.json next to each .mp4)
+        run: python scripts/write-upload-meta.py
+
+      - name: Save the videos + their matching .json files
         uses: actions/upload-artifact@v4
         with:
           name: rendered-videos
-          path: output/*.mp4
+          path: |
+            output/*.mp4
+            output/*.json
+            !output/compliance.json
           retention-days: 14

@@ -23,7 +23,9 @@ Read the relevant note before building anything new. These are study notes; buil
 - ElevenLabs credits are OK to use where needed (free tier, 10,000/month ≈ 30 daily videos; no commercial license on the
   free tier; Voice Library voices need a paid plan for API use).
 - The GitHub repo must be private before pushing.
-- Delivery = only the MP4 videos to Google Drive (`Video Studio/coachflow-studio`). No captions / titles files (2026-12-02).
+- Delivery = each MP4 + a matching `<video-id>.json` (title < 70 chars incl. #shorts, 2-line description + 3–4 hashtags,
+  tags shorts/psychology/mindset/<topic>) to Google Drive `Video Studio/coachflow-studio`; the owner's Google Apps Script
+  uploads to YouTube from there (2026-12-02). No YouTube upload from GitHub.
 - YouTube upload is switched off **for now** (user, 2026-12-02). To bring it back, restore `scripts/upload-youtube.py`,
   the workflow upload step and `docs/youtube-setup.md` from commit `975533a`. The Drive folder is shared (viewer) with the
   owner's YouTube channel account.
