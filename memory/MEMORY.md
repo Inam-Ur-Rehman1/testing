@@ -12,20 +12,26 @@ Read the relevant note before building anything new. These are study notes; buil
 ## Standing user rules (short)
 - "Learn / study / check" = study only; create only on a clear "create / make it / start". Act, then report.
 - No handle, no @-mention, no watermark, no Part 1 / Part 2. Every video ends with a 2-line payoff + 1.5 s "FOLLOW / FOR MORE" card.
-- Narration must sound like a real person on a studio mic: ElevenLabs George (JBFqnCBsd6RMkjVDRZzb), eleven_v3 with
-  automatic fallback to eleven_multilingual_v2, stability .30 / similarity .75 / style .45, studio-mic finish (80 Hz HPF,
-  +2 dB @ 180 Hz, light comp). No silent edge-tts fallback (2026-12-02).
+- Narration must sound like a real person on a studio mic: ElevenLabs **Declan Sage** (kqVT88a5QfII1HNAEPTJ, user's
+  pick 2026-12-02) on **eleven_v4** {stability .32, similarity .78}; automatic fallback to eleven_multilingual_v2 with
+  + style .42 + speaker boost; studio-mic finish (80 Hz HPF, +2 dB @ 180 Hz, light comp, edges trimmed only past 150 ms).
+- **Licensed narration only** (user, 2026-12-02: "use only licensed"): paid ElevenLabs plan verified every run, no
+  fallback voice; edge-tts removed from code + repo; unlicensed clips are re-voiced. All edge-tts videos were removed
+  from Drive on 2026-12-02 (14 MP4s, incl. the 4 starters the Apps Script had already posted to YouTube).
 - Scripts: creator-to-camera lines — contractions, "..." beat pauses, situation first then the term; never "Term: …".
 - Daily videos use the 4 viral archetypes × 11 metaphors (see CLAUDE.md).
 - Every script teaches one named psychology principle with an actionable takeaway and passes the compliance gate.
 - All text and characters stay inside the 9:16 safe window (y 190–1560, text x 140–940).
 - Never use Google Flow. Don't copy another creator's exact concepts or text — use the format with original ideas.
-- ElevenLabs credits are OK to use where needed (free tier, 10,000/month ≈ 30 daily videos; no commercial license on the
-  free tier; Voice Library voices need a paid plan for API use).
+- ElevenLabs credits are OK to use where needed. The account is on the paid **Starter** plan (annual, since
+  2026-12-02): commercial licence, ~37.8k credits/month (a daily video ≈ 350), Voice Library narrators usable via API.
 - The GitHub repo must be private before pushing.
 - Delivery = each MP4 + a matching `<video-id>.json` (title < 70 chars incl. #shorts, 2-line description + 3–4 hashtags,
   tags shorts/psychology/mindset/<topic>) to Google Drive `Video Studio/coachflow-studio`; the owner's Google Apps Script
-  uploads to YouTube from there (2026-12-02). No YouTube upload from GitHub.
+  uploads to YouTube from there (2026-12-02). No YouTube upload from GitHub. The upload to Drive is automatic: scheduled
+  Claude task "CoachFlow daily Drive delivery" (`trig_01ReSbjoi9BNm3sUzsQFbBQQ`, 17:41 UTC, created 2026-12-02 on the
+  user's "upload automatically to drive"); it resumes the session with the Drive connector — fresh-session tasks can't
+  carry connectors in this org. The Apps Script lives in the owner's YouTube channel account and moves posted pairs into "Uploaded".
 - YouTube upload is switched off **for now** (user, 2026-12-02). To bring it back, restore `scripts/upload-youtube.py`,
-  the workflow upload step and `docs/youtube-setup.md` from commit `975533a`. The Drive folder is shared (viewer) with the
+  the workflow upload step and `docs/youtube-setup.md` from commit `975533a`. The Drive folder is shared (Editor) with the
   owner's YouTube channel account.

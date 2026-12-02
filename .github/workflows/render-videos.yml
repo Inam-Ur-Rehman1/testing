@@ -15,12 +15,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      # Optional paid upgrades — leave unset to use the free fallbacks (edge-tts voice, hand-drawn SVG art)
+      # Narration is licensed ElevenLabs only (paid plan verified, no free voice); OpenAI / Pollinations art is optional
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID || vars.ELEVENLABS_VOICE_ID }}
       ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
-      ALLOW_EDGE_TTS_FALLBACK: ${{ vars.ALLOW_EDGE_TTS_FALLBACK || 'false' }}
       POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -44,7 +43,7 @@ jobs:
             libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64
 
       - name: Install Python tools
-        run: pip install edge-tts mutagen numpy scipy pillow
+        run: pip install mutagen numpy scipy pillow
 
       - name: Synthesize SFX + default ambient (royalty-free)
         run: python scripts/generate-audio-assets.py
@@ -52,7 +51,7 @@ jobs:
       - name: Generate artwork (OpenAI gpt-image-1 if key set, cached by hash)
         run: python scripts/generate-art.py
 
-      - name: Generate voiceovers (ElevenLabs if key set, else free edge-tts)
+      - name: Licensed voiceovers (paid ElevenLabs plan verified; stops on a free plan or a missing key)
         run: python scripts/generate-voice.py
 
       - name: Download Remotion's headless browser
@@ -71,5 +70,6 @@ jobs:
           path: |
             output/*.mp4
             output/*.json
+            output/voice-licence.txt
             !output/compliance.json
           retention-days: 14
