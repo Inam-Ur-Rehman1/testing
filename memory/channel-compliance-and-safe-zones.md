@@ -10,8 +10,8 @@ video advertiser-friendly, and keep text + characters clear of TikTok / Shorts /
   camera move (5) ≠ previous, hook style ≠ previous. A 33-day simulation from the current history has zero violations.
 - **Compliance gate** in `scripts/auto-generate-daily.py`: inauthentic content, educational value (named principle +
   actionable insight), advertiser-friendly filter, honest metadata (3–5 hashtags), caption fit, runtime. Tests in
-  `tests/test_compliance_gate.py`. Uploader sets `selfDeclaredMadeForKids=false`, `containsSyntheticMedia` from
-  `YOUTUBE_SYNTHETIC_MEDIA` (default false) and refuses anything the gate did not pass.
+  `tests/test_compliance_gate.py`. The YouTube uploader was removed on 2026-12-02 (user: "no need for youtube upload";
+  deliver only the MP4 videos to Drive, no captions / titles).
 - **Captions +20 %** (60 / 53 px Inter ExtraBold), ≤ 2 balanced lines, measured with real font metrics.
 - **Safe window** y 190–1560, text x 140–940 (≤ 800 px), characters ≤ x 940, end card centred at y ≈ 875.
   `scripts/audit-safe-zones.py` checks it automatically (debug boxes: red = characters, green = text).

@@ -79,7 +79,7 @@ class GateTests(unittest.TestCase):
         t["youtube_title"] = "YOU WON'T BELIEVE THIS!!!"
         t["hashtags"] = ["#psychology", "#mindset", "#viral", "#fyp", "#trending", "#foryou"]
         f = " | ".join(failures(t)["honest_metadata"])
-        self.assertIn("name the principle", f)
+        self.assertIn("about this video", f)
         self.assertIn("ALL-CAPS", f)
         self.assertIn("hashtags", f)
 
@@ -91,6 +91,41 @@ class GateTests(unittest.TestCase):
         f = " | ".join(failures(t)["safe_zone_text_fit"])
         self.assertIn("> 2 lines", f)
         self.assertIn("exactly the words", f)
+
+
+class SpeechTests(unittest.TestCase):
+    def test_rejects_term_first_openings(self):
+        for opener in ("Reciprocity. Most of us feel a strong urge to repay what we get.",
+                       "Scarcity makes things look more valuable... so a countdown rushes you.",
+                       "The scarcity principle says limited things look better... so you rush."):
+            t = base("scarcity-tension")
+            t["beats"][1][0] = opener + " The counter-move? Wait a day before you buy."
+            self.assertIn("textbook opening", " | ".join(failures(t).get("natural_speech", [])), opener)
+
+    def test_requires_contractions_and_beat_pause(self):
+        t = base()
+        t["beats"][0][0] = "Your brain almost always underestimates the road."
+        t["beats"][1][0] = "People picture the best case. So the perfect map keeps failing. One swing a day still breaks through for you."
+        f = " | ".join(failures(t)["natural_speech"])
+        self.assertIn("contractions", f)
+        self.assertIn("beat pause", f)
+
+    # 6 · natural documentary narration
+    def test_rejects_textbook_colon_definition(self):
+        t = base("social-comparison-scale")
+        t["beats"][1][0] = "Social comparison theory: we judge ourselves against others, and upward scrolling often leaves us feeling behind."
+        f = " | ".join(failures(t)["natural_speech"])
+        self.assertIn("colons", f)
+        self.assertIn("theory", f)
+
+    def test_rejects_breathless_sentences_and_no_viewer(self):
+        t = base()
+        t["beats"][0][0] = "Most people underestimate how long things take."
+        t["beats"][1][0] = ("People picture the best case for every project and every plan they ever make, so the plan keeps failing "
+                            "and the map keeps changing over and over again.")
+        f = " | ".join(failures(t)["natural_speech"])
+        self.assertIn("words", f)
+        self.assertIn("talk to the viewer", f)
 
 
 if __name__ == "__main__":

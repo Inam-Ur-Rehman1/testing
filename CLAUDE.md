@@ -1,7 +1,9 @@
 # CoachFlow Studio — instructions for Claude
 
 Vertical **1080×1920, 30 fps** psychology / mindset Shorts built with Remotion and rendered by GitHub Actions.
-One standalone video is generated, compliance-checked, voiced, rendered and (optionally) uploaded to YouTube **every day**.
+One standalone video is generated, compliance-checked, voiced, rendered and delivered to Google Drive **every day**.
+**Delivery = the MP4 + a matching `<video-id>.json`** (same base name, character for character) holding
+`{"title", "description", "tags"}` for the owner's Google Apps Script YouTube uploader. No YouTube upload from GitHub.
 
 ## Memory
 Study notes live in `memory/` (start with `memory/MEMORY.md`). Read the relevant note before building a new format.
@@ -49,10 +51,22 @@ Every video uses exactly one archetype (`template`) and one of its metaphors (`m
 - **Teaches one named psychological principle, bias or dynamic** (from `PRINCIPLES` in the generator) with an accurate
   one-sentence mechanism and a concrete, actionable `insight`. Fresh hook structure each day (`hook_style`: question,
   named-effect, myth-bust, you-statement, scenario, contrast, observation, warning, instruction). No generic filler.
-- **Deep male voiceover on every video** (`"voice": "eleven"`): ElevenLabs (default Adam `pNInz6obpgDQGcFmaJgB`, or the
-  `ELEVENLABS_VOICE_ID` secret) when `ELEVENLABS_API_KEY` is set; free edge-tts `en-US-ChristopherNeural` otherwise.
-  Inside a Claude session the ElevenLabs connector can voice lines instead (Brian `nPczCjzI2devNBz1zQrb`):
-  `python3 scripts/import-voice.py <id> <scene#> "<content_url>" elevenlabs:connector:brian`.
+- **Human studio-mic narrator on every video** (`"voice": "eleven"`, `scripts/generate-voice.py`): ElevenLabs only.
+  A missing `ELEVENLABS_API_KEY` or any ElevenLabs error **stops the run** — no silent edge-tts fallback (repo variable
+  `ALLOW_EDGE_TTS_FALLBACK=true` only on purpose). Narrator **George** `JBFqnCBsd6RMkjVDRZzb` (premade storyteller, every
+  plan; override with `ELEVENLABS_VOICE_ID` — Voice Library narrators such as "Christian - Warm Documentary Narrator"
+  `KMLpM4tgKxYUlv81Ue0p` need a paid plan). Model **`eleven_v3`**, automatic fallback to `eleven_multilingual_v2` when the
+  account / voice can't use v3 (`ELEVENLABS_MODEL_ID` overrides). Settings: stability 0.30, similarity_boost 0.75,
+  style 0.45, use_speaker_boost. **Studio-mic finish** on every clip (`scripts/voice_align.py`, needs a full ffmpeg —
+  Remotion's bundled one has no audio filters): level-matched to −20 dB speech, 80 Hz high-pass, +2 dB warmth at 180 Hz,
+  light 2:1 compression (≈3–4 dB less loud-vs-soft spread), −1 dBFS limiter. Only leading / trailing dead air longer than
+  150 ms is trimmed — breaths and "..." pauses inside a line stay. The log prints the exact voice + model.
+  Connector clips can still be imported: `python3 scripts/import-voice.py <id> <scene#> "<content_url>" elevenlabs:connector:<name>`.
+- **Spoken lines sound like a creator talking to camera** (linted as `natural_speech`): short sentences (≤ 16 words, one
+  breath each), contractions (you're, don't, isn't, that's), at least one natural "..." beat pause, "you / your". **Never
+  open with the term** — no "Social comparison theory: …", "Reciprocity: …", "Scarcity makes …", "Gaslighting means …".
+  Lead with the situation, then name it ("That's reciprocity.", "It's called…", "Psychologists call it…"). No colons /
+  semicolons, no "theory", "refers to", "is defined as".
 - **3 beats synced to the counter:** hook (`day_start` 1 → `day_end` ~22, ≤ 14 words) → contrast (~23 → 95, ≤ 34 words:
   the mechanism + what the winner does / the exact counter-move) → payoff (96 → 100, ≤ 8 words, says exactly the words of
   the 2-line on-screen punchline). Each beat has a short on-screen `caption`.
@@ -78,8 +92,8 @@ Every video uses exactly one archetype (`template`) and one of its metaphors (`m
   and fails if a character box or text box leaves the window; contact sheets in `output/safe-audit/`).
 
 ## YouTube Monetization & AI Compliance Rules
-Every script — daily or manual — must pass the compliance gate in `scripts/auto-generate-daily.py` before it is saved,
-rendered or uploaded. A failing candidate is skipped and the next one is tried; if none pass, the run stops.
+Every script — daily or manual — must pass the compliance gate in `scripts/auto-generate-daily.py` before it is saved
+or rendered (it keeps the videos safe to monetize if the user posts them by hand). A failing candidate is skipped and the next one is tried; if none pass, the run stops.
 1. **Inauthentic / repetitious content (YPP):** no duplicate topic, hook or payoff phrasing from history; archetype ≠
    previous day; metaphor not in the last 7; varied hook styles, palettes and opening moves; no low-effort templates.
 2. **Original educational value:** a real, named principle from the curated `PRINCIPLES` list, named or explained in the
@@ -87,14 +101,16 @@ rendered or uploaded. A failing candidate is skipped and the next one is tried; 
    quotes ("never give up", "trust the process", "level up") and no shock bait ("you won't believe", "insane", "100 %").
 3. **Advertiser-friendly & safety:** no profanity, self-harm, violence / death / abuse wording, harassment or insults,
    medical / therapy claims or diagnoses, sexual or drug references, or financial / get-rich-quick promises.
-4. **Honest metadata:** `youtube_title` names the principle the video teaches, ≤ 92 characters (+ " #Shorts"), no
-   ALL-CAPS words, exclamation marks, emoji or clickbait; description = one honest sentence + "Principle / Try this";
-   **3–5 relevant hashtags** including `#shorts`, from the allowed list (no tag stuffing, no hashtags in the sentence).
-5. **Upload metadata:** `status.selfDeclaredMadeForKids = false`; `status.containsSyntheticMedia` = repo variable
-   `YOUTUBE_SYNTHETIC_MEDIA` (default **false** — the 2D stickman animation is clearly non-realistic; set it to `true` if
-   realistic AI-generated people, places or events are ever used). Category 27 (Education). The uploader prints a
-   compliance summary and refuses any video the gate did not pass.
-6. **Voice licence:** the free ElevenLabs tier has no commercial licence (attribution required) and edge-tts is an
+4. **Natural speech:** see "Spoken lines" above — the gate rejects stiff, breathless or impersonal narration.
+5. **Honest metadata** (`scripts/upload_meta.py` builds it, the gate validates it): `youtube_title` is punchy and
+   curiosity-driven but accurate — ≤ 61 characters so `title` = `youtube_title + " #shorts"` stays **under 70**, it must
+   echo a word from the narration or the principle, no ALL-CAPS words (principle acronyms like DARVO are fine), "!",
+   emoji or clickbait. `description` = 2 lines (the topic `caption` as the hook + "Try this: <insight>") + a line of
+   **3–4 hashtags** ending in `#shorts`, from the allowed list. `tags` = `["shorts", "psychology", "mindset", <topic>]`.
+6. **Nothing uploads to YouTube from GitHub** — only the MP4 + its `.json` go to Google Drive; the owner's Apps Script
+   publishes from there. When posting: "Made for kids" = No; "Altered or synthetic content" = No for these clearly
+   non-realistic 2D stickman videos (Yes only if realistic AI-generated people, places or events are used).
+7. **Voice licence:** the free ElevenLabs tier has no commercial licence (attribution required) and edge-tts is an
    unofficial use of Microsoft's read-aloud service — use a paid ElevenLabs plan before monetized posting.
 
 ## Topic pool & schemas
@@ -121,15 +137,18 @@ The generator turns a topic into a `scripts.json` video (adds `id`, `template`, 
 
 ## Daily automation
 - `.github/workflows/daily-forever-render.yml` (daily 13:37 UTC + manual run): synthesize audio → topic lint + gate
-  tests → `auto-generate-daily.py` (schedule + compliance gate → one-video `scripts.json`, history entry,
-  `output/compliance.json`, run-page summary) → voice → render → artifact `daily-video-N` (MP4 + compliance report, for
-  TikTok / Reels) → `upload-youtube.py` → commits only the history file.
+  tests → `auto-generate-daily.py` (schedule + compliance gate → one-video `scripts.json`, history entry, run-page
+  summary, `output/<id>.json`) → voice → render → `write-upload-meta.py` → artifact `daily-video-N` (**`<id>.mp4` +
+  `<id>.json`**, not `compliance.json`) → commits only the history file.
 - **Google Drive delivery:** a scheduled Claude task (daily 17:41 UTC) downloads the newest `daily-video-N` artifact and
-  uploads the MP4 + caption to Drive `Video Studio/coachflow-studio` (folder id `1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH`)
-  with the Google Drive connector, skipping files already there. YouTube upload is optional and currently not set up.
-- **YouTube upload:** secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` (upload-only scope
-  `youtube.upload`), passed only to the upload step. Privacy = repo variable `YOUTUBE_PRIVACY` (default **private**).
-- **Batch renders:** edit `scripts.json` → `.github/workflows/render-videos.yml` renders all.
+  uploads each pair to Drive `Video Studio/coachflow-studio` (folder id `1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH`) with the
+  Google Drive connector — the `.json` first, then the `.mp4`, identical base names, skipping files already there.
+  Prompt: `docs/drive-delivery-routine-prompt.txt` (the scheduled task itself still has to be created by the owner).
+- **No YouTube upload from GitHub for now** (user decision, 2026-12-02); the owner's Apps Script uploads from Drive using
+  the `.json` sidecar. The old GitHub uploader and its setup guide can be restored from commit `975533a` if asked.
+- Every rendered MP4 gets its sidecar: `python3 scripts/write-upload-meta.py` (both workflows run it after the render;
+  daily videos carry `upload_meta` in `scripts.json`, older batches are derived from their fields).
+- **Batch renders:** edit `scripts.json` → `.github/workflows/render-videos.yml` renders all (artifact: MP4 + `.json` pairs).
 
 ## When asked for new videos / topics
 1. Write topics in the schema above → `python3 scripts/auto-generate-daily.py --check` and `--simulate 30`
@@ -145,7 +164,8 @@ The generator turns a topic into a `scripts.json` video (adds `id`, `template`, 
 - Caption fit: `src/templates/viral/textfit.ts` and the generator share `inter-metrics.json`
   (`python3 scripts/font-metrics.py` regenerates it after a font change).
 - Any video in any JSON renders through the `preview` composition (duration follows the props).
-- Keys live only in GitHub Secrets (`ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `OPENAI_API_KEY`, `YOUTUBE_*`). Never
+- Keys live only in GitHub Secrets (`ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `OPENAI_API_KEY`); non-secret repo
+  variables: `ELEVENLABS_VOICE_ID`, `ELEVENLABS_MODEL_ID`, `ALLOW_EDGE_TTS_FALLBACK`. Never
   write, print or log keys; `.gitignore` blocks `.env`, `client_secret*.json`, `token*.json`, `*.key`.
 - Fonts bundled in `public/fonts` (Inter 400/500/700/800, Cormorant Garamond). All SFX / music are synthesized by
   `scripts/generate-audio-assets.py`.

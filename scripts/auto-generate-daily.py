@@ -2,7 +2,8 @@
 """Daily video generator: anti-repetition scheduler + YouTube monetization & AI compliance gate.
 
 Writes ONE standalone viral-archetype video into scripts.json, logs it in history/used-topics.json and writes
-output/compliance.json (read by upload-youtube.py and shown on the GitHub Actions run page).
+output/compliance.json (shown on the GitHub Actions run page). Delivery is the MP4 only (Google Drive); nothing is
+uploaded to YouTube.
 
 Scheduling (hard rules are never relaxed):
   hard  archetype ≠ the previous video's archetype            (least-recently-used archetype first)
@@ -14,6 +15,7 @@ Compliance gate — every candidate is validated BEFORE scripts.json is written;
 next one is tried. If nothing passes, the run exits 1 and nothing is rendered or uploaded:
   1 inauthentic / repetitious content   2 original educational value   3 advertiser-friendly & safety
   4 honest metadata                     5 safe-zone text fit (captions ≤ 2 lines in the 800 px column) + runtime
+  6 natural speech (short conversational sentences that talk to the viewer — no "Term: definition" lines)
 
 Usage:
   python3 scripts/auto-generate-daily.py                 pick, validate and write today's video
@@ -35,6 +37,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CFG = ROOT / "config" / "viral-topics.json"
 HIST = ROOT / "history" / "used-topics.json"
 REPORT = ROOT / "output" / "compliance.json"
+sys.path.insert(0, str(ROOT / "scripts"))
+import upload_meta  # noqa: E402  — output/<video-id>.json sidecar for the owner's Apps Script uploader
 METRICS = ROOT / "src" / "templates" / "viral" / "inter-metrics.json"
 
 # ── library (keep in sync with src/types.ts) ──────────────────────────────────────────────────────────────────────────
@@ -109,6 +113,15 @@ EXPLAINS = _rx([r"because", r"so", r"which", r"means", r"makes?", r"tends?", r"o
                 r"suggests", r"feels?", r"until", r"each", r"every"])
 OLD_TEMPLATE = re.compile(r"^\s*same \w+\.\s+(?:one hundred|100) days", re.I)
 NEGATION_FLIP = re.compile(r"\b(?:DON'T|DOESN'T|ISN'T|AREN'T|NEVER|CAN'T)\b.*\b(?:DO|DOES|IS|ARE|CAN)\.\s*$")
+# natural narration: a person talking to the viewer, not a textbook definition
+YOU = re.compile(r"\byou(?:'re|'ll|'ve|'d|r|rs|rself)?\b", re.I)
+STIFF = _rx([r"theory", r"is defined as", r"refers to", r"according to", r"in other words", r"it is important to", r"individuals",
+             r"one must", r"furthermore", r"moreover", r"thus", r"hence"])
+MAX_SENTENCE_WORDS = 16
+CONTRACTION = re.compile(r"\b\w+(?:n't|'re|'s|'ll|'ve|'d|'m)\b", re.I)
+BEAT = re.compile(r"\.\.\.|…")
+TERM_SENTENCE = re.compile(r"^(?:the\s+)?(?:[\w-]+\s+){0,3}(?:theory|effect|principle|bias|fallacy|technique)\s+"
+                           r"(?:says|states|means|shows|suggests|is|describes|explains)\b", re.I)
 
 # ── text fit (mirror of src/templates/viral/textfit.ts) ───────────────────────────────────────────────────────────────
 _M = json.loads(METRICS.read_text(encoding="utf-8"))
@@ -173,7 +186,8 @@ def words(s):
 
 def est_runtime(t):
     w = sum(words(b[0]) for b in t["beats"])
-    return w / 2.6 + 0.5 * 3 + 0.8 + 1.5  # speech + breaths + payoff hold + end card (calibrated on the starter batch)
+    beats = sum(len(BEAT.findall(b[0])) for b in t["beats"])
+    return w / 2.6 + 0.35 * beats + 0.5 * 3 + 0.8 + 1.5  # speech + "..." pauses + breaths + payoff hold + end card
 
 
 def all_text(t):
@@ -294,16 +308,37 @@ def rule_safety(t):
     return f
 
 
+TITLE_STOP = {"why", "your", "you're", "what", "when", "that", "this", "with", "from", "than", "more", "less", "really", "keep",
+              "keeps", "make", "makes", "about", "into", "just", "here", "here's", "there", "they", "them", "their", "have", "does",
+              "doesn't", "isn't", "after", "before", "every", "never", "always", "feel", "feels", "know", "need", "think", "comes"}
+
+
+def title_is_on_topic(t):
+    """The punchy title must still be about this video: one of its content words echoes the narration or the principle."""
+    names = [t["principle"], *PRINCIPLES.get(t["principle"].lower(), [])]
+    said = " ".join([*(b[0] for b in t["beats"]), *names, " ".join(t["punchline"]), t.get("caption", "")]).lower()
+    said_words = set(re.findall(r"[a-z][a-z'-]{3,}", said))
+    words = [w for w in re.findall(r"[a-z][a-z'-]{3,}", t["youtube_title"].lower()) if w not in TITLE_STOP]
+    return any(any(w[:4] == s[:4] and (w.startswith(s[:5]) or s.startswith(w[:5]) or w == s) for s in said_words) for w in words)
+
+
+def topic_upload_meta(t):
+    return upload_meta.build({"id": t["key"], "youtube_title": t["youtube_title"], "caption": t["caption"], "insight": t["insight"],
+                              "hashtags": t["hashtags"] + ["#shorts"], "principle": t["principle"]})
+
+
 def rule_metadata(t):
-    """Honest metadata: accurate, non-clickbait title; 3–5 relevant hashtags; no tag stuffing."""
+    """Honest metadata: punchy, curiosity-driven but accurate title (< 70 chars incl. #shorts), no clickbait;
+    3–5 relevant hashtags; the upload sidecar (title / description / tags) is complete and valid."""
     f = []
     title = t["youtube_title"]
-    if len(title) + len(" #Shorts") > 100:
-        f.append("youtube_title too long (≤ 92 chars before ' #Shorts')")
+    if len(title) > upload_meta.TITLE_TEXT_MAX:
+        f.append(f"youtube_title is {len(title)} chars — keep it ≤ {upload_meta.TITLE_TEXT_MAX} so it stays under 70 with ' #shorts'")
     p = t["principle"].lower()
     keys = PRINCIPLES.get(p, [p]) + [p]
-    if not any(k in title.lower() for k in keys):
-        f.append("youtube_title must name the principle the video actually teaches")
+    if not title_is_on_topic(t):
+        f.append("youtube_title must be about this video (echo a word from the narration or the principle)")
+    f += [f"upload sidecar: {x}" for x in upload_meta.validate(topic_upload_meta(t))]
     caps = [w for w in re.findall(r"[A-Za-z']+", title) if len(w) > 4 and w.isupper() and w.lower() not in " ".join(keys)]  # acronyms that ARE the principle (DARVO) are fine
     if caps:
         f.append(f"ALL-CAPS clickbait words in the title: {caps}")
@@ -364,8 +399,38 @@ def rule_fit(t):
     return f
 
 
+def rule_speech(t):
+    """Creator-to-camera narration: short spoken sentences (one breath each), contractions, at least one "..." beat
+    pause, talks to the viewer — and never a textbook opening ("Social comparison theory: …", "Reciprocity: …",
+    "Scarcity makes …", "Gaslighting means …"): lead with the situation, then name it ("That's …", "It's called …")."""
+    f = []
+    lines = [b[0] for b in t["beats"]]
+    terms = {k for name, aliases in PRINCIPLES.items() for k in [name, *aliases]} | {t["principle"].lower()}
+    for i, line in enumerate(lines, 1):
+        if re.search(r"[:;]", line):
+            f.append(f"beat {i}: no colons / semicolons in spoken lines — say it as two short sentences (“{line[:45]}…”)")
+        for sent in re.split(r"(?<=[.!?…])\s+", line.strip()):
+            n = words(sent)
+            if n > MAX_SENTENCE_WORDS:
+                f.append(f"beat {i}: “{sent[:45]}…” is {n} words — keep spoken sentences ≤ {MAX_SENTENCE_WORDS} words")
+            low = re.sub(r"^the\s+", "", sent.strip().lower().replace("’", "'"))
+            if any(low.startswith(k) for k in terms if len(k) > 2) or TERM_SENTENCE.search(sent.strip()):
+                f.append(f"beat {i}: textbook opening “{sent[:40]}…” — start with the situation, then name it (“That's …”)")
+        m = STIFF.search(line)
+        if m:
+            f.append(f"beat {i}: textbook phrasing “{m.group(0)}” — say it the way you'd explain it to a friend")
+    spoken = lines[0] + " " + lines[1]
+    if not YOU.search(spoken):
+        f.append("talk to the viewer: use “you / your” in the hook or the contrast line")
+    if not CONTRACTION.search(spoken.replace("’", "'")):
+        f.append("sounds read, not spoken: use contractions (you're, don't, isn't, that's)")
+    if not BEAT.search(spoken):
+        f.append("add a natural “...” beat pause in the hook or the contrast line")
+    return f
+
+
 RULES = [("inauthentic_content", None), ("educational_value", rule_educational), ("advertiser_friendly", rule_safety),
-         ("honest_metadata", rule_metadata), ("safe_zone_text_fit", rule_fit)]
+         ("honest_metadata", rule_metadata), ("safe_zone_text_fit", rule_fit), ("natural_speech", rule_speech)]
 
 
 def validate(t, hist, plan=None, pool=None):
@@ -450,6 +515,8 @@ def build_video(t, date, palette, intro):
     v["hashtags"] = list(dict.fromkeys(t["hashtags"] + ["#shorts"]))
     v["youtube_title"] = t["youtube_title"]
     v["principle"] = t["principle"]
+    v["insight"] = t["insight"]
+    v["upload_meta"] = upload_meta.build(v)  # written to output/<id>.json next to output/<id>.mp4
     return v
 
 
@@ -574,6 +641,7 @@ def main():
     if unused < 8:
         print(f"⚠ only {unused} unused topics left — add new topics to config/viral-topics.json")
     if a.dry_run:
+        print("upload sidecar:", json.dumps(video["upload_meta"], ensure_ascii=False))
         return
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps(rep, indent=2, ensure_ascii=False))
@@ -581,6 +649,8 @@ def main():
     if rep["status"] != "passed":
         sys.exit("✗ COMPLIANCE GATE FAILED — scripts.json not written")
     (ROOT / "scripts.json").write_text(json.dumps({"videos": [video]}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    sidecar = upload_meta.write(video, ROOT / "output")
+    print(f"upload metadata → {sidecar.relative_to(ROOT)} (pairs with output/{video['id']}.mp4)")
     hist["used"].append(history_entry(t, video, a.date))
     HIST.parent.mkdir(parents=True, exist_ok=True)
     HIST.write_text(json.dumps(hist, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

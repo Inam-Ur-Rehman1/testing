@@ -1,4 +1,4 @@
-// Renders every video in scripts.json to output/<id>.mp4 and writes output/captions.md
+// Renders every video in scripts.json to output/<id>.mp4 (video files only)
 // Usage: node scripts/render-all.mjs            (all videos)
 //        node scripts/render-all.mjs id1 id2    (only these ids)
 import fs from "node:fs";
@@ -28,12 +28,3 @@ for (const [i, video] of list.entries()) {
   fs.rmSync(raw);
   console.log(`[${i + 1}/${list.length}] ${video.id} → ${out} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
 }
-
-const md = ["# Captions & hashtags", ""];
-for (const v of list) {
-  md.push(`## ${v.title ?? v.id}`, "", `**File:** \`${v.id}.mp4\``, "", "**Caption (copy-paste):**", "", "```", `${v.description ?? v.caption}`, "", v.hashtags.join(" "), "```", "", "**On-screen script:**", "");
-  v.scenes.forEach((s, n) => md.push(`${n + 1}. ${s.text}  _(${s.caption ?? s.visual ?? ""})_`));
-  md.push("", "---", "");
-}
-fs.writeFileSync(path.join(root, "output", "captions.md"), md.join("\n"));
-console.log("Wrote output/captions.md");
