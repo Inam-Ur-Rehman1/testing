@@ -16,7 +16,7 @@ Zero spoken voiceover, zero lecture text, no brand end card. Built on the *mecha
 Shorts — never their characters, lines or titles. `template: "race"` + a `race` spec in scripts.json → `src/templates/race/`.
 | `layout` | Racers | Story |
 |---|---|---|
-| `barbell-elimination` | 3 traits + the mystery `???` | weight ticks 60 → 240 KG (live in the header, huge on the wall); each cracks and drops the bar (close-up, callout, crash) until only ??? holds → "WHO IS ??? COMMENT YOUR GUESS." |
+| `barbell-elimination` | 3 traits + the mystery `???` | weight ticks 60 → 240 KG (live in the header, huge on the wall); each cracks and drops the bar (close-up, callout, crash) until only ??? holds → "WHO IS ??? COMMENT." |
 | `pullup-bar-endurance` | quitter · burnout · steady winner | live rep counters; 30 / 100 / 365 DAYS LATER cards (bass drop + rain / snow / dawn); 2–3 word bubbles ("I'll start tomorrow", "He was lucky"); the obsessive burns out, the steady one wins |
 | `rope-climb-race` | 2 surgers · burnout · winner · DAY 1 rookie | live % counters; the surgers shoot ahead then fall in smoke; the winner reaches the flag and pulls DAY 1 up |
 | `mountain-climb-race` | false-peak leader · storm victim · fader · comeback winner | stormy face, live % counters, a false peak (lightning tears the cloud cap off the real summit), the slow starter comes back to win |
@@ -25,7 +25,7 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
 - **Camera** (`cameraKeys` in `spec.ts`): wide → close-up (×1.85) on the racer about to fail → hold through the fail, a 2–3
   word callout and the crash SFX → pan to the next survivor → wide; finale: close on the winner (×1.55), then back out wide
   for the debate prompt. Fails are ≥ 4 s apart so each close-up lands cleanly; a short screen shake on every crash.
-- **End:** the debate / comment prompt ("WHICH ONE ARE YOU?", "WHO IS ??? COMMENT YOUR GUESS.") replaces the bet header and
+- **End:** the one-line debate / comment prompt ("WHICH ONE ARE YOU?", "WHO IS ??? COMMENT.") replaces the bet header and
   holds to the last frame, over the still-visible race — never "COACHFLOW", "FOLLOW FOR MORE" or any brand card.
 - **Length 25–35 s** (the generator makes ≈ 28.5–30 s).
 - **Sound:** a driving synthwave track per video (`generate-audio-assets.py --race`: key / tempo / progression seeded per
@@ -49,6 +49,35 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
   video again, same file name) · `--format voiced` (the retired voiced format). Tests: `tests/test_race_studio.py`.
 - After a layout change: render stills of all 4 layouts (`node scripts/render-stills.mjs --json <file> <id>=0,…`) and look;
   frame 0 must show every racer and counter, every fail a close-up.
+
+### Retention & creative study rules (user, 2026-12-03) — every race video optimizes Stayed-to-Watch + Average % Viewed
+**Reference benchmarks** (user, 2026-12-03; view counts as given by the user) — study their *mechanics* (pacing, twists,
+camera, end frame) only; never copy their characters, lines, titles or art:
+- Pull-up endurance + 365-day plot twists (29.7M) → `pullup-bar-endurance`: http://www.youtube.com/watch?v=MBghiGJ6Gso
+- Multi-climber rope race + comeback (12.4M) → `rope-climb-race`: http://www.youtube.com/watch?v=xBqCZDzFmog
+- Barbell elimination + close-up zooms + "???" mystery winner → `barbell-elimination`: http://www.youtube.com/watch?v=gBfQycWQmfA
+- Survival chase, "Who Escapes?" (170K in 24 h): http://www.youtube.com/watch?v=c-bplG9v9ng — **studied only**, no layout
+  yet; build it only when the user clearly says create / make it.
+
+Checked by `race_studio.check` on every video (a failing candidate is never rendered) and `tests/test_race_studio.py`
+(`RetentionStudyRuleTests`).
+1. **Sound-off frame 0 comprehension:** the stakes read with ZERO audio. At frame 0 every colour-coded competitor, every
+   live ticking counter (KG / DAY / %) and the bet header ("WHO REACHES THE TOP?", "LAST ONE HOLDING WINS") are already
+   active inside the safe zones (y 190–1560, x 140–940): no fade-in, no intro, no title card.
+2. **Plot-twist pacing, every 4–6 s:** never a smooth leader-wins race. Every video has a **fake-out**: an early leader
+   (EGO, SHORTCUT, HYPE… = `surge` / `burnout` / `falsepeak` role) shoots ahead, then crashes or burns out with a 2–3 word
+   callout / bubble while DISCIPLINE (or the barbell's `???`) overtakes. Twists = each fail, each time jump, the false peak,
+   the finish and the debate prompt; the longest stretch without one is **≤ 6 s** (`TWIST_GAP`, from frame 0), fails stay
+   ≥ 4 s apart. Beat schedules (s): barbell fails 5.6 / 11.0 / 16.4 → finish 21.4 · rope 5.6 / 10.6 / 15.6 → 20.2 ·
+   mountain false peak 5.0 (+1.4 fall) / storm 11.0 / stall 15.6 → 20.4 · pull-up cards 5.4 / 12.4 / 19.4 (quitter +2.8,
+   burnout +3.2) → 22.4.
+3. **Dynamic camera & SFX sync:** a tight close-up (×1.85) lands on each failing character as it cracks, on the same frame
+   as a crisp crash / impact SFX + bass drop, with a riser in the driving synth beat into every event and a short screen
+   shake. No voiceover, no brand logo or end card.
+4. **Comment-trigger final frame:** end on ONE clean line (`EndPrompt`: one line, 78 → 56 px, never wraps; `PROMPTS` must
+   fit one line at 60 px) — "WHICH ONE ARE YOU?", "WHO DID YOU BET ON?", "WHO IS ??? COMMENT.", "GUESS WHO ??? IS." — over
+   the still-visible race, held to the last frame, with every sound faded over the final 0.5 s so it loops cleanly into
+   frame 0. ("WHO IS ??? COMMENT YOUR GUESS." is too wide for one line at a readable size, so it was shortened.)
 
 ## Retired voiced format (until 2026-12-03; render with `--format voiced`) — 4 archetypes × 11 metaphors
 The sections below — through "Topic pool & schemas" — describe the voiced format; they still apply to any voiced video.

@@ -85,6 +85,46 @@ class RaceVideoTests(unittest.TestCase):
         self.assertEqual(next(x for x in mtn["race"]["racers"] if x.get("winner"))["role"], "comeback")
 
 
+class RetentionStudyRuleTests(unittest.TestCase):
+    """CLAUDE.md "Retention & creative study rules" (user, 2026-12-03)."""
+
+    def test_a_plot_twist_at_least_every_6_seconds(self):
+        for layout in rs.LAYOUTS:
+            for k in range(12):
+                r = sample(layout, k)[0]["race"]
+                twists = sorted([x["out"] for x in r["racers"] if "out" in x] + [e["at"] for e in r.get("events", [])]
+                                + [r["finish"], r["prompt_at"]] + ([r["false_peak"]] if r.get("false_peak") else []))
+                gaps = [b - a for a, b in zip([0.0] + twists, twists)]
+                self.assertLessEqual(max(gaps), 6.0 + 1e-9, (layout, k, twists))
+
+    def test_every_race_has_a_fake_out(self):
+        for layout in rs.LAYOUTS:
+            r = sample(layout)[0]["race"]
+            fake = any(x.get("role") in ("surge", "burnout", "falsepeak") for x in r["racers"]) or any(x.get("mystery") and x.get("winner") for x in r["racers"])
+            self.assertTrue(fake, layout)
+
+    def test_the_gate_rejects_a_slow_or_smooth_race(self):
+        video = sample("rope-climb-race")[0]
+        slow = json.loads(json.dumps(video))
+        for x in slow["race"]["racers"]:
+            if "out" in x:
+                x["out"] += 2.5  # first crash at ~8 s: too long a quiet stretch
+        res = rs.check(slow, [], gen.safety_failures)
+        self.assertTrue(any("without a twist" in m for m in res["structure"]), res["structure"])
+        smooth = json.loads(json.dumps(video))
+        for x in smooth["race"]["racers"]:
+            if x.get("role") in ("surge", "burnout"):
+                x["role"] = "loser"
+        self.assertTrue(any("fake-out" in m for m in rs.check(smooth, [], gen.safety_failures)["structure"]))
+
+    def test_the_debate_prompt_is_one_clean_line(self):
+        for prompts in rs.PROMPTS.values():
+            for p in prompts:
+                self.assertTrue(rs.fits_lines(p, 60, lines=1), p)
+        fx = read(f"{RACE_DIR}/fx.tsx")
+        self.assertIn('whiteSpace: "nowrap"', fx[fx.index("export const EndPrompt"):fx.index("export const shakeAt")])
+
+
 class CameraTests(unittest.TestCase):
     def test_camera_zooms_onto_every_fail_and_back_out_for_the_winner(self):
         video, _, _ = sample("barbell-elimination")
