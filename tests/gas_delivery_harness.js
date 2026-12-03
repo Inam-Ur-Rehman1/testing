@@ -11,7 +11,8 @@ const ctx = {
   Logger: { log: (m) => logs.push(m) },
   LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock: () => {} }) },
   PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => (k === "GITHUB_TOKEN" ? "tok" : props[k] || null), setProperty: (k, v) => { props[k] = v; } }) },
-  ScriptApp: { getProjectTriggers: () => triggers, deleteTrigger: () => {}, newTrigger: (fn) => ({ timeBased: () => ({ everyHours: (h) => ({ create: () => triggers.push({ fn, h, getHandlerFunction: () => fn }) }) }) }) },
+  ScriptApp: { getProjectTriggers: () => triggers, deleteTrigger: () => {}, newTrigger: (fn) => ({ timeBased: () => ({ everyHours: (h) => ({ create: () => triggers.push({ fn, p: `${h}h`, getHandlerFunction: () => fn }) }),
+    everyMinutes: (m) => ({ create: () => triggers.push({ fn, p: `${m}min`, getHandlerFunction: () => fn }) }) }) }) },
   DriveApp: { getFolderById: () => ({ getName: () => "coachflow-studio", getFilesByName: (n) => it(folderFiles.has(n) ? [1] : []), getFolders: () => it([{ getFilesByName: () => it([]) }]),
     createFile: (b) => { created.push([b._n, b._t]); folderFiles.add(b._n); return b; } }) },
   UrlFetchApp: { fetch: (url, opts = {}) => {
@@ -32,9 +33,11 @@ if (scenario === "fresh-day") {
   vm.runInContext("deliverDailyVideo(); deliverDailyVideo();", ctx);
 } else if (scenario === "setup") {
   vm.runInContext("setup(); deliverDailyVideo();", ctx);
+} else if (scenario === "fast") {
+  vm.runInContext("useFastDelivery(); deliverDailyVideo();", ctx);
 } else {
   ctx.Date.now = () => new Date(JSON.parse(fs.readFileSync(artifactsJson)).artifacts[0].created_at).getTime() + 3600e3;
   vm.runInContext("deliverDailyVideo();", ctx);
 }
 Date.now = realNow;
-console.log(JSON.stringify({ scenario, created, triggers: triggers.map((t) => `${t.fn} every ${t.h}h`), handled: Object.keys(props).length, logs }, null, 1));
+console.log(JSON.stringify({ scenario, created, triggers: triggers.map((t) => `${t.fn} every ${t.p}`), handled: Object.keys(props).length, logs }, null, 1));

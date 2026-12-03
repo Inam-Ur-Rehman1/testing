@@ -148,4 +148,11 @@ class DriveDeliveryScriptTests(unittest.TestCase):
         files = {"vid-1.mp4": "mp4", "vid-1.json": "{}", "voice-licence.txt": "vid-1 commercial:starter\n"}
         out = self.run_harness("setup", files, [self.artifact(1)])
         self.assertEqual(out["created"], [])
-        self.assertEqual(out["triggers"], ["deliverDailyVideo every 1h"])
+        self.assertEqual(out["triggers"], ["deliverDailyVideo every 15min"])
+
+    def test_switch_to_15_minutes_keeps_pending_videos(self):
+        """useFastDelivery only swaps the trigger: the render waiting right now is still delivered (setup would skip it)."""
+        files = {"vid-1.mp4": "mp4", "vid-1.json": "{}", "voice-licence.txt": "vid-1 commercial:no-voice\n"}
+        out = self.run_harness("fast", files, [self.artifact(1)])
+        self.assertEqual(out["triggers"], ["deliverDailyVideo every 15min"])
+        self.assertEqual(out["created"], [["vid-1.json", "application/json"], ["vid-1.mp4", "video/mp4"]])

@@ -2,10 +2,14 @@
  * CoachFlow Studio — daily Google Drive delivery (Google Apps Script, script.google.com).
  *
  * Replaces the Claude chat task: runs on its own in Google's cloud, no chat / laptop / Claude needed.
- * Every hour it looks at GitHub Actions for a new "daily-video-N" artifact (the 13:37 UTC daily render), checks the
- * voice licence, and saves <video-id>.json and then <video-id>.mp4 into Drive "Video Studio/coachflow-studio" —
- * each artifact only once. Your YouTube uploader script then posts it at 7 PM exactly as before (this script never
+ * Every 15 minutes it looks at GitHub Actions for a new "daily-video-N" artifact (one race video every 4 hours), checks
+ * the licence line, and saves <video-id>.json and then <video-id>.mp4 into Drive "Video Studio/coachflow-studio" —
+ * each artifact only once, so every video is in Drive well before your YouTube uploader's next run (this script never
  * touches YouTube and doesn't change your uploader).
+ *
+ * ALREADY INSTALLED? Switch to the 15-minute check WITHOUT re-running setup (setup marks pending videos as handled):
+ * replace the code with this file → Save → choose `useFastDelivery` → Run. Or: Triggers (alarm clock) → deliverDailyVideo
+ * → edit → Minutes timer → Every 15 minutes → Save.
  *
  * ONE-TIME SETUP (5 minutes)
  * 1. GitHub token (read-only): github.com/settings/personal-access-tokens/new → name "CoachFlow Drive delivery" →
@@ -14,28 +18,39 @@
  * 2. script.google.com (same account as your YouTube uploader) → New project → name it "CoachFlow Drive delivery" →
  *    replace the code with this file → Save.
  * 3. Project Settings (⚙) → Script Properties → Add script property: GITHUB_TOKEN = <the token> → Save.
- * 4. Choose `setup` in the toolbar → Run → allow access. It remembers today's videos as "already handled"
- *    (so nothing old is re-sent) and creates the hourly trigger. From tomorrow the daily video arrives on its own.
+ * 4. Choose `setup` in the toolbar → Run → allow access. It remembers the current videos as "already handled"
+ *    (so nothing old is re-sent) and creates the 15-minute trigger. From the next render on, videos arrive on their own.
  *
- * Check it any time: Executions (list icon) shows each hourly run's log.
+ * Check it any time: Executions (list icon) shows each run's log.
  */
 
 const REPO = 'Inam-Ur-Rehman1/testing';
 const FOLDER_ID = '1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH'; // Drive: Video Studio/coachflow-studio
-const MAX_AGE_HOURS = 26;                                // only today's render; older artifacts are ignored
+const MAX_AGE_HOURS = 26;                                // only recent renders; older artifacts are ignored
+const CHECK_EVERY_MINUTES = 15;                          // a finished render reaches Drive within 15 minutes
 
-/** Run once: marks the current artifacts as handled and creates the hourly trigger. */
+/** Run once on a fresh install: marks the current artifacts as handled and creates the 15-minute trigger. */
 function setup() {
   if (!token_()) throw new Error('Add the GITHUB_TOKEN script property first (Project Settings → Script Properties).');
   const props = PropertiesService.getScriptProperties();
   const existing = listArtifacts_();
   existing.forEach(function (a) { props.setProperty('artifact:' + a.id, 'before-setup'); });
+  replaceTrigger_();
+  Logger.log('Ready: GitHub connection works (' + existing.length + ' current artifact(s) marked as already handled), ' +
+             'Drive folder "' + DriveApp.getFolderById(FOLDER_ID).getName() + '" found, ' + CHECK_EVERY_MINUTES + '-minute trigger created.');
+}
+
+/** Safe any time: switches the check to every 15 minutes and keeps every pending video (unlike setup). */
+function useFastDelivery() {
+  replaceTrigger_();
+  Logger.log('Delivery now checks GitHub every ' + CHECK_EVERY_MINUTES + ' minutes; pending videos are untouched.');
+}
+
+function replaceTrigger_() {
   ScriptApp.getProjectTriggers()
     .filter(function (t) { return t.getHandlerFunction() === 'deliverDailyVideo'; })
     .forEach(function (t) { ScriptApp.deleteTrigger(t); });
-  ScriptApp.newTrigger('deliverDailyVideo').timeBased().everyHours(1).create();
-  Logger.log('Ready: GitHub connection works (' + existing.length + ' current artifact(s) marked as already handled), ' +
-             'Drive folder "' + DriveApp.getFolderById(FOLDER_ID).getName() + '" found, hourly trigger created.');
+  ScriptApp.newTrigger('deliverDailyVideo').timeBased().everyMinutes(CHECK_EVERY_MINUTES).create();
 }
 
 /** Hourly: deliver each new licensed daily video (.json first, then .mp4) — once. */

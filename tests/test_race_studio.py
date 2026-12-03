@@ -230,6 +230,8 @@ class RaceCompositionTests(unittest.TestCase):
     def test_workflow_every_4_hours_without_a_voice_key(self):
         wf = read(".github/workflows/daily-forever-render.yml")
         self.assertIn('cron: "0 */4 * * *"', wf)
+        self.assertIn('cron: "41 */4 * * *"', wf)  # backup inside the same slot (late / dropped :00 runs)
+        self.assertIn("everyMinutes(CHECK_EVERY_MINUTES)", read("apps-script/coachflow-drive-delivery.gs"))
         self.assertIn("--made-slot-check", wf)
         self.assertIn("if: steps.pick.outputs.voiced == 'true'", wf)  # no ElevenLabs for race videos
         self.assertIn("python scripts/generate-audio-assets.py --race", wf)

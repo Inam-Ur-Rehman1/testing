@@ -245,7 +245,8 @@ psych `tactic`.
   `YYYYMMDD-HH`); tick **force** on a manual run to make another. Batch renders are manual only. Before triggering anything
   that voices or renders, ask whether its output will be used.
 - `.github/workflows/daily-forever-render.yml` (every 4 hours — cron `0 */4 * * *`, i.e. 00/04/08/12/16/20 UTC = 05/09/13/
-  17/21/01 PKT — + manual run; both jobs check out the latest `main`): one-per-slot check → synthesize SFX → lint + tests →
+  17/21/01 PKT, plus a **backup at :41 in the same slot** (`41 */4 * * *`) that makes the slot's video only if the :00 run
+  was late or dropped — the check job stops it in seconds otherwise — + manual run; both jobs check out the latest `main`): one-per-slot check → synthesize SFX → lint + tests →
   `auto-generate-daily.py` (race pick + checks → one-video `scripts.json`, history entry, run-page summary,
   `output/<id>.json`, licence line) → race music (`generate-audio-assets.py --race`) → voice (voiced videos only) → render →
   `write-upload-meta.py` → artifact `daily-video-N` (**`<id>.mp4` + `<id>.json`** + `voice-licence.txt`, not
@@ -256,7 +257,8 @@ psych `tactic`.
   or "Uploaded", so the old pair must be deleted from Drive first — by the owner: files the delivery script made belong to
   the channel account, which Claude's Drive connector can't delete.
 - **Google Drive delivery (automatic, no Claude / chat dependency):** the owner's Apps Script project "CoachFlow Drive
-  delivery" (`apps-script/coachflow-drive-delivery.gs`, in the YouTube channel account, hourly trigger) reads GitHub
+  delivery" (`apps-script/coachflow-drive-delivery.gs`, in the YouTube channel account, **15-minute trigger** — on time for the
+  owner's every-4-hours uploader; `useFastDelivery()` switches an installed copy without re-running setup) reads GitHub
   Actions with a read-only fine-grained token (script property `GITHUB_TOKEN`: repo `testing`, Actions: Read-only),
   downloads each new `daily-video-N` artifact (≤ 26 h old) once, and saves the pair into Drive `Video Studio/coachflow-studio`
   (folder id `1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH`) — the `.json` first, then the `.mp4`, identical base names — only if
