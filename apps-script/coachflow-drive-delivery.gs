@@ -7,6 +7,10 @@
  * each artifact only once, so every video is in Drive well before your YouTube uploader's next run (this script never
  * touches YouTube and doesn't change your uploader).
  *
+ * IT IS ALSO THE RENDER CLOCK: GitHub's own schedule never fired for this repo, so each check starts the current 4-hour
+ * slot's render when no run has started 5 minutes into the slot. That needs the token's "Actions: Read and write"
+ * (github.com/settings/personal-access-tokens → CoachFlow Drive delivery → Repository permissions → Actions).
+ *
  * ALREADY INSTALLED? Switch to the 15-minute check WITHOUT re-running setup (setup marks pending videos as handled):
  * replace the code with this file → Save → choose `useFastDelivery` → Run. Or: Triggers (alarm clock) → deliverDailyVideo
  * → edit → Minutes timer → Every 15 minutes → Save.
@@ -14,7 +18,7 @@
  * ONE-TIME SETUP (5 minutes)
  * 1. GitHub token (read-only): github.com/settings/personal-access-tokens/new → name "CoachFlow Drive delivery" →
  *    longest expiration → Repository access: Only select repositories → "testing" → Repository permissions →
- *    Actions: Read-only → Generate token → copy it. Never paste it into a chat.
+ *    Actions: Read and write → Generate token → copy it. Never paste it into a chat.
  * 2. script.google.com (same account as your YouTube uploader) → New project → name it "CoachFlow Drive delivery" →
  *    replace the code with this file → Save.
  * 3. Project Settings (⚙) → Script Properties → Add script property: GITHUB_TOKEN = <the token> → Save.
@@ -28,6 +32,8 @@ const REPO = 'Inam-Ur-Rehman1/testing';
 const FOLDER_ID = '1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH'; // Drive: Video Studio/coachflow-studio
 const MAX_AGE_HOURS = 26;                                // only recent renders; older artifacts are ignored
 const CHECK_EVERY_MINUTES = 15;                          // a finished render reaches Drive within 15 minutes
+const WORKFLOW = 'daily-forever-render.yml';             // the 4-hour render (GitHub's own cron is unreliable)
+const SLOT_HOURS = 4, START_AFTER_MINUTES = 5;           // slots start 00/04/08/12/16/20 UTC
 
 /** Run once on a fresh install: marks the current artifacts as handled and creates the 15-minute trigger. */
 function setup() {
@@ -53,12 +59,13 @@ function replaceTrigger_() {
   ScriptApp.newTrigger('deliverDailyVideo').timeBased().everyMinutes(CHECK_EVERY_MINUTES).create();
 }
 
-/** Hourly: deliver each new licensed daily video (.json first, then .mp4) — once. */
+/** Every 15 minutes: start a missed render, then deliver each new licensed daily video (.json first, then .mp4) — once. */
 function deliverDailyVideo() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(1000)) return; // the previous run is still busy
   try {
     const props = PropertiesService.getScriptProperties();
+    startMissedRender_(props);
     const cutoff = Date.now() - MAX_AGE_HOURS * 3600 * 1000;
     const fresh = listArtifacts_().filter(function (a) {
       return !props.getProperty('artifact:' + a.id) && new Date(a.created_at).getTime() >= cutoff;
@@ -82,6 +89,33 @@ function deliverDailyVideo() {
     });
   } finally {
     lock.releaseLock();
+  }
+}
+
+/**
+ * The render clock. GitHub's scheduled runs proved unreliable (none fired on 2026-12-02/03), so every check also makes
+ * sure the current 4-hour slot's render has started: if no "Daily forever render" run exists since the slot began
+ * (+5 min), it starts one (workflow_dispatch on main). The workflow's own one-per-slot check stops any duplicate.
+ * Needs the token's "Actions: Read and write"; with read-only it only logs a note and delivery carries on.
+ */
+function startMissedRender_(props) {
+  try {
+    const now = new Date(Date.now());
+    const slotStart = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(),
+                               Math.floor(now.getUTCHours() / SLOT_HOURS) * SLOT_HOURS);
+    if (now.getTime() - slotStart < START_AFTER_MINUTES * 60e3) return;
+    const slot = new Date(slotStart).toISOString().slice(0, 13); // e.g. 2026-12-03T08
+    if (props.getProperty('started:' + slot)) return;
+    const base = 'https://api.github.com/repos/' + REPO + '/actions/workflows/' + WORKFLOW;
+    const runs = JSON.parse(gh_(base + '/runs?per_page=1&created=' + encodeURIComponent('>=' + new Date(slotStart).toISOString())).getContentText());
+    if ((runs.total_count || 0) > 0) { props.setProperty('started:' + slot, 'github'); return; }
+    const res = gh_(base + '/dispatches', { method: 'post', contentType: 'application/json', payload: JSON.stringify({ ref: 'main' }) });
+    if (res.getResponseCode() !== 204) throw new Error('HTTP ' + res.getResponseCode());
+    props.setProperty('started:' + slot, new Date(Date.now()).toISOString());
+    Logger.log('Started the render for slot ' + slot + ' UTC (no run had started).');
+  } catch (e) {
+    Logger.log('Could not start a missed render: ' + e.message + ' — give the token "Actions: Read and write" ' +
+               '(github.com/settings/personal-access-tokens → CoachFlow Drive delivery → Actions). Delivery continues.');
   }
 }
 

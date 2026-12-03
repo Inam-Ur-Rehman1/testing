@@ -256,10 +256,16 @@ psych `tactic`.
   no new history entry. The Drive delivery skips a file name that is already in the folder
   or "Uploaded", so the old pair must be deleted from Drive first — by the owner: files the delivery script made belong to
   the channel account, which Claude's Drive connector can't delete.
+- **Render clock = the delivery Apps Script (user, 2026-12-03: "provide videos before every 4 hour").** GitHub's `schedule`
+  never fired in this repo (0 scheduled runs ever; 2026-12-03 08:00 and 08:41 UTC both missed), so every 15-minute delivery
+  check also runs `startMissedRender_()`: when no "Daily forever render" run exists 5 minutes into the current 4-hour UTC
+  slot, it dispatches one on `main` (once per slot, property `started:<slot>`); the workflow's one-per-slot check stops any
+  duplicate. The token needs **Actions: Read and write**; read-only only logs how to fix it and delivery carries on. The
+  crons stay as a second path.
 - **Google Drive delivery (automatic, no Claude / chat dependency):** the owner's Apps Script project "CoachFlow Drive
   delivery" (`apps-script/coachflow-drive-delivery.gs`, in the YouTube channel account, **15-minute trigger** — on time for the
   owner's every-4-hours uploader; `useFastDelivery()` switches an installed copy without re-running setup) reads GitHub
-  Actions with a read-only fine-grained token (script property `GITHUB_TOKEN`: repo `testing`, Actions: Read-only),
+  Actions with a fine-grained token (script property `GITHUB_TOKEN`: repo `testing`, Actions: Read and write — write only to start missed renders),
   downloads each new `daily-video-N` artifact (≤ 26 h old) once, and saves the pair into Drive `Video Studio/coachflow-studio`
   (folder id `1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH`) — the `.json` first, then the `.mp4`, identical base names — only if
   `voice-licence.txt` says `commercial:<plan>` and the `.mp4` isn't already in the folder or its "Uploaded" subfolder.
