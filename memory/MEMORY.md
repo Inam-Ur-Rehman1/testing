@@ -22,6 +22,13 @@ Read the relevant note before building anything new. These are study notes; buil
   hashtags), tags exactly shorts / motivation / discipline / mindset / stickman, a pinned question asking who they picked.
 - Race retention rules + benchmark links: CLAUDE.md "Retention & creative study rules" (twist every ≤ 6 s, fake-out, 1-line prompt). Survival-chase ("Who Escapes?") = studied only.
 - Race micro-drama (strain, Impact, HOW?! payoffs, rain → snow/embers → GoldenSpot, ≤ 5 px shake, 122–131 BPM): CLAUDE.md. Never re-render delivered / uploaded videos.
+- Race 9:16 eye-tracking layout (user, 2026-12-03): Zone A y 200–380 HUD (live line + 2–4 word bet, 20 px apart) · Zone B
+  y 420–1280 the subject, ≤ 40 % empty at frame 0 (`scripts/audit-race-frame0.py`) · Zone C y 1300–1520 callouts / DAYS
+  LATER cards · everything in x 120–920 · ≥ 20 px between labels · a pattern reset every ≤ 4 s incl. ~40 % / ~80 % (opening
+  ×1.35 tease at 1.6 s on the fake-out lead + `resets`) · 2–4 word cards, word gap 0.28 em, stroke + shadow. CLAUDE.md.
+- Race visual mastery (user, 2026-12-03): **60 fps** (H.264, bt709, yuv420p; beats still in 1/30 s ticks), off-white
+  #F4F4F6 secondary text, neon gold / cyan / crimson only on the one focal racer per beat (`focusAt`), 3.5 % film grain,
+  rim glow, spring() pops on counter milestones + callouts. The request's "organs" don't exist in race videos.
 - GitHub's cron never fires here: the delivery Apps Script starts each 4-hour slot's render (token Actions: Read and write).
 - The owner's channel uploader runs every 4 hours (since 2026-12-03 11:24 PKT ≈ 2 h 24 min after each render slot). The
   Drive delivery checks GitHub every 15 minutes and a :41 backup run covers late / dropped :00 runs, so each slot's video

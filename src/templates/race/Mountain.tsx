@@ -2,7 +2,7 @@ import React from "react";
 import { walk, type Pose, joints } from "../viral/rig";
 import { Bubble, Count, GoldenSpot, Impact, Racer, Smoke, Tag, bubbleBox, bubbleOn, countBox, hiddenCounts, measure, popAgeOf, useTick } from "./fx";
 import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, focusAt, fr, leaderAt, lerp, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
-import { GROUND, mute, tagPlan } from "./zones";
+import { GROUND, OFF_WHITE, mute, tagPlan } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
 // mountain-climb-race: 3–4 colour-coded climbers race up a dark stormy face with live % counters. The leader hits a
@@ -19,6 +19,11 @@ const ROUTES = [
   [[840, 1430], [800, 1300], [850, 1170], [780, 1040], [736, 906], [716, 842], [650, 760], [600, 650], [540, 560]],
 ].map((pts) => pts.map(([x, y]) => [X(x), Y(y)]));
 const FACE = [[40, 1480], [160, 1240], [250, 1150], [330, 1000], [420, 820], [480, 650], [540, 520], [600, 630], [650, 750], [716, 826], [762, 930], [840, 1060], [920, 1220], [1040, 1480]].map(([x, y]) => [X(x), Y(y)]);
+// the distant range (screen coordinates; the face hides its middle): far ridge hazier, near ridge lighter and lower
+const RIDGES = [
+  { fill: "#283041", rim: "rgba(170,186,224,0.34)", pts: [[-20, 770], [60, 706], [128, 748], [200, 664], [262, 718], [330, 676], [400, 720], [640, 700], [706, 660], [780, 716], [852, 646], [924, 704], [996, 668], [1100, 740]] },
+  { fill: "#343a48", rim: "rgba(186,200,236,0.3)", pts: [[-20, 930], [54, 872], [112, 902], [172, 842], [236, 894], [300, 866], [360, 910], [760, 900], [820, 858], [880, 896], [944, 836], [1008, 884], [1100, 860]] },
+];
 const routeFor = (r: RaceSpec, i: number) => (r.racers.length <= 3 ? [ROUTES[0], ROUTES[1], ROUTES[3]][i] : ROUTES[i]);
 const lengths = (pts: number[][]) => pts.slice(1).map((p, k) => Math.hypot(p[0] - pts[k][0], p[1] - pts[k][1]));
 const at = (pts: number[][], p: number) => {
@@ -100,6 +105,16 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       </defs>
       <rect x={0} y={0} width={1080} height={1920} fill="url(#mtSky)" />
       <ellipse cx={520} cy={620} rx={600} ry={300} fill="rgba(190,205,255,0.08)" />
+      {/* a distant range behind the face (atmospheric depth): fills Zone B's flanks so the subject never floats in flat sky */}
+      {RIDGES.map((g, k) => (
+        <g key={k}>
+          <polygon points={`-20,${GROUND + 40} ${g.pts.map((p) => p.join(",")).join(" ")} 1100,${GROUND + 40}`} fill={g.fill} />
+          <polyline points={g.pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={g.rim} strokeWidth={3} strokeLinejoin="round" />
+          {g.pts.filter((_, n) => n % 2 === 1).map(([x, y], n) => (
+            <path key={n} d={`M ${x - 26} ${y + 30} L ${x} ${y} L ${x + 24} ${y + 28} L ${x + 9} ${y + 22} L ${x - 2} ${y + 34} Z`} fill="rgba(214,224,245,0.16)" />
+          ))}
+        </g>
+      ))}
       {won && <circle cx={SUMMIT.x} cy={SUMMIT.y - 30} r={200} fill="url(#mtGlow)" opacity={smooth((f - fr(r.finish)) / 20) * 0.6} />}
       <GoldenSpot x={SUMMIT.x} y={SUMMIT.y} at={fr(r.finish)} top={SUMMIT.y - 90} />
       <polygon points={`0,1920 0,${FACE[0][1]} ${FACE.map((p) => p.join(",")).join(" ")} 1080,${FACE[FACE.length - 1][1]} 1080,1920`} fill="url(#mtRock)" stroke="#646a76" strokeWidth={3} />
@@ -111,8 +126,9 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       <line x1={SUMMIT.x} y1={SUMMIT.y} x2={SUMMIT.x} y2={SUMMIT.y - 88} stroke="#ddd" strokeWidth={5} />
       <path d={`M ${SUMMIT.x} ${SUMMIT.y - 88} q 34 ${8 + 6 * Math.sin(f / 4)} 66 0 l 0 34 q -32 ${-8 + 6 * Math.sin(f / 4 + 1)} -66 0 Z`} fill={won ? `rgb(${ACCENTS.gold})` : "#E6E6E6"}
         style={{ filter: won ? `drop-shadow(0 0 16px ${rgba(ACCENTS.gold, 0.9)})` : undefined }} />
-      {/* false-peak marker + cloud cap over the real summit */}
-      <text x={FALSE_PEAK.x + 26} y={FALSE_PEAK.y - 22} fontFamily="Inter, sans-serif" fontWeight={800} fontSize={24} fill="#fff" opacity={0.24}>PEAK?</text>
+      {/* false-peak marker (up and right of the peak, clear of the leader's route) + cloud cap over the real summit */}
+      <text x={FALSE_PEAK.x + 62} y={FALSE_PEAK.y - 50} fontFamily="Inter, sans-serif" fontWeight={800} fontSize={26} fill={OFF_WHITE}
+        stroke="rgba(0,0,0,0.6)" strokeWidth={5} paintOrder="stroke" opacity={1 - smooth((f - fr(r.false_peak ?? 99) - 20) / 16)}>PEAK?</text>
       {cap > 0.01 && [[540, 430, 150, 66], [460, 560, 190, 72], [600, 590, 200, 66], [530, 500, 170, 64], [690, 640, 140, 48]].map(([cx, cy, rx, ry], k) => (
         <ellipse key={k} cx={X(cx) + Math.sin(f / 40 + k) * 14} cy={Y(cy)} rx={rx} ry={ry} fill="url(#mtCloud)" opacity={0.97 * cap} />
       ))}

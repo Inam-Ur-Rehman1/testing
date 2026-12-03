@@ -4,7 +4,7 @@ import type { VideoSpec } from "../../types";
 import { PALETTES } from "../../types";
 import { SAFE } from "../viral/layout";
 import { CamContext, Callout, EndPrompt, Grain, Header, JumpCard, WeatherLayer, popAgeOf, shakeAt } from "./fx";
-import { STAGE_MID, TICK, cameraAt, clamp, fr, impactsOf, raceOf, type RaceLayout } from "./spec";
+import { CLOSE, STAGE_MID, TICK, cameraAt, clamp, fr, impactsOf, raceOf, type RaceLayout } from "./spec";
 import { ZONE } from "./zones";
 import type { LayoutKit } from "./kit";
 import { barbell } from "./Barbell";
@@ -23,6 +23,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
 // SFX on every rep / climb / crash / time jump; everything fades over the final 0.5 s so the loop back to frame 0 is clean.
 export const MUSIC = 0.8, END_FADE_S = 0.5, MUSIC_FADE_IN = 2;
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const P2 = (v: number) => v.toFixed(3);
 // volume over the final 0.5 s, in video frames (60 fps race videos → the last 30 frames)
 export const endFade = (frame: number, total: number, fps: number) =>
   interpolate(frame, [total - 1 - END_FADE_S * fps, total - 1], [1, 0], { ...CLAMP, easing: Easing.inOut(Easing.sin) });
@@ -52,6 +53,7 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const wx = kit.weather?.(r, f);
   const promptAt = fr(r.prompt_at);
   const livePop = kit.milestone ? popAgeOf((t) => kit.milestone!(r, t), f) : undefined;
+  const busy = clamp((cam.z - 1) / (CLOSE - 1)); // 0 in the wide shot → 1 in a full close-up
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       {/* the race, clipped to the safe window; the camera moves the scene, never the text */}
@@ -64,8 +66,9 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
         {wx && <WeatherLayer kind={wx.kind} k={wx.k} />}
         {/* the video's palette as a soft ambient light on the stage (rotated per video) */}
         <AbsoluteFill style={{ background: `radial-gradient(ellipse 62% 30% at 48% 44%, rgba(${tint},0.11) 0%, rgba(${tint},0) 100%)`, mixBlendMode: "screen" }} />
-        {/* Zone A / Zone C read on a slightly darker band: the HUD stays high-contrast over any scene */}
-        <AbsoluteFill style={{ background: `linear-gradient(to bottom, rgba(0,0,0,0.6) ${SAFE.top}px, rgba(0,0,0,0) ${ZONE.B.top + 10}px, rgba(0,0,0,0) ${ZONE.B.bottom}px, rgba(0,0,0,0.5) ${SAFE.bottom}px)` }} />
+        {/* Zone A / Zone C read on a darker band so the HUD stays high-contrast over any scene; in a close-up the magnified
+            scene (bars, the finish beam) fills the frame, so the band deepens with the zoom and nothing fights the header */}
+        <AbsoluteFill style={{ background: `linear-gradient(to bottom, rgba(0,0,0,${P2(0.6 + 0.28 * busy)}) ${SAFE.top}px, rgba(0,0,0,${P2(0.15 + 0.65 * busy)}) ${ZONE.A.bottom - 8}px, rgba(0,0,0,0) ${ZONE.B.top + 10}px, rgba(0,0,0,0) ${ZONE.B.bottom}px, rgba(0,0,0,${P2(0.5 + 0.2 * busy)}) ${SAFE.bottom}px)` }} />
       </AbsoluteFill>
       {/* HUD — Zone A: the live counter + bet, on screen at frame 0, giving way to the debate prompt at the end (no brand card) */}
       <Header live={kit.live?.(r, f)} bet={r.header} hide={clamp((f - promptAt) / 8)} livePop={livePop} />

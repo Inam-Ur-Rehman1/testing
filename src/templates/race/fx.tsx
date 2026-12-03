@@ -145,6 +145,8 @@ export const Tag: React.FC<{ spot: TagSpot; text: string; color: string; focus?:
   const fill = focus ? rgba(ACCENTS[focus], 0.24) : out ? "rgba(255,255,255,0.06)" : rgba(mute(color), 0.2);
   return (
     <g opacity={k} style={focus ? { filter: `drop-shadow(0 0 10px ${rgba(ACCENTS[focus], 0.75)})` } : undefined}>
+      {/* a solid dark base under the tint: the off-white name stays high-contrast on any floor (Day 365 snow, the golden spot) */}
+      <rect x={spot.x - spot.w / 2} y={spot.y - spot.h / 2} width={spot.w} height={spot.h} rx={spot.h / 2} fill="rgba(8,10,16,0.84)" />
       <rect x={spot.x - spot.w / 2} y={spot.y - spot.h / 2} width={spot.w} height={spot.h} rx={spot.h / 2} fill={fill} stroke={rgba(ring, out ? 0.4 : 1)} strokeWidth={focus ? 3 : 2.5} />
       <text x={spot.x + spot.spacing / 2} y={spot.y + spot.size * 0.36} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={spot.size} letterSpacing={spot.spacing} fill={OFF_WHITE}>{text}</text>
     </g>

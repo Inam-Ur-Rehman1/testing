@@ -10,6 +10,7 @@ import type { LayoutKit, Sfx } from "./kit";
 // Zone B framing: the bar at y 600 spans the column (posts at x 150 / 890), the rep counters sit just above it, the racers
 // hang from it (feet ~y 1080) and drop to the floor at y 1176 when they let go.
 const BAR_Y = 600, SCALE = 1.22, XS = lanes(3, 250), POSTS = [150, 890], COUNT_Y = BAR_Y - 44, COUNT_SIZE = 48;
+const RIG_Y = 440; // the lighting truss just inside Zone B (its lamps hang to y 498, above the counters)
 const PER_DAY: Record<string, number> = { steady: 20, burnout: 45, quitter: 8 };
 // already mid-set at frame 0 (mid-action hook): reps done so far, mid-pull
 const START_CYCLES: Record<string, number> = { steady: 3.3, burnout: 5.6, quitter: 2.2 };
@@ -102,7 +103,23 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       <rect x={0} y={0} width={1080} height={GROUND} fill="url(#puSky)" />
       <ellipse cx={520} cy={640} rx={600} ry={320} fill="rgba(190,205,255,0.07)" />
       {/* back wall: panel seams + the live day, huge and faint behind the racers */}
-      {[260, 395, 645, 780].map((x) => <line key={x} x1={x} y1={430} x2={x} y2={GROUND} stroke="rgba(255,255,255,0.045)" strokeWidth={3} />)}
+      {[260, 395, 645, 780].map((x) => <line key={x} x1={x} y1={RIG_Y + 16} x2={x} y2={GROUND} stroke="rgba(255,255,255,0.06)" strokeWidth={3} />)}
+      {/* the lighting rig at the top of Zone B: a truss with one lamp over each racer (the source of its cone of light) */}
+      <g stroke="rgba(226,232,245,0.2)" strokeWidth={3} fill="none">
+        <line x1={POSTS[0]} y1={RIG_Y} x2={POSTS[1]} y2={RIG_Y} />
+        <line x1={POSTS[0]} y1={RIG_Y + 16} x2={POSTS[1]} y2={RIG_Y + 16} />
+        <polyline strokeWidth={2} points={Array.from({ length: 19 }, (_, k) => `${POSTS[0] + k * ((POSTS[1] - POSTS[0]) / 18)},${k % 2 ? RIG_Y + 16 : RIG_Y}`).join(" ")} />
+      </g>
+      {XS.map((x, i) => {
+        const c = fo.i === i ? ACCENTS[fo.accent] : mute(r.racers[i].color);
+        return (
+          <g key={i}>
+            <line x1={x} y1={RIG_Y + 16} x2={x} y2={RIG_Y + 28} stroke="rgba(226,232,245,0.3)" strokeWidth={3} />
+            <path d={`M ${x - 18} ${RIG_Y + 28} L ${x + 18} ${RIG_Y + 28} L ${x + 26} ${RIG_Y + 58} L ${x - 26} ${RIG_Y + 58} Z`} fill="#2b2f3a" stroke="rgba(226,232,245,0.24)" strokeWidth={2} />
+            <ellipse cx={x} cy={RIG_Y + 58} rx={24} ry={6} fill={rgba(c, outAt(i) ? 0.25 : 0.75)} />
+          </g>
+        );
+      })}
       <text x={520} y={1120} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={250} fill="#fff" opacity={0.065}>{`DAY ${dayAt(r, f)}`}</text>
       {/* Day 1: one cold overhead spotlight in the dark (rain on Day 100, snow + embers on Day 365, gold on the winner) */}
       {w.kind === "clear" && <polygon points={`${XS[1] - 70},420 ${XS[1] + 70},420 905,${GROUND} 135,${GROUND}`} fill="rgba(215,225,255,0.07)" />}

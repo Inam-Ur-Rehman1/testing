@@ -303,6 +303,218 @@ class MicroDramaTests(unittest.TestCase):
         self.assertGreater(rms(16, 20), rms(1, 5))  # the last stretch is louder / denser than the opening
 
 
+def node(module, body):
+    """Runs `body` (JS, with the TS module bound to m and an Inter-metrics text measure bound to measure) and returns its JSON."""
+    metrics = (ROOT / "src" / "templates" / "viral" / "inter-metrics.json").as_posix()
+    js = (f"import('{(ROOT / RACE_DIR / module).as_posix()}').then(async (m) => {{ const fs = await import('node:fs');"
+          f" const M = JSON.parse(fs.readFileSync('{metrics}', 'utf8'));"
+          f" const measure = (s, size, tr = 1) => {{ const c = Array.from(s); return c.reduce((a, ch) => a + (M.widths[ch] ?? M.fallback), 0) * size + tr * Math.max(0, c.length - 1); }};"
+          f" const out = (() => {{ {body} }})(); console.log(JSON.stringify(out)); }});")
+    r = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    return json.loads(r.stdout.strip().splitlines()[-1])
+
+
+# the racers' x positions per layout, as each layout file sets them (checked against the sources below)
+LANES = {"barbell-elimination": "lanes(4, 190)", "pullup-bar-endurance": "lanes(3, 250)",
+         "rope-climb-race": "lanes(n, n >= 5 ? 170 : 200)", "mountain-climb-race": "[210, 410, 620, 820] / [210, 410, 820]"}
+
+
+def tag_xs(layout, n):
+    if layout == "mountain-climb-race":
+        return [210, 410, 620, 820] if n == 4 else [210, 410, 820]
+    gap = {"barbell-elimination": 190, "pullup-bar-endurance": 250}.get(layout, 170 if n >= 5 else 200)
+    return [520 + (k - (n - 1) / 2) * gap for k in range(n)]
+
+
+class NineSixteenZoneTests(unittest.TestCase):
+    """CLAUDE.md "9:16 eye-tracking layout" (user, 2026-12-03): Zone A y 200–380, Zone B 420–1280, Zone C 1300–1520,
+    everything inside x 120–920, ≥ 20 px between labels / pills / HUD boxes, 2–4 word cards with a 0.28 em word gap."""
+
+    def inside(self, b, top, bottom, what):
+        self.assertGreaterEqual(b["y"], top - 0.01, what)
+        self.assertLessEqual(b["y"] + b["h"], bottom + 0.01, what)
+        self.assertGreaterEqual(b["x"], 120 - 0.01, what)
+        self.assertLessEqual(b["x"] + b["w"], 920 + 0.01, what)
+
+    def test_layout_sources_match_the_tested_lanes(self):
+        self.assertIn("XS = lanes(4, 190)", read(f"{RACE_DIR}/Barbell.tsx"))
+        self.assertIn("XS = lanes(3, 250)", read(f"{RACE_DIR}/Pullup.tsx"))
+        self.assertIn("lanes(n, n >= 5 ? 170 : 200)", read(f"{RACE_DIR}/Rope.tsx"))
+        mtn = read(f"{RACE_DIR}/Mountain.tsx")
+        self.assertIn("const X = (x: number) => x - 20", mtn)
+        self.assertTrue(all(f"[[{x}, 14" in mtn for x in (230, 430, 640, 840)))  # route starts 230 / 430 / 640 / 840 → −20
+
+    def test_hud_cards_sit_in_their_zones_with_a_20_px_gap(self):
+        for layout in rs.LAYOUTS:
+            for k in range(6):
+                r = sample(layout, k)[0]["race"]
+                c = r.get("counter") or {"from": 60, "to": 240, "unit": "KG"}
+                lives = {"barbell-elimination": [f"{kg} {c.get('unit', 'KG')}" for kg in range(c["from"], c["to"] + 1, 10)],
+                         "pullup-bar-endurance": ["DAY 1", "DAY 365"]}.get(layout)
+                if lives is None:
+                    lives = [f"{x['name']} LEADS" for x in r["racers"] if x.get("role") != "rookie"] + [f"{x['name']} WINS" for x in r["racers"] if x.get("winner")]
+                cards = [x["callout"] for x in r["racers"] if x.get("callout")]
+                got = node("zones.ts", f"const lives = {json.dumps(lives)}; return {{ headers: lives.map((l) => m.headerLayout(l, {json.dumps(r['header'])}, measure)),"
+                                       f" prompt: m.promptLayout({json.dumps(r['end_prompt'])}, measure), callouts: {json.dumps(cards)}.map((c) => m.calloutLayout(c, measure)),"
+                                       f" jumps: {json.dumps([e['card'] for e in r.get('events', [])])}.map((c) => m.jumpLayout(c, measure)), band: m.JUMP_BAND }};")
+                for h in got["headers"]:
+                    self.assertTrue(h["live"]["fits"] and h["bet"]["fits"], (layout, h))
+                    self.assertEqual((len(h["live"]["lines"]), len(h["bet"]["lines"])), (1, 1))
+                    for b in h["boxes"]:
+                        self.inside(b, 200, 380, (layout, "header", b))
+                    live, bet = h["boxes"]
+                    self.assertGreaterEqual(bet["y"] - (live["y"] + live["h"]), 20 - 0.01)  # live line ↔ bet
+                p = got["prompt"]
+                self.assertTrue(p["fits"] and len(p["lines"]) == 1 and p["size"] >= 56, p)
+                self.inside(p["box"], 200, 380, (layout, "prompt"))
+                for c in got["callouts"]:
+                    self.assertTrue(c["fits"] and len(c["lines"]) <= 2 and c["size"] >= 60, c)
+                    self.inside(c["box"], 1300, 1520, (layout, "callout", c))
+                for j in got["jumps"]:
+                    self.assertTrue(j["fits"] and len(j["lines"]) == 1, j)
+                    self.inside(j["box"], 1300, 1520, (layout, "jump card"))
+                b = got["band"]
+                self.assertTrue(1300 <= b["top"] and b["top"] + b["height"] <= 1520, b)
+
+    def test_name_tags_fit_zone_b_and_never_touch(self):
+        for layout in rs.LAYOUTS:
+            for k in range(12):
+                r = sample(layout, k)[0]["race"]
+                names = [x["name"] for x in r["racers"]]
+                spots = node("zones.ts", f"return m.tagPlan({json.dumps(names)}, {json.dumps(tag_xs(layout, len(names)))}, measure).map(m.tagBox).map((b, i) => ({{ ...b, size: m.tagPlan({json.dumps(names)}, {json.dumps(tag_xs(layout, len(names)))}, measure)[i].size }}));")
+                for b in spots:
+                    self.inside(b, 420, 1280, (layout, names, b))
+                    self.assertGreaterEqual(b["size"], 16, (layout, names))
+                    self.assertGreaterEqual(b["y"], 1176, "tags sit under the floor line")
+                for a in range(len(spots)):
+                    for c in range(a + 1, len(spots)):
+                        A, C = spots[a], spots[c]
+                        apart = max(C["x"] - (A["x"] + A["w"]), A["x"] - (C["x"] + C["w"]), C["y"] - (A["y"] + A["h"]), A["y"] - (C["y"] + C["h"]))
+                        self.assertGreaterEqual(apart, 20 - 0.01, (layout, names[a], names[c]))
+
+    def test_cards_are_2_to_4_words_with_the_word_gap(self):
+        for layout, heads in rs.HEADERS.items():
+            for h in heads:
+                self.assertTrue(2 <= len(h.split()) <= 4 and rs.card_lines(h, 36, lines=1), h)
+        for prompts in rs.PROMPTS.values():
+            for p in prompts:
+                self.assertTrue(2 <= len(p.split()) <= 4 and rs.card_lines(p, 60, lines=1), p)
+        zones = read(f"{RACE_DIR}/zones.ts")
+        self.assertIn("export const WORD_GAP = 0.28", zones)
+        self.assertIn("export const PAD = 20", zones)
+        fx = read(f"{RACE_DIR}/fx.tsx")
+        self.assertIn('gap: `${WORD_GAP}em`', fx)  # explicit word spacing on every HUD card
+        self.assertIn('WebkitTextStroke: "1.5px rgba(0,0,0,0.55)"', fx)  # subtle dark stroke + drop shadow
+        for name in ("Header", "Callout", "JumpCard", "EndPrompt"):
+            part = fx.split(f"export const {name}", 1)[1].split("\n};", 1)[0]
+            self.assertIn("<Words", part, name)
+
+    def test_scene_is_framed_on_zone_b(self):
+        spec_ts = read(f"{RACE_DIR}/spec.ts")
+        self.assertIn("STAGE_MID = 850", spec_ts)  # the camera centres its subject on Zone B
+        for f in ("Barbell", "Pullup", "Rope", "Mountain"):
+            src = read(f"{RACE_DIR}/{f}.tsx")
+            self.assertIn("wide: () => ({ x: 540, y: STAGE_MID })", src, f)  # wide shot: scene = screen
+            self.assertIn("tagPlan(", src, f)
+        self.assertIn("export const GROUND = 1176", read(f"{RACE_DIR}/zones.ts"))
+
+
+class AttentionResetTests(unittest.TestCase):
+    """Zero-gap pacing (user, 2026-12-03): frame 0 mid-motion, a pattern reset every 2–4 s and around 40 % / 80 %."""
+
+    def test_a_reset_at_least_every_4_seconds_and_at_40_and_80_percent(self):
+        for layout in rs.LAYOUTS:
+            for k in range(12):
+                r = sample(layout, k)[0]["race"]
+                self.assertLessEqual(rs.attention_gap(r), rs.RESET_GAP + 1e-9, (layout, k, rs.attention_moments(r)))
+                for mark in rs.MARKS:
+                    self.assertTrue(any(abs(a - mark * r["seconds"]) <= rs.MARK_TOL for a in rs.attention_moments(r)), (layout, k, mark))
+                self.assertLessEqual(r["resets"][0]["at"], 2.0)  # the opening tease push-in
+                lead = r["racers"][r["resets"][0]["focus"]]
+                self.assertTrue(lead.get("mystery") or lead.get("role") in ("surge", "burnout", "falsepeak"), (layout, lead))
+
+    def test_the_gate_rejects_a_flat_stretch(self):
+        video = sample("pullup-bar-endurance")[0]
+        flat = json.loads(json.dumps(video))
+        flat["race"]["resets"] = flat["race"]["resets"][:1]
+        for e in flat["race"]["events"]:
+            e["at"] = round(e["at"] + 0.0, 1)
+        flat["race"]["events"] = flat["race"]["events"][:1]
+        res = rs.check(flat, [], gen.safety_failures)
+        self.assertTrue(any("attention reset" in m for m in res["structure"]), res["structure"])
+
+    def test_the_camera_pushes_in_on_each_reset(self):
+        for layout in rs.LAYOUTS:
+            r = sample(layout, 1)[0]["race"]
+            pos = [[tag_xs(layout, len(r["racers"]))[i], 900] for i in range(len(r["racers"]))]
+            for st in r["resets"]:
+                c = camera(r, [st["at"] + 0.9], pos, wide=(540, 850))[0]
+                self.assertGreater(c["z"], 1.25, (layout, st))
+                self.assertLess(abs(c["x"] - max(540 / c["z"], min(1080 - 540 / c["z"], pos[st["focus"]][0]))), 2)
+
+    def test_one_neon_focus_per_beat(self):
+        for layout in rs.LAYOUTS:
+            r = sample(layout, 2)[0]["race"]
+            outs = sorted((x["out"], i) for i, x in enumerate(r["racers"]) if "out" in x)
+            w = next(i for i, x in enumerate(r["racers"]) if x.get("winner"))
+            got = node("spec.ts", f"const r = {json.dumps(r)}; return [30, ...{json.dumps([round(t * 30) - 20 for t, _ in outs])}, {round(r['finish'] * 30) + 10}].map((f) => m.focusAt(r, f));")
+            self.assertEqual(got[0], {"i": r["resets"][0]["focus"], "accent": "cyan"})  # the opening tease
+            for (t, i), g in zip(outs, got[1:-1]):
+                self.assertEqual(g, {"i": i, "accent": "crimson"}, (layout, t))  # the racer about to fail
+            self.assertEqual(got[-1], {"i": w, "accent": "gold"})  # the winner
+
+
+class VisualMasteryTests(unittest.TestCase):
+    """60 fps, single-focus colour, film grain, spring pops (user, 2026-12-03 — new videos only)."""
+
+    def test_60_fps_h264_bt709_yuv420p(self):
+        spec_ts = read(f"{RACE_DIR}/spec.ts")
+        self.assertIn("export const FPS = 60;", spec_ts)
+        self.assertIn("export const TICK = 30;", spec_ts)  # beats authored in 1/30 s ticks, sampled at 60 fps
+        self.assertIn("export const videoFps", read("src/timing.ts"))
+        root = read("src/Root.tsx")
+        self.assertIn("fps={videoFps(v)}", root)
+        self.assertIn("fps: videoFps(props.video)", root)
+        render = read("scripts/render-all.mjs")
+        for opt in ('codec: "h264"', 'colorSpace: "bt709"', 'pixelFormat: "yuv420p"'):
+            self.assertIn(opt, render)
+        self.assertIn("const f = (frame * TICK) / fps", read(f"{RACE_DIR}/RaceStudio.tsx"))
+
+    def test_off_white_text_and_three_neon_accents(self):
+        self.assertIn('export const OFF_WHITE = "#F4F4F6"', read(f"{RACE_DIR}/zones.ts"))
+        spec_ts = read(f"{RACE_DIR}/spec.ts")
+        for rgb in ('gold: "250, 204, 21"', 'cyan: "56, 189, 248"', 'crimson: "239, 68, 68"'):  # #FACC15 #38BDF8 #EF4444
+            self.assertIn(rgb, spec_ts)
+        fx = read(f"{RACE_DIR}/fx.tsx")
+        # no faded grey labels: every text is crisp off-white (or dark on the white speech bubble); the only faint
+        # white text left is the huge wall numeral (≥ 80 px at ≤ 10 % — background texture, not a label)
+        for f in ("fx", "Barbell", "Pullup", "Rope", "Mountain"):
+            for tag in re.findall(r"<text\b[^>]*>", read(f"{RACE_DIR}/{f}.tsx"), re.S):
+                fill = re.search(r"fill=(\{[^}]+\}|\"[^\"]+\")", tag).group(1)
+                op = re.search(r"opacity=\{([0-9.]+)\}", tag)
+                size = re.search(r"fontSize=\{([0-9.]+)\}", tag)
+                faint_numeral = fill == '"#fff"' and op and float(op.group(1)) <= 0.1 and size and float(size.group(1)) >= 80
+                self.assertTrue(fill in ("{OFF_WHITE}", '"#111"') or faint_numeral, (f, tag[:120]))
+        for name in ("Tag", "Count", "Bubble"):
+            part = fx.split(f"export const {name}", 1)[1].split("\n};", 1)[0]
+            self.assertIn("OFF_WHITE", part, name)
+        for f in ("Barbell", "Pullup", "Rope", "Mountain"):
+            self.assertIn("focusAt(r, f)", read(f"{RACE_DIR}/{f}.tsx"), f)
+
+    def test_grain_rim_glow_and_spring_pops(self):
+        fx = read(f"{RACE_DIR}/fx.tsx")
+        grain = float(re.search(r"export const GRAIN = ([0-9.]+)", fx).group(1))
+        self.assertTrue(0.03 <= grain <= 0.04, grain)  # subtle 3–4 % film grain
+        self.assertIn("<Grain />", read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertIn("drop-shadow(0 0 ${P(9 * j.s * glow)}px", fx)  # soft outer rim glow on every racer
+        self.assertIn("spring({ frame: t, fps: TICK, config })", fx)  # snappy spring pops
+        self.assertIn("livePop", fx.split("export const Header", 1)[1].split("\n};", 1)[0])
+        self.assertIn("popAge", fx.split("export const Count", 1)[1].split("\n};", 1)[0])
+        for f in ("Barbell", "Pullup", "Rope", "Mountain"):
+            self.assertIn("milestone:", read(f"{RACE_DIR}/{f}.tsx"), f)
+
+
 class RaceCompositionTests(unittest.TestCase):
     def test_no_brand_end_card_and_a_debate_prompt_to_the_last_frame(self):
         for f in Path(ROOT / RACE_DIR).glob("*.ts*"):
@@ -311,7 +523,7 @@ class RaceCompositionTests(unittest.TestCase):
             self.assertNotRegex(txt.upper(), r"FOLLOW\s+FOR\s+MORE", f.name)
             self.assertNotIn("EndCard", txt, f.name)
         studio = read(f"{RACE_DIR}/RaceStudio.tsx")
-        self.assertIn("<EndPrompt text={r.end_prompt} at={promptAt} glow={glow} />", studio)
+        self.assertIn("<EndPrompt text={r.end_prompt} at={promptAt} />", studio)
         self.assertNotRegex(read(f"{RACE_DIR}/fx.tsx").split("export const EndPrompt", 1)[1].split("};", 1)[0], r"until|f >")
 
     def test_frame_0_shows_the_bet_competitors_and_live_counters(self):

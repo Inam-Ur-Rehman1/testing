@@ -62,7 +62,7 @@ const centred = (lines: string[], size: number, top: number, m: Measure): Box =>
 export const headerLayout = (live: string | undefined, bet: string, m: Measure) => {
   const L = live ? fitCard(live, 84, 56, 1, m) : null;
   const B = fitCard(bet, 50, 36, L ? 1 : 2, m);
-  const liveTop = ZONE.A.top, liveH = L ? L.size * LINE : 0, betTop = liveTop + liveH + (L ? 6 : 0);
+  const liveTop = ZONE.A.top, liveH = L ? L.size * LINE : 0, betTop = liveTop + liveH + (L ? PAD : 0);
   const liveBox = L ? centred(L.lines, L.size, liveTop, m) : null, betBox = centred(B.lines, B.size, betTop, m);
   return { live: L, bet: B, liveTop, betTop, boxes: liveBox ? [liveBox, betBox] : [betBox], bottom: betTop + betBox.h };
 };
