@@ -1,7 +1,8 @@
 # CoachFlow Studio — instructions for Claude
 
-Vertical **1080×1920, 30 fps** psychology / mindset Shorts built with Remotion and rendered by GitHub Actions.
-One standalone video is generated, compliance-checked, voiced, rendered and delivered to Google Drive **every day**.
+Vertical **1080×1920, 30 fps** stickman Shorts built with Remotion and rendered by GitHub Actions. **Current format (user,
+2026-12-03): zero-voice multi-competitor race & elimination videos, one every 4 hours (6 a day)** — each one is checked,
+given its own synth track, rendered and delivered to Google Drive.
 **Delivery = the MP4 + a matching `<video-id>.json`** (same base name, character for character) holding
 `{"title", "description", "tags", "pinned_comment"}` for the owner's Google Apps Script YouTube uploader (it reads title /
 description / tags; the pinned comment is pinned by hand). No YouTube upload from GitHub.
@@ -10,7 +11,47 @@ description / tags; the pinned comment is pinned by hand). No YouTube upload fro
 Study notes live in `memory/` (start with `memory/MEMORY.md`). Read the relevant note before building a new format.
 Notes marked "studied only" are not built yet — build them only when the user clearly says create / make it / start.
 
-## Creative direction (mandatory) — 4 archetypes × 11 metaphors
+## Race & elimination studio — the current format (user, 2026-12-03)
+Zero spoken voiceover, zero lecture text, no brand end card. Built on the *mechanics* of 12–30M-view race / elimination
+Shorts — never their characters, lines or titles. `template: "race"` + a `race` spec in scripts.json → `src/templates/race/`.
+| `layout` | Racers | Story |
+|---|---|---|
+| `barbell-elimination` | 3 traits + the mystery `???` | weight ticks 60 → 240 KG (live in the header, huge on the wall); each cracks and drops the bar (close-up, callout, crash) until only ??? holds → "WHO IS ??? COMMENT YOUR GUESS." |
+| `pullup-bar-endurance` | quitter · burnout · steady winner | live rep counters; 30 / 100 / 365 DAYS LATER cards (bass drop + rain / snow / dawn); 2–3 word bubbles ("I'll start tomorrow", "He was lucky"); the obsessive burns out, the steady one wins |
+| `rope-climb-race` | 2 surgers · burnout · winner · DAY 1 rookie | live % counters; the surgers shoot ahead then fall in smoke; the winner reaches the flag and pulls DAY 1 up |
+| `mountain-climb-race` | false-peak leader · storm victim · fader · comeback winner | stormy face, live % counters, a false peak (lightning tears the cloud cap off the real summit), the slow starter comes back to win |
+- **Frame 0 = mid-action:** every racer, every live counter and the bet header ("LAST ONE HOLDING WINS", "WHO REACHES THE
+  TOP?") are on screen at frame 0 — no fade-in (the music fades in over 2 frames only).
+- **Camera** (`cameraKeys` in `spec.ts`): wide → close-up (×1.85) on the racer about to fail → hold through the fail, a 2–3
+  word callout and the crash SFX → pan to the next survivor → wide; finale: close on the winner (×1.55), then back out wide
+  for the debate prompt. Fails are ≥ 4 s apart so each close-up lands cleanly; a short screen shake on every crash.
+- **End:** the debate / comment prompt ("WHICH ONE ARE YOU?", "WHO IS ??? COMMENT YOUR GUESS.") replaces the bet header and
+  holds to the last frame, over the still-visible race — never "COACHFLOW", "FOLLOW FOR MORE" or any brand card.
+- **Length 25–35 s** (the generator makes ≈ 28.5–30 s).
+- **Sound:** a driving synthwave track per video (`generate-audio-assets.py --race`: key / tempo / progression seeded per
+  video, four-on-the-floor kick, side-chained bass, pads, a 16th-note arp, a riser into every event) exactly as long as the
+  video with a 0.5 s fade-out; SFX: rep / climb ticks, crash thuds, barbell clank, thunder, a bass drop on every elimination
+  and time jump. Every sound fades over the final 0.5 s so the loop back to frame 0 is clean. All synthesized here → owned.
+- **No voice:** race videos are `voice: "none"`; the workflow skips the ElevenLabs step (no key needed) and the generator
+  writes `output/voice-licence.txt` as `<id> commercial:no-voice`, which the Drive delivery accepts (`^<id> commercial:`).
+- **Casting** (`scripts/race_studio.py`): trait libraries (losers, surgers, burnouts, quitters, winners, rookies — each trait
+  has its own glowing colour), jittered beats, rotated palette. **Rotation:** the layout never repeats back-to-back
+  (least-recently-used first) · a cast never repeats · the winner trait doesn't headline again within the last **7** videos
+  (the barbell's ??? is exempt) · palette not in the last 2.
+- **Checks on every video:** structure (racer counts, one winner, fails ≥ 4 s apart, 25–35 s), variety, advertiser-friendly
+  text, safe-zone text fit (bet and prompt ≤ 2 lines, callouts 2–3 words, bubbles ≤ 3 words, names ≤ 13 characters), metadata.
+- **SEO** (`upload_meta.build_race`): `title` = a bet / curiosity hook under 65 characters incl. " #shorts" ("Fear vs Ego vs
+  Anger vs ???", "Who Holds 240 KG the Longest?") · `description` = 2 lines (the hook, then "Who did you pick? #shorts
+  #motivation #discipline #mindset #stickman") · `tags` = exactly `shorts, motivation, discipline, mindset, stickman` ·
+  `pinned_comment` asks who they picked.
+- Commands: `python3 scripts/auto-generate-daily.py` (this slot's video) · `--dry-run` · `--layout NAME` · `--slot
+  YYYYMMDD-HH` · `--check` (race library lint + the voiced pool) · `--simulate 30` (30 slots) · `--remake-today` (this slot's
+  video again, same file name) · `--format voiced` (the retired voiced format). Tests: `tests/test_race_studio.py`.
+- After a layout change: render stills of all 4 layouts (`node scripts/render-stills.mjs --json <file> <id>=0,…`) and look;
+  frame 0 must show every racer and counter, every fail a close-up.
+
+## Retired voiced format (until 2026-12-03; render with `--format voiced`) — 4 archetypes × 11 metaphors
+The sections below — through "Topic pool & schemas" — describe the voiced format; they still apply to any voiced video.
 Every video uses exactly one archetype (`template`) and one of its metaphors (`metaphor`). Benchmarks are references for
 **mechanics only**.
 | `template` | Benchmark model (mechanics) | Layout | Fields |
@@ -199,16 +240,19 @@ psych `tactic`.
 
 ## Daily automation
 - **No unneeded runs (user, 2026-12-02: "stop things which are not needed"):** spend credits / minutes only on what is
-  delivered. The daily workflow makes **one video a day** — a `check` job stops the run before any install or credit when
-  history already has a video for today (`--made-today-check`); tick **force** on a manual run to make another. Batch
-  renders are manual only. Before triggering anything that voices or renders, ask whether its output will be used.
-- `.github/workflows/daily-forever-render.yml` (daily 13:37 UTC + manual run): one-a-day check → synthesize audio → topic lint + gate
-  tests → `auto-generate-daily.py` (schedule + compliance gate → one-video `scripts.json`, history entry, run-page
-  summary, `output/<id>.json`) → licensed voice → render → `write-upload-meta.py` → artifact `daily-video-N`
-  (**`<id>.mp4` + `<id>.json`** + `voice-licence.txt`, not `compliance.json`) → commits only the history file.
-- **Remake today's video after a fix:** Actions → **Daily forever render** → Run workflow → tick **remake**
-  (`--remake-today`): today's topic again with the same palette, camera move and file name, re-checked by the gate and
-  re-voiced (≈ 225 characters), no new history entry. The Drive delivery skips a file name that is already in the folder
+  delivered. The daily workflow makes **one video per 4-hour slot** (6 a day, user 2026-12-03) — a `check` job stops the
+  run before any install or render when history already has a video for this slot (`--made-slot-check`, slot key
+  `YYYYMMDD-HH`); tick **force** on a manual run to make another. Batch renders are manual only. Before triggering anything
+  that voices or renders, ask whether its output will be used.
+- `.github/workflows/daily-forever-render.yml` (every 4 hours — cron `0 */4 * * *`, i.e. 00/04/08/12/16/20 UTC = 05/09/13/
+  17/21/01 PKT — + manual run; both jobs check out the latest `main`): one-per-slot check → synthesize SFX → lint + tests →
+  `auto-generate-daily.py` (race pick + checks → one-video `scripts.json`, history entry, run-page summary,
+  `output/<id>.json`, licence line) → race music (`generate-audio-assets.py --race`) → voice (voiced videos only) → render →
+  `write-upload-meta.py` → artifact `daily-video-N` (**`<id>.mp4` + `<id>.json`** + `voice-licence.txt`, not
+  `compliance.json`) → commits only the history file (rebased first, so a merge mid-run can't lose it).
+- **Remake a video after a fix:** Actions → **Daily forever render** → Run workflow → tick **remake** (`--remake-today`):
+  this slot's race again (same layout, cast, beats, palette and file name; voiced format: today's topic, re-voiced), re-checked,
+  no new history entry. The Drive delivery skips a file name that is already in the folder
   or "Uploaded", so the old pair must be deleted from Drive first — by the owner: files the delivery script made belong to
   the channel account, which Claude's Drive connector can't delete.
 - **Google Drive delivery (automatic, no Claude / chat dependency):** the owner's Apps Script project "CoachFlow Drive
@@ -223,6 +267,8 @@ psych `tactic`.
   depend on a chat session again (user, 2026-12-02: "don't leave any dependency").
 - **YouTube publishing:** the owner's Google Apps Script runs in the owner's YouTube channel account (Editor on the Drive
   folder), publishes each `.mp4` + `.json` pair it finds and moves the pair into the folder's **"Uploaded"** subfolder.
+  With 6 videos a day it has to run as often as the slots (every 4 hours) — at one post a day, Drive builds a backlog of 5 a
+  day. The race pinned comment is still pinned by hand.
   Whatever lands in the folder goes live — never put test renders or previews there.
 - **No YouTube upload from GitHub for now** (user decision, 2026-12-02); the owner's Apps Script uploads from Drive using
   the `.json` sidecar. The old GitHub uploader and its setup guide can be restored from commit `975533a` if asked.

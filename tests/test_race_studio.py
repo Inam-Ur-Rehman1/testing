@@ -1,0 +1,241 @@
+"""Race & elimination studio (user, 2026-12-03): zero-voice multi-competitor race videos, one per 4-hour slot.
+Run: python3 -m unittest discover -s tests -v
+"""
+import datetime as dt
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import race_studio as rs  # noqa: E402
+import upload_meta  # noqa: E402
+
+spec = importlib.util.spec_from_file_location("gen", ROOT / "scripts" / "auto-generate-daily.py")
+gen = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gen)
+read = lambda p: (ROOT / p).read_text(encoding="utf-8")
+RACE_DIR = "src/templates/race"
+
+
+def sample(layout, k=0, used=None):
+    got = gen.race_video(used or [], f"20990101-{k % 6 * 4:02d}", [layout], extra=k)
+    assert got, f"{layout} sample {k} failed"
+    return got
+
+
+def camera(race, times, pos, wide=(540, 905)):
+    """Evaluates the real TypeScript camera (src/templates/race/spec.ts) with Node's type stripping."""
+    js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(race)}; const P = {json.dumps(pos)};"
+          f" const out = {json.dumps(times)}.map((t) => m.cameraAt(r, Math.round(t * 30), (i) => ({{ x: P[i][0], y: P[i][1] }}),"
+          f" () => ({{ x: {wide[0]}, y: {wide[1]} }}))); console.log(JSON.stringify(out)); }});")
+    r = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    return json.loads(r.stdout.strip().splitlines()[-1])
+
+
+class RaceVideoTests(unittest.TestCase):
+    def test_every_layout_builds_checked_videos(self):
+        counts = {"barbell-elimination": (4, 4), "pullup-bar-endurance": (3, 3), "rope-climb-race": (4, 5), "mountain-climb-race": (3, 4)}
+        for layout in rs.LAYOUTS:
+            for k in range(12):
+                video, res, entry = sample(layout, k)
+                r = video["race"]
+                self.assertTrue(gen.passed(res), (layout, k, res))
+                self.assertTrue(25 <= r["seconds"] <= 35, r["seconds"])
+                lo, hi = counts[layout]
+                self.assertTrue(lo <= len(r["racers"]) <= hi)
+                self.assertEqual(sum(1 for x in r["racers"] if x.get("winner")), 1)
+                outs = sorted(x["out"] for x in r["racers"] if "out" in x)
+                self.assertTrue(all(b - a >= 4.0 for a, b in zip(outs, outs[1:])), outs)  # each close-up lands cleanly
+                self.assertEqual(video["voice"], "none")  # zero voiceover
+                self.assertTrue(all(len(x.get("callout", "a b").split()) <= 3 for x in r["racers"]))
+                self.assertTrue(all(len(b["text"].split()) <= 3 for x in r["racers"] for b in x.get("bubbles", [])))
+
+    def test_pullup_has_the_time_jumps_and_the_burnout_story(self):
+        video, _, _ = sample("pullup-bar-endurance")
+        r = video["race"]
+        self.assertEqual([e["card"] for e in r["events"]], ["30 DAYS LATER", "100 DAYS LATER", "365 DAYS LATER"])
+        self.assertEqual({x["role"] for x in r["racers"]}, {"quitter", "burnout", "steady"})
+        self.assertTrue({e["weather"] for e in r["events"]} & {"rain", "snow"})
+        self.assertEqual(next(x for x in r["racers"] if x.get("winner"))["role"], "steady")
+
+    def test_barbell_ends_on_the_mystery_holder(self):
+        video, _, _ = sample("barbell-elimination")
+        r = video["race"]
+        w = next(x for x in r["racers"] if x.get("winner"))
+        self.assertEqual((w["name"], w.get("mystery")), ("???", True))
+        self.assertEqual(sum(1 for x in r["racers"] if "out" in x), 3)
+        self.assertIn("???", r["end_prompt"])
+
+    def test_rope_and_mountain_stories(self):
+        rope, _, _ = sample("rope-climb-race")
+        roles = [x["role"] for x in rope["race"]["racers"]]
+        self.assertEqual(roles.count("surge"), 2)
+        self.assertIn("rookie", roles)  # the winner pulls DAY 1 up
+        mtn, _, _ = sample("mountain-climb-race")
+        self.assertIn("false_peak", mtn["race"])
+        self.assertEqual(mtn["race"]["racers"][-1]["role"], "falsepeak")  # right-hand route crosses the false peak
+        self.assertEqual(next(x for x in mtn["race"]["racers"] if x.get("winner"))["role"], "comeback")
+
+
+class CameraTests(unittest.TestCase):
+    def test_camera_zooms_onto_every_fail_and_back_out_for_the_winner(self):
+        video, _, _ = sample("barbell-elimination")
+        r = video["race"]
+        pos = [[250 + 180 * i, 1170] for i in range(4)]
+        outs = sorted((x["out"], i) for i, x in enumerate(r["racers"]) if "out" in x)
+        times = [0.0] + [t for t, _ in outs] + [r["finish"] + 0.15, r["seconds"] - 0.05]
+        cams = camera(r, times, pos)
+        self.assertAlmostEqual(cams[0]["z"], 1.0, places=2)  # frame 0: wide on all competitors
+        for (t, i), c in zip(outs, cams[1:-2]):
+            self.assertGreater(c["z"], 1.7, f"no close-up at the fail {t} s")
+            self.assertLess(abs(c["x"] - max(540 / c["z"], min(1080 - 540 / c["z"], pos[i][0]))), 2)  # on the failing racer
+        w = next(i for i, x in enumerate(r["racers"]) if x.get("winner"))
+        self.assertGreater(cams[-2]["z"], 1.4)  # the finale: close on the winner
+        self.assertLess(abs(cams[-2]["x"] - max(540 / cams[-2]["z"], min(1080 - 540 / cams[-2]["z"], pos[w][0]))), 2)
+        self.assertLess(cams[-1]["z"], 1.05)  # … then back out wide for the debate prompt
+
+
+class RotationAndSlotTests(unittest.TestCase):
+    def test_slot_keys_are_4_hour_blocks(self):
+        at = lambda h, m: dt.datetime(2026, 12, 3, h, m, tzinfo=dt.timezone.utc)
+        self.assertEqual(rs.slot_key(at(0, 0)), "20261203-00")
+        self.assertEqual(rs.slot_key(at(13, 59)), "20261203-12")
+        self.assertEqual(rs.slot_key(at(23, 59)), "20261203-20")
+        self.assertEqual({rs.slot_key(at(h, 7)) for h in range(24)}, {f"20261203-{h:02d}" for h in range(0, 24, 4)})
+
+    def test_slot_gate_lets_each_slot_render_once(self):
+        hist = {"used": [{"format": "race", "slot": "20261203-12", "video_id": "barbell-x-20261203-12", "source": "daily"}]}
+        def go(slot, force=None):
+            with tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp) / "o"
+                env_old = {k: os.environ.get(k) for k in ("GITHUB_OUTPUT", "FORCE", "GITHUB_STEP_SUMMARY")}
+                os.environ["GITHUB_OUTPUT"] = str(out)
+                os.environ.pop("GITHUB_STEP_SUMMARY", None)
+                os.environ.pop("FORCE", None) if force is None else os.environ.__setitem__("FORCE", force)
+                try:
+                    import contextlib, io
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        gen.cmd_made_slot(hist, slot)
+                finally:
+                    for k, v in env_old.items():
+                        os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+                return out.read_text().strip()
+        self.assertEqual(go("20261203-12"), "go=false")          # this slot is done
+        self.assertEqual(go("20261203-16"), "go=true")           # the next slot renders
+        self.assertEqual(go("20261203-12", "true"), "go=true")   # manual run with 'force'
+
+    def test_30_slots_rotate_layouts_without_repeats(self):
+        sim, last = [], None
+        t0 = dt.datetime(2099, 1, 1, tzinfo=dt.timezone.utc)
+        for k in range(30):
+            slot = rs.slot_key(t0 + dt.timedelta(hours=4 * k))
+            video, res, entry = gen.race_video(sim, slot)
+            self.assertNotEqual(entry["layout"], last)  # never the same layout twice in a row
+            self.assertNotIn(entry["key"], [h["key"] for h in sim])  # a cast never repeats
+            if entry["winner"] != "???":
+                self.assertNotIn(entry["winner"], [h["winner"] for h in sim[-rs.WINNER_WINDOW:]])  # 7-video cooldown
+            self.assertTrue(video["id"].endswith(slot))  # one file name per slot
+            sim.append(entry)
+            last = entry["layout"]
+        self.assertEqual({h["layout"] for h in sim}, set(rs.LAYOUTS))
+
+
+class RaceMetadataTests(unittest.TestCase):
+    def test_bet_titles_two_line_description_five_tags_and_pick_question(self):
+        for layout in rs.LAYOUTS:
+            for k in range(8):
+                video, _, _ = sample(layout, k)
+                m = video["upload_meta"]
+                self.assertEqual(upload_meta.validate_race(m), [], m)
+                self.assertTrue(m["title"].endswith(" #shorts") and len(m["title"]) < 65, m["title"])
+                self.assertNotRegex(m["title"], r"!|\b(?:explained|problem|bias|theory)\b")
+                lines = m["description"].split("\n")
+                self.assertEqual(len(lines), 2)
+                self.assertTrue(lines[1].endswith("#shorts #motivation #discipline #mindset #stickman"))
+                self.assertEqual(m["tags"], ["shorts", "motivation", "discipline", "mindset", "stickman"])
+                self.assertTrue(m["pinned_comment"].endswith("?"))
+                self.assertRegex(m["pinned_comment"].lower(), r"pick|bet|win|which one|guess")
+
+    def test_licence_line_passes_the_drive_delivery(self):
+        video, res, entry = sample("barbell-elimination")
+        with tempfile.TemporaryDirectory() as tmp:
+            old = (gen.REPORT, gen.LICENCE, gen.ROOT)
+            env = {k: os.environ.pop(k, None) for k in ("GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY")}  # never touch a real run page
+            gen.REPORT, gen.LICENCE = Path(tmp) / "compliance.json", Path(tmp) / "voice-licence.txt"
+            try:
+                import contextlib, io
+                gen.ROOT = Path(tmp)
+                (Path(tmp) / "output").mkdir()
+                with contextlib.redirect_stdout(io.StringIO()):
+                    gen.write_race(video, gen.race_report(video, res, entry))
+                lic = gen.LICENCE.read_text()
+                sidecar = json.loads((Path(tmp) / "output" / f"{video['id']}.json").read_text())
+            finally:
+                gen.REPORT, gen.LICENCE, gen.ROOT = old
+                for k, v in env.items():
+                    if v is not None:
+                        os.environ[k] = v
+        # same check as apps-script/coachflow-drive-delivery.gs: ^<id> commercial:
+        self.assertRegex(lic, rf"(?m)^{re.escape(video['id'])} commercial:no-voice$")
+        self.assertIn("' commercial:'", read("apps-script/coachflow-drive-delivery.gs"))
+        self.assertEqual(set(sidecar), {"title", "description", "tags", "pinned_comment"})
+
+
+class RaceAudioTests(unittest.TestCase):
+    def test_synth_track_is_exactly_the_video_length_and_fades_out(self):
+        aspec = importlib.util.spec_from_file_location("assets", ROOT / "scripts" / "generate-audio-assets.py")
+        assets = importlib.util.module_from_spec(aspec)
+        aspec.loader.exec_module(assets)
+        import numpy as np
+        x = assets.synthwave(12.3, seed=7, events=[4.0, 8.0])
+        self.assertEqual(len(x), round(12.3 * assets.SR))
+        win = assets.SR // 10
+        rms = [float(np.sqrt(np.mean(x[i:i + win] ** 2))) for i in range(0, len(x) - win, win)]
+        self.assertGreater(min(rms[1:-6]), 0.02)  # no dropout before the final fade (no 20.0 s cut)
+        self.assertLess(float(np.abs(x[-200:]).max()), 0.02)  # smooth 0.5 s fade to silence
+        for name in ("rep", "crash", "clank", "thunder"):
+            self.assertTrue(hasattr(assets, {"rep": "rep_tick", "crash": "crash_thud", "clank": "clank", "thunder": "thunder"}[name]))
+
+
+class RaceCompositionTests(unittest.TestCase):
+    def test_no_brand_end_card_and_a_debate_prompt_to_the_last_frame(self):
+        for f in Path(ROOT / RACE_DIR).glob("*.ts*"):
+            txt = f.read_text(encoding="utf-8")
+            self.assertNotIn("COACHFLOW", txt, f.name)
+            self.assertNotRegex(txt.upper(), r"FOLLOW\s+FOR\s+MORE", f.name)
+            self.assertNotIn("EndCard", txt, f.name)
+        studio = read(f"{RACE_DIR}/RaceStudio.tsx")
+        self.assertIn("<EndPrompt text={r.end_prompt} at={promptAt} glow={glow} />", studio)
+        self.assertNotRegex(read(f"{RACE_DIR}/fx.tsx").split("export const EndPrompt", 1)[1].split("};", 1)[0], r"until|f >")
+
+    def test_frame_0_shows_the_bet_competitors_and_live_counters(self):
+        fx = read(f"{RACE_DIR}/fx.tsx")
+        header = fx.split("export const Header", 1)[1].split("};", 1)[0]
+        self.assertNotIn("spring", header)  # the bet header is fully on screen at frame 0 (hidden only by the end prompt)
+        self.assertIn("opacity: 1 - hide", header)
+        for name in ("Pullup", "Rope", "Mountain"):
+            self.assertIn("<Count", read(f"{RACE_DIR}/{name}.tsx"), name)  # live counters on every racer
+        self.assertIn("live: (r, f) => `${shownKg(r, f)}", read(f"{RACE_DIR}/Barbell.tsx"))  # barbell: live KG in the header
+        self.assertIn("r.racers.map((x, i)", read(f"{RACE_DIR}/Barbell.tsx"))  # every lifter drawn from frame 0
+        self.assertIn("MUSIC_FADE_IN = 2", read(f"{RACE_DIR}/RaceStudio.tsx"))
+
+    def test_workflow_every_4_hours_without_a_voice_key(self):
+        wf = read(".github/workflows/daily-forever-render.yml")
+        self.assertIn('cron: "0 */4 * * *"', wf)
+        self.assertIn("--made-slot-check", wf)
+        self.assertIn("if: steps.pick.outputs.voiced == 'true'", wf)  # no ElevenLabs for race videos
+        self.assertIn("python scripts/generate-audio-assets.py --race", wf)
+        self.assertEqual(wf.count("ref: ${{ github.ref_name }}"), 2)
+        self.assertIn('git pull --rebase --autostash -q origin "$GITHUB_REF_NAME"', wf)
+
+
+if __name__ == "__main__":
+    unittest.main()

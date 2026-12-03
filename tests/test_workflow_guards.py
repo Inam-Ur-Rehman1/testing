@@ -34,9 +34,9 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertIn("workflow_dispatch", on)
         self.assertNotRegex(on, r"\bpush\b|\bschedule\b|\bpull_request\b")
 
-    def test_daily_workflow_runs_the_one_a_day_check_first(self):
+    def test_daily_workflow_runs_the_one_per_slot_check_first(self):
         wf = read(".github/workflows/daily-forever-render.yml")
-        self.assertIn("--made-today-check", wf)
+        self.assertIn("--made-slot-check", wf)  # one video per 4-hour slot (6 a day, user 2026-12-03)
         self.assertIn("needs: check", wf)
         self.assertIn("if: needs.check.outputs.go == 'true'", wf)
         self.assertRegex(wf, r"force:\s*\n\s*description: .+\n\s*type: boolean\n\s*default: false")
