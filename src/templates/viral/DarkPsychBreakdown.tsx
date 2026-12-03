@@ -133,13 +133,14 @@ export const DarkPsychScene: React.FC<{ video: VideoSpec }> = ({ video }) => {
         const tg = targets[i], u = (CUT - bp[1]) / (tg[1] - bp[1]), cx = lerp(bp[0], tg[0], u), k = (f - cf) / 10;
         return <g key={i} stroke={`rgb(${glowC})`} strokeWidth={3} opacity={1 - k}>{[0, 1, 2, 3, 4].map((r) => { const a = (r / 5) * Math.PI * 2; return <line key={r} x1={cx + Math.cos(a) * 6} y1={CUT + Math.sin(a) * 6} x2={cx + Math.cos(a) * (12 + 22 * k)} y2={CUT + Math.sin(a) * (12 + 22 * k)} />; })}</g>;
       })}
-      {/* centre bar: tactic name + step */}
+      {/* centre bar: tactic name + step — on black plates, so the strings / tension line pass behind the words (user,
+          2026-12-02: red lines through "THE TACTIC" / "YOUR CHOICE" looked unfinished) */}
       <line x1={110} y1={BAR_T} x2={970} y2={BAR_T} stroke="#fff" strokeWidth={3} opacity={0.9} />
       <line x1={110} y1={BAR_B} x2={970} y2={BAR_B} stroke="#fff" strokeWidth={3} opacity={0.9} />
-      <Label text={video.title ?? "THE TACTIC"} x={540} y={SPLIT.title} size={44} />
-      <Label text={steps[step]} x={540} y={SPLIT.day} size={40} tracking={0.25} opacity={1} fill={step === 2 ? `rgb(${glowC})` : "#ff8095"} />
+      <Label text={video.title ?? "THE TACTIC"} x={540} y={SPLIT.title} size={44} plate />
+      <Label text={steps[step]} x={540} y={SPLIT.day} size={40} tracking={0.25} opacity={1} fill={step === 2 ? `rgb(${glowC})` : "#ff8095"} plate />
       {/* bottom: calm response */}
-      <Label text={video.bottom_label ?? "CALM RESPONSE"} x={540} y={SPLIT.botLabel} size={38} opacity={0.85} />
+      <Label text={video.bottom_label ?? "CALM RESPONSE"} x={540} y={SPLIT.botLabel} size={38} opacity={0.85} plate />
       <Spotlight cx={540} top={SPLIT.botLamp} ground={BOT_G} id="cb" spread={320} power={after ? 1.35 : 0.75 + calmK * 0.3} cord={12} poolRy={26} />
       <Ground y={BOT_G} id="cb" />
       {!puppet && !chasing && tactic !== "pressure" && !after && Array.from({ length: 8 }).map((_, i) => (

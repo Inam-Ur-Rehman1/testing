@@ -18,7 +18,7 @@ Every video uses exactly one archetype (`template`) and one of its metaphors (`m
 | `day-1-to-100` | "Overthinker vs Doer" — STICK TO IT, 13.5M, 26 s | Top (winner) vs bottom (loser) on pure black, overhead spotlights, centre bar with the principle + live **DAY 1 → DAY 100** counter | `title`, `top_label`, `bottom_label`, `metaphor` |
 | `side-by-side-stack` | "Just be consistent" — The Mind Power, 12.3M, 15 s | Left (losing) vs right (winning) under a title + DAY header | `title`, `left_label`, `right_label`, `metaphor` |
 | `timeline-evolution` | "Discipline is success" — Starreman, 4.4M, 10–15 s | Four stacked rows (DAY 1 → DAY 100) that appear as the voice names them | `title`, optional `rows`, `metaphor` |
-| `dark-psych-breakdown` | "Manipulation Tricks" / "Silent Treatment", 1.1–1.8M, 25–30 s | Top: manipulator under crimson light; bottom: calm response; centre bar THE TACTIC → WHY IT WORKS → THE COUNTER-MOVE | `title`, `top_label`, `bottom_label`, `tactic`, `metaphor` |
+| `dark-psych-breakdown` | "Manipulation Tricks" / "Silent Treatment", 1.1–1.8M, 25–30 s | Top: manipulator under crimson light; bottom: calm response; centre bar THE TACTIC → WHY IT WORKS → THE COUNTER-MOVE (bar words + bottom label on black plates, so strings / the tension line pass behind them, never through letters) | `title`, `top_label`, `bottom_label`, `tactic`, `metaphor` |
 
 **Metaphor library** (`src/templates/viral/*`, routed by `metaphor`; `staircase` is an alias of `brick-staircase`):
 | archetype | `metaphor` | winner / tactic side | loser / response side |
