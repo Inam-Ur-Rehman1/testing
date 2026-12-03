@@ -11,6 +11,8 @@ import type { LayoutKit, Sfx } from "./kit";
 // hang from it (feet ~y 1080) and drop to the floor at y 1176 when they let go.
 const BAR_Y = 600, SCALE = 1.22, XS = lanes(3, 250), POSTS = [150, 890], COUNT_Y = BAR_Y - 44, COUNT_SIZE = 48;
 const PER_DAY: Record<string, number> = { steady: 20, burnout: 45, quitter: 8 };
+// already mid-set at frame 0 (mid-action hook): reps done so far, mid-pull
+const START_CYCLES: Record<string, number> = { steady: 3.3, burnout: 5.6, quitter: 2.2 };
 
 // reps per tick for each personality (steady 0.75/s; burnout accelerates; quitter fades)
 const rate = (x: RaceRacer, f: number) => {
@@ -27,7 +29,7 @@ const cycles = (r: RaceSpec, i: number, f: number) => {
   let t = tables.get(key);
   if (!t) {
     const n = fr(r.seconds) + 3;
-    t = r.racers.map((x) => { const c = [0]; for (let k = 1; k < n; k++) c.push(c[k - 1] + rate(x, k - 1)); return c; });
+    t = r.racers.map((x) => { const c = [START_CYCLES[x.role ?? "steady"] ?? 3]; for (let k = 1; k < n; k++) c.push(c[k - 1] + rate(x, k - 1)); return c; });
     tables.set(key, t);
   }
   const c = t[i], k = Math.max(0, Math.min(c.length - 2, Math.floor(f)));
@@ -47,7 +49,8 @@ export const repsAt = (r: RaceSpec, i: number, f: number) => {
 };
 
 const hang = (xc: number, lift: number, legs: number): Pose => {
-  const up = lerp(172, 98, lift), bend = lerp(0, 82, lift);
+  // wide grip: the hands stay ~150 px apart on the bar through the whole rep (arms clear of the face)
+  const up = lerp(150, 98, lift), bend = lerp(0, 82, lift);
   const base: Pose = { x: 0, y: 0, scale: SCALE, torso: 0, head: -4 * lift, armF: [up, bend], armB: [-up, -bend], legF: [6 + legs * 34, legs * 70], legB: [-6 + legs * 22, legs * 80] };
   const j = joints(base);
   return { ...base, x: xc - (j.aF.h[0] + j.aB.h[0]) / 2, y: BAR_Y - (j.aF.h[1] + j.aB.h[1]) / 2 };
@@ -67,7 +70,7 @@ const body = (r: RaceSpec, i: number, f: number) => {
   const from = hang(XS[i], 0, 0), t = clamp(after / 12), k = smooth((after - 12) / 14), land = GROUND - 150 * SCALE;
   const sit = plant({ x: XS[i], y: GROUND - 60 * SCALE, scale: SCALE, torso: 26, head: 30, armF: [56, 40], armB: [40, 50], legF: [84, 8], legB: [78, 14] });
   const pose: Pose = after < 12
-    ? { ...from, y: from.y + (land - from.y) * t * t, armF: [lerp(172, 150, t), 10], armB: [lerp(-172, -150, t), -10], legF: [10, 30 * t], legB: [-10, 30 * t] }
+    ? { ...from, y: from.y + (land - from.y) * t * t, armF: [lerp(150, 165, t), 10], armB: [lerp(-150, -165, t), -10], legF: [10, 30 * t], legB: [-10, 30 * t] }
     : { x: XS[i], y: lerp(land, sit.y, k), scale: SCALE, torso: lerp(4, sit.torso!, k), head: lerp(0, sit.head!, k), armF: [lerp(150, 56, k), 40 * k], armB: [lerp(-150, 40, k), 50 * k], legF: [lerp(10, 84, k), lerp(30, 8, k)], legB: [lerp(-10, 78, k), lerp(30, 14, k)] };
   return { pose, fallen: k, head: joints(pose).head, burn: 0 };
 };

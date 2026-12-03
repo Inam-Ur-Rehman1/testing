@@ -5,12 +5,11 @@
 //                        subject on y 850; at frame 0 at most 40 % of it may be empty black
 //   Zone C  y 1300–1520  caption anchor: fail callouts and DAYS LATER cards (1–2 lines, 2–4 words)
 // All text, labels and key visuals stay inside x 120–920 (≥ 160 px clear of the right-hand buttons), any two labels / pills /
-// HUD boxes keep ≥ 20 px between them, and words are set with an explicit 0.28 em gap.
-import { STAGE_MID } from "./spec";
+// HUD boxes keep ≥ 20 px between them, and words are set with an explicit 0.28 em gap. (No imports: the tests load this file
+// straight into Node.)
 
 export const ZONE = { A: { top: 200, bottom: 380 }, B: { top: 420, bottom: 1280 }, C: { top: 1300, bottom: 1520 } } as const;
 export const COL = { left: 120, right: 920, width: 800, mid: 520 } as const;
-export { STAGE_MID };
 export const PAD = 20; // minimum gap between any two labels, callout pills or HUD boxes
 export const WORD_GAP = 0.28; // em between words (flex gap)
 export const LINE = 1.08; // caption line height

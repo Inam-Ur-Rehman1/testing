@@ -18,6 +18,18 @@ SHORT = {"pullup-bar-endurance": "pullup", "rope-climb-race": "rope", "barbell-e
 SECONDS = (25.0, 35.0)
 WINNER_WINDOW = 7  # the "7-video cooldown": a winner trait doesn't headline again within the last 7 videos
 TWIST_GAP = 6.0  # seconds: the longest stretch without a plot twist
+# 9:16 eye-tracking rules (user, 2026-12-03): a pattern reset (camera push-in / pan, impact, time jump, weather shift) at least
+# every 4 s, with one around 40 % and around 80 % of the runtime. Camera keys in ticks of 1/30 s — mirrors KEY in spec.ts.
+TICK = 30
+KEYS = {"pre": 34, "close": 8, "hold": 24, "pan": 44, "wide": 66, "fin_pre": 26, "fin_close": 4, "fin_hold": 34,
+        "reset_in": 18, "reset_hold": 24, "reset_out": 18}
+RESET_GAP = 4.0
+MARKS = (0.4, 0.8)
+MARK_TOL = 0.75
+TEASE_AT, TEASE_Z = 1.6, 1.35  # the opening push-in on the fake-out lead (the ??? on the barbell)
+RESET_LEN = (KEYS["reset_in"] + KEYS["reset_hold"] + KEYS["reset_out"]) / TICK
+WORD_GAP = 0.28  # em between words on every HUD card (flex gap) — zones.ts
+CARD_W = 784  # the 800 px column minus a little air
 SLOT_HOURS = 4
 PALETTES = ["warm-amber", "cool-cyan", "crimson", "emerald", "silver-blue"]
 RACE_TAGS = ["shorts", "motivation", "discipline", "mindset", "stickman"]
@@ -63,21 +75,21 @@ BUBBLES = {
     "rookie": ["We made it", "Thanks, coach", "Never quitting"],
     "react": ["NO WAY", "WHO IS THAT?", "IMPOSSIBLE", "WAIT, WHAT?"],  # the beaten racers react to the winner ("HOW?!" first)
 }
-HEADERS = {
+HEADERS = {  # the bet, 2–4 words on one line under the live counter (Zone A)
     "barbell-elimination": ["LAST ONE HOLDING WINS", "WHO HOLDS IT LONGEST?", "LAST ONE STANDING WINS"],
-    "pullup-bar-endurance": ["WHO LETS GO FIRST?", "LAST ONE ON THE BAR WINS", "WHO'S STILL HANGING ON?"],
-    "rope-climb-race": ["WHO REACHES THE TOP?", "FIRST ONE TO THE FLAG WINS", "WHO GETS TO THE TOP?"],
-    "mountain-climb-race": ["WHO REACHES THE SUMMIT?", "FIRST TO THE SUMMIT WINS", "WHO MAKES IT TO THE TOP?"],
+    "pullup-bar-endurance": ["WHO LETS GO FIRST?", "LAST ONE HANGING WINS", "WHO'S STILL HANGING ON?"],
+    "rope-climb-race": ["WHO REACHES THE TOP?", "RACE TO THE TOP", "WHO CLIMBS FASTEST?"],
+    "mountain-climb-race": ["WHO REACHES THE SUMMIT?", "RACE TO THE SUMMIT", "WHO SUMMITS FIRST?"],
 }
 PROMPTS = {
-    # one clean line each (≥ 60 px inside the 800 px column), so the last frame reads instantly and loops into frame 0
+    # one clean line of 2–4 words each (≥ 60 px inside the 800 px column), so the last frame reads instantly and loops
     "barbell-elimination": ["WHO IS ??? COMMENT.", "NAME THE ???", "GUESS WHO ??? IS."],
-    "other": ["WHICH ONE ARE YOU?", "WHO DID YOU BET ON?", "COMMENT YOUR PICK.", "PICK YOUR RACER."],
+    "other": ["WHICH ONE ARE YOU?", "WHO DID YOU PICK?", "COMMENT YOUR PICK.", "PICK YOUR RACER."],
 }
 TITLES = {  # curiosity / bet titles (Title Case names), under 65 characters with " #shorts"
     "barbell-elimination": ["{A} vs {B} vs {C} vs ???", "Who Holds {TO} KG the Longest?", "{A}, {B} or {C}: Who Drops It First?"],
     "pullup-bar-endurance": ["{Q} vs {B} vs {W}: Who Lets Go First?", "{Q} vs {W}: Day 1 to Day 365", "Who Is Still Hanging on Day 365?"],
-    "rope-climb-race": ["{S1} vs {S2} vs {W}: Who Reaches the Top?", "{S1} vs {W}: Who Gets to the Flag?", "Who Reaches the Top First?"],
+    "rope-climb-race": ["{S1} vs {S2} vs {W}: Who Reaches the Top?", "{S1} vs {W}: Who Climbs Fastest?", "Who Reaches the Top First?"],
     "mountain-climb-race": ["{F} vs {W}: Who Makes the Summit?", "{F} vs {T} vs {W}: The Summit Race", "Who Reaches the Summit First?"],
 }
 HOOKS = {
@@ -115,6 +127,22 @@ def fits_lines(text, size, maxw=784, lines=2):
             cur = w
     rows.append(cur)
     return len(rows) <= lines
+
+
+def card_lines(text, size, maxw=CARD_W, lines=2):
+    """The HUD's card split (zones.ts cardLines): words joined by the 0.28 em gap, the most balanced ≤ `lines` split, or None."""
+    words = text.split()
+    width = lambda ws: sum(text_width(w, size) for w in ws) + WORD_GAP * size * max(0, len(ws) - 1)
+    if width(words) <= maxw:
+        return [" ".join(words)]
+    if lines < 2:
+        return None
+    best = None
+    for i in range(1, len(words)):
+        a, b = words[:i], words[i:]
+        if width(a) <= maxw and width(b) <= maxw and (best is None or abs(width(a) - width(b)) < best[0]):
+            best = (abs(width(a) - width(b)), [" ".join(a), " ".join(b)])
+    return best[1] if best else None
 
 
 def title_case(name):
@@ -240,8 +268,82 @@ def build_race(layout, rnd, recent_winners, used_casts):
                      "end_prompt": rnd.choice(PROMPTS["barbell-elimination" if layout == "barbell-elimination" else "other"])})
         spec["prompt_at"] = round(spec["finish"] + {"barbell-elimination": 1.6, "pullup-bar-endurance": 3.4, "rope-climb-race": 4.2, "mountain-climb-race": 2.6}[layout], 1)
         spec["seconds"] = round(spec["prompt_at"] + 2.9, 1)
+        lead_role = {"barbell-elimination": None, "pullup-bar-endurance": "burnout", "rope-climb-race": "surge", "mountain-climb-race": "falsepeak"}[layout]
+        leads = [i for i, x in enumerate(racers) if (x.get("mystery") if lead_role is None else x.get("role") == lead_role)]
+        lead = min(leads, key=lambda i: racers[i].get("out", 99))  # rope: the first surger (ahead at frame 0)
+        plan_resets(spec, lead)
         return spec, names, key, winner
     return None
+
+
+# ── attention resets (user, 2026-12-03) ─────────────────────────────────────────────────────────────────────────────
+def attention_moments(r):
+    """Seconds at which the picture resets attention: every camera move the studio makes (push-in before a fail, the impact,
+    the pan, the pull-back), every time jump / weather shift, the false peak, the finale push-in, the finish, the prompt and
+    each attention-reset push-in + pull-back (spec.ts cameraKeys)."""
+    k = lambda n: KEYS[n] / TICK
+    m = []
+    for x in r["racers"]:
+        if x.get("out") is not None:
+            t = x["out"]
+            m += [t - k("pre"), t, t + k("hold"), t + k("pan")]
+    m += [e["at"] for e in r.get("events", [])]
+    if r.get("false_peak") is not None:
+        m.append(r["false_peak"])
+    fin = r["finish"]
+    m += [fin - k("fin_pre"), fin, fin + k("fin_hold"), r["prompt_at"]]
+    for s in r.get("resets", []):
+        m += [s["at"], s["at"] + k("reset_in") + k("reset_hold")]
+    return sorted(round(t, 3) for t in m if 0 <= t <= r["seconds"])
+
+
+def attention_gap(r):
+    pts = [0.0] + attention_moments(r) + [r["seconds"]]
+    return max(b - a for a, b in zip(pts, pts[1:]))
+
+
+def _reset_free(r, at, resets):
+    """Can a reset (push-in, hold, pull-back: RESET_LEN s) start at `at` without touching a fail's camera move or the finale?"""
+    k = lambda n: KEYS[n] / TICK
+    if at < 0.5 or at + RESET_LEN > r["finish"] - k("fin_pre"):
+        return False
+    for x in r["racers"]:
+        t = x.get("out")
+        if t is not None and not (at + RESET_LEN <= t - k("pre") or at >= t + k("wide")):
+            return False
+    return all(at >= s["at"] + RESET_LEN or at + RESET_LEN <= s["at"] for s in resets)
+
+
+def plan_resets(r, lead):
+    """The opening tease on the fake-out lead, then a push-in wherever the 40 % / 80 % marks or a > 4 s stretch has no reset
+    (deterministic: no random draws, so a slot's cast and titles stay what the seed gave them)."""
+    resets = [{"at": TEASE_AT, "focus": lead, "z": TEASE_Z}]
+    def focus_after(at):  # the racer the next beat is about: the next to fail, else the winner
+        nxt = sorted((x["out"], i) for i, x in enumerate(r["racers"]) if x.get("out") is not None and x["out"] > at)
+        return nxt[0][1] if nxt else next(i for i, x in enumerate(r["racers"]) if x.get("winner"))
+    def add_near(target, starts):
+        for d in (0, -0.25, 0.25, -0.5, 0.5, -0.75, 0.75, -1.0, 1.0):
+            for st in starts:
+                at = round(st + d, 2)
+                if _reset_free(r, at, resets):
+                    resets.append({"at": at, "focus": focus_after(at), "z": TEASE_Z})
+                    resets.sort(key=lambda s: s["at"])
+                    return True
+        return False
+    hold = (KEYS["reset_in"] + KEYS["reset_hold"]) / TICK
+    for mark in MARKS:
+        t = mark * r["seconds"]
+        r["resets"] = resets
+        if not any(abs(a - t) <= MARK_TOL for a in attention_moments(r)):
+            add_near(t, (t, t - hold))
+    for _ in range(4):  # fill any stretch longer than RESET_GAP
+        r["resets"] = resets
+        pts = [0.0] + attention_moments(r) + [r["seconds"]]
+        gaps = [(b - a, a, b) for a, b in zip(pts, pts[1:]) if b - a > RESET_GAP]
+        if not gaps or not add_near((gaps[0][1] + gaps[0][2]) / 2, ((gaps[0][1] + gaps[0][2]) / 2 - 0.7,)):
+            break
+    r["resets"] = resets
+    return resets
 
 
 def seo(layout, names, rnd):
@@ -284,6 +386,20 @@ def check(video, used, safety):
     gap = max(b - a for a, b in zip([0.0] + twists, twists))
     if gap > TWIST_GAP + 1e-9:
         f["structure"].append(f"{gap:.1f} s without a twist (max {TWIST_GAP:.0f} s)")
+    # pattern resets (user, 2026-12-03): one at least every 4 s, one around 40 % and one around 80 % of the runtime
+    agap = attention_gap(r)
+    if agap > RESET_GAP + 1e-9:
+        f["structure"].append(f"{agap:.1f} s without an attention reset (max {RESET_GAP:.0f} s)")
+    moments = attention_moments(r)
+    for mark in MARKS:
+        if not any(abs(a - mark * r["seconds"]) <= MARK_TOL for a in moments):
+            f["structure"].append(f"no attention reset around {mark:.0%} of the runtime")
+    resets = r.get("resets", [])
+    if not resets or resets[0]["at"] > 2.0:
+        f["structure"].append("no opening push-in on the fake-out lead in the first 2 s")
+    for k, st in enumerate(resets):
+        if not 0 <= st.get("focus", -1) < len(racers) or not _reset_free(r, st["at"], resets[:k] + resets[k + 1:]):
+            f["structure"].append(f"reset at {st['at']} s collides with a fail / the finale or has no racer")
     # fake-out: never a smooth leader-wins race — someone surges / burns out / false-peaks early, or the mystery ??? wins
     if not any(x.get("role") in ("surge", "burnout", "falsepeak") for x in racers) and not any(x.get("mystery") and x.get("winner") for x in racers):
         f["structure"].append("no fake-out (an early leader who surges then crashes, or a ??? winner)")
@@ -301,15 +417,30 @@ def check(video, used, safety):
     txt = " ".join([r["header"], r["end_prompt"], video.get("seo_title", ""), video.get("hook", ""), video.get("pinned_comment", "")]
                    + [x["name"] for x in racers] + [x.get("callout", "") for x in racers] + [b["text"] for x in racers for b in x.get("bubbles", [])])
     f["advertiser_friendly"] += safety(txt)
-    # text fit inside the 800 px safe column (Inter ExtraBold, same sizes as the HUD)
-    if not fits_lines(r["header"], 42):
-        f["safe_zone_text_fit"].append(f"bet header “{r['header']}” needs > 2 lines")
-    if not fits_lines(r["end_prompt"], 60, lines=1):
-        f["safe_zone_text_fit"].append(f"end prompt “{r['end_prompt']}” is not one line at 60 px")
+    # mobile readability (user, 2026-12-03): every HUD card is 2–4 words in ≤ 2 lines, set with the 0.28 em word gap inside the
+    # 800 px column at the HUD's sizes (zones.ts): Zone A = the live line (one line ≥ 56 px) over the bet (one line ≥ 36 px),
+    # later the prompt (one line ≥ 60 px); Zone C = the callouts (2–3 words, ≤ 2 lines ≥ 60 px) and the DAYS LATER cards
+    words = lambda t: len(t.split())
+    if not 2 <= words(r["header"]) <= 4 or not card_lines(r["header"], 36, lines=1):
+        f["safe_zone_text_fit"].append(f"bet header “{r['header']}” must be 2–4 words on one line")
+    if not 2 <= words(r["end_prompt"]) <= 4 or not card_lines(r["end_prompt"], 60, lines=1):
+        f["safe_zone_text_fit"].append(f"end prompt “{r['end_prompt']}” must be 2–4 words on one line at 60 px")
+    if lay in ("rope-climb-race", "mountain-climb-race"):  # the live leader line: "EGO LEADS" → "DISCIPLINE WINS"
+        for x in racers:
+            for line in ([f"{x['name']} LEADS"] if x.get("role") != "rookie" else []) + ([f"{x['name']} WINS"] if x.get("winner") else []):
+                if not card_lines(line, 56, lines=1):
+                    f["safe_zone_text_fit"].append(f"live line “{line}” is not one line at 56 px")
+    for e in r.get("events", []):
+        if not 2 <= words(e["card"]) <= 4 or not card_lines(e["card"], 56, lines=1):
+            f["safe_zone_text_fit"].append(f"time-jump card “{e['card']}” must be 2–4 words on one line")
+    shown = sorted([(x["out"] + 2 / TICK, x["out"] + 42 / TICK) for x in racers if x.get("callout") and x.get("out") is not None]
+                   + [(e["at"], e["at"] + 38 / TICK) for e in r.get("events", [])])
+    if any(b0 < a1 for (a0, a1), (b0, b1) in zip(shown, shown[1:])):
+        f["safe_zone_text_fit"].append("Zone C: a callout and a DAYS LATER card would overlap")
     for x in racers:
         if len(x["name"]) > 13:
             f["safe_zone_text_fit"].append(f"name {x['name']} too long for its tag (≤ 13)")
-        if x.get("callout") and (len(x["callout"].split()) > 3 or not fits_lines(x["callout"], 64)):
+        if x.get("callout") and (not 2 <= words(x["callout"]) <= 3 or not card_lines(x["callout"], 60)):
             f["safe_zone_text_fit"].append(f"callout “{x['callout']}” must be 2–3 words that fit")
         for b in x.get("bubbles", []):
             if len(b["text"].split()) > 3 or text_width(b["text"], 30, 0.5) > 360:

@@ -40,14 +40,14 @@ const progress = (r: RaceSpec, i: number, x: RaceRacer, f: number) => {
   switch (x.role) {
     case "falsepeak": {
       const fp = progressOf(pts, FALSE_PEAK), reach = r.false_peak ?? (out ?? fin) - 1.4;
-      if (t < reach) return fp * (0.07 + 0.93 * easeOut(t / reach));
+      if (t < reach) return fp * (0.27 + 0.73 * easeOut(t / reach)); // the fake-out leader: ahead from frame 0
       return after < 0 ? fp : lerp(fp, fp - 0.2, smooth(after / 1.1));
     }
     case "storm": {
-      const p0 = 0.04 + 0.51 * Math.pow(clamp(t / (out ?? fin)), 0.95);
+      const p0 = 0.08 + 0.47 * Math.pow(clamp(t / (out ?? fin)), 0.95);
       return after < 0 ? p0 : lerp(0.55, 0.24, smooth(after / 1.2));
     }
-    case "surge": return 0.06 + 0.8 * easeOut(Math.min(t, out ?? fin) / (out ?? fin));
+    case "surge": return 0.12 + 0.74 * easeOut(Math.min(t, out ?? fin) / (out ?? fin));
     default: return Math.min(1, 0.03 + 0.97 * Math.pow(clamp(t / fin), 1.8)); // comeback: slow start, then overtakes everyone
   }
 };
@@ -95,6 +95,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         <linearGradient id="mtSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1e2330" /><stop offset="1" stopColor="#232b3b" /></linearGradient>
         <linearGradient id="mtRock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4a4f59" /><stop offset="1" stopColor="#2b2e35" /></linearGradient>
         <linearGradient id="mtFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#30333b" /><stop offset="0.3" stopColor="#212328" /><stop offset="1" stopColor="#17181c" /></linearGradient>
+        <radialGradient id="mtCloud" cx="0.45" cy="0.3" r="0.75"><stop offset="0" stopColor="#4d576b" /><stop offset="1" stopColor="#2a313f" /></radialGradient>
         <radialGradient id="mtGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor={`rgb(${ACCENTS.gold})`} stopOpacity="0.9" /><stop offset="1" stopColor={`rgb(${ACCENTS.gold})`} stopOpacity="0" /></radialGradient>
       </defs>
       <rect x={0} y={0} width={1080} height={1920} fill="url(#mtSky)" />
@@ -112,8 +113,8 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         style={{ filter: won ? `drop-shadow(0 0 16px ${rgba(ACCENTS.gold, 0.9)})` : undefined }} />
       {/* false-peak marker + cloud cap over the real summit */}
       <text x={FALSE_PEAK.x + 26} y={FALSE_PEAK.y - 22} fontFamily="Inter, sans-serif" fontWeight={800} fontSize={24} fill="#fff" opacity={0.24}>PEAK?</text>
-      {cap > 0.01 && [[460, 560, 190, 72], [600, 590, 200, 66], [530, 500, 170, 64], [690, 640, 140, 48]].map(([cx, cy, rx, ry], k) => (
-        <ellipse key={k} cx={X(cx) + Math.sin(f / 40 + k) * 14} cy={Y(cy)} rx={rx} ry={ry} fill="#2e3646" opacity={0.96 * cap} />
+      {cap > 0.01 && [[540, 430, 150, 66], [460, 560, 190, 72], [600, 590, 200, 66], [530, 500, 170, 64], [690, 640, 140, 48]].map(([cx, cy, rx, ry], k) => (
+        <ellipse key={k} cx={X(cx) + Math.sin(f / 40 + k) * 14} cy={Y(cy)} rx={rx} ry={ry} fill="url(#mtCloud)" opacity={0.97 * cap} />
       ))}
       {/* lightning bolt on a strike */}
       {flash > 0 && (() => {
