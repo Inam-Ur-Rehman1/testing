@@ -196,6 +196,23 @@
       "date": "2026-12-03",
       "slot": "20261203-16",
       "source": "daily"
+    },
+    {
+      "key": "pullup-bar-endurance:CONSISTENCY+INSPIRATION+INTENSITY",
+      "format": "race",
+      "layout": "pullup-bar-endurance",
+      "racers": [
+        "INTENSITY",
+        "INSPIRATION",
+        "CONSISTENCY"
+      ],
+      "winner": "CONSISTENCY",
+      "spotlight_palette": "emerald",
+      "extra": 0,
+      "video_id": "pullup-intensity-inspiration-consistency-20261203-20",
+      "date": "2026-12-03",
+      "slot": "20261203-20",
+      "source": "daily"
     }
   ]
 }
