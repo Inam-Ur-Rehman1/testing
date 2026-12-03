@@ -124,6 +124,23 @@
       "video_id": "automaticity-seed-20261202",
       "date": "2026-12-02",
       "source": "daily"
+    },
+    {
+      "key": "pullup-bar-endurance:MOOD+OVERDRIVE+PATIENCE",
+      "format": "race",
+      "layout": "pullup-bar-endurance",
+      "racers": [
+        "MOOD",
+        "PATIENCE",
+        "OVERDRIVE"
+      ],
+      "winner": "PATIENCE",
+      "spotlight_palette": "silver-blue",
+      "extra": 0,
+      "video_id": "pullup-mood-patience-overdrive-20261203-04",
+      "date": "2026-12-03",
+      "slot": "20261203-04",
+      "source": "daily"
     }
   ]
 }
