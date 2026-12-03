@@ -18,7 +18,7 @@ export const ICONS = [
 export type Icon = (typeof ICONS)[number];
 
 export const TEMPLATES = ["metaphor", "split-comparison", "seamless-loop-diagram", "three-signs-list", "unsent-note", "artwork", "split-contrast",
-  "day-1-to-100", "side-by-side-stack", "timeline-evolution", "dark-psych-breakdown"] as const;
+  "day-1-to-100", "side-by-side-stack", "timeline-evolution", "dark-psych-breakdown", "race"] as const;
 // Visual metaphor library (archetype → metaphors)
 export const METAPHORS = {
   "day-1-to-100": ["stone-wheel", "brick-staircase", "mountain-tunnel", "bridge-gap", "maze-breakthrough"],
@@ -87,6 +87,7 @@ export type VideoSpec = {
   episode_badge?: string; // e.g. "PART 01" — top-left glass pill
   cliffhanger_cta?: string; // final 1.5 s end card + sub-drop, e.g. "Part 2 is live on my profile →"
   eleven_voice_id?: string; // optional ElevenLabs voice for this video
+  race?: import("./templates/race/spec").RaceSpec; // template "race": zero-voice multi-competitor race / elimination
   scenes: Scene[];
   caption: string;
   hashtags: string[];

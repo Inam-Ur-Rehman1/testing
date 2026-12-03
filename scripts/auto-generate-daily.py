@@ -42,6 +42,9 @@ HIST = ROOT / "history" / "used-topics.json"
 REPORT = ROOT / "output" / "compliance.json"
 sys.path.insert(0, str(ROOT / "scripts"))
 import upload_meta  # noqa: E402  — output/<video-id>.json sidecar for the owner's Apps Script uploader
+import race_studio  # noqa: E402  — zero-voice race / elimination videos (the default format since 2026-12-03)
+import random  # noqa: E402
+import zlib  # noqa: E402
 METRICS = ROOT / "src" / "templates" / "viral" / "inter-metrics.json"
 
 # ── library (keep in sync with src/types.ts) ──────────────────────────────────────────────────────────────────────────
@@ -827,6 +830,192 @@ def cmd_simulate(cfg, hist, days, start):
     return 1 if errs or len(seq) < days else 0
 
 
+# ── race studio (the default format since 2026-12-03) ─────────────────────────────────────────────────────────────────
+# One zero-voice race / elimination video per 4-hour slot (YYYYMMDD-HH); see scripts/race_studio.py for the casting,
+# beats, checks and rotation (layout never twice in a row · cast never repeated · 7-video winner cooldown).
+RACE_RULES = ("structure", "inauthentic_content", "advertiser_friendly", "safe_zone_text_fit", "honest_metadata")
+LICENCE = ROOT / "output" / "voice-licence.txt"
+
+
+def safety_failures(text):
+    return [f"{cat}: “{m.group(0)}”" for cat, rx in UNSAFE.items() for m in [rx.search(text)] if m]
+
+
+def current_slot():
+    return race_studio.slot_key(dt.datetime.now(dt.timezone.utc))
+
+
+def race_video(hist_used, slot, layout_order=None, extra=0):
+    """Plan the race video for `slot` from the history before it: (video, checks, history entry) or None."""
+    races = [h for h in hist_used if h.get("format") == "race"]
+    prev = races[-1]["layout"] if races else None
+    order = layout_order or sorted([l for l in race_studio.LAYOUTS if l != prev], key=lambda l: (last_index(races, "layout", l), race_studio.LAYOUTS.index(l)))
+    recent = [h.get("winner") for h in races[-race_studio.WINNER_WINDOW:]]
+    casts = {h.get("key") for h in races}
+    palette = lru(PALETTES, hist_used, "spotlight_palette", exclude=[h.get("spotlight_palette") for h in hist_used[-PALETTE_WINDOW:]])[0]
+    for layout in order:
+        seed = zlib.crc32(f"{slot}:{layout}:{extra}".encode())
+        rnd = random.Random(seed)
+        got = race_studio.build_race(layout, rnd, recent, casts)
+        if not got:
+            continue
+        spec, names, key, winner = got
+        spec["music"] = {"seed": seed}
+        title, hook, cta, pin = race_studio.seo(layout, names, rnd)
+        cast = [x["name"] for x in spec["racers"] if x["name"] != "???"][:3]
+        vid = f"{race_studio.SHORT[layout]}-{race_studio.slug('-'.join(cast))}-{slot}"
+        video = {"id": vid, "template": "race", "format": "race", "voice": "none", "palette": palette, "audio": f"race/{vid}.mp3", "slot": slot,
+                 "title": spec["header"], "race": spec, "seo_title": title, "hook": hook, "cta": cta, "pinned_comment": pin,
+                 "scenes": [], "caption": hook, "hashtags": race_studio.RACE_HASHTAGS.split()}
+        video["upload_meta"] = upload_meta.build(video)
+        video["description"] = video["upload_meta"]["description"]
+        res = race_studio.check(video, hist_used, safety_failures)
+        res["honest_metadata"] += upload_meta.validate_race(video["upload_meta"])
+        entry = {"key": key, "format": "race", "layout": layout, "racers": [x["name"] for x in spec["racers"]], "winner": winner,
+                 "spotlight_palette": palette, "extra": extra, "video_id": vid, "date": race_studio.slot_date(slot), "slot": slot, "source": "daily"}
+        if passed(res):
+            return video, res, entry
+    return None
+
+
+def race_report(video, res, entry):
+    checks = {k: ("passed" if not res.get(k) else "failed") for k in RACE_RULES}
+    return {"date": entry["date"], "slot": entry["slot"], "video_id": video["id"], "format": "race", "layout": entry["layout"], "racers": entry["racers"],
+            "winner": entry["winner"], "palette": video["palette"], "title": video["upload_meta"]["title"], "seconds": video["race"]["seconds"],
+            "status": "passed" if all(c == "passed" for c in checks.values()) else "failed", "checks": checks,
+            "failures": {k: v for k, v in res.items() if v}, "made_for_kids": False, "contains_synthetic_media": False}
+
+
+def write_race(video, rep):
+    """compliance report + run summary, scripts.json, output/<id>.json, the licence line (no voice) and voiced=false."""
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text(json.dumps(rep, indent=2, ensure_ascii=False))
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        rows = "\n".join(f"| {k.replace('_', ' ')} | {'✅' if v == 'passed' else '❌'} {v} |" for k, v in rep["checks"].items())
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+            fh.write(f"## Race video {rep['slot']}: {'✅ PASSED' if rep['status'] == 'passed' else '❌ FAILED'}\n\n**{rep['video_id']}** · {rep['layout']} · "
+                     f"{' / '.join(rep['racers'])} · winner {rep['winner']} · {rep['seconds']} s · palette {rep['palette']}  \nTitle: {rep['title']}  \n\n"
+                     f"| check | result |\n|---|---|\n{rows}\n\n")
+    if rep["status"] != "passed":
+        sys.exit("✗ RACE CHECKS FAILED — scripts.json not written")
+    (ROOT / "scripts.json").write_text(json.dumps({"videos": [video]}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    sidecar = upload_meta.write(video, ROOT / "output")
+    LICENCE.parent.mkdir(parents=True, exist_ok=True)
+    LICENCE.write_text("# Race videos have no voiceover: every sound is synthesized in this repo (scripts/generate-audio-assets.py),\n"
+                       "# so they are commercially usable. The Drive delivery uploads only lines that say commercial:<…>.\n"
+                       f"{video['id']} commercial:no-voice\n", encoding="utf-8")
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+            fh.write("voiced=false\n")
+    print(f"upload metadata → {sidecar.relative_to(ROOT)} · licence line → output/voice-licence.txt (commercial:no-voice)")
+
+
+def print_race(video, rep, entry, tag="slot"):
+    r = video["race"]
+    print(f"{tag} {entry['slot']}: {video['id']}  [{entry['layout']} · {video['palette']} · {r['seconds']} s]  "
+          f"{' / '.join(entry['racers'])} → winner {entry['winner']}")
+    print("checks: " + " · ".join(f"{k} {'✓' if v == 'passed' else '✗'}" for k, v in rep["checks"].items()) + f"  → {rep['status'].upper()}")
+    print("upload sidecar:", json.dumps(video["upload_meta"], ensure_ascii=False))
+
+
+def cmd_race(hist, slot, dry=False, layout=None):
+    got = race_video(hist["used"], slot, [layout] if layout else None)
+    if not got:
+        print(f"✗ no race video passes every rule for slot {slot}")
+        return 1
+    video, res, entry = got
+    rep = race_report(video, res, entry)
+    print_race(video, rep, entry)
+    if dry:
+        return 0
+    write_race(video, rep)
+    hist["used"].append(entry)
+    HIST.parent.mkdir(parents=True, exist_ok=True)
+    HIST.write_text(json.dumps(hist, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return 0
+
+
+def cmd_race_remake(hist, slot, dry=False):
+    """Re-render this slot's race video after a fix: same layout, cast, palette, beats and file name; no new history entry."""
+    done = [h for h in hist["used"] if h.get("format") == "race" and h.get("slot") == slot and h.get("source", "daily") == "daily"]
+    if not done:
+        print(f"✗ nothing to remake — no race video was made in slot {slot}")
+        return 1
+    entry = done[-1]
+    before = hist["used"][: hist["used"].index(entry)]
+    got = race_video(before, slot, [entry["layout"]], entry.get("extra", 0))
+    if not got or got[0]["id"] != entry["video_id"]:
+        print(f"✗ could not rebuild {entry['video_id']} — the casting library changed since it was made")
+        return 1
+    video, res, _ = got
+    rep = race_report(video, res, entry)
+    rep["remake_of"] = entry["video_id"]
+    print_race(video, rep, entry, "remake")
+    if not dry:
+        write_race(video, rep)
+    return 0
+
+
+def cmd_made_slot(hist, slot):
+    """Workflow gate: go=false when this 4-hour slot already has its video (unless FORCE=true) — 6 videos a day."""
+    done = [h for h in hist["used"] if h.get("slot") == slot and h.get("source", "daily") == "daily"]
+    force = os.getenv("FORCE", "").strip().lower() == "true"
+    go = force or not done
+    msg = (f"Slot {slot} already has its video ({done[-1]['video_id']}) — nothing to do." if done and not force
+           else f"Slot {slot} has a video, but 'force' is on — making another one." if done else f"No video for slot {slot} yet — making it.")
+    print(msg)
+    if os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+            fh.write(f"go={'true' if go else 'false'}\n")
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+            fh.write(f"**Race video slot:** {msg}\n\n")
+    return 0
+
+
+def cmd_check_race(samples=40):
+    """Lint the casting library: every layout builds `samples` fresh casts that must pass every race rule."""
+    bad = 0
+    for layout in race_studio.LAYOUTS:
+        for k in range(samples):
+            got = race_video([], f"20990101-{k % 6 * 4:02d}", [layout], extra=k)
+            if not got:
+                bad += 1
+                print(f"✗ {layout} sample {k}: no cast passes")
+    for name in race_studio.COLORS:
+        if len(name) > 13:
+            bad += 1
+            print(f"✗ trait name {name} is too long for a tag")
+    print(f"race library: {len(race_studio.LAYOUTS) * samples - bad}/{len(race_studio.LAYOUTS) * samples} sample videos pass · "
+          f"{len(race_studio.COLORS)} traits · {sum(len(v) for v in race_studio.TRAITS.values())} role slots")
+    return 1 if bad else 0
+
+
+def cmd_simulate_race(hist, n, slot):
+    sim = list(hist["used"])
+    t = dt.datetime.strptime(slot, "%Y%m%d-%H").replace(tzinfo=dt.timezone.utc)
+    errs = []
+    print(f"{'slot':<13} {'layout':<22} {'palette':<12} {'winner':<12} cast")
+    for k in range(n):
+        s = race_studio.slot_key(t + dt.timedelta(hours=race_studio.SLOT_HOURS * (k + 1)))
+        got = race_video(sim, s)
+        if not got:
+            print(f"{s}  ✗ no race video passes")
+            return 1
+        video, res, entry = got
+        races = [h for h in sim if h.get("format") == "race"]
+        if races and races[-1]["layout"] == entry["layout"]:
+            errs.append(f"{s}: layout repeats")
+        if any(h.get("key") == entry["key"] for h in races):
+            errs.append(f"{s}: cast repeats")
+        if entry["winner"] != "???" and entry["winner"] in [h.get("winner") for h in races[-race_studio.WINNER_WINDOW:]]:
+            errs.append(f"{s}: winner within {race_studio.WINNER_WINDOW}")
+        sim.append(entry)
+        print(f"{s:<13} {entry['layout']:<22} {video['palette']:<12} {entry['winner']:<12} {' / '.join(entry['racers'])}")
+    print(f"\n{n} slots ({n / 6:.1f} days at 6 a day) · hard-rule violations: {len(errs)}" + ("" if not errs else "\n  " + "\n  ".join(errs)))
+    return 1 if errs else 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--date", default=dt.date.today().isoformat())
@@ -837,12 +1026,27 @@ def main():
     ap.add_argument("--simulate", type=int)
     ap.add_argument("--made-today-check", action="store_true", help="workflow gate: is today's video already made?")
     ap.add_argument("--remake-today", action="store_true",
-                    help="re-write today's video after a fix (same topic, palette, camera move and file name; no new history entry)")
+                    help="re-write the current video after a fix (race: this slot's; voiced: today's) — same look and file name, no new history entry")
+    ap.add_argument("--format", choices=("race", "voiced"), default="race", help="race (default, every 4 hours) or the retired voiced archetypes")
+    ap.add_argument("--slot", help="4-hour slot YYYYMMDD-HH (default: the current UTC slot)")
+    ap.add_argument("--made-slot-check", action="store_true", help="workflow gate: does this 4-hour slot already have its video?")
+    ap.add_argument("--layout", choices=race_studio.LAYOUTS, help="race: make this layout (it must not repeat the previous video's layout)")
     a = ap.parse_args()
     cfg = json.loads(CFG.read_text(encoding="utf-8"))
     hist = json.loads(HIST.read_text(encoding="utf-8")) if HIST.exists() else {"used": []}
+    slot = a.slot or current_slot()
+    if a.made_slot_check:
+        sys.exit(cmd_made_slot(hist, slot))
     if a.made_today_check:
         sys.exit(cmd_made_today(hist, a.date))
+    if a.format == "race":
+        if a.remake_today:
+            sys.exit(cmd_race_remake(hist, slot, a.dry_run))
+        if a.check:
+            sys.exit(cmd_check_race() | cmd_check(cfg, hist))
+        if a.simulate:
+            sys.exit(cmd_simulate_race(hist, a.simulate, slot))
+        sys.exit(cmd_race(hist, slot, a.dry_run, a.layout))
     if a.remake_today:
         sys.exit(cmd_remake(cfg, hist, a.date, a.dry_run))
     if a.check:

@@ -1,6 +1,6 @@
 # CoachFlow Studio
 
-**Current direction:** 4 viral stickman archetypes — `day-1-to-100`, `side-by-side-stack`, `timeline-evolution`, `dark-psych-breakdown` — with a licensed narrator (Declan Sage), a zero-delay hook, a bold 2-line payoff that loops back into the hook and a 0.9 s COACHFLOW brand sting. One new video renders every day (`.github/workflows/daily-forever-render.yml`) with licensed ElevenLabs narration (paid plan, verified every run) and is delivered automatically to Google Drive with a matching `.json` for the owner's YouTube uploader. See CLAUDE.md.
+**Current direction (2026-12-03):** zero-voice multi-competitor stickman race & elimination Shorts — `barbell-elimination`, `pullup-bar-endurance`, `rope-climb-race`, `mountain-climb-race` — with live counters, a close-up zoom on every fail, a synthwave track per video and a debate prompt on the last frame (no brand end card). One new video renders every 4 hours (`.github/workflows/daily-forever-render.yml`, 6 a day) and is delivered automatically to Google Drive with a matching `.json` for the owner's YouTube uploader. The earlier voiced archetypes still render with `--format voiced`. See CLAUDE.md.
 
 Dark hand-drawn line-art psychology / healing videos (1080×1920, 30 fps) built with [Remotion](https://remotion.dev),
 with a licensed ElevenLabs narrator (paid plan only — free voices were removed), rendered in the cloud by GitHub Actions.

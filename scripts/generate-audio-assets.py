@@ -168,7 +168,116 @@ def default_ambient(dur=24.0):
     x = reverb(x, 4.0, 0.45, 4000)
     return norm(fade(x, 1.5, 2.0), 0.8)
 
+# ── race studio (user, 2026-12-03): zero-voice race videos ─────────────────────────────────────────────────────────────
+# New sounds use their own seeded generators, so every asset above stays byte-identical.
+def rep_tick():
+    g = np.random.default_rng(101); t = t_(0.07)
+    click = hp(g.standard_normal(len(t)), 2500) * np.exp(-t * 320) * 0.7 + np.sin(2 * np.pi * 1800 * t) * np.exp(-t * 140) * 0.5
+    return norm(fade(np.concatenate([click, np.zeros(int(0.03 * SR))]), 0.0004, 0.005), 0.75)
+
+def crash_thud():
+    g = np.random.default_rng(102); t = t_(1.0)
+    body = np.sin(2 * np.pi * np.cumsum(70 + 80 * np.exp(-t * 18)) / SR) * np.exp(-t * 7)
+    dirt = lp(g.standard_normal(len(t)), 900) * np.exp(-t * 9) * 0.8
+    return norm(fade(np.tanh(1.8 * (body + dirt)), 0.001, 0.2), 0.9)
+
+def clank():
+    g = np.random.default_rng(103); t = t_(1.2); x = np.zeros_like(t)
+    for f0, a, d in [(523, 0.6, 5), (1170, 0.4, 7), (1860, 0.3, 9), (2730, 0.2, 12), (3390, 0.15, 14)]:
+        x += np.sin(2 * np.pi * f0 * t + g.uniform(0, 6)) * a * np.exp(-t * d)
+    x += hp(g.standard_normal(len(t)), 2000) * np.exp(-t * 60) * 0.5
+    return norm(fade(x, 0.0005, 0.25), 0.8)
+
+def thunder():
+    g = np.random.default_rng(104); t = t_(3.2)
+    rum = lp(g.standard_normal(len(t)), 220) * (np.minimum(1, t / 0.08)) * np.exp(-t * 1.1)
+    crack = hp(g.standard_normal(len(t)), 1200) * np.exp(-t * 18) * 0.5
+    return norm(fade(rum * 3 + crack, 0.002, 0.6), 0.85)
+
+NOTE = lambda m: 440 * 2 ** ((m - 69) / 12)
+PROGRESSIONS = [[(0, "m"), (8, "M"), (3, "M"), (10, "M")], [(0, "m"), (10, "M"), (8, "M"), (10, "M")],
+                [(0, "m"), (8, "M"), (10, "M"), (0, "m")], [(8, "M"), (10, "M"), (0, "m"), (0, "m")]]
+
+def synthwave(seconds, seed, bpm=None, root=None, events=()):
+    """Driving minor-key synthwave for one race video: four-on-the-floor kick, claps on 2 & 4, offbeat hats (16ths in the
+    last third), side-chained 8th-note bass, detuned pads, a 16th-note arpeggio, a riser into every event (eliminations,
+    time jumps, the finish). Exactly `seconds` long with a smooth 0.5 s fade-out at the end (user, 2026-12-03)."""
+    g = np.random.default_rng(seed)
+    bpm = bpm or int(g.integers(112, 125)); root = root or int(g.choice([45, 48, 50, 52]))
+    prog = PROGRESSIONS[int(g.integers(len(PROGRESSIONS)))]
+    n = int(round(seconds * SR)); beat = 60 / bpm; bar = 4 * beat; x = np.zeros(n + SR)
+    def add(sig, at):
+        i = int(at * SR)
+        if 0 <= i < len(x): x[i:i + len(sig)] += sig[: len(x) - i]
+    t = t_(0.42); kick = np.sin(2 * np.pi * np.cumsum(46 + 70 * np.exp(-t * 32)) / SR) * np.exp(-t * 7.5); kick[:60] += np.linspace(0.6, 0, 60)
+    tc = t_(0.25); clap = bp_(g.standard_normal(len(tc)), 900, 4200) * np.exp(-tc * 16) * 0.9 + np.sin(2 * np.pi * 210 * tc) * np.exp(-tc * 30) * 0.3
+    th = t_(0.05); hat = hp(g.standard_normal(len(th)), 7000) * np.exp(-th * 120)
+    duck = np.ones(n + SR)
+    nb = int(seconds / beat) + 2
+    for b in range(nb):
+        at = b * beat
+        add(kick * 0.95, at)
+        i = int(at * SR); L = int(0.22 * SR)
+        if i < len(duck): duck[i:i + L] = np.minimum(duck[i:i + L], np.linspace(0.3, 1, L)[: len(duck[i:i + L])])
+        if b % 4 in (1, 3): add(clap * 0.55, at)
+        add(hat * (0.22 if at > seconds * 0.66 else 0.3), at + beat / 2)
+        if at > seconds * 0.66: add(hat * 0.12, at + beat / 4); add(hat * 0.12, at + 3 * beat / 4)
+    bass = np.zeros(n + SR); pad = np.zeros(n + SR); arp = np.zeros(n + SR)
+    def saw(freq, dur, det=0.0):
+        tt = t_(dur); return signal.sawtooth(2 * np.pi * freq * (1 + det) * tt)
+    for k in range(int(seconds / bar) + 2):
+        off, kind = prog[k % len(prog)]
+        r0 = root + off; triad = [0, 3, 7] if kind == "m" else [0, 4, 7]
+        b0 = k * bar
+        for e in range(8):  # 8th-note bass pulses on the root
+            tt = t_(beat / 2 * 0.9); env = np.exp(-tt * 6)
+            sig = lp(saw(NOTE(r0 - 12), beat / 2 * 0.9) * env, 420 + 280 * (e % 2), 2) * 0.55
+            i = int((b0 + e * beat / 2) * SR); bass[i:i + len(sig)] += sig[: len(bass) - i] if i < len(bass) else 0
+        chord = sum(saw(NOTE(r0 + 12 + iv), bar, d) for iv in triad for d in (-0.004, 0.004)) / 6
+        env = np.minimum(1, t_(bar) / 0.25) * np.minimum(1, (bar - t_(bar)) / 0.1 + 0.001)
+        sig = lp(chord * env, 1500, 2) * 0.32; i = int(b0 * SR)
+        if i < len(pad): pad[i:i + len(sig)] += sig[: len(pad) - i]
+        if b0 >= 2 * bar or seconds < 4 * bar:  # the arpeggio drives in after two bars
+            notes = [r0 + 24 + iv for iv in triad] + [r0 + 36]
+            for s16 in range(16):
+                tt = t_(beat / 4 * 1.6); m = notes[(s16 + k) % len(notes)] if s16 % 4 != 3 else notes[(s16 * 3) % len(notes)]
+                sig = lp(np.sign(np.sin(2 * np.pi * NOTE(m) * tt)) * np.exp(-tt * 14), 2600, 2) * 0.16
+                i = int((b0 + s16 * beat / 4) * SR)
+                if i < len(arp): arp[i:i + len(sig)] += sig[: len(arp) - i]
+    x += bass * duck + pad * (0.55 + 0.45 * duck) + arp * (0.7 + 0.3 * duck)
+    for ev in events:  # a riser into every elimination / time jump / finish
+        L = int(min(1.2, ev) * SR); i0 = int(ev * SR) - L
+        if L > 0 and i0 >= 0:
+            tt = np.arange(L) / SR; ramp = (tt / (L / SR)) ** 2
+            x[i0:i0 + L] += (hp(g.standard_normal(L), 3000) * 0.35 + np.sin(2 * np.pi * np.cumsum(300 + 1500 * ramp) / SR) * 0.08) * ramp
+    x = x[:n]
+    x = np.tanh(1.25 * x) / np.tanh(1.25)
+    return norm(fade(x, 0.01, 0.5), 0.89)
+
+def race_events(race):
+    ev = [r["out"] for r in race.get("racers", []) if r.get("out") is not None] + [e["at"] for e in race.get("events", [])]
+    ev += [race["finish"]] + ([race["false_peak"]] if race.get("false_peak") is not None else [])
+    return sorted(ev)
+
+def race_music(path_json="scripts.json"):
+    """One synthwave track per race video in scripts.json: public/audio/race/<id>.mp3, exactly race.seconds long."""
+    import json, zlib
+    with open(os.path.join(ROOT, path_json), encoding="utf-8") as fh:
+        videos = json.load(fh)["videos"]
+    for v in videos:
+        race = v.get("race")
+        if v.get("template") != "race" or not race:
+            continue
+        m = race.get("music", {})
+        seed = int(m.get("seed", zlib.crc32(v["id"].encode())))
+        save(synthwave(float(race["seconds"]), seed, m.get("bpm"), m.get("root"), race_events(race)), f"public/audio/race/{v['id']}.mp3", 6)
+
 if __name__ == "__main__":
+    import sys
+    if "--race" in sys.argv:  # per-video race music for the videos in scripts.json (or the JSON given after --race)
+        i = sys.argv.index("--race")
+        race_music(sys.argv[i + 1] if len(sys.argv) > i + 1 else "scripts.json")
+        sys.exit(0)
     save(soft_pop(), "public/sfx/soft-pop.mp3", 0)
     w = air_whoosh(); save(w, "public/sfx/air-whoosh.mp3", 6); save(w, "public/sfx/whoosh.mp3", 6)
     save(sub_drop(), "public/sfx/sub-drop.mp3", 0)
@@ -180,3 +289,8 @@ if __name__ == "__main__":
     save(tap(), "public/sfx/tap.mp3", 0)
     save(scribble(), "public/sfx/scribble.mp3", 4)
     save(tick(), "public/sfx/tick.mp3", 0)
+    # race studio SFX (own seeds — the assets above stay byte-identical)
+    save(rep_tick(), "public/sfx/rep.mp3", 0)
+    save(crash_thud(), "public/sfx/crash.mp3", 0)
+    save(clank(), "public/sfx/clank.mp3", 5)
+    save(thunder(), "public/sfx/thunder.mp3", 12)

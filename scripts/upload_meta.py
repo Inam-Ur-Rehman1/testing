@@ -52,7 +52,43 @@ def tags_for(video, keyword):
     return CORE_TAGS + [STYLES[style_of(video)][1], keyword]
 
 
+# ── race videos (user, 2026-12-03): zero-voice race / elimination Shorts ──────────────────────────────────────────────
+# title: a curiosity / bet hook under 65 characters incl. " #shorts" · description: 2 lines (hook, then the comment CTA +
+# hashtags) · tags: exactly these 5 · pinned_comment: asks viewers who they picked.
+RACE_TAGS = ["shorts", "motivation", "discipline", "mindset", "stickman"]
+RACE_HASHTAGS = "#shorts #motivation #discipline #mindset #stickman"
+RACE_TITLE_MAX = 64
+
+
+def build_race(video):
+    return {"title": f"{video['seo_title']}{SUFFIX}", "description": f"{video['hook']}\n{video['cta']} {RACE_HASHTAGS}",
+            "tags": list(RACE_TAGS), "pinned_comment": video["pinned_comment"]}
+
+
+def validate_race(meta):
+    f = []
+    if set(meta) != KEYS:
+        return [f"keys must be exactly {sorted(KEYS)}"]
+    t = meta["title"]
+    if not t.endswith(SUFFIX) or len(t) > RACE_TITLE_MAX:
+        f.append(f"title must end with ' #shorts' and stay under 65 characters ({len(t)})")
+    text = t[: -len(SUFFIX)] if t.endswith(SUFFIX) else t
+    if len(text.split()) < 3 or "!" in text or re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", text) or re.search(r"\b[A-Z]{4,}\b", text):
+        f.append("title: ≥ 3 words, no '!', no emoji, no ALL-CAPS words")
+    lines = meta["description"].split("\n")
+    if len(lines) != 2 or not lines[1].endswith(RACE_HASHTAGS) or not lines[0].strip():
+        f.append(f"description must be 2 lines: the hook, then the comment CTA + '{RACE_HASHTAGS}'")
+    if meta["tags"] != RACE_TAGS:
+        f.append(f"tags must be exactly {RACE_TAGS}")
+    p = meta["pinned_comment"]
+    if not p.endswith("?") or not 4 <= len(p.split()) <= 16 or "\n" in p or re.search(r"@|https?://|www\.", p):
+        f.append("pinned_comment: one short question (4–16 words, ends with ?) asking who they picked, no links / @")
+    return f
+
+
 def build(video):
+    if video.get("template") == "race":
+        return build_race(video)
     """Metadata dict for one scripts.json video (daily videos carry keyword / seo_line / insight / pinned_comment;
     older batches fall back to their own fields)."""
     keyword = (video.get("keyword") or topic_tag(video.get("principle"))).strip().lower()
@@ -130,7 +166,7 @@ def sidecar_path(video, out_dir):
 
 def write(video, out_dir):
     meta = video.get("upload_meta") or build(video)
-    problems = validate(meta, keyword=video.get("keyword"))
+    problems = validate_race(meta) if video.get("template") == "race" else validate(meta, keyword=video.get("keyword"))
     if problems:
         raise ValueError(f"{video['id']}: " + "; ".join(problems))
     path = sidecar_path(video, out_dir)

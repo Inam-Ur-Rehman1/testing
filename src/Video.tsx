@@ -16,6 +16,8 @@ import { ArtworkScene } from "./templates/Artwork";
 import { SplitContrastScene } from "./templates/SplitContrast";
 import { ViralContrast } from "./templates/viral/ViralContrast";
 import { isViral } from "./timing";
+import { RaceStudio } from "./templates/race/RaceStudio";
+import { isRace } from "./templates/race/spec";
 import { ART_BG } from "./components/AnimatedArtworkScene";
 import type { Scene, Template, VideoSpec } from "./types";
 
@@ -92,6 +94,7 @@ const Sfx: React.FC<{ name: string; at: number; volume: number }> = ({ name, at,
   ) : null;
 
 export const VideoComposition: React.FC<{ video: VideoSpec }> = ({ video }) => {
+  if (isRace(video)) return <RaceStudio video={video} />;
   if (isViral(video)) return <ViralContrast video={video} />;
   return <LegacyVideo video={video} />;
 };

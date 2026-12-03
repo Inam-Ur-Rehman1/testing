@@ -9,6 +9,20 @@ Read the relevant note before building anything new. These are study notes; buil
 | [channel-compliance-and-safe-zones.md](channel-compliance-and-safe-zones.md) | 11 metaphors, anti-repetition rotation, YouTube compliance gate, +20 % captions and the 9:16 safe window — **built 2026-12-01** |
 | [viral-shorts-research.md](viral-shorts-research.md) | Viral Dark Psychology / stickman Shorts data: silent comparisons (4–13M views, 10–26 s) vs narrated Dark Psychology (1–2M views, higher like rates, 29–58 s); story > list; suggested silent-vs-voice A/B test |
 
+## Current format (user, 2026-12-03) — read first
+- **Zero-voice multi-competitor race & elimination Shorts**, one every **4 hours** (6 a day, cron `0 */4 * * *`, slot key
+  `YYYYMMDD-HH`). 4 layouts: barbell-elimination, pullup-bar-endurance, rope-climb-race, mountain-climb-race
+  (`src/templates/race/`, `scripts/race_studio.py`). Never the same layout twice in a row; a cast never repeats; the winner
+  trait doesn't headline again within 7 videos (the barbell's ??? is exempt).
+- Frame 0 mid-action (all racers + live counters + the bet header), a close-up zoom + 2–3 word callout + crash SFX on every
+  fail, pan to the next survivor, back out for the winner, a debate prompt on the last frame — **no brand end card**.
+- Sound: a synthwave track per video at the exact video length (0.5 s fade) + ticks / crashes / clanks / thunder / bass
+  drops. No ElevenLabs for race videos; `voice-licence.txt` says `<id> commercial:no-voice` so the Drive delivery takes them.
+- SEO: a bet / curiosity title under 65 characters with #shorts, a 2-line description (hook, then "Who did you pick?" + the
+  hashtags), tags exactly shorts / motivation / discipline / mindset / stickman, a pinned question asking who they picked.
+- The owner's channel uploader must run every 4 hours to post all 6 (at one post a day, Drive builds a backlog).
+- The rules below describe the voiced format (retired for daily videos on 2026-12-03; `--format voiced` still renders it).
+
 ## Standing user rules (short)
 - "Learn / study / check" = study only; create only on a clear "create / make it / start". Act, then report.
 - No handle, no @-mention, no watermark, no Part 1 / Part 2. Every video ends with a 2-line payoff that loops back into the
