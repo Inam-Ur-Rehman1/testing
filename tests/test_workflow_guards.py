@@ -139,10 +139,10 @@ class DriveDeliveryScriptTests(unittest.TestCase):
     def test_unlicensed_or_incomplete_videos_are_never_delivered(self):
         out = self.run_harness("fresh-day", {"vid-1.mp4": "mp4", "vid-1.json": "{}", "voice-licence.txt": "vid-1 UNLICENSED\n"}, [self.artifact(1)])
         self.assertEqual(out["created"], [])
-        self.assertIn("voice licence not verified", out["logs"][0])
+        self.assertIn("voice licence not verified", "\n".join(out["logs"]))
         out = self.run_harness("fresh-day", {"vid-1.mp4": "mp4", "voice-licence.txt": "vid-1 commercial:starter\n"}, [self.artifact(1)])
         self.assertEqual(out["created"], [])
-        self.assertIn("no matching .json", out["logs"][0])
+        self.assertIn("no matching .json", "\n".join(out["logs"]))
 
     def test_setup_never_resends_what_already_exists(self):
         files = {"vid-1.mp4": "mp4", "vid-1.json": "{}", "voice-licence.txt": "vid-1 commercial:starter\n"}
@@ -155,4 +155,21 @@ class DriveDeliveryScriptTests(unittest.TestCase):
         files = {"vid-1.mp4": "mp4", "vid-1.json": "{}", "voice-licence.txt": "vid-1 commercial:no-voice\n"}
         out = self.run_harness("fast", files, [self.artifact(1)])
         self.assertEqual(out["triggers"], ["deliverDailyVideo every 15min"])
+        self.assertEqual(out["created"], [["vid-1.json", "application/json"], ["vid-1.mp4", "video/mp4"]])
+
+    def test_a_slot_github_missed_is_started_once(self):
+        """GitHub's cron never fired: the 15-minute check starts the slot's render itself — once, on main."""
+        out = self.run_harness("missed-slot", {}, [])
+        self.assertEqual(out["dispatched"], ["main"])
+        self.assertIn("Started the render for slot 2026-12-03T08 UTC", "\n".join(out["logs"]))
+
+    def test_a_slot_already_running_is_left_alone(self):
+        out = self.run_harness("slot-started", {}, [])
+        self.assertEqual(out["dispatched"], [])
+
+    def test_read_only_token_still_delivers_and_says_how_to_fix(self):
+        files = {"vid-1.mp4": "mp4", "vid-1.json": "{}", "voice-licence.txt": "vid-1 commercial:no-voice\n"}
+        out = self.run_harness("read-only-token", files, [self.artifact(1, when="2026-12-03T08:10:00Z")])
+        self.assertEqual(out["dispatched"], [])
+        self.assertIn("Actions: Read and write", "\n".join(out["logs"]))
         self.assertEqual(out["created"], [["vid-1.json", "application/json"], ["vid-1.mp4", "video/mp4"]])

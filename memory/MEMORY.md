@@ -20,6 +20,7 @@ Read the relevant note before building anything new. These are study notes; buil
   drops. No ElevenLabs for race videos; `voice-licence.txt` says `<id> commercial:no-voice` so the Drive delivery takes them.
 - SEO: a bet / curiosity title under 65 characters with #shorts, a 2-line description (hook, then "Who did you pick?" + the
   hashtags), tags exactly shorts / motivation / discipline / mindset / stickman, a pinned question asking who they picked.
+- GitHub's cron never fires here: the delivery Apps Script starts each 4-hour slot's render (token Actions: Read and write).
 - The owner's channel uploader runs every 4 hours (since 2026-12-03 11:24 PKT ≈ 2 h 24 min after each render slot). The
   Drive delivery checks GitHub every 15 minutes and a :41 backup run covers late / dropped :00 runs, so each slot's video
   is in Drive well before the uploader. Never re-run the delivery `setup()` to change the trigger (it marks pending
