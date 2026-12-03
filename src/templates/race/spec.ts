@@ -92,3 +92,12 @@ export const closeOn = (r: RaceSpec, f: number): number | null => {
   for (const o of outs(r)) { const t = fr(o.at); if (f >= t - 8 && f <= t + 24) return o.i; }
   return null;
 };
+
+// strain 0..1 of racer i at frame f: builds over the 2.5 s before their fail (trembling, red arms, sweat), 0 after it
+export const strainOf = (r: RaceSpec, i: number, f: number) => {
+  const x = r.racers[i];
+  if (x.out === undefined) return 0;
+  const out = fr(x.out);
+  return f >= out ? 0 : clamp((f - (out - 75)) / 60);
+};
+export const impactsOf = (r: RaceSpec) => [...r.racers.filter((x) => x.out !== undefined).map((x) => fr(x.out!)), ...(r.events ?? []).map((e) => fr(e.at))];

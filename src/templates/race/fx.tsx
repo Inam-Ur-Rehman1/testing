@@ -5,14 +5,18 @@ import { rand } from "../../components/Draw";
 import { joints, type Pose } from "../viral/rig";
 import { fitCaption, fitLabel, textWidth } from "../viral/textfit";
 import { SAFE } from "../viral/layout";
-import { clamp, fr, lerp, rgba, shade, smooth, type RaceSpec, type Weather } from "./spec";
+import { clamp, easeOut, fr, lerp, rgba, shade, smooth, type RaceSpec, type Weather } from "./spec";
 
 const P = (x: number) => Math.round(x * 10) / 10;
 
 // ── racers ───────────────────────────────────────────────────────────────────────────────────────────────────────────
 // Colour-coded glowing stickman on the shared rig skeleton. `mystery` = dark silhouette with a glowing rim (the ??? racer).
-export const Racer: React.FC<{ pose: Pose; color: string; glow?: number; dim?: number; mystery?: boolean; groundY?: number; hand?: (h: number[]) => React.ReactNode }> = ({ pose, color, glow = 1, dim = 1, mystery = false, groundY, hand }) => {
-  const j = joints(pose);
+// `strain` 0..1 (the last seconds before a fail): trembling limbs, red-glowing straining arms and sweat drops.
+export const Racer: React.FC<{ pose: Pose; color: string; glow?: number; dim?: number; mystery?: boolean; groundY?: number; hand?: (h: number[]) => React.ReactNode; strain?: number }> = ({ pose, color, glow = 1, dim = 1, mystery = false, groundY, hand, strain = 0 }) => {
+  const f = useCurrentFrame();
+  const tr = 5 * strain, jit = (a: number, b: number) => (tr > 0.05 ? Math.sin(f * a + b) * tr : 0);
+  const shake = (v: [number, number] | undefined, k: number): [number, number] | undefined => (v ? [v[0] + jit(2.9, k), v[1] + jit(3.7, k + 1)] : v);
+  const j = joints(tr > 0.05 ? { ...pose, armF: shake(pose.armF, 1), armB: shake(pose.armB, 2), legF: shake(pose.legF, 3), legB: shake(pose.legB, 4) } : pose);
   const w = 15 * j.s, wt = 19 * j.s;
   const front = mystery ? "rgb(16,17,22)" : `rgb(${color})`, back = mystery ? "rgb(9,10,13)" : `rgb(${shade(color, 0.55)})`;
   const seg = (a: number[], b: number[], c: number[], stroke: string, width: number) => (
@@ -37,7 +41,53 @@ export const Racer: React.FC<{ pose: Pose; color: string; glow?: number; dim?: n
       {mystery && body(true)}
       {body(false)}
       {!mystery && <circle cx={P(j.head[0] - 6 * j.s)} cy={P(j.head[1] - 7 * j.s)} r={7 * j.s} fill="#fff" opacity={0.35} />}
+      {strain > 0.05 && (
+        <g style={{ filter: `drop-shadow(0 0 ${P(10 * j.s)}px rgba(255,60,40,0.95))` }} opacity={strain * (0.65 + 0.35 * Math.sin(f / 2.2))}>
+          {seg(j.sh, j.aF.e, j.aF.h, "rgb(255,72,48)", w * 0.62)}
+          {seg(j.sh, j.aB.e, j.aB.h, "rgb(255,72,48)", w * 0.62)}
+        </g>
+      )}
+      {strain > 0.3 && [0, 1, 2].map((k) => {
+        const life = 16, t = ((f + k * 6) % life) / life, side = k % 2 ? 1 : -1;
+        const x = j.head[0] + side * (16 + 10 * t) * j.s, y = j.head[1] + (4 + 46 * t * t) * j.s;
+        return <path key={k} d={`M ${P(x)} ${P(y - 7 * j.s)} q ${P(5 * j.s)} ${P(7 * j.s)} 0 ${P(10 * j.s)} q ${P(-5 * j.s)} ${P(-3 * j.s)} 0 ${P(-10 * j.s)} Z`} fill="#9fd8ff" opacity={(1 - t) * Math.min(1, strain * 1.4)} />;
+      })}
       {hand ? hand(j.aF.h) : null}
+    </g>
+  );
+};
+
+// the instant of a fail: a white snap ring + sparks bursting from the racer (scene coordinates)
+export const Impact: React.FC<{ x: number; y: number; at: number; color: string; size?: number }> = ({ x, y, at, color, size = 1 }) => {
+  const f = useCurrentFrame();
+  const t = (f - at) / 14;
+  if (t < 0 || t > 1) return null;
+  const k = easeOut(t);
+  return (
+    <g opacity={1 - t}>
+      <circle cx={x} cy={y} r={(20 + 110 * k) * size} fill="none" stroke="#fff" strokeWidth={(9 - 6 * t) * size} />
+      <circle cx={x} cy={y} r={(10 + 70 * k) * size} fill="#fff" opacity={0.35 * (1 - t) * (1 - t)} />
+      {Array.from({ length: 8 }).map((_, i) => {
+        const a = (i / 8) * Math.PI * 2 + 0.3, r0 = (30 + 60 * k) * size, r1 = (54 + 120 * k) * size;
+        return <line key={i} x1={x + Math.cos(a) * r0} y1={y + Math.sin(a) * r0} x2={x + Math.cos(a) * r1} y2={y + Math.sin(a) * r1} stroke={i % 2 ? "#fff" : `rgb(${color})`} strokeWidth={5 * size} strokeLinecap="round" />;
+      })}
+    </g>
+  );
+};
+
+// warm golden spotlight on the winner from the finish on (scene coordinates: x = racer, y = their feet)
+export const GoldenSpot: React.FC<{ x: number; y: number; at: number; top?: number }> = ({ x, y, at, top = 200 }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  const k = smooth((f - at) / 18), pulse = 0.9 + 0.1 * Math.sin(f / 9);
+  return (
+    <g opacity={k * pulse} style={{ mixBlendMode: "screen" }}>
+      <defs>
+        <linearGradient id="goldCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFD27A" stopOpacity="0.05" /><stop offset="1" stopColor="#FFC24A" stopOpacity="0.34" /></linearGradient>
+        <radialGradient id="goldPool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#FFD27A" stopOpacity="0.55" /><stop offset="1" stopColor="#FFB030" stopOpacity="0" /></radialGradient>
+      </defs>
+      <polygon points={`${x - 40},${top} ${x + 40},${top} ${x + 190},${y} ${x - 190},${y}`} fill="url(#goldCone)" />
+      <ellipse cx={x} cy={y} rx={230} ry={60} fill="url(#goldPool)" />
     </g>
   );
 };
@@ -139,6 +189,10 @@ export const WeatherLayer: React.FC<{ kind: Weather; k?: number }> = ({ kind, k 
           const R = rand(400 + i * 7), sp = 1.2 + R() * 2.2, x0 = R() * W, y = ((R() * H + f * sp) % (H + 20)) - 10;
           return <circle key={i} cx={x0 + Math.sin(f / 24 + i) * 16} cy={y} r={2 + R() * 3.5} fill="#fff" opacity={0.75} />;
         })}
+        {Array.from({ length: 16 }).map((_, i) => {
+          const R = rand(700 + i * 13), sp = 1.4 + R() * 1.6, x0 = R() * W, y = H - ((R() * H + f * sp) % (H + 20));
+          return <circle key={`e${i}`} cx={x0 + Math.sin(f / 15 + i) * 22} cy={y} r={2 + R() * 2.5} fill={i % 2 ? "#FFB347" : "#FF7A2B"} opacity={0.55 + 0.35 * Math.sin(f / 4 + i)} />;
+        })}
       </svg>
     );
   if (kind === "dawn")
@@ -228,9 +282,9 @@ export const EndPrompt: React.FC<{ text: string; at: number; glow: string }> = (
   );
 };
 
-// screen shake for a few frames after a crash
-export const shakeAt = (r: RaceSpec, f: number) => {
+// subtle camera shake (≤ 5 px, decaying over 12 frames) on every impact: fails, drops, time-jump bass drops
+export const shakeAt = (impacts: number[], f: number) => {
   let k = 0;
-  for (const x of r.racers) if (x.out !== undefined) { const t = f - fr(x.out); if (t >= 0 && t < 10) k = Math.max(k, 1 - t / 10); }
-  return { x: Math.sin(f * 2.7) * 9 * k, y: Math.cos(f * 3.1) * 7 * k };
+  for (const t0 of impacts) { const t = f - t0; if (t >= 0 && t < 12) k = Math.max(k, Math.pow(1 - t / 12, 1.6)); }
+  return { x: Math.sin(f * 2.7) * 5 * k, y: Math.cos(f * 3.1) * 3.5 * k };
 };

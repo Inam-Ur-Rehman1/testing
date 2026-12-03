@@ -1,8 +1,8 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { joints, type Pose } from "../viral/rig";
-import { Bubble, Count, Embers, Racer, Smoke, Streaks, Tag } from "./fx";
-import { clamp, easeOut, fr, lerp, rgba, smooth, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { Bubble, Count, Embers, GoldenSpot, Impact, Racer, Smoke, Streaks, Tag } from "./fx";
+import { clamp, easeOut, fr, lerp, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
 import type { LayoutKit, Sfx } from "./kit";
 
 // rope-climb-race: 4–5 colour-coded climbers race up vertical ropes to a finish flag. The surgers shoot ahead early, then
@@ -66,6 +66,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       {r.racers.map((x, i) => <line key={i} x1={XS[i]} y1={BEAM_Y} x2={XS[i] + Math.sin(f / 17 + i) * 4} y2={GROUND} stroke="#b89b6e" strokeWidth={7} strokeLinecap="round" />)}
       <rect x={0} y={GROUND} width={1080} height={180} fill="#1c1e23" />
       <line x1={110} y1={GROUND} x2={970} y2={GROUND} stroke="#4a4e56" strokeWidth={3} />
+      <GoldenSpot x={XS[w]} y={TOP_HIP + 140} at={fin} top={BEAM_Y - 280} />
       {/* the winner pulls DAY 1 up: a glowing link between their hands */}
       {rookie >= 0 && f > fin + 12 && f < fin + fr(PULL) + 30 && (() => {
         const R = joints(state(r, rookie, f).pose);
@@ -78,7 +79,9 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
           <g key={i}>
             {x.role === "surge" && !out && <Streaks x={j.hip[0]} y={j.hip[1] + 60} color={x.color} k={clamp(s.speed * 2)} dir={1} seed={i + 4} />}
             <Embers x={j.sh[0]} y={j.sh[1] + 40} k={burn} seed={i + 1} />
-            <Racer pose={s.pose} color={x.color} glow={out ? 0 : x.winner && f >= fin ? 1.6 : 0.9} dim={out ? lerp(1, 0.45, s.lying) : 1} groundY={out ? GROUND : undefined} />
+            <Racer pose={s.pose} color={x.color} glow={out ? 0 : x.winner && f >= fin ? 1.6 : 0.9} dim={out ? lerp(1, 0.45, s.lying) : 1} groundY={out ? GROUND : undefined} strain={strainOf(r, i, f)} />
+            {out && (() => { const h = joints(state(r, i, fr(x.out!) - 1).pose).aF.h; return <Impact x={h[0]} y={h[1]} at={fr(x.out!)} color={x.color} size={0.7} />; })()}
+            {out && <Impact x={XS[i]} y={GROUND - 20} at={fr(x.out!) + 14} color={x.color} size={0.9} />}
             {out && <Smoke x={XS[i] + 24} y={GROUND - 10} at={fr(x.out!) + 14} seed={i + 7} scale={1.1} />}
             <Count x={j.head[0]} y={j.head[1] - 46} value={`${Math.round(clamp((BOTTOM_HIP - s.pose.y) / (BOTTOM_HIP - TOP_HIP)) * 100)}%`} color={x.color} size={36} dim={out ? 0.4 : 1} />
             <Tag x={XS[i]} y={GROUND + 46} text={x.name} color={x.color} size={24} dim={out ? 0.45 : 1} maxW={XS.length >= 5 ? 168 : 186} />
@@ -94,6 +97,7 @@ export const rope: LayoutKit = {
   Scene,
   pos: (r, i, f) => { const j = joints(state(r, i, f).pose); return { x: xsFor(r.racers.length)[i], y: (j.hip[1] + j.sh[1]) / 2 }; },
   wide: () => ({ x: 540, y: 950 }),
+  impacts: (r) => r.racers.filter((x) => x.out !== undefined).flatMap((x) => [fr(x.out!), fr(x.out!) + 14]),
   sfx: (r) => {
     const out: Sfx[] = [];
     r.racers.forEach((x, i) => {

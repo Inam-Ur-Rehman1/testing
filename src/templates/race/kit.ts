@@ -10,4 +10,5 @@ export type LayoutKit = {
   live?: (r: RaceSpec, f: number) => string | undefined; // big live line of the header ("120 KG", "DAY 100")
   weather?: (r: RaceSpec, f: number) => { kind: Weather; k: number };
   sfx: (r: RaceSpec) => Sfx[];
+  impacts?: (r: RaceSpec) => number[]; // frames that shake the camera (default: every fail + every time jump)
 };

@@ -61,6 +61,7 @@ BUBBLES = {
     "surge": ["Watch this", "Easy way up", "Too slow", "Catch me"],
     "falsepeak": ["Made it!", "Too easy", "Top already?"],
     "rookie": ["We made it", "Thanks, coach", "Never quitting"],
+    "react": ["NO WAY", "WHO IS THAT?", "IMPOSSIBLE", "WAIT, WHAT?"],  # the beaten racers react to the winner ("HOW?!" first)
 }
 HEADERS = {
     "barbell-elimination": ["LAST ONE HOLDING WINS", "WHO HOLDS IT LONGEST?", "LAST ONE STANDING WINS"],
@@ -89,7 +90,9 @@ CTAS = ["Who did you pick?", "Who did you bet on?", "Which one are you?", "Did y
 PINS = ["Who did you pick before the end?", "Which one did you bet on?", "Who did you think would win?",
         "Which one are you right now?", "Did you guess right? Who did you pick?"]
 COUNTERS = [(60, 240), (60, 240), (50, 220), (70, 260)]
-WEATHER = [("rain", "snow", "dawn"), ("snow", "rain", "dawn"), ("rain", "storm", "dawn")]
+# atmosphere across the time jumps (user, 2026-12-03): dark spotlight (Day 1 → 30) → angled rain (Day 100) →
+# snow + embers (Day 365) → a warm golden spotlight on the winner (GoldenSpot at the finish)
+WEATHER = [("clear", "rain", "snow")]
 
 # ── text measuring (same Inter metrics as the Remotion text fit) ─────────────────────────────────────────────────────
 _M = json.loads((ROOT / "src" / "templates" / "viral" / "inter-metrics.json").read_text(encoding="utf-8"))
@@ -171,6 +174,9 @@ def build_race(layout, rnd, recent_winners, used_casts):
                 x["callout"] = _callout(rnd, "barbell", n, used_calls)
                 used_calls.append(x["callout"].replace(n, "{N}"))
             fin = _j(rnd, 21.4, 0.2)
+            wi = next(i for i, x in enumerate(racers) if x.get("winner"))  # the two lifters beside ??? react to it
+            for k, i in enumerate(sorted((i for i in range(4) if i != wi), key=lambda i: (abs(i - wi), i))[:2]):
+                racers[i]["bubbles"] = [{"at": round(fin + 0.3 + 0.7 * k, 1), "text": "HOW?!" if k == 0 else rnd.choice(BUBBLES["react"])}]
             frm, to = rnd.choice(COUNTERS)
             spec = {"counter": {"from": frm, "to": to, "unit": "KG"}, "finish": fin}
             names = {"A": order[0], "B": order[1], "C": order[2], "W": "???", "FROM": frm, "TO": to}
@@ -186,6 +192,7 @@ def build_race(layout, rnd, recent_winners, used_casts):
             ]
             racers[0]["callout"] = _callout(rnd, "quitter", q)
             racers[1]["callout"] = _callout(rnd, "burnout", b)
+            racers[1]["bubbles"] = [{"at": round(fin + 0.3, 1), "text": "HOW?!"}]  # the burnout watches the steady one win
             racers[0]["bubbles"] = [{"at": round(racers[0]["out"] + 1.4, 1), "text": rnd.choice(BUBBLES["quit_early"])},
                                     {"at": round(fin + 1.2, 1), "text": rnd.choice(BUBBLES["quit_late"])}]
             rnd.shuffle(racers)
@@ -213,6 +220,7 @@ def build_race(layout, rnd, recent_winners, used_casts):
             F = {"name": f, "role": "falsepeak", "out": round(fp + 1.4, 1), "callout": "FALSE PEAK", "bubbles": [{"at": round(fp + 0.1, 1), "text": rnd.choice(BUBBLES["falsepeak"])}]}
             ST = {"name": st, "role": "storm", "out": _j(rnd, 11.0, 0.2), "callout": _callout(rnd, "storm", st)}
             T = {"name": t, "role": "surge", "out": _j(rnd, 15.6, 0.2), "callout": _callout(rnd, "stall", t)}
+            T["bubbles"] = [{"at": round(T["out"] + 5.2, 1), "text": "HOW?!"}]  # ≈ the finish: the stalled climber sees the comeback
             W = {"name": w, "role": "comeback", "winner": True}
             three = [ST, T, W]
             rnd.shuffle(three)

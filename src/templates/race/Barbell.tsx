@@ -1,8 +1,8 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { joints, standY, type Pose } from "../viral/rig";
-import { Racer, Smoke, Tag } from "./fx";
-import { clamp, easeOut, fr, isOut, lerp, rgba, smooth, winnerIndex, type Focus, type RaceSpec } from "./spec";
+import { Bubble, GoldenSpot, Impact, Racer, Smoke, Tag } from "./fx";
+import { clamp, easeOut, fr, isOut, lerp, rgba, smooth, strainOf, winnerIndex, type Focus, type RaceSpec } from "./spec";
 import type { LayoutKit, Sfx } from "./kit";
 
 // barbell-elimination: 4 colour-coded lifters hold a barbell overhead while the weight ticks 60 KG → 240 KG; each one
@@ -83,22 +83,29 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       {XS.map((x) => <rect key={x} x={x - 30} y={420} width={60} height={14} rx={4} fill="#3a3d44" />)}
       <rect x={0} y={GROUND} width={1080} height={180} fill="url(#bbFloor)" />
       <line x1={110} y1={GROUND} x2={970} y2={GROUND} stroke="#5a5e66" strokeWidth={3} />
+      <GoldenSpot x={XS[winnerIndex(r)]} y={GROUND} at={fr(r.finish)} top={434} />
       {r.racers.map((x, i) => {
         const L = lifter(r, i, f), out = L.after >= 0;
         return (
           <g key={i}>
             {out && <Bar x={L.bar.x} y={L.bar.y} rot={L.bar.rot} plate={plate} />}
-            <Racer pose={L.pose} color={x.mystery ? "205, 212, 255" : x.color} mystery={x.mystery} groundY={GROUND} glow={out ? 0 : 0.8 + 0.6 * L.win} dim={out ? lerp(1, 0.42, clamp(L.after / 30)) : 1} />
+            <Racer pose={L.pose} color={x.mystery ? "205, 212, 255" : x.color} mystery={x.mystery} groundY={GROUND} glow={out ? 0 : 0.8 + 0.6 * L.win} dim={out ? lerp(1, 0.42, clamp(L.after / 30)) : 1} strain={strainOf(r, i, f)} />
             {!out && <Bar x={L.bar.x} y={L.bar.y} rot={L.bar.rot} plate={plate} />}
             {L.pre > 0.3 && !out && [0, 1].map((k) => {
               const t = ((f + k * 9 + i * 5) % 18) / 18;
               return <circle key={k} cx={XS[i] + (k ? 30 : -30) + t * (k ? 26 : -26)} cy={1150 + t * 60} r={4} fill="#8fd0ff" opacity={1 - t} />;
             })}
+            {out && <Impact x={XS[i]} y={lifter(r, i, fr(x.out!) - 1).bar.y} at={fr(x.out!)} color={x.color} size={0.8} />}
             {out && <Smoke x={XS[i]} y={GROUND - 10} at={fr(x.out!) + 11} seed={i + 3} />}
             <Tag x={XS[i]} y={GROUND + 50} text={x.name} color={x.mystery ? "205, 212, 255" : x.color} dim={out ? 0.45 : 1} maxW={172} />
           </g>
         );
       })}
+      {/* the beaten lifters react to ??? — drawn on top, above the dropped bars, pointing away from the winner */}
+      {r.racers.map((x, i) => (x.bubbles ?? []).map((bb, k) => {
+        const h = joints(lifter(r, i, f).pose).head, wi = winnerIndex(r);
+        return <Bubble key={`${i}-${k}`} x={h[0]} y={Math.min(h[1] - 24, GROUND - 250)} text={bb.text} at={fr(bb.at)} side={i < wi ? -1 : 1} />;
+      }))}
       {/* winner lock-out glow */}
       {(() => {
         const w = winnerIndex(r), L = lifter(r, w, f);
@@ -114,6 +121,7 @@ export const barbell: LayoutKit = {
   pos: (r, i, f) => { const L = lifter(r, i, f); return { x: XS[i], y: L.after >= 0 ? GROUND - 160 : 1170 }; },
   wide: () => ({ x: 540, y: 905 }),
   live: (r, f) => `${shownKg(r, f)} ${r.counter?.unit ?? "KG"}`,
+  impacts: (r) => r.racers.filter((x) => x.out !== undefined).flatMap((x) => [fr(x.out!), fr(x.out!) + 11]), // the snap, then the bar hits the floor
   sfx: (r) => {
     const out: Sfx[] = [];
     let last = shownKg(r, 0);

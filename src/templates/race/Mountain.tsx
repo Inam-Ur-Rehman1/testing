@@ -1,8 +1,8 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { walk, type Pose, joints } from "../viral/rig";
-import { Bubble, Count, Racer, Smoke, Tag } from "./fx";
-import { clamp, easeOut, fr, lerp, rgba, smooth, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { Bubble, Count, GoldenSpot, Impact, Racer, Smoke, Tag } from "./fx";
+import { clamp, easeOut, fr, lerp, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
 import type { LayoutKit, Sfx } from "./kit";
 
 // mountain-climb-race: 3–4 colour-coded climbers race up a dark stormy face with live % counters. The leader hits a
@@ -84,6 +84,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       <rect x={0} y={0} width={1080} height={1560} fill="url(#mtSky)" />
       <ellipse cx={540} cy={300} rx={620} ry={260} fill="rgba(190,205,255,0.07)" />
       {won && <circle cx={SUMMIT.x} cy={SUMMIT.y - 40} r={220} fill="url(#mtGlow)" opacity={smooth((f - fr(r.finish)) / 20) * 0.6} />}
+      <GoldenSpot x={SUMMIT.x} y={SUMMIT.y} at={fr(r.finish)} top={200} />
       <polygon points={`40,1480 160,1240 250,1150 330,1000 420,820 480,650 ${SUMMIT.x},${SUMMIT.y} 600,630 650,750 ${FALSE_PEAK.x},${FALSE_PEAK.y - 16} 762,930 840,1060 920,1220 1040,1480`}
         fill="url(#mtRock)" stroke="#5b616c" strokeWidth={3} />
       {[[300, 1180, 380, 1120], [520, 980, 600, 1040], [700, 1150, 790, 1100], [430, 760, 500, 820]].map(([a, b, c, d], k) => <path key={k} d={`M ${a} ${b} L ${c} ${d}`} stroke="#22252b" strokeWidth={4} />)}
@@ -105,7 +106,8 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         const s = state(r, i, f), j = joints(s.pose), start = routeFor(r, i)[0];
         return (
           <g key={i}>
-            <Racer pose={s.pose} color={x.color} glow={s.out ? 0 : s.fin ? 1.7 : 0.95} dim={s.out ? 0.5 : 1} />
+            <Racer pose={s.pose} color={x.color} glow={s.out ? 0 : s.fin ? 1.7 : 0.95} dim={s.out ? 0.5 : 1} strain={strainOf(r, i, f)} />
+            {s.out && (() => { const jj = joints(state(r, i, fr(x.out!)).pose); return <Impact x={jj.hip[0]} y={jj.hip[1]} at={fr(x.out!)} color={x.color} size={0.7} />; })()}
             {s.out && x.role !== "surge" && <Smoke x={j.hip[0]} y={j.hip[1] + 40} at={fr(x.out!) + 4} seed={i + 2} scale={0.8} />}
             <Count x={j.head[0]} y={j.head[1] - 34} value={`${Math.round(s.p * 100)}%`} color={x.color} size={34} dim={s.out ? 0.4 : 1} />
             <Tag x={start[0]} y={1506} text={x.name} color={x.color} size={23} dim={s.out ? 0.45 : 1} maxW={190} />
@@ -123,7 +125,8 @@ export const mountain: LayoutKit = {
   Scene,
   pos: (r, i, f) => { const j = joints(state(r, i, f).pose); return { x: j.hip[0], y: (j.hip[1] + j.sh[1]) / 2 }; },
   wide: () => ({ x: 540, y: 960 }),
-  weather: () => ({ kind: "storm", k: 0.85 }),
+  weather: (r, f) => ({ kind: "storm", k: 0.85 - 0.6 * smooth((f - fr(r.finish)) / 30) }), // the storm clears as the winner tops out
+  impacts: (r) => r.racers.filter((x) => x.out !== undefined).flatMap((x) => [fr(x.out!), fr(x.out!) + 6]),
   sfx: (r) => {
     const out: Sfx[] = [];
     r.racers.forEach((x, i) => {
