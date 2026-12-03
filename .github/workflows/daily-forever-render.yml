@@ -11,6 +11,9 @@ name: Daily forever render
 on:
   schedule:
     - cron: "0 */4 * * *" # every 4 hours: 00, 04, 08, 12, 16, 20 UTC (05, 09, 13, 17, 21, 01 PKT)
+    # backup inside the same 4-hour slot: GitHub can start top-of-the-hour runs late or drop them. If the :00 run made the
+    # slot's video, the check job stops this one in seconds; otherwise it makes it — so every slot is in Drive on time.
+    - cron: "41 */4 * * *"
   workflow_dispatch:
     inputs:
       force:
