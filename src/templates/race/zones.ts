@@ -103,6 +103,9 @@ export const tagPlan = (names: string[], xs: number[], m: Measure): TagSpot[] =>
   });
   return spots;
 };
+export const tagBox = (s: TagSpot): Box => ({ x: s.x - s.w / 2, y: s.y - s.h / 2, w: s.w, h: s.h });
+// racer lanes centred on the text column (x 520), `gap` apart — so the cast sits clear of the right-hand buttons
+export const lanes = (n: number, gap: number) => Array.from({ length: n }, (_, k) => COL.mid + (k - (n - 1) / 2) * gap);
 // does box a come closer than PAD to box b?
 export const tooClose = (a: Box, b: Box, pad = PAD) =>
   a.x < b.x + b.w + pad && b.x < a.x + a.w + pad && a.y < b.y + b.h + pad && b.y < a.y + a.h + pad;

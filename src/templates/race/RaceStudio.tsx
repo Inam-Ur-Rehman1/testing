@@ -3,8 +3,9 @@ import { AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurr
 import type { VideoSpec } from "../../types";
 import { PALETTES } from "../../types";
 import { SAFE } from "../viral/layout";
-import { Callout, EndPrompt, Header, JumpCard, WeatherLayer, shakeAt } from "./fx";
-import { cameraAt, clamp, fr, impactsOf, raceOf, type RaceLayout } from "./spec";
+import { CamContext, Callout, EndPrompt, Grain, Header, JumpCard, WeatherLayer, popAgeOf, shakeAt } from "./fx";
+import { STAGE_MID, TICK, cameraAt, clamp, fr, impactsOf, raceOf, type RaceLayout } from "./spec";
+import { ZONE } from "./zones";
 import type { LayoutKit } from "./kit";
 import { barbell } from "./Barbell";
 import { pullup } from "./Pullup";
@@ -20,46 +21,61 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
 
 // Sound: the per-video synth track (scripts/generate-audio-assets.py --race, exactly as long as the video) from frame 0,
 // SFX on every rep / climb / crash / time jump; everything fades over the final 0.5 s so the loop back to frame 0 is clean.
-export const MUSIC = 0.8, END_FADE = 15, MUSIC_FADE_IN = 2;
+export const MUSIC = 0.8, END_FADE_S = 0.5, MUSIC_FADE_IN = 2;
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-export const endFade = (f: number, total: number) => interpolate(f, [total - 1 - END_FADE, total - 1], [1, 0], { ...CLAMP, easing: Easing.inOut(Easing.sin) });
+// volume over the final 0.5 s, in video frames (60 fps race videos → the last 30 frames)
+export const endFade = (frame: number, total: number, fps: number) =>
+  interpolate(frame, [total - 1 - END_FADE_S * fps, total - 1], [1, 0], { ...CLAMP, easing: Easing.inOut(Easing.sin) });
 export const musicFile = (video: VideoSpec) => video.audio ?? `race/${video.id}.mp3`;
 
-const Sfx: React.FC<{ name: string; at: number; volume: number; total: number }> = ({ name, at, volume, total }) =>
-  at >= 0 && at < total ? (
-    <Sequence from={Math.round(at)} layout="none" durationInFrames={100}>
-      <Audio src={staticFile(`sfx/${name}.mp3`)} volume={(t) => volume * endFade(Math.round(at) + t, total)} />
+// an SFX cue authored in race ticks (1/30 s), placed on the video frame it lands on
+const Sfx: React.FC<{ name: string; at: number; volume: number; total: number; fps: number }> = ({ name, at, volume, total, fps }) => {
+  const from = Math.round((at * fps) / TICK);
+  return from >= 0 && from < total ? (
+    <Sequence from={from} layout="none" durationInFrames={Math.round(3.4 * fps)}>
+      <Audio src={staticFile(`sfx/${name}.mp3`)} volume={(t) => volume * endFade(from + t, total, fps)} />
     </Sequence>
   ) : null;
+};
 
 export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
-  const f = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const frame = useCurrentFrame();
+  const { durationInFrames, fps } = useVideoConfig();
+  const f = (frame * TICK) / fps; // the race clock in ticks of 1/30 s: continuous, so 60 fps samples every motion twice as often
   const r = raceOf(video);
   const kit = KITS[r.layout];
-  const glow = PALETTES[video.palette ?? "cool-cyan"] ?? PALETTES["cool-cyan"];
-  // dynamic camera: zoom + pan onto every fail, the next survivor, back out wide for the winner (see cameraKeys)
+  const tint = PALETTES[video.palette ?? "cool-cyan"] ?? PALETTES["cool-cyan"];
+  // dynamic camera: zoom + pan onto every fail, the attention resets, back out wide for the winner (see cameraKeys)
   const cam = cameraAt(r, f, (i, t) => kit.pos(r, i, t), (t) => kit.wide(r, t));
   const sh = shakeAt((kit.impacts ?? impactsOf)(r), f);
-  const tx = 540 - cam.x * cam.z + sh.x, ty = SAFE.mid - cam.y * cam.z + sh.y;
+  const tx = 540 - cam.x * cam.z + sh.x, ty = STAGE_MID - cam.y * cam.z + sh.y;
   const wx = kit.weather?.(r, f);
   const promptAt = fr(r.prompt_at);
+  const livePop = kit.milestone ? popAgeOf((t) => kit.milestone!(r, t), f) : undefined;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       {/* the race, clipped to the safe window; the camera moves the scene, never the text */}
       <AbsoluteFill style={{ clipPath: `inset(${SAFE.top}px 0px ${1920 - SAFE.bottom}px 0px)` }}>
-        <AbsoluteFill style={{ transformOrigin: "0 0", transform: `translate(${tx}px, ${ty}px) scale(${cam.z})` }}>
-          <kit.Scene race={r} />
-        </AbsoluteFill>
+        <CamContext.Provider value={{ ...cam, sx: sh.x, sy: sh.y }}>
+          <AbsoluteFill style={{ transformOrigin: "0 0", transform: `translate(${tx}px, ${ty}px) scale(${cam.z})` }}>
+            <kit.Scene race={r} />
+          </AbsoluteFill>
+        </CamContext.Provider>
         {wx && <WeatherLayer kind={wx.kind} k={wx.k} />}
+        {/* the video's palette as a soft ambient light on the stage (rotated per video) */}
+        <AbsoluteFill style={{ background: `radial-gradient(ellipse 62% 30% at 48% 44%, rgba(${tint},0.11) 0%, rgba(${tint},0) 100%)`, mixBlendMode: "screen" }} />
+        {/* Zone A / Zone C read on a slightly darker band: the HUD stays high-contrast over any scene */}
+        <AbsoluteFill style={{ background: `linear-gradient(to bottom, rgba(0,0,0,0.6) ${SAFE.top}px, rgba(0,0,0,0) ${ZONE.B.top + 10}px, rgba(0,0,0,0) ${ZONE.B.bottom}px, rgba(0,0,0,0.5) ${SAFE.bottom}px)` }} />
       </AbsoluteFill>
-      {/* HUD: the bet header is on screen at frame 0 and gives way to the debate prompt at the end (no brand card) */}
-      <Header live={kit.live?.(r, f)} bet={r.header} glow={glow} hide={clamp((f - promptAt) / 8)} />
-      {r.racers.map((x, i) => (x.out !== undefined && x.callout ? <Callout key={i} text={x.callout} color={x.mystery ? "205, 212, 255" : x.color} at={fr(x.out) + 2} /> : null))}
+      {/* HUD — Zone A: the live counter + bet, on screen at frame 0, giving way to the debate prompt at the end (no brand card) */}
+      <Header live={kit.live?.(r, f)} bet={r.header} hide={clamp((f - promptAt) / 8)} livePop={livePop} />
+      {/* Zone C: the fail callouts and the DAYS LATER cards */}
+      {r.racers.map((x, i) => (x.out !== undefined && x.callout ? <Callout key={i} text={x.callout} at={fr(x.out) + 2} /> : null))}
       {(r.events ?? []).map((e, i) => <JumpCard key={i} text={e.card} at={fr(e.at)} />)}
-      <EndPrompt text={r.end_prompt} at={promptAt} glow={glow} />
-      <Audio src={staticFile(`audio/${musicFile(video)}`)} volume={(t) => MUSIC * interpolate(t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) * endFade(t, durationInFrames)} />
-      {kit.sfx(r).map((s, i) => <Sfx key={i} name={s.name} at={s.at} volume={s.volume} total={durationInFrames} />)}
+      <EndPrompt text={r.end_prompt} at={promptAt} />
+      <Grain />
+      <Audio src={staticFile(`audio/${musicFile(video)}`)} volume={(t) => MUSIC * interpolate(t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) * endFade(t, durationInFrames, fps)} />
+      {kit.sfx(r).map((s, i) => <Sfx key={i} name={s.name} at={s.at} volume={s.volume} total={durationInFrames} fps={fps} />)}
     </AbsoluteFill>
   );
 };

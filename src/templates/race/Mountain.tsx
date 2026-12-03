@@ -1,20 +1,24 @@
 import React from "react";
-import { useCurrentFrame } from "remotion";
 import { walk, type Pose, joints } from "../viral/rig";
-import { Bubble, Count, GoldenSpot, Impact, Racer, Smoke, Tag } from "./fx";
-import { clamp, easeOut, fr, lerp, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { Bubble, Count, GoldenSpot, Impact, Racer, Smoke, Tag, bubbleBox, bubbleOn, countBox, hiddenCounts, measure, popAgeOf, useTick } from "./fx";
+import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, focusAt, fr, leaderAt, lerp, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { GROUND, mute, tagPlan } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
 // mountain-climb-race: 3–4 colour-coded climbers race up a dark stormy face with live % counters. The leader hits a
 // false peak (the cloud cap hides the real summit until lightning tears it open) and slips back, the storm knocks one
 // down, the early leader runs out of gas — and the slow starter comes back to take the summit.
-const SCALE = 0.62, SUMMIT = { x: 540, y: 520 }, FALSE_PEAK = { x: 716, y: 842 };
+// Zone B framing: the face rises from the floor (y 1176) to the summit flag (y ~420), routes stay inside x 120–920 and
+// the name tags sit under each route's start. (Authored on the earlier 1440-high face; X / Y map it onto Zone B.)
+const X = (x: number) => x - 20, Y = (y: number) => Math.round(540 + (y - 560) * 0.716);
+const SCALE = 0.66, SUMMIT = { x: X(540), y: Y(520) }, FALSE_PEAK = { x: X(716), y: Y(842) }, COUNT_SIZE = 34;
 const ROUTES = [
   [[230, 1430], [300, 1300], [280, 1180], [370, 1060], [420, 920], [470, 790], [500, 660], [540, 560]],
   [[430, 1440], [400, 1300], [460, 1160], [430, 1020], [480, 880], [510, 740], [530, 630], [540, 560]],
   [[640, 1440], [680, 1300], [620, 1170], [660, 1030], [610, 900], [585, 765], [560, 640], [540, 560]],
-  [[840, 1430], [800, 1300], [850, 1170], [780, 1040], [736, 906], [FALSE_PEAK.x, FALSE_PEAK.y], [650, 760], [600, 650], [540, 560]],
-];
+  [[840, 1430], [800, 1300], [850, 1170], [780, 1040], [736, 906], [716, 842], [650, 760], [600, 650], [540, 560]],
+].map((pts) => pts.map(([x, y]) => [X(x), Y(y)]));
+const FACE = [[40, 1480], [160, 1240], [250, 1150], [330, 1000], [420, 820], [480, 650], [540, 520], [600, 630], [650, 750], [716, 826], [762, 930], [840, 1060], [920, 1220], [1040, 1480]].map(([x, y]) => [X(x), Y(y)]);
 const routeFor = (r: RaceSpec, i: number) => (r.racers.length <= 3 ? [ROUTES[0], ROUTES[1], ROUTES[3]][i] : ROUTES[i]);
 const lengths = (pts: number[][]) => pts.slice(1).map((p, k) => Math.hypot(p[0] - pts[k][0], p[1] - pts[k][1]));
 const at = (pts: number[][], p: number) => {
@@ -31,7 +35,7 @@ const progressOf = (pts: number[][], q: { x: number; y: number }) => {
 };
 
 const progress = (r: RaceSpec, i: number, x: RaceRacer, f: number) => {
-  const t = f / 30, fin = r.finish, out = x.out, pts = routeFor(r, i);
+  const t = f / TICK, fin = r.finish, out = x.out, pts = routeFor(r, i);
   const after = out !== undefined ? t - out : -1;
   switch (x.role) {
     case "falsepeak": {
@@ -64,59 +68,74 @@ const state = (r: RaceSpec, i: number, f: number) => {
   }
   return { pose, p, out, fin, peak };
 };
+const liveAt = (r: RaceSpec, f: number) => {
+  if (f >= fr(r.finish)) return `${r.racers[winnerIndex(r)].name} WINS`;
+  return `${r.racers[leaderAt(r, "mountain", (i, t) => progress(r, i, r.racers[i], t), f)].name} LEADS`;
+};
 
 // the cloud cap hides the real summit until the false peak, then lightning tears it open
 const capAt = (r: RaceSpec, f: number) => (r.false_peak === undefined ? 0 : 1 - smooth((f - fr(r.false_peak) - 6) / 40));
 const strikes = (r: RaceSpec) => [r.false_peak, ...r.racers.filter((x) => x.role === "storm").map((x) => x.out)].filter((t): t is number => t !== undefined).map(fr);
 
 const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
-  const f = useCurrentFrame();
-  const cap = capAt(r, f), w = winnerIndex(r), won = f >= fr(r.finish);
+  const f = useTick();
+  const cap = capAt(r, f), w = winnerIndex(r), won = f >= fr(r.finish), fo = focusAt(r, f);
   const flash = Math.max(0, ...strikes(r).map((s) => (f >= s && f < s + 8 ? 1 - (f - s) / 8 : 0)));
   const stormX = r.racers.findIndex((x) => x.role === "storm");
+  const states = r.racers.map((_, i) => state(r, i, f)), heads = states.map((s) => joints(s.pose).head);
+  const spots = tagPlan(r.racers.map((x) => x.name), r.racers.map((_, i) => routeFor(r, i)[0][0]), measure);
+  const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
+  // climbers converge on the summit: a % counter hides while it would touch a bubble or a higher-priority counter
+  const values = states.map((s) => `${Math.round(s.p * 100)}%`);
+  const bubbles = r.racers.flatMap((x, i) => (x.bubbles ?? []).filter((bb) => bubbleOn(f, fr(bb.at))).map((bb) => bubbleBox(heads[i][0], heads[i][1] - 14, bb.text, heads[i][0] > 600 ? -1 : 1)));
+  const hidden = hiddenCounts(states.map((s, i) => ({ i, box: countBox(heads[i][0], heads[i][1] - 34, values[i], COUNT_SIZE * (s.out ? 0.82 : 1)), prio: fo.i === i ? 2 : s.out ? 0 : 1 })), bubbles);
   return (
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
       <defs>
-        <linearGradient id="mtSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#161a24" /><stop offset="1" stopColor="#1a2130" /></linearGradient>
-        <linearGradient id="mtRock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3b3f47" /><stop offset="1" stopColor="#24272d" /></linearGradient>
-        <radialGradient id="mtGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#FFD25A" stopOpacity="0.9" /><stop offset="1" stopColor="#FFD25A" stopOpacity="0" /></radialGradient>
+        <linearGradient id="mtSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1e2330" /><stop offset="1" stopColor="#232b3b" /></linearGradient>
+        <linearGradient id="mtRock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4a4f59" /><stop offset="1" stopColor="#2b2e35" /></linearGradient>
+        <linearGradient id="mtFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#30333b" /><stop offset="0.3" stopColor="#212328" /><stop offset="1" stopColor="#17181c" /></linearGradient>
+        <radialGradient id="mtGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor={`rgb(${ACCENTS.gold})`} stopOpacity="0.9" /><stop offset="1" stopColor={`rgb(${ACCENTS.gold})`} stopOpacity="0" /></radialGradient>
       </defs>
-      <rect x={0} y={0} width={1080} height={1560} fill="url(#mtSky)" />
-      <ellipse cx={540} cy={300} rx={620} ry={260} fill="rgba(190,205,255,0.07)" />
-      {won && <circle cx={SUMMIT.x} cy={SUMMIT.y - 40} r={220} fill="url(#mtGlow)" opacity={smooth((f - fr(r.finish)) / 20) * 0.6} />}
-      <GoldenSpot x={SUMMIT.x} y={SUMMIT.y} at={fr(r.finish)} top={200} />
-      <polygon points={`40,1480 160,1240 250,1150 330,1000 420,820 480,650 ${SUMMIT.x},${SUMMIT.y} 600,630 650,750 ${FALSE_PEAK.x},${FALSE_PEAK.y - 16} 762,930 840,1060 920,1220 1040,1480`}
-        fill="url(#mtRock)" stroke="#5b616c" strokeWidth={3} />
-      {[[300, 1180, 380, 1120], [520, 980, 600, 1040], [700, 1150, 790, 1100], [430, 760, 500, 820]].map(([a, b, c, d], k) => <path key={k} d={`M ${a} ${b} L ${c} ${d}`} stroke="#22252b" strokeWidth={4} />)}
-      {r.racers.map((x, i) => <polyline key={i} points={routeFor(r, i).map((p) => p.join(",")).join(" ")} fill="none" stroke={rgba(x.color, 0.16)} strokeWidth={5} strokeDasharray="10 12" />)}
+      <rect x={0} y={0} width={1080} height={1920} fill="url(#mtSky)" />
+      <ellipse cx={520} cy={620} rx={600} ry={300} fill="rgba(190,205,255,0.08)" />
+      {won && <circle cx={SUMMIT.x} cy={SUMMIT.y - 30} r={200} fill="url(#mtGlow)" opacity={smooth((f - fr(r.finish)) / 20) * 0.6} />}
+      <GoldenSpot x={SUMMIT.x} y={SUMMIT.y} at={fr(r.finish)} top={SUMMIT.y - 90} />
+      <polygon points={`0,1920 0,${FACE[0][1]} ${FACE.map((p) => p.join(",")).join(" ")} 1080,${FACE[FACE.length - 1][1]} 1080,1920`} fill="url(#mtRock)" stroke="#646a76" strokeWidth={3} />
+      {[[300, 1180, 380, 1120], [520, 980, 600, 1040], [700, 1150, 790, 1100], [430, 760, 500, 820], [250, 1300, 330, 1340], [760, 1290, 850, 1330]].map(([a, b, c, d], k) => <path key={k} d={`M ${X(a)} ${Y(b)} L ${X(c)} ${Y(d)}`} stroke="#25282e" strokeWidth={4} />)}
+      <rect x={0} y={GROUND} width={1080} height={1920 - GROUND} fill="url(#mtFloor)" />
+      <line x1={100} y1={GROUND} x2={980} y2={GROUND} stroke="#5d616a" strokeWidth={3} />
+      {r.racers.map((x, i) => <polyline key={i} points={routeFor(r, i).map((p) => p.join(",")).join(" ")} fill="none" stroke={rgba(fo.i === i ? ACCENTS[fo.accent] : mute(x.color), fo.i === i ? 0.4 : 0.2)} strokeWidth={5} strokeDasharray="10 12" />)}
       {/* summit flag */}
-      <line x1={SUMMIT.x} y1={SUMMIT.y} x2={SUMMIT.x} y2={SUMMIT.y - 92} stroke="#ddd" strokeWidth={5} />
-      <path d={`M ${SUMMIT.x} ${SUMMIT.y - 92} q 34 ${8 + 6 * Math.sin(f / 4)} 66 0 l 0 34 q -32 ${-8 + 6 * Math.sin(f / 4 + 1)} -66 0 Z`} fill={won ? "#FFD25A" : "#E6E6E6"} />
+      <line x1={SUMMIT.x} y1={SUMMIT.y} x2={SUMMIT.x} y2={SUMMIT.y - 88} stroke="#ddd" strokeWidth={5} />
+      <path d={`M ${SUMMIT.x} ${SUMMIT.y - 88} q 34 ${8 + 6 * Math.sin(f / 4)} 66 0 l 0 34 q -32 ${-8 + 6 * Math.sin(f / 4 + 1)} -66 0 Z`} fill={won ? `rgb(${ACCENTS.gold})` : "#E6E6E6"}
+        style={{ filter: won ? `drop-shadow(0 0 16px ${rgba(ACCENTS.gold, 0.9)})` : undefined }} />
       {/* false-peak marker + cloud cap over the real summit */}
-      <text x={FALSE_PEAK.x + 26} y={FALSE_PEAK.y - 24} fontFamily="Inter, sans-serif" fontWeight={800} fontSize={24} fill="#fff" opacity={0.22}>PEAK?</text>
-      {cap > 0.01 && [[460, 560, 190, 90], [600, 590, 200, 84], [530, 500, 170, 80], [690, 640, 140, 60]].map(([cx, cy, rx, ry], k) => (
-        <ellipse key={k} cx={cx + Math.sin(f / 40 + k) * 14} cy={cy} rx={rx} ry={ry} fill="#2a3240" opacity={0.96 * cap} />
+      <text x={FALSE_PEAK.x + 26} y={FALSE_PEAK.y - 22} fontFamily="Inter, sans-serif" fontWeight={800} fontSize={24} fill="#fff" opacity={0.24}>PEAK?</text>
+      {cap > 0.01 && [[460, 560, 190, 72], [600, 590, 200, 66], [530, 500, 170, 64], [690, 640, 140, 48]].map(([cx, cy, rx, ry], k) => (
+        <ellipse key={k} cx={X(cx) + Math.sin(f / 40 + k) * 14} cy={Y(cy)} rx={rx} ry={ry} fill="#2e3646" opacity={0.96 * cap} />
       ))}
       {/* lightning bolt on a strike */}
       {flash > 0 && (() => {
         const tx = stormX >= 0 && fr(r.racers[stormX].out ?? -9) <= f ? at(routeFor(r, stormX), progress(r, stormX, r.racers[stormX], f))[0] : SUMMIT.x + 60;
-        return <polyline points={`${tx - 80},390 ${tx - 30},520 ${tx - 60},560 ${tx},720`} fill="none" stroke="#eef4ff" strokeWidth={6} opacity={flash} style={{ filter: "drop-shadow(0 0 16px #cfe0ff)" }} />;
+        return <polyline points={`${tx - 80},430 ${tx - 30},540 ${tx - 60},575 ${tx},700`} fill="none" stroke="#eef4ff" strokeWidth={6} opacity={flash} style={{ filter: "drop-shadow(0 0 16px #cfe0ff)" }} />;
       })()}
       {r.racers.map((x, i) => {
-        const s = state(r, i, f), j = joints(s.pose), start = routeFor(r, i)[0];
+        const s = states[i], j = joints(s.pose);
         return (
           <g key={i}>
-            <Racer pose={s.pose} color={x.color} glow={s.out ? 0 : s.fin ? 1.7 : 0.95} dim={s.out ? 0.5 : 1} strain={strainOf(r, i, f)} />
-            {s.out && (() => { const jj = joints(state(r, i, fr(x.out!)).pose); return <Impact x={jj.hip[0]} y={jj.hip[1]} at={fr(x.out!)} color={x.color} size={0.7} />; })()}
+            <Racer pose={s.pose} color={x.color} focus={accentOf(i)} glow={s.out ? (fo.i === i ? 0.6 : 0) : s.fin ? 1.7 : 0.95} dim={s.out ? 0.55 : 1} strain={strainOf(r, i, f)} />
+            {s.out && (() => { const jj = joints(state(r, i, fr(x.out!)).pose); return <Impact x={jj.hip[0]} y={jj.hip[1]} at={fr(x.out!)} size={0.7} />; })()}
             {s.out && x.role !== "surge" && <Smoke x={j.hip[0]} y={j.hip[1] + 40} at={fr(x.out!) + 4} seed={i + 2} scale={0.8} />}
-            <Count x={j.head[0]} y={j.head[1] - 34} value={`${Math.round(s.p * 100)}%`} color={x.color} size={34} dim={s.out ? 0.4 : 1} />
-            <Tag x={start[0]} y={1506} text={x.name} color={x.color} size={23} dim={s.out ? 0.45 : 1} maxW={190} />
-            {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={j.head[0]} y={j.head[1] - 14} text={bb.text} at={fr(bb.at)} side={j.head[0] > 600 ? -1 : 1} />)}
+            <Count x={heads[i][0]} y={heads[i][1] - 34} value={values[i]} size={COUNT_SIZE} focus={accentOf(i)} out={s.out} hidden={hidden.has(i)}
+              popAge={s.out ? undefined : popAgeOf((t) => Math.floor(progress(r, i, x, t) * 4), f)} />
+            <Tag spot={spots[i]} text={x.name} color={x.color} focus={accentOf(i)} out={s.out && fo.i !== i} />
+            {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={heads[i][0]} y={heads[i][1] - 14} text={bb.text} at={fr(bb.at)} side={heads[i][0] > 600 ? -1 : 1} />)}
           </g>
         );
       })}
-      {flash > 0 && <rect x={0} y={380} width={1080} height={1180} fill="#dfe8ff" opacity={0.35 * flash} />}
-      {won && w >= 0 && <circle cx={SUMMIT.x} cy={SUMMIT.y - 60} r={lerp(40, 160, easeOut((f - fr(r.finish)) / 24))} fill="none" stroke={rgba(r.racers[w].color, 0.7)} strokeWidth={4} opacity={1 - clamp((f - fr(r.finish)) / 40)} />}
+      {flash > 0 && <rect x={0} y={190} width={1080} height={1370} fill="#dfe8ff" opacity={0.35 * flash} />}
+      {won && w >= 0 && <circle cx={SUMMIT.x} cy={SUMMIT.y - 60} r={lerp(40, 160, easeOut((f - fr(r.finish)) / 24))} fill="none" stroke={rgba(ACCENTS.gold, 0.75)} strokeWidth={4} opacity={1 - clamp((f - fr(r.finish)) / 40)} />}
     </svg>
   );
 };
@@ -124,7 +143,9 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
 export const mountain: LayoutKit = {
   Scene,
   pos: (r, i, f) => { const j = joints(state(r, i, f).pose); return { x: j.hip[0], y: (j.hip[1] + j.sh[1]) / 2 }; },
-  wide: () => ({ x: 540, y: 960 }),
+  wide: () => ({ x: 540, y: STAGE_MID }),
+  live: liveAt, // "PRIDE LEADS" → "DISCIPLINE WINS"
+  milestone: liveAt,
   weather: (r, f) => ({ kind: "storm", k: 0.85 - 0.6 * smooth((f - fr(r.finish)) / 30) }), // the storm clears as the winner tops out
   impacts: (r) => r.racers.filter((x) => x.out !== undefined).flatMap((x) => [fr(x.out!), fr(x.out!) + 6]),
   sfx: (r) => {

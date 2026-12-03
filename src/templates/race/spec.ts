@@ -126,6 +126,28 @@ export const focusAt = (r: RaceSpec, f: number): { i: number; accent: Accent } =
   return { i: next ? next.i : w, accent: "cyan" };
 };
 
+// the leader at tick f among the racers still in (the DAY 1 rookie never leads), with a little hysteresis so the header's
+// "X LEADS" line never flickers between two close racers; `height` = progress 0..1 of racer i at tick f
+const leaders = new WeakMap<RaceSpec, Map<string, number[]>>();
+export const leaderAt = (r: RaceSpec, tag: string, height: (i: number, f: number) => number, f: number, margin = 0.02) => {
+  let byTag = leaders.get(r);
+  if (!byTag) leaders.set(r, (byTag = new Map()));
+  let t = byTag.get(tag);
+  if (!t) {
+    t = [];
+    let cur = -1;
+    for (let k = 0; k <= fr(r.seconds) + 1; k++) {
+      const alive = r.racers.map((_, i) => i).filter((i) => !isOut(r, i, k) && r.racers[i].role !== "rookie");
+      if (!alive.length) { t.push(Math.max(0, cur)); continue; }
+      const best = alive.reduce((a, b) => (height(b, k) > height(a, k) ? b : a));
+      if (cur < 0 || !alive.includes(cur) || height(best, k) > height(cur, k) + margin) cur = best;
+      t.push(cur);
+    }
+    byTag.set(tag, t);
+  }
+  return t[Math.max(0, Math.min(t.length - 1, Math.floor(f)))];
+};
+
 // strain 0..1 of racer i at frame f: builds over the 2.5 s before their fail (trembling, red arms, sweat), 0 after it
 export const strainOf = (r: RaceSpec, i: number, f: number) => {
   const x = r.racers[i];
