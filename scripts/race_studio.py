@@ -17,6 +17,7 @@ LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mo
 SHORT = {"pullup-bar-endurance": "pullup", "rope-climb-race": "rope", "barbell-elimination": "barbell", "mountain-climb-race": "mountain"}
 SECONDS = (25.0, 35.0)
 WINNER_WINDOW = 7  # the "7-video cooldown": a winner trait doesn't headline again within the last 7 videos
+TWIST_GAP = 6.0  # seconds: the longest stretch without a plot twist
 SLOT_HOURS = 4
 PALETTES = ["warm-amber", "cool-cyan", "crimson", "emerald", "silver-blue"]
 RACE_TAGS = ["shorts", "motivation", "discipline", "mindset", "stickman"]
@@ -68,8 +69,9 @@ HEADERS = {
     "mountain-climb-race": ["WHO REACHES THE SUMMIT?", "FIRST TO THE SUMMIT WINS", "WHO MAKES IT TO THE TOP?"],
 }
 PROMPTS = {
-    "barbell-elimination": ["WHO IS ??? COMMENT YOUR GUESS.", "NAME THE ??? IN THE COMMENTS.", "GUESS WHO ??? IS."],
-    "other": ["WHICH ONE ARE YOU?", "WHO DID YOU BET ON?", "COMMENT YOUR PICK.", "WHICH ONE ARE YOU RIGHT NOW?"],
+    # one clean line each (≥ 60 px inside the 800 px column), so the last frame reads instantly and loops into frame 0
+    "barbell-elimination": ["WHO IS ??? COMMENT.", "NAME THE ???", "GUESS WHO ??? IS."],
+    "other": ["WHICH ONE ARE YOU?", "WHO DID YOU BET ON?", "COMMENT YOUR PICK.", "PICK YOUR RACER."],
 }
 TITLES = {  # curiosity / bet titles (Title Case names), under 65 characters with " #shorts"
     "barbell-elimination": ["{A} vs {B} vs {C} vs ???", "Who Holds {TO} KG the Longest?", "{A}, {B} or {C}: Who Drops It First?"],
@@ -160,7 +162,7 @@ def build_race(layout, rnd, recent_winners, used_casts):
             losers = rnd.sample(TRAITS["loser"], 3)
             racers = [{"name": n, "role": "loser"} for n in losers] + [{"name": "???", "role": "steady", "winner": True, "mystery": True}]
             rnd.shuffle(racers)
-            outs = [_j(rnd, 8.0), _j(rnd, 14.6), _j(rnd, 21.2)]
+            outs = [_j(rnd, 5.6), _j(rnd, 11.0), _j(rnd, 16.4)]
             order = rnd.sample(losers, 3)
             used_calls = []
             for n in order:  # in fail order, each with its own callout
@@ -168,7 +170,7 @@ def build_race(layout, rnd, recent_winners, used_casts):
                 x["out"] = outs[order.index(n)]
                 x["callout"] = _callout(rnd, "barbell", n, used_calls)
                 used_calls.append(x["callout"].replace(n, "{N}"))
-            fin = _j(rnd, 25.0, 0.2)
+            fin = _j(rnd, 21.4, 0.2)
             frm, to = rnd.choice(COUNTERS)
             spec = {"counter": {"from": frm, "to": to, "unit": "KG"}, "finish": fin}
             names = {"A": order[0], "B": order[1], "C": order[2], "W": "???", "FROM": frm, "TO": to}
@@ -193,10 +195,10 @@ def build_race(layout, rnd, recent_winners, used_casts):
         elif layout == "rope-climb-race":
             s1, s2 = rnd.sample(TRAITS["surge"], 2); b = rnd.choice(TRAITS["burnout"]); k = rnd.choice(TRAITS["rookie"])
             w = rnd.choice([n for n in TRAITS["winner"] if n not in recent_winners] or TRAITS["winner"])
-            fin = _j(rnd, 22.2, 0.2)
-            S1 = {"name": s1, "role": "surge", "out": _j(rnd, 7.8), "callout": _callout(rnd, "surge", s1), "bubbles": [{"at": 2.2, "text": rnd.choice(BUBBLES["surge"])}]}
-            S2 = {"name": s2, "role": "surge", "out": _j(rnd, 12.8), "callout": _callout(rnd, "surge", s2, [S1["callout"].replace(s1, "{N}")])}
-            B = {"name": b, "role": "burnout", "out": _j(rnd, 17.8), "callout": _callout(rnd, "burnout", b)}
+            fin = _j(rnd, 20.2, 0.2)
+            S1 = {"name": s1, "role": "surge", "out": _j(rnd, 5.6), "callout": _callout(rnd, "surge", s1), "bubbles": [{"at": 2.2, "text": rnd.choice(BUBBLES["surge"])}]}
+            S2 = {"name": s2, "role": "surge", "out": _j(rnd, 10.6), "callout": _callout(rnd, "surge", s2, [S1["callout"].replace(s1, "{N}")])}
+            B = {"name": b, "role": "burnout", "out": _j(rnd, 15.6), "callout": _callout(rnd, "burnout", b)}
             W = {"name": w, "role": "steady", "winner": True}
             K = {"name": k, "role": "rookie", "bubbles": [{"at": round(fin + 3.2, 1), "text": rnd.choice(BUBBLES["rookie"])}]}
             rest = [S1, S2, B]
@@ -207,15 +209,15 @@ def build_race(layout, rnd, recent_winners, used_casts):
         else:  # mountain-climb-race
             f, t = rnd.sample(TRAITS["surge"], 2); st = rnd.choice([n for n in TRAITS["loser"] if n not in (f, t)])
             w = rnd.choice([n for n in TRAITS["winner"] if n not in recent_winners] or TRAITS["winner"])
-            fp = _j(rnd, 9.4)
+            fp = _j(rnd, 5.0)
             F = {"name": f, "role": "falsepeak", "out": round(fp + 1.4, 1), "callout": "FALSE PEAK", "bubbles": [{"at": round(fp + 0.1, 1), "text": rnd.choice(BUBBLES["falsepeak"])}]}
-            ST = {"name": st, "role": "storm", "out": _j(rnd, 15.6, 0.2), "callout": _callout(rnd, "storm", st)}
-            T = {"name": t, "role": "surge", "out": _j(rnd, 20.2, 0.2), "callout": _callout(rnd, "stall", t)}
+            ST = {"name": st, "role": "storm", "out": _j(rnd, 11.0, 0.2), "callout": _callout(rnd, "storm", st)}
+            T = {"name": t, "role": "surge", "out": _j(rnd, 15.6, 0.2), "callout": _callout(rnd, "stall", t)}
             W = {"name": w, "role": "comeback", "winner": True}
             three = [ST, T, W]
             rnd.shuffle(three)
             racers = three + [F]  # the false-peak climber takes the right-hand route over the false peak
-            spec = {"false_peak": fp, "finish": _j(rnd, 24.3, 0.2), "weather": "storm"}
+            spec = {"false_peak": fp, "finish": _j(rnd, 20.4, 0.2), "weather": "storm"}
             names = {"F": f, "T": t, "W": w, "S": st}
         names_all = [x["name"] for x in racers]
         if len(set(names_all)) != len(names_all):
@@ -268,6 +270,15 @@ def check(video, used, safety):
         f["structure"].append(f"runtime {r['seconds']} s outside {SECONDS[0]:.0f}–{SECONDS[1]:.0f} s")
     if video.get("voice") != "none":
         f["structure"].append("race videos have no voiceover (voice: none)")
+    # plot-twist pacing (user, 2026-12-03): a twist (fail, time jump, false peak, finish, prompt) at least every 6 s
+    twists = sorted([x["out"] for x in racers if "out" in x] + [e["at"] for e in r.get("events", [])] + [r["finish"], r["prompt_at"]]
+                    + ([r["false_peak"]] if r.get("false_peak") else []))
+    gap = max(b - a for a, b in zip([0.0] + twists, twists))
+    if gap > TWIST_GAP + 1e-9:
+        f["structure"].append(f"{gap:.1f} s without a twist (max {TWIST_GAP:.0f} s)")
+    # fake-out: never a smooth leader-wins race — someone surges / burns out / false-peaks early, or the mystery ??? wins
+    if not any(x.get("role") in ("surge", "burnout", "falsepeak") for x in racers) and not any(x.get("mystery") and x.get("winner") for x in racers):
+        f["structure"].append("no fake-out (an early leader who surges then crashes, or a ??? winner)")
     # variety (inauthentic / repetitious content)
     races = [h for h in used if h.get("format") == "race"]
     key = f"{lay}:{'+'.join(sorted(x['name'] for x in racers))}"
@@ -285,8 +296,8 @@ def check(video, used, safety):
     # text fit inside the 800 px safe column (Inter ExtraBold, same sizes as the HUD)
     if not fits_lines(r["header"], 42):
         f["safe_zone_text_fit"].append(f"bet header “{r['header']}” needs > 2 lines")
-    if not fits_lines(r["end_prompt"], 60):
-        f["safe_zone_text_fit"].append(f"end prompt “{r['end_prompt']}” needs > 2 lines")
+    if not fits_lines(r["end_prompt"], 60, lines=1):
+        f["safe_zone_text_fit"].append(f"end prompt “{r['end_prompt']}” is not one line at 60 px")
     for x in racers:
         if len(x["name"]) > 13:
             f["safe_zone_text_fit"].append(f"name {x['name']} too long for its tag (≤ 13)")

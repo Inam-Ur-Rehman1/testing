@@ -215,9 +215,12 @@ export const EndPrompt: React.FC<{ text: string; at: number; glow: string }> = (
   const { fps } = useVideoConfig();
   if (f < at) return null;
   const s = spring({ frame: f - at, fps, config: { damping: 12, stiffness: 170 } });
-  const fit = fitCaption(text, 78, 60);
+  // one clean line: the largest size (78 → 56 px) at which the whole prompt fits the 800 px column
+  let size = 78;
+  while (size > 56 && textWidth(text, size) > SAFE.textW - 16) size--;
+  const fit = { lines: [text], size };
   return (
-    <div style={{ position: "absolute", left: SAFE.left, width: SAFE.textW, top: 206, textAlign: "center", fontFamily: sans, fontWeight: 800, fontSize: fit.size, lineHeight: 1.08,
+    <div style={{ position: "absolute", left: SAFE.left, width: SAFE.textW, top: 206, whiteSpace: "nowrap", textAlign: "center", fontFamily: sans, fontWeight: 800, fontSize: fit.size, lineHeight: 1.08,
       color: "#fff", opacity: Math.min(1, s * 1.3), transform: `scale(${0.85 + 0.15 * Math.min(1, s)})`,
       textShadow: `0 0 30px ${rgba(glow, 0.95)}, ${shadow}` }}>
       {fit.lines.map((l, i) => <div key={i}>{l}</div>)}
