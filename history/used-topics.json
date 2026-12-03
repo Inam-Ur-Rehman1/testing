@@ -178,6 +178,24 @@
       "date": "2026-12-03",
       "slot": "20261203-12",
       "source": "daily"
+    },
+    {
+      "key": "mountain-climb-race:FEAR+GRIT+HYPE+LUCK",
+      "format": "race",
+      "layout": "mountain-climb-race",
+      "racers": [
+        "LUCK",
+        "GRIT",
+        "FEAR",
+        "HYPE"
+      ],
+      "winner": "GRIT",
+      "spotlight_palette": "crimson",
+      "extra": 0,
+      "video_id": "mountain-luck-grit-fear-20261203-16",
+      "date": "2026-12-03",
+      "slot": "20261203-16",
+      "source": "daily"
     }
   ]
 }
