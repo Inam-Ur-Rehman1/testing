@@ -160,6 +160,24 @@
       "date": "2026-12-03",
       "slot": "20261203-08",
       "source": "daily"
+    },
+    {
+      "key": "barbell-elimination:???+ANGER+OVERTHINKING+STRESS",
+      "format": "race",
+      "layout": "barbell-elimination",
+      "racers": [
+        "???",
+        "OVERTHINKING",
+        "ANGER",
+        "STRESS"
+      ],
+      "winner": "???",
+      "spotlight_palette": "cool-cyan",
+      "extra": 0,
+      "video_id": "barbell-overthinking-anger-stress-20261203-12",
+      "date": "2026-12-03",
+      "slot": "20261203-12",
+      "source": "daily"
     }
   ]
 }
