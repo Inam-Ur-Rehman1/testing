@@ -11,6 +11,9 @@ name: Daily forever render
 on:
   schedule:
     - cron: "37 13 * * *" # every day at 13:37 UTC
+    # backup slot: GitHub sometimes drops scheduled runs (the first one, 2026-12-02 13:37, never fired). When 13:37 already
+    # made the video, the check job stops this run in seconds; otherwise it makes the day's video.
+    - cron: "23 16 * * *" # 16:23 UTC
   workflow_dispatch:
     inputs:
       force:
@@ -37,6 +40,8 @@ jobs:
       go: ${{ steps.today.outputs.go }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # latest history, even for a run that queued behind another
 
       - name: Today's video already made? (skips everything below — no credits, no render)
         id: today
@@ -51,6 +56,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v4
         with:
@@ -118,4 +125,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add history/used-topics.json
           git commit -m "Daily topic: $(python -c "import json;print(json.load(open('scripts.json'))['videos'][0]['id'])")" || echo "nothing to commit"
+          git pull --rebase --autostash -q origin "$GITHUB_REF_NAME" # a merge during the run must not lose the history
           git push

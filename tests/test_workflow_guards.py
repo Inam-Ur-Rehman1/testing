@@ -50,6 +50,17 @@ class WorkflowGuardTests(unittest.TestCase):
         self.assertEqual(gate(made, force="false"), "go=false")
         self.assertEqual(gate("2099-01-01"), "go=true")         # a new day always gets its video
 
+    def test_backup_slot_and_latest_history(self):
+        """GitHub sometimes drops scheduled runs (2026-12-02): a later backup slot covers the day, the one-a-day check
+        makes it a no-op when the video exists, and every job reads the latest history so no day gets two videos."""
+        wf = read(".github/workflows/daily-forever-render.yml")
+        crons = re.findall(r'cron: "(\d+) (\d+) \* \* \*"', wf)
+        self.assertEqual(crons[0], ("37", "13"))                  # the daily slot
+        self.assertGreaterEqual(len(crons), 2)                    # + a backup slot
+        self.assertTrue(all(13 < int(h) < 24 for _, h in crons[1:]), crons)  # later the same UTC day
+        self.assertEqual(wf.count("ref: ${{ github.ref_name }}"), 2)  # check + daily jobs: latest branch head
+        self.assertIn('git pull --rebase --autostash -q origin "$GITHUB_REF_NAME"', wf)
+
 
 class RemakeTests(unittest.TestCase):
     """'remake' re-renders today's video after a fix: same topic, palette, camera move and file name, no new history entry."""

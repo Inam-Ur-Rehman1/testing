@@ -45,6 +45,8 @@ Read the relevant note before building anything new. These are study notes; buil
   (apps-script/coachflow-drive-delivery.gs, hourly) pulls each new daily artifact from GitHub with a read-only token —
   no chat or Claude task involved (user, 2026-12-02: "don't leave any dependency"). The YouTube uploader Apps Script
   (owner's, unchanged) posts one video a day at 7 PM and moves posted pairs into "Uploaded".
+- Daily schedule: 13:37 UTC + a 16:23 UTC backup slot (GitHub dropped the first scheduled run, 2026-12-02); the
+  one-a-day check makes the backup a no-op when the video already exists.
 - YouTube upload is switched off **for now** (user, 2026-12-02). To bring it back, restore `scripts/upload-youtube.py`,
   the workflow upload step and `docs/youtube-setup.md` from commit `975533a`. The Drive folder is shared (Editor) with the
   owner's YouTube channel account.

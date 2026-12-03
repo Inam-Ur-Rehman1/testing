@@ -202,7 +202,9 @@ psych `tactic`.
   delivered. The daily workflow makes **one video a day** — a `check` job stops the run before any install or credit when
   history already has a video for today (`--made-today-check`); tick **force** on a manual run to make another. Batch
   renders are manual only. Before triggering anything that voices or renders, ask whether its output will be used.
-- `.github/workflows/daily-forever-render.yml` (daily 13:37 UTC + manual run): one-a-day check → synthesize audio → topic lint + gate
+- `.github/workflows/daily-forever-render.yml` (daily 13:37 UTC + a **16:23 UTC backup slot** — GitHub sometimes drops
+  scheduled runs, and the check job turns the backup into a no-op when 13:37 made the video — + manual run; both jobs
+  check out the latest `main`, so a run that queued behind another never makes a second video): one-a-day check → synthesize audio → topic lint + gate
   tests → `auto-generate-daily.py` (schedule + compliance gate → one-video `scripts.json`, history entry, run-page
   summary, `output/<id>.json`) → licensed voice → render → `write-upload-meta.py` → artifact `daily-video-N`
   (**`<id>.mp4` + `<id>.json`** + `voice-licence.txt`, not `compliance.json`) → commits only the history file.
