@@ -4,7 +4,7 @@ import type { VideoSpec } from "../../types";
 import { PALETTES } from "../../types";
 import { SAFE } from "../viral/layout";
 import { Callout, EndPrompt, Header, JumpCard, WeatherLayer, shakeAt } from "./fx";
-import { cameraAt, clamp, fr, raceOf, type RaceLayout } from "./spec";
+import { cameraAt, clamp, fr, impactsOf, raceOf, type RaceLayout } from "./spec";
 import type { LayoutKit } from "./kit";
 import { barbell } from "./Barbell";
 import { pullup } from "./Pullup";
@@ -40,7 +40,7 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const glow = PALETTES[video.palette ?? "cool-cyan"] ?? PALETTES["cool-cyan"];
   // dynamic camera: zoom + pan onto every fail, the next survivor, back out wide for the winner (see cameraKeys)
   const cam = cameraAt(r, f, (i, t) => kit.pos(r, i, t), (t) => kit.wide(r, t));
-  const sh = shakeAt(r, f);
+  const sh = shakeAt((kit.impacts ?? impactsOf)(r), f);
   const tx = 540 - cam.x * cam.z + sh.x, ty = SAFE.mid - cam.y * cam.z + sh.y;
   const wx = kit.weather?.(r, f);
   const promptAt = fr(r.prompt_at);

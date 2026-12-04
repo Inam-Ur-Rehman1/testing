@@ -245,6 +245,64 @@ class RaceAudioTests(unittest.TestCase):
             self.assertTrue(hasattr(assets, {"rep": "rep_tick", "crash": "crash_thud", "clank": "clank", "thunder": "thunder"}[name]))
 
 
+class MicroDramaTests(unittest.TestCase):
+    """Micro-drama upgrade (user, 2026-12-03): strain, fail effects, payoffs, atmosphere, camera punch, energy."""
+
+    def test_strain_builds_before_each_fail_and_stops_after(self):
+        r = sample("barbell-elimination")[0]["race"]
+        i = next(k for k, x in enumerate(r["racers"]) if "out" in x)
+        out = round(r["racers"][i]["out"] * 30)
+        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(r)};"
+              f" console.log(JSON.stringify([{out - 90}, {out - 30}, {out - 1}, {out + 5}].map((f) => m.strainOf(r, {i}, f)))); }});")
+        res = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        before, mid, last, after = json.loads(res.stdout.strip().splitlines()[-1])
+        self.assertEqual(before, 0)
+        self.assertTrue(0 < mid < last <= 1)
+        self.assertEqual(after, 0)
+
+    def test_every_layout_shows_strain_impacts_and_a_golden_winner(self):
+        fx = read(f"{RACE_DIR}/fx.tsx")
+        for name in ("export const Impact", "export const GoldenSpot", "strain = 0"):
+            self.assertIn(name, fx)
+        for f in ("Barbell", "Pullup", "Rope", "Mountain"):
+            src = read(f"{RACE_DIR}/{f}.tsx")
+            self.assertIn("strain={strainOf(r, i, f)}", src, f)
+            self.assertIn("<Impact", src, f)
+            self.assertIn("<GoldenSpot", src, f)
+            self.assertIn("impacts:", src, f)
+
+    def test_camera_shake_is_subtle(self):
+        fx = read(f"{RACE_DIR}/fx.tsx")
+        shake = fx[fx.index("export const shakeAt"):]
+        self.assertIn("* 5 * k", shake)
+        self.assertIn("* 3.5 * k", shake)
+        self.assertIn("t < 12", shake)
+
+    def test_payoff_reactions_and_the_atmosphere_progression(self):
+        r = sample("barbell-elimination")[0]["race"]
+        reacts = [b for x in r["racers"] if not x.get("winner") for b in x.get("bubbles", [])]
+        self.assertTrue(any(b["text"] == "HOW?!" and b["at"] >= r["finish"] for b in reacts), reacts)
+        r = sample("pullup-bar-endurance")[0]["race"]
+        self.assertEqual([e["weather"] for e in r["events"]], ["clear", "rain", "snow"])
+        burn = next(x for x in r["racers"] if x["role"] == "burnout")
+        self.assertIn("HOW?!", [b["text"] for b in burn["bubbles"]])
+        r = sample("mountain-climb-race")[0]["race"]
+        self.assertTrue(any(b["text"] == "HOW?!" for x in r["racers"] for b in x.get("bubbles", [])))
+        rope = read(f"{RACE_DIR}/Rope.tsx")
+        self.assertIn("the winner pulls DAY 1 up", rope)
+
+    def test_music_drives_harder_after_each_event(self):
+        aspec = importlib.util.spec_from_file_location("assets", ROOT / "scripts" / "generate-audio-assets.py")
+        assets = importlib.util.module_from_spec(aspec)
+        aspec.loader.exec_module(assets)
+        import numpy as np
+        self.assertIn("g.integers(122, 132)", read("scripts/generate-audio-assets.py"))
+        x = assets.synthwave(24.0, seed=11, events=[5.0, 10.0, 15.0, 20.0])
+        rms = lambda a, b: float(np.sqrt(np.mean(x[int(a * assets.SR):int(b * assets.SR)] ** 2)))
+        self.assertGreater(rms(16, 20), rms(1, 5))  # the last stretch is louder / denser than the opening
+
+
 class RaceCompositionTests(unittest.TestCase):
     def test_no_brand_end_card_and_a_debate_prompt_to_the_last_frame(self):
         for f in Path(ROOT / RACE_DIR).glob("*.ts*"):

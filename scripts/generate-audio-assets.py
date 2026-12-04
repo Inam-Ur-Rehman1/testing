@@ -199,11 +199,13 @@ PROGRESSIONS = [[(0, "m"), (8, "M"), (3, "M"), (10, "M")], [(0, "m"), (10, "M"),
                 [(0, "m"), (8, "M"), (10, "M"), (0, "m")], [(8, "M"), (10, "M"), (0, "m"), (0, "m")]]
 
 def synthwave(seconds, seed, bpm=None, root=None, events=()):
-    """Driving minor-key synthwave for one race video: four-on-the-floor kick, claps on 2 & 4, offbeat hats (16ths in the
-    last third), side-chained 8th-note bass, detuned pads, a 16th-note arpeggio, a riser into every event (eliminations,
+    """Driving minor-key synthwave for one race video (122–131 BPM): four-on-the-floor kick, claps on 2 & 4, offbeat hats
+    (16ths from the second event or the last third, energy lifting one step per event), side-chained 8th-note bass, detuned pads, a 16th-note arpeggio, a riser into every event (eliminations,
     time jumps, the finish). Exactly `seconds` long with a smooth 0.5 s fade-out at the end (user, 2026-12-03)."""
     g = np.random.default_rng(seed)
-    bpm = bpm or int(g.integers(112, 125)); root = root or int(g.choice([45, 48, 50, 52]))
+    bpm = bpm or int(g.integers(122, 132)); root = root or int(g.choice([45, 48, 50, 52]))  # higher-energy drive (user, 2026-12-03)
+    evs = sorted(e for e in events if 0 < e < seconds)
+    stage = lambda at: sum(1 for e in evs if e <= at)  # every fail / time jump lifts the energy one step
     prog = PROGRESSIONS[int(g.integers(len(PROGRESSIONS)))]
     n = int(round(seconds * SR)); beat = 60 / bpm; bar = 4 * beat; x = np.zeros(n + SR)
     def add(sig, at):
@@ -220,8 +222,10 @@ def synthwave(seconds, seed, bpm=None, root=None, events=()):
         i = int(at * SR); L = int(0.22 * SR)
         if i < len(duck): duck[i:i + L] = np.minimum(duck[i:i + L], np.linspace(0.3, 1, L)[: len(duck[i:i + L])])
         if b % 4 in (1, 3): add(clap * 0.55, at)
-        add(hat * (0.22 if at > seconds * 0.66 else 0.3), at + beat / 2)
-        if at > seconds * 0.66: add(hat * 0.12, at + beat / 4); add(hat * 0.12, at + 3 * beat / 4)
+        st = stage(at)
+        add(hat * min(0.42, 0.3 + 0.04 * st), at + beat / 2)
+        if st >= 2 or at > seconds * 0.66: add(hat * 0.13, at + beat / 4); add(hat * 0.13, at + 3 * beat / 4)
+        if st >= 3 and b % 2: add(clap * 0.18, at + 3 * beat / 4)  # a ghost clap pushes the last stretch
     bass = np.zeros(n + SR); pad = np.zeros(n + SR); arp = np.zeros(n + SR)
     def saw(freq, dur, det=0.0):
         tt = t_(dur); return signal.sawtooth(2 * np.pi * freq * (1 + det) * tt)
@@ -244,7 +248,12 @@ def synthwave(seconds, seed, bpm=None, root=None, events=()):
                 sig = lp(np.sign(np.sin(2 * np.pi * NOTE(m) * tt)) * np.exp(-tt * 14), 2600, 2) * 0.16
                 i = int((b0 + s16 * beat / 4) * SR)
                 if i < len(arp): arp[i:i + len(sig)] += sig[: len(arp) - i]
-    x += bass * duck + pad * (0.55 + 0.45 * duck) + arp * (0.7 + 0.3 * duck)
+    lift = np.ones(n + SR)
+    for e in evs:  # +10 % bass / arp drive after each event (eased in over 0.15 s), up to +40 %
+        i = int(e * SR); L = int(0.15 * SR)
+        if i < len(lift): ramp = np.concatenate([np.linspace(0, 0.1, L), np.full(max(0, len(lift) - i - L), 0.1)])[: len(lift) - i]; lift[i:] += ramp
+    lift = np.minimum(lift, 1.4)
+    x += bass * duck * lift + pad * (0.55 + 0.45 * duck) + arp * (0.7 + 0.3 * duck) * lift
     for ev in events:  # a riser into every elimination / time jump / finish
         L = int(min(1.2, ev) * SR); i0 = int(ev * SR) - L
         if L > 0 and i0 >= 0:

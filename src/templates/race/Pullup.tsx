@@ -1,8 +1,8 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { joints, type Pose } from "../viral/rig";
-import { Bubble, Count, Embers, Racer, Smoke, Tag } from "./fx";
-import { clamp, fr, lerp, rgba, smooth, type RaceRacer, type RaceSpec, type Weather } from "./spec";
+import { Bubble, Count, Embers, GoldenSpot, Impact, Racer, Smoke, Tag } from "./fx";
+import { clamp, fr, lerp, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec, type Weather } from "./spec";
 import type { LayoutKit, Sfx } from "./kit";
 
 // pullup-bar-endurance: 3 colour-coded racers hang on one bar doing reps; time-jump cards (30 / 100 / 365 DAYS LATER)
@@ -85,12 +85,15 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       </defs>
       <rect x={0} y={0} width={1080} height={GROUND} fill="url(#puSky)" />
       <ellipse cx={540} cy={300} rx={620} ry={260} fill="rgba(190,205,255,0.07)" />
+      {/* Day 1: one cold overhead spotlight in the dark (rain on Day 100, snow + embers on Day 365, gold on the winner) */}
+      {w.kind === "clear" && <polygon points={`470,0 610,0 960,${GROUND} 120,${GROUND}`} fill="rgba(215,225,255,0.06)" />}
       {/* the live day, huge and faint behind the bar */}
       <text x={540} y={1150} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={300} fill="#fff" opacity={0.05}>{`DAY ${dayAt(r, f)}`}</text>
       {/* posts + bar */}
       {[150, 930].map((x) => <rect key={x} x={x - 9} y={BAR_Y - 20} width={18} height={GROUND - BAR_Y + 20} rx={5} fill="#5b606a" stroke="#2c2f35" strokeWidth={2} />)}
       <rect x={140} y={BAR_Y - 7} width={800} height={14} rx={7} fill="#d0d4da" stroke="#4a4e56" strokeWidth={2} />
       <rect x={0} y={GROUND} width={1080} height={180} fill="url(#puGround)" />
+      <GoldenSpot x={XS[winnerIndex(r)]} y={GROUND} at={fr(r.finish)} top={0} />
       {r.racers.map((x, i) => {
         const b = body(r, i, f), out = x.out !== undefined && f >= fr(x.out);
         const j = joints(b.pose);
@@ -98,7 +101,8 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
           <g key={i}>
             <polygon points={`${XS[i] - 30},${BAR_Y + 12} ${XS[i] + 30},${BAR_Y + 12} ${XS[i] + 130},${GROUND} ${XS[i] - 130},${GROUND}`} fill={rgba(x.color, out ? 0.03 : 0.08)} />
             <Embers x={j.sh[0]} y={j.sh[1] + 40} k={b.burn} seed={i + 2} />
-            <Racer pose={b.pose} color={x.color} groundY={out ? GROUND : undefined} glow={out ? 0 : 0.9} dim={out ? lerp(1, 0.45, b.fallen) : 1} />
+            <Racer pose={b.pose} color={x.color} groundY={out ? GROUND : undefined} glow={out ? 0 : 0.9} dim={out ? lerp(1, 0.45, b.fallen) : 1} strain={strainOf(r, i, f)} />
+            {out && <Impact x={XS[i]} y={BAR_Y + 10} at={fr(x.out!)} color={x.color} size={0.8} />}
             {out && <Smoke x={XS[i]} y={GROUND - 8} at={fr(x.out!) + 12} seed={i + 5} />}
             {x.role === "burnout" && out && <Smoke x={XS[i]} y={BAR_Y + 160} at={fr(x.out!)} seed={i + 9} scale={0.8} />}
             <Count x={XS[i]} y={BAR_Y - 46} value={repsAt(r, i, f).toLocaleString("en-US")} color={x.color} size={46} pop={liftOf(cycles(r, i, f)) > 0.95 && !out ? 1 : 0} dim={out ? 0.45 : 1} />
@@ -117,6 +121,7 @@ export const pullup: LayoutKit = {
   wide: () => ({ x: 540, y: 940 }),
   live: (r, f) => `DAY ${dayAt(r, f)}`,
   weather: weatherAt,
+  impacts: (r) => [...r.racers.filter((x) => x.out !== undefined).flatMap((x) => [fr(x.out!), fr(x.out!) + 12]), ...(r.events ?? []).map((e) => fr(e.at))],
   sfx: (r) => {
     const out: Sfx[] = [];
     r.racers.forEach((x, i) => {

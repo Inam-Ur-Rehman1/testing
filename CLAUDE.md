@@ -28,7 +28,7 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
 - **End:** the one-line debate / comment prompt ("WHICH ONE ARE YOU?", "WHO IS ??? COMMENT.") replaces the bet header and
   holds to the last frame, over the still-visible race — never "COACHFLOW", "FOLLOW FOR MORE" or any brand card.
 - **Length 25–35 s** (the generator makes ≈ 28.5–30 s).
-- **Sound:** a driving synthwave track per video (`generate-audio-assets.py --race`: key / tempo / progression seeded per
+- **Sound:** a driving synthwave track per video (`generate-audio-assets.py --race`: 122–131 BPM; key / tempo / progression seeded per
   video, four-on-the-floor kick, side-chained bass, pads, a 16th-note arp, a riser into every event) exactly as long as the
   video with a 0.5 s fade-out; SFX: rep / climb ticks, crash thuds, barbell clank, thunder, a bass drop on every elimination
   and time jump. Every sound fades over the final 0.5 s so the loop back to frame 0 is clean. All synthesized here → owned.
@@ -78,6 +78,25 @@ Checked by `race_studio.check` on every video (a failing candidate is never rend
    fit one line at 60 px) — "WHICH ONE ARE YOU?", "WHO DID YOU BET ON?", "WHO IS ??? COMMENT.", "GUESS WHO ??? IS." — over
    the still-visible race, held to the last frame, with every sound faded over the final 0.5 s so it loops cleanly into
    frame 0. ("WHO IS ??? COMMENT YOUR GUESS." is too wide for one line at a readable size, so it was shortened.)
+
+### Micro-drama upgrade (user, 2026-12-03) — new videos only, never re-render delivered or uploaded ones
+Modelled on the *mechanics* of the 12.4M–29.7M benchmarks above (`MicroDramaTests` in `tests/test_race_studio.py`):
+1. **Physical strain + fail effects** (`Racer strain`, `strainOf` in `spec.ts`): in the 2.5 s before each fail the racer
+   trembles (arm / leg angles jitter up to ±5°), the straining arms glow red (pulsing) and sweat drops fall from the head;
+   0 after the fail. Every fail gets an `Impact` burst (white snap ring + sparks) where it happens (the bar overhead, the
+   hands on the rope / bar, the climber's hip), then the layout's fall: bar drop + collapse + dust (barbell), let go +
+   fall + slump (pull-up), slide / fall + smoke (rope), stumble + sit + smoke (mountain).
+2. **Character payoffs:** the rope winner reaches back and pulls DAY 1 up (glowing link); the two lifters beside the
+   barbell's ??? react "HOW?!" + one of `BUBBLES["react"]` ("NO WAY", "WHO IS THAT?", …) after the finish (drawn on top,
+   pointing away from the winner); the pull-up burnout says "HOW?!" as the steady one wins (the quitter still blames luck);
+   the stalled mountain climber says "HOW?!" at the summit.
+3. **Atmosphere progression** (pull-up time jumps, `WEATHER`): dark cold overhead spotlight (Day 1 → 30) → angled rain
+   (Day 100) → snow + drifting embers (Day 365) → a warm golden spotlight on the winner (`GoldenSpot`, every layout, from the
+   finish). The mountain storm clears (0.85 → 0.25) as the winner tops out.
+4. **Camera + audio punch:** `shakeAt` = ≤ 5 px (x) / 3.5 px (y), eased decay over 12 frames, on every impact frame the
+   layout lists (`impacts`: each fail + the floor hit / landing, every DAYS LATER bass drop). Synthwave 122–131 BPM (was
+   112–124); each fail / time jump lifts bass + arp drive 10 % (max +40 %), 16th hats from the second event, ghost claps
+   from the third.
 
 ## Retired voiced format (until 2026-12-03; render with `--format voiced`) — 4 archetypes × 11 metaphors
 The sections below — through "Topic pool & schemas" — describe the voiced format; they still apply to any voiced video.
