@@ -23,6 +23,42 @@ SECONDS = (18.0, 26.0)
 PROMPT_HOLD = 0.9  # seconds the end prompt is on screen (≤ 1.0)
 UNDERDOG = ("pullup-bar-endurance", "rope-climb-race", "mountain-climb-race", "escape-chase")  # the winner starts last
 TAUNT = "TOO SLOW"
+# ElevenLabs music rotation (user, 2026-12-04): public/audio/race-track-1..4.mp3 are generated ON DEMAND only
+# (scripts/generate-elevenlabs-music.py / Actions → "ElevenLabs music tracks") and committed; the 4-hour runs just rotate
+# across the committed files (0 credits) and fall back to the per-video procedural synth when none is there.
+MUSIC_TRACKS = [f"race-track-{i}.mp3" for i in range(1, 5)]
+MUSIC_MANIFEST = ROOT / "public" / "audio" / "race-tracks.json"
+SFX_PACK = {"impact": "eleven-impact", "whoosh": "eleven-whoosh"}
+
+
+def cached_tracks(root=ROOT):
+    """The ElevenLabs tracks that exist AND carry a commercial licence in the manifest, in rotation order."""
+    try:
+        known = {x["file"]: x for x in json.loads((root / "public" / "audio" / "race-tracks.json").read_text(encoding="utf-8")).get("tracks", [])}
+    except (OSError, ValueError):
+        return []
+    return [t for t in MUSIC_TRACKS if (root / "public" / "audio" / t).exists() and str(known.get(t, {}).get("licence", "")).startswith("commercial:")]
+
+
+def cached_sfx(root=ROOT):
+    """{"impact": "eleven-impact", …} for the ElevenLabs SFX that exist with a commercial licence."""
+    try:
+        known = {x["file"]: x for x in json.loads((root / "public" / "audio" / "race-tracks.json").read_text(encoding="utf-8")).get("sfx", [])}
+    except (OSError, ValueError):
+        return {}
+    return {k: v for k, v in SFX_PACK.items() if (root / "public" / "sfx" / f"{v}.mp3").exists() and str(known.get(f"{v}.mp3", {}).get("licence", "")).startswith("commercial:")}
+
+
+def pick_track(races, available):
+    """Least-recently-used cached track, never the previous race's track (when there is a choice); None → procedural."""
+    if not available:
+        return None
+    last = lambda t: max((i for i, h in enumerate(races) if h.get("music") == t), default=-1)
+    prev = races[-1].get("music") if races else None
+    cands = [t for t in available if t != prev] or list(available)
+    return sorted(cands, key=lambda t: (last(t), available.index(t)))[0]
+
+
 WINNER_WINDOW = 7  # the "7-video cooldown": a winner trait doesn't headline again within the last 7 videos
 TWIST_GAP = 6.0  # seconds: the longest stretch without a plot twist
 # 9:16 eye-tracking rules (user, 2026-12-03): a pattern reset (camera push-in / pan, impact, time jump, weather shift) at least

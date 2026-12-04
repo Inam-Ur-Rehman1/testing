@@ -33,7 +33,8 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
   replaces the bet header in Zone A and holds to the last frame, over the still-visible race — never "COACHFLOW", "FOLLOW
   FOR MORE" or any brand card.
 - **Length 18–26 s** (Creative Director, 2026-12-04; the generator makes ≈ 19–20.5 s).
-- **Sound:** a driving synthwave track per video (`generate-audio-assets.py --race`: 122–131 BPM; key / tempo / progression seeded per
+- **Music = cached ElevenLabs tracks (user, 2026-12-04), see "ElevenLabs music tracks" below;** the procedural fallback when
+  none is cached is a driving synthwave track per video (`generate-audio-assets.py --race`: 122–131 BPM; key / tempo / progression seeded per
   video, four-on-the-floor kick, side-chained bass, pads, a 16th-note arp, a riser into every event) exactly as long as the
   video, full level into a 15 ms de-click so it cuts straight back into frame 0 (2026-12-04); SFX: rep / climb ticks, crash thuds, barbell clank, thunder, a bass drop on every elimination
   and time jump. Every sound fades over the final 0.5 s so the loop back to frame 0 is clean. All synthesized here → owned.
@@ -175,6 +176,33 @@ Supersedes the older lines above where they differ (`CreativeDirectorTests` in `
    frame 0 (`END_FADE_S` 0.05) — **18–26 s** total. Schedules (s): barbell 4.4 / 8.8 / 13.2 → 16.8 · rope 4.4 / 8.8 / 13.2
    → 16.8 · mountain false peak 3.0 / storm 8.8 / stall 13.2 → 16.8 · pull-up cards 3.6 / 9.0 / 14.2 · escape 4.4 / 8.8 /
    13.2 → 16.8; the prompt follows the finish by 1.6–2.4 s.
+
+### ElevenLabs music tracks (user, 2026-12-04) — new race videos only; never re-render delivered or uploaded ones
+- **Cache:** `public/audio/race-track-1.mp3` … `race-track-4.mp3` = 4 distinct 30 s instrumentals (high-energy motivational
+  phonk / dark driving synth, instant energy, a build-up and a beat drop at ~11–12 s, zero vocals: `force_instrumental`),
+  made with the ElevenLabs Music API and loudness-normalized to -10 LUFS (≈ the synth's -9.3); optional SFX
+  `public/sfx/eleven-impact.mp3` / `eleven-whoosh.mp3` (Sound Effects API). `public/audio/race-tracks.json` records each
+  file's prompt, model and `licence` (`commercial:<plan>` from `/v1/user/subscription`; a free plan stops the run).
+  ElevenLabs music terms: paid plans = online commercial use (not film / TV / radio), no attribution.
+- **On demand only — the 4-hour runs NEVER call ElevenLabs.** `scripts/generate-elevenlabs-music.py` (`--status` = no API
+  call; no flag = only missing files; `--refresh` = 4 new tracks). The key lives only in GitHub Secrets, so run it via
+  **Actions → "ElevenLabs music tracks" → Run workflow** (`.github/workflows/elevenlabs-music.yml`, `workflow_dispatch` only;
+  tick **refresh** for new tracks); it commits the files to the branch it ran on.
+  **When the user says "generate new ElevenLabs music tracks":** run that workflow with refresh ticked on `main`
+  (`gh api repos/Inam-Ur-Rehman1/testing/actions/workflows/elevenlabs-music.yml/dispatches -f ref=main -F inputs[refresh]=true`),
+  or `python3 scripts/generate-elevenlabs-music.py --refresh` where `ELEVENLABS_API_KEY` is set; then check the run, the
+  committed files and one stills / audio check. New tracks only affect videos made after they land.
+- **Rotation** (`race_studio.cached_tracks` / `pick_track`, used by `auto-generate-daily.py`): least-recently-used of the
+  cached, commercially licensed tracks, never the previous race's track; history records `music` (`race-track-N.mp3` or
+  `procedural`); `--remake-today` keeps the slot's track. The video's `audio` = the track, `race.music.track` set,
+  `race.sfx_pack` when the SFX exist (an impact layered on every shake frame, a whoosh into every push-in / fail).
+- **Mix** (`RaceStudio.tsx`): the track plays from 0.00 s at `MUSIC_TRACK` 0.75, is cut to the video length and fades out
+  smoothly over the last **0.5 s** (`MUSIC_FADE_S`); it drops out for **0.3 s** before every DAYS LATER card (`JUMP_GAP_S`)
+  and slams back on the bass drop. SFX keep the 0.05 s de-click. **Fallback:** no cached track at pick time, or the file
+  missing at render time → `generate-audio-assets.py --race` synthesizes `race/<id>.mp3` and repoints `scripts.json`.
+- **Master** (`scripts/render-all.mjs`, full ffmpeg): 16 kHz low-pass → loudnorm -14 LUFS → -4 dBFS limiter, so AAC peaks
+  stay ≤ -1 dBFS (the synth's bright hats overshot to +4.8 dBFS before); Remotion's bundled ffmpeg keeps plain loudnorm.
+- `ElevenLabsMusicRotationTests` in `tests/test_race_studio.py`.
 
 ## Retired voiced format (until 2026-12-03; render with `--format voiced`) — 4 archetypes × 11 metaphors
 The sections below — through "Topic pool & schemas" — describe the voiced format; they still apply to any voiced video.

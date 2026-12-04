@@ -25,14 +25,43 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
 // synth stab in the track + a deep-hit SFX on frame 0, no fade-in — with SFX on every rep / climb / crash / time jump. Tight
 // loop (user, 2026-12-04): the track rises into its last frame and only a 0.05 s de-click at the very end, so the cut back
 // to frame 0 lands on the opening hit.
-export const MUSIC = 0.8, END_FADE_S = 0.05, MUSIC_FADE_IN = 0;
-export const OPEN_HIT = { name: "deep-hit", at: 0, volume: 0.9 } as const;
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const CLAMP_X = CLAMP;
+export const MUSIC = 0.8, END_FADE_S = 0.05, MUSIC_FADE_IN = 0;
+// ElevenLabs music rotation (user, 2026-12-04): a cached studio track (public/audio/race-track-N.mp3, normalized to -10 LUFS ≈ the
+// synth's -9.3 LUFS when it was generated) plays from 0.00 s at MUSIC_TRACK, is cut to the video's length and fades out smoothly over the last 0.5 s.
+// It has no baked-in time-jump gaps, so the volume drops it for 0.3 s before every DAYS LATER card (JUMP_GAP_S) and it slams
+// back on the card's bass drop. The procedural fallback gets the same curve (its gaps are already in the audio).
+export const MUSIC_TRACK = 0.75, MUSIC_FADE_S = 0.5, JUMP_GAP_S = 0.3;
+export const musicFade = (frame: number, total: number, fps: number) =>
+  interpolate(frame, [total - 1 - MUSIC_FADE_S * fps, total - 1], [1, 0], { ...CLAMP_X, easing: Easing.inOut(Easing.sin) });
+export const jumpGate = (frame: number, jumps: number[], fps: number) => {
+  for (const j of jumps) {
+    const at = Math.round((j * fps) / TICK), gap = Math.round(JUMP_GAP_S * fps);
+    if (frame >= at - gap && frame < at) return 0;
+  }
+  return 1;
+};
+export const musicVolume = (r: { music?: { track?: string }; events?: { at: number }[] }, frame: number, total: number, fps: number) =>
+  (r.music?.track ? MUSIC_TRACK : MUSIC) * jumpGate(frame, (r.events ?? []).map((e) => fr(e.at)), fps) * musicFade(frame, total, fps);
+export const OPEN_HIT = { name: "deep-hit", at: 0, volume: 0.9 } as const;
+
 const P2 = (v: number) => v.toFixed(3);
 // volume over the final 0.5 s, in video frames (60 fps race videos → the last 30 frames)
 export const endFade = (frame: number, total: number, fps: number) =>
   interpolate(frame, [total - 1 - END_FADE_S * fps, total - 1], [1, 0], { ...CLAMP, easing: Easing.inOut(Easing.sin) });
 export const musicFile = (video: VideoSpec) => video.audio ?? `race/${video.id}.mp3`;
+
+// cached ElevenLabs SFX (only when the generator found them): an impact layered on every shake frame (each fail / landing /
+// time jump), a whoosh into every attention push-in and every fail close-up
+export const packSfx = (r: { sfx_pack?: { impact?: string; whoosh?: string }; resets?: { at: number }[]; racers: { out?: number }[] }, impacts: number[]) => {
+  const p = r.sfx_pack ?? {};
+  return [
+    ...(p.impact ? impacts.map((at) => ({ name: p.impact!, at, volume: 0.55 })) : []),
+    ...(p.whoosh ? [...(r.resets ?? []).map((s) => fr(s.at) - 9), ...r.racers.filter((x) => x.out !== undefined).map((x) => fr(x.out!) - 9)]
+      .filter((at) => at > 0).map((at) => ({ name: p.whoosh!, at, volume: 0.4 })) : []),
+  ];
+};
 
 // an SFX cue authored in race ticks (1/30 s), placed on the video frame it lands on
 const Sfx: React.FC<{ name: string; at: number; volume: number; total: number; fps: number }> = ({ name, at, volume, total, fps }) => {
@@ -84,8 +113,8 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
       {(r.events ?? []).map((e, i) => <JumpCard key={i} text={e.card} at={fr(e.at)} />)}
       <EndPrompt text={r.end_prompt} at={promptAt} />
       <Grain />
-      <Audio src={staticFile(`audio/${musicFile(video)}`)} volume={(t) => MUSIC * (MUSIC_FADE_IN > 0 ? interpolate(t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * endFade(t, durationInFrames, fps)} />
-      {[OPEN_HIT, ...kit.sfx(r)].map((s, i) => <Sfx key={i} name={s.name} at={s.at} volume={s.volume} total={durationInFrames} fps={fps} />)}
+      <Audio src={staticFile(`audio/${musicFile(video)}`)} volume={(t) => (MUSIC_FADE_IN > 0 ? interpolate(t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * musicVolume(r, t, durationInFrames, fps)} />
+      {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={s.name} at={s.at} volume={s.volume} total={durationInFrames} fps={fps} />)}
     </AbsoluteFill>
   );
 };

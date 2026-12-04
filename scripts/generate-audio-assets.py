@@ -317,17 +317,35 @@ def race_events(race):
     return sorted(ev)
 
 def race_music(path_json="scripts.json"):
-    """One synthwave track per race video in scripts.json: public/audio/race/<id>.mp3, exactly race.seconds long."""
+    """Music for each race video in scripts.json. A video that rotates onto a cached ElevenLabs track (public/audio/
+    race-track-N.mp3, made on demand by scripts/generate-elevenlabs-music.py) needs nothing — no API call here, ever. If
+    that file is missing, or the video has no track, one synthwave track is synthesized: public/audio/race/<id>.mp3,
+    exactly race.seconds long, and the video is pointed at it (scripts.json is rewritten)."""
     import json, zlib
     with open(os.path.join(ROOT, path_json), encoding="utf-8") as fh:
-        videos = json.load(fh)["videos"]
-    for v in videos:
+        doc = json.load(fh)
+    changed = False
+    for v in doc["videos"]:
         race = v.get("race")
         if v.get("template") != "race" or not race:
             continue
         m = race.get("music", {})
+        track = m.get("track")
+        if track and os.path.exists(os.path.join(ROOT, "public", "audio", track)):
+            print(f"{v['id']}: cached ElevenLabs track {track} (0 credits)")
+            continue
+        if track:
+            print(f"⚠ {v['id']}: {track} is missing — procedural synth fallback")
+            m.pop("track"); v["audio"] = f"race/{v['id']}.mp3"; changed = True
+        for name in list(race.get("sfx_pack", {}).values()):
+            if not os.path.exists(os.path.join(ROOT, "public", "sfx", f"{name}.mp3")):
+                race.pop("sfx_pack", None); changed = True
+                break
         seed = int(m.get("seed", zlib.crc32(v["id"].encode())))
         save(synthwave(float(race["seconds"]), seed, m.get("bpm"), m.get("root"), race_events(race), race_jumps(race)), f"public/audio/race/{v['id']}.mp3", 6)
+    if changed:
+        with open(os.path.join(ROOT, path_json), "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
 
 if __name__ == "__main__":
     import sys
