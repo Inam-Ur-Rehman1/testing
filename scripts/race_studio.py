@@ -112,6 +112,7 @@ COLORS = {  # glowing, colour-coded — every trait has its own hue
     "REGRET": "176, 152, 140", "IMPATIENCE": "255, 118, 58", "JEALOUSY": "100, 212, 150", "GREED": "212, 222, 80",
     "HYPE": "255, 90, 170", "SHORTCUT": "160, 255, 90", "TALENT": "255, 214, 120", "LUCK": "120, 255, 200", "SPEED": "255, 240, 140",
     "RUSH": "255, 124, 124", "QUICK FIX": "176, 255, 130", "FLEX": "255, 176, 92",
+    "HUSTLE": "255, 186, 60", "FRENZY": "255, 92, 150", "OVERWORK": "236, 120, 80",
     "OBSESSION": "255, 140, 50", "INTENSITY": "255, 104, 68", "ADRENALINE": "255, 80, 124", "PERFECTION": "232, 202, 255", "OVERDRIVE": "255, 164, 36",
     "MOTIVATION": "255, 110, 199", "INSPIRATION": "255, 150, 232", "EXCITEMENT": "255, 202, 104", "MOOD": "192, 162, 255", "WILLPOWER": "255, 222, 146",
     "DISCIPLINE": "90, 170, 255", "CONSISTENCY": "80, 222, 255", "PATIENCE": "130, 240, 200", "FOCUS": "202, 236, 255", "GRIT": "172, 192, 212",
@@ -123,8 +124,10 @@ TRAITS = {
     "loser": ["FEAR", "EGO", "ANGER", "DOUBT", "EXCUSES", "LAZINESS", "PRIDE", "ENVY", "PANIC", "COMFORT", "DISTRACTION", "OVERTHINKING",
               "STRESS", "NERVES", "REGRET", "IMPATIENCE", "JEALOUSY", "GREED"],
     "surge": ["EGO", "SHORTCUT", "HYPE", "TALENT", "LUCK", "SPEED", "RUSH", "QUICK FIX", "FLEX", "GREED"],
-    "burnout": ["OBSESSION", "INTENSITY", "ADRENALINE", "PERFECTION", "OVERDRIVE"],
-    "quitter": ["MOTIVATION", "INSPIRATION", "EXCITEMENT", "MOOD", "HYPE", "WILLPOWER"],
+    "burnout": ["OBSESSION", "INTENSITY", "ADRENALINE", "PERFECTION", "OVERDRIVE", "HUSTLE", "FRENZY", "OVERWORK"],
+    # the pull-up quitter: the fleeting feelings, plus the everyday excuses that also let go early (2026-12-04)
+    "quitter": ["MOTIVATION", "INSPIRATION", "EXCITEMENT", "MOOD", "HYPE", "WILLPOWER", "EXCUSES", "LAZINESS", "COMFORT", "DISTRACTION",
+                "DOUBT", "FEAR"],
     "winner": ["DISCIPLINE", "CONSISTENCY", "PATIENCE", "FOCUS", "GRIT", "HABIT", "ROUTINE", "PERSISTENCE", "RESILIENCE"],
     "rookie": ["DAY 1", "BEGINNER", "NEW YOU"],
 }
@@ -164,22 +167,64 @@ TITLES = {  # curiosity / bet titles (Title Case names), under 65 characters wit
     "pullup-bar-endurance": ["{Q} vs {B} vs {W}: Who Lets Go First?", "{Q} vs {W}: Day 1 to Day 365", "Who Is Still Hanging on Day 365?"],
     "rope-climb-race": ["{S1} vs {S2} vs {W}: Who Reaches the Top?", "{S1} vs {W}: Who Climbs Fastest?", "Who Reaches the Top First?"],
     "mountain-climb-race": ["{F} vs {W}: Who Makes the Summit?", "{F} vs {T} vs {W}: The Summit Race", "Who Reaches the Summit First?"],
-    "escape-chase": ["{S} vs {B} vs {W}: Who Escapes?", "{S} vs {W}: Who Makes It Out?", "Who Outruns the Wave?"],
+    "escape-chase": ["{S} vs {B} vs {W}: Who Escapes?", "{S} vs {W}: Who Makes It Out?", "Who Outruns the {HAZ}?"],
 }
 HOOKS = {
     "barbell-elimination": "{A}, {B} and {C} hold {FROM} KG overhead while the weight climbs to {TO}.",
     "pullup-bar-endurance": "{Q}, {B} and {W} hang on the same bar from Day 1 to Day 365.",
     "rope-climb-race": "{S1} and {S2} race up the ropes first, but the fastest start isn't the winner.",
     "mountain-climb-race": "{F} hits a false peak while the storm picks off the climbers one by one.",
-    "escape-chase": "{S} sprints ahead while the wave swallows the slow ones, but the runner in last place isn't done yet.",
+    "escape-chase": "{S} sprints ahead while the {haz} swallows the slow ones, but the runner in last place isn't done yet.",
 }
 CTAS = ["Who did you pick?", "Who did you bet on?", "Which one are you?", "Did you guess the winner?"]
 PINS = ["Who did you pick before the end?", "Which one did you bet on?", "Who did you think would win?",
         "Which one are you right now?", "Did you guess right? Who did you pick?"]
-COUNTERS = [(60, 240), (60, 240), (50, 220), (70, 260)]
-# atmosphere across the time jumps (user, 2026-12-03): dark spotlight (Day 1 → 30) → angled rain (Day 100) →
-# snow + embers (Day 365) → a warm golden spotlight on the winner (GoldenSpot at the finish)
-WEATHER = [("clear", "rain", "snow")]
+# ── endless variety (user, 2026-12-04: "never stop at 6 videos a day") ───────────────────────────────────────────────
+# Besides the cast, three layouts carry a visible variant that is part of the uniqueness key (cast_key):
+# barbell = the weight ladder, pull-up = the weather arc across the 3 time jumps, escape = the hazard chasing the runners.
+COUNTERS = [(frm, to) for frm in (40, 50, 60, 70, 80) for to in range(200, 310, 10)]  # 55 KG ladders, all in 10 KG pops
+# atmosphere across the time jumps (user, 2026-12-03): a dark spotlight (Day 1) → one weather per DAYS LATER card → a warm
+# golden spotlight on the winner (GoldenSpot at the finish). The first arc is the original; each arc escalates.
+WEATHER = [("clear", "rain", "snow"), ("clear", "storm", "snow"), ("rain", "storm", "snow"), ("clear", "rain", "storm"),
+           ("rain", "snow", "storm"), ("clear", "snow", "storm"), ("rain", "snow", "dawn"), ("storm", "snow", "dawn")]
+# escape-chase: what chases the runners (Escape.tsx HAZARDS — fire, flood, toxic sludge, sandstorm) and its word in the copy
+HAZARDS = {"fire": "FIRE", "flood": "FLOOD", "toxic": "SLUDGE", "sand": "SANDSTORM"}
+HAZARD_HEADERS = ["WHO OUTRUNS THE {H}?", "ESCAPE THE {H}"]
+REPEAT_WINDOW = 720  # race videos (= 120 days at 6 a day): once every fresh cast is used, a cast may come back after this
+VARIETY_MODES = ("fresh", "rotate", "reuse")  # race_video tries them in order, so the generator can never run dry
+
+
+def variant_of(r):
+    """The visible variant of a race spec beyond its cast ("" for rope / mountain)."""
+    lay = r.get("layout")
+    if lay == "barbell-elimination" and r.get("counter"):
+        return f"{r['counter']['from']}-{r['counter']['to']}kg"
+    if lay == "pullup-bar-endurance" and r.get("events"):
+        return "-".join(e.get("weather", "clear") for e in r["events"])
+    if lay == "escape-chase":
+        return r.get("hazard", "fire")
+    return ""
+
+
+def cast_key(layout, names, variant=""):
+    return f"{layout}:{'+'.join(sorted(names))}" + (f"|{variant}" if variant else "")
+
+
+def cast_used(key, keys):
+    """A cast is used when its exact key is, or — for history written before variants existed — its bare cast is."""
+    return key in keys or key.split("|")[0] in keys
+
+
+def recent_variants(races, layout, n=2):
+    """The variants (weight ladder / weather arc / hazard) of the last n videos of `layout` — the next one picks another."""
+    return [h["key"].split("|")[1] for h in [h for h in races if h.get("layout") == layout and "|" in h.get("key", "")][-n:]]
+
+
+def variety_casts(races, mode):
+    """The cast keys a new video must avoid: all of history (fresh), the last REPEAT_WINDOW races (rotate), none (reuse)."""
+    if mode == "reuse":
+        return set()
+    return {h.get("key") for h in (races if mode == "fresh" else races[-REPEAT_WINDOW:])}
 
 # ── text measuring (same Inter metrics as the Remotion text fit) ─────────────────────────────────────────────────────
 _M = json.loads((ROOT / "src" / "templates" / "viral" / "inter-metrics.json").read_text(encoding="utf-8"))
@@ -270,12 +315,13 @@ def _taunts(racers, rnd, who):
 AFTER = {"barbell-elimination": 1.6, "pullup-bar-endurance": 2.0, "rope-climb-race": 2.4, "mountain-climb-race": 1.8, "escape-chase": 1.8}
 
 
-def build_race(layout, rnd, recent_winners, used_casts):
+def build_race(layout, rnd, recent_winners, used_casts, recent_variants=()):
     """One cast + beat schedule for `layout`; returns (spec, names dict for titles) or None if no fresh cast was found.
     Creative Director beats (user, 2026-12-04): 18–26 s — the first fail at ≈ 4.4 s (after the 1.0 s opening tease), fails
     ≈ 4.4 s apart, the finish ≈ 3.4 s after the last fail, the prompt AFTER[layout] s later, held PROMPT_HOLD s."""
     pick_winner = lambda: rnd.choice([n for n in TRAITS["winner"] if n not in recent_winners] or TRAITS["winner"])
-    for _ in range(80):
+    fresh = lambda opts, tag: rnd.choice([o for o in opts if tag(o) not in recent_variants] or opts)  # not the last 2 variants
+    for _ in range(200):
         if layout == "barbell-elimination":
             losers = rnd.sample(TRAITS["loser"], 3)
             racers = [{"name": n, "role": "loser"} for n in losers] + [{"name": "???", "role": "steady", "winner": True, "mystery": True}]
@@ -292,14 +338,14 @@ def build_race(layout, rnd, recent_winners, used_casts):
             wi = next(i for i, x in enumerate(racers) if x.get("winner"))  # the two lifters beside ??? react to it
             for k, i in enumerate(sorted((i for i in range(4) if i != wi), key=lambda i: (abs(i - wi), i))[:2]):
                 racers[i]["bubbles"] = [{"at": round(fin + 0.3 + 0.7 * k, 1), "text": "HOW?!" if k == 0 else rnd.choice(BUBBLES["react"])}]
-            frm, to = rnd.choice(COUNTERS)
+            frm, to = fresh(COUNTERS, lambda c: f"{c[0]}-{c[1]}kg")
             spec = {"counter": {"from": frm, "to": to, "unit": "KG"}, "finish": fin}
             names = {"A": order[0], "B": order[1], "C": order[2], "W": "???", "FROM": frm, "TO": to}
         elif layout == "pullup-bar-endurance":
             q = rnd.choice(TRAITS["quitter"]); b = rnd.choice(TRAITS["burnout"]); w = pick_winner()
             c30, c100, c365 = _j(rnd, 3.6, 0.1), _j(rnd, 9.0, 0.1), _j(rnd, 14.2, 0.1)
             fin = round(c365 + 2.6, 1)
-            wx = rnd.choice(WEATHER)
+            wx = fresh(WEATHER, "-".join)
             Q = {"name": q, "role": "quitter", "out": _j(rnd, c30 + 2.4, 0.15), "callout": _callout(rnd, "quitter", q)}
             B = {"name": b, "role": "burnout", "out": _j(rnd, c100 + 2.6, 0.15), "callout": _callout(rnd, "burnout", b)}
             W = {"name": w, "role": "steady", "winner": True}
@@ -353,20 +399,23 @@ def build_race(layout, rnd, recent_winners, used_casts):
             _taunts([S, B], rnd, [S, B])
             racers = [W, C, B, S]  # back to front at frame 0: the underdog last, right ahead of the wave
             fin = _j(rnd, 16.8, 0.1)
-            spec = {"finish": fin}
-            names = {"S": sg, "B": b, "C": c, "W": w}
+            hz = fresh(list(HAZARDS), str)
+            spec = {"finish": fin, "hazard": hz}
+            names = {"S": sg, "B": b, "C": c, "W": w, "HAZ": HAZARDS[hz]}
         names_all = [x["name"] for x in racers]
         if len(set(names_all)) != len(names_all):
             continue
         if layout not in MOVING and not all(board_fits(n, len(racers)) for n in names_all):
             continue  # a scoreboard cell must hold the name at ≥ 16 px
-        key = f"{layout}:{'+'.join(sorted(names_all))}"
+        spec["layout"] = layout
+        key = cast_key(layout, names_all, variant_of(spec))
         winner = next(x["name"] for x in racers if x.get("winner"))
-        if key in used_casts or (winner != "???" and winner in recent_winners):
+        if cast_used(key, used_casts) or (winner != "???" and winner in recent_winners):
             continue
         for x, c in zip(racers, _distinct_colors(names_all)):
             x["color"] = c
-        spec.update({"layout": layout, "racers": racers, "header": rnd.choice(HEADERS[layout]),
+        headers = HEADERS[layout] + ([h.replace("{H}", HAZARDS[spec["hazard"]]) for h in HAZARD_HEADERS] if spec.get("hazard") else [])
+        spec.update({"layout": layout, "racers": racers, "header": rnd.choice(headers),
                      "end_prompt": rnd.choice(PROMPTS["barbell-elimination" if layout == "barbell-elimination" else "other"])})
         if layout in UNDERDOG:
             spec["twist"] = "underdog"
@@ -463,6 +512,7 @@ def plan_resets(r, lead):
 
 def seo(layout, names, rnd):
     fmt = {k: (title_case(v) if isinstance(v, str) else v) for k, v in names.items()}
+    fmt["haz"] = str(names.get("HAZ", "wave")).lower()
     titles = [t.format(**fmt) for t in TITLES[layout]]
     fitting = [t for t in titles if len(t) + len(" #shorts") < 65]
     title = rnd.choice(fitting[:2] or fitting or [titles[-1]])
@@ -471,8 +521,10 @@ def seo(layout, names, rnd):
 
 
 # ── checks (the race part of the compliance gate) ────────────────────────────────────────────────────────────────────
-def check(video, used, safety):
-    """Returns {rule: [failures]} for a race video. `used` = history entries before this video; `safety(text)` → list."""
+def check(video, used, safety, mode="fresh"):
+    """Returns {rule: [failures]} for a race video. `used` = history entries before this video; `safety(text)` → list.
+    `mode` (VARIETY_MODES): fresh = a cast + variant never used before; rotate = not used in the last REPEAT_WINDOW videos
+    (only once the fresh ones run out); reuse = any cast that passes every other rule (the last resort, never a dead stop)."""
     r, f = video["race"], {k: [] for k in ("structure", "inauthentic_content", "advertiser_friendly", "safe_zone_text_fit", "honest_metadata")}
     lay = r.get("layout")
     if lay not in LAYOUTS:
@@ -525,13 +577,15 @@ def check(video, used, safety):
         f["structure"].append("no fake-out (an early leader who surges then crashes, or a ??? winner)")
     # variety (inauthentic / repetitious content)
     races = [h for h in used if h.get("format") == "race"]
-    key = f"{lay}:{'+'.join(sorted(x['name'] for x in racers))}"
-    if any(h.get("key") == key for h in races):
-        f["inauthentic_content"].append(f"cast {key} was already used")
+    key = cast_key(lay, [x["name"] for x in racers], variant_of(r))
+    if mode not in VARIETY_MODES:
+        f["inauthentic_content"].append(f"unknown variety mode {mode}")
+    elif cast_used(key, variety_casts(races, mode)):
+        f["inauthentic_content"].append(f"cast {key} was already used" + (f" in the last {REPEAT_WINDOW} videos" if mode == "rotate" else ""))
     if races and races[-1].get("layout") == lay:
         f["inauthentic_content"].append(f"layout {lay} repeats the previous video")
     w = next((x["name"] for x in racers if x.get("winner")), None)
-    if w and w != "???" and w in [h.get("winner") for h in races[-WINNER_WINDOW:]]:
+    if mode != "reuse" and w and w != "???" and w in [h.get("winner") for h in races[-WINNER_WINDOW:]]:
         f["inauthentic_content"].append(f"winner {w} headlined within the last {WINNER_WINDOW} videos")
     # advertiser-friendly
     txt = " ".join([r["header"], r["end_prompt"], video.get("seo_title", ""), video.get("hook", ""), video.get("pinned_comment", "")]

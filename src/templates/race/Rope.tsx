@@ -1,6 +1,6 @@
 import React from "react";
 import { joints, type Pose } from "../viral/rig";
-import { pillGone, Bubble, Embers, GoldenSpot, HeadPill, Impact, Racer, Smoke, Streaks, measure, pillLifts, popAgeOf, useTick } from "./fx";
+import { pillGone, Bubble, Embers, GoldenSpot, HeadPill, Impact, Racer, Smoke, Streaks, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
 import { ACCENTS, TICK, clamp, easeOut, focusAt, fr, glide, leaderAt, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
 import { GROUND, lanes, mute, PILL, PILL_H, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
@@ -85,7 +85,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const states = r.racers.map((_, i) => state(r, i, f)), Wj = joints(states[w].pose);
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
   const heads = states.map((s) => joints(s.pose).head);
-  const pills = r.racers.map((_, i) => pillIn(r, i, f)), lift = pillLifts((t) => r.racers.map((_, i) => pillIn(r, i, t)), f);
+  const pills = r.racers.map((_, i) => pillIn(r, i, f)), lift = pillLifts((t) => r.racers.map((_, i) => pillIn(r, i, t)), f, useCam());
   const won = f >= fin ? smooth((f - fin) / 6) : 0;
   return (
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>

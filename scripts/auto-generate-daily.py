@@ -847,20 +847,20 @@ def current_slot():
 
 def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pack=None):
     """Plan the race video for `slot` from the history before it: (video, checks, history entry) or None.
-    Music: the least-recently-used cached ElevenLabs track (no API call), else the procedural per-video synth."""
+    Music: the least-recently-used cached ElevenLabs track (no API call), else the procedural per-video synth.
+    Never runs dry (user, 2026-12-04): a never-used cast + variant first (every layout, in the mix order); only when none is
+    left, a cast not used in the last REPEAT_WINDOW videos; as a last resort any cast that passes every other check."""
     races = [h for h in hist_used if h.get("format") == "race"]
     tracks = race_studio.cached_tracks() if tracks is None else tracks
     sfx_pack = race_studio.cached_sfx() if sfx_pack is None else sfx_pack
     track = race_studio.pick_track(races, tracks)
     prev = races[-1]["layout"] if races else None
     order = layout_order or race_studio.layout_order(races)
-    recent = [h.get("winner") for h in races[-race_studio.WINNER_WINDOW:]]
-    casts = {h.get("key") for h in races}
     palette = lru(PALETTES, hist_used, "spotlight_palette", exclude=[h.get("spotlight_palette") for h in hist_used[-PALETTE_WINDOW:]])[0]
-    for layout in order:
-        seed = zlib.crc32(f"{slot}:{layout}:{extra}".encode())
+    for mode, layout, seed in _race_attempts(slot, order, extra):
         rnd = random.Random(seed)
-        got = race_studio.build_race(layout, rnd, recent, casts)
+        recent = [] if mode == "reuse" else [h.get("winner") for h in races[-race_studio.WINNER_WINDOW:]]
+        got = race_studio.build_race(layout, rnd, recent, race_studio.variety_casts(races, mode), race_studio.recent_variants(races, layout))
         if not got:
             continue
         spec, names, key, winner = got
@@ -875,13 +875,23 @@ def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pac
                  "scenes": [], "caption": hook, "hashtags": race_studio.RACE_HASHTAGS.split()}
         video["upload_meta"] = upload_meta.build(video)
         video["description"] = video["upload_meta"]["description"]
-        res = race_studio.check(video, hist_used, safety_failures)
+        res = race_studio.check(video, hist_used, safety_failures, mode)
         res["honest_metadata"] += upload_meta.validate_race(video["upload_meta"])
         entry = {"key": key, "format": "race", "layout": layout, "racers": [x["name"] for x in spec["racers"]], "winner": winner,
-                 "spotlight_palette": palette, "music": track or "procedural", "extra": extra, "video_id": vid, "date": race_studio.slot_date(slot), "slot": slot, "source": "daily"}
+                 "spotlight_palette": palette, "music": track or "procedural", "extra": extra, "variety": mode, "video_id": vid, "date": race_studio.slot_date(slot), "slot": slot, "source": "daily"}
         if passed(res):
             return video, res, entry
     return None
+
+
+def _race_attempts(slot, order, extra):
+    """(variety mode, layout, seed) in the order race_video tries them. The fresh pass keeps the original seeds, so a slot's
+    video is the same as before; the fallback passes add 4 seeds per layout (each build_race call already tries 200 casts)."""
+    for mode in race_studio.VARIETY_MODES:
+        for layout in order:
+            for k in range(1 if mode == "fresh" else 4):
+                tag = f"{slot}:{layout}:{extra}" + ("" if mode == "fresh" else f":{mode}:{k}")
+                yield mode, layout, zlib.crc32(tag.encode())
 
 
 def race_report(video, res, entry):
@@ -1003,10 +1013,13 @@ def cmd_check_race(samples=40):
 
 
 def cmd_simulate_race(hist, n, slot):
+    """Plan the next n slots on top of history (nothing is written). Over 60 slots only the summary + fallback slots print."""
     sim = list(hist["used"])
     t = dt.datetime.strptime(slot, "%Y%m%d-%H").replace(tzinfo=dt.timezone.utc)
-    errs = []
-    print(f"{'slot':<13} {'layout':<22} {'palette':<12} {'winner':<12} cast")
+    errs, modes, lays = [], {}, {}
+    quiet = n > 60
+    if not quiet:
+        print(f"{'slot':<13} {'layout':<22} {'palette':<12} {'winner':<12} cast")
     for k in range(n):
         s = race_studio.slot_key(t + dt.timedelta(hours=race_studio.SLOT_HOURS * (k + 1)))
         got = race_video(sim, s)
@@ -1015,16 +1028,22 @@ def cmd_simulate_race(hist, n, slot):
             return 1
         video, res, entry = got
         races = [h for h in sim if h.get("format") == "race"]
+        mode = entry["variety"]
         if races and races[-1]["layout"] == entry["layout"]:
             errs.append(f"{s}: layout repeats")
-        if any(h.get("key") == entry["key"] for h in races):
-            errs.append(f"{s}: cast repeats")
-        if entry["winner"] != "???" and entry["winner"] in [h.get("winner") for h in races[-race_studio.WINNER_WINDOW:]]:
+        if race_studio.cast_used(entry["key"], race_studio.variety_casts(races, mode)):
+            errs.append(f"{s}: cast repeats ({mode})")
+        if mode != "reuse" and entry["winner"] != "???" and entry["winner"] in [h.get("winner") for h in races[-race_studio.WINNER_WINDOW:]]:
             errs.append(f"{s}: winner within {race_studio.WINNER_WINDOW}")
         sim.append(entry)
-        print(f"{s:<13} {entry['layout']:<22} {video['palette']:<12} {entry['winner']:<12} {' / '.join(entry['racers'])}")
-    print(f"\n{n} slots ({n / 6:.1f} days at 6 a day) · hard-rule violations: {len(errs)}" + ("" if not errs else "\n  " + "\n  ".join(errs)))
-    return 1 if errs else 0
+        modes[mode] = modes.get(mode, 0) + 1
+        lays[entry["layout"]] = lays.get(entry["layout"], 0) + 1
+        if not quiet or mode != "fresh":
+            print(f"{s:<13} {entry['layout']:<22} {video['palette']:<12} {entry['winner']:<12} {' / '.join(entry['racers'])}"
+                  + (f"  [{entry['key'].split('|')[1]}]" if "|" in entry["key"] else "") + ("" if mode == "fresh" else f"  ({mode})"))
+    print("layouts: " + " · ".join(f"{l} {c}" for l, c in sorted(lays.items(), key=lambda kv: -kv[1]))
+          + "  |  casts: " + " · ".join(f"{m} {modes.get(m, 0)}" for m in race_studio.VARIETY_MODES))
+    print(f"\n{n} slots ({n / 6:.1f} days at 6 a day) · hard-rule violations: {len(errs)}" + ("" if not errs else "\n  " + "\n  ".join(errs[:40])))
 
 
 def main():

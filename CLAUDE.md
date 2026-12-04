@@ -52,6 +52,20 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
   has its own glowing colour), jittered beats, rotated palette. **Rotation:** the layout never repeats back-to-back
   (least-recently-used first) · a cast never repeats · the winner trait doesn't headline again within the last **7** videos
   (the barbell's ??? is exempt) · palette not in the last 2.
+- **Endless variety — never "out of topics" (user, 2026-12-04):** race videos never read the static topic pool
+  (`config/viral-topics.json` is the retired voiced format's). Each video = a cast from the trait libraries × a visible
+  **variant** that is part of the uniqueness key (`cast_key` = `layout:NAMES|variant`): barbell = one of 55 weight ladders
+  (`COUNTERS`, 40–80 → 200–300 KG, 10 KG pops) · pull-up = one of 8 escalating weather arcs over the 3 DAYS LATER cards
+  (`WEATHER`, clear / rain / storm / snow / dawn) · escape = the hazard (`HAZARDS`: fire, flood, toxic "SLUDGE", sandstorm —
+  its own wave colours in `Escape.tsx`, plus "WHO OUTRUNS THE {H}?" / "ESCAPE THE {H}" headers and "Who Outruns the {H}?"
+  titles). A variant never repeats the last 2 of its layout (`recent_variants`). History keys from before variants (no
+  `|`) block every variant of that cast (`cast_used`). Capacity: barbell 44,880 · pull-up 6,912 · rope 9,720 · mountain
+  7,056 · escape 50,976 = **119,544 unique videos**; at the 75 % motion mix the first layout (mountain) runs out of fresh
+  casts after ≈ 13 years. Even then it never stops: `race_video` tries `VARIETY_MODES` in order — `fresh` (never used;
+  the original seeds, so a slot's video is unchanged) → `rotate` (a cast not used in the last `REPEAT_WINDOW` = 720
+  videos ≈ 120 days, winner cooldown kept) → `reuse` (any cast that passes every other check) — and records `variety` in
+  the history entry; `check(video, used, safety, mode)` applies the same window. `--simulate 2190` (one year) = 2,190 fresh
+  casts, 0 violations; `EndlessVarietyTests` force exhaustion with a 1-cast library and assert the generator never stops.
 - **Checks on every video:** structure (racer counts, one winner, fails ≥ 4 s apart, 18–23 s, the end prompt ≤ 1.0 s, an attention reset at least
   every 4 s and at ~40 % / ~80 %, the opening tease by 2 s, resets never colliding with a fail or the finale), variety,
   advertiser-friendly text, safe-zone text fit (bet, prompt, live line and jump cards 2–4 words on ONE line, callouts 2–3
@@ -165,7 +179,8 @@ Geometry in `src/templates/race/zones.ts` (pure, tested with the real Inter metr
 Supersedes the older lines above where they differ (`CreativeDirectorTests` in `tests/test_race_studio.py`).
 1. **Labels:** *moving* races (`rope-climb-race`, `mountain-climb-race`, `escape-chase` = `MOVING`) carry a colour-coded
    `HeadPill` 18 px above each racer's head (name + live % / metres, a pointer to the head; tracks the racer's exact x / y;
-   `stackPills` lifts lower-priority pills so no two are < 20 px apart, the focal racer's pill never moves; an out pill
+   `stackPills` lifts lower-priority pills so no two are < 20 px apart — stacked after the x 120–920 column clamp
+   (`pillShift`, 2026-12-04), so a pill pushed in from the frame edge never covers a neighbour — the focal racer's pill never moves; an out pill
    fades 1 s after the fail and returns dimmed after the finish). *Stationary* challenges (`barbell-elimination`,
    `pullup-bar-endurance`) use the Zone A **`Scoreboard`** (`BOARD` / `boardLayout` in `zones.ts`): the bet as a one-line
    title (44 → 30 px) over a row (y 262–358, inside the 240–360 band) of a hub (KG / DAY) + one cell per racer (colour bar,
@@ -421,7 +436,7 @@ psych `tactic`.
   or "Uploaded", so the old pair must be deleted from Drive first — by the owner: files the delivery script made belong to
   the channel account, which Claude's Drive connector can't delete.
 - **Render clock = the delivery Apps Script (user, 2026-12-03: "provide videos before every 4 hour").** GitHub's `schedule`
-  never fired in this repo (0 scheduled runs ever; 2026-12-03 08:00 and 08:41 UTC both missed), so every 15-minute delivery
+  is unreliable here (2026-12-03 08:00 and 08:41 UTC both missed; on 2026-12-04 it fired, ~50 min late), so every 15-minute delivery
   check also runs `startMissedRender_()`: when no "Daily forever render" run exists 5 minutes into the current 4-hour UTC
   slot, it dispatches one on `main` (once per slot, property `started:<slot>`); the workflow's one-per-slot check stops any
   duplicate. The token needs **Actions: Read and write**; read-only only logs how to fix it and delivery carries on. The

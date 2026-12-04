@@ -20,6 +20,9 @@ Read the relevant note before building anything new. These are study notes; buil
   drops. No ElevenLabs for race videos; `voice-licence.txt` says `<id> commercial:no-voice` so the Drive delivery takes them.
 - SEO: a bet / curiosity title under 65 characters with #shorts, a 2-line description (hook, then "Who did you pick?" + the
   hashtags), tags exactly shorts / motivation / discipline / mindset / stickman, a pinned question asking who they picked.
+- Race variety never runs dry (user, 2026-12-04): cast × variant (barbell KG ladder / pull-up weather arc / escape hazard
+  fire·flood·sludge·sandstorm) = 119,544 unique videos (≈ 13 years before the first layout runs out); then casts unused
+  for 720 videos, then any passing cast (`VARIETY_MODES`). Race videos never use the static topic pool. Details: CLAUDE.md.
 - Race retention rules + benchmark links: CLAUDE.md "Retention & creative study rules" (twist every ≤ 6 s, fake-out, 1-line prompt). Survival-chase ("Who Escapes?") = built as `escape-chase` (2026-12-04).
 - Race Creative Director upgrade (user, 2026-12-04, new videos only): head pills on moving races / Zone A scoreboard on
   stationary ones (no floor tags) · camera follow + 1.32× fail push-ins on moving races · crown / headband / red aura props

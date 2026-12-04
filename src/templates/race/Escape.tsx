@@ -1,7 +1,7 @@
 import React from "react";
 import { joints, standY, walk, type Pose } from "../viral/rig";
 import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Smoke, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, focusAt, fr, glide, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, focusAt, fr, glide, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Hazard, type RaceRacer, type RaceSpec } from "./spec";
 import { GROUND, OFF_WHITE, PILL, PILL_H, mute, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -127,25 +127,34 @@ const SpeedLines: React.FC<{ x: number; y: number; color: string; f: number; see
   </g>
 );
 
-// the wave: a churning wall of dark-red smoke with a glowing front and embers blowing ahead of it (scene coordinates)
-const Wave: React.FC<{ front: number; f: number }> = ({ front, f }) => {
+// what chases the runners (race.hazard, 2026-12-04): gradient back → front, glow, smoke, two particle colours
+export const HAZARDS: Record<Hazard, { stops: [string, string, string, string]; glow: string; smoke: string; sparks: [string, string] }> = {
+  fire: { stops: ["#1a0303", "#5e0d07", "#b3240f", "#ff6a2b"], glow: "rgba(255,90,40,0.75)", smoke: "#2a0605", sparks: ["#FFB347", "#FF6A2B"] },
+  flood: { stops: ["#020c1a", "#06305e", "#0f6fb3", "#7fd8ff"], glow: "rgba(70,180,255,0.75)", smoke: "#03182c", sparks: ["#E6F7FF", "#8FDCFF"] },
+  toxic: { stops: ["#041204", "#0d4a10", "#2fa31a", "#b6ff4a"], glow: "rgba(150,255,60,0.7)", smoke: "#0a2208", sparks: ["#D9FF7A", "#8CFF3C"] },
+  sand: { stops: ["#1a1004", "#5e3c0d", "#b3801f", "#ffd27a"], glow: "rgba(255,196,90,0.7)", smoke: "#3a2808", sparks: ["#FFE3A3", "#E8B45C"] },
+};
+
+// the wave: a churning wall (fire / flood / toxic sludge / sandstorm) with a glowing front and particles blowing ahead of it
+const Wave: React.FC<{ front: number; f: number; hazard?: Hazard }> = ({ front, f, hazard = "fire" }) => {
+  const hz = HAZARDS[hazard] ?? HAZARDS.fire, id = `esWave-${hazard}`;
   const ys = Array.from({ length: 33 }, (_, k) => 300 + k * 34);
   const edge = ys.map((y) => [front + 24 * Math.sin(y / 58 + f / 5) + 14 * Math.sin(y / 21 - f / 3), y]);
   const pts = [[front - 2200, 300], ...edge, [front - 2200, ys[ys.length - 1]]].map((p) => p.join(",")).join(" ");
   return (
     <g>
       <defs>
-        <linearGradient id="esWave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#1a0303" /><stop offset="0.72" stopColor="#5e0d07" /><stop offset="0.93" stopColor="#b3240f" /><stop offset="1" stopColor="#ff6a2b" /></linearGradient>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">{hz.stops.map((c, k) => <stop key={k} offset={[0, 0.72, 0.93, 1][k]} stopColor={c} />)}</linearGradient>
       </defs>
-      <polygon points={pts} fill="url(#esWave)" transform={`translate(0 0)`} style={{ filter: "drop-shadow(0 0 26px rgba(255,90,40,0.75))" }} />
+      <polygon points={pts} fill={`url(#${id})`} style={{ filter: `drop-shadow(0 0 26px ${hz.glow})` }} />
       {Array.from({ length: 9 }).map((_, k) => {
         const y = 420 + ((k * 97 + f * 3) % 860), r0 = 70 + (k % 3) * 26;
-        return <circle key={k} cx={front - 60 - (k % 4) * 50 + 20 * Math.sin(f / 9 + k)} cy={y} r={r0} fill="#2a0605" opacity={0.55} style={{ filter: "blur(14px)" }} />;
+        return <circle key={k} cx={front - 60 - (k % 4) * 50 + 20 * Math.sin(f / 9 + k)} cy={y} r={r0} fill={hz.smoke} opacity={0.55} style={{ filter: "blur(14px)" }} />;
       })}
       {Array.from({ length: 22 }).map((_, k) => {
         const LIFE = 26, age = (f + k * 5) % LIFE, ph = age / LIFE;
         const x = front + 10 + ph * (120 + (k % 5) * 30), y = 360 + ((k * 151) % 900) - ph * 40 + 10 * Math.sin(f / 6 + k);
-        return <circle key={`e${k}`} cx={x} cy={y} r={2.5 + (k % 3)} fill={k % 2 ? "#FFB347" : "#FF6A2B"} opacity={(1 - ph) * 0.9} />;
+        return <circle key={`e${k}`} cx={x} cy={y} r={2.5 + (k % 3)} fill={hz.sparks[k % 2]} opacity={(1 - ph) * 0.9} />;
       })}
     </g>
   );
@@ -156,7 +165,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const fo = focusAt(r, f), w = winnerIndex(r), fin = fr(r.finish), EX = exitX(r);
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
   const runs = r.racers.map((_, i) => run(r, i, f));
-  const pills = r.racers.map((_, i) => pillIn(r, i, t)), lift = pillLifts((tt) => r.racers.map((_, i) => pillIn(r, i, tt / TICK)), f);
+  const pills = r.racers.map((_, i) => pillIn(r, i, t)), lift = pillLifts((tt) => r.racers.map((_, i) => pillIn(r, i, tt / TICK)), f, cam);
   const front = base(r, t) + waveOff(t);
   const x0 = cam.x - 700, x1 = cam.x + 700; // draw the repeating tunnel only around the camera
   const every = (step: number, off = 0) => { const a: number[] = []; for (let x = Math.floor((x0 - off) / step) * step + off; x < x1; x += step) a.push(x); return a; };
@@ -222,7 +231,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         );
       })}
       {/* the wave is drawn over the runners it swallows */}
-      <Wave front={front} f={f} />
+      <Wave front={front} f={f} hazard={r.hazard} />
       {r.racers.map((x, i) => {
         const e = engulfAt(r, i);
         return e !== undefined ? <Impact key={`w${i}`} x={front + 30} y={runs[i].lane - 120} at={fr(e)} size={1.1} /> : null;
