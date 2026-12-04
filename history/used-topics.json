@@ -232,6 +232,24 @@
       "date": "2026-12-04",
       "slot": "20261204-00",
       "source": "daily"
+    },
+    {
+      "key": "barbell-elimination:???+COMFORT+JEALOUSY+REGRET",
+      "format": "race",
+      "layout": "barbell-elimination",
+      "racers": [
+        "REGRET",
+        "COMFORT",
+        "???",
+        "JEALOUSY"
+      ],
+      "winner": "???",
+      "spotlight_palette": "warm-amber",
+      "extra": 0,
+      "video_id": "barbell-regret-comfort-jealousy-20261204-04",
+      "date": "2026-12-04",
+      "slot": "20261204-04",
+      "source": "daily"
     }
   ]
 }
