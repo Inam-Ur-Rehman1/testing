@@ -8,7 +8,7 @@ says "generate new ElevenLabs music tracks".
 
   python3 scripts/generate-elevenlabs-music.py --status     show what is cached / missing (no API call, no credits)
   python3 scripts/generate-elevenlabs-music.py              generate only the MISSING tracks / SFX (needs ELEVENLABS_API_KEY)
-  python3 scripts/generate-elevenlabs-music.py --refresh    generate 4 NEW tracks, replacing race-track-1..4.mp3
+  python3 scripts/generate-elevenlabs-music.py --refresh    generate NEW tracks, replacing every race-track-N.mp3 in TRACKS
   python3 scripts/generate-elevenlabs-music.py --normalize  loudness-normalize cached tracks only (no API call)
 
 The key lives in GitHub Secrets, so the usual way is Actions → "ElevenLabs music tracks" → Run workflow (tick "refresh" for
@@ -52,6 +52,16 @@ TRACKS = [
     {"file": "race-track-4.mp3", "prompt": "Epic hybrid electronic motivational instrumental, 130 BPM: big synth bass, pounding drums and "
      "staccato string-synth stabs from the first beat, rising tension like a final sprint. Clean build-up with a riser "
      "from 8 to 12 seconds, then a powerful beat drop at 12 seconds with a soaring lead. Triumphant but tense. " + NO_VOICE},
+    # slowed phonk (user, 2026-12-04): preferred on the smart-vs-hard layout, also in the general rotation
+    {"file": "race-track-5.mp3", "style": "slowed-phonk", "prompt": "Heavy super-slowed Brazilian phonk instrumental, dark funk groove at 88 BPM, "
+     "hypnotic and confident. Starts instantly on the first beat with a deep distorted 808 sub-bass, a slow swung cowbell "
+     "pattern and a crunchy half-time kick and clap. Dark detuned bell melody, wide reverb, slowed-down tape feel. A short "
+     "filtered build from 8 to 11 seconds, then the full sub-bass groove drops back in at 11 seconds. Smooth, heavy, cool "
+     "and relentless to the end. " + NO_VOICE},
+    {"file": "race-track-6.mp3", "style": "slowed-phonk", "prompt": "Dark slowed funk phonk instrumental, 86 BPM, massive deep sub-bass and "
+     "punchy distorted 808 slides from second zero, a lazy swung hi-hat and cowbell groove, eerie slowed vocal-free synth "
+     "pad and a minor-key bell hook. Laid-back but powerful, like effortless control. Brief breakdown from 9 to 11 seconds, "
+     "then a heavy bass drop at 11 seconds. Clean, loud, hypnotic mix. " + NO_VOICE},
 ]
 SFX = [
     {"file": "eleven-impact.mp3", "seconds": 1.5, "prompt": "Heavy cinematic impact hit with a deep sub boom and a short metallic crash tail, punchy, no voice"},
@@ -173,7 +183,7 @@ def generate(refresh=False):
         (AUDIO / it["file"]).write_bytes(audio)
         m["tracks"] = [x for x in m["tracks"] if x["file"] != it["file"]] + [
             {"file": it["file"], "source": "elevenlabs:music", "model": got[0], "seconds": TRACK_MS / 1000, "format": MUSIC_FORMAT,
-             "instrumental": True, "loudness_lufs": round(lufs(AUDIO / it["file"]), 1) if normed else None, "prompt": it["prompt"], "licence": licence, "generated": today}]
+             "instrumental": True, **({"style": it["style"]} if it.get("style") else {}), "loudness_lufs": round(lufs(AUDIO / it["file"]), 1) if normed else None, "prompt": it["prompt"], "licence": licence, "generated": today}]
         print(f"✓ {it['file']} ({got[0]}, {len(got[1]) // 1024} KB)")
     for it in SFX:
         if (SFX_DIR / it["file"]).exists() and any(x["file"] == it["file"] for x in m["sfx"]):
