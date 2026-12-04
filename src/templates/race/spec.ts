@@ -2,10 +2,10 @@
 // stickmen, live counters, dynamic close-up camera on every fail, a debate prompt on the final frame — no brand end card.
 import type { VideoSpec } from "../../types";
 
-export const RACE_LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase"] as const;
+export const RACE_LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase", "smart-vs-hard"] as const;
 // moving races: the camera follows the race, labels ride above the heads; stationary challenges: the Zone A scoreboard
 export type RaceLayout = (typeof RACE_LAYOUTS)[number];
-export const MOVING: readonly RaceLayout[] = ["rope-climb-race", "mountain-climb-race", "escape-chase"];
+export const MOVING: readonly RaceLayout[] = ["rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard"];
 export const isMoving = (r: { layout: RaceLayout }) => MOVING.includes(r.layout);
 
 export type RaceRacer = {
@@ -15,12 +15,13 @@ export type RaceRacer = {
   callout?: string; // 2–3 words shown on the close-up of the fail ("FEAR FOLDS")
   winner?: boolean;
   mystery?: boolean; // dark silhouette with a ??? tag (barbell)
-  role?: "steady" | "surge" | "burnout" | "quitter" | "rookie" | "comeback" | "falsepeak" | "storm" | "caught";
+  role?: "steady" | "surge" | "burnout" | "quitter" | "rookie" | "comeback" | "falsepeak" | "storm" | "caught" | "smart";
   bubbles?: { at: number; text: string }[]; // tiny 2–3 word speech bubbles
 };
 export type RaceEvent = { at: number; card: string; weather?: Weather; day?: number }; // time-jump title card
 export type Weather = "clear" | "rain" | "snow" | "storm" | "dawn";
 export type Hazard = "fire" | "flood" | "toxic" | "sand"; // escape-chase: what chases the runners (2026-12-04)
+export type Task = "rollers" | "wheels" | "sail"; // smart-vs-hard: the tool SMART builds (2026-12-04)
 export type RaceSpec = {
   layout: RaceLayout;
   seconds: number; // 18–26 s (Creative Director, user 2026-12-04)
@@ -38,6 +39,10 @@ export type RaceSpec = {
   sfx_pack?: { impact?: string; whoosh?: string }; // cached ElevenLabs SFX in public/sfx, layered on the impacts / push-ins when present
   hazard?: Hazard; // escape-chase only; default "fire"
   twist?: "underdog"; // the winner starts last while the others flash "TOO SLOW", then overtakes
+  task?: Task; // smart-vs-hard: log rollers / a wheeled cart / a sail
+  load?: number; // smart-vs-hard: the KG stencilled on both loads
+  tool_at?: number; // smart-vs-hard: seconds when SMART's tool snaps solid
+  overtake?: number; // smart-vs-hard: seconds when SMART passes HARD
 };
 // an attention reset: the camera pushes in on one racer (at = seconds, focus = racer index), holds, and pulls back out wide
 export type RaceReset = { at: number; focus: number; z?: number };
@@ -84,6 +89,7 @@ export const CAM_STYLE: Record<RaceLayout, CamStyle> = {
   "rope-climb-race": { close: 1.32, win: 1.2, wideZ: 1.1 },
   "mountain-climb-race": { close: 1.32, win: 1.2, wideZ: 1.1 },
   "escape-chase": { close: 1.32, win: 1.2, wideZ: 1 },
+  "smart-vs-hard": { close: 1.32, win: 1.2, wideZ: 1 },
 };
 export const camStyle = (r: RaceSpec): CamStyle => CAM_STYLE[r.layout] ?? CAM_STYLE["barbell-elimination"];
 // key offsets in ticks — scripts/race_studio.py (attention_moments) mirrors these numbers

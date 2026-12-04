@@ -11,7 +11,8 @@ Read the relevant note before building anything new. These are study notes; buil
 
 ## Current format (user, 2026-12-03) — read first
 - **Zero-voice multi-competitor race & elimination Shorts**, one every **4 hours** (6 a day, cron `0 */4 * * *`, slot key
-  `YYYYMMDD-HH`). 5 layouts: barbell-elimination, pullup-bar-endurance, rope-climb-race, mountain-climb-race, escape-chase
+  `YYYYMMDD-HH`). 6 layouts: barbell-elimination, pullup-bar-endurance, rope-climb-race, mountain-climb-race, escape-chase,
+  smart-vs-hard
   (`src/templates/race/`, `scripts/race_studio.py`). Never the same layout twice in a row; a cast never repeats; the winner
   trait doesn't headline again within 7 videos (the barbell's ??? is exempt).
 - Frame 0 mid-action (all racers + live counters + the bet header), a close-up zoom + 2–3 word callout + crash SFX on every
@@ -37,8 +38,11 @@ Read the relevant note before building anything new. These are study notes; buil
   #F4F4F6 secondary text, neon gold / cyan / crimson only on the one focal racer per beat (`focusAt`), 3.5 % film grain,
   rim glow, spring() pops on counter milestones + callouts. The request's "organs" don't exist in race videos.
 - Race layout mix (user, 2026-12-04, 48 h Studio data: rope 57.8 % / mountain 56.6 % stayed vs barbell 44.3 %, 0 feed):
-  ~75 % motion races (rope / mountain / escape), barbell ≤ 1 in 6 with a moving frame-0 bar-drop, runtime 18–23 s.
-- Race music (user, 2026-12-04): cached ElevenLabs tracks public/audio/race-track-1..4.mp3, rotated LRU (never back-to-back),
+  ~75 % motion races (rope / mountain / escape / smart-vs-hard), barbell ≤ 1 in 6 with a moving frame-0 bar-drop, runtime 18–23 s.
+- smart-vs-hard (user, 2026-12-04, mechanics of the 38.3M "work smart over hard" Short): 2 stickmen, same load, HARD leads +
+  mocks "LAZY?" while SMART builds rollers / wheels / a sail, SMART glides past and wins; ≈ 21 % of slots (`LEVER_GAP` 3);
+  ends "WORK SMART." / "WHICH ONE ARE YOU?"; prefers the slowed-phonk tracks race-track-5/6.
+- Race music (user, 2026-12-04): cached ElevenLabs tracks public/audio/race-track-1..6.mp3 (5–6 = slowed phonk), rotated LRU (never back-to-back),
   0.5 s fade, 0.3 s gap before time jumps; generated ON DEMAND only (Actions → "ElevenLabs music tracks", or
   `scripts/generate-elevenlabs-music.py --refresh` when the user says "generate new ElevenLabs music tracks"); scheduled
   runs never call ElevenLabs; procedural synth fallback when a file is missing. CLAUDE.md "ElevenLabs music tracks".

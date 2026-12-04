@@ -12,6 +12,7 @@ import { pullup } from "./Pullup";
 import { rope } from "./Rope";
 import { mountain } from "./Mountain";
 import { escape } from "./Escape";
+import { leverage } from "./Leverage";
 
 export const KITS: Record<RaceLayout, LayoutKit> = {
   "barbell-elimination": barbell,
@@ -19,6 +20,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "rope-climb-race": rope,
   "mountain-climb-race": mountain,
   "escape-chase": escape,
+  "smart-vs-hard": leverage,
 };
 
 // Sound: the per-video synth track (scripts/generate-audio-assets.py --race, exactly as long as the video) hits at 0.00 s — a

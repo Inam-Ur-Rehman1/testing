@@ -13,12 +13,18 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase"]
+LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase", "smart-vs-hard"]
 SHORT = {"pullup-bar-endurance": "pullup", "rope-climb-race": "rope", "barbell-elimination": "barbell", "mountain-climb-race": "mountain",
-         "escape-chase": "escape"}
+         "escape-chase": "escape", "smart-vs-hard": "smart"}
 # Creative Director (user, 2026-12-04): moving races (labels above the heads, the camera follows, ×1.30–1.35 fail push-ins)
 # vs stationary challenges (the Zone A scoreboard); 18–26 s; the final prompt holds ≤ 1.0 s and cuts straight back to frame 0
-MOVING = ("rope-climb-race", "mountain-climb-race", "escape-chase")
+MOVING = ("rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard")
+MOTION = ("rope-climb-race", "mountain-climb-race", "escape-chase")  # the "who gets to the flag / summit / exit?" races
+# smart-vs-hard (user, 2026-12-04, mechanics of a 38.3M-view "work smart over hard" Short): 2 stickmen on the same task —
+# ~20–25 % of slots: it comes up as soon as it is not in the last LEVER_GAP videos (1 in 4), unless a stationary challenge is
+# due that slot (then it waits one) → 1 in 4–5. It counts as a moving race for the stationary quota.
+LEVER = "smart-vs-hard"
+LEVER_GAP = 3
 # Retention data (user, 2026-12-04, 48 h YouTube Studio): rope 57.8 % / mountain 56.6 % stayed-to-watch vs barbell 44.3 % with
 # 0 feed reach → ~75 % of slots are motion races ("who gets to the flag / summit / exit?"): a stationary challenge only when
 # none of the last STATIONARY_GAP races was one (3 motion races, then 1 stationary = 75 %), and the barbell at most once in
@@ -32,7 +38,8 @@ TAUNT = "TOO SLOW"
 # ElevenLabs music rotation (user, 2026-12-04): public/audio/race-track-1..4.mp3 are generated ON DEMAND only
 # (scripts/generate-elevenlabs-music.py / Actions → "ElevenLabs music tracks") and committed; the 4-hour runs just rotate
 # across the committed files (0 credits) and fall back to the per-video procedural synth when none is there.
-MUSIC_TRACKS = [f"race-track-{i}.mp3" for i in range(1, 5)]
+MUSIC_TRACKS = [f"race-track-{i}.mp3" for i in range(1, 7)]  # 5–6 = slowed phonk (2026-12-04)
+LEVER_STYLE = "slowed-phonk"  # the track style smart-vs-hard prefers (race-tracks.json "style")
 MUSIC_MANIFEST = ROOT / "public" / "audio" / "race-tracks.json"
 SFX_PACK = {"impact": "eleven-impact", "whoosh": "eleven-whoosh"}
 
@@ -46,6 +53,15 @@ def cached_tracks(root=ROOT):
     return [t for t in MUSIC_TRACKS if (root / "public" / "audio" / t).exists() and str(known.get(t, {}).get("licence", "")).startswith("commercial:")]
 
 
+def track_styles(root=ROOT):
+    """{file: style} from the manifest (only tracks that declare one, e.g. "slowed-phonk")."""
+    try:
+        return {x["file"]: x["style"] for x in json.loads((root / "public" / "audio" / "race-tracks.json").read_text(encoding="utf-8")).get("tracks", [])
+                if x.get("style")}
+    except (OSError, ValueError):
+        return {}
+
+
 def cached_sfx(root=ROOT):
     """{"impact": "eleven-impact", …} for the ElevenLabs SFX that exist with a commercial licence."""
     try:
@@ -56,32 +72,42 @@ def cached_sfx(root=ROOT):
 
 
 def layout_order(races):
-    """Layouts to try for the next slot, best first: never the previous layout; motion races least-recently-used first;
-    a stationary challenge (pull-up / barbell) only after STATIONARY_GAP motion races, the barbell at most 1 in 6. Layouts
-    that break the quota come last, only as a fallback if no allowed layout can be cast."""
+    """Layouts to try for the next slot, best first: never the previous layout; a stationary challenge (pull-up / barbell)
+    only after STATIONARY_GAP moving races, the barbell at most 1 in 6; smart-vs-hard once it is not in the last LEVER_GAP
+    videos (a due stationary slot goes first); otherwise the motion races, least-recently-used first. Layouts that break a
+    quota come last, only as a fallback if no allowed layout can be cast."""
     prev = races[-1]["layout"] if races else None
     last = lambda l: max((i for i, h in enumerate(races) if h.get("layout") == l), default=-1)
     recent = [h.get("layout") for h in races[-STATIONARY_GAP:]]
     stationary_ok = not any(l not in MOVING for l in recent)
+    # alternate the spacing 4 → 5 → 4 … (≈ 22 %): after a 4-slot spacing the next smart-vs-hard waits one more slot
+    lev = [i for i, h in enumerate(races) if h.get("layout") == LEVER]
+    gap = LEVER_GAP + 1 if len(lev) >= 2 and lev[-1] - lev[-2] == LEVER_GAP + 1 else LEVER_GAP
+    lever_ok = LEVER not in [h.get("layout") for h in races[-gap:]]
     def allowed(l):
+        if l == LEVER:
+            return lever_ok
         if l in MOVING:
             return True
         if not stationary_ok:
             return False
         return l != "barbell-elimination" or "barbell-elimination" not in [h.get("layout") for h in races[-BARBELL_GAP:]]
+    def rank(l):  # a due stationary slot first, then a due smart-vs-hard, then the motion races
+        return 0 if l not in MOVING else 1 if l == LEVER else 2
     cands = [l for l in LAYOUTS if l != prev]
-    # a due stationary slot goes to the stationary layout (LRU); otherwise motion races, least-recently-used first
-    key = lambda l: (not allowed(l), (l in MOVING) if stationary_ok else 0, last(l), LAYOUTS.index(l))
+    key = lambda l: (not allowed(l), rank(l), last(l), LAYOUTS.index(l))
     return sorted(cands, key=key)
 
 
-def pick_track(races, available):
-    """Least-recently-used cached track, never the previous race's track (when there is a choice); None → procedural."""
+def pick_track(races, available, prefer=()):
+    """Least-recently-used cached track, never the previous race's track (when there is a choice); None → procedural.
+    `prefer` (smart-vs-hard: the slowed-phonk tracks) narrows the pick to those tracks whenever one of them is cached."""
     if not available:
         return None
     last = lambda t: max((i for i, h in enumerate(races) if h.get("music") == t), default=-1)
     prev = races[-1].get("music") if races else None
-    cands = [t for t in available if t != prev] or list(available)
+    pool = [t for t in available if t in prefer] or list(available)
+    cands = [t for t in pool if t != prev] or pool
     return sorted(cands, key=lambda t: (last(t), available.index(t)))[0]
 
 
@@ -117,6 +143,11 @@ COLORS = {  # glowing, colour-coded — every trait has its own hue
     "MOTIVATION": "255, 110, 199", "INSPIRATION": "255, 150, 232", "EXCITEMENT": "255, 202, 104", "MOOD": "192, 162, 255", "WILLPOWER": "255, 222, 146",
     "DISCIPLINE": "90, 170, 255", "CONSISTENCY": "80, 222, 255", "PATIENCE": "130, 240, 200", "FOCUS": "202, 236, 255", "GRIT": "172, 192, 212",
     "HABIT": "110, 200, 255", "ROUTINE": "142, 212, 255", "PERSISTENCE": "100, 190, 240", "RESILIENCE": "120, 232, 255",
+    # smart-vs-hard: the HARD side burns warm, the SMART side runs cool
+    "HARD WORK": "255, 96, 72", "FORCE": "255, 128, 64", "BRUTE FORCE": "255, 84, 110", "MUSCLE": "255, 150, 96", "SWEAT": "255, 176, 72",
+    "GRIND": "236, 104, 88", "EFFORT": "255, 120, 150", "STRAIN": "230, 90, 70",
+    "SMART WORK": "70, 210, 255", "LEVERAGE": "120, 150, 255", "STRATEGY": "90, 230, 200", "SYSTEMS": "150, 120, 255", "BRAINS": "200, 140, 255",
+    "TOOLS": "110, 240, 160", "PLANNING": "100, 190, 255", "PHYSICS": "80, 230, 230",
     "DAY 1": "236, 236, 236", "BEGINNER": "236, 236, 236", "NEW YOU": "236, 236, 236", "???": "205, 212, 255",
 }
 ALTS = ["255, 72, 86", "90, 170, 255", "160, 255, 90", "255, 196, 70", "168, 120, 255", "255, 110, 199", "80, 222, 255", "255, 140, 50"]
@@ -141,6 +172,7 @@ CALLOUTS = {
     "stall": ["OUT OF GAS", "{N} STALLS"],
     "caught": ["{N} IS CAUGHT", "{N} FREEZES", "{N} LOOKS BACK"],
     "trip": ["{N} TRIPS", "{N} WIPES OUT", "{N} GOES DOWN"],
+    "gassed": ["{N} BURNS OUT", "OUT OF GAS", "{N} GIVES OUT", "{N} COLLAPSES"],
 }
 BUBBLES = {
     "quit_early": ["I'll start tomorrow", "Maybe Monday", "Too tired today", "Not today"],
@@ -156,10 +188,12 @@ HEADERS = {  # the bet, 2–4 words on one line under the live counter (Zone A)
     "rope-climb-race": ["WHO REACHES THE TOP?", "RACE TO THE TOP", "WHO CLIMBS FASTEST?"],
     "mountain-climb-race": ["WHO REACHES THE SUMMIT?", "RACE TO THE SUMMIT", "WHO SUMMITS FIRST?"],
     "escape-chase": ["WHO SURVIVES?", "WHO ESCAPES?", "WHO MAKES IT OUT?"],
+    "smart-vs-hard": ["SAME TASK. WHO WINS?", "WHO GETS THERE FIRST?", "SMART OR HARD?", "WHO MOVES IT FIRST?"],
 }
 PROMPTS = {
     # one clean line of 2–4 words each (≥ 60 px inside the 800 px column), so the last frame reads instantly and loops
     "barbell-elimination": ["WHO IS ??? COMMENT.", "NAME THE ???", "GUESS WHO ??? IS."],
+    "smart-vs-hard": ["WORK SMART.", "WHICH ONE ARE YOU?"],
     "other": ["WHICH ONE ARE YOU?", "WHO DID YOU PICK?", "COMMENT YOUR PICK.", "PICK YOUR RACER."],
 }
 TITLES = {  # curiosity / bet titles (Title Case names), under 65 characters with " #shorts"
@@ -168,6 +202,7 @@ TITLES = {  # curiosity / bet titles (Title Case names), under 65 characters wit
     "rope-climb-race": ["{S1} vs {S2} vs {W}: Who Reaches the Top?", "{S1} vs {W}: Who Climbs Fastest?", "Who Reaches the Top First?"],
     "mountain-climb-race": ["{F} vs {W}: Who Makes the Summit?", "{F} vs {T} vs {W}: The Summit Race", "Who Reaches the Summit First?"],
     "escape-chase": ["{S} vs {B} vs {W}: Who Escapes?", "{S} vs {W}: Who Makes It Out?", "Who Outruns the {HAZ}?"],
+    "smart-vs-hard": ["{H} vs {S}: Same Task, Who Wins?", "{H} vs {S}: Who Moves {LOAD} KG First?", "Work Smart or Work Hard?"],
 }
 HOOKS = {
     "barbell-elimination": "{A}, {B} and {C} hold {FROM} KG overhead while the weight climbs to {TO}.",
@@ -175,6 +210,7 @@ HOOKS = {
     "rope-climb-race": "{S1} and {S2} race up the ropes first, but the fastest start isn't the winner.",
     "mountain-climb-race": "{F} hits a false peak while the storm picks off the climbers one by one.",
     "escape-chase": "{S} sprints ahead while the {haz} swallows the slow ones, but the runner in last place isn't done yet.",
+    "smart-vs-hard": "{H} goes all in on {LOAD} KG while {S} stops to build {tool}. Who gets it to the finish first?",
 }
 CTAS = ["Who did you pick?", "Who did you bet on?", "Which one are you?", "Did you guess the winner?"]
 PINS = ["Who did you pick before the end?", "Which one did you bet on?", "Who did you think would win?",
@@ -190,6 +226,15 @@ WEATHER = [("clear", "rain", "snow"), ("clear", "storm", "snow"), ("rain", "stor
 # escape-chase: what chases the runners (Escape.tsx HAZARDS — fire, flood, toxic sludge, sandstorm) and its word in the copy
 HAZARDS = {"fire": "FIRE", "flood": "FLOOD", "toxic": "SLUDGE", "sand": "SANDSTORM"}
 HAZARD_HEADERS = ["WHO OUTRUNS THE {H}?", "ESCAPE THE {H}"]
+# smart-vs-hard casting: one HARD name (the fake-out lead) vs one SMART name (the winner), a task (what they move and the tool
+# SMART builds) and a load in KG — task-load is the variant. The two classic pairs are cast about half the time.
+LEVER_HARD = ["HARD WORK", "FORCE", "BRUTE FORCE", "MUSCLE", "SWEAT", "GRIND", "EFFORT", "STRAIN"]
+LEVER_SMART = ["SMART WORK", "LEVERAGE", "STRATEGY", "SYSTEMS", "BRAINS", "TOOLS", "PLANNING", "PHYSICS"]
+LEVER_PAIRS = [("HARD WORK", "SMART WORK"), ("FORCE", "LEVERAGE")]
+LEVER_TASKS = {"rollers": "log rollers", "wheels": "a wheeled cart", "sail": "a sail"}  # Leverage.tsx draws each task + tool
+LEVER_LOADS = list(range(300, 1000, 100))
+LEVER_MOCK = "LAZY?"  # HARD mocks SMART while it stops to build (by LEVER_MOCK_BY s)
+LEVER_MOCK_BY = 1.5
 REPEAT_WINDOW = 720  # race videos (= 120 days at 6 a day): once every fresh cast is used, a cast may come back after this
 VARIETY_MODES = ("fresh", "rotate", "reuse")  # race_video tries them in order, so the generator can never run dry
 
@@ -203,6 +248,8 @@ def variant_of(r):
         return "-".join(e.get("weather", "clear") for e in r["events"])
     if lay == "escape-chase":
         return r.get("hazard", "fire")
+    if lay == LEVER and r.get("task"):
+        return f"{r['task']}-{r['load']}kg"
     return ""
 
 
@@ -312,7 +359,8 @@ def _taunts(racers, rnd, who):
         x.setdefault("bubbles", []).insert(0, {"at": [0.4, 2.3][k], "text": TAUNT})
 
 
-AFTER = {"barbell-elimination": 1.6, "pullup-bar-endurance": 2.0, "rope-climb-race": 2.4, "mountain-climb-race": 1.8, "escape-chase": 1.8}
+AFTER = {"barbell-elimination": 1.6, "pullup-bar-endurance": 2.0, "rope-climb-race": 2.4, "mountain-climb-race": 1.8, "escape-chase": 1.8,
+         "smart-vs-hard": 1.6}
 
 
 def build_race(layout, rnd, recent_winners, used_casts, recent_variants=()):
@@ -389,6 +437,21 @@ def build_race(layout, rnd, recent_winners, used_casts, recent_variants=()):
             racers = three + [F]  # the false-peak climber takes the right-hand route over the false peak
             spec = {"false_peak": fp, "finish": fin, "weather": "storm"}
             names = {"F": f, "T": t, "W": w, "S": st}
+        elif layout == LEVER:  # HARD goes all in from frame 0; SMART stops to build a tool ("LAZY?"), then glides past and wins
+            if rnd.random() < 0.5:
+                h, sm = rnd.choice(LEVER_PAIRS)
+            else:
+                h, sm = rnd.choice(LEVER_HARD), rnd.choice([n for n in LEVER_SMART if n not in recent_winners] or LEVER_SMART)
+            last_task = [v.split("-")[0] for v in recent_variants][-1:]
+            task = rnd.choice([k for k in LEVER_TASKS if k not in last_task] or list(LEVER_TASKS))
+            load = rnd.choice(LEVER_LOADS)
+            tool, over, out, fin = _j(rnd, 4.4, 0.2), _j(rnd, 8.8, 0.2), _j(rnd, 13.2, 0.2), _j(rnd, 16.8, 0.1)
+            H = {"name": h, "role": "surge", "out": out, "callout": _callout(rnd, "gassed", h),
+                 "bubbles": [{"at": 0.6, "text": LEVER_MOCK}, {"at": round(fin + 0.3, 1), "text": "HOW?!"}]}
+            S = {"name": sm, "role": "smart", "winner": True}
+            racers = [H, S]  # HARD in the upper lane, SMART in the lower lane (Leverage.tsx)
+            spec = {"finish": fin, "task": task, "load": load, "tool_at": tool, "overtake": over}
+            names = {"H": h, "S": sm, "W": sm, "LOAD": load, "tool": LEVER_TASKS[task]}
         else:  # escape-chase: the panicking runner is caught, the overdriven one burns out, the fake-out leader trips
             c = rnd.choice(TRAITS["loser"]); b = rnd.choice(TRAITS["burnout"]); sg = rnd.choice([n for n in TRAITS["surge"] if n != c])
             w = pick_winner()
@@ -416,16 +479,18 @@ def build_race(layout, rnd, recent_winners, used_casts, recent_variants=()):
             x["color"] = c
         headers = HEADERS[layout] + ([h.replace("{H}", HAZARDS[spec["hazard"]]) for h in HAZARD_HEADERS] if spec.get("hazard") else [])
         spec.update({"layout": layout, "racers": racers, "header": rnd.choice(headers),
-                     "end_prompt": rnd.choice(PROMPTS["barbell-elimination" if layout == "barbell-elimination" else "other"])})
+                     "end_prompt": rnd.choice(PROMPTS[layout if layout in PROMPTS else "other"])})
         if layout in UNDERDOG:
             spec["twist"] = "underdog"
         spec["prompt_at"] = round(spec["finish"] + AFTER[layout], 1)
         spec["seconds"] = round(spec["prompt_at"] + PROMPT_HOLD, 1)
         lead_role = {"barbell-elimination": None, "pullup-bar-endurance": "burnout", "rope-climb-race": "surge", "mountain-climb-race": "falsepeak",
-                     "escape-chase": "surge"}[layout]
+                     "escape-chase": "surge", LEVER: "surge"}[layout]
         leads = [i for i, x in enumerate(racers) if (x.get("mystery") if lead_role is None else x.get("role") == lead_role)]
         lead = min(leads, key=lambda i: racers[i].get("out", 99))  # rope: the first surger (ahead at frame 0)
-        plan_resets(spec, lead)
+        # smart-vs-hard: a push-in on SMART that lands as its tool is finished (the first twist)
+        fixed = [{"at": round(spec["tool_at"] - KEYS["reset_in"] / TICK, 2), "focus": 1}] if layout == LEVER else []
+        plan_resets(spec, lead, fixed)
         return spec, names, key, winner
     return None
 
@@ -453,6 +518,7 @@ def attention_moments(r):
     m += [e["at"] for e in r.get("events", [])]
     if r.get("false_peak") is not None:
         m.append(r["false_peak"])
+    m += [r[k] for k in ("tool_at", "overtake") if r.get(k) is not None]  # smart-vs-hard: the tool is built, SMART takes the lead
     fin = r["finish"]
     m += [fin - k("fin_pre"), fin, fin + k("fin_hold"), r["prompt_at"]]
     for s in r.get("resets", []):
@@ -477,11 +543,14 @@ def _reset_free(r, at, resets):
     return all(at >= s["at"] + RESET_LEN or at + RESET_LEN <= s["at"] for s in resets)
 
 
-def plan_resets(r, lead):
+def plan_resets(r, lead, fixed=()):
     """The opening tease on the fake-out lead, then a push-in wherever the 40 % / 80 % marks or a > 4 s stretch has no reset
     (deterministic: no random draws, so a slot's cast and titles stay what the seed gave them)."""
     z = TEASE_Z_MOVING if r.get("layout") in MOVING else TEASE_Z
     resets = [{"at": TEASE_AT, "focus": lead, "z": z}]
+    for fx in fixed:  # layout beats that need their own push-in (kept only where it is clear of the tease and every fail)
+        if _reset_free(r, fx["at"], resets):
+            resets.append({"z": z, **fx})
     def focus_after(at):  # the racer the next beat is about: the next to fail, else the winner
         nxt = sorted((x["out"], i) for i, x in enumerate(r["racers"]) if x.get("out") is not None and x["out"] > at)
         return nxt[0][1] if nxt else next(i for i, x in enumerate(r["racers"]) if x.get("winner"))
@@ -513,6 +582,7 @@ def plan_resets(r, lead):
 def seo(layout, names, rnd):
     fmt = {k: (title_case(v) if isinstance(v, str) else v) for k, v in names.items()}
     fmt["haz"] = str(names.get("HAZ", "wave")).lower()
+    fmt["tool"] = names.get("tool", "")  # smart-vs-hard: lower case inside the hook sentence
     titles = [t.format(**fmt) for t in TITLES[layout]]
     fitting = [t for t in titles if len(t) + len(" #shorts") < 65]
     title = rnd.choice(fitting[:2] or fitting or [titles[-1]])
@@ -530,7 +600,7 @@ def check(video, used, safety, mode="fresh"):
     if lay not in LAYOUTS:
         f["structure"].append(f"unknown layout {lay}")
         return f
-    need = {"barbell-elimination": (4, 4), "pullup-bar-endurance": (3, 3), "rope-climb-race": (4, 5), "mountain-climb-race": (3, 4), "escape-chase": (4, 4)}[lay]
+    need = {"barbell-elimination": (4, 4), "pullup-bar-endurance": (3, 3), "rope-climb-race": (4, 5), "mountain-climb-race": (3, 4), "escape-chase": (4, 4), LEVER: (2, 2)}[lay]
     racers = r.get("racers", [])
     if not need[0] <= len(racers) <= need[1]:
         f["structure"].append(f"{lay} needs {need[0]}–{need[1]} racers (got {len(racers)})")
@@ -550,11 +620,24 @@ def check(video, used, safety, mode="fresh"):
     # underdog twist: the winner starts last while the others flash "TOO SLOW" in the first seconds
     if lay in UNDERDOG and (r.get("twist") != "underdog" or not any(b["text"] == TAUNT and b["at"] <= 2.5 for x in racers if not x.get("winner") for b in x.get("bubbles", []))):
         f["structure"].append("no underdog twist (the winner starts last while the others flash TOO SLOW)")
+    if lay == LEVER:  # HARD leads, mocks the builder; the tool is done, SMART overtakes, HARD gives out, SMART finishes
+        hard = next((x for x in racers if x.get("role") == "surge"), None)
+        smart = next((x for x in racers if x.get("winner")), None)
+        if r.get("task") not in LEVER_TASKS or r.get("load") not in LEVER_LOADS:
+            f["structure"].append(f"smart-vs-hard needs a known task + load ({r.get('task')}, {r.get('load')})")
+        if not (hard and smart and hard is not smart):
+            f["structure"].append("smart-vs-hard needs one HARD (surge) and one SMART (winner)")
+        elif not (1.0 <= r.get("tool_at", 0) < r.get("overtake", 0) < hard.get("out", 0) < r["finish"]) or r["overtake"] - r["tool_at"] < 3.0:
+            f["structure"].append("smart-vs-hard beats: tool built → SMART overtakes (≥ 3 s later) → HARD gives out → finish")
+        elif not any(b["text"] == LEVER_MOCK and b["at"] <= LEVER_MOCK_BY for b in hard.get("bubbles", [])):
+            f["structure"].append(f"HARD must mock the builder (“{LEVER_MOCK}”) by {LEVER_MOCK_BY} s")
+        if r["end_prompt"] not in PROMPTS[LEVER]:
+            f["structure"].append(f"smart-vs-hard ends on one of {PROMPTS[LEVER]}")
     if video.get("voice") != "none":
         f["structure"].append("race videos have no voiceover (voice: none)")
     # plot-twist pacing (user, 2026-12-03): a twist (fail, time jump, false peak, finish, prompt) at least every 6 s
     twists = sorted([x["out"] for x in racers if "out" in x] + [e["at"] for e in r.get("events", [])] + [r["finish"], r["prompt_at"]]
-                    + ([r["false_peak"]] if r.get("false_peak") else []))
+                    + ([r["false_peak"]] if r.get("false_peak") else []) + [r[k] for k in ("tool_at", "overtake") if r.get(k) is not None])
     gap = max(b - a for a, b in zip([0.0] + twists, twists))
     if gap > TWIST_GAP + 1e-9:
         f["structure"].append(f"{gap:.1f} s without a twist (max {TWIST_GAP:.0f} s)")

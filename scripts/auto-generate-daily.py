@@ -853,12 +853,14 @@ def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pac
     races = [h for h in hist_used if h.get("format") == "race"]
     tracks = race_studio.cached_tracks() if tracks is None else tracks
     sfx_pack = race_studio.cached_sfx() if sfx_pack is None else sfx_pack
-    track = race_studio.pick_track(races, tracks)
+    styles = race_studio.track_styles()
+    phonk = [t for t in tracks if styles.get(t) == race_studio.LEVER_STYLE]
     prev = races[-1]["layout"] if races else None
     order = layout_order or race_studio.layout_order(races)
     palette = lru(PALETTES, hist_used, "spotlight_palette", exclude=[h.get("spotlight_palette") for h in hist_used[-PALETTE_WINDOW:]])[0]
     for mode, layout, seed in _race_attempts(slot, order, extra):
         rnd = random.Random(seed)
+        track = race_studio.pick_track(races, tracks, phonk if layout == race_studio.LEVER else ())  # smart-vs-hard: slowed phonk
         recent = [] if mode == "reuse" else [h.get("winner") for h in races[-race_studio.WINNER_WINDOW:]]
         got = race_studio.build_race(layout, rnd, recent, race_studio.variety_casts(races, mode), race_studio.recent_variants(races, layout))
         if not got:
