@@ -108,3 +108,51 @@ export const lanes = (n: number, gap: number) => Array.from({ length: n }, (_, k
 // does box a come closer than PAD to box b?
 export const tooClose = (a: Box, b: Box, pad = PAD) =>
   a.x < b.x + b.w + pad && b.x < a.x + a.w + pad && a.y < b.y + b.h + pad && b.y < a.y + a.h + pad;
+
+// ── Creative Director layout (user, 2026-12-04) ──────────────────────────────────────────────────────────────────────
+// Stationary challenges (pull-up, barbell): no floor labels — one scoreboard card in Zone A. The bet is its bold title
+// (44 → 30 px, one line); under it, at y 262–358 (the "y 240–360" scoreboard band), a row of cells: the live hub (KG / DAY)
+// then one cell per racer in lane order, left to right — the name (22 → 16 px) over its live counter (34 px).
+export const BOARD = { top: 200, bottom: 366, titleTop: 206, rowTop: 262, rowBottom: 358, hubW: 120, gap: 12, inset: 8,
+  name: 22, nameMin: 16, value: 34, track: 0.06 } as const;
+export const boardNameSize = (name: string, cellW: number, m: Measure) => {
+  let s: number = BOARD.name;
+  while (s > BOARD.nameMin && m(name, s, s * BOARD.track) > cellW - 16) s--;
+  return { size: s, fits: m(name, s, s * BOARD.track) <= cellW - 16 };
+};
+export const boardLayout = (bet: string, names: string[], m: Measure) => {
+  const title = fitCard(bet, 44, 30, 1, m, COL.width - 40);
+  const n = names.length, h = BOARD.rowBottom - BOARD.rowTop;
+  const cellW = (COL.width - 2 * BOARD.inset - BOARD.hubW - n * BOARD.gap) / n;
+  const hub: Box = { x: COL.left + BOARD.inset, y: BOARD.rowTop, w: BOARD.hubW, h };
+  const cells = names.map((name, k) => ({ x: hub.x + hub.w + BOARD.gap + k * (cellW + BOARD.gap), y: BOARD.rowTop, w: cellW, h, ...boardNameSize(name, cellW, m) }));
+  return { title, titleBox: centred(title.lines, title.size, BOARD.titleTop, m), hub, cells, box: { x: COL.left, y: BOARD.top, w: COL.width, h: BOARD.bottom - BOARD.top } as Box };
+};
+
+// Moving races (rope, mountain, escape): each racer's colour-coded name pill rides directly above their head (scene
+// coordinates), "NAME 62%" — the live counter inside the pill. Pills never touch (≥ PAD): where two would, the one with the
+// lower priority stacks above the other (a thin pointer still runs down to its head); the renderer averages the stacking over
+// neighbouring ticks so a pill glides, never jumps.
+export const PILL = { size: 22, value: 22, track: 0.08, padX: 14, line: 1.5, gap: 10, above: 18 } as const;
+export const pillWidth = (name: string, value: string, m: Measure) =>
+  m(name, PILL.size, PILL.size * PILL.track) + (value ? WORD_GAP * PILL.size + m(value, PILL.value) : 0) + 2 * PILL.padX;
+export const PILL_H = PILL.size * PILL.line;
+export type PillIn = { x: number; headTop: number; w: number; prio: number };
+// lift (px, ≥ 0) per pill so no two pills come closer than PAD; the highest priority keeps its natural spot
+export const stackPills = (pills: PillIn[]) => {
+  const lift = pills.map(() => 0), placed: Box[] = [];
+  const order = pills.map((p, i) => i).sort((a, b) => pills[b].prio - pills[a].prio || a - b);
+  for (const i of order) {
+    const p = pills[i];
+    let y = p.headTop - PILL.above - PILL_H;
+    for (let guard = 0; guard < 8; guard++) {
+      const box = { x: p.x - p.w / 2, y, w: p.w, h: PILL_H };
+      const hit = placed.filter((b) => tooClose(b, box));
+      if (!hit.length) break;
+      y = Math.min(...hit.map((b) => b.y)) - PAD - PILL_H;
+    }
+    lift[i] = p.headTop - PILL.above - PILL_H - y;
+    placed.push({ x: p.x - p.w / 2, y, w: p.w, h: PILL_H });
+  }
+  return lift;
+};

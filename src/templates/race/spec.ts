@@ -2,24 +2,27 @@
 // stickmen, live counters, dynamic close-up camera on every fail, a debate prompt on the final frame — no brand end card.
 import type { VideoSpec } from "../../types";
 
-export const RACE_LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race"] as const;
+export const RACE_LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase"] as const;
+// moving races: the camera follows the race, labels ride above the heads; stationary challenges: the Zone A scoreboard
 export type RaceLayout = (typeof RACE_LAYOUTS)[number];
+export const MOVING: readonly RaceLayout[] = ["rope-climb-race", "mountain-climb-race", "escape-chase"];
+export const isMoving = (r: { layout: RaceLayout }) => MOVING.includes(r.layout);
 
 export type RaceRacer = {
-  name: string; // "FEAR" — colour-coded tag under / above the racer
+  name: string; // "FEAR" — colour-coded label: above the head (moving races) or in the Zone A scoreboard (stationary)
   color: string; // "r, g, b"
   out?: number; // seconds: the fail beat (cracks, drops, falls, burns out) — absent for finishers
   callout?: string; // 2–3 words shown on the close-up of the fail ("FEAR FOLDS")
   winner?: boolean;
   mystery?: boolean; // dark silhouette with a ??? tag (barbell)
-  role?: "steady" | "surge" | "burnout" | "quitter" | "rookie" | "comeback" | "falsepeak" | "storm";
+  role?: "steady" | "surge" | "burnout" | "quitter" | "rookie" | "comeback" | "falsepeak" | "storm" | "caught";
   bubbles?: { at: number; text: string }[]; // tiny 2–3 word speech bubbles
 };
 export type RaceEvent = { at: number; card: string; weather?: Weather; day?: number }; // time-jump title card
 export type Weather = "clear" | "rain" | "snow" | "storm" | "dawn";
 export type RaceSpec = {
   layout: RaceLayout;
-  seconds: number; // 25–35 s
+  seconds: number; // 18–26 s (Creative Director, user 2026-12-04)
   header: string; // the bet, on screen from frame 0
   racers: RaceRacer[];
   counter?: { from: number; to: number; unit: string }; // barbell KG
@@ -30,6 +33,7 @@ export type RaceSpec = {
   false_peak?: number; // mountain: seconds when the leader hits the false peak
   weather?: Weather; // base weather
   resets?: RaceReset[]; // attention resets between the beats (the generator keeps a reset at least every 4 s)
+  twist?: "underdog"; // the winner starts last while the others flash "TOO SLOW", then overtakes
 };
 // an attention reset: the camera pushes in on one racer (at = seconds, focus = racer index), holds, and pulls back out wide
 export type RaceReset = { at: number; focus: number; z?: number };
@@ -66,30 +70,47 @@ export type Focus = { x: number; y: number };
 export type Cam = { x: number; y: number; z: number };
 type Key = { f: number; target: "wide" | number; z: number };
 export const CLOSE = 1.85, WIN_CLOSE = 1.55, TEASE_Z = 1.35, STAGE_MID = 850;
+// Creative Director (user, 2026-12-04): on moving races the wide shot FOLLOWS the race (the layout's `wide` target tracks the
+// pack, at a slight zoom), each fail gets a 1.30–1.35× push-in (+ a 3–5 px impact shake), then the camera pulls back to
+// follow the winner; stationary challenges keep the deep ×1.85 close-up.
+export type CamStyle = { close: number; win: number; wideZ: number };
+export const CAM_STYLE: Record<RaceLayout, CamStyle> = {
+  "barbell-elimination": { close: CLOSE, win: WIN_CLOSE, wideZ: 1 },
+  "pullup-bar-endurance": { close: CLOSE, win: WIN_CLOSE, wideZ: 1 },
+  "rope-climb-race": { close: 1.32, win: 1.2, wideZ: 1.1 },
+  "mountain-climb-race": { close: 1.32, win: 1.2, wideZ: 1.1 },
+  "escape-chase": { close: 1.32, win: 1.2, wideZ: 1 },
+};
+export const camStyle = (r: RaceSpec): CamStyle => CAM_STYLE[r.layout] ?? CAM_STYLE["barbell-elimination"];
 // key offsets in ticks — scripts/race_studio.py (attention_moments) mirrors these numbers
 export const KEY = { pre: 34, close: 8, hold: 24, pan: 44, wide: 66, finPre: 26, finClose: 4, finHold: 34, resetIn: 18, resetHold: 24, resetOut: 18 } as const;
 export const cameraKeys = (r: RaceSpec): Key[] => {
-  const keys: Key[] = [{ f: 0, target: "wide", z: 1 }];
+  const st = camStyle(r), W = st.wideZ;
+  const keys: Key[] = [{ f: 0, target: "wide", z: W }];
   const os = outs(r);
   os.forEach((o, k) => {
     const t = fr(o.at);
     const alive = r.racers.map((_, i) => i).filter((i) => i !== o.i && !os.slice(0, k + 1).some((p) => p.i === i));
     const next = os[k + 1] ? os[k + 1].i : alive.includes(winnerIndex(r)) ? winnerIndex(r) : alive[0];
-    keys.push({ f: t - KEY.pre, target: "wide", z: 1 }, { f: t - KEY.close, target: o.i, z: CLOSE }, { f: t + KEY.hold, target: o.i, z: CLOSE });
-    if (next !== undefined) keys.push({ f: t + KEY.pan, target: next, z: CLOSE * 0.92 });
-    keys.push({ f: t + KEY.wide, target: "wide", z: 1 });
+    keys.push({ f: t - KEY.pre, target: "wide", z: W }, { f: t - KEY.close, target: o.i, z: st.close }, { f: t + KEY.hold, target: o.i, z: st.close });
+    if (next !== undefined) keys.push({ f: t + KEY.pan, target: next, z: Math.max(W, st.close * 0.92) });
+    keys.push({ f: t + KEY.wide, target: "wide", z: W });
   });
   for (const s of r.resets ?? []) {
     const t = fr(s.at), z = s.z ?? TEASE_Z, held = t + KEY.resetIn + KEY.resetHold;
-    keys.push({ f: t, target: "wide", z: 1 }, { f: t + KEY.resetIn, target: s.focus, z }, { f: held, target: s.focus, z }, { f: held + KEY.resetOut, target: "wide", z: 1 });
+    keys.push({ f: t, target: "wide", z: W }, { f: t + KEY.resetIn, target: s.focus, z }, { f: held, target: s.focus, z }, { f: held + KEY.resetOut, target: "wide", z: W });
   }
   const fin = fr(r.finish), w = winnerIndex(r);
-  keys.push({ f: fin - KEY.finPre, target: "wide", z: 1 }, { f: fin + KEY.finClose, target: w, z: WIN_CLOSE }, { f: fin + KEY.finHold, target: w, z: WIN_CLOSE }, { f: fr(r.prompt_at), target: "wide", z: 1 });
+  keys.push({ f: fin - KEY.finPre, target: "wide", z: W }, { f: fin + KEY.finClose, target: w, z: st.win }, { f: fin + KEY.finHold, target: w, z: st.win }, { f: fr(r.prompt_at), target: "wide", z: W });
   // keep keys strictly increasing (the generator spaces beats and resets apart; this only guards odd specs)
   return keys.sort((a, b) => a.f - b.f).filter((k, i, a) => i === 0 || k.f > a[i - 1].f);
 };
 
-export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => Focus, wide: (f: number) => Focus): Cam => {
+// The scene world (default: the 1080 × 1920 stage; the escape chase is wider). The view only has to cover the safe window
+// (screen y 190–1560, everything else is clipped), so the camera may pan anywhere that keeps that window inside the world.
+export type World = { w: number; h: number };
+export const STAGE: World = { w: 1080, h: 1920 };
+export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => Focus, wide: (f: number) => Focus, world: World = STAGE): Cam => {
   const keys = cameraKeys(r);
   const at = (k: Key) => (k.target === "wide" ? { ...wide(f), z: k.z } : { ...pos(k.target, f), z: k.z });
   let a = keys[0], b = keys[0];
@@ -98,9 +119,15 @@ export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => 
   const A = at(a), B = at(b);
   const breathe = a.target === "wide" && b.target === "wide" ? 1 + 0.018 * Math.sin(f / 70) : 1;
   const z = lerp(A.z, B.z, u) * breathe;
-  // keep the view inside the 1080 × 1920 stage (z = 1 → x 540, y 850: the scene maps 1:1 onto the screen)
-  const x = clamp(lerp(A.x, B.x, u), 540 / z, 1080 - 540 / z), y = clamp(lerp(A.y, B.y, u), STAGE_MID / z, 1920 - (1920 - STAGE_MID) / z);
+  const x = clamp(lerp(A.x, B.x, u), 540 / z, world.w - 540 / z);
+  const y = clamp(lerp(A.y, B.y, u), (STAGE_MID - 190) / z, world.h - (1560 - STAGE_MID) / z);
   return { x, y, z };
+};
+// a follow target eased over neighbouring ticks (± half, every `step`), so the tracking camera glides when a racer drops out
+export const glide = (fn: (t: number) => Focus, f: number, half = 24, step = 6): Focus => {
+  let x = 0, y = 0, n = 0;
+  for (let d = -half; d <= half; d += step) { const p = fn(Math.max(0, f + d)); const wgt = half + step - Math.abs(d); x += p.x * wgt; y += p.y * wgt; n += wgt; }
+  return { x: x / n, y: y / n };
 };
 // is the camera on a close-up of racer i right now (the fail beat)?
 export const closeOn = (r: RaceSpec, f: number): number | null => {
@@ -154,5 +181,20 @@ export const strainOf = (r: RaceSpec, i: number, f: number) => {
   if (x.out === undefined) return 0;
   const out = fr(x.out);
   return f >= out ? 0 : clamp((f - (out - STRAIN)) / 60);
+};
+// Signature props (user, 2026-12-04): a gold crown on EGO / PRIDE, a headband on DISCIPLINE / GRIT / CONSISTENCY, and a red
+// glowing aura with sparks + trembling limbs on OBSESSION / ANGER / OVERDRIVE before they burn out.
+export type Prop = "crown" | "headband" | "aura";
+export const PROPS: Record<string, Prop> = { EGO: "crown", PRIDE: "crown", DISCIPLINE: "headband", GRIT: "headband", CONSISTENCY: "headband",
+  OBSESSION: "aura", ANGER: "aura", OVERDRIVE: "aura" };
+export const propOf = (name: string): Prop | undefined => PROPS[name];
+export const RAGE = 120; // ticks: the aura builds over the 4 s before the fail
+// aura 0..1 of racer i at tick f: a faint signature glow from frame 0 (0.3), building to 1 just before the fail, gone after it
+export const rageOf = (r: RaceSpec, i: number, f: number) => {
+  const x = r.racers[i];
+  if (propOf(x.name) !== "aura") return 0;
+  if (x.out === undefined) return 0.3;
+  const out = fr(x.out);
+  return f >= out ? 0 : 0.3 + 0.7 * smooth((f - (out - RAGE)) / RAGE);
 };
 export const impactsOf = (r: RaceSpec) => [...r.racers.filter((x) => x.out !== undefined).map((x) => fr(x.out!)), ...(r.events ?? []).map((e) => fr(e.at))];

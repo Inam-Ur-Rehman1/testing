@@ -5,8 +5,8 @@ import { rand } from "../../components/Draw";
 import { joints, type Pose } from "../viral/rig";
 import { textWidth } from "../viral/textfit";
 import { SAFE } from "../viral/layout";
-import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, rgba, shade, smooth, type Accent, type Cam, type Weather } from "./spec";
-import { COL, JUMP_BAND, LINE, OFF_WHITE, OFF_WHITE_RGB, PAD, WORD_GAP, ZONE, calloutLayout, headerLayout, jumpLayout, mute, promptLayout, tooClose, type Box, type TagSpot } from "./zones";
+import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, rgba, shade, smooth, type Accent, type Cam, type Prop, type Weather } from "./spec";
+import { BOARD, COL, JUMP_BAND, LINE, OFF_WHITE, OFF_WHITE_RGB, PAD, PILL, PILL_H, WORD_GAP, ZONE, boardLayout, calloutLayout, headerLayout, jumpLayout, mute, pillWidth, promptLayout, stackPills, tooClose, type Box, type PillIn, type TagSpot } from "./zones";
 
 const P = (x: number) => Math.round(x * 10) / 10;
 export const measure = (t: string, s: number, tr?: number) => textWidth(t, s, tr);
@@ -50,9 +50,11 @@ export const zoneFade = (c: CamState, b: Box) => {
 // 2026-12-03): the focal racer of the beat (`focus`) keeps its full colour and wears a neon rim in the beat's accent
 // (gold / cyan / crimson); everyone else is drawn in a muted version of their colour. `mystery` = dark silhouette with a
 // glowing rim (the ??? racer). `strain` 0..1 (the last seconds before a fail): trembling limbs, crimson arms, sweat drops.
-export const Racer: React.FC<{ pose: Pose; color: string; focus?: Accent | null; glow?: number; dim?: number; mystery?: boolean; groundY?: number; hand?: (h: number[]) => React.ReactNode; strain?: number }> = ({ pose, color, focus = null, glow = 1, dim = 1, mystery = false, groundY, hand, strain = 0 }) => {
+// Signature props (user, 2026-12-04): `prop` crown / headband / aura; `rage` 0..1 = the aura's strength (red glow, sparks,
+// trembling limbs); `lost` = ticks since the fail (the crown tumbles off the head).
+export const Racer: React.FC<{ pose: Pose; color: string; focus?: Accent | null; glow?: number; dim?: number; mystery?: boolean; groundY?: number; hand?: (h: number[]) => React.ReactNode; strain?: number; prop?: Prop; rage?: number; lost?: number }> = ({ pose, color, focus = null, glow = 1, dim = 1, mystery = false, groundY, hand, strain = 0, prop, rage = 0, lost = -1 }) => {
   const f = useTick();
-  const tr = 5 * strain, jit = (a: number, b: number) => (tr > 0.05 ? Math.sin(f * a + b) * tr : 0);
+  const tr = 5 * Math.max(strain, prop === "aura" ? rage * rage * 0.8 : 0), jit = (a: number, b: number) => (tr > 0.05 ? Math.sin(f * a + b) * tr : 0);
   const shake = (v: [number, number] | undefined, k: number): [number, number] | undefined => (v ? [v[0] + jit(2.9, k), v[1] + jit(3.7, k + 1)] : v);
   const j = joints(tr > 0.05 ? { ...pose, armF: shake(pose.armF, 1), armB: shake(pose.armB, 2), legF: shake(pose.legF, 3), legB: shake(pose.legB, 4) } : pose);
   const w = 15 * j.s, wt = 19 * j.s;
@@ -76,9 +78,12 @@ export const Racer: React.FC<{ pose: Pose; color: string; focus?: Accent | null;
     );
   };
   // soft outer rim glow on everyone; the focal racer's rim is the neon accent of the beat
-  const filter = glow <= 0.02 ? undefined : focus
+  const auraK = prop === "aura" ? rage : 0;
+  const base = glow <= 0.02 ? "" : focus
     ? `drop-shadow(0 0 ${P(5 * j.s)}px ${rgba(rimC, 0.95)}) drop-shadow(0 0 ${P(18 * j.s * glow)}px ${rgba(rimC, 0.85)})`
     : `drop-shadow(0 0 ${P(9 * j.s * glow)}px ${rgba(c, 0.5)})`;
+  // the aura: a red heat halo that pulses harder as the burnout nears
+  const filter = (auraK > 0.02 ? `drop-shadow(0 0 ${P((10 + 22 * auraK) * j.s)}px ${rgba(AURA, P(0.35 + 0.5 * auraK * (0.8 + 0.2 * Math.sin(f / 2.4))))}) ` : "") + base || undefined;
   return (
     <g opacity={dim} style={{ filter }}>
       {groundY !== undefined && <ellipse cx={P(j.hip[0])} cy={groundY + 3} rx={62 * j.s} ry={10 * j.s} fill="#000" opacity={0.55} />}
@@ -97,6 +102,62 @@ export const Racer: React.FC<{ pose: Pose; color: string; focus?: Accent | null;
         return <path key={k} d={`M ${P(x)} ${P(y - 7 * j.s)} q ${P(5 * j.s)} ${P(7 * j.s)} 0 ${P(10 * j.s)} q ${P(-5 * j.s)} ${P(-3 * j.s)} 0 ${P(-10 * j.s)} Z`} fill="#9fd8ff" opacity={(1 - t) * Math.min(1, strain * 1.4)} />;
       })}
       {hand ? hand(j.aF.h) : null}
+      {auraK > 0.02 && <Sparks j={j} k={auraK} f={f} />}
+      {prop === "crown" && !mystery && <Crown j={j} lost={lost} />}
+      {prop === "headband" && !mystery && <Headband j={j} f={f} />}
+    </g>
+  );
+};
+
+// ── signature props (drawn in the racer's own frame: they follow the head's tilt) ─────────────────────────────────────
+export const AURA = "255, 72, 36";
+const headFrame = (j: ReturnType<typeof joints>) => {
+  const ux = j.head[0] - j.sh[0], uy = j.head[1] - j.sh[1], L = Math.hypot(ux, uy) || 1;
+  return { ux: ux / L, uy: uy / L, deg: (Math.atan2(ux / L, -uy / L) * 180) / Math.PI, R: 22 * j.s };
+};
+// gold crown on EGO / PRIDE; it tumbles off the head when they fail
+export const Crown: React.FC<{ j: ReturnType<typeof joints>; lost?: number }> = ({ j, lost = -1 }) => {
+  const { ux, uy, deg, R } = headFrame(j);
+  let cx = j.head[0] + ux * R * 0.78, cy = j.head[1] + uy * R * 0.78, rot = deg, op = 1;
+  if (lost >= 0) {
+    const t = lost / TICK; // seconds since the fail: knocked up and away, spinning, then gone
+    cx += 120 * t * j.f; cy += -180 * t + 620 * t * t; rot += 260 * t * j.f; op = clamp(1 - (t - 0.55) / 0.35);
+    if (op <= 0.01) return null;
+  }
+  const w = R * 1.5, h = R * 1.05, g = ACCENTS.gold;
+  return (
+    <g transform={`translate(${P(cx)} ${P(cy)}) rotate(${P(rot)})`} opacity={op} style={{ filter: `drop-shadow(0 0 ${P(8 * j.s)}px ${rgba(g, 0.85)})` }}>
+      <path d={`M ${P(-w / 2)} 0 L ${P(-w / 2)} ${P(-h * 0.62)} L ${P(-w / 4)} ${P(-h * 0.25)} L 0 ${P(-h)} L ${P(w / 4)} ${P(-h * 0.25)} L ${P(w / 2)} ${P(-h * 0.62)} L ${P(w / 2)} 0 Z`}
+        fill={`rgb(${g})`} stroke="#7a5a00" strokeWidth={P(2.5 * j.s)} strokeLinejoin="round" />
+      <rect x={P(-w / 2)} y={P(-h * 0.2)} width={P(w)} height={P(h * 0.2)} fill="#e0b000" />
+      {[-w / 2, 0, w / 2].map((x, k) => <circle key={k} cx={P(x)} cy={P(k === 1 ? -h : -h * 0.62)} r={P(3.2 * j.s)} fill="#fff6c8" />)}
+      <circle cx={0} cy={P(-h * 0.1)} r={P(3 * j.s)} fill="#EF4444" />
+    </g>
+  );
+};
+// headband on DISCIPLINE / GRIT / CONSISTENCY: an off-white band across the forehead, two tails streaming behind
+export const Headband: React.FC<{ j: ReturnType<typeof joints>; f: number }> = ({ j, f }) => {
+  const { deg, R } = headFrame(j), back = -j.f, wave = Math.sin(f / 3.2) * 5 * j.s;
+  return (
+    <g transform={`translate(${P(j.head[0])} ${P(j.head[1])}) rotate(${P(deg)})`}>
+      <path d={`M ${P(back * R * 0.86)} ${P(-R * 0.3)} q ${P(back * 16 * j.s)} ${P(4 * j.s + wave)} ${P(back * 34 * j.s)} ${P(2 * j.s + wave)} M ${P(back * R * 0.86)} ${P(-R * 0.18)} q ${P(back * 14 * j.s)} ${P(10 * j.s - wave)} ${P(back * 28 * j.s)} ${P(16 * j.s - wave)}`}
+        fill="none" stroke={OFF_WHITE} strokeWidth={P(5 * j.s)} strokeLinecap="round" />
+      <rect x={P(-R * 1.04)} y={P(-R * 0.46)} width={P(R * 2.08)} height={P(R * 0.4)} rx={P(R * 0.12)} fill={OFF_WHITE} stroke="#20232b" strokeWidth={P(1.5 * j.s)} />
+      <rect x={P(-R * 1.04)} y={P(-R * 0.3)} width={P(R * 2.08)} height={P(R * 0.08)} fill="#EF4444" opacity={0.85} />
+    </g>
+  );
+};
+// red sparks crackling off an overdriven body
+const Sparks: React.FC<{ j: ReturnType<typeof joints>; k: number; f: number }> = ({ j, k, f }) => {
+  const pts = [j.head, j.sh, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.hip, j.lF.k];
+  return (
+    <g style={{ mixBlendMode: "screen" }}>
+      {Array.from({ length: Math.round(6 + 10 * k) }).map((_, i) => {
+        const LIFE = 9, age = (f + i * 3.7) % LIFE, ph = age / LIFE, R = rand(i * 19 + Math.floor((f + i * 3.7) / LIFE) * 7 + 3);
+        const o = pts[Math.floor(R() * pts.length)], a = R() * Math.PI * 2, d0 = (18 + 10 * R()) * j.s, d1 = d0 + (14 + 26 * ph) * j.s;
+        return <line key={i} x1={P(o[0] + Math.cos(a) * d0)} y1={P(o[1] + Math.sin(a) * d0)} x2={P(o[0] + Math.cos(a) * d1)} y2={P(o[1] + Math.sin(a) * d1)}
+          stroke={i % 3 ? `rgb(${AURA})` : "#FFD27A"} strokeWidth={P(3 * j.s)} strokeLinecap="round" opacity={k * (1 - ph)} />;
+      })}
     </g>
   );
 };
@@ -377,7 +438,7 @@ export const JumpCard: React.FC<{ text: string; at: number; hold?: number }> = (
 export const EndPrompt: React.FC<{ text: string; at: number }> = ({ text, at }) => {
   const f = useTick();
   if (f < at) return null;
-  const s = pop(f - at, { damping: 12, stiffness: 170 });
+  const s = pop(f - at, { damping: 13, stiffness: 340, mass: 0.6 }); // on screen ≤ 1 s: it has to land at once
   // one clean line: the largest size (78 → 56 px) at which the whole prompt fits the 800 px column
   const c = promptLayout(text, measure);
   return (
@@ -387,9 +448,99 @@ export const EndPrompt: React.FC<{ text: string; at: number }> = ({ text, at }) 
   );
 };
 
-// subtle camera shake (≤ 5 px, decaying over 12 ticks) on every impact: fails, drops, time-jump bass drops
+// impact shake (user, 2026-12-04: 3–5 px) on every impact — fails, drops, engulfs, time-jump bass drops: a 4 px (x) / 3 px (y)
+// jolt (≈ 5 px at its peak), decaying over 12 ticks
+export const SHAKE = { x: 4, y: 3, decay: 12 } as const;
 export const shakeAt = (impacts: number[], f: number) => {
   let k = 0;
-  for (const t0 of impacts) { const t = f - t0; if (t >= 0 && t < 12) k = Math.max(k, Math.pow(1 - t / 12, 1.6)); }
-  return { x: Math.sin(f * 2.7) * 5 * k, y: Math.cos(f * 3.1) * 3.5 * k };
+  for (const t0 of impacts) { const t = f - t0; if (t >= 0 && t < SHAKE.decay) k = Math.max(k, Math.pow(1 - t / SHAKE.decay, 1.6)); }
+  return { x: Math.sin(f * 2.7 + 1.1) * SHAKE.x * k, y: Math.cos(f * 3.1) * SHAKE.y * k };
+};
+
+// ── Creative Director labels (user, 2026-12-04) ──────────────────────────────────────────────────────────────────────
+// Moving races: the colour-coded name pill rides directly above the racer's head ("EGO 62%"), its live counter inside;
+// `lift` (from zones.stackPills, eased over neighbouring ticks) stacks it above a neighbour's pill instead of touching it,
+// and a pointer runs down to the head. On screen it is nudged into the x 120–920 column and fades out beyond Zone B.
+// A racer who is out keeps a struck-through pill for 1 s, which then clears away (`pillGone`) and returns, dimmed, for the
+// final question.
+export const HeadPill: React.FC<{ x: number; headTop: number; feetY: number; lift?: number; name: string; value?: string; color: string;
+  focus?: Accent | null; out?: boolean; popAge?: number; gone?: number }> = ({ x, headTop, feetY, lift = 0, name, value = "", color, focus = null, out = false, popAge, gone = 0 }) => {
+  const cam = useCam();
+  const w = pillWidth(name, value, measure), h = PILL_H;
+  const y = headTop - PILL.above - h - lift, below = false;
+  void feetY;
+  const p0 = toScreen(cam, x - w / 2, y), p1 = toScreen(cam, x + w / 2, y + h);
+  const dx = (Math.max(0, COL.left + 4 - p0.x) - Math.max(0, p1.x - (COL.right - 4))) / cam.z;
+  const k = zoneFade(cam, { x: x - w / 2 + dx, y, w, h }) * (1 - gone);
+  if (k <= 0.01) return null;
+  const cx = x + dx, sc = out ? 1 : popScale(popAge, 0.22);
+  const ring = focus ? ACCENTS[focus] : out ? OFF_WHITE_RGB : mute(color);
+  const nameW = measure(name, PILL.size, PILL.size * PILL.track), left = cx - w / 2 + PILL.padX;
+  const tipY = below ? feetY + 6 : headTop - 6, edgeY = below ? y : y + h;
+  return (
+    <g opacity={k * (out ? 0.7 : 1)} transform={sc !== 1 ? `translate(${cx} ${y + h / 2}) scale(${sc}) translate(${-cx} ${-(y + h / 2)})` : undefined}
+      style={focus ? { filter: `drop-shadow(0 0 10px ${rgba(ACCENTS[focus], 0.75)})` } : undefined}>
+      <path d={`M ${P(cx - 9)} ${P(edgeY)} L ${P(x)} ${P(tipY)} L ${P(cx + 9)} ${P(edgeY)} Z`} fill={`rgb(${ring})`} opacity={0.9} />
+      <rect x={P(cx - w / 2)} y={P(y)} width={P(w)} height={P(h)} rx={h / 2} fill="rgba(8,10,16,0.88)" />
+      <rect x={P(cx - w / 2)} y={P(y)} width={P(w)} height={P(h)} rx={h / 2} fill={focus ? rgba(ACCENTS[focus], 0.26) : out ? "rgba(255,255,255,0.05)" : rgba(color, 0.28)}
+        stroke={rgba(ring, out ? 0.45 : 1)} strokeWidth={focus ? 3 : 2.5} />
+      <text x={P(left)} y={P(y + h / 2 + PILL.size * 0.36)} fontFamily={sans} fontWeight={800} fontSize={PILL.size} letterSpacing={PILL.size * PILL.track} fill={OFF_WHITE}
+        textDecoration={out ? "line-through" : undefined}>{name}</text>
+      {value && <text x={P(left + nameW + WORD_GAP * PILL.size)} y={P(y + h / 2 + PILL.value * 0.36)} fontFamily={sans} fontWeight={800} fontSize={PILL.value}
+        fill={OFF_WHITE}>{value}</text>}
+    </g>
+  );
+};
+
+// Stationary challenges: the Zone A scoreboard — the bold bet as its title over the live hub (KG / DAY) and one cell per racer
+// in lane order: name over its live counter. The focal racer's cell wears the beat's accent; a racer who is out is struck
+// through with its counter frozen in crimson.
+export type BoardCell = { name: string; value: string; color: string; focus?: Accent | null; out?: boolean; popAge?: number; win?: boolean };
+export const Scoreboard: React.FC<{ bet: string; hub: { label: string; value: string; popAge?: number }; cells: BoardCell[]; hide?: number }> = ({ bet, hub, cells, hide = 0 }) => {
+  const L = boardLayout(bet, cells.map((c) => c.name), measure);
+  if (hide >= 0.99) return null;
+  const abs = (b: Box): React.CSSProperties => ({ position: "absolute", left: b.x, top: b.y, width: b.w, height: b.h, boxSizing: "border-box" });
+  const value = (v: string, color: string, popAge?: number): React.CSSProperties => ({ position: "absolute", left: 0, right: 0, top: 46, textAlign: "center", fontFamily: sans,
+    fontWeight: 800, fontSize: BOARD.value, lineHeight: 1, color, textShadow: SHADOW, transform: `scale(${popScale(popAge, 0.3)})`, transformOrigin: "50% 60%" });
+  return (
+    <div style={{ position: "absolute", inset: 0, opacity: 1 - hide }}>
+      <div style={{ ...abs(L.box), borderRadius: 28, background: "rgba(8,10,16,0.62)", border: `2px solid ${rgba(OFF_WHITE_RGB, 0.22)}` }} />
+      <div style={{ ...textBlock(L.titleBox.y, L.title.size), color: "#FFFFFF", textShadow: SHADOW, ...STROKE }}>
+        {L.title.lines.map((l, i) => <Words key={i} line={l} />)}
+      </div>
+      <div style={{ ...abs(L.hub), borderRadius: 18, background: "rgba(255,255,255,0.08)", border: `2px solid ${rgba(OFF_WHITE_RGB, 0.5)}` }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 12, textAlign: "center", fontFamily: sans, fontWeight: 800, fontSize: 20, letterSpacing: "0.12em", color: OFF_WHITE }}>{hub.label}</div>
+        <div style={value(hub.value, "#FFFFFF", hub.popAge)}>{hub.value}</div>
+      </div>
+      {cells.map((c, i) => {
+        const b = L.cells[i], ring = c.focus ? ACCENTS[c.focus] : c.out ? OFF_WHITE_RGB : c.color;
+        return (
+          <div key={i} style={{ ...abs(b), borderRadius: 18, overflow: "hidden", opacity: c.out && !c.focus ? 0.62 : 1,
+            background: c.focus ? rgba(ACCENTS[c.focus], 0.2) : rgba(mute(c.color), 0.16), border: `${c.focus ? 3 : 2}px solid ${rgba(ring, c.out ? 0.4 : 0.95)}`,
+            boxShadow: c.focus ? `0 0 18px ${rgba(ACCENTS[c.focus], 0.7)}` : undefined }}>
+            <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 6, background: `rgb(${c.out ? mute(c.color, 0.7) : c.color})` }} />
+            <div style={{ position: "absolute", left: 0, right: 0, top: 14, textAlign: "center", fontFamily: sans, fontWeight: 800, fontSize: b.size, letterSpacing: `${BOARD.track}em`,
+              color: OFF_WHITE, whiteSpace: "nowrap", textDecoration: c.out ? "line-through" : undefined }}>{c.name}</div>
+            <div style={value(c.value, c.out ? `rgb(${ACCENTS.crimson})` : c.win ? `rgb(${ACCENTS.gold})` : "#FFFFFF", c.out ? undefined : c.popAge)}>{c.value}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+// a fallen racer's pill: struck through for 1 s, then cleared away; back (dimmed) 0.3 s after the finish for the final question
+export const pillGone = (out: number | undefined, finish: number, t: number) =>
+  out === undefined || t < out ? 0 : clamp((t - out - 1.0) / 0.4) * (1 - clamp((t - finish - 0.3) / 0.4));
+// pill stacking eased over ± 9 ticks (sampled every 3), so a pill that has to make room glides up and back down
+export const pillLifts = (pills: (t: number) => PillIn[], f: number, half = 9, step = 3) => {
+  let acc: number[] | null = null, n = 0;
+  for (let d = -half; d <= half; d += step) {
+    const l = stackPills(pills(Math.max(0, f + d))), wgt = half + step - Math.abs(d);
+    acc = acc ? acc.map((a, i) => a + l[i] * wgt) : l.map((v) => v * wgt);
+    n += wgt;
+  }
+  // never below the stacking this very tick needs, so two pills never touch while the easing catches up
+  const now = stackPills(pills(f));
+  return (acc ?? []).map((a, i) => Math.max(a / n, now[i]));
 };

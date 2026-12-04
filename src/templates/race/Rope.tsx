@@ -1,16 +1,17 @@
 import React from "react";
 import { joints, type Pose } from "../viral/rig";
-import { Bubble, Count, Embers, GoldenSpot, Impact, Racer, Smoke, Streaks, Tag, bubbleBox, bubbleOn, countBox, hiddenCounts, measure, popAgeOf, useTick } from "./fx";
-import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, focusAt, fr, leaderAt, lerp, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
-import { GROUND, ZONE, lanes, mute, tagPlan } from "./zones";
+import { pillGone, Bubble, Embers, GoldenSpot, HeadPill, Impact, Racer, Smoke, Streaks, measure, pillLifts, popAgeOf, useTick } from "./fx";
+import { ACCENTS, TICK, clamp, easeOut, focusAt, fr, glide, leaderAt, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { GROUND, lanes, mute, PILL, PILL_H, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
 // rope-climb-race: 4–5 colour-coded climbers race up vertical ropes to the checkered finish beam. The surgers shoot ahead
 // early, then slip and fall in smoke; the obsessive burns out; the steady one reaches the top and pulls DAY 1 up after them.
 // Zone B framing: the finish beam sits just under the header (y 404), the ropes hang to the floor at y 1176 in lanes centred
-// on the text column; climbers grip the rope hand over hand with their legs wrapped; the % counters ride above the top
-// hand (below the feet in the last few % under the beam); the name tags sit under the floor line.
-const BEAM_Y = 404, SCALE = 0.9, PULL = 2.3, COUNT_SIZE = 36;
+// on the text column; climbers grip the rope hand over hand with their legs wrapped. Creative Director (user, 2026-12-04):
+// each climber's name pill + live % rides directly above their head; the camera follows the pack up the ropes (×1.1) and
+// pushes in ×1.32 on every fall. Underdog twist: the winner starts last (below DAY 1) while the leaders flash "TOO SLOW".
+const BEAM_Y = 404, SCALE = 0.9, PULL = 1.8;
 const REACH = 210 * SCALE / 0.9; // hip → top hand when the arm is straight up the rope
 const TOP_HIP = BEAM_Y + 18 + Math.round(REACH), BOTTOM_HIP = GROUND - 156 * SCALE;
 const xsFor = (n: number) => lanes(n, n >= 5 ? 170 : 200);
@@ -21,7 +22,8 @@ const mixL = (a: [number, number], b: [number, number], t: number): [number, num
 // fake-out surger (first to fall) is ahead, the DAY 1 rookie has only just started
 const startOf = (r: RaceSpec, x: RaceRacer) => {
   if (x.role === "surge") return r.racers.filter((y) => y.role === "surge").every((y) => (y.out ?? 99) >= (x.out ?? 99)) ? 0.3 : 0.26;
-  return ({ burnout: 0.22, rookie: 0.06 } as Record<string, number>)[x.role ?? "steady"] ?? 0.18;
+  if (x.winner && r.twist === "underdog") return 0.03; // the underdog: last on the ropes at frame 0
+  return ({ burnout: 0.22, rookie: r.twist === "underdog" ? 0.08 : 0.06 } as Record<string, number>)[x.role ?? "steady"] ?? 0.18;
 };
 const climb = (r: RaceSpec, x: RaceRacer, f: number): number => {
   const h0 = startOf(r, x);
@@ -54,13 +56,20 @@ const state = (r: RaceSpec, i: number, f: number) => {
     : { x: xs + 24, y: lerp(BOTTOM_HIP + 50, GROUND - 28, k), scale: SCALE, torso: lerp(18, 80, k), head: lerp(20, 10, k), armF: [lerp(150, 40, k), 20], armB: [lerp(-140, 70, k), 20], legF: [lerp(20, 96, k), 10], legB: [lerp(-30, 86, k), 6] };
   return { pose, h, after, lying: k, speed: 0 };
 };
-// where climber i's % counter sits: above the top hand; in the last few % under the beam, below the feet; on the floor, above the body
-const countAt = (r: RaceSpec, i: number, s: ReturnType<typeof state>) => {
-  const j = joints(s.pose), xs = xsFor(r.racers.length)[i];
-  if (s.after >= 0) return { x: j.head[0], y: j.head[1] - 34 };
-  const above = Math.min(j.aF.h[1], j.aB.h[1], j.head[1] - 22) - 16;
-  if (above - COUNT_SIZE * 0.78 >= ZONE.B.top + 8) return { x: xs, y: above };
-  return { x: xs, y: Math.max(j.lF.ft[1], j.lB.ft[1]) + 46 };
+// the name pill above climber i: over the highest of the head (+ crown) and the top hand
+const pillIn = (r: RaceSpec, i: number, t: number) => {
+  const x = r.racers[i], s = state(r, i, t), j = joints(s.pose), R = 22 * j.s;
+  const top = Math.min(j.head[1] - R * (propOf(x.name) === "crown" ? 2 : 1.05), s.after >= 0 ? Infinity : Math.min(j.aF.h[1], j.aB.h[1]) - 10);
+  const prio = focusAt(r, t).i === i ? 3 : s.after >= 0 ? 0 : x.role === "rookie" ? 1 : 2;
+  return { x: j.head[0], headTop: top, feetY: Math.max(j.lF.ft[1], j.lB.ft[1]), w: pillWidth(x.name, `${pctAt(r, i, t)}%`, measure), prio };
+};
+// the camera follows the pack up the ropes: between the leader and the climbers' mean (DAY 1 aside), eased; y 800 keeps the
+// beam and the floor in frame at the start, y 620 frames the finish
+const followY = (r: RaceSpec, t: number) => {
+  const alive = r.racers.map((_, i) => i).filter((i) => r.racers[i].role !== "rookie" && !(r.racers[i].out !== undefined && t >= fr(r.racers[i].out!)));
+  const ys = alive.map((i) => { const j = joints(state(r, i, t).pose); return (j.hip[1] + j.sh[1]) / 2; });
+  if (!ys.length) return 620;
+  return clamp((Math.min(...ys) + ys.reduce((a, b) => a + b, 0) / ys.length) / 2, 620, 800);
 };
 // the live % (how far up the rope the hips are), the leader and the header's live line
 const pctAt = (r: RaceSpec, i: number, f: number) => Math.round(clamp((BOTTOM_HIP - state(r, i, f).pose.y) / (BOTTOM_HIP - TOP_HIP)) * 100);
@@ -74,13 +83,9 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const XS = xsFor(r.racers.length), w = winnerIndex(r), fin = fr(r.finish), fo = focusAt(r, f);
   const rookie = r.racers.findIndex((x) => x.role === "rookie");
   const states = r.racers.map((_, i) => state(r, i, f)), Wj = joints(states[w].pose);
-  const spots = tagPlan(r.racers.map((x) => x.name), XS, measure);
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
-  // the % counters never touch a speech bubble or each other (the bubble wins, then the focal climber's counter)
-  const heads = states.map((s) => joints(s.pose).head), counts = states.map((s, i) => countAt(r, i, s));
-  const values = r.racers.map((_, i) => `${pctAt(r, i, f)}%`);
-  const bubbles = r.racers.flatMap((x, i) => (x.bubbles ?? []).filter((bb) => bubbleOn(f, fr(bb.at))).map((bb) => bubbleBox(heads[i][0], heads[i][1] - 20, bb.text, XS[i] > 600 ? -1 : 1)));
-  const hidden = hiddenCounts(r.racers.map((_, i) => ({ i, box: countBox(counts[i].x, counts[i].y, values[i], COUNT_SIZE * (states[i].after >= 0 ? 0.82 : 1)), prio: fo.i === i ? 2 : states[i].after >= 0 ? 0 : 1 })), bubbles);
+  const heads = states.map((s) => joints(s.pose).head);
+  const pills = r.racers.map((_, i) => pillIn(r, i, f)), lift = pillLifts((t) => r.racers.map((_, i) => pillIn(r, i, t)), f);
   const won = f >= fin ? smooth((f - fin) / 6) : 0;
   return (
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
@@ -120,17 +125,20 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
           <g key={i}>
             {x.role === "surge" && !out && <Streaks x={j.hip[0]} y={j.hip[1] + 60} color={mute(x.color)} k={clamp(s.speed * 2)} dir={1} seed={i + 4} />}
             <Embers x={j.sh[0]} y={j.sh[1] + 40} k={burn} seed={i + 1} />
-            <Racer pose={s.pose} color={x.color} focus={accentOf(i)} glow={out ? (fo.i === i ? 0.6 : 0) : x.winner && f >= fin ? 1.6 : 0.9} dim={out ? lerp(1, 0.55, s.lying) : 1} groundY={out ? GROUND : undefined} strain={strainOf(r, i, f)} />
+            <Racer pose={s.pose} color={x.color} focus={accentOf(i)} glow={out ? (fo.i === i ? 0.6 : 0) : x.winner && f >= fin ? 1.6 : 0.9} dim={out ? lerp(1, 0.55, s.lying) : 1} groundY={out ? GROUND : undefined}
+              strain={strainOf(r, i, f)} prop={propOf(x.name)} rage={rageOf(r, i, f)} lost={out ? s.after : -1} />
             {out && (() => { const h = joints(state(r, i, fr(x.out!) - 1).pose).aF.h; return <Impact x={h[0]} y={h[1]} at={fr(x.out!)} size={0.75} />; })()}
             {out && <Impact x={XS[i]} y={GROUND - 20} at={fr(x.out!) + 14} size={0.9} />}
             {out && <Smoke x={XS[i] + 24} y={GROUND - 10} at={fr(x.out!) + 14} seed={i + 7} scale={1.1} />}
-            <Count x={counts[i].x} y={counts[i].y} value={values[i]} size={COUNT_SIZE} focus={accentOf(i)} out={out} hidden={hidden.has(i)}
-              popAge={out ? undefined : popAgeOf((t) => Math.floor(pctAt(r, i, t) / 25), f)} />
-            <Tag spot={spots[i]} text={x.name} color={x.color} focus={accentOf(i)} out={out && fo.i !== i} />
-            {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={heads[i][0]} y={heads[i][1] - 20} text={bb.text} at={fr(bb.at)} side={XS[i] > 600 ? -1 : 1} />)}
+            {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={heads[i][0]} y={pills[i].headTop - PILL.above - PILL_H - lift[i] - 4} text={bb.text} at={fr(bb.at)} side={XS[i] > 600 ? -1 : 1} />)}
           </g>
         );
       })}
+      {/* the name pills ride above the heads, on top of everything in the scene */}
+      {r.racers.map((x, i) => (
+        <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} name={x.name} value={`${pctAt(r, i, f)}%`}
+          color={x.color} focus={accentOf(i)} out={states[i].after >= 0} gone={pillGone(x.out, r.finish, f / TICK)} popAge={states[i].after >= 0 ? undefined : popAgeOf((t) => Math.floor(pctAt(r, i, t) / 25), f)} />
+      ))}
     </svg>
   );
 };
@@ -138,7 +146,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
 export const rope: LayoutKit = {
   Scene,
   pos: (r, i, f) => { const j = joints(state(r, i, f).pose); return { x: xsFor(r.racers.length)[i], y: (j.hip[1] + j.sh[1]) / 2 }; },
-  wide: () => ({ x: 540, y: STAGE_MID }),
+  wide: (r, f) => glide((t) => ({ x: 540, y: followY(r, t) }), f),
   live: liveAt, // "EGO LEADS" → "DISCIPLINE WINS"
   milestone: liveAt,
   impacts: (r) => r.racers.filter((x) => x.out !== undefined).flatMap((x) => [fr(x.out!), fr(x.out!) + 14]),

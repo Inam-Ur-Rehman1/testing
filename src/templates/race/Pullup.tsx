@@ -1,19 +1,21 @@
 import React from "react";
 import { joints, type Pose } from "../viral/rig";
-import { Bubble, Count, Embers, GoldenSpot, Impact, Racer, Smoke, Tag, bubbleBox, bubbleOn, countBox, hiddenCounts, measure, popAgeOf, useTick } from "./fx";
-import { ACCENTS, STAGE_MID, clamp, focusAt, fr, lerp, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec, type Weather } from "./spec";
-import { GROUND, lanes, mute, tagPlan } from "./zones";
+import { Bubble, Embers, GoldenSpot, Impact, Racer, Smoke, popAgeOf, useTick } from "./fx";
+import { ACCENTS, STAGE_MID, clamp, focusAt, fr, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec, type Weather } from "./spec";
+import { GROUND, OFF_WHITE, lanes, mute } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
 // pullup-bar-endurance: 3 colour-coded racers hang on one bar doing reps; time-jump cards (30 / 100 / 365 DAYS LATER)
 // shift the weather and the counters; the quitter lets go early, the obsessive burns out, the steady one is still there.
-// Zone B framing: the bar at y 600 spans the column (posts at x 150 / 890), the rep counters sit just above it, the racers
-// hang from it (feet ~y 1080) and drop to the floor at y 1176 when they let go.
-const BAR_Y = 600, SCALE = 1.22, XS = lanes(3, 250), POSTS = [150, 890], COUNT_Y = BAR_Y - 44, COUNT_SIZE = 48;
+// Zone B framing: the bar at y 600 spans the column (posts at x 150 / 890), the racers hang from it (feet ~y 1080) and drop
+// to the floor at y 1176 when they let go. No floor labels (user, 2026-12-04): the names and live rep counters sit in the
+// Zone A scoreboard, in lane order, beside the live DAY. Underdog twist: the steady one starts with the fewest reps while
+// the others flash "TOO SLOW", then the time jumps carry it past them.
+const BAR_Y = 600, SCALE = 1.22, XS = lanes(3, 250), POSTS = [150, 890];
 const RIG_Y = 440; // the lighting truss just inside Zone B (its lamps hang to y 498, above the counters)
 const PER_DAY: Record<string, number> = { steady: 20, burnout: 45, quitter: 8 };
 // already mid-set at frame 0 (mid-action hook): reps done so far, mid-pull
-const START_CYCLES: Record<string, number> = { steady: 3.3, burnout: 5.6, quitter: 2.2 };
+const START_CYCLES: Record<string, number> = { steady: 1.2, burnout: 5.6, quitter: 2.6 };
 
 // reps per tick for each personality (steady 0.75/s; burnout accelerates; quitter fades)
 const rate = (x: RaceRacer, f: number) => {
@@ -86,14 +88,9 @@ const SKY: Record<Weather, [string, string]> = { clear: ["#232733", "#1c1f28"], 
 const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const f = useTick();
   const w = weatherAt(r, f), [top, bottom] = SKY[w.kind], fo = focusAt(r, f), win = winnerIndex(r);
-  const spots = tagPlan(r.racers.map((x) => x.name), XS, measure);
   const bodies = r.racers.map((_, i) => body(r, i, f));
   const outAt = (i: number) => r.racers[i].out !== undefined && f >= fr(r.racers[i].out!);
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
-  // a live counter never touches a speech bubble or another counter (the bubble wins, then the focal racer's counter)
-  const values = r.racers.map((_, i) => repsAt(r, i, f).toLocaleString("en-US"));
-  const bubbles = r.racers.flatMap((x, i) => (x.bubbles ?? []).filter((bb) => bubbleOn(f, fr(bb.at))).map((bb) => bubbleBox(bodies[i].head[0], bodies[i].head[1] - 26, bb.text, i === 2 ? -1 : 1)));
-  const hidden = hiddenCounts(r.racers.map((_, i) => ({ i, box: countBox(XS[i], COUNT_Y, values[i], COUNT_SIZE * (outAt(i) ? 0.82 : 1)), prio: fo.i === i ? 2 : outAt(i) ? 0 : 1 })), bubbles);
   return (
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
       <defs>
@@ -120,6 +117,17 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
           </g>
         );
       })}
+      {/* the milestone strip: DAY 1 · 30 · 100 · 365 plaques, each lighting up as the race reaches it */}
+      <line x1={POSTS[0] + 40} y1={548} x2={POSTS[1] - 40} y2={548} stroke="rgba(255,255,255,0.12)" strokeWidth={4} />
+      {[1, 30, 100, 365].map((d, k) => {
+        const x = POSTS[0] + 90 + k * ((POSTS[1] - POSTS[0] - 180) / 3), on = dayAt(r, f) >= d;
+        return (
+          <g key={`d${d}`}>
+            <rect x={x - 62} y={526} width={124} height={44} rx={10} fill={on ? "#2a2f3b" : "#191c23"} stroke={on ? "rgba(244,244,246,0.55)" : "rgba(244,244,246,0.16)"} strokeWidth={2.5} />
+            <text x={x} y={556} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={22} fill={OFF_WHITE} opacity={on ? 1 : 0.4} letterSpacing={2}>{`DAY ${d}`}</text>
+          </g>
+        );
+      })}
       <text x={520} y={1120} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={250} fill="#fff" opacity={0.065}>{`DAY ${dayAt(r, f)}`}</text>
       {/* Day 1: one cold overhead spotlight in the dark (rain on Day 100, snow + embers on Day 365, gold on the winner) */}
       {w.kind === "clear" && <polygon points={`${XS[1] - 70},420 ${XS[1] + 70},420 905,${GROUND} 135,${GROUND}`} fill="rgba(215,225,255,0.07)" />}
@@ -133,6 +141,14 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       <rect x={POSTS[0] - 4} y={BAR_Y - 8} width={POSTS[1] - POSTS[0] + 8} height={16} rx={8} fill="#d6dae0" stroke="#4a4e56" strokeWidth={2} />
       <rect x={0} y={GROUND} width={1080} height={1920 - GROUND} fill="url(#puGround)" />
       <line x1={100} y1={GROUND} x2={980} y2={GROUND} stroke="#5d616a" strokeWidth={3} />
+      {/* gym floor: tile seams + a rubber mat under each racer (lane-coloured edge) */}
+      {[160, 280, 400, 520, 640, 760, 880].map((x) => <line key={x} x1={x} y1={GROUND + 4} x2={x + (x - 520) * 0.18} y2={1290} stroke={w.kind === "snow" ? "rgba(90,100,115,0.35)" : "rgba(255,255,255,0.07)"} strokeWidth={3} />)}
+      {XS.map((x, i) => (
+        <g key={`m${i}`}>
+          <path d={`M ${x - 96} ${GROUND + 10} L ${x + 96} ${GROUND + 10} L ${x + 112} ${GROUND + 74} L ${x - 112} ${GROUND + 74} Z`} fill="#1b1d22" stroke={rgba(fo.i === i ? ACCENTS[fo.accent] : mute(r.racers[i].color), outAt(i) ? 0.3 : 0.75)} strokeWidth={4} />
+          <line x1={x - 80} y1={GROUND + 40} x2={x + 80} y2={GROUND + 40} stroke="rgba(255,255,255,0.08)" strokeWidth={3} strokeDasharray="10 10" />
+        </g>
+      ))}
       <GoldenSpot x={XS[win]} y={GROUND} at={fr(r.finish)} />
       {r.racers.map((x, i) => {
         const b = bodies[i], out = outAt(i);
@@ -140,13 +156,11 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         return (
           <g key={i}>
             <Embers x={j.sh[0]} y={j.sh[1] + 40} k={b.burn} seed={i + 2} />
-            <Racer pose={b.pose} color={x.color} focus={accentOf(i)} groundY={out ? GROUND : undefined} glow={out ? (fo.i === i ? 0.6 : 0) : 0.9} dim={out ? lerp(1, 0.55, b.fallen) : 1} strain={strainOf(r, i, f)} />
+            <Racer pose={b.pose} color={x.color} focus={accentOf(i)} groundY={out ? GROUND : undefined} glow={out ? (fo.i === i ? 0.6 : 0) : 0.9} dim={out ? lerp(1, 0.55, b.fallen) : 1} strain={strainOf(r, i, f)}
+              prop={propOf(x.name)} rage={rageOf(r, i, f)} lost={out ? f - fr(x.out!) : -1} />
             {out && <Impact x={XS[i]} y={BAR_Y + 10} at={fr(x.out!)} size={0.95} />}
             {out && <Smoke x={XS[i]} y={GROUND - 8} at={fr(x.out!) + 12} seed={i + 5} scale={1.15} />}
             {x.role === "burnout" && out && <Smoke x={XS[i]} y={BAR_Y + 180} at={fr(x.out!)} seed={i + 9} scale={0.95} />}
-            <Count x={XS[i]} y={COUNT_Y} value={values[i]} size={COUNT_SIZE} focus={accentOf(i)} out={out} hidden={hidden.has(i)}
-              popAge={out ? undefined : popAgeOf((t) => Math.floor(repsAt(r, i, t) / 10), f)} />
-            <Tag spot={spots[i]} text={x.name} color={x.color} focus={accentOf(i)} out={out && fo.i !== i} />
             {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={b.head[0]} y={b.head[1] - 26} text={bb.text} at={fr(bb.at)} side={i === 2 ? -1 : 1} />)}
           </g>
         );
@@ -160,7 +174,18 @@ export const pullup: LayoutKit = {
   pos: (r, i, f) => { const j = joints(body(r, i, f).pose); return { x: XS[i], y: (j.hip[1] + j.sh[1]) / 2 }; },
   wide: () => ({ x: 540, y: STAGE_MID }),
   live: (r, f) => `DAY ${dayAt(r, f)}`,
-  milestone: (r, f) => dayAt(r, f), // the DAY line pops on every time jump
+  milestone: (r, f) => dayAt(r, f), // the DAY hub pops on every time jump
+  board: (r, f) => {
+    const fo = focusAt(r, f), w = winnerIndex(r);
+    return {
+      hub: { label: "DAY", value: `${dayAt(r, f)}`, popAge: popAgeOf((t) => dayAt(r, t), f) },
+      cells: r.racers.map((x, i) => {
+        const out = x.out !== undefined && f >= fr(x.out);
+        return { name: x.name, color: x.color, focus: fo.i === i ? fo.accent : null, out, win: i === w && f >= fr(r.finish),
+          value: repsAt(r, i, f).toLocaleString("en-US"), popAge: popAgeOf((t) => Math.floor(repsAt(r, i, t) / 10), f) };
+      }),
+    };
+  },
   weather: weatherAt,
   impacts: (r) => [...r.racers.filter((x) => x.out !== undefined).flatMap((x) => [fr(x.out!), fr(x.out!) + 12]), ...(r.events ?? []).map((e) => fr(e.at))],
   sfx: (r) => {
@@ -169,7 +194,8 @@ export const pullup: LayoutKit = {
       for (let f = 1; f < fr(r.seconds); f++) if (Math.floor(cycles(r, i, f) + 0.55) > Math.floor(cycles(r, i, f - 1) + 0.55)) out.push({ name: "rep", at: f, volume: 0.2 });
       if (x.out !== undefined) out.push({ name: "day100-drop", at: fr(x.out), volume: 0.75 }, { name: "crash", at: fr(x.out) + 12, volume: 0.8 });
     });
-    for (const e of r.events ?? []) out.push({ name: "air-whoosh", at: fr(e.at) - 6, volume: 0.5 }, { name: "day100-drop", at: fr(e.at), volume: 0.85 });
+    // each time jump: the music cuts out for 0.3 s (generate-audio-assets.py), a whoosh fills the gap, then it slams back in
+    for (const e of r.events ?? []) out.push({ name: "air-whoosh", at: fr(e.at) - 8, volume: 0.55 }, { name: "day100-drop", at: fr(e.at), volume: 0.9 }, { name: "sub-drop", at: fr(e.at), volume: 0.7 });
     out.push({ name: "deep-hit", at: fr(r.finish), volume: 0.8 });
     return out;
   },

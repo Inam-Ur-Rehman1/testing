@@ -11,16 +11,20 @@ Read the relevant note before building anything new. These are study notes; buil
 
 ## Current format (user, 2026-12-03) — read first
 - **Zero-voice multi-competitor race & elimination Shorts**, one every **4 hours** (6 a day, cron `0 */4 * * *`, slot key
-  `YYYYMMDD-HH`). 4 layouts: barbell-elimination, pullup-bar-endurance, rope-climb-race, mountain-climb-race
+  `YYYYMMDD-HH`). 5 layouts: barbell-elimination, pullup-bar-endurance, rope-climb-race, mountain-climb-race, escape-chase
   (`src/templates/race/`, `scripts/race_studio.py`). Never the same layout twice in a row; a cast never repeats; the winner
   trait doesn't headline again within 7 videos (the barbell's ??? is exempt).
 - Frame 0 mid-action (all racers + live counters + the bet header), a close-up zoom + 2–3 word callout + crash SFX on every
   fail, pan to the next survivor, back out for the winner, a debate prompt on the last frame — **no brand end card**.
-- Sound: a synthwave track per video at the exact video length (0.5 s fade) + ticks / crashes / clanks / thunder / bass
+- Sound: a synthwave track per video at the exact video length (no end fade since 2026-12-04) + ticks / crashes / clanks / thunder / bass
   drops. No ElevenLabs for race videos; `voice-licence.txt` says `<id> commercial:no-voice` so the Drive delivery takes them.
 - SEO: a bet / curiosity title under 65 characters with #shorts, a 2-line description (hook, then "Who did you pick?" + the
   hashtags), tags exactly shorts / motivation / discipline / mindset / stickman, a pinned question asking who they picked.
-- Race retention rules + benchmark links: CLAUDE.md "Retention & creative study rules" (twist every ≤ 6 s, fake-out, 1-line prompt). Survival-chase ("Who Escapes?") = studied only.
+- Race retention rules + benchmark links: CLAUDE.md "Retention & creative study rules" (twist every ≤ 6 s, fake-out, 1-line prompt). Survival-chase ("Who Escapes?") = built as `escape-chase` (2026-12-04).
+- Race Creative Director upgrade (user, 2026-12-04, new videos only): head pills on moving races / Zone A scoreboard on
+  stationary ones (no floor tags) · camera follow + 1.32× fail push-ins on moving races · crown / headband / red aura props
+  · underdog twist ("TOO SLOW") · 0.00 s synth hit · 0.3 s music drop + slam on time jumps · ≤ 1.0 s prompt, 18–26 s
+  tight loop (no end fade). CLAUDE.md "Creative Director upgrade".
 - Race micro-drama (strain, Impact, HOW?! payoffs, rain → snow/embers → GoldenSpot, ≤ 5 px shake, 122–131 BPM): CLAUDE.md. Never re-render delivered / uploaded videos.
 - Race 9:16 eye-tracking layout (user, 2026-12-03): Zone A y 200–380 HUD (live line + 2–4 word bet, 20 px apart) · Zone B
   y 420–1280 the subject, ≤ 40 % empty at frame 0 (`scripts/audit-race-frame0.py`) · Zone C y 1300–1520 callouts / DAYS

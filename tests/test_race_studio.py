@@ -42,13 +42,14 @@ def camera(race, times, pos, wide=(540, 905)):
 
 class RaceVideoTests(unittest.TestCase):
     def test_every_layout_builds_checked_videos(self):
-        counts = {"barbell-elimination": (4, 4), "pullup-bar-endurance": (3, 3), "rope-climb-race": (4, 5), "mountain-climb-race": (3, 4)}
+        counts = {"barbell-elimination": (4, 4), "pullup-bar-endurance": (3, 3), "rope-climb-race": (4, 5), "mountain-climb-race": (3, 4), "escape-chase": (4, 4)}
         for layout in rs.LAYOUTS:
             for k in range(12):
                 video, res, entry = sample(layout, k)
                 r = video["race"]
                 self.assertTrue(gen.passed(res), (layout, k, res))
-                self.assertTrue(25 <= r["seconds"] <= 35, r["seconds"])
+                self.assertTrue(18 <= r["seconds"] <= 26, r["seconds"])  # Creative Director (user, 2026-12-04): 18–26 s
+                self.assertLessEqual(r["seconds"] - r["prompt_at"], 1.0 + 1e-9)  # the prompt holds ≤ 1.0 s
                 lo, hi = counts[layout]
                 self.assertTrue(lo <= len(r["racers"]) <= hi)
                 self.assertEqual(sum(1 for x in r["racers"] if x.get("winner")), 1)
@@ -230,7 +231,7 @@ class RaceMetadataTests(unittest.TestCase):
 
 
 class RaceAudioTests(unittest.TestCase):
-    def test_synth_track_is_exactly_the_video_length_and_fades_out(self):
+    def test_synth_track_is_exactly_the_video_length_and_loops_tight(self):
         aspec = importlib.util.spec_from_file_location("assets", ROOT / "scripts" / "generate-audio-assets.py")
         assets = importlib.util.module_from_spec(aspec)
         aspec.loader.exec_module(assets)
@@ -239,8 +240,11 @@ class RaceAudioTests(unittest.TestCase):
         self.assertEqual(len(x), round(12.3 * assets.SR))
         win = assets.SR // 10
         rms = [float(np.sqrt(np.mean(x[i:i + win] ** 2))) for i in range(0, len(x) - win, win)]
-        self.assertGreater(min(rms[1:-6]), 0.02)  # no dropout before the final fade (no 20.0 s cut)
-        self.assertLess(float(np.abs(x[-200:]).max()), 0.02)  # smooth 0.5 s fade to silence
+        self.assertGreater(min(rms), 0.02)  # no dropout, no fade-in, no 0.5 s fade-out
+        head, tail, mid = (float(np.sqrt(np.mean(a ** 2))) for a in (x[: assets.SR // 20], x[-assets.SR // 20 - 700:-700], x[5 * assets.SR:6 * assets.SR]))
+        self.assertGreater(head, 0.5 * mid)  # the 0.00 s hit
+        self.assertGreater(tail, 0.5 * mid)  # full level into the loop cut (only a 15 ms de-click at the very end)
+        self.assertLess(float(np.abs(x[-5:]).max()), 0.05)
         for name in ("rep", "crash", "clank", "thunder"):
             self.assertTrue(hasattr(assets, {"rep": "rep_tick", "crash": "crash_thud", "clank": "clank", "thunder": "thunder"}[name]))
 
@@ -265,7 +269,7 @@ class MicroDramaTests(unittest.TestCase):
         fx = read(f"{RACE_DIR}/fx.tsx")
         for name in ("export const Impact", "export const GoldenSpot", "strain = 0"):
             self.assertIn(name, fx)
-        for f in ("Barbell", "Pullup", "Rope", "Mountain"):
+        for f in ("Barbell", "Pullup", "Rope", "Mountain", "Escape"):
             src = read(f"{RACE_DIR}/{f}.tsx")
             self.assertIn("strain={strainOf(r, i, f)}", src, f)
             self.assertIn("<Impact", src, f)
@@ -274,10 +278,12 @@ class MicroDramaTests(unittest.TestCase):
 
     def test_camera_shake_is_subtle(self):
         fx = read(f"{RACE_DIR}/fx.tsx")
-        shake = fx[fx.index("export const shakeAt"):]
-        self.assertIn("* 5 * k", shake)
-        self.assertIn("* 3.5 * k", shake)
-        self.assertIn("t < 12", shake)
+        shake = fx[fx.index("export const SHAKE"):]
+        x, y, decay = map(float, re.search(r"SHAKE = \{ x: ([0-9.]+), y: ([0-9.]+), decay: ([0-9.]+) \}", shake).groups())
+        self.assertTrue(3 <= max(x, y) and (x * x + y * y) ** 0.5 <= 5 + 1e-9, (x, y))  # a 3–5 px impact shake (user, 2026-12-04)
+        self.assertEqual(decay, 12)
+        self.assertIn("* SHAKE.x * k", shake)
+        self.assertIn("* SHAKE.y * k", shake)
 
     def test_payoff_reactions_and_the_atmosphere_progression(self):
         r = sample("barbell-elimination")[0]["race"]
@@ -353,7 +359,8 @@ class NineSixteenZoneTests(unittest.TestCase):
                 lives = {"barbell-elimination": [f"{kg} {c.get('unit', 'KG')}" for kg in range(c["from"], c["to"] + 1, 10)],
                          "pullup-bar-endurance": ["DAY 1", "DAY 365"]}.get(layout)
                 if lives is None:
-                    lives = [f"{x['name']} LEADS" for x in r["racers"] if x.get("role") != "rookie"] + [f"{x['name']} WINS" for x in r["racers"] if x.get("winner")]
+                    done = "ESCAPES" if layout == "escape-chase" else "WINS"
+                    lives = [f"{x['name']} LEADS" for x in r["racers"] if x.get("role") != "rookie"] + [f"{x['name']} {done}" for x in r["racers"] if x.get("winner")]
                 cards = [x["callout"] for x in r["racers"] if x.get("callout")]
                 got = node("zones.ts", f"const lives = {json.dumps(lives)}; return {{ headers: lives.map((l) => m.headerLayout(l, {json.dumps(r['header'])}, measure)),"
                                        f" prompt: m.promptLayout({json.dumps(r['end_prompt'])}, measure), callouts: {json.dumps(cards)}.map((c) => m.calloutLayout(c, measure)),"
@@ -377,21 +384,39 @@ class NineSixteenZoneTests(unittest.TestCase):
                 b = got["band"]
                 self.assertTrue(1300 <= b["top"] and b["top"] + b["height"] <= 1520, b)
 
-    def test_name_tags_fit_zone_b_and_never_touch(self):
-        for layout in rs.LAYOUTS:
+    def test_stationary_scoreboard_fits_zone_a(self):
+        for layout in ("barbell-elimination", "pullup-bar-endurance"):
             for k in range(12):
                 r = sample(layout, k)[0]["race"]
                 names = [x["name"] for x in r["racers"]]
-                spots = node("zones.ts", f"return m.tagPlan({json.dumps(names)}, {json.dumps(tag_xs(layout, len(names)))}, measure).map(m.tagBox).map((b, i) => ({{ ...b, size: m.tagPlan({json.dumps(names)}, {json.dumps(tag_xs(layout, len(names)))}, measure)[i].size }}));")
-                for b in spots:
-                    self.inside(b, 420, 1280, (layout, names, b))
-                    self.assertGreaterEqual(b["size"], 16, (layout, names))
-                    self.assertGreaterEqual(b["y"], 1176, "tags sit under the floor line")
-                for a in range(len(spots)):
-                    for c in range(a + 1, len(spots)):
-                        A, C = spots[a], spots[c]
-                        apart = max(C["x"] - (A["x"] + A["w"]), A["x"] - (C["x"] + C["w"]), C["y"] - (A["y"] + A["h"]), A["y"] - (C["y"] + C["h"]))
-                        self.assertGreaterEqual(apart, 20 - 0.01, (layout, names[a], names[c]))
+                b = node("zones.ts", f"return m.boardLayout({json.dumps(r['header'])}, {json.dumps(names)}, measure);")
+                self.assertTrue(b["title"]["fits"] and len(b["title"]["lines"]) == 1 and b["title"]["size"] >= 30, (layout, b["title"]))
+                self.inside(b["box"], 200, 380, (layout, "scoreboard"))
+                self.inside(b["titleBox"], 200, 262, (layout, "title"))
+                for c in [b["hub"]] + b["cells"]:
+                    self.inside(c, 240, 360, (layout, "cell", c))  # the scoreboard band (user: y 240–360)
+                for c in b["cells"]:
+                    self.assertTrue(c["fits"] and c["size"] >= 16, (layout, names, c))
+                xs = [b["hub"]] + b["cells"]
+                self.assertTrue(all(q["x"] - (p["x"] + p["w"]) >= 12 - 0.01 for p, q in zip(xs, xs[1:])))
+                self.assertLessEqual(b["cells"][-1]["x"] + b["cells"][-1]["w"], 920 - 8 + 0.01)
+
+    def test_head_pills_never_touch(self):
+        import random
+        rnd = random.Random(5)
+        names = [n for v in rs.TRAITS.values() for n in v]
+        for _ in range(60):
+            pills = [{"name": rnd.choice(names), "x": rnd.uniform(160, 880), "headTop": rnd.uniform(500, 1100), "prio": rnd.randint(0, 3)} for _ in range(rnd.randint(2, 5))]
+            got = node("zones.ts", f"const P = {json.dumps(pills)}.map((p) => ({{ ...p, w: m.pillWidth(p.name, '100%', measure) }}));"
+                                   " const lift = m.stackPills(P); return P.map((p, i) => ({ x: p.x - p.w / 2, y: p.headTop - m.PILL.above - m.PILL_H - lift[i], w: p.w, h: m.PILL_H, lift: lift[i], prio: p.prio }));")
+            for a in range(len(got)):
+                self.assertGreaterEqual(got[a]["lift"], 0)
+                for c in range(a + 1, len(got)):
+                    A, C = got[a], got[c]
+                    apart = max(C["x"] - (A["x"] + A["w"]), A["x"] - (C["x"] + C["w"]), C["y"] - (A["y"] + A["h"]), A["y"] - (C["y"] + C["h"]))
+                    self.assertGreaterEqual(apart, 20 - 0.01, (pills, got))
+            top = max(range(len(got)), key=lambda i: (got[i]["prio"], -i))
+            self.assertEqual(got[top]["lift"], 0)  # the focal racer's pill keeps its spot right above the head
 
     def test_cards_are_2_to_4_words_with_the_word_gap(self):
         for layout, heads in rs.HEADERS.items():
@@ -413,10 +438,10 @@ class NineSixteenZoneTests(unittest.TestCase):
     def test_scene_is_framed_on_zone_b(self):
         spec_ts = read(f"{RACE_DIR}/spec.ts")
         self.assertIn("STAGE_MID = 850", spec_ts)  # the camera centres its subject on Zone B
-        for f in ("Barbell", "Pullup", "Rope", "Mountain"):
-            src = read(f"{RACE_DIR}/{f}.tsx")
-            self.assertIn("wide: () => ({ x: 540, y: STAGE_MID })", src, f)  # wide shot: scene = screen
-            self.assertIn("tagPlan(", src, f)
+        for f in ("Barbell", "Pullup"):  # stationary challenges: the wide shot is scene = screen
+            self.assertIn("wide: () => ({ x: 540, y: STAGE_MID })", read(f"{RACE_DIR}/{f}.tsx"), f)
+        for f in ("Rope", "Mountain", "Escape"):  # moving races: the wide shot follows the race (eased)
+            self.assertIn("wide: (r, f) => glide(", read(f"{RACE_DIR}/{f}.tsx"), f)
         self.assertIn("export const GROUND = 1176", read(f"{RACE_DIR}/zones.ts"))
 
 
@@ -438,9 +463,9 @@ class AttentionResetTests(unittest.TestCase):
         video = sample("pullup-bar-endurance")[0]
         flat = json.loads(json.dumps(video))
         flat["race"]["resets"] = flat["race"]["resets"][:1]
-        for e in flat["race"]["events"]:
-            e["at"] = round(e["at"] + 0.0, 1)
-        flat["race"]["events"] = flat["race"]["events"][:1]
+        flat["race"]["events"] = []  # no time jumps …
+        late = max((x for x in flat["race"]["racers"] if "out" in x), key=lambda x: x["out"])
+        late["out"] = round(late["out"] + 2.0, 1)  # … and a late second fail: a stretch of > 4 s without a reset
         res = rs.check(flat, [], gen.safety_failures)
         self.assertTrue(any("attention reset" in m for m in res["structure"]), res["structure"])
 
@@ -450,7 +475,7 @@ class AttentionResetTests(unittest.TestCase):
             pos = [[tag_xs(layout, len(r["racers"]))[i], 900] for i in range(len(r["racers"]))]
             for st in r["resets"]:
                 c = camera(r, [st["at"] + 0.9], pos, wide=(540, 850))[0]
-                self.assertGreater(c["z"], 1.25, (layout, st))
+                self.assertGreater(c["z"], 1.18 if layout in rs.MOVING else 1.25, (layout, st))
                 self.assertLess(abs(c["x"] - max(540 / c["z"], min(1080 - 540 / c["z"], pos[st["focus"]][0]))), 2)
 
     def test_one_neon_focus_per_beat(self):
@@ -489,7 +514,7 @@ class VisualMasteryTests(unittest.TestCase):
         fx = read(f"{RACE_DIR}/fx.tsx")
         # no faded grey labels: every text is crisp off-white (or dark on the white speech bubble); the only faint
         # white text left is the huge wall numeral (≥ 80 px at ≤ 10 % — background texture, not a label)
-        for f in ("fx", "Barbell", "Pullup", "Rope", "Mountain"):
+        for f in ("fx", "Barbell", "Pullup", "Rope", "Mountain", "Escape"):
             for tag in re.findall(r"<text\b[^>]*>", read(f"{RACE_DIR}/{f}.tsx"), re.S):
                 fill = re.search(r"fill=(\{[^}]+\}|\"[^\"]+\")", tag).group(1)
                 op = re.search(r"opacity=\{([0-9.]+)\}", tag)
@@ -499,7 +524,7 @@ class VisualMasteryTests(unittest.TestCase):
         for name in ("Tag", "Count", "Bubble"):
             part = fx.split(f"export const {name}", 1)[1].split("\n};", 1)[0]
             self.assertIn("OFF_WHITE", part, name)
-        for f in ("Barbell", "Pullup", "Rope", "Mountain"):
+        for f in ("Barbell", "Pullup", "Rope", "Mountain", "Escape"):
             self.assertIn("focusAt(r, f)", read(f"{RACE_DIR}/{f}.tsx"), f)
 
     def test_grain_rim_glow_and_spring_pops(self):
@@ -531,11 +556,14 @@ class RaceCompositionTests(unittest.TestCase):
         header = fx.split("export const Header", 1)[1].split("};", 1)[0]
         self.assertNotIn("spring", header)  # the bet header is fully on screen at frame 0 (hidden only by the end prompt)
         self.assertIn("opacity: 1 - hide", header)
-        for name in ("Pullup", "Rope", "Mountain"):
-            self.assertIn("<Count", read(f"{RACE_DIR}/{name}.tsx"), name)  # live counters on every racer
-        self.assertIn("live: (r, f) => `${shownKg(r, f)}", read(f"{RACE_DIR}/Barbell.tsx"))  # barbell: live KG in the header
+        for name in ("Rope", "Mountain", "Escape"):  # moving: a live counter in every racer's head pill
+            self.assertRegex(read(f"{RACE_DIR}/{name}.tsx"), r"<HeadPill [^>]*value=", name)
+        for name in ("Barbell", "Pullup"):  # stationary: the live hub + a live counter per racer in the scoreboard
+            self.assertIn("board: (r, f) =>", read(f"{RACE_DIR}/{name}.tsx"), name)
         self.assertIn("r.racers.map((x, i)", read(f"{RACE_DIR}/Barbell.tsx"))  # every lifter drawn from frame 0
-        self.assertIn("MUSIC_FADE_IN = 2", read(f"{RACE_DIR}/RaceStudio.tsx"))
+        studio = read(f"{RACE_DIR}/RaceStudio.tsx")
+        self.assertIn("MUSIC_FADE_IN = 0", studio)  # no fade-in: the synth hits at 0.00 s
+        self.assertIn('OPEN_HIT = { name: "deep-hit", at: 0', studio)
 
     def test_workflow_every_4_hours_without_a_voice_key(self):
         wf = read(".github/workflows/daily-forever-render.yml")
@@ -547,6 +575,126 @@ class RaceCompositionTests(unittest.TestCase):
         self.assertIn("python scripts/generate-audio-assets.py --race", wf)
         self.assertEqual(wf.count("ref: ${{ github.ref_name }}"), 2)
         self.assertIn('git pull --rebase --autostash -q origin "$GITHUB_REF_NAME"', wf)
+
+
+class CreativeDirectorTests(unittest.TestCase):
+    """Creative Director upgrades (user, 2026-12-04 — new videos only): scoreboard / head labels, camera follow + 1.30–1.35×
+    fail push-ins, signature props, the underdog twist, the escape-chase layout, a 0.00 s hit, 0.3 s music drops on time
+    jumps, an ≤ 1.0 s end prompt and an 18–26 s tight loop."""
+
+    def test_labels_ride_above_heads_or_sit_in_the_scoreboard_never_on_the_floor(self):
+        for f in ("Barbell", "Pullup", "Rope", "Mountain", "Escape"):
+            src = read(f"{RACE_DIR}/{f}.tsx")
+            self.assertNotIn("<Tag ", src, f)  # no bottom-floor labels anywhere
+            self.assertNotIn("tagPlan(", src, f)
+            if f in ("Barbell", "Pullup"):
+                self.assertIn("board: (r, f) =>", src, f)
+            else:
+                self.assertIn("<HeadPill", src, f)
+                self.assertIn("pillLifts(", src, f)
+        studio = read(f"{RACE_DIR}/RaceStudio.tsx")
+        self.assertIn("{board ? <Scoreboard", studio)
+        self.assertIn("rowTop: 262, rowBottom: 358", read(f"{RACE_DIR}/zones.ts"))
+
+    def test_moving_races_follow_and_push_in_130_to_135_on_each_fail(self):
+        style = node("spec.ts", "return m.CAM_STYLE;")
+        for layout in rs.MOVING:
+            self.assertTrue(1.30 <= style[layout]["close"] <= 1.35, (layout, style[layout]))
+            self.assertLess(style[layout]["win"], style[layout]["close"])  # pulls back for the winner
+        for layout in ("barbell-elimination", "pullup-bar-endurance"):
+            self.assertEqual(style[layout]["close"], 1.85)
+        for layout in rs.MOVING:
+            r = sample(layout, 3)[0]["race"]
+            n = len(r["racers"])
+            pos = [[300 + 100 * i, 900] for i in range(n)]
+            outs = sorted((x["out"], i) for i, x in enumerate(r["racers"]) if "out" in x)
+            cams = camera(r, [t for t, _ in outs] + [r["finish"] + 0.4, r["seconds"] - 0.05], pos, wide=(540, 850))
+            for (t, i), c in zip(outs, cams):
+                self.assertTrue(1.30 <= c["z"] <= 1.36, (layout, t, c))
+                self.assertLess(abs(c["x"] - max(540 / c["z"], min(1080 - 540 / c["z"], pos[i][0]))), 2)
+            self.assertLess(cams[-2]["z"], 1.3)
+            self.assertLess(cams[-1]["z"], 1.15)
+        # the follow shot: the camera tracks a moving wide target (here a target that climbs 300 px)
+        r = sample("rope-climb-race", 3)[0]["race"]
+        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(r)};"
+              " const out = [15, 75].map((f) => m.cameraAt(r, f, () => ({ x: 540, y: 900 }), (t) => ({ x: 540, y: 1000 - t * 2 })).y);"
+              " const g = [90, 100, 110].map((f) => m.glide((t) => ({ x: 0, y: t > 100 ? 500 : 0 }), f).y); console.log(JSON.stringify([out, g])); });")
+        res = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], capture_output=True, text=True)
+        (y0, y1), g = json.loads(res.stdout.strip().splitlines()[-1])
+        self.assertGreater(y0 - y1, 50)  # follows the target up (120 px of target travel, eased)
+        self.assertTrue(0 < g[0] < g[1] < g[2] < 500, g)  # a target that jumps 500 px glides over ~1.6 s instead of cutting
+
+    def test_signature_props(self):
+        props = node("spec.ts", "return m.PROPS;")
+        self.assertEqual(props, {"EGO": "crown", "PRIDE": "crown", "DISCIPLINE": "headband", "GRIT": "headband", "CONSISTENCY": "headband",
+                                 "OBSESSION": "aura", "ANGER": "aura", "OVERDRIVE": "aura"})
+        race = {"racers": [{"name": "OBSESSION", "out": 10}, {"name": "EGO", "out": 5}]}
+        rage = node("spec.ts", f"const r = {json.dumps(race)}; return [0, 150, 240, 299, 301].map((f) => m.rageOf(r, 0, f)).concat([m.rageOf(r, 1, 100)]);")
+        self.assertAlmostEqual(rage[0], 0.3)  # a faint signature aura from frame 0
+        self.assertTrue(rage[1] < rage[2] < rage[3] <= 1, rage)  # building before the burnout
+        self.assertEqual(rage[4], 0)  # gone after it
+        self.assertEqual(rage[5], 0)  # only on the aura traits
+        fx = read(f"{RACE_DIR}/fx.tsx")
+        for part in ("export const Crown", "export const Headband", "const Sparks", 'prop === "crown"', 'prop === "headband"', "auraK > 0.02 && <Sparks"):
+            self.assertIn(part, fx)
+        self.assertIn('rage * rage * 0.8', fx)  # the aura also makes the limbs tremble
+        for f in ("Barbell", "Pullup", "Rope", "Mountain", "Escape"):
+            self.assertIn("prop={propOf(x.name)} rage={rageOf(r, i, f)}", read(f"{RACE_DIR}/{f}.tsx"), f)
+
+    def test_underdog_twist(self):
+        for layout in rs.UNDERDOG:
+            for k in range(6):
+                r = sample(layout, k)[0]["race"]
+                self.assertEqual(r.get("twist"), "underdog")
+                taunts = [b for x in r["racers"] if not x.get("winner") for b in x.get("bubbles", []) if b["text"] == "TOO SLOW"]
+                self.assertTrue(taunts and min(b["at"] for b in taunts) <= 1.0, (layout, taunts))
+        video = sample("rope-climb-race")[0]
+        bad = json.loads(json.dumps(video))
+        for x in bad["race"]["racers"]:
+            x["bubbles"] = [b for b in x.get("bubbles", []) if b["text"] != "TOO SLOW"]
+        self.assertTrue(any("underdog" in m for m in rs.check(bad, [], gen.safety_failures)["structure"]))
+        self.assertIn('if (x.winner && r.twist === "underdog") return 0.03', read(f"{RACE_DIR}/Rope.tsx"))  # last on the ropes
+        self.assertIn("steady: 1.2", read(f"{RACE_DIR}/Pullup.tsx"))  # fewest reps at frame 0
+
+    def test_escape_chase_layout(self):
+        self.assertIn("escape-chase", rs.LAYOUTS)
+        self.assertIn('"escape-chase"', read(f"{RACE_DIR}/spec.ts").split("RACE_LAYOUTS", 1)[1].split(";", 1)[0])
+        self.assertIn('"escape-chase": escape', read(f"{RACE_DIR}/RaceStudio.tsx"))
+        for k in range(8):
+            video, res, _ = sample("escape-chase", k)
+            r = video["race"]
+            self.assertEqual(sorted(x["role"] for x in r["racers"]), ["burnout", "caught", "comeback", "surge"])
+            self.assertIn(r["header"], ("WHO SURVIVES?", "WHO ESCAPES?", "WHO MAKES IT OUT?"))
+            self.assertTrue(video["id"].startswith("escape-"))
+        src = read(f"{RACE_DIR}/Escape.tsx")
+        for part in ("const Wave", "EXIT", "engulfAt", "world: exitWorld", "ESCAPES"):
+            self.assertIn(part, src)
+
+    def test_music_drops_out_before_each_time_jump_and_slams_back(self):
+        aspec = importlib.util.spec_from_file_location("assets", ROOT / "scripts" / "generate-audio-assets.py")
+        assets = importlib.util.module_from_spec(aspec)
+        aspec.loader.exec_module(assets)
+        import numpy as np
+        self.assertEqual(assets.JUMP_GAP, 0.3)
+        jumps = [3.6, 9.0, 14.2]
+        x = assets.synthwave(19.6, seed=3, events=[3.6, 6.0, 9.0, 11.6, 14.2, 16.8], jumps=jumps)
+        rms = lambda a, b: float(np.sqrt(np.mean(x[int(a * assets.SR):int(b * assets.SR)] ** 2)))
+        for j in jumps:
+            self.assertLess(rms(j - 0.27, j - 0.02), 0.01, j)  # 0.3 s of silence …
+            self.assertGreater(rms(j, j + 0.3), rms(j - 0.9, j - 0.35), j)  # … then it slams back in, harder
+        self.assertGreater(rms(15, 17), rms(1, 3))  # the higher-energy layer after the jumps
+        races = {"events": [{"at": 3.6}, {"at": 9.0}], "racers": [], "finish": 16}
+        self.assertEqual(assets.race_jumps(races), [3.6, 9.0])
+        self.assertIn('{ name: "sub-drop", at: fr(e.at)', read(f"{RACE_DIR}/Pullup.tsx"))
+
+    def test_tight_loop_prompt_under_a_second(self):
+        studio = read(f"{RACE_DIR}/RaceStudio.tsx")
+        self.assertIn("END_FADE_S = 0.05", studio)
+        self.assertEqual((rs.SECONDS, rs.PROMPT_HOLD), ((18.0, 26.0), 0.9))
+        video = sample("barbell-elimination")[0]
+        slow = json.loads(json.dumps(video))
+        slow["race"]["seconds"] = round(slow["race"]["prompt_at"] + 1.5, 1)
+        self.assertTrue(any("end prompt holds" in m for m in rs.check(slow, [], gen.safety_failures)["structure"]))
 
 
 if __name__ == "__main__":
