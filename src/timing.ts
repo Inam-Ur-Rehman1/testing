@@ -2,7 +2,7 @@ import manifest from "../public/voiceovers/manifest.json";
 import artManifest from "../public/art/manifest.json";
 import { DEFAULT_SCENE_SECONDS, FPS } from "./config";
 import type { VideoSpec } from "./types";
-import { isRace, raceFrames } from "./templates/race/spec";
+import { FPS as RACE_FPS, isRace, raceFrames } from "./templates/race/spec";
 
 type VoScene = { file: string; duration: number; words: number[] };
 type Manifest = {
@@ -37,6 +37,8 @@ export const sceneFrames = (video: VideoSpec): number[] =>
 export const END_CARD_FRAMES = 27; // 0.9 s COACHFLOW brand sting on the viral archetypes (short, so the video loops before a swipe)
 const VIRAL = ["day-1-to-100", "side-by-side-stack", "timeline-evolution", "dark-psych-breakdown"];
 export const isViral = (video: VideoSpec) => VIRAL.includes(video.template ?? "");
+// race videos render at 60 fps (user, 2026-12-03: smoother zooms and limbs); the voiced format stays at 30 fps
+export const videoFps = (video: VideoSpec) => (isRace(video) ? RACE_FPS : FPS);
 export const videoFrames = (video: VideoSpec) =>
   isRace(video) ? raceFrames(video) : sceneFrames(video).reduce((a, b) => a + b, 0) + (isViral(video) ? END_CARD_FRAMES : 0);
 

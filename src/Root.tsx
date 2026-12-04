@@ -2,7 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 import scripts from "../scripts.json";
 import { FPS, HEIGHT, WIDTH } from "./config";
-import { videoFrames } from "./timing";
+import { videoFps, videoFrames } from "./timing";
 import { VideoComposition } from "./Video";
 import { SceneLibrary, LIBRARY_SECONDS_EACH } from "./SceneLibrary";
 import type { ScriptsFile } from "./types";
@@ -18,7 +18,7 @@ export const RemotionRoot: React.FC = () => {
           id={v.id}
           component={VideoComposition}
           durationInFrames={videoFrames(v)}
-          fps={FPS}
+          fps={videoFps(v)}
           width={WIDTH}
           height={HEIGHT}
           defaultProps={{ video: v }}
@@ -29,8 +29,8 @@ export const RemotionRoot: React.FC = () => {
         id="preview"
         component={VideoComposition}
         durationInFrames={videoFrames(data.videos[0])}
-        calculateMetadata={({ props }) => ({ durationInFrames: videoFrames(props.video) })}
-        fps={FPS}
+        calculateMetadata={({ props }) => ({ durationInFrames: videoFrames(props.video), fps: videoFps(props.video) })}
+        fps={videoFps(data.videos[0])}
         width={WIDTH}
         height={HEIGHT}
         defaultProps={{ video: data.videos[0] }}

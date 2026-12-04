@@ -1,6 +1,7 @@
 # CoachFlow Studio — instructions for Claude
 
-Vertical **1080×1920, 30 fps** stickman Shorts built with Remotion and rendered by GitHub Actions. **Current format (user,
+Vertical **1080×1920** stickman Shorts built with Remotion and rendered by GitHub Actions — race videos at **60 fps** (H.264,
+bt709, yuv420p; user, 2026-12-03), the retired voiced format at 30 fps. **Current format (user,
 2026-12-03): zero-voice multi-competitor race & elimination videos, one every 4 hours (6 a day)** — each one is checked,
 given its own synth track, rendered and delivered to Google Drive.
 **Delivery = the MP4 + a matching `<video-id>.json`** (same base name, character for character) holding
@@ -18,15 +19,18 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
 |---|---|---|
 | `barbell-elimination` | 3 traits + the mystery `???` | weight ticks 60 → 240 KG (live in the header, huge on the wall); each cracks and drops the bar (close-up, callout, crash) until only ??? holds → "WHO IS ??? COMMENT." |
 | `pullup-bar-endurance` | quitter · burnout · steady winner | live rep counters; 30 / 100 / 365 DAYS LATER cards (bass drop + rain / snow / dawn); 2–3 word bubbles ("I'll start tomorrow", "He was lucky"); the obsessive burns out, the steady one wins |
-| `rope-climb-race` | 2 surgers · burnout · winner · DAY 1 rookie | live % counters; the surgers shoot ahead then fall in smoke; the winner reaches the flag and pulls DAY 1 up |
-| `mountain-climb-race` | false-peak leader · storm victim · fader · comeback winner | stormy face, live % counters, a false peak (lightning tears the cloud cap off the real summit), the slow starter comes back to win |
+| `rope-climb-race` | 2 surgers · burnout · winner · DAY 1 rookie | "X LEADS" live line + % counters; the surgers shoot ahead then fall in smoke; the winner reaches the checkered finish beam (it lights gold) and pulls DAY 1 up |
+| `mountain-climb-race` | false-peak leader · storm victim · fader · comeback winner | stormy face in front of a distant range, "X LEADS" live line + % counters, a false peak (lightning tears the cloud cap off the real summit), the slow starter comes back to win |
 - **Frame 0 = mid-action:** every racer, every live counter and the bet header ("LAST ONE HOLDING WINS", "WHO REACHES THE
   TOP?") are on screen at frame 0 — no fade-in (the music fades in over 2 frames only).
-- **Camera** (`cameraKeys` in `spec.ts`): wide → close-up (×1.85) on the racer about to fail → hold through the fail, a 2–3
-  word callout and the crash SFX → pan to the next survivor → wide; finale: close on the winner (×1.55), then back out wide
-  for the debate prompt. Fails are ≥ 4 s apart so each close-up lands cleanly; a short screen shake on every crash.
-- **End:** the one-line debate / comment prompt ("WHICH ONE ARE YOU?", "WHO IS ??? COMMENT.") replaces the bet header and
-  holds to the last frame, over the still-visible race — never "COACHFLOW", "FOLLOW FOR MORE" or any brand card.
+- **Camera** (`cameraKeys` in `spec.ts`; the wide shot is scene = screen, centred on Zone B at y 850 = `STAGE_MID`): an
+  opening tease push-in (×1.35 at 1.6 s on the fake-out lead) → wide → close-up (×1.85) on the racer about to fail → hold
+  through the fail, a 2–3 word callout and the crash SFX → pan to the next survivor → wide; extra ×1.35 push-ins (`resets`)
+  wherever a stretch would run > 4 s or the 40 % / 80 % marks have no event; finale: close on the winner (×1.55), then back
+  out wide for the debate prompt. Fails are ≥ 4 s apart so each close-up lands cleanly; a short screen shake on every crash.
+- **End:** the one-line, 2–4 word debate / comment prompt ("WHICH ONE ARE YOU?", "WHO DID YOU PICK?", "WHO IS ??? COMMENT.")
+  replaces the bet header in Zone A and holds to the last frame, over the still-visible race — never "COACHFLOW", "FOLLOW
+  FOR MORE" or any brand card.
 - **Length 25–35 s** (the generator makes ≈ 28.5–30 s).
 - **Sound:** a driving synthwave track per video (`generate-audio-assets.py --race`: 122–131 BPM; key / tempo / progression seeded per
   video, four-on-the-floor kick, side-chained bass, pads, a 16th-note arp, a riser into every event) exactly as long as the
@@ -38,8 +42,11 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
   has its own glowing colour), jittered beats, rotated palette. **Rotation:** the layout never repeats back-to-back
   (least-recently-used first) · a cast never repeats · the winner trait doesn't headline again within the last **7** videos
   (the barbell's ??? is exempt) · palette not in the last 2.
-- **Checks on every video:** structure (racer counts, one winner, fails ≥ 4 s apart, 25–35 s), variety, advertiser-friendly
-  text, safe-zone text fit (bet and prompt ≤ 2 lines, callouts 2–3 words, bubbles ≤ 3 words, names ≤ 13 characters), metadata.
+- **Checks on every video:** structure (racer counts, one winner, fails ≥ 4 s apart, 25–35 s, an attention reset at least
+  every 4 s and at ~40 % / ~80 %, the opening tease by 2 s, resets never colliding with a fail or the finale), variety,
+  advertiser-friendly text, safe-zone text fit (bet, prompt, live line and jump cards 2–4 words on ONE line, callouts 2–3
+  words ≤ 2 lines, callout and jump card never on screen together, bubbles ≤ 3 words, names ≤ 13 characters — all measured
+  with the Inter metrics), metadata.
 - **SEO** (`upload_meta.build_race`): `title` = a bet / curiosity hook under 65 characters incl. " #shorts" ("Fear vs Ego vs
   Anger vs ???", "Who Holds 240 KG the Longest?") · `description` = 2 lines (the hook, then "Who did you pick? #shorts
   #motivation #discipline #mindset #stickman") · `tags` = exactly `shorts, motivation, discipline, mindset, stickman` ·
@@ -48,7 +55,9 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
   YYYYMMDD-HH` · `--check` (race library lint + the voiced pool) · `--simulate 30` (30 slots) · `--remake-today` (this slot's
   video again, same file name) · `--format voiced` (the retired voiced format). Tests: `tests/test_race_studio.py`.
 - After a layout change: render stills of all 4 layouts (`node scripts/render-stills.mjs --json <file> <id>=0,…`) and look;
-  frame 0 must show every racer and counter, every fail a close-up.
+  frame 0 must show every racer and counter, every fail a close-up. Then `python3 scripts/audit-race-frame0.py` (sample
+  videos on 2099 slots — never history or Drive; checks Zone B fill, HUD in Zone A, the x 120–920 column, no fade-in and
+  motion from frame 0; contact sheet `output/race-audit/frame0.png`).
 
 ### Retention & creative study rules (user, 2026-12-03) — every race video optimizes Stayed-to-Watch + Average % Viewed
 **Reference benchmarks** (user, 2026-12-03; view counts as given by the user) — study their *mechanics* (pacing, twists,
@@ -75,7 +84,7 @@ Checked by `race_studio.check` on every video (a failing candidate is never rend
    as a crisp crash / impact SFX + bass drop, with a riser in the driving synth beat into every event and a short screen
    shake. No voiceover, no brand logo or end card.
 4. **Comment-trigger final frame:** end on ONE clean line (`EndPrompt`: one line, 78 → 56 px, never wraps; `PROMPTS` must
-   fit one line at 60 px) — "WHICH ONE ARE YOU?", "WHO DID YOU BET ON?", "WHO IS ??? COMMENT.", "GUESS WHO ??? IS." — over
+   fit one line at 60 px, 2–4 words) — "WHICH ONE ARE YOU?", "WHO DID YOU PICK?", "WHO IS ??? COMMENT.", "GUESS WHO ??? IS." — over
    the still-visible race, held to the last frame, with every sound faded over the final 0.5 s so it loops cleanly into
    frame 0. ("WHO IS ??? COMMENT YOUR GUESS." is too wide for one line at a readable size, so it was shortened.)
 
@@ -97,6 +106,51 @@ Modelled on the *mechanics* of the 12.4M–29.7M benchmarks above (`MicroDramaTe
    layout lists (`impacts`: each fail + the floor hit / landing, every DAYS LATER bass drop). Synthwave 122–131 BPM (was
    112–124); each fail / time jump lifts bass + arp drive 10 % (max +40 %), 16th hats from the second event, ghost claps
    from the third.
+
+### 9:16 eye-tracking layout (user, 2026-12-03) — every new race video; never re-render delivered or uploaded ones
+Geometry in `src/templates/race/zones.ts` (pure, tested with the real Inter metrics in `NineSixteenZoneTests`):
+- **Zone A — y 200–380 = the HUD:** the live line (84 → 56 px, one line: "180 KG", "DAY 30", "EGO LEADS"; pops on every
+  milestone) over the 2–4 word bet (50 → 36 px, one line), 20 px apart; at the end the one-line prompt (78 → 56 px) takes
+  their place. A soft dark scrim over Zones A and C keeps the HUD high-contrast over any scene; it deepens with the zoom
+  (0.6 → 0.88 at y 190, 0.15 → 0.8 at y 372) so in a close-up the magnified bars / finish beam never fight the header.
+- **Zone B — y 420–1280 = the subject, large and centred:** every layout is drawn for the wide shot (scene = screen, camera
+  centre y 850); floor line `GROUND` y 1176 with the name tags (24 px pills, never < 16 px, one row or two staggered rows)
+  just under it (each pill on a solid dark base, so it reads on any floor, Day 365 snow included). At frame 0 at most
+  **40 %** of Zone B's 40 px cells may be empty (featureless after blurring out the film grain;
+  `scripts/audit-race-frame0.py`) — measured 34–37 % on 12 samples. Backdrops carry real depth, not filler: the barbell's
+  plate wall, the pull-up's lighting truss with a lamp over each racer (lens in its colour, the accent on the focal one),
+  the rope's checkered finish beam, the mountain's distant ridge range with snowcaps behind the face.
+- **Zone C — y 1300–1520 = captions:** the fail callout (88 → 60 px, 2–3 words, ≤ 2 lines) and the DAYS LATER cards (80 →
+  56 px, one line) — never on screen together.
+- **Column x 120–920:** every text box and key visual (racers, counters, tags, cards) stays inside it; text ≤ 784 px wide.
+- **≥ 20 px (`PAD`) between any two labels / pills / HUD boxes:** tags never touch; a % / rep counter hides while it would
+  touch a speech bubble or a higher-priority counter (`hiddenCounts`).
+- **Frame 0 = mid-motion, no fade, understood in 1 s with the sound off:** every racer, counter, tag and the bet are on
+  screen at frame 0 (audit: frame 0 ≥ 90 % as bright as 0.5 s, Zone B already moving by 0.1 s).
+- **Zero-gap pacing — a pattern reset every 2–4 s, especially at ~40 % and ~80 % of the runtime** (`plan_resets` in
+  `scripts/race_studio.py` → `race.resets`): fails (close-up + callout + crash), time jumps, the false peak, the finish and
+  the prompt all count (`attention_moments`); an opening tease push-in (×1.35 at 1.6 s, cyan focus on the fake-out lead:
+  the barbell's ???, the pull-up burnout, the first rope surger, the mountain's false-peak leader) plus extra push-ins fill
+  any stretch > 4 s and cover the 40 % / 80 % marks (± 0.75 s), only in windows clear of every fail close-up and the
+  finale. Deterministic (no random draws), so a slot's cast never changes. Gate: longest gap ≤ 4 s (`RESET_GAP`).
+- **Mobile readability:** 2–4 words per card and ≤ 2 lines (bet, prompt, live line and jump cards: one line), Inter 800
+  uppercase in `#FFFFFF` / off-white with a 1.5 px dark stroke + drop shadow, words spaced with a flex `gap: '0.28em'`
+  (`WORD_GAP`); Python's `card_lines` mirrors `cardLines` so the gate measures exactly what renders.
+
+### Visual mastery upgrade (user, 2026-12-03) — new race videos only (`VisualMasteryTests`)
+1. **60 fps smooth motion:** race compositions run at **60 fps** (`FPS` in `spec.ts`, `videoFps()` in `src/timing.ts`,
+   `calculateMetadata` in `Root.tsx`), rendered H.264 CRF 18, **bt709, yuv420p** (`scripts/render-all.mjs`). Beats stay
+   authored in 1/30 s ticks (`TICK = 30`, `fr()`), and the race clock is continuous (`f = frame·30/fps`), so camera
+   zooms, limbs, counters and shakes are sampled twice as often with identical timing. SFX land on `round(tick·fps/30)`;
+   the 0.5 s end fade is 30 frames. The voiced format stays 30 fps.
+2. **Dark-mode contrast, one focus per beat:** secondary text (tags, counters, bet, cards, bubbles) is crisp off-white
+   `#F4F4F6` (`OFF_WHITE`) — never faded grey; the neon accents **#FACC15 gold, #38BDF8 cyan, #EF4444 crimson** (`ACCENTS`)
+   go only on the single focal racer of the beat (`focusAt`: crimson from 2.5 s before a fail through the crash, gold on the
+   winner from the finish run-in, cyan on a tease / reset target or the next racer to fail) — its rim glow, tag ring, counter
+   and route; every other racer is muted toward slate (`mute()`), fallen ones dim further.
+3. **Tactile depth + kinetic pops:** an animated 3.5 % film grain over the whole frame (`Grain`, `GRAIN` 0.03–0.04), a soft
+   outer rim glow on every racer, and a snappy `spring()` scale pop on counter milestones (every 10 KG, every 10 reps, each
+   new DAY / leader) and on every callout / DAYS LATER card.
 
 ## Retired voiced format (until 2026-12-03; render with `--format voiced`) — 4 archetypes × 11 metaphors
 The sections below — through "Topic pool & schemas" — describe the voiced format; they still apply to any voiced video.

@@ -22,7 +22,8 @@ for (const [i, video] of list.entries()) {
   const composition = await selectComposition({ serveUrl, id: video.id, inputProps });
   const out = path.join(root, "output", `${video.id}.mp4`);
   const raw = path.join(root, "output", `${video.id}.raw.mp4`);
-  await renderMedia({ composition, serveUrl, codec: "h264", crf: 18, outputLocation: raw, inputProps, audioBitrate: "192k" });
+  // H.264, BT.709, yuv420p (user, 2026-12-03) — the colour space phones and YouTube expect; race videos come out at 60 fps
+  await renderMedia({ composition, serveUrl, codec: "h264", crf: 18, colorSpace: "bt709", pixelFormat: "yuv420p", outputLocation: raw, inputProps, audioBitrate: "192k" });
   // Normalize loudness for TikTok/Reels (-14 LUFS) using Remotion's bundled ffmpeg; video stream is copied untouched
   execFileSync("npx", ["remotion", "ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], { stdio: "inherit" });
   fs.rmSync(raw);

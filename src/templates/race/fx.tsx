@@ -1,29 +1,69 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { sans } from "../../fonts";
 import { rand } from "../../components/Draw";
 import { joints, type Pose } from "../viral/rig";
-import { fitCaption, fitLabel, textWidth } from "../viral/textfit";
+import { textWidth } from "../viral/textfit";
 import { SAFE } from "../viral/layout";
-import { clamp, easeOut, fr, lerp, rgba, shade, smooth, type RaceSpec, type Weather } from "./spec";
+import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, rgba, shade, smooth, type Accent, type Cam, type Weather } from "./spec";
+import { COL, JUMP_BAND, LINE, OFF_WHITE, OFF_WHITE_RGB, PAD, WORD_GAP, ZONE, calloutLayout, headerLayout, jumpLayout, mute, promptLayout, tooClose, type Box, type TagSpot } from "./zones";
 
 const P = (x: number) => Math.round(x * 10) / 10;
+export const measure = (t: string, s: number, tr?: number) => textWidth(t, s, tr);
+
+// ── clock, springs, camera ───────────────────────────────────────────────────────────────────────────────────────────
+// The race clock in ticks of 1/30 s — continuous, so at 60 fps every motion is sampled twice as often (see spec.ts).
+export const useTick = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return (frame * TICK) / fps;
+};
+// a snappy spring (0 → 1, slight overshoot) measured in ticks — callouts, cards and counter milestones pop with it
+export const pop = (t: number, config: { damping: number; stiffness: number; mass?: number } = { damping: 10, stiffness: 300, mass: 0.6 }) =>
+  t <= 0 ? 0 : spring({ frame: t, fps: TICK, config });
+// ticks since `key` last changed (a counter milestone, a new leader…), up to `span` ticks back; undefined when it didn't
+export const popAgeOf = (key: (t: number) => number | string, f: number, span = 24) => {
+  const f0 = Math.floor(f);
+  for (let k = 0; k <= span; k++) {
+    const t = f0 - k;
+    if (t < 1) return undefined;
+    if (key(t) !== key(t - 1)) return f - t;
+  }
+  return undefined;
+};
+const popScale = (age: number | undefined, amount: number) => (age === undefined || age > 24 ? 1 : 1 + amount * (1 - pop(age)));
+
+// the camera (screen = (scene − cam) × z + (540, 850) + shake): in-scene labels use it to stay inside Zone B
+export type CamState = Cam & { sx: number; sy: number };
+export const CamContext = createContext<CamState>({ x: 540, y: STAGE_MID, z: 1, sx: 0, sy: 0 });
+export const useCam = () => useContext(CamContext);
+const toScreen = (c: CamState, x: number, y: number) => ({ x: (x - c.x) * c.z + 540 + c.sx, y: (y - c.y) * c.z + STAGE_MID + c.sy });
+// 1 while a scene box sits inside Zone B and the x 120–920 column on screen, fading to 0 within 24 px outside it
+export const zoneFade = (c: CamState, b: Box) => {
+  const p0 = toScreen(c, b.x, b.y), p1 = toScreen(c, b.x + b.w, b.y + b.h);
+  const over = Math.max(ZONE.B.top - p0.y, p1.y - ZONE.B.bottom, COL.left - p0.x, p1.x - COL.right, 0);
+  return clamp(1 - over / 24);
+};
 
 // ── racers ───────────────────────────────────────────────────────────────────────────────────────────────────────────
-// Colour-coded glowing stickman on the shared rig skeleton. `mystery` = dark silhouette with a glowing rim (the ??? racer).
-// `strain` 0..1 (the last seconds before a fail): trembling limbs, red-glowing straining arms and sweat drops.
-export const Racer: React.FC<{ pose: Pose; color: string; glow?: number; dim?: number; mystery?: boolean; groundY?: number; hand?: (h: number[]) => React.ReactNode; strain?: number }> = ({ pose, color, glow = 1, dim = 1, mystery = false, groundY, hand, strain = 0 }) => {
-  const f = useCurrentFrame();
+// Colour-coded stickman on the shared rig skeleton with a soft outer rim glow. Single-focus colour hierarchy (user,
+// 2026-12-03): the focal racer of the beat (`focus`) keeps its full colour and wears a neon rim in the beat's accent
+// (gold / cyan / crimson); everyone else is drawn in a muted version of their colour. `mystery` = dark silhouette with a
+// glowing rim (the ??? racer). `strain` 0..1 (the last seconds before a fail): trembling limbs, crimson arms, sweat drops.
+export const Racer: React.FC<{ pose: Pose; color: string; focus?: Accent | null; glow?: number; dim?: number; mystery?: boolean; groundY?: number; hand?: (h: number[]) => React.ReactNode; strain?: number }> = ({ pose, color, focus = null, glow = 1, dim = 1, mystery = false, groundY, hand, strain = 0 }) => {
+  const f = useTick();
   const tr = 5 * strain, jit = (a: number, b: number) => (tr > 0.05 ? Math.sin(f * a + b) * tr : 0);
   const shake = (v: [number, number] | undefined, k: number): [number, number] | undefined => (v ? [v[0] + jit(2.9, k), v[1] + jit(3.7, k + 1)] : v);
   const j = joints(tr > 0.05 ? { ...pose, armF: shake(pose.armF, 1), armB: shake(pose.armB, 2), legF: shake(pose.legF, 3), legB: shake(pose.legB, 4) } : pose);
   const w = 15 * j.s, wt = 19 * j.s;
-  const front = mystery ? "rgb(16,17,22)" : `rgb(${color})`, back = mystery ? "rgb(9,10,13)" : `rgb(${shade(color, 0.55)})`;
-  const seg = (a: number[], b: number[], c: number[], stroke: string, width: number) => (
-    <path d={`M ${P(a[0])} ${P(a[1])} L ${P(b[0])} ${P(b[1])} L ${P(c[0])} ${P(c[1])}`} fill="none" stroke={stroke} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />
+  const c = focus ? color : mute(color);
+  const rimC = focus ? ACCENTS[focus] : c;
+  const front = mystery ? "rgb(16,17,22)" : `rgb(${c})`, back = mystery ? "rgb(9,10,13)" : `rgb(${shade(c, 0.55)})`;
+  const seg = (a: number[], b: number[], cc: number[], stroke: string, width: number) => (
+    <path d={`M ${P(a[0])} ${P(a[1])} L ${P(b[0])} ${P(b[1])} L ${P(cc[0])} ${P(cc[1])}`} fill="none" stroke={stroke} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />
   );
   const body = (rim: boolean) => {
-    const e = rim ? 7 * j.s : 0, cF = rim ? rgba(color, 0.95) : front, cB = rim ? rgba(color, 0.7) : back;
+    const e = rim ? (focus ? 9 : 7) * j.s : 0, cF = rim ? rgba(rimC, 0.95) : front, cB = rim ? rgba(rimC, 0.7) : back;
     return (
       <g>
         {seg(j.sh, j.aB.e, j.aB.h, cB, w + e)}
@@ -35,16 +75,20 @@ export const Racer: React.FC<{ pose: Pose; color: string; glow?: number; dim?: n
       </g>
     );
   };
+  // soft outer rim glow on everyone; the focal racer's rim is the neon accent of the beat
+  const filter = glow <= 0.02 ? undefined : focus
+    ? `drop-shadow(0 0 ${P(5 * j.s)}px ${rgba(rimC, 0.95)}) drop-shadow(0 0 ${P(18 * j.s * glow)}px ${rgba(rimC, 0.85)})`
+    : `drop-shadow(0 0 ${P(9 * j.s * glow)}px ${rgba(c, 0.5)})`;
   return (
-    <g opacity={dim} style={{ filter: glow > 0.02 ? `drop-shadow(0 0 ${P(14 * glow * j.s)}px ${rgba(color, 0.85)})` : undefined }}>
+    <g opacity={dim} style={{ filter }}>
       {groundY !== undefined && <ellipse cx={P(j.hip[0])} cy={groundY + 3} rx={62 * j.s} ry={10 * j.s} fill="#000" opacity={0.55} />}
-      {mystery && body(true)}
+      {(mystery || focus) && body(true)}
       {body(false)}
       {!mystery && <circle cx={P(j.head[0] - 6 * j.s)} cy={P(j.head[1] - 7 * j.s)} r={7 * j.s} fill="#fff" opacity={0.35} />}
       {strain > 0.05 && (
-        <g style={{ filter: `drop-shadow(0 0 ${P(10 * j.s)}px rgba(255,60,40,0.95))` }} opacity={strain * (0.65 + 0.35 * Math.sin(f / 2.2))}>
-          {seg(j.sh, j.aF.e, j.aF.h, "rgb(255,72,48)", w * 0.62)}
-          {seg(j.sh, j.aB.e, j.aB.h, "rgb(255,72,48)", w * 0.62)}
+        <g style={{ filter: `drop-shadow(0 0 ${P(10 * j.s)}px ${rgba(ACCENTS.crimson, 0.95)})` }} opacity={strain * (0.65 + 0.35 * Math.sin(f / 2.2))}>
+          {seg(j.sh, j.aF.e, j.aF.h, `rgb(${ACCENTS.crimson})`, w * 0.62)}
+          {seg(j.sh, j.aB.e, j.aB.h, `rgb(${ACCENTS.crimson})`, w * 0.62)}
         </g>
       )}
       {strain > 0.3 && [0, 1, 2].map((k) => {
@@ -57,9 +101,9 @@ export const Racer: React.FC<{ pose: Pose; color: string; glow?: number; dim?: n
   );
 };
 
-// the instant of a fail: a white snap ring + sparks bursting from the racer (scene coordinates)
-export const Impact: React.FC<{ x: number; y: number; at: number; color: string; size?: number }> = ({ x, y, at, color, size = 1 }) => {
-  const f = useCurrentFrame();
+// the instant of a fail: a white snap ring + white / crimson sparks bursting from the racer (scene coordinates)
+export const Impact: React.FC<{ x: number; y: number; at: number; size?: number }> = ({ x, y, at, size = 1 }) => {
+  const f = useTick();
   const t = (f - at) / 14;
   if (t < 0 || t > 1) return null;
   const k = easeOut(t);
@@ -69,22 +113,22 @@ export const Impact: React.FC<{ x: number; y: number; at: number; color: string;
       <circle cx={x} cy={y} r={(10 + 70 * k) * size} fill="#fff" opacity={0.35 * (1 - t) * (1 - t)} />
       {Array.from({ length: 8 }).map((_, i) => {
         const a = (i / 8) * Math.PI * 2 + 0.3, r0 = (30 + 60 * k) * size, r1 = (54 + 120 * k) * size;
-        return <line key={i} x1={x + Math.cos(a) * r0} y1={y + Math.sin(a) * r0} x2={x + Math.cos(a) * r1} y2={y + Math.sin(a) * r1} stroke={i % 2 ? "#fff" : `rgb(${color})`} strokeWidth={5 * size} strokeLinecap="round" />;
+        return <line key={i} x1={x + Math.cos(a) * r0} y1={y + Math.sin(a) * r0} x2={x + Math.cos(a) * r1} y2={y + Math.sin(a) * r1} stroke={i % 2 ? "#fff" : `rgb(${ACCENTS.crimson})`} strokeWidth={5 * size} strokeLinecap="round" />;
       })}
     </g>
   );
 };
 
-// warm golden spotlight on the winner from the finish on (scene coordinates: x = racer, y = their feet)
-export const GoldenSpot: React.FC<{ x: number; y: number; at: number; top?: number }> = ({ x, y, at, top = 200 }) => {
-  const f = useCurrentFrame();
+// warm golden (#FACC15) spotlight on the winner from the finish on (scene coordinates: x = racer, y = their feet)
+export const GoldenSpot: React.FC<{ x: number; y: number; at: number; top?: number }> = ({ x, y, at, top = ZONE.B.top }) => {
+  const f = useTick();
   if (f < at) return null;
-  const k = smooth((f - at) / 18), pulse = 0.9 + 0.1 * Math.sin(f / 9);
+  const k = smooth((f - at) / 18), pulse = 0.9 + 0.1 * Math.sin(f / 9), g = ACCENTS.gold;
   return (
     <g opacity={k * pulse} style={{ mixBlendMode: "screen" }}>
       <defs>
-        <linearGradient id="goldCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFD27A" stopOpacity="0.05" /><stop offset="1" stopColor="#FFC24A" stopOpacity="0.34" /></linearGradient>
-        <radialGradient id="goldPool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#FFD27A" stopOpacity="0.55" /><stop offset="1" stopColor="#FFB030" stopOpacity="0" /></radialGradient>
+        <linearGradient id="goldCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={`rgb(${g})`} stopOpacity="0.04" /><stop offset="1" stopColor={`rgb(${g})`} stopOpacity="0.3" /></linearGradient>
+        <radialGradient id="goldPool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor={`rgb(${g})`} stopOpacity="0.5" /><stop offset="1" stopColor={`rgb(${g})`} stopOpacity="0" /></radialGradient>
       </defs>
       <polygon points={`${x - 40},${top} ${x + 40},${top} ${x + 190},${y} ${x - 190},${y}`} fill="url(#goldCone)" />
       <ellipse cx={x} cy={y} rx={230} ry={60} fill="url(#goldPool)" />
@@ -92,46 +136,82 @@ export const GoldenSpot: React.FC<{ x: number; y: number; at: number; top?: numb
   );
 };
 
-// name tag: tracked caps on a tinted pill in the racer's colour
-export const Tag: React.FC<{ x: number; y: number; text: string; color: string; size?: number; dim?: number; maxW?: number }> = ({ x, y, text, color, size = 26, dim = 1, maxW = 230 }) => {
-  const fit = fitLabel(text, size, 0.12, maxW - 28);
-  const w = textWidth(text, fit.size, fit.spacing) + 28, h = fit.size * 1.45;
+// ── labels (scene coordinates; they live only inside Zone B and the x 120–920 column on screen) ───────────────────────
+// name tag: crisp off-white tracked caps on a pill — the racer's muted colour, the accent on the focal racer, neutral when out
+export const Tag: React.FC<{ spot: TagSpot; text: string; color: string; focus?: Accent | null; out?: boolean }> = ({ spot, text, color, focus = null, out = false }) => {
+  const k = zoneFade(useCam(), { x: spot.x - spot.w / 2, y: spot.y - spot.h / 2, w: spot.w, h: spot.h });
+  if (k <= 0.01) return null;
+  const ring = focus ? ACCENTS[focus] : out ? OFF_WHITE_RGB : mute(color);
+  const fill = focus ? rgba(ACCENTS[focus], 0.24) : out ? "rgba(255,255,255,0.06)" : rgba(mute(color), 0.2);
   return (
-    <g opacity={dim}>
-      <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={h / 2} fill={rgba(color, 0.2)} stroke={`rgb(${color})`} strokeWidth={2.5} />
-      <text x={x + fit.spacing / 2} y={y + fit.size * 0.36} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={fit.size} letterSpacing={fit.spacing} fill="#fff">{text}</text>
+    <g opacity={k} style={focus ? { filter: `drop-shadow(0 0 10px ${rgba(ACCENTS[focus], 0.75)})` } : undefined}>
+      {/* a solid dark base under the tint: the off-white name stays high-contrast on any floor (Day 365 snow, the golden spot) */}
+      <rect x={spot.x - spot.w / 2} y={spot.y - spot.h / 2} width={spot.w} height={spot.h} rx={spot.h / 2} fill="rgba(8,10,16,0.84)" />
+      <rect x={spot.x - spot.w / 2} y={spot.y - spot.h / 2} width={spot.w} height={spot.h} rx={spot.h / 2} fill={fill} stroke={rgba(ring, out ? 0.4 : 1)} strokeWidth={focus ? 3 : 2.5} />
+      <text x={spot.x + spot.spacing / 2} y={spot.y + spot.size * 0.36} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={spot.size} letterSpacing={spot.spacing} fill={OFF_WHITE}>{text}</text>
     </g>
   );
 };
 
-// live counter above a racer (reps / % / height)
-export const Count: React.FC<{ x: number; y: number; value: string; color: string; size?: number; pop?: number; dim?: number }> = ({ x, y, value, color, size = 44, pop = 0, dim = 1 }) => (
-  <text x={x} y={y} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={size * (1 + 0.18 * pop)} fill="#fff" opacity={dim}
-    style={{ filter: `drop-shadow(0 0 10px ${rgba(color, 0.9)})` }}>{value}</text>
-);
+// live counter above a racer (reps / %): crisp off-white, the accent glow on the focal racer, a snappy spring pop on milestones
+export const countBox = (x: number, y: number, value: string, size: number): Box => {
+  const w = textWidth(value, size);
+  return { x: x - w / 2, y: y - size * 0.78, w, h: size * 0.86 };
+};
+export const Count: React.FC<{ x: number; y: number; value: string; size?: number; focus?: Accent | null; out?: boolean; popAge?: number; hidden?: boolean }> = ({ x, y, value, size = 44, focus = null, out = false, popAge, hidden = false }) => {
+  const s = size * (out ? 0.82 : 1);
+  const k = hidden ? 0 : zoneFade(useCam(), countBox(x, y, value, s));
+  if (k <= 0.01) return null;
+  const sc = out ? 1 : popScale(popAge, 0.34);
+  return (
+    <text x={x} y={y} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={s} fill={OFF_WHITE} opacity={k}
+      transform={sc !== 1 ? `translate(${x} ${y - s * 0.35}) scale(${sc}) translate(${-x} ${-(y - s * 0.35)})` : undefined}
+      style={{ filter: focus ? `drop-shadow(0 0 10px ${rgba(ACCENTS[focus], 0.95)})` : "drop-shadow(0 2px 4px rgba(0,0,0,0.9))" }}>{value}</text>
+  );
+};
 
-// tiny 2–3 word speech bubble (pops in, holds ~1.6 s)
+// tiny 1–3 word speech bubble (pops in, holds ~1.6 s), kept inside Zone B and the column on screen
+const BUBBLE = { size: 30, h: 58 } as const;
+export const bubbleBox = (x: number, y: number, text: string, side: 1 | -1): Box => {
+  const w = textWidth(text, BUBBLE.size, 0.5) + 36;
+  return { x: x + side * 30 - (side < 0 ? w : 0), y: y - BUBBLE.h - 24, w, h: BUBBLE.h };
+};
+export const bubbleOn = (f: number, at: number, hold = 48) => f >= at && f <= at + hold + 8;
 export const Bubble: React.FC<{ x: number; y: number; text: string; at: number; hold?: number; side?: 1 | -1 }> = ({ x, y, text, at, hold = 48, side = 1 }) => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  if (f < at || f > at + hold + 8) return null;
-  const s = spring({ frame: f - at, fps, config: { damping: 11, stiffness: 190 } });
+  const f = useTick();
+  const cam = useCam();
+  if (!bubbleOn(f, at, hold)) return null;
+  const s = pop(f - at, { damping: 11, stiffness: 190 });
   const out = f > at + hold ? 1 - (f - at - hold) / 8 : 1;
-  const size = 30, w = textWidth(text, size, 0.5) + 36, h = 58;
-  const bx = x + side * 30 - (side < 0 ? w : 0), by = y - h - 24;
+  const b = bubbleBox(x, y, text, side);
+  // nudge the bubble (in scene units) so its screen box stays inside Zone B and the column
+  const p0 = toScreen(cam, b.x, b.y), p1 = toScreen(cam, b.x + b.w, b.y + b.h);
+  const dx = (Math.max(0, COL.left + 6 - p0.x) - Math.max(0, p1.x - (COL.right - 6))) / cam.z;
+  const dy = (Math.max(0, ZONE.B.top + 6 - p0.y) - Math.max(0, p1.y - (ZONE.B.bottom - 6))) / cam.z;
+  const bx = b.x + dx, by = b.y + dy, tx = clamp(x + side * 30, bx + 24, bx + b.w - 24);
   return (
     <g opacity={clamp(out)} transform={`translate(${x} ${y}) scale(${0.6 + 0.4 * s}) translate(${-x} ${-y})`}>
-      <rect x={bx} y={by} width={w} height={h} rx={18} fill="#F6F6F2" stroke="#111" strokeWidth={3} />
-      <path d={`M ${x + side * 30} ${by + h - 2} L ${x + side * 8} ${y - 4} L ${x + side * 58} ${by + h - 2} Z`} fill="#F6F6F2" stroke="#111" strokeWidth={3} strokeLinejoin="round" />
-      <rect x={x + side * 30 - (side < 0 ? 28 : 0)} y={by + h - 6} width={28} height={6} fill="#F6F6F2" />
-      <text x={bx + w / 2} y={by + h / 2 + size * 0.36} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={size} fill="#111">{text}</text>
+      <path d={`M ${tx - 14} ${by + b.h - 2} L ${x + side * 8} ${y - 4} L ${tx + 14} ${by + b.h - 2} Z`} fill={OFF_WHITE} stroke="#111" strokeWidth={3} strokeLinejoin="round" />
+      <rect x={bx} y={by} width={b.w} height={b.h} rx={18} fill={OFF_WHITE} stroke="#111" strokeWidth={3} />
+      <rect x={tx - 12} y={by + b.h - 5} width={24} height={4} fill={OFF_WHITE} />
+      <text x={bx + b.w / 2} y={by + b.h / 2 + BUBBLE.size * 0.36} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={BUBBLE.size} fill="#111">{text}</text>
     </g>
   );
 };
+// counters never touch a bubble or each other: bubbles win, then the focal racer, then by priority (hidden while they'd collide)
+export const hiddenCounts = (counts: { i: number; box: Box; prio: number }[], blockers: Box[]) => {
+  const keep: Box[] = [...blockers], hidden = new Set<number>();
+  for (const c of [...counts].sort((a, b) => b.prio - a.prio)) {
+    if (keep.some((k) => tooClose(k, c.box, PAD))) hidden.add(c.i);
+    else keep.push(c.box);
+  }
+  return hidden;
+};
 
+// ── effects ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 // smoke / dust puff after a crash or a burnout
 export const Smoke: React.FC<{ x: number; y: number; at: number; seed?: number; n?: number; life?: number; scale?: number }> = ({ x, y, at, seed = 3, n = 9, life = 42, scale = 1 }) => {
-  const f = useCurrentFrame();
+  const f = useTick();
   const t = (f - at) / life;
   if (t < 0 || t > 1) return null;
   const R = rand(seed + 11);
@@ -148,7 +228,7 @@ export const Smoke: React.FC<{ x: number; y: number; at: number; seed?: number; 
 
 // embers + heat glow while a racer is "burning" (obsession), cooling to smoke when they burn out
 export const Embers: React.FC<{ x: number; y: number; k: number; seed?: number }> = ({ x, y, k, seed = 9 }) => {
-  const f = useCurrentFrame();
+  const f = useTick();
   if (k <= 0.02) return null;
   return (
     <g>
@@ -164,7 +244,7 @@ export const Embers: React.FC<{ x: number; y: number; k: number; seed?: number }
 
 // small speed / effort particles (climbers, reps): streaks streaming away from a point
 export const Streaks: React.FC<{ x: number; y: number; color: string; k: number; dir?: number; seed?: number }> = ({ x, y, color, k, dir = 1, seed = 5 }) => {
-  const f = useCurrentFrame();
+  const f = useTick();
   if (k <= 0.02) return null;
   return (
     <g>
@@ -179,7 +259,7 @@ export const Streaks: React.FC<{ x: number; y: number; color: string; k: number;
 
 // ── weather (screen layer, inside the safe window) ───────────────────────────────────────────────────────────────────
 export const WeatherLayer: React.FC<{ kind: Weather; k?: number }> = ({ kind, k = 1 }) => {
-  const f = useCurrentFrame();
+  const f = useTick();
   if (k <= 0.02 || kind === "clear") return null;
   const W = 1080, H = SAFE.bottom - SAFE.top;
   if (kind === "snow")
@@ -212,77 +292,102 @@ export const WeatherLayer: React.FC<{ kind: Weather; k?: number }> = ({ kind, k 
     </>
   );
 };
-export const isLightning = (f: number) => f % 150 === 137;
+
+// subtle film grain (3.5 %): fresh noise every frame, 2 px grain, over the whole picture (HUD included)
+export const GRAIN = 0.035;
+export const Grain: React.FC = () => {
+  const frame = useCurrentFrame();
+  return (
+    <svg viewBox="0 0 540 960" width={1080} height={1920} preserveAspectRatio="none" style={{ position: "absolute", left: 0, top: 0, opacity: GRAIN, pointerEvents: "none" }}>
+      <filter id="raceGrain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves={1} seed={frame % 97} stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width={540} height={960} filter="url(#raceGrain)" />
+    </svg>
+  );
+};
 
 // ── HUD (screen layer: never moved by the camera) ────────────────────────────────────────────────────────────────────
-const shadow = "0 0 24px rgba(0,0,0,0.85), 0 4px 14px rgba(0,0,0,0.95)";
-// the bet header — on screen at frame 0 (no fade): an optional big live counter line + the bet
-export const Header: React.FC<{ live?: string; bet: string; glow: string; hide?: number }> = ({ live, bet, glow, hide = 0 }) => {
-  const betFit = fitCaption(bet, 50, 42);
+// high-contrast bold sans: white / crisp off-white with a subtle dark stroke + drop shadow; words set with a 0.28 em gap
+const SHADOW = "0 0 22px rgba(0,0,0,0.85), 0 3px 10px rgba(0,0,0,0.95)";
+const STROKE = { WebkitTextStroke: "1.5px rgba(0,0,0,0.55)", paintOrder: "stroke fill" } as const;
+export const Words: React.FC<{ line: string }> = ({ line }) => (
+  <div style={{ display: "flex", justifyContent: "center", gap: `${WORD_GAP}em`, whiteSpace: "nowrap" }}>
+    {line.split(" ").map((w, i) => <span key={i}>{w}</span>)}
+  </div>
+);
+const textBlock = (top: number, size: number): React.CSSProperties => ({
+  position: "absolute", left: COL.left, width: COL.width, top, textAlign: "center", fontFamily: sans, fontWeight: 800, fontSize: size, lineHeight: LINE,
+});
+
+// Zone A — the bet header, on screen at frame 0 (no fade): the live counter line (pops on milestones) over the one-line bet
+export const Header: React.FC<{ live?: string; bet: string; hide?: number; livePop?: number }> = ({ live, bet, hide = 0, livePop }) => {
+  const L = headerLayout(live, bet, measure);
+  const sc = popScale(livePop, 0.16);
   return (
-    <div style={{ position: "absolute", left: SAFE.left, width: SAFE.textW, top: 200, textAlign: "center", fontFamily: sans, color: "#fff", opacity: 1 - hide }}>
-      {live && <div style={{ fontWeight: 800, fontSize: 92, lineHeight: 1.0, letterSpacing: 2, textShadow: `0 0 28px ${rgba(glow, 0.9)}, ${shadow}` }}>{live}</div>}
-      <div style={{ fontWeight: 800, fontSize: betFit.size, lineHeight: 1.1, marginTop: live ? 6 : 0, letterSpacing: 1, textShadow: shadow }}>
-        {betFit.lines.map((l, i) => <div key={i}>{l}</div>)}
+    <div style={{ position: "absolute", inset: 0, opacity: 1 - hide }}>
+      {L.live && (
+        <div style={{ ...textBlock(L.liveTop, L.live.size), color: "#FFFFFF", textShadow: SHADOW, ...STROKE, transform: `scale(${sc})`, transformOrigin: "50% 55%" }}>
+          {L.live.lines.map((l, i) => <Words key={i} line={l} />)}
+        </div>
+      )}
+      <div style={{ ...textBlock(L.betTop, L.bet.size), color: OFF_WHITE, textShadow: SHADOW, ...STROKE }}>
+        {L.bet.lines.map((l, i) => <Words key={i} line={l} />)}
       </div>
     </div>
   );
 };
 
-// 2–3 word callout on the close-up of a fail
-export const Callout: React.FC<{ text: string; color: string; at: number; hold?: number }> = ({ text, color, at, hold = 34 }) => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
+// Zone C — the 2–3 word fail callout, crimson like the failing racer's rim, with a snappy spring pop
+export const Callout: React.FC<{ text: string; at: number; hold?: number }> = ({ text, at, hold = 34 }) => {
+  const f = useTick();
   if (f < at || f > at + hold + 6) return null;
-  const s = spring({ frame: f - at, fps, config: { damping: 9, stiffness: 210 } });
+  const s = pop(f - at, { damping: 9, stiffness: 260, mass: 0.7 });
   const out = f > at + hold ? 1 - (f - at - hold) / 6 : 1;
-  const fit = fitCaption(text, 84, 64);
+  const c = calloutLayout(text, measure), red = ACCENTS.crimson;
   return (
-    <div style={{ position: "absolute", left: SAFE.left, width: SAFE.textW, top: 404, textAlign: "center", fontFamily: sans, fontWeight: 800, fontSize: fit.size, lineHeight: 1.05,
-      color: `rgb(${color})`, opacity: clamp(out) * Math.min(1, s * 1.4), transform: `scale(${0.7 + 0.3 * Math.min(1.1, s)}) rotate(${(1 - Math.min(1, s)) * -4}deg)`,
-      textShadow: `0 0 26px ${rgba(color, 0.75)}, ${shadow}`, WebkitTextStroke: "2px rgba(0,0,0,0.6)" }}>
-      {fit.lines.map((l, i) => <div key={i}>{l}</div>)}
+    <div style={{ ...textBlock(c.top, c.size), color: `rgb(${red})`, opacity: clamp(out) * Math.min(1, s * 1.6), transform: `scale(${0.45 + 0.55 * s}) rotate(${(1 - Math.min(1, s)) * -4}deg)`,
+      textShadow: `0 0 24px ${rgba(red, 0.55)}, ${SHADOW}`, WebkitTextStroke: "2px rgba(0,0,0,0.6)", paintOrder: "stroke fill" }}>
+      {c.lines.map((l, i) => <Words key={i} line={l} />)}
     </div>
   );
 };
 
-// time-jump title card ("30 DAYS LATER") — a flash and a band across the middle for ~1 s; the race keeps going under it
+// Zone C — time-jump card ("30 DAYS LATER"): a flash over the picture, then a dark card across the caption zone for ~1 s
 export const JumpCard: React.FC<{ text: string; at: number; hold?: number }> = ({ text, at, hold = 30 }) => {
-  const f = useCurrentFrame();
+  const f = useTick();
   const t = f - at;
   if (t < 0 || t > hold + 8) return null;
-  const inK = smooth(t / 5), out = t > hold ? 1 - (t - hold) / 8 : 1, flash = t < 4 ? 1 - t / 4 : 0;
+  const inK = smooth(t / 5), out = t > hold ? 1 - (t - hold) / 8 : 1, flash = t < 4 ? 1 - t / 4 : 0, s = pop(t);
+  const c = jumpLayout(text, measure);
   return (
     <>
       {flash > 0 && <div style={{ position: "absolute", left: 0, top: SAFE.top, width: 1080, height: SAFE.bottom - SAFE.top, background: `rgba(255,255,255,${0.45 * flash})` }} />}
-      <div style={{ position: "absolute", left: 0, width: 1080, top: SAFE.mid - 78, height: 156, background: "rgba(0,0,0,0.72)", opacity: clamp(out),
-        borderTop: "3px solid rgba(255,255,255,0.85)", borderBottom: "3px solid rgba(255,255,255,0.85)", transform: `scaleX(${inK})` }} />
-      <div style={{ position: "absolute", left: SAFE.left, width: SAFE.textW, top: SAFE.mid - 46, textAlign: "center", fontFamily: sans, fontWeight: 800, fontSize: 80,
-        letterSpacing: lerp(18, 6, inK), color: "#fff", opacity: clamp(out) * inK, textShadow: shadow, whiteSpace: "nowrap" }}>{text}</div>
+      <div style={{ position: "absolute", left: COL.left, width: COL.width, top: JUMP_BAND.top, height: JUMP_BAND.height, borderRadius: 26, background: "rgba(8,9,12,0.8)", opacity: clamp(out),
+        border: `2px solid ${rgba(OFF_WHITE_RGB, 0.7)}`, transform: `scaleX(${inK})`, boxSizing: "border-box" }} />
+      <div style={{ ...textBlock(c.top, c.size), color: OFF_WHITE, opacity: clamp(out) * inK, transform: `scale(${0.55 + 0.45 * s})`, textShadow: SHADOW, ...STROKE }}>
+        {c.lines.map((l, i) => <Words key={i} line={l} />)}
+      </div>
     </>
   );
 };
 
-// the debate / comment prompt — replaces the bet header and holds to the very last frame (no brand card)
-export const EndPrompt: React.FC<{ text: string; at: number; glow: string }> = ({ text, at, glow }) => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
+// Zone A — the one-line debate / comment prompt: replaces the bet header and holds to the very last frame (no brand card)
+export const EndPrompt: React.FC<{ text: string; at: number }> = ({ text, at }) => {
+  const f = useTick();
   if (f < at) return null;
-  const s = spring({ frame: f - at, fps, config: { damping: 12, stiffness: 170 } });
+  const s = pop(f - at, { damping: 12, stiffness: 170 });
   // one clean line: the largest size (78 → 56 px) at which the whole prompt fits the 800 px column
-  let size = 78;
-  while (size > 56 && textWidth(text, size) > SAFE.textW - 16) size--;
-  const fit = { lines: [text], size };
+  const c = promptLayout(text, measure);
   return (
-    <div style={{ position: "absolute", left: SAFE.left, width: SAFE.textW, top: 206, whiteSpace: "nowrap", textAlign: "center", fontFamily: sans, fontWeight: 800, fontSize: fit.size, lineHeight: 1.08,
-      color: "#fff", opacity: Math.min(1, s * 1.3), transform: `scale(${0.85 + 0.15 * Math.min(1, s)})`,
-      textShadow: `0 0 30px ${rgba(glow, 0.95)}, ${shadow}` }}>
-      {fit.lines.map((l, i) => <div key={i}>{l}</div>)}
+    <div style={{ ...textBlock(c.top, c.size), whiteSpace: "nowrap", color: "#FFFFFF", opacity: Math.min(1, s * 1.3), transform: `scale(${0.85 + 0.15 * Math.min(1, s)})`, textShadow: SHADOW, ...STROKE }}>
+      {c.lines.map((l, i) => <Words key={i} line={l} />)}
     </div>
   );
 };
 
-// subtle camera shake (≤ 5 px, decaying over 12 frames) on every impact: fails, drops, time-jump bass drops
+// subtle camera shake (≤ 5 px, decaying over 12 ticks) on every impact: fails, drops, time-jump bass drops
 export const shakeAt = (impacts: number[], f: number) => {
   let k = 0;
   for (const t0 of impacts) { const t = f - t0; if (t >= 0 && t < 12) k = Math.max(k, Math.pow(1 - t / 12, 1.6)); }
