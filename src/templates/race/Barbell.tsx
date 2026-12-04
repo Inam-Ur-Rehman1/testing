@@ -31,6 +31,21 @@ const plateAt = (r: RaceSpec, f: number) => 24 + 30 * strainAt(r, f); // the pla
 // feet planted on the floor whatever the knees do
 const plant = (p: Pose): Pose => { const j = joints(p); return { ...p, y: p.y + GROUND - Math.max(j.lF.ft[1], j.lB.ft[1]) }; };
 
+// Frame-0 bar-drop (user, 2026-12-04: barbell never looks static): every lifter is already mid-rep at frame 0 — the bar
+// is falling from lockout into a dip-catch (arms buckle, knees drop), bounces off the catch and is driven back to lockout
+// by ~1.1 s, the four lifters staggered 0.07 s apart so the drop ripples across the stage. 0 → 1 = depth of the dip.
+export const OPEN_REP = { start: 0.3, len: 1.1, stagger: 0.07, catchAt: 0.3 } as const;
+export const openDip = (i: number, f: number) => {
+  const u = (f / TICK + OPEN_REP.start - i * OPEN_REP.stagger) / OPEN_REP.len;
+  if (u < 0) return Math.pow(clamp(OPEN_REP.start / OPEN_REP.len + u), 2) * 0.4; // a later lifter is just starting to drop
+  if (u >= 1) return 0;
+  const c = OPEN_REP.catchAt;
+  if (u < c) return Math.pow(u / c, 2); // gravity: the bar falls faster and faster into the catch
+  const k = (u - c) / (1 - c);
+  return (1 - easeOut(k)) * (1 + 0.12 * Math.sin(k * Math.PI * 3) * (1 - k)); // bounce off the catch, drive back up
+};
+export const openCatchTick = (i: number) => fr(OPEN_REP.catchAt * OPEN_REP.len - OPEN_REP.start + i * OPEN_REP.stagger);
+
 // pose + bar of lifter i at tick f
 type Lift = { pose: Pose; bar: { x: number; y: number; rot: number }; after: number; pre: number; win: number };
 const lifter = (r: RaceSpec, i: number, f: number): Lift => {
@@ -39,10 +54,11 @@ const lifter = (r: RaceSpec, i: number, f: number): Lift => {
   const trem = (1.5 + 5 * strain + 10 * pre) * (after >= 0 ? 0 : 1);
   const jx = Math.sin(f * 1.9 + i * 2.1) * trem;
   const win = racer.winner && f >= fr(r.finish) ? smooth((f - fr(r.finish)) / 10) : 0;
-  const bend = 0.15 + 0.45 * strain + 0.5 * pre;
+  const dip = openDip(i, f);
+  const bend = 0.15 + 0.45 * strain + 0.5 * pre + 0.75 * dip;
   let pose: Pose;
   if (after < 0) {
-    const arm = 158 - 16 * strain - 20 * pre + 18 * win;
+    const arm = 158 - 16 * strain - 20 * pre + 18 * win - 34 * dip;
     pose = plant({ x: x0 + jx, y: standY(GROUND, SCALE), scale: SCALE, torso: Math.sin(f / 7 + i) * 2 * strain,
       head: -6 + 10 * pre, armF: [arm, 10 - 6 * win], armB: [-arm, -10 + 6 * win], legF: [12 + bend * 10, bend * 34], legB: [-12 - bend * 10, bend * 34] });
   } else {
@@ -52,7 +68,7 @@ const lifter = (r: RaceSpec, i: number, f: number): Lift => {
   }
   const j = joints(pose);
   const hands = { y: (j.aF.h[1] + j.aB.h[1]) / 2 - 6, x: (j.aF.h[0] + j.aB.h[0]) / 2 };
-  let bar = { x: hands.x, y: hands.y, rot: (j.aF.h[1] - j.aB.h[1]) * 0.15 };
+  let bar = { x: hands.x, y: hands.y, rot: (j.aF.h[1] - j.aB.h[1]) * 0.15 + Math.sin(f * 1.3 + i) * 5 * dip };
   if (after >= 0) {
     // the bar drops: gravity to the floor in 11 ticks, a small bounce, then it rests on its plates (slightly tilted)
     const y0 = lifter(r, i, out - 1).bar.y, floor = GROUND - plateAt(r, out), t = Math.min(after, 11) / 11;
@@ -153,7 +169,8 @@ export const barbell: LayoutKit = {
       }),
     };
   },
-  impacts: (r) => r.racers.filter((x) => x.out !== undefined).flatMap((x) => [fr(x.out!), fr(x.out!) + 11]), // the snap, then the bar hits the floor
+  // the opening catch (one jolt as the drop ripples through), then for each fail the snap and the bar hitting the floor
+  impacts: (r) => [openCatchTick(1), ...r.racers.filter((x) => x.out !== undefined).flatMap((x) => [fr(x.out!), fr(x.out!) + 11])],
   sfx: (r) => {
     const out: Sfx[] = [];
     let last = shownKg(r, 0);
@@ -163,6 +180,7 @@ export const barbell: LayoutKit = {
       const t = fr(x.out);
       out.push({ name: "air-whoosh", at: t - 34, volume: 0.35 }, { name: "day100-drop", at: t, volume: 0.8 }, { name: "clank", at: t + 11, volume: 0.85 }, { name: "crash", at: t + 11, volume: 0.75 });
     });
+    r.racers.forEach((_, i) => out.push({ name: "clank", at: openCatchTick(i), volume: 0.45 })); // the opening catch rattles the plates
     out.push({ name: "deep-hit", at: fr(r.finish), volume: 0.8 });
     return out;
   },

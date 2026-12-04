@@ -48,7 +48,7 @@ class RaceVideoTests(unittest.TestCase):
                 video, res, entry = sample(layout, k)
                 r = video["race"]
                 self.assertTrue(gen.passed(res), (layout, k, res))
-                self.assertTrue(18 <= r["seconds"] <= 26, r["seconds"])  # Creative Director (user, 2026-12-04): 18–26 s
+                self.assertTrue(18 <= r["seconds"] <= 23, r["seconds"])  # retention data (user, 2026-12-04): 18–23 s
                 self.assertLessEqual(r["seconds"] - r["prompt_at"], 1.0 + 1e-9)  # the prompt holds ≤ 1.0 s
                 lo, hi = counts[layout]
                 self.assertTrue(lo <= len(r["racers"]) <= hi)
@@ -690,7 +690,7 @@ class CreativeDirectorTests(unittest.TestCase):
     def test_tight_loop_prompt_under_a_second(self):
         studio = read(f"{RACE_DIR}/RaceStudio.tsx")
         self.assertIn("END_FADE_S = 0.05", studio)
-        self.assertEqual((rs.SECONDS, rs.PROMPT_HOLD), ((18.0, 26.0), 0.9))
+        self.assertEqual((rs.SECONDS, rs.PROMPT_HOLD), ((18.0, 23.0), 0.9))
         video = sample("barbell-elimination")[0]
         slow = json.loads(json.dumps(video))
         slow["race"]["seconds"] = round(slow["race"]["prompt_at"] + 1.5, 1)
@@ -790,6 +790,60 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
         script = read("scripts/generate-elevenlabs-music.py")
         for part in ('"force_instrumental": True', "music_length_ms", "check_licence", "TARGET_LUFS = -10.0", "race-track-4.mp3"):
             self.assertIn(part, script)
+
+
+class MotionPriorityTests(unittest.TestCase):
+    """48 h YouTube Studio data (user, 2026-12-04): motion races held 56–58 % vs the barbell's 44 % → ~75 % motion races,
+    the barbell at most 1 in 6, a moving frame 0 on the barbell, 18–23 s runtime."""
+
+    def run_slots(self, n, history=()):
+        races = [dict(h) for h in history]
+        for _ in range(n):
+            races.append({"layout": rs.layout_order(races)[0]})
+        return [h["layout"] for h in races[len(history):]]
+
+    def test_three_in_four_slots_are_motion_races(self):
+        for start in ([], [{"layout": "barbell-elimination"}], [{"layout": "rope-climb-race"}] * 3, [{"layout": l} for l in rs.LAYOUTS]):
+            seq = self.run_slots(48, start)
+            moving = sum(l in rs.MOVING for l in seq) / len(seq)
+            self.assertGreaterEqual(moving, 0.74, (start, seq))
+            self.assertTrue(all(a != b for a, b in zip(seq, seq[1:])))  # never the same layout twice in a row
+            full = [h["layout"] for h in start] + seq
+            for k in range(len(full) - 5):
+                self.assertLessEqual(full[k:k + 6].count("barbell-elimination"), 1 if k >= len(start) else 2, full[k:k + 6])
+            for k in range(len(seq) - 3):
+                self.assertLessEqual(sum(l not in rs.MOVING for l in seq[k:k + 4]), 1)  # one stationary challenge per 4 at most
+            self.assertTrue({"rope-climb-race", "mountain-climb-race", "escape-chase"} <= set(seq[:4]) | set(seq[4:8]))
+
+    def test_quota_breakers_are_only_a_fallback(self):
+        order = rs.layout_order([{"layout": "barbell-elimination"}])
+        self.assertNotEqual(order[0], "barbell-elimination")
+        self.assertNotIn("barbell-elimination", order)  # never back-to-back, not even as a fallback
+        self.assertEqual(set(order[:3]), set(rs.MOVING))
+        self.assertEqual(order[-1], "pullup-bar-endurance")
+
+    def test_daily_pick_uses_the_priority_order(self):
+        src = read("scripts/auto-generate-daily.py")
+        self.assertIn("race_studio.layout_order(races)", src)
+        self.assertEqual((rs.STATIONARY_GAP, rs.BARBELL_GAP), (3, 5))
+
+    def test_barbell_frame_0_is_a_moving_bar_drop(self):
+        src = read(f"{RACE_DIR}/Barbell.tsx")
+        for part in ("export const openDip", "const dip = openDip(i, f)", "- 34 * dip", "+ 0.75 * dip", "openCatchTick(1)", 'name: "clank", at: openCatchTick(i)'):
+            self.assertIn(part, src)
+        # evaluate the dip curve (pure maths) with Node
+        body = src[src.index("export const OPEN_REP"):src.index("export const openCatchTick")]
+        js = ("const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)); const easeOut=(t)=>1-Math.pow(1-clamp(t),3); const TICK=30;"
+              + body.replace("export const", "const").replace(" as const", "")
+              + "; console.log(JSON.stringify([0,1,2,3].map((i)=>[0,3,6,9,15,24,45].map((f)=>openDip(i,f)))));")
+        js = re.sub(r"\(i: number, f: number\)", "(i, f)", js)
+        res = subprocess.run(["node", "-e", js], capture_output=True, text=True)
+        dips = json.loads(res.stdout)
+        for i, d in enumerate(dips):
+            self.assertGreater(d[0], 0.02, (i, d))  # mid-drop on frame 0 — every lifter
+            self.assertGreater(abs(d[1] - d[0]) + abs(d[2] - d[1]), 0.05, (i, d))  # visibly moving in the first 0.2 s
+            self.assertLess(d[-1], 0.05, (i, d))  # back at lockout by 1.5 s
+        self.assertNotEqual(dips[0][2], dips[3][2])  # staggered: the drop ripples across the lifters
 
 
 if __name__ == "__main__":

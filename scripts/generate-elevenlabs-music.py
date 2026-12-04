@@ -9,6 +9,7 @@ says "generate new ElevenLabs music tracks".
   python3 scripts/generate-elevenlabs-music.py --status     show what is cached / missing (no API call, no credits)
   python3 scripts/generate-elevenlabs-music.py              generate only the MISSING tracks / SFX (needs ELEVENLABS_API_KEY)
   python3 scripts/generate-elevenlabs-music.py --refresh    generate 4 NEW tracks, replacing race-track-1..4.mp3
+  python3 scripts/generate-elevenlabs-music.py --normalize  loudness-normalize cached tracks only (no API call)
 
 The key lives in GitHub Secrets, so the usual way is Actions → "ElevenLabs music tracks" → Run workflow (tick "refresh" for
 new tracks); the workflow commits the files to the branch it ran on. The key is read
@@ -58,17 +59,51 @@ SFX = [
 ]
 
 
+def lufs(path):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128=framelog=quiet", "-f", "null", "-"], capture_output=True, text=True)
+    vals = [float(l.split("I:")[1].split("LUFS")[0]) for l in r.stderr.splitlines() if " I:" in l]
+    return vals[-1] if vals else None
+
+
 def normalize(data):
-    """Loudness-normalize a downloaded track to TARGET_LUFS (true peak -1 dB) so every cached track mixes at the same level.
+    """Loudness-normalize a track to TARGET_LUFS so every cached track mixes at the same level: a measured gain into a
+    -1 dBFS brick-wall limiter, corrected over up to 3 passes, always rendered from the original audio (one re-encode).
     Returns (mp3 bytes, normalized?). Without ffmpeg the track is kept as delivered."""
     if not shutil.which("ffmpeg"):
         return data, False
     with tempfile.TemporaryDirectory() as d:
         src, out = Path(d) / "in.mp3", Path(d) / "out.mp3"
         src.write_bytes(data)
-        r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", f"loudnorm=I={TARGET_LUFS}:TP=-1:LRA=11", "-ar", "44100",
-                            "-c:a", "libmp3lame", "-b:a", "192k", str(out)], capture_output=True)
-        return (out.read_bytes(), True) if r.returncode == 0 and out.exists() else (data, False)
+        level = lufs(src)
+        if level is None:
+            return data, False
+        gain = TARGET_LUFS - level
+        for _ in range(3):
+            r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", f"volume={gain:.2f}dB,alimiter=limit=0.891:level=false:attack=2:release=80",
+                                "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "192k", str(out)], capture_output=True)
+            got = lufs(out) if r.returncode == 0 else None
+            if got is None:
+                return data, False
+            if abs(got - TARGET_LUFS) <= 0.3:
+                break
+            gain += TARGET_LUFS - got
+        return out.read_bytes(), True
+
+
+def normalize_cached():
+    """Loudness-normalize cached tracks the manifest doesn't mark as normalized (no API call, no credits)."""
+    m = read_manifest()
+    done = []
+    for x in m.get("tracks", []):
+        f = AUDIO / x["file"]
+        if x.get("loudness_lufs") is None and f.exists():
+            audio, ok = normalize(f.read_bytes())
+            if ok:
+                f.write_bytes(audio); x["loudness_lufs"] = round(lufs(f), 1); done.append(x["file"])
+    if done:
+        MANIFEST.write_text(json.dumps(m, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"✓ normalized to {TARGET_LUFS} LUFS: {', '.join(done)}")
+    return done
 
 
 def load_voice_module():
@@ -97,6 +132,7 @@ def status():
 
 
 def generate(refresh=False):
+    normalize_cached()
     key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
     if not key:
         print("ELEVENLABS_API_KEY is not set — nothing generated (the procedural synth stays the fallback).")
@@ -137,7 +173,7 @@ def generate(refresh=False):
         (AUDIO / it["file"]).write_bytes(audio)
         m["tracks"] = [x for x in m["tracks"] if x["file"] != it["file"]] + [
             {"file": it["file"], "source": "elevenlabs:music", "model": got[0], "seconds": TRACK_MS / 1000, "format": MUSIC_FORMAT,
-             "instrumental": True, "loudness_lufs": TARGET_LUFS if normed else None, "prompt": it["prompt"], "licence": licence, "generated": today}]
+             "instrumental": True, "loudness_lufs": round(lufs(AUDIO / it["file"]), 1) if normed else None, "prompt": it["prompt"], "licence": licence, "generated": today}]
         print(f"✓ {it['file']} ({got[0]}, {len(got[1]) // 1024} KB)")
     for it in SFX:
         if (SFX_DIR / it["file"]).exists() and any(x["file"] == it["file"] for x in m["sfx"]):
@@ -161,6 +197,9 @@ def generate(refresh=False):
 
 
 if __name__ == "__main__":
+    if "--normalize" in sys.argv:
+        normalize_cached()
+        sys.exit(0)
     if "--status" not in sys.argv:
         sys.exit(generate(refresh="--refresh" in sys.argv))
     for kind, name, ok in status():

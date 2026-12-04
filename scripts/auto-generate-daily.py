@@ -853,7 +853,7 @@ def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pac
     sfx_pack = race_studio.cached_sfx() if sfx_pack is None else sfx_pack
     track = race_studio.pick_track(races, tracks)
     prev = races[-1]["layout"] if races else None
-    order = layout_order or sorted([l for l in race_studio.LAYOUTS if l != prev], key=lambda l: (last_index(races, "layout", l), race_studio.LAYOUTS.index(l)))
+    order = layout_order or race_studio.layout_order(races)
     recent = [h.get("winner") for h in races[-race_studio.WINNER_WINDOW:]]
     casts = {h.get("key") for h in races}
     palette = lru(PALETTES, hist_used, "spotlight_palette", exclude=[h.get("spotlight_palette") for h in hist_used[-PALETTE_WINDOW:]])[0]

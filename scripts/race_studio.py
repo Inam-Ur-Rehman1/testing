@@ -19,7 +19,13 @@ SHORT = {"pullup-bar-endurance": "pullup", "rope-climb-race": "rope", "barbell-e
 # Creative Director (user, 2026-12-04): moving races (labels above the heads, the camera follows, ×1.30–1.35 fail push-ins)
 # vs stationary challenges (the Zone A scoreboard); 18–26 s; the final prompt holds ≤ 1.0 s and cuts straight back to frame 0
 MOVING = ("rope-climb-race", "mountain-climb-race", "escape-chase")
-SECONDS = (18.0, 26.0)
+# Retention data (user, 2026-12-04, 48 h YouTube Studio): rope 57.8 % / mountain 56.6 % stayed-to-watch vs barbell 44.3 % with
+# 0 feed reach → ~75 % of slots are motion races ("who gets to the flag / summit / exit?"): a stationary challenge only when
+# none of the last STATIONARY_GAP races was one (3 motion races, then 1 stationary = 75 %), and the barbell at most once in
+# any 6 consecutive videos (not in the last BARBELL_GAP). Runtime 18–23 s (Avg. % viewed was ~76 % at 28–30 s).
+STATIONARY_GAP = 3
+BARBELL_GAP = 5
+SECONDS = (18.0, 23.0)
 PROMPT_HOLD = 0.9  # seconds the end prompt is on screen (≤ 1.0)
 UNDERDOG = ("pullup-bar-endurance", "rope-climb-race", "mountain-climb-race", "escape-chase")  # the winner starts last
 TAUNT = "TOO SLOW"
@@ -47,6 +53,26 @@ def cached_sfx(root=ROOT):
     except (OSError, ValueError):
         return {}
     return {k: v for k, v in SFX_PACK.items() if (root / "public" / "sfx" / f"{v}.mp3").exists() and str(known.get(f"{v}.mp3", {}).get("licence", "")).startswith("commercial:")}
+
+
+def layout_order(races):
+    """Layouts to try for the next slot, best first: never the previous layout; motion races least-recently-used first;
+    a stationary challenge (pull-up / barbell) only after STATIONARY_GAP motion races, the barbell at most 1 in 6. Layouts
+    that break the quota come last, only as a fallback if no allowed layout can be cast."""
+    prev = races[-1]["layout"] if races else None
+    last = lambda l: max((i for i, h in enumerate(races) if h.get("layout") == l), default=-1)
+    recent = [h.get("layout") for h in races[-STATIONARY_GAP:]]
+    stationary_ok = not any(l not in MOVING for l in recent)
+    def allowed(l):
+        if l in MOVING:
+            return True
+        if not stationary_ok:
+            return False
+        return l != "barbell-elimination" or "barbell-elimination" not in [h.get("layout") for h in races[-BARBELL_GAP:]]
+    cands = [l for l in LAYOUTS if l != prev]
+    # a due stationary slot goes to the stationary layout (LRU); otherwise motion races, least-recently-used first
+    key = lambda l: (not allowed(l), (l in MOVING) if stationary_ok else 0, last(l), LAYOUTS.index(l))
+    return sorted(cands, key=key)
 
 
 def pick_track(races, available):

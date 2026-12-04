@@ -31,8 +31,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Python tools
-        run: pip install mutagen numpy
+      - name: Install Python tools + ffmpeg (loudness-normalizes each track to -10 LUFS)
+        run: |
+          pip install mutagen numpy
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
 
       - name: Generate the ElevenLabs tracks (paid-plan check first; the key is never printed)
         env:

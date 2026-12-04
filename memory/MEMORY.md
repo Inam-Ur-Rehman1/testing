@@ -33,6 +33,8 @@ Read the relevant note before building anything new. These are study notes; buil
 - Race visual mastery (user, 2026-12-03): **60 fps** (H.264, bt709, yuv420p; beats still in 1/30 s ticks), off-white
   #F4F4F6 secondary text, neon gold / cyan / crimson only on the one focal racer per beat (`focusAt`), 3.5 % film grain,
   rim glow, spring() pops on counter milestones + callouts. The request's "organs" don't exist in race videos.
+- Race layout mix (user, 2026-12-04, 48 h Studio data: rope 57.8 % / mountain 56.6 % stayed vs barbell 44.3 %, 0 feed):
+  ~75 % motion races (rope / mountain / escape), barbell ≤ 1 in 6 with a moving frame-0 bar-drop, runtime 18–23 s.
 - Race music (user, 2026-12-04): cached ElevenLabs tracks public/audio/race-track-1..4.mp3, rotated LRU (never back-to-back),
   0.5 s fade, 0.3 s gap before time jumps; generated ON DEMAND only (Actions → "ElevenLabs music tracks", or
   `scripts/generate-elevenlabs-music.py --refresh` when the user says "generate new ElevenLabs music tracks"); scheduled
