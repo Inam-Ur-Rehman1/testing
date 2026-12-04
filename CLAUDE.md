@@ -447,7 +447,9 @@ psych `tactic`.
   is unreliable here (2026-12-03 08:00 and 08:41 UTC both missed; on 2026-12-04 it fired, ~50 min late), so every 15-minute delivery
   check also runs `startMissedRender_()`: when no "Daily forever render" run exists 5 minutes into the current 4-hour UTC
   slot, it dispatches one on `main` (once per slot, property `started:<slot>`); the workflow's one-per-slot check stops any
-  duplicate. The token needs **Actions: Read and write**; read-only only logs how to fix it and delivery carries on. The
+  duplicate. It then watches the slot's runs until one succeeds: when every run of the slot failed (2026-12-04: three
+  failed runs left the 16:00 UTC slot empty) it starts **one retry** (`retried:<slot>`), and gives up with a log line if
+  that fails too; a run cancelled by hand is never retried (`settled:<slot>`). The token needs **Actions: Read and write**; read-only only logs how to fix it and delivery carries on. The
   crons stay as a second path.
 - **Google Drive delivery (automatic, no Claude / chat dependency):** the owner's Apps Script project "CoachFlow Drive
   delivery" (`apps-script/coachflow-drive-delivery.gs`, in the YouTube channel account, **15-minute trigger** — on time for the

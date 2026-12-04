@@ -2,7 +2,10 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const [gsFile, artifactsJson, unzDir, scenario] = process.argv.slice(2);
 const props = {}, created = [], logs = [], dispatched = [];
-const runsInSlot = scenario === "slot-started" ? 1 : 0; // runs GitHub reports since the slot began
+// runs GitHub reports since the slot began
+const RUN = (status, conclusion) => ({ status, conclusion, html_url: "https://github.com/x/actions/runs/1" });
+const runsInSlot = { "slot-started": [RUN("completed", "success")], "slot-running": [RUN("in_progress", null)],
+  "slot-failed": [RUN("completed", "failure")], "slot-cancelled": [RUN("completed", "cancelled")] }[scenario] || [];
 let triggers = [];
 const blob = (name, data) => ({ _n: name, _d: data, getName: () => name, getDataAsString: () => data.toString("utf8"),
   setName(n) { this._n = n; return this; }, setContentType(t) { this._t = t; return this; } });
@@ -17,10 +20,12 @@ const ctx = {
   DriveApp: { getFolderById: () => ({ getName: () => "coachflow-studio", getFilesByName: (n) => it(folderFiles.has(n) ? [1] : []), getFolders: () => it([{ getFilesByName: () => it([]) }]),
     createFile: (b) => { created.push([b._n, b._t]); folderFiles.add(b._n); return b; } }) },
   UrlFetchApp: { fetch: (url, opts = {}) => {
-    if (url.includes("/runs?")) return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ total_count: runsInSlot }) };
+    if (url.includes("/runs?")) return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ total_count: runsInSlot.length, workflow_runs: runsInSlot }) };
     if (url.endsWith("/dispatches")) {
       if (scenario === "read-only-token") return { getResponseCode: () => 403, getContentText: () => '{"message":"Resource not accessible by personal access token"}' };
-      dispatched.push(JSON.parse(opts.payload).ref); return { getResponseCode: () => 204 };
+      dispatched.push(JSON.parse(opts.payload).ref);
+      if (scenario === "slot-failed") runsInSlot.unshift(RUN("completed", "failure")); // the retry runs and fails too
+      return { getResponseCode: () => 204 };
     }
     if (url.includes("/actions/artifacts?")) return { getResponseCode: () => 200, getContentText: () => fs.readFileSync(artifactsJson, "utf8") };
     if (url.endsWith("/zip")) return { getResponseCode: () => 302, getAllHeaders: () => ({ Location: "https://blob.example/signed" }) };
@@ -39,9 +44,13 @@ if (scenario === "fresh-day") {
   vm.runInContext("deliverDailyVideo(); deliverDailyVideo();", ctx);
 } else if (scenario === "setup") {
   vm.runInContext("setup(); deliverDailyVideo();", ctx);
-} else if (["missed-slot", "slot-started", "read-only-token"].includes(scenario)) {
+} else if (["missed-slot", "slot-started", "slot-running", "slot-cancelled", "read-only-token"].includes(scenario)) {
   ctx.Date.now = () => Date.parse("2026-12-03T08:20:00Z"); // 20 min into the 08 UTC slot
   vm.runInContext("deliverDailyVideo(); deliverDailyVideo();", ctx);
+} else if (scenario === "slot-failed") {
+  // every 15-minute check sees the same failed run: exactly one retry, then it gives up
+  ctx.Date.now = () => Date.parse("2026-12-03T08:20:00Z");
+  vm.runInContext("deliverDailyVideo(); deliverDailyVideo(); deliverDailyVideo();", ctx);
 } else if (scenario === "fast") {
   ctx.Date.now = () => new Date(JSON.parse(fs.readFileSync(artifactsJson)).artifacts[0].created_at).getTime() + 3600e3; // pinned: never ages out
   vm.runInContext("useFastDelivery(); deliverDailyVideo();", ctx);
