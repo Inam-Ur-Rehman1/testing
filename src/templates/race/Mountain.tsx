@@ -1,6 +1,6 @@
 import React from "react";
 import { walk, type Pose, joints } from "../viral/rig";
-import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Smoke, measure, pillLifts, popAgeOf, useTick } from "./fx";
+import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Smoke, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
 import { ACCENTS, TICK, clamp, easeOut, focusAt, fr, glide, leaderAt, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
 import { GROUND, OFF_WHITE, mute, PILL, PILL_H, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
@@ -106,7 +106,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const states = r.racers.map((_, i) => state(r, i, f)), heads = states.map((s) => joints(s.pose).head);
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
   // climbers converge on the summit: the pills stack instead of touching (eased over neighbouring ticks)
-  const pills = r.racers.map((_, i) => pillIn(r, i, f)), lift = pillLifts((t) => r.racers.map((_, i) => pillIn(r, i, t)), f);
+  const pills = r.racers.map((_, i) => pillIn(r, i, f)), lift = pillLifts((t) => r.racers.map((_, i) => pillIn(r, i, t)), f, useCam());
   return (
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
       <defs>

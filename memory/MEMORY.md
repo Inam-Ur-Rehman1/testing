@@ -20,6 +20,9 @@ Read the relevant note before building anything new. These are study notes; buil
   drops. No ElevenLabs for race videos; `voice-licence.txt` says `<id> commercial:no-voice` so the Drive delivery takes them.
 - SEO: a bet / curiosity title under 65 characters with #shorts, a 2-line description (hook, then "Who did you pick?" + the
   hashtags), tags exactly shorts / motivation / discipline / mindset / stickman, a pinned question asking who they picked.
+- Race variety never runs dry (user, 2026-12-04): cast × variant (barbell KG ladder / pull-up weather arc / escape hazard
+  fire·flood·sludge·sandstorm) = 119,544 unique videos (≈ 13 years before the first layout runs out); then casts unused
+  for 720 videos, then any passing cast (`VARIETY_MODES`). Race videos never use the static topic pool. Details: CLAUDE.md.
 - Race retention rules + benchmark links: CLAUDE.md "Retention & creative study rules" (twist every ≤ 6 s, fake-out, 1-line prompt). Survival-chase ("Who Escapes?") = built as `escape-chase` (2026-12-04).
 - Race Creative Director upgrade (user, 2026-12-04, new videos only): head pills on moving races / Zone A scoreboard on
   stationary ones (no floor tags) · camera follow + 1.32× fail push-ins on moving races · crown / headband / red aura props
@@ -33,6 +36,8 @@ Read the relevant note before building anything new. These are study notes; buil
 - Race visual mastery (user, 2026-12-03): **60 fps** (H.264, bt709, yuv420p; beats still in 1/30 s ticks), off-white
   #F4F4F6 secondary text, neon gold / cyan / crimson only on the one focal racer per beat (`focusAt`), 3.5 % film grain,
   rim glow, spring() pops on counter milestones + callouts. The request's "organs" don't exist in race videos.
+- Race layout mix (user, 2026-12-04, 48 h Studio data: rope 57.8 % / mountain 56.6 % stayed vs barbell 44.3 %, 0 feed):
+  ~75 % motion races (rope / mountain / escape), barbell ≤ 1 in 6 with a moving frame-0 bar-drop, runtime 18–23 s.
 - Race music (user, 2026-12-04): cached ElevenLabs tracks public/audio/race-track-1..4.mp3, rotated LRU (never back-to-back),
   0.5 s fade, 0.3 s gap before time jumps; generated ON DEMAND only (Actions → "ElevenLabs music tracks", or
   `scripts/generate-elevenlabs-music.py --refresh` when the user says "generate new ElevenLabs music tracks"); scheduled

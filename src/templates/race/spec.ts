@@ -20,6 +20,7 @@ export type RaceRacer = {
 };
 export type RaceEvent = { at: number; card: string; weather?: Weather; day?: number }; // time-jump title card
 export type Weather = "clear" | "rain" | "snow" | "storm" | "dawn";
+export type Hazard = "fire" | "flood" | "toxic" | "sand"; // escape-chase: what chases the runners (2026-12-04)
 export type RaceSpec = {
   layout: RaceLayout;
   seconds: number; // 18–26 s (Creative Director, user 2026-12-04)
@@ -35,6 +36,7 @@ export type RaceSpec = {
   resets?: RaceReset[]; // attention resets between the beats (the generator keeps a reset at least every 4 s)
   music?: { seed?: number; track?: string }; // track = a cached ElevenLabs file in public/audio (race-track-N.mp3); none → procedural synth
   sfx_pack?: { impact?: string; whoosh?: string }; // cached ElevenLabs SFX in public/sfx, layered on the impacts / push-ins when present
+  hazard?: Hazard; // escape-chase only; default "fire"
   twist?: "underdog"; // the winner starts last while the others flash "TOO SLOW", then overtakes
 };
 // an attention reset: the camera pushes in on one racer (at = seconds, focus = racer index), holds, and pulls back out wide

@@ -32,7 +32,7 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
 - **End:** the one-line, 2–4 word debate / comment prompt ("WHICH ONE ARE YOU?", "WHO DID YOU PICK?", "WHO IS ??? COMMENT.")
   replaces the bet header in Zone A and holds to the last frame, over the still-visible race — never "COACHFLOW", "FOLLOW
   FOR MORE" or any brand card.
-- **Length 18–26 s** (Creative Director, 2026-12-04; the generator makes ≈ 19–20.5 s).
+- **Length 18–23 s** (retention data, user 2026-12-04; the generator makes ≈ 19.2–20.2 s).
 - **Music = cached ElevenLabs tracks (user, 2026-12-04), see "ElevenLabs music tracks" below;** the procedural fallback when
   none is cached is a driving synthwave track per video (`generate-audio-assets.py --race`: 122–131 BPM; key / tempo / progression seeded per
   video, four-on-the-floor kick, side-chained bass, pads, a 16th-note arp, a riser into every event) exactly as long as the
@@ -40,11 +40,33 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
   and time jump. Every sound fades over the final 0.5 s so the loop back to frame 0 is clean. All synthesized here → owned.
 - **No voice:** race videos are `voice: "none"`; the workflow skips the ElevenLabs step (no key needed) and the generator
   writes `output/voice-licence.txt` as `<id> commercial:no-voice`, which the Drive delivery accepts (`^<id> commercial:`).
+- **Layout mix — motion races first (user, 2026-12-04, 48 h YouTube Studio data: rope 57.8 % / mountain 56.6 % stayed to
+  watch vs barbell 44.3 % with 0 feed reach):** `race_studio.layout_order` → ~**75 %** of slots are "who gets to the flag /
+  summit / exit?" motion races (`rope-climb-race`, `mountain-climb-race`, `escape-chase`, least-recently-used); a
+  stationary challenge (pull-up / barbell) only after 3 motion races in a row (`STATIONARY_GAP`), the **barbell at most 1 in
+  6** videos (`BARBELL_GAP` 5; in practice 1 in 8); layouts that break the quota are only a fallback; never the same layout
+  twice in a row. The barbell opens mid-rep (`openDip` in `Barbell.tsx`): at frame 0 every bar is already dropping into a
+  dip-catch (arms buckle, knees drop, plates rattle — a clank per lifter, one shake), rippling 0.07 s across the lifters,
+  driven back to lockout by ~1 s — frame-0 motion 2.2 % → 16 % of Zone B (`MotionPriorityTests`).
 - **Casting** (`scripts/race_studio.py`): trait libraries (losers, surgers, burnouts, quitters, winners, rookies — each trait
   has its own glowing colour), jittered beats, rotated palette. **Rotation:** the layout never repeats back-to-back
   (least-recently-used first) · a cast never repeats · the winner trait doesn't headline again within the last **7** videos
   (the barbell's ??? is exempt) · palette not in the last 2.
-- **Checks on every video:** structure (racer counts, one winner, fails ≥ 4 s apart, 18–26 s, the end prompt ≤ 1.0 s, an attention reset at least
+- **Endless variety — never "out of topics" (user, 2026-12-04):** race videos never read the static topic pool
+  (`config/viral-topics.json` is the retired voiced format's). Each video = a cast from the trait libraries × a visible
+  **variant** that is part of the uniqueness key (`cast_key` = `layout:NAMES|variant`): barbell = one of 55 weight ladders
+  (`COUNTERS`, 40–80 → 200–300 KG, 10 KG pops) · pull-up = one of 8 escalating weather arcs over the 3 DAYS LATER cards
+  (`WEATHER`, clear / rain / storm / snow / dawn) · escape = the hazard (`HAZARDS`: fire, flood, toxic "SLUDGE", sandstorm —
+  its own wave colours in `Escape.tsx`, plus "WHO OUTRUNS THE {H}?" / "ESCAPE THE {H}" headers and "Who Outruns the {H}?"
+  titles). A variant never repeats the last 2 of its layout (`recent_variants`). History keys from before variants (no
+  `|`) block every variant of that cast (`cast_used`). Capacity: barbell 44,880 · pull-up 6,912 · rope 9,720 · mountain
+  7,056 · escape 50,976 = **119,544 unique videos**; at the 75 % motion mix the first layout (mountain) runs out of fresh
+  casts after ≈ 13 years. Even then it never stops: `race_video` tries `VARIETY_MODES` in order — `fresh` (never used;
+  the original seeds, so a slot's video is unchanged) → `rotate` (a cast not used in the last `REPEAT_WINDOW` = 720
+  videos ≈ 120 days, winner cooldown kept) → `reuse` (any cast that passes every other check) — and records `variety` in
+  the history entry; `check(video, used, safety, mode)` applies the same window. `--simulate 2190` (one year) = 2,190 fresh
+  casts, 0 violations; `EndlessVarietyTests` force exhaustion with a 1-cast library and assert the generator never stops.
+- **Checks on every video:** structure (racer counts, one winner, fails ≥ 4 s apart, 18–23 s, the end prompt ≤ 1.0 s, an attention reset at least
   every 4 s and at ~40 % / ~80 %, the opening tease by 2 s, resets never colliding with a fail or the finale), variety,
   advertiser-friendly text, safe-zone text fit (bet, prompt, live line and jump cards 2–4 words on ONE line, callouts 2–3
   words ≤ 2 lines, callout and jump card never on screen together, bubbles ≤ 3 words, names ≤ 13 characters — all measured
@@ -157,7 +179,8 @@ Geometry in `src/templates/race/zones.ts` (pure, tested with the real Inter metr
 Supersedes the older lines above where they differ (`CreativeDirectorTests` in `tests/test_race_studio.py`).
 1. **Labels:** *moving* races (`rope-climb-race`, `mountain-climb-race`, `escape-chase` = `MOVING`) carry a colour-coded
    `HeadPill` 18 px above each racer's head (name + live % / metres, a pointer to the head; tracks the racer's exact x / y;
-   `stackPills` lifts lower-priority pills so no two are < 20 px apart, the focal racer's pill never moves; an out pill
+   `stackPills` lifts lower-priority pills so no two are < 20 px apart — stacked after the x 120–920 column clamp
+   (`pillShift`, 2026-12-04), so a pill pushed in from the frame edge never covers a neighbour — the focal racer's pill never moves; an out pill
    fades 1 s after the fail and returns dimmed after the finish). *Stationary* challenges (`barbell-elimination`,
    `pullup-bar-endurance`) use the Zone A **`Scoreboard`** (`BOARD` / `boardLayout` in `zones.ts`): the bet as a one-line
    title (44 → 30 px) over a row (y 262–358, inside the 240–360 band) of a hub (KG / DAY) + one cell per racer (colour bar,
@@ -180,7 +203,9 @@ Supersedes the older lines above where they differ (`CreativeDirectorTests` in `
 ### ElevenLabs music tracks (user, 2026-12-04) — new race videos only; never re-render delivered or uploaded ones
 - **Cache:** `public/audio/race-track-1.mp3` … `race-track-4.mp3` = 4 distinct 30 s instrumentals (high-energy motivational
   phonk / dark driving synth, instant energy, a build-up and a beat drop at ~11–12 s, zero vocals: `force_instrumental`),
-  made with the ElevenLabs Music API and loudness-normalized to -10 LUFS (≈ the synth's -9.3); optional SFX
+  made with the ElevenLabs Music API (`music_v2_5`, generated 2026-12-04, Starter = commercial) and loudness-normalized
+  toward -10 LUFS (measured gain → -1 dBFS limiter, ≤ 3 passes from the original; measured -11.1 / -10.2 / -10.0 / -10.1,
+  recorded per file; `--normalize` re-does it without an API call; the workflow installs ffmpeg for it); optional SFX
   `public/sfx/eleven-impact.mp3` / `eleven-whoosh.mp3` (Sound Effects API). `public/audio/race-tracks.json` records each
   file's prompt, model and `licence` (`commercial:<plan>` from `/v1/user/subscription`; a free plan stops the run).
   ElevenLabs music terms: paid plans = online commercial use (not film / TV / radio), no attribution.
@@ -411,7 +436,7 @@ psych `tactic`.
   or "Uploaded", so the old pair must be deleted from Drive first — by the owner: files the delivery script made belong to
   the channel account, which Claude's Drive connector can't delete.
 - **Render clock = the delivery Apps Script (user, 2026-12-03: "provide videos before every 4 hour").** GitHub's `schedule`
-  never fired in this repo (0 scheduled runs ever; 2026-12-03 08:00 and 08:41 UTC both missed), so every 15-minute delivery
+  is unreliable here (2026-12-03 08:00 and 08:41 UTC both missed; on 2026-12-04 it fired, ~50 min late), so every 15-minute delivery
   check also runs `startMissedRender_()`: when no "Daily forever render" run exists 5 minutes into the current 4-hour UTC
   slot, it dispatches one on `main` (once per slot, property `started:<slot>`); the workflow's one-per-slot check stops any
   duplicate. The token needs **Actions: Read and write**; read-only only logs how to fix it and delivery carries on. The

@@ -38,6 +38,11 @@ export type CamState = Cam & { sx: number; sy: number };
 export const CamContext = createContext<CamState>({ x: 540, y: STAGE_MID, z: 1, sx: 0, sy: 0 });
 export const useCam = () => useContext(CamContext);
 const toScreen = (c: CamState, x: number, y: number) => ({ x: (x - c.x) * c.z + 540 + c.sx, y: (y - c.y) * c.z + STAGE_MID + c.sy });
+// the scene-x shift that keeps a w-wide head pill centred at x inside the x 120–920 column on screen (0 when it already fits)
+export const pillShift = (c: CamState, x: number, w: number) => {
+  const p0 = toScreen(c, x - w / 2, 0), p1 = toScreen(c, x + w / 2, 0);
+  return (Math.max(0, COL.left + 4 - p0.x) - Math.max(0, p1.x - (COL.right - 4))) / c.z;
+};
 // 1 while a scene box sits inside Zone B and the x 120–920 column on screen, fading to 0 within 24 px outside it
 export const zoneFade = (c: CamState, b: Box) => {
   const p0 = toScreen(c, b.x, b.y), p1 = toScreen(c, b.x + b.w, b.y + b.h);
@@ -469,8 +474,7 @@ export const HeadPill: React.FC<{ x: number; headTop: number; feetY: number; lif
   const w = pillWidth(name, value, measure), h = PILL_H;
   const y = headTop - PILL.above - h - lift, below = false;
   void feetY;
-  const p0 = toScreen(cam, x - w / 2, y), p1 = toScreen(cam, x + w / 2, y + h);
-  const dx = (Math.max(0, COL.left + 4 - p0.x) - Math.max(0, p1.x - (COL.right - 4))) / cam.z;
+  const dx = pillShift(cam, x, w);
   const k = zoneFade(cam, { x: x - w / 2 + dx, y, w, h }) * (1 - gone);
   if (k <= 0.01) return null;
   const cx = x + dx, sc = out ? 1 : popScale(popAge, 0.22);
@@ -533,14 +537,17 @@ export const Scoreboard: React.FC<{ bet: string; hub: { label: string; value: st
 export const pillGone = (out: number | undefined, finish: number, t: number) =>
   out === undefined || t < out ? 0 : clamp((t - out - 1.0) / 0.4) * (1 - clamp((t - finish - 0.3) / 0.4));
 // pill stacking eased over ± 9 ticks (sampled every 3), so a pill that has to make room glides up and back down
-export const pillLifts = (pills: (t: number) => PillIn[], f: number, half = 9, step = 3) => {
+// `cam`: stack the pills where HeadPill draws them — after the column clamp (pillShift) — so a pill pushed in from the
+// frame edge can never land on its neighbour (2026-12-04)
+export const pillLifts = (pills: (t: number) => PillIn[], f: number, cam?: CamState, half = 9, step = 3) => {
+  const placed = (t: number) => pills(t).map((p) => (cam ? { ...p, x: p.x + pillShift(cam, p.x, p.w) } : p));
   let acc: number[] | null = null, n = 0;
   for (let d = -half; d <= half; d += step) {
-    const l = stackPills(pills(Math.max(0, f + d))), wgt = half + step - Math.abs(d);
+    const l = stackPills(placed(Math.max(0, f + d))), wgt = half + step - Math.abs(d);
     acc = acc ? acc.map((a, i) => a + l[i] * wgt) : l.map((v) => v * wgt);
     n += wgt;
   }
   // never below the stacking this very tick needs, so two pills never touch while the easing catches up
-  const now = stackPills(pills(f));
+  const now = stackPills(placed(f));
   return (acc ?? []).map((a, i) => Math.max(a / n, now[i]));
 };

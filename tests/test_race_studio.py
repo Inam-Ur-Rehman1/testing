@@ -48,7 +48,7 @@ class RaceVideoTests(unittest.TestCase):
                 video, res, entry = sample(layout, k)
                 r = video["race"]
                 self.assertTrue(gen.passed(res), (layout, k, res))
-                self.assertTrue(18 <= r["seconds"] <= 26, r["seconds"])  # Creative Director (user, 2026-12-04): 18–26 s
+                self.assertTrue(18 <= r["seconds"] <= 23, r["seconds"])  # retention data (user, 2026-12-04): 18–23 s
                 self.assertLessEqual(r["seconds"] - r["prompt_at"], 1.0 + 1e-9)  # the prompt holds ≤ 1.0 s
                 lo, hi = counts[layout]
                 self.assertTrue(lo <= len(r["racers"]) <= hi)
@@ -290,7 +290,7 @@ class MicroDramaTests(unittest.TestCase):
         reacts = [b for x in r["racers"] if not x.get("winner") for b in x.get("bubbles", [])]
         self.assertTrue(any(b["text"] == "HOW?!" and b["at"] >= r["finish"] for b in reacts), reacts)
         r = sample("pullup-bar-endurance")[0]["race"]
-        self.assertEqual([e["weather"] for e in r["events"]], ["clear", "rain", "snow"])
+        self.assertIn(tuple(e["weather"] for e in r["events"]), rs.WEATHER)  # one of the escalating arcs (2026-12-04)
         burn = next(x for x in r["racers"] if x["role"] == "burnout")
         self.assertIn("HOW?!", [b["text"] for b in burn["bubbles"]])
         r = sample("mountain-climb-race")[0]["race"]
@@ -664,7 +664,8 @@ class CreativeDirectorTests(unittest.TestCase):
             video, res, _ = sample("escape-chase", k)
             r = video["race"]
             self.assertEqual(sorted(x["role"] for x in r["racers"]), ["burnout", "caught", "comeback", "surge"])
-            self.assertIn(r["header"], ("WHO SURVIVES?", "WHO ESCAPES?", "WHO MAKES IT OUT?"))
+            self.assertIn(r["header"], ("WHO SURVIVES?", "WHO ESCAPES?", "WHO MAKES IT OUT?",
+                                    *(h.replace("{H}", rs.HAZARDS[r["hazard"]]) for h in rs.HAZARD_HEADERS)))
             self.assertTrue(video["id"].startswith("escape-"))
         src = read(f"{RACE_DIR}/Escape.tsx")
         for part in ("const Wave", "EXIT", "engulfAt", "world: exitWorld", "ESCAPES"):
@@ -690,7 +691,7 @@ class CreativeDirectorTests(unittest.TestCase):
     def test_tight_loop_prompt_under_a_second(self):
         studio = read(f"{RACE_DIR}/RaceStudio.tsx")
         self.assertIn("END_FADE_S = 0.05", studio)
-        self.assertEqual((rs.SECONDS, rs.PROMPT_HOLD), ((18.0, 26.0), 0.9))
+        self.assertEqual((rs.SECONDS, rs.PROMPT_HOLD), ((18.0, 23.0), 0.9))
         video = sample("barbell-elimination")[0]
         slow = json.loads(json.dumps(video))
         slow["race"]["seconds"] = round(slow["race"]["prompt_at"] + 1.5, 1)
@@ -790,6 +791,168 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
         script = read("scripts/generate-elevenlabs-music.py")
         for part in ('"force_instrumental": True', "music_length_ms", "check_licence", "TARGET_LUFS = -10.0", "race-track-4.mp3"):
             self.assertIn(part, script)
+
+
+class MotionPriorityTests(unittest.TestCase):
+    """48 h YouTube Studio data (user, 2026-12-04): motion races held 56–58 % vs the barbell's 44 % → ~75 % motion races,
+    the barbell at most 1 in 6, a moving frame 0 on the barbell, 18–23 s runtime."""
+
+    def run_slots(self, n, history=()):
+        races = [dict(h) for h in history]
+        for _ in range(n):
+            races.append({"layout": rs.layout_order(races)[0]})
+        return [h["layout"] for h in races[len(history):]]
+
+    def test_three_in_four_slots_are_motion_races(self):
+        for start in ([], [{"layout": "barbell-elimination"}], [{"layout": "rope-climb-race"}] * 3, [{"layout": l} for l in rs.LAYOUTS]):
+            seq = self.run_slots(48, start)
+            moving = sum(l in rs.MOVING for l in seq) / len(seq)
+            self.assertGreaterEqual(moving, 0.74, (start, seq))
+            self.assertTrue(all(a != b for a, b in zip(seq, seq[1:])))  # never the same layout twice in a row
+            full = [h["layout"] for h in start] + seq
+            for k in range(len(full) - 5):
+                self.assertLessEqual(full[k:k + 6].count("barbell-elimination"), 1 if k >= len(start) else 2, full[k:k + 6])
+            for k in range(len(seq) - 3):
+                self.assertLessEqual(sum(l not in rs.MOVING for l in seq[k:k + 4]), 1)  # one stationary challenge per 4 at most
+            self.assertTrue({"rope-climb-race", "mountain-climb-race", "escape-chase"} <= set(seq[:4]) | set(seq[4:8]))
+
+    def test_quota_breakers_are_only_a_fallback(self):
+        order = rs.layout_order([{"layout": "barbell-elimination"}])
+        self.assertNotEqual(order[0], "barbell-elimination")
+        self.assertNotIn("barbell-elimination", order)  # never back-to-back, not even as a fallback
+        self.assertEqual(set(order[:3]), set(rs.MOVING))
+        self.assertEqual(order[-1], "pullup-bar-endurance")
+
+    def test_daily_pick_uses_the_priority_order(self):
+        src = read("scripts/auto-generate-daily.py")
+        self.assertIn("race_studio.layout_order(races)", src)
+        self.assertEqual((rs.STATIONARY_GAP, rs.BARBELL_GAP), (3, 5))
+
+    def test_barbell_frame_0_is_a_moving_bar_drop(self):
+        src = read(f"{RACE_DIR}/Barbell.tsx")
+        for part in ("export const openDip", "const dip = openDip(i, f)", "- 34 * dip", "+ 0.75 * dip", "openCatchTick(1)", 'name: "clank", at: openCatchTick(i)'):
+            self.assertIn(part, src)
+        # evaluate the dip curve (pure maths) with Node
+        body = src[src.index("export const OPEN_REP"):src.index("export const openCatchTick")]
+        js = ("const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)); const easeOut=(t)=>1-Math.pow(1-clamp(t),3); const TICK=30;"
+              + body.replace("export const", "const").replace(" as const", "")
+              + "; console.log(JSON.stringify([0,1,2,3].map((i)=>[0,3,6,9,15,24,45].map((f)=>openDip(i,f)))));")
+        js = re.sub(r"\(i: number, f: number\)", "(i, f)", js)
+        res = subprocess.run(["node", "-e", js], capture_output=True, text=True)
+        dips = json.loads(res.stdout)
+        for i, d in enumerate(dips):
+            self.assertGreater(d[0], 0.02, (i, d))  # mid-drop on frame 0 — every lifter
+            self.assertGreater(abs(d[1] - d[0]) + abs(d[2] - d[1]), 0.05, (i, d))  # visibly moving in the first 0.2 s
+            self.assertLess(d[-1], 0.05, (i, d))  # back at lockout by 1.5 s
+        self.assertNotEqual(dips[0][2], dips[3][2])  # staggered: the drop ripples across the lifters
+
+
+class EndlessVarietyTests(unittest.TestCase):
+    """User, 2026-12-04: the generator must never stop with "out of topics" at 6 videos a day. Race videos never read the
+    static topic pool; they cast from trait libraries × a visible variant (weight ladder / weather arc / hazard), and when
+    every fresh cast is used they fall back to casts not seen for REPEAT_WINDOW videos, then to any cast that passes."""
+
+    def setUp(self):
+        self.saved = {k: getattr(rs, k) for k in ("TRAITS", "COUNTERS", "WEATHER", "HAZARDS", "REPEAT_WINDOW")}
+
+    def tearDown(self):
+        for k, v in self.saved.items():
+            setattr(rs, k, v)
+
+    def _simulate(self, n, start="20990101-00"):
+        sim, t = [], dt.datetime.strptime(start, "%Y%m%d-%H").replace(tzinfo=dt.timezone.utc)
+        for k in range(n):
+            got = gen.race_video(sim, rs.slot_key(t + dt.timedelta(hours=4 * k)), tracks=[], sfx_pack={})
+            self.assertIsNotNone(got, f"the generator stopped at slot {k}")
+            video, res, entry = got
+            self.assertTrue(gen.passed(res), res)
+            sim.append(entry)
+        return sim
+
+    def test_never_stops_when_every_cast_is_used(self):
+        # a tiny library: 1 cast per layout (barbell 1, pull-up 1, rope 1, mountain 1, escape 1), one variant each
+        rs.TRAITS = {"loser": ["FEAR", "DOUBT", "PANIC"], "surge": ["EGO", "HYPE"], "burnout": ["OBSESSION"], "quitter": ["MOOD"],
+                     "winner": ["GRIT"], "rookie": ["DAY 1"]}
+        rs.COUNTERS, rs.WEATHER, rs.HAZARDS, rs.REPEAT_WINDOW = [(60, 240)], [("clear", "rain", "snow")], {"fire": "FIRE"}, 6
+        sim = self._simulate(40)
+        modes = [h["variety"] for h in sim]
+        self.assertEqual(modes[0], "fresh")
+        self.assertIn("rotate", modes)  # an old cast comes back once it is out of the last REPEAT_WINDOW videos
+        self.assertTrue(all(a["layout"] != b["layout"] for a, b in zip(sim, sim[1:])))  # the layout still never repeats
+
+    def test_fresh_casts_first_and_fresh_seeds_unchanged(self):
+        sim = self._simulate(30)
+        self.assertTrue(all(h["variety"] == "fresh" for h in sim))
+        keys = [h["key"] for h in sim]
+        self.assertEqual(len(keys), len(set(keys)))
+        mode, layout, seed = next(gen._race_attempts("20990101-00", ["rope-climb-race"], 0))
+        self.assertEqual((mode, seed), ("fresh", gen.zlib.crc32(b"20990101-00:rope-climb-race:0")))  # same video as before
+
+    def test_variant_is_part_of_the_cast_key(self):
+        esc = sample("escape-chase")[2]["key"]
+        self.assertRegex(esc, r"^escape-chase:.+\|(fire|flood|toxic|sand)$")
+        self.assertRegex(sample("barbell-elimination")[2]["key"], r"\|\d+-\d+kg$")
+        self.assertRegex(sample("pullup-bar-endurance")[2]["key"], r"\|\w+-\w+-\w+$")
+        self.assertNotIn("|", sample("rope-climb-race")[2]["key"])
+        base = esc.split("|")[0]
+        self.assertTrue(rs.cast_used(esc, {base}))  # history from before variants blocks every variant of that cast
+        self.assertFalse(rs.cast_used(base + "|flood", {base + "|fire"}))
+
+    def test_check_modes(self):
+        video, _, entry = sample("escape-chase")
+        old = dict(entry, layout="rope-climb-race", winner="?")  # same cast + hazard; winner cooldown not in play
+        hist = [old] + [{"format": "race", "layout": "rope-climb-race", "key": f"x{i}", "winner": "?"} for i in range(3)]
+        hist[-1]["layout"] = "mountain-climb-race"
+        for h in hist:
+            h["format"] = "race"
+        bad = lambda mode: rs.check(video, hist, gen.safety_failures, mode)["inauthentic_content"]
+        self.assertTrue(bad("fresh"))
+        rs.REPEAT_WINDOW = 2
+        self.assertFalse(bad("rotate"))  # used 4 videos ago, outside a window of 2
+        rs.REPEAT_WINDOW = 10
+        self.assertTrue(bad("rotate"))
+        self.assertFalse(bad("reuse"))
+        self.assertTrue(bad("nonsense"))
+
+    def test_every_hazard_and_weather_arc_renders(self):
+        esc = read(f"{RACE_DIR}/Escape.tsx")
+        for hz, word in rs.HAZARDS.items():
+            self.assertRegex(esc, rf"\b{hz}: \{{ stops")
+            for h in rs.HAZARD_HEADERS:
+                text = h.replace("{H}", word)
+                self.assertTrue(2 <= len(text.split()) <= 4 and rs.card_lines(text, 36, lines=1), text)
+            self.assertFalse(gen.safety_failures(f"Who Outruns the {word.title()}? the {word.lower()} swallows the slow ones"))
+        kinds = set(re.search(r'export type Weather = ([^;]+);', read(f"{RACE_DIR}/spec.ts")).group(1).replace('"', "").split(" | "))
+        for arc in rs.WEATHER:
+            self.assertEqual(len(arc), 3)
+            self.assertLessEqual(set(arc), kinds)
+        self.assertEqual(len(set(rs.WEATHER)), len(rs.WEATHER))
+
+    def test_capacity_lasts_years(self):
+        from itertools import combinations
+        T = rs.TRAITS
+        barbell = sum(1 for c in combinations(T["loser"], 3) if all(rs.board_fits(n, 4) for n in c)) * len(rs.COUNTERS)
+        pullup = len({(q, b, w) for q in T["quitter"] for b in T["burnout"] for w in T["winner"] if len({q, b, w}) == 3}) * len(rs.WEATHER)
+        escape = len({frozenset(x) for x in ((c, b, s, w) for c in T["loser"] for b in T["burnout"] for s in T["surge"] for w in T["winner"])
+                      if len(x) == 4}) * len(rs.HAZARDS)
+        per_year = 6 * 365
+        self.assertGreater(pullup / (per_year / 8), 10)  # pull-up ≈ 1 in 8 videos → > 10 years of fresh casts
+        self.assertGreater(barbell / (per_year / 8), 50)
+        self.assertGreater(escape / (per_year / 4), 50)
+
+    def test_head_pills_stack_after_the_column_clamp(self):
+        # a pill pushed in from the frame edge (HeadPill's column clamp) is stacked where it is drawn, so it never covers a neighbour
+        fx = read(f"{RACE_DIR}/fx.tsx")
+        self.assertIn("const dx = pillShift(cam, x, w);", fx)
+        self.assertIn("p.x + pillShift(cam, p.x, p.w)", fx)
+        for f in ("Rope.tsx", "Mountain.tsx", "Escape.tsx"):
+            self.assertRegex(read(f"{RACE_DIR}/{f}"), r"pillLifts\(.+, f, (useCam\(\)|cam)\)", f)
+
+    def test_variants_do_not_repeat_back_to_back(self):
+        sim = self._simulate(60)
+        for lay in ("escape-chase", "pullup-bar-endurance", "barbell-elimination"):
+            vs = [h["key"].split("|")[1] for h in sim if h["layout"] == lay]
+            self.assertTrue(all(a != b for a, b in zip(vs, vs[1:])), (lay, vs))
 
 
 if __name__ == "__main__":
