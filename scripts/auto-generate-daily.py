@@ -845,9 +845,13 @@ def current_slot():
     return race_studio.slot_key(dt.datetime.now(dt.timezone.utc))
 
 
-def race_video(hist_used, slot, layout_order=None, extra=0):
-    """Plan the race video for `slot` from the history before it: (video, checks, history entry) or None."""
+def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pack=None):
+    """Plan the race video for `slot` from the history before it: (video, checks, history entry) or None.
+    Music: the least-recently-used cached ElevenLabs track (no API call), else the procedural per-video synth."""
     races = [h for h in hist_used if h.get("format") == "race"]
+    tracks = race_studio.cached_tracks() if tracks is None else tracks
+    sfx_pack = race_studio.cached_sfx() if sfx_pack is None else sfx_pack
+    track = race_studio.pick_track(races, tracks)
     prev = races[-1]["layout"] if races else None
     order = layout_order or sorted([l for l in race_studio.LAYOUTS if l != prev], key=lambda l: (last_index(races, "layout", l), race_studio.LAYOUTS.index(l)))
     recent = [h.get("winner") for h in races[-race_studio.WINNER_WINDOW:]]
@@ -860,11 +864,13 @@ def race_video(hist_used, slot, layout_order=None, extra=0):
         if not got:
             continue
         spec, names, key, winner = got
-        spec["music"] = {"seed": seed}
+        spec["music"] = {"seed": seed, **({"track": track} if track else {})}
+        if sfx_pack:
+            spec["sfx_pack"] = dict(sfx_pack)
         title, hook, cta, pin = race_studio.seo(layout, names, rnd)
         cast = [x["name"] for x in spec["racers"] if x["name"] != "???"][:3]
         vid = f"{race_studio.SHORT[layout]}-{race_studio.slug('-'.join(cast))}-{slot}"
-        video = {"id": vid, "template": "race", "format": "race", "voice": "none", "palette": palette, "audio": f"race/{vid}.mp3", "slot": slot,
+        video = {"id": vid, "template": "race", "format": "race", "voice": "none", "palette": palette, "audio": track or f"race/{vid}.mp3", "slot": slot,
                  "title": spec["header"], "race": spec, "seo_title": title, "hook": hook, "cta": cta, "pinned_comment": pin,
                  "scenes": [], "caption": hook, "hashtags": race_studio.RACE_HASHTAGS.split()}
         video["upload_meta"] = upload_meta.build(video)
@@ -872,7 +878,7 @@ def race_video(hist_used, slot, layout_order=None, extra=0):
         res = race_studio.check(video, hist_used, safety_failures)
         res["honest_metadata"] += upload_meta.validate_race(video["upload_meta"])
         entry = {"key": key, "format": "race", "layout": layout, "racers": [x["name"] for x in spec["racers"]], "winner": winner,
-                 "spotlight_palette": palette, "extra": extra, "video_id": vid, "date": race_studio.slot_date(slot), "slot": slot, "source": "daily"}
+                 "spotlight_palette": palette, "music": track or "procedural", "extra": extra, "video_id": vid, "date": race_studio.slot_date(slot), "slot": slot, "source": "daily"}
         if passed(res):
             return video, res, entry
     return None
@@ -901,8 +907,11 @@ def write_race(video, rep):
     (ROOT / "scripts.json").write_text(json.dumps({"videos": [video]}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     sidecar = upload_meta.write(video, ROOT / "output")
     LICENCE.parent.mkdir(parents=True, exist_ok=True)
-    LICENCE.write_text("# Race videos have no voiceover: every sound is synthesized in this repo (scripts/generate-audio-assets.py),\n"
-                       "# so they are commercially usable. The Drive delivery uploads only lines that say commercial:<…>.\n"
+    music = video["race"].get("music", {}).get("track")
+    LICENCE.write_text("# Race videos have no voiceover. Music: " + (f"{music}, an ElevenLabs Music track generated on a paid plan "
+                       "(public/audio/race-tracks.json; online commercial use, no attribution)" if music else
+                       "synthesized in this repo (scripts/generate-audio-assets.py)") + "; SFX synthesized here or ElevenLabs paid-plan SFX.\n"
+                       "# The Drive delivery uploads only lines that say commercial:<…>.\n"
                        f"{video['id']} commercial:no-voice\n", encoding="utf-8")
     if os.getenv("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
@@ -943,7 +952,9 @@ def cmd_race_remake(hist, slot, dry=False):
         return 1
     entry = done[-1]
     before = hist["used"][: hist["used"].index(entry)]
-    got = race_video(before, slot, [entry["layout"]], entry.get("extra", 0))
+    same = entry.get("music")  # a remake keeps the slot's music (or falls back to the synth if that track is gone)
+    got = race_video(before, slot, [entry["layout"]], entry.get("extra", 0),
+                     tracks=[same] if same in race_studio.cached_tracks() else [])
     if not got or got[0]["id"] != entry["video_id"]:
         print(f"✗ could not rebuild {entry['video_id']} — the casting library changed since it was made")
         return 1

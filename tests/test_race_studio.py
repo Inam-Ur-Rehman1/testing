@@ -697,5 +697,100 @@ class CreativeDirectorTests(unittest.TestCase):
         self.assertTrue(any("end prompt holds" in m for m in rs.check(slow, [], gen.safety_failures)["structure"]))
 
 
+class ElevenLabsMusicRotationTests(unittest.TestCase):
+    """On-demand ElevenLabs music (user, 2026-12-04): public/audio/race-track-1..4.mp3 are generated only by hand
+    (scripts/generate-elevenlabs-music.py / the manual "ElevenLabs music tracks" workflow); the 4-hour runs rotate across
+    them with 0 credits, a 0.5 s fade and the 0.3 s time-jump gaps, and fall back to the procedural synth when missing."""
+
+    def cache(self, root, tracks, licence="commercial:starter", sfx=()):
+        (root / "public" / "audio").mkdir(parents=True); (root / "public" / "sfx").mkdir(parents=True)
+        for t in tracks:
+            (root / "public" / "audio" / t).write_bytes(b"x")
+        for n in sfx:
+            (root / "public" / "sfx" / f"{n}.mp3").write_bytes(b"x")
+        (root / "public" / "audio" / "race-tracks.json").write_text(json.dumps(
+            {"tracks": [{"file": t, "licence": licence} for t in tracks], "sfx": [{"file": f"{n}.mp3", "licence": licence} for n in sfx]}))
+
+    def test_only_licensed_files_that_exist_are_rotated(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self.assertEqual(rs.cached_tracks(root), [])  # nothing cached → procedural
+            self.cache(root, ["race-track-1.mp3", "race-track-3.mp3"], sfx=["eleven-impact"])
+            self.assertEqual(rs.cached_tracks(root), ["race-track-1.mp3", "race-track-3.mp3"])
+            self.assertEqual(rs.cached_sfx(root), {"impact": "eleven-impact"})
+        with tempfile.TemporaryDirectory() as d:
+            self.cache(Path(d), ["race-track-1.mp3"], licence="free")
+            self.assertEqual(rs.cached_tracks(Path(d)), [])  # a track without a commercial licence is never used
+
+    def test_rotation_is_least_recently_used_and_never_back_to_back(self):
+        tracks = rs.MUSIC_TRACKS
+        self.assertEqual(tracks, ["race-track-1.mp3", "race-track-2.mp3", "race-track-3.mp3", "race-track-4.mp3"])
+        races, picked = [], []
+        for _ in range(12):
+            t = rs.pick_track(races, tracks)
+            picked.append(t); races.append({"music": t})
+        self.assertEqual(picked[:4], tracks)  # every track before any repeats
+        self.assertTrue(all(a != b for a, b in zip(picked, picked[1:])))
+        self.assertEqual(rs.pick_track([{"music": "race-track-1.mp3"}], ["race-track-1.mp3"]), "race-track-1.mp3")  # only one left
+        self.assertIsNone(rs.pick_track(races, []))
+
+    def test_the_daily_pick_uses_the_cache_or_the_synth(self):
+        v, res, e = gen.race_video([], "20990102-00", ["pullup-bar-endurance"], tracks=["race-track-2.mp3"], sfx_pack={"impact": "eleven-impact"})
+        self.assertEqual((v["audio"], v["race"]["music"]["track"], e["music"]), ("race-track-2.mp3",) * 3)
+        self.assertEqual(v["race"]["sfx_pack"], {"impact": "eleven-impact"})
+        v, res, e = gen.race_video([], "20990102-00", ["pullup-bar-endurance"], tracks=[], sfx_pack={})
+        self.assertEqual(v["audio"], f"race/{v['id']}.mp3")
+        self.assertNotIn("track", v["race"]["music"])
+        self.assertNotIn("sfx_pack", v["race"])
+        self.assertEqual(e["music"], "procedural")
+
+    def test_a_missing_track_falls_back_to_the_synth_at_render_time(self):
+        aspec = importlib.util.spec_from_file_location("assets_fb", ROOT / "scripts" / "generate-audio-assets.py")
+        assets = importlib.util.module_from_spec(aspec)
+        aspec.loader.exec_module(assets)
+        v = gen.race_video([], "20990102-04", ["rope-climb-race"], tracks=["race-track-4.mp3"], sfx_pack={"impact": "no-such-sfx"})[0]
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "s.json").write_text(json.dumps({"videos": [v]}))
+            saved = []
+            assets.ROOT = str(root)
+            assets.save = lambda x, path, *a: saved.append(path)
+            assets.race_music("s.json")
+            out = json.loads((root / "s.json").read_text())["videos"][0]
+        self.assertEqual(out["audio"], f"race/{v['id']}.mp3")
+        self.assertNotIn("track", out["race"]["music"])
+        self.assertNotIn("sfx_pack", out["race"])
+        self.assertEqual(saved, [f"public/audio/race/{v['id']}.mp3"])
+
+    def test_scheduled_runs_never_call_elevenlabs(self):
+        daily = read(".github/workflows/daily-forever-render.yml")
+        self.assertNotIn("generate-elevenlabs-music", daily)
+        steps = daily.split("      - name: ")
+        with_key = [st for st in steps if "ELEVENLABS_API_KEY" in st]
+        self.assertEqual(len(with_key), 1)  # only the voiced-format narrator step, skipped for race videos
+        self.assertIn("if: steps.pick.outputs.voiced == 'true'", with_key[0])
+        music = read(".github/workflows/elevenlabs-music.yml")
+        on = music.split("\non:", 1)[1].split("\npermissions:", 1)[0]
+        self.assertIn("workflow_dispatch:", on)
+        for trigger in ("schedule", "push:", "pull_request", "workflow_run"):
+            self.assertNotIn(trigger, on)  # on demand only
+        self.assertIn("generate-elevenlabs-music.py", music)
+        # without a key the script makes no request and exits cleanly
+        env = {k: v for k, v in os.environ.items() if k != "ELEVENLABS_API_KEY"}
+        res = subprocess.run([sys.executable, str(ROOT / "scripts" / "generate-elevenlabs-music.py")], capture_output=True, text=True, env=env)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertIn("not set", res.stdout)
+
+    def test_the_mix_fades_and_gaps_the_cached_track(self):
+        studio = read(f"{RACE_DIR}/RaceStudio.tsx")
+        self.assertIn("MUSIC_FADE_S = 0.5, JUMP_GAP_S = 0.3", studio)
+        self.assertIn("musicVolume(r, t, durationInFrames, fps)", studio)
+        self.assertIn("packSfx(r,", studio)
+        self.assertIn("alimiter=limit=0.63", read("scripts/render-all.mjs"))  # AAC peaks stay ≤ -1 dBFS
+        script = read("scripts/generate-elevenlabs-music.py")
+        for part in ('"force_instrumental": True', "music_length_ms", "check_licence", "TARGET_LUFS = -10.0", "race-track-4.mp3"):
+            self.assertIn(part, script)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -33,6 +33,10 @@ Read the relevant note before building anything new. These are study notes; buil
 - Race visual mastery (user, 2026-12-03): **60 fps** (H.264, bt709, yuv420p; beats still in 1/30 s ticks), off-white
   #F4F4F6 secondary text, neon gold / cyan / crimson only on the one focal racer per beat (`focusAt`), 3.5 % film grain,
   rim glow, spring() pops on counter milestones + callouts. The request's "organs" don't exist in race videos.
+- Race music (user, 2026-12-04): cached ElevenLabs tracks public/audio/race-track-1..4.mp3, rotated LRU (never back-to-back),
+  0.5 s fade, 0.3 s gap before time jumps; generated ON DEMAND only (Actions → "ElevenLabs music tracks", or
+  `scripts/generate-elevenlabs-music.py --refresh` when the user says "generate new ElevenLabs music tracks"); scheduled
+  runs never call ElevenLabs; procedural synth fallback when a file is missing. CLAUDE.md "ElevenLabs music tracks".
 - GitHub's cron never fires here: the delivery Apps Script starts each 4-hour slot's render (token Actions: Read and write).
 - The owner's channel uploader runs every 4 hours (since 2026-12-03 11:24 PKT ≈ 2 h 24 min after each render slot). The
   Drive delivery checks GitHub every 15 minutes and a :41 backup run covers late / dropped :00 runs, so each slot's video

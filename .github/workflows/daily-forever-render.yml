@@ -92,7 +92,7 @@ jobs:
         id: pick
         run: python scripts/auto-generate-daily.py ${{ inputs.remake && '--remake-today' || '' }}
 
-      - name: Race music (driving synth track, exactly as long as the video)
+      - name: Race music (cached ElevenLabs track, or the procedural synth if missing — never calls ElevenLabs)
         run: python scripts/generate-audio-assets.py --race
 
       - name: Licensed narrator voiceover (voiced videos only — race videos have no voice)
