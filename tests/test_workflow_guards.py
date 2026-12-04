@@ -164,8 +164,22 @@ class DriveDeliveryScriptTests(unittest.TestCase):
         self.assertIn("Started the render for slot 2026-12-03T08 UTC", "\n".join(out["logs"]))
 
     def test_a_slot_already_running_is_left_alone(self):
-        out = self.run_harness("slot-started", {}, [])
+        for scenario in ("slot-started", "slot-running"):
+            out = self.run_harness(scenario, {}, [])
+            self.assertEqual(out["dispatched"], [], scenario)
+
+    def test_a_failed_slot_is_retried_once(self):
+        """2026-12-04: three failed runs left the 16:00 UTC slot empty. A failed slot now gets exactly one retry."""
+        out = self.run_harness("slot-failed", {}, [])
+        self.assertEqual(out["dispatched"], ["main"])  # three checks, one retry
+        log = "\n".join(out["logs"])
+        self.assertIn("the render failed (https://github.com/x/actions/runs/1), started one retry", log)
+        self.assertIn("the retry failed too, no more retries", log)
+
+    def test_a_cancelled_slot_is_never_retried(self):
+        out = self.run_harness("slot-cancelled", {}, [])
         self.assertEqual(out["dispatched"], [])
+        self.assertIn("cancelled by hand", "\n".join(out["logs"]))
 
     def test_read_only_token_still_delivers_and_says_how_to_fix(self):
         files = {"vid-1.mp4": "mp4", "vid-1.json": "{}", "voice-licence.txt": "vid-1 commercial:no-voice\n"}

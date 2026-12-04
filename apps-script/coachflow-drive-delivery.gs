@@ -94,8 +94,12 @@ function deliverDailyVideo() {
 
 /**
  * The render clock. GitHub's scheduled runs proved unreliable (none fired on 2026-12-02/03), so every check also makes
- * sure the current 4-hour slot's render has started: if no "Daily forever render" run exists since the slot began
- * (+5 min), it starts one (workflow_dispatch on main). The workflow's own one-per-slot check stops any duplicate.
+ * sure the current 4-hour slot gets its video: if no "Daily forever render" run exists since the slot began (+5 min), it
+ * starts one (workflow_dispatch on main). The workflow's own one-per-slot check stops any duplicate.
+ * It then watches that slot's runs until one succeeds (2026-12-04: three failed runs left the 16:00 UTC slot empty,
+ * because any run used to count as "started"): when every run of the slot has FAILED (or timed out), it starts ONE retry;
+ * if the retry fails too it stops and logs the run link, so a real bug never burns minutes in a loop. A run someone
+ * cancelled is never retried.
  * Needs the token's "Actions: Read and write"; with read-only it only logs a note and delivery carries on.
  */
 function startMissedRender_(props) {
@@ -105,18 +109,44 @@ function startMissedRender_(props) {
                                Math.floor(now.getUTCHours() / SLOT_HOURS) * SLOT_HOURS);
     if (now.getTime() - slotStart < START_AFTER_MINUTES * 60e3) return;
     const slot = new Date(slotStart).toISOString().slice(0, 13); // e.g. 2026-12-03T08
-    if (props.getProperty('started:' + slot)) return;
+    if (props.getProperty('settled:' + slot)) return;
     const base = 'https://api.github.com/repos/' + REPO + '/actions/workflows/' + WORKFLOW;
-    const runs = JSON.parse(gh_(base + '/runs?per_page=1&created=' + encodeURIComponent('>=' + new Date(slotStart).toISOString())).getContentText());
-    if ((runs.total_count || 0) > 0) { props.setProperty('started:' + slot, 'github'); return; }
-    const res = gh_(base + '/dispatches', { method: 'post', contentType: 'application/json', payload: JSON.stringify({ ref: 'main' }) });
-    if (res.getResponseCode() !== 204) throw new Error('HTTP ' + res.getResponseCode());
-    props.setProperty('started:' + slot, new Date(Date.now()).toISOString());
-    Logger.log('Started the render for slot ' + slot + ' UTC (no run had started).');
+    const list = JSON.parse(gh_(base + '/runs?per_page=20&created=' + encodeURIComponent('>=' + new Date(slotStart).toISOString())).getContentText());
+    const runs = list.workflow_runs || [];
+    if (!(list.total_count || runs.length)) {
+      if (props.getProperty('started:' + slot)) return; // dispatched a moment ago, not listed yet
+      dispatch_(base);
+      props.setProperty('started:' + slot, new Date(Date.now()).toISOString());
+      Logger.log('Started the render for slot ' + slot + ' UTC (no run had started).');
+      return;
+    }
+    if (runs.some(function (r) { return r.status !== 'completed'; })) return; // still running: look again next check
+    if (runs.some(function (r) { return r.conclusion === 'success'; })) { props.setProperty('settled:' + slot, 'made'); return; }
+    if (runs.some(function (r) { return r.conclusion === 'cancelled'; })) {
+      props.setProperty('settled:' + slot, 'cancelled');
+      Logger.log('Slot ' + slot + ' UTC: a run was cancelled by hand, so no retry.');
+      return;
+    }
+    const failed = runs[0] ? runs[0].html_url : '';
+    const retried = props.getProperty('retried:' + slot);
+    if (retried) {
+      if (runs.length <= Number(retried)) return; // the retry isn't listed yet
+      props.setProperty('settled:' + slot, 'failed');
+      Logger.log('Slot ' + slot + ' UTC: the retry failed too, no more retries (' + failed + '). Check the run log.');
+      return;
+    }
+    dispatch_(base);
+    props.setProperty('retried:' + slot, String(runs.length)); // runs seen before the retry
+    Logger.log('Slot ' + slot + ' UTC: the render failed (' + failed + '), started one retry.');
   } catch (e) {
     Logger.log('Could not start a missed render: ' + e.message + ' — give the token "Actions: Read and write" ' +
                '(github.com/settings/personal-access-tokens → CoachFlow Drive delivery → Actions). Delivery continues.');
   }
+}
+
+function dispatch_(base) {
+  const res = gh_(base + '/dispatches', { method: 'post', contentType: 'application/json', payload: JSON.stringify({ ref: 'main' }) });
+  if (res.getResponseCode() !== 204) throw new Error('HTTP ' + res.getResponseCode());
 }
 
 // ── helpers ─────────────────────────────────────────────────────────────────────────────────────────────────────────
