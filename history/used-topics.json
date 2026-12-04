@@ -288,6 +288,24 @@
       "date": "2026-12-04",
       "slot": "20261204-12",
       "source": "daily"
+    },
+    {
+      "key": "smart-vs-hard:HARD WORK+SMART WORK|sail-500kg",
+      "format": "race",
+      "layout": "smart-vs-hard",
+      "racers": [
+        "HARD WORK",
+        "SMART WORK"
+      ],
+      "winner": "SMART WORK",
+      "spotlight_palette": "emerald",
+      "music": "race-track-5.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "smart-hard-work-smart-work-20261204-16",
+      "date": "2026-12-04",
+      "slot": "20261204-16",
+      "source": "daily"
     }
   ]
 }
