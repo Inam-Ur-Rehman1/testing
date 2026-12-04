@@ -21,6 +21,7 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
 | `pullup-bar-endurance` | quitter · burnout · steady winner | live rep counters; 30 / 100 / 365 DAYS LATER cards (bass drop + rain / snow / dawn); 2–3 word bubbles ("I'll start tomorrow", "He was lucky"); the obsessive burns out, the steady one wins |
 | `rope-climb-race` | 2 surgers · burnout · winner · DAY 1 rookie | "X LEADS" live line + % counters; the surgers shoot ahead then fall in smoke; the winner reaches the checkered finish beam (it lights gold) and pulls DAY 1 up |
 | `mountain-climb-race` | false-peak leader · storm victim · fader · comeback winner | stormy face in front of a distant range, "X LEADS" live line + % counters, a false peak (lightning tears the cloud cap off the real summit), the slow starter comes back to win |
+| `smart-vs-hard` | HARD (`surge`) vs SMART (winner): "HARD WORK" vs "SMART WORK", "FORCE" vs "LEVERAGE" (half the time) or any `LEVER_HARD` × `LEVER_SMART` pair | the same load (300–900 KG) to the same FINISH line in two stacked lanes (`Leverage.tsx`); HARD shoves from frame 0 and leads ("X LEADS" + % pills), mocks "LAZY?" by 1.5 s while SMART kneels and builds a tool (log rollers / a wheeled cart / a sail — a cyan blueprint that fills in with each hammer strike); the tool snaps solid (~4.4 s: impact + push-in), SMART glides past (~8.8 s), HARD gives out (~13.2 s: close-up + "OUT OF GAS"-style callout + crash), SMART wins (~16.8 s), HARD says "HOW?!" → "WORK SMART." / "WHICH ONE ARE YOU?" (user, 2026-12-04; mechanics of a 38.3M-view "work smart over hard" Short) |
 | `escape-chase` | caught · burnout · surger (trips) · underdog winner | a churning hazard wave chases four runners through a tunnel (catwalk + floor lanes) toward a glowing EXIT; "X LEADS" → "X ESCAPES" live line + metre counters; one freezes and is caught, one stops, the surger trips; the winner starts last and dives through the exit (2026-12-04) |
 - **Frame 0 = mid-action:** every racer, every live counter and the bet header ("LAST ONE HOLDING WINS", "WHO REACHES THE
   TOP?") are on screen at frame 0 — no fade-in; the music and a deep synth hit start at 0.00 s.
@@ -43,7 +44,9 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
 - **Layout mix — motion races first (user, 2026-12-04, 48 h YouTube Studio data: rope 57.8 % / mountain 56.6 % stayed to
   watch vs barbell 44.3 % with 0 feed reach):** `race_studio.layout_order` → ~**75 %** of slots are "who gets to the flag /
   summit / exit?" motion races (`rope-climb-race`, `mountain-climb-race`, `escape-chase`, least-recently-used); a
-  stationary challenge (pull-up / barbell) only after 3 motion races in a row (`STATIONARY_GAP`), the **barbell at most 1 in
+  stationary challenge (pull-up / barbell) only after 3 motion races in a row (`STATIONARY_GAP`); **`smart-vs-hard` (user,
+  2026-12-04) ≈ 20–25 % of slots** (`LEVER_GAP`: never within the last 3 videos, the gap alternating 3 / 4 → 21.5 % in the
+  one-year sim; it counts as a moving race, so the 75 % motion share holds); the **barbell at most 1 in
   6** videos (`BARBELL_GAP` 5; in practice 1 in 8); layouts that break the quota are only a fallback; never the same layout
   twice in a row. The barbell opens mid-rep (`openDip` in `Barbell.tsx`): at frame 0 every bar is already dropping into a
   dip-catch (arms buckle, knees drop, plates rattle — a clank per lifter, one shake), rippling 0.07 s across the lifters,
@@ -60,7 +63,7 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
   its own wave colours in `Escape.tsx`, plus "WHO OUTRUNS THE {H}?" / "ESCAPE THE {H}" headers and "Who Outruns the {H}?"
   titles). A variant never repeats the last 2 of its layout (`recent_variants`). History keys from before variants (no
   `|`) block every variant of that cast (`cast_used`). Capacity: barbell 44,880 · pull-up 6,912 · rope 9,720 · mountain
-  7,056 · escape 50,976 = **119,544 unique videos**; at the 75 % motion mix the first layout (mountain) runs out of fresh
+  7,056 · escape 50,976 · smart-vs-hard 1,344 (64 pairs × 3 tools × 7 loads, `|task-LOADkg`) = **120,888 unique videos**; at the 75 % motion mix the first layout (mountain) runs out of fresh
   casts after ≈ 13 years. Even then it never stops: `race_video` tries `VARIETY_MODES` in order — `fresh` (never used;
   the original seeds, so a slot's video is unchanged) → `rotate` (a cast not used in the last `REPEAT_WINDOW` = 720
   videos ≈ 120 days, winner cooldown kept) → `reuse` (any cast that passes every other check) — and records `variety` in
@@ -78,7 +81,7 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
 - Commands: `python3 scripts/auto-generate-daily.py` (this slot's video) · `--dry-run` · `--layout NAME` · `--slot
   YYYYMMDD-HH` · `--check` (race library lint + the voiced pool) · `--simulate 30` (30 slots) · `--remake-today` (this slot's
   video again, same file name) · `--format voiced` (the retired voiced format). Tests: `tests/test_race_studio.py`.
-- After a layout change: render stills of all 4 layouts (`node scripts/render-stills.mjs --json <file> <id>=0,…`) and look;
+- After a layout change: render stills of all 6 layouts (`node scripts/render-stills.mjs --json <file> <id>=0,…`) and look;
   frame 0 must show every racer and counter, every fail a close-up. Then `python3 scripts/audit-race-frame0.py` (sample
   videos on 2099 slots — never history or Drive; checks Zone B fill, HUD in Zone A, the x 120–920 column, no fade-in and
   motion from frame 0; contact sheet `output/race-audit/frame0.png`).
@@ -198,9 +201,14 @@ Supersedes the older lines above where they differ (`CreativeDirectorTests` in `
    ("WHO DID YOU PICK?") holds **0.9 s** (gate: ≤ 1.0 s), a 1 s loop riser runs under it, and the video cuts straight into
    frame 0 (`END_FADE_S` 0.05) — **18–26 s** total. Schedules (s): barbell 4.4 / 8.8 / 13.2 → 16.8 · rope 4.4 / 8.8 / 13.2
    → 16.8 · mountain false peak 3.0 / storm 8.8 / stall 13.2 → 16.8 · pull-up cards 3.6 / 9.0 / 14.2 · escape 4.4 / 8.8 /
-   13.2 → 16.8; the prompt follows the finish by 1.6–2.4 s.
+   13.2 → 16.8 · smart-vs-hard tool 4.4 / overtake 8.8 / give-out 13.2 → 16.8 (all ± 0.2); the prompt follows the finish by
+   1.6–2.4 s.
 
 ### ElevenLabs music tracks (user, 2026-12-04) — new race videos only; never re-render delivered or uploaded ones
+- **Slowed phonk (user, 2026-12-04):** `race-track-5.mp3` / `race-track-6.mp3` = heavy super-slowed Brazilian phonk / dark funk
+  (deep 808 sub-bass, hypnotic swung groove ~88 BPM — measured 88 / 87.5 BPM on the kick band, zero vocals), `"style":
+  "slowed-phonk"` in the manifest; measured -10.1 / -10.4 LUFS. `pick_track(races, tracks, prefer)` takes them first on
+  `smart-vs-hard` (LRU inside the phonk pool, never back-to-back; the whole cache if none is cached) — $0 per run.
 - **Cache:** `public/audio/race-track-1.mp3` … `race-track-4.mp3` = 4 distinct 30 s instrumentals (high-energy motivational
   phonk / dark driving synth, instant energy, a build-up and a beat drop at ~11–12 s, zero vocals: `force_instrumental`),
   made with the ElevenLabs Music API (`music_v2_5`, generated 2026-12-04, Starter = commercial) and loudness-normalized

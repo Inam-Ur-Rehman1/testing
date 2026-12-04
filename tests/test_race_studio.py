@@ -42,7 +42,7 @@ def camera(race, times, pos, wide=(540, 905)):
 
 class RaceVideoTests(unittest.TestCase):
     def test_every_layout_builds_checked_videos(self):
-        counts = {"barbell-elimination": (4, 4), "pullup-bar-endurance": (3, 3), "rope-climb-race": (4, 5), "mountain-climb-race": (3, 4), "escape-chase": (4, 4)}
+        counts = {"barbell-elimination": (4, 4), "pullup-bar-endurance": (3, 3), "rope-climb-race": (4, 5), "mountain-climb-race": (3, 4), "escape-chase": (4, 4), "smart-vs-hard": (2, 2)}
         for layout in rs.LAYOUTS:
             for k in range(12):
                 video, res, entry = sample(layout, k)
@@ -94,7 +94,8 @@ class RetentionStudyRuleTests(unittest.TestCase):
             for k in range(12):
                 r = sample(layout, k)[0]["race"]
                 twists = sorted([x["out"] for x in r["racers"] if "out" in x] + [e["at"] for e in r.get("events", [])]
-                                + [r["finish"], r["prompt_at"]] + ([r["false_peak"]] if r.get("false_peak") else []))
+                                + [r["finish"], r["prompt_at"]] + ([r["false_peak"]] if r.get("false_peak") else [])
+                                + [r[k] for k in ("tool_at", "overtake") if r.get(k)])  # smart-vs-hard: the tool snap + the overtake
                 gaps = [b - a for a, b in zip([0.0] + twists, twists)]
                 self.assertLessEqual(max(gaps), 6.0 + 1e-9, (layout, k, twists))
 
@@ -725,12 +726,12 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
 
     def test_rotation_is_least_recently_used_and_never_back_to_back(self):
         tracks = rs.MUSIC_TRACKS
-        self.assertEqual(tracks, ["race-track-1.mp3", "race-track-2.mp3", "race-track-3.mp3", "race-track-4.mp3"])
+        self.assertEqual(tracks, [f"race-track-{n}.mp3" for n in range(1, 7)])  # 1–4 synth / phonk drive, 5–6 slowed phonk (2026-12-04)
         races, picked = [], []
         for _ in range(12):
             t = rs.pick_track(races, tracks)
             picked.append(t); races.append({"music": t})
-        self.assertEqual(picked[:4], tracks)  # every track before any repeats
+        self.assertEqual(picked[:6], tracks)  # every track before any repeats
         self.assertTrue(all(a != b for a, b in zip(picked, picked[1:])))
         self.assertEqual(rs.pick_track([{"music": "race-track-1.mp3"}], ["race-track-1.mp3"]), "race-track-1.mp3")  # only one left
         self.assertIsNone(rs.pick_track(races, []))
@@ -820,7 +821,7 @@ class MotionPriorityTests(unittest.TestCase):
         order = rs.layout_order([{"layout": "barbell-elimination"}])
         self.assertNotEqual(order[0], "barbell-elimination")
         self.assertNotIn("barbell-elimination", order)  # never back-to-back, not even as a fallback
-        self.assertEqual(set(order[:3]), set(rs.MOVING))
+        self.assertEqual(set(order[:4]), set(rs.MOVING))  # 3 motion races + smart-vs-hard
         self.assertEqual(order[-1], "pullup-bar-endurance")
 
     def test_daily_pick_uses_the_priority_order(self):
@@ -957,3 +958,82 @@ class EndlessVarietyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SmartVsHardTests(unittest.TestCase):
+    """smart-vs-hard leverage layout + slowed-phonk tracks (user, 2026-12-04; mechanics of a 38.3M-view "work smart" Short)."""
+
+    def test_about_a_fifth_of_the_slots(self):
+        races = []
+        for _ in range(240):
+            races.append({"layout": rs.layout_order(races)[0]})
+        seq = [h["layout"] for h in races]
+        share = seq.count(rs.LEVER) / len(seq)
+        self.assertTrue(0.20 <= share <= 0.25, share)
+        self.assertTrue(all(a != b for a, b in zip(seq, seq[1:])))
+        self.assertGreaterEqual(sum(l in rs.MOVING for l in seq) / len(seq), 0.74)  # it is a motion race too
+
+    def test_two_racers_same_task_and_the_twist(self):
+        tasks, prompts = set(), set()
+        for k in range(16):
+            video, res, entry = sample(rs.LEVER, k)
+            self.assertTrue(gen.passed(res), res)
+            r = video["race"]
+            hard, smart = r["racers"]
+            self.assertEqual((hard["role"], smart["role"], smart.get("winner"), hard.get("winner")), ("surge", "smart", True, None))
+            self.assertIn(hard["name"], rs.LEVER_HARD)
+            self.assertIn(smart["name"], rs.LEVER_SMART)
+            self.assertTrue(1.0 <= r["tool_at"] < r["overtake"] < hard["out"] < r["finish"] < r["prompt_at"] < r["seconds"])
+            self.assertGreaterEqual(r["overtake"] - r["tool_at"], 3)
+            lazy = [b for b in hard["bubbles"] if b["text"] == rs.LEVER_MOCK]
+            self.assertTrue(lazy and lazy[0]["at"] <= rs.LEVER_MOCK_BY)  # the 2-word mock lands while SMART builds
+            self.assertIn(r["task"], rs.LEVER_TASKS)
+            self.assertIn(r["load"], rs.LEVER_LOADS)
+            self.assertTrue(18 <= r["seconds"] <= 23)
+            self.assertLessEqual(r["seconds"] - r["prompt_at"], 1.0 + 1e-9)
+            self.assertIn(r["end_prompt"], rs.PROMPTS[rs.LEVER])
+            self.assertTrue(entry["key"].endswith(f"|{r['task']}-{r['load']}kg"), entry["key"])
+            tasks.add(r["task"]); prompts.add(r["end_prompt"])
+        self.assertEqual(tasks, set(rs.LEVER_TASKS))
+        self.assertEqual(prompts, {"WORK SMART.", "WHICH ONE ARE YOU?"})
+
+    def test_the_gate_rejects_a_broken_twist(self):
+        video = sample(rs.LEVER)[0]
+        self.assertTrue(gen.passed(rs.check(video, [], gen.safety_failures)))
+        early = json.loads(json.dumps(video))
+        early["race"]["overtake"] = early["race"]["tool_at"] + 1  # glides past too soon after the build
+        self.assertFalse(gen.passed(rs.check(early, [], gen.safety_failures)))
+        quiet = json.loads(json.dumps(video))
+        quiet["race"]["racers"][0]["bubbles"] = [b for b in quiet["race"]["racers"][0]["bubbles"] if b["text"] != "LAZY?"]  # no mock
+        self.assertFalse(gen.passed(rs.check(quiet, [], gen.safety_failures)))
+        three = json.loads(json.dumps(video))
+        three["race"]["racers"].append(dict(three["race"]["racers"][0], name="GRIND"))  # exactly 2 characters
+        self.assertFalse(gen.passed(rs.check(three, [], gen.safety_failures)))
+
+    def test_phonk_is_preferred_on_smart_vs_hard(self):
+        tracks = rs.MUSIC_TRACKS
+        phonk = ["race-track-5.mp3", "race-track-6.mp3"]
+        races = []
+        for _ in range(6):
+            t = rs.pick_track(races, tracks, phonk)
+            self.assertIn(t, phonk); races.append({"music": t})
+        self.assertEqual([r["music"] for r in races[:2]], phonk)  # LRU inside the phonk pool, never back-to-back
+        self.assertTrue(all(a["music"] != b["music"] for a, b in zip(races, races[1:])))
+        self.assertEqual(rs.pick_track([{"music": "race-track-1.mp3"}], tracks, []), "race-track-2.mp3")  # other layouts: the whole cache
+        self.assertEqual(rs.pick_track([], tracks, ["race-track-9.mp3"]), "race-track-1.mp3")  # preference not cached → whole cache
+        styles = rs.track_styles()
+        self.assertEqual([t for t in tracks if styles.get(t) == rs.LEVER_STYLE], phonk)
+        meta = {t["file"]: t for t in json.loads(read("public/audio/race-tracks.json"))["tracks"]}
+        for t in phonk:
+            self.assertTrue(meta[t]["licence"].startswith("commercial:"))
+            self.assertLessEqual(abs(meta[t]["loudness_lufs"] + 10), 1.0)
+        v, res, e = gen.race_video([], "20990102-00", [rs.LEVER], tracks=tracks)
+        self.assertIn(e["music"], phonk)
+        self.assertNotIn("ElevenLabs", read("scripts/auto-generate-daily.py").split("def race_video")[1].split("\ndef ")[0].replace("cached ElevenLabs", ""))
+
+    def test_scene_is_registered(self):
+        spec, studio, scene = read(f"{RACE_DIR}/spec.ts"), read(f"{RACE_DIR}/RaceStudio.tsx"), read(f"{RACE_DIR}/Leverage.tsx")
+        self.assertIn('"smart-vs-hard": leverage', studio)
+        self.assertIn('"smart-vs-hard": { close: 1.32, win: 1.2, wideZ: 1 }', spec)
+        for part in ("const LANE = [770, GROUND]", "HeadPill", "Impact", "GoldenSpot", "impacts:", "rollers", "wheels", "sail"):
+            self.assertIn(part, scene)

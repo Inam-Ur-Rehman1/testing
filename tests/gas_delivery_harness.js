@@ -43,6 +43,7 @@ if (scenario === "fresh-day") {
   ctx.Date.now = () => Date.parse("2026-12-03T08:20:00Z"); // 20 min into the 08 UTC slot
   vm.runInContext("deliverDailyVideo(); deliverDailyVideo();", ctx);
 } else if (scenario === "fast") {
+  ctx.Date.now = () => new Date(JSON.parse(fs.readFileSync(artifactsJson)).artifacts[0].created_at).getTime() + 3600e3; // pinned: never ages out
   vm.runInContext("useFastDelivery(); deliverDailyVideo();", ctx);
 } else {
   ctx.Date.now = () => new Date(JSON.parse(fs.readFileSync(artifactsJson)).artifacts[0].created_at).getTime() + 3600e3;

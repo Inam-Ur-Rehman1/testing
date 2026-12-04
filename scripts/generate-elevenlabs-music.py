@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """On-demand ElevenLabs music tracks for race videos (user, 2026-12-04).
 
-Generates 4 distinct 30 s instrumental race tracks with the ElevenLabs Music API and 2 SFX with the Sound Effects API,
+Generates 6 distinct 30 s instrumental race tracks (1–4 driving phonk / synth, 5–6 super-slowed Brazilian phonk ~88 BPM
+for smart-vs-hard) with the ElevenLabs Music API and 2 SFX with the Sound Effects API,
 saves them in the repo and records them in public/audio/race-tracks.json. After that, every 4-hour render rotates across
 the cached files and spends 0 credits. It is NEVER run by the automated 4-hour workflow — only by hand, or when the owner
 says "generate new ElevenLabs music tracks".
