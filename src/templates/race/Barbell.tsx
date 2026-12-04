@@ -1,14 +1,15 @@
 import React from "react";
 import { joints, standY, type Pose } from "../viral/rig";
-import { Bubble, GoldenSpot, Impact, Racer, Smoke, Tag, measure, useTick } from "./fx";
-import { ACCENTS, STAGE_MID, clamp, easeOut, focusAt, fr, isOut, lerp, rgba, smooth, strainOf, winnerIndex, type Focus, type RaceSpec } from "./spec";
-import { GROUND, lanes, mute, tagPlan } from "./zones";
+import { Bubble, GoldenSpot, Impact, Racer, Smoke, popAgeOf, useTick } from "./fx";
+import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, focusAt, fr, isOut, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Focus, type RaceSpec } from "./spec";
+import { GROUND, lanes, mute } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
 // barbell-elimination: 4 colour-coded lifters hold a barbell overhead while the weight ticks 60 KG → 240 KG; each one
 // cracks and drops it (close-up, callout, crash) until only the ??? lifter is still holding. Zone B framing (zones.ts):
 // the lifters stand on the floor (y 1176) in 4 lanes centred on the text column and fill the stage up to the plates
-// (~y 600); the live weight is huge and faint on the back wall; the name tags sit under the floor line.
+// (~y 600); the live weight is huge and faint on the back wall. No floor labels (user, 2026-12-04): the names and each
+// lifter's live GRIP % sit in the Zone A scoreboard, in lane order, beside the live KG.
 const SCALE = 1.36, XS = lanes(4, 190), BAR_HALF = 64, MYSTERY = "205, 212, 255";
 const colorOf = (x: { color: string; mystery?: boolean }) => (x.mystery ? MYSTERY : x.color);
 const kgAt = (r: RaceSpec, f: number) => {
@@ -17,6 +18,14 @@ const kgAt = (r: RaceSpec, f: number) => {
   return c.from + (c.to - c.from) * Math.pow(u, 1.15);
 };
 const shownKg = (r: RaceSpec, f: number) => Math.min(r.counter?.to ?? 240, Math.floor(kgAt(r, f) / 10) * 10);
+// each lifter's live grip %: already slipping at frame 0 (mid-action), draining to 0 on their drop; the ??? sinks slowly
+// (≈ 38 % at the finish) and holds there — the scoreboard keeps everyone guessing who lets go next
+export const gripAt = (r: RaceSpec, i: number, f: number) => {
+  const x = r.racers[i], t = f / TICK;
+  if (x.out === undefined) return 90 - 52 * Math.pow(clamp(t / r.finish), 1.2);
+  const g0 = [88, 82, 85, 79][i % 4];
+  return t >= x.out ? 0 : g0 * (1 - Math.pow(clamp(t / x.out), 1.6));
+};
 const strainAt = (r: RaceSpec, f: number) => clamp((kgAt(r, f) - (r.counter?.from ?? 60)) / ((r.counter?.to ?? 240) - (r.counter?.from ?? 60)));
 const plateAt = (r: RaceSpec, f: number) => 24 + 30 * strainAt(r, f); // the plates grow with the weight
 // feet planted on the floor whatever the knees do
@@ -68,7 +77,6 @@ const Bar: React.FC<{ x: number; y: number; rot: number; plate: number }> = ({ x
 const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const f = useTick();
   const plate = plateAt(r, f), fo = focusAt(r, f), w = winnerIndex(r), fin = fr(r.finish);
-  const spots = tagPlan(r.racers.map((x) => x.name), XS, measure);
   const lifts = r.racers.map((_, i) => lifter(r, i, f));
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
   return (
@@ -101,11 +109,10 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
           <g key={i}>
             {out && <Bar x={L.bar.x} y={L.bar.y} rot={L.bar.rot} plate={plate} />}
             <Racer pose={L.pose} color={colorOf(x)} mystery={x.mystery} focus={accentOf(i)} groundY={GROUND} glow={out ? (fo.i === i ? 0.6 : 0) : 0.8 + 0.6 * L.win}
-              dim={out ? lerp(1, 0.55, clamp(L.after / 30)) : 1} strain={strainOf(r, i, f)} />
+              dim={out ? lerp(1, 0.55, clamp(L.after / 30)) : 1} strain={strainOf(r, i, f)} prop={propOf(x.name)} rage={rageOf(r, i, f)} lost={out ? L.after : -1} />
             {!out && <Bar x={L.bar.x} y={L.bar.y} rot={L.bar.rot} plate={plate} />}
             {out && <Impact x={XS[i]} y={lifter(r, i, fr(x.out!) - 1).bar.y} at={fr(x.out!)} size={1.05} />}
             {out && <Smoke x={XS[i]} y={GROUND - 10} at={fr(x.out!) + 11} seed={i + 3} scale={1.25} />}
-            <Tag spot={spots[i]} text={x.name} color={colorOf(x)} focus={accentOf(i)} out={out && fo.i !== i} />
           </g>
         );
       })}
@@ -134,7 +141,18 @@ export const barbell: LayoutKit = {
   pos: (r, i, f) => ({ x: XS[i], y: focusY(r, i, f) }),
   wide: () => ({ x: 540, y: STAGE_MID }),
   live: (r, f) => `${shownKg(r, f)} ${r.counter?.unit ?? "KG"}`,
-  milestone: (r, f) => shownKg(r, f), // the header's KG line pops on every 10 KG
+  milestone: (r, f) => shownKg(r, f), // the KG hub pops on every 10 KG
+  board: (r, f) => {
+    const fo = focusAt(r, f), w = winnerIndex(r);
+    return {
+      hub: { label: r.counter?.unit ?? "KG", value: `${shownKg(r, f)}`, popAge: popAgeOf((t) => shownKg(r, t), f) },
+      cells: r.racers.map((x, i) => {
+        const out = isOut(r, i, f), g = gripAt(r, i, f);
+        return { name: x.name, color: colorOf(x), focus: fo.i === i ? fo.accent : null, out, win: i === w && f >= fr(r.finish),
+          value: out ? "OUT" : `${Math.round(g)}%`, popAge: popAgeOf((t) => Math.floor(gripAt(r, i, t) / 10), f) };
+      }),
+    };
+  },
   impacts: (r) => r.racers.filter((x) => x.out !== undefined).flatMap((x) => [fr(x.out!), fr(x.out!) + 11]), // the snap, then the bar hits the floor
   sfx: (r) => {
     const out: Sfx[] = [];

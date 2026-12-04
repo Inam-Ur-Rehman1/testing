@@ -13,9 +13,16 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race"]
-SHORT = {"pullup-bar-endurance": "pullup", "rope-climb-race": "rope", "barbell-elimination": "barbell", "mountain-climb-race": "mountain"}
-SECONDS = (25.0, 35.0)
+LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase"]
+SHORT = {"pullup-bar-endurance": "pullup", "rope-climb-race": "rope", "barbell-elimination": "barbell", "mountain-climb-race": "mountain",
+         "escape-chase": "escape"}
+# Creative Director (user, 2026-12-04): moving races (labels above the heads, the camera follows, ×1.30–1.35 fail push-ins)
+# vs stationary challenges (the Zone A scoreboard); 18–26 s; the final prompt holds ≤ 1.0 s and cuts straight back to frame 0
+MOVING = ("rope-climb-race", "mountain-climb-race", "escape-chase")
+SECONDS = (18.0, 26.0)
+PROMPT_HOLD = 0.9  # seconds the end prompt is on screen (≤ 1.0)
+UNDERDOG = ("pullup-bar-endurance", "rope-climb-race", "mountain-climb-race", "escape-chase")  # the winner starts last
+TAUNT = "TOO SLOW"
 WINNER_WINDOW = 7  # the "7-video cooldown": a winner trait doesn't headline again within the last 7 videos
 TWIST_GAP = 6.0  # seconds: the longest stretch without a plot twist
 # 9:16 eye-tracking rules (user, 2026-12-03): a pattern reset (camera push-in / pan, impact, time jump, weather shift) at least
@@ -26,7 +33,8 @@ KEYS = {"pre": 34, "close": 8, "hold": 24, "pan": 44, "wide": 66, "fin_pre": 26,
 RESET_GAP = 4.0
 MARKS = (0.4, 0.8)
 MARK_TOL = 0.75
-TEASE_AT, TEASE_Z = 1.6, 1.35  # the opening push-in on the fake-out lead (the ??? on the barbell)
+TEASE_AT, TEASE_Z = 1.0, 1.35  # the opening push-in on the fake-out lead (the ??? on the barbell)
+TEASE_Z_MOVING = 1.22  # moving races: a gentler tease under the ×1.32 fail push-ins
 RESET_LEN = (KEYS["reset_in"] + KEYS["reset_hold"] + KEYS["reset_out"]) / TICK
 WORD_GAP = 0.28  # em between words on every HUD card (flex gap) — zones.ts
 CARD_W = 784  # the 800 px column minus a little air
@@ -66,6 +74,8 @@ CALLOUTS = {
     "falsepeak": ["FALSE PEAK"],
     "storm": ["STORM HITS", "{N} TURNS BACK"],
     "stall": ["OUT OF GAS", "{N} STALLS"],
+    "caught": ["{N} IS CAUGHT", "{N} FREEZES", "{N} LOOKS BACK"],
+    "trip": ["{N} TRIPS", "{N} WIPES OUT", "{N} GOES DOWN"],
 }
 BUBBLES = {
     "quit_early": ["I'll start tomorrow", "Maybe Monday", "Too tired today", "Not today"],
@@ -80,6 +90,7 @@ HEADERS = {  # the bet, 2–4 words on one line under the live counter (Zone A)
     "pullup-bar-endurance": ["WHO LETS GO FIRST?", "LAST ONE HANGING WINS", "WHO'S STILL HANGING ON?"],
     "rope-climb-race": ["WHO REACHES THE TOP?", "RACE TO THE TOP", "WHO CLIMBS FASTEST?"],
     "mountain-climb-race": ["WHO REACHES THE SUMMIT?", "RACE TO THE SUMMIT", "WHO SUMMITS FIRST?"],
+    "escape-chase": ["WHO SURVIVES?", "WHO ESCAPES?", "WHO MAKES IT OUT?"],
 }
 PROMPTS = {
     # one clean line of 2–4 words each (≥ 60 px inside the 800 px column), so the last frame reads instantly and loops
@@ -91,12 +102,14 @@ TITLES = {  # curiosity / bet titles (Title Case names), under 65 characters wit
     "pullup-bar-endurance": ["{Q} vs {B} vs {W}: Who Lets Go First?", "{Q} vs {W}: Day 1 to Day 365", "Who Is Still Hanging on Day 365?"],
     "rope-climb-race": ["{S1} vs {S2} vs {W}: Who Reaches the Top?", "{S1} vs {W}: Who Climbs Fastest?", "Who Reaches the Top First?"],
     "mountain-climb-race": ["{F} vs {W}: Who Makes the Summit?", "{F} vs {T} vs {W}: The Summit Race", "Who Reaches the Summit First?"],
+    "escape-chase": ["{S} vs {B} vs {W}: Who Escapes?", "{S} vs {W}: Who Makes It Out?", "Who Outruns the Wave?"],
 }
 HOOKS = {
     "barbell-elimination": "{A}, {B} and {C} hold {FROM} KG overhead while the weight climbs to {TO}.",
     "pullup-bar-endurance": "{Q}, {B} and {W} hang on the same bar from Day 1 to Day 365.",
     "rope-climb-race": "{S1} and {S2} race up the ropes first, but the fastest start isn't the winner.",
     "mountain-climb-race": "{F} hits a false peak while the storm picks off the climbers one by one.",
+    "escape-chase": "{S} sprints ahead while the wave swallows the slow ones, but the runner in last place isn't done yet.",
 }
 CTAS = ["Who did you pick?", "Who did you bet on?", "Which one are you?", "Did you guess the winner?"]
 PINS = ["Who did you pick before the end?", "Which one did you bet on?", "Who did you think would win?",
@@ -186,14 +199,26 @@ def _j(rnd, x, a=0.3):
     return round(x + rnd.uniform(-a, a), 1)
 
 
+def _taunts(racers, rnd, who):
+    """Underdog twist: the racers in `who` (in order) flash "TOO SLOW" at the last-placed winner — 0.4 s, then 2.3 s."""
+    for k, x in enumerate(who[:2]):
+        x.setdefault("bubbles", []).insert(0, {"at": [0.4, 2.3][k], "text": TAUNT})
+
+
+AFTER = {"barbell-elimination": 1.6, "pullup-bar-endurance": 2.0, "rope-climb-race": 2.4, "mountain-climb-race": 1.8, "escape-chase": 1.8}
+
+
 def build_race(layout, rnd, recent_winners, used_casts):
-    """One cast + beat schedule for `layout`; returns (spec, names dict for titles) or None if no fresh cast was found."""
+    """One cast + beat schedule for `layout`; returns (spec, names dict for titles) or None if no fresh cast was found.
+    Creative Director beats (user, 2026-12-04): 18–26 s — the first fail at ≈ 4.4 s (after the 1.0 s opening tease), fails
+    ≈ 4.4 s apart, the finish ≈ 3.4 s after the last fail, the prompt AFTER[layout] s later, held PROMPT_HOLD s."""
+    pick_winner = lambda: rnd.choice([n for n in TRAITS["winner"] if n not in recent_winners] or TRAITS["winner"])
     for _ in range(80):
         if layout == "barbell-elimination":
             losers = rnd.sample(TRAITS["loser"], 3)
             racers = [{"name": n, "role": "loser"} for n in losers] + [{"name": "???", "role": "steady", "winner": True, "mystery": True}]
             rnd.shuffle(racers)
-            outs = [_j(rnd, 5.6), _j(rnd, 11.0), _j(rnd, 16.4)]
+            outs = [_j(rnd, 4.4, 0.2), _j(rnd, 8.8, 0.2), _j(rnd, 13.2, 0.2)]
             order = rnd.sample(losers, 3)
             used_calls = []
             for n in order:  # in fail order, each with its own callout
@@ -201,7 +226,7 @@ def build_race(layout, rnd, recent_winners, used_casts):
                 x["out"] = outs[order.index(n)]
                 x["callout"] = _callout(rnd, "barbell", n, used_calls)
                 used_calls.append(x["callout"].replace(n, "{N}"))
-            fin = _j(rnd, 21.4, 0.2)
+            fin = _j(rnd, 16.8, 0.1)
             wi = next(i for i, x in enumerate(racers) if x.get("winner"))  # the two lifters beside ??? react to it
             for k, i in enumerate(sorted((i for i in range(4) if i != wi), key=lambda i: (abs(i - wi), i))[:2]):
                 racers[i]["bubbles"] = [{"at": round(fin + 0.3 + 0.7 * k, 1), "text": "HOW?!" if k == 0 else rnd.choice(BUBBLES["react"])}]
@@ -209,55 +234,70 @@ def build_race(layout, rnd, recent_winners, used_casts):
             spec = {"counter": {"from": frm, "to": to, "unit": "KG"}, "finish": fin}
             names = {"A": order[0], "B": order[1], "C": order[2], "W": "???", "FROM": frm, "TO": to}
         elif layout == "pullup-bar-endurance":
-            q = rnd.choice(TRAITS["quitter"]); b = rnd.choice(TRAITS["burnout"]); w = rnd.choice([n for n in TRAITS["winner"] if n not in recent_winners] or TRAITS["winner"])
-            c30, c100, c365 = _j(rnd, 5.4, 0.2), _j(rnd, 12.4, 0.2), _j(rnd, 19.4, 0.2)
-            fin = round(c365 + 3.0, 1)
+            q = rnd.choice(TRAITS["quitter"]); b = rnd.choice(TRAITS["burnout"]); w = pick_winner()
+            c30, c100, c365 = _j(rnd, 3.6, 0.1), _j(rnd, 9.0, 0.1), _j(rnd, 14.2, 0.1)
+            fin = round(c365 + 2.6, 1)
             wx = rnd.choice(WEATHER)
-            racers = [
-                {"name": q, "role": "quitter", "out": _j(rnd, c30 + 2.8, 0.2), "bubbles": []},
-                {"name": b, "role": "burnout", "out": _j(rnd, c100 + 3.2, 0.2)},
-                {"name": w, "role": "steady", "winner": True},
-            ]
-            racers[0]["callout"] = _callout(rnd, "quitter", q)
-            racers[1]["callout"] = _callout(rnd, "burnout", b)
-            racers[1]["bubbles"] = [{"at": round(fin + 0.3, 1), "text": "HOW?!"}]  # the burnout watches the steady one win
-            racers[0]["bubbles"] = [{"at": round(racers[0]["out"] + 1.4, 1), "text": rnd.choice(BUBBLES["quit_early"])},
-                                    {"at": round(fin + 1.2, 1), "text": rnd.choice(BUBBLES["quit_late"])}]
+            Q = {"name": q, "role": "quitter", "out": _j(rnd, c30 + 2.4, 0.15), "callout": _callout(rnd, "quitter", q)}
+            B = {"name": b, "role": "burnout", "out": _j(rnd, c100 + 2.6, 0.15), "callout": _callout(rnd, "burnout", b)}
+            W = {"name": w, "role": "steady", "winner": True}
+            B["bubbles"] = [{"at": round(fin + 0.3, 1), "text": "HOW?!"}]  # the burnout watches the steady one win
+            Q["bubbles"] = [{"at": round(Q["out"] + 1.4, 1), "text": rnd.choice(BUBBLES["quit_early"])},
+                            {"at": round(fin + 1.0, 1), "text": rnd.choice(BUBBLES["quit_late"])}]
+            _taunts([Q, B, W], rnd, [B, Q])
+            racers = [Q, B, W]
             rnd.shuffle(racers)
             spec = {"events": [{"at": c30, "card": "30 DAYS LATER", "day": 30, "weather": wx[0]}, {"at": c100, "card": "100 DAYS LATER", "day": 100, "weather": wx[1]},
                                {"at": c365, "card": "365 DAYS LATER", "day": 365, "weather": wx[2]}], "finish": fin}
             names = {"Q": q, "B": b, "W": w}
         elif layout == "rope-climb-race":
             s1, s2 = rnd.sample(TRAITS["surge"], 2); b = rnd.choice(TRAITS["burnout"]); k = rnd.choice(TRAITS["rookie"])
-            w = rnd.choice([n for n in TRAITS["winner"] if n not in recent_winners] or TRAITS["winner"])
-            fin = _j(rnd, 20.2, 0.2)
-            S1 = {"name": s1, "role": "surge", "out": _j(rnd, 5.6), "callout": _callout(rnd, "surge", s1), "bubbles": [{"at": 2.2, "text": rnd.choice(BUBBLES["surge"])}]}
-            S2 = {"name": s2, "role": "surge", "out": _j(rnd, 10.6), "callout": _callout(rnd, "surge", s2, [S1["callout"].replace(s1, "{N}")])}
-            B = {"name": b, "role": "burnout", "out": _j(rnd, 15.6), "callout": _callout(rnd, "burnout", b)}
+            w = pick_winner()
+            fin = _j(rnd, 16.8, 0.1)
+            S1 = {"name": s1, "role": "surge", "out": _j(rnd, 4.4, 0.2), "callout": _callout(rnd, "surge", s1)}
+            S2 = {"name": s2, "role": "surge", "out": _j(rnd, 8.8, 0.2), "callout": _callout(rnd, "surge", s2, [S1["callout"].replace(s1, "{N}")])}
+            B = {"name": b, "role": "burnout", "out": _j(rnd, 13.2, 0.2), "callout": _callout(rnd, "burnout", b)}
             W = {"name": w, "role": "steady", "winner": True}
-            K = {"name": k, "role": "rookie", "bubbles": [{"at": round(fin + 3.2, 1), "text": rnd.choice(BUBBLES["rookie"])}]}
+            K = {"name": k, "role": "rookie", "bubbles": [{"at": round(fin + 2.0, 1), "text": rnd.choice(BUBBLES["rookie"])}]}
+            _taunts([S1, S2, B], rnd, [S1, B])
             rest = [S1, S2, B]
             rnd.shuffle(rest)
             racers = [rest[0], rest[1], W, K, rest[2]] if rnd.random() < 0.5 else [rest[0], K, W, rest[1], rest[2]]
             spec = {"finish": fin}
             names = {"S1": s1, "S2": s2, "W": w, "K": k}
-        else:  # mountain-climb-race
+        elif layout == "mountain-climb-race":
             f, t = rnd.sample(TRAITS["surge"], 2); st = rnd.choice([n for n in TRAITS["loser"] if n not in (f, t)])
-            w = rnd.choice([n for n in TRAITS["winner"] if n not in recent_winners] or TRAITS["winner"])
-            fp = _j(rnd, 5.0)
+            w = pick_winner()
+            fp = _j(rnd, 3.0, 0.1)
             F = {"name": f, "role": "falsepeak", "out": round(fp + 1.4, 1), "callout": "FALSE PEAK", "bubbles": [{"at": round(fp + 0.1, 1), "text": rnd.choice(BUBBLES["falsepeak"])}]}
-            ST = {"name": st, "role": "storm", "out": _j(rnd, 11.0, 0.2), "callout": _callout(rnd, "storm", st)}
-            T = {"name": t, "role": "surge", "out": _j(rnd, 15.6, 0.2), "callout": _callout(rnd, "stall", t)}
-            T["bubbles"] = [{"at": round(T["out"] + 5.2, 1), "text": "HOW?!"}]  # ≈ the finish: the stalled climber sees the comeback
+            ST = {"name": st, "role": "storm", "out": _j(rnd, 8.8, 0.2), "callout": _callout(rnd, "storm", st)}
+            T = {"name": t, "role": "surge", "out": _j(rnd, 13.2, 0.2), "callout": _callout(rnd, "stall", t)}
+            fin = _j(rnd, 16.8, 0.1)
+            T["bubbles"] = [{"at": round(fin + 0.2, 1), "text": "HOW?!"}]  # the stalled climber sees the comeback
             W = {"name": w, "role": "comeback", "winner": True}
+            _taunts([F, T], rnd, [F, T])
             three = [ST, T, W]
             rnd.shuffle(three)
             racers = three + [F]  # the false-peak climber takes the right-hand route over the false peak
-            spec = {"false_peak": fp, "finish": _j(rnd, 20.4, 0.2), "weather": "storm"}
+            spec = {"false_peak": fp, "finish": fin, "weather": "storm"}
             names = {"F": f, "T": t, "W": w, "S": st}
+        else:  # escape-chase: the panicking runner is caught, the overdriven one burns out, the fake-out leader trips
+            c = rnd.choice(TRAITS["loser"]); b = rnd.choice(TRAITS["burnout"]); sg = rnd.choice([n for n in TRAITS["surge"] if n != c])
+            w = pick_winner()
+            C = {"name": c, "role": "caught", "out": _j(rnd, 4.4, 0.2), "callout": _callout(rnd, "caught", c)}
+            B = {"name": b, "role": "burnout", "out": _j(rnd, 8.8, 0.2), "callout": _callout(rnd, "burnout", b)}
+            S = {"name": sg, "role": "surge", "out": _j(rnd, 13.2, 0.2), "callout": _callout(rnd, "trip", sg)}
+            W = {"name": w, "role": "comeback", "winner": True}
+            _taunts([S, B], rnd, [S, B])
+            racers = [W, C, B, S]  # back to front at frame 0: the underdog last, right ahead of the wave
+            fin = _j(rnd, 16.8, 0.1)
+            spec = {"finish": fin}
+            names = {"S": sg, "B": b, "C": c, "W": w}
         names_all = [x["name"] for x in racers]
         if len(set(names_all)) != len(names_all):
             continue
+        if layout not in MOVING and not all(board_fits(n, len(racers)) for n in names_all):
+            continue  # a scoreboard cell must hold the name at ≥ 16 px
         key = f"{layout}:{'+'.join(sorted(names_all))}"
         winner = next(x["name"] for x in racers if x.get("winner"))
         if key in used_casts or (winner != "???" and winner in recent_winners):
@@ -266,14 +306,26 @@ def build_race(layout, rnd, recent_winners, used_casts):
             x["color"] = c
         spec.update({"layout": layout, "racers": racers, "header": rnd.choice(HEADERS[layout]),
                      "end_prompt": rnd.choice(PROMPTS["barbell-elimination" if layout == "barbell-elimination" else "other"])})
-        spec["prompt_at"] = round(spec["finish"] + {"barbell-elimination": 1.6, "pullup-bar-endurance": 3.4, "rope-climb-race": 4.2, "mountain-climb-race": 2.6}[layout], 1)
-        spec["seconds"] = round(spec["prompt_at"] + 2.9, 1)
-        lead_role = {"barbell-elimination": None, "pullup-bar-endurance": "burnout", "rope-climb-race": "surge", "mountain-climb-race": "falsepeak"}[layout]
+        if layout in UNDERDOG:
+            spec["twist"] = "underdog"
+        spec["prompt_at"] = round(spec["finish"] + AFTER[layout], 1)
+        spec["seconds"] = round(spec["prompt_at"] + PROMPT_HOLD, 1)
+        lead_role = {"barbell-elimination": None, "pullup-bar-endurance": "burnout", "rope-climb-race": "surge", "mountain-climb-race": "falsepeak",
+                     "escape-chase": "surge"}[layout]
         leads = [i for i, x in enumerate(racers) if (x.get("mystery") if lead_role is None else x.get("role") == lead_role)]
         lead = min(leads, key=lambda i: racers[i].get("out", 99))  # rope: the first surger (ahead at frame 0)
         plan_resets(spec, lead)
         return spec, names, key, winner
     return None
+
+
+# Zone A scoreboard (zones.ts boardLayout): the 800 px column minus 2 × 8 px inset, a 120 px live hub and 12 px gaps
+BOARD_W, BOARD_HUB, BOARD_GAP, BOARD_MIN, BOARD_TRACK = 800 - 16, 120, 12, 16, 0.06
+
+
+def board_fits(name, n):
+    cell = (BOARD_W - BOARD_HUB - n * BOARD_GAP) / n
+    return text_width(name, BOARD_MIN, BOARD_MIN * BOARD_TRACK) <= cell - 16
 
 
 # ── attention resets (user, 2026-12-03) ─────────────────────────────────────────────────────────────────────────────
@@ -317,7 +369,8 @@ def _reset_free(r, at, resets):
 def plan_resets(r, lead):
     """The opening tease on the fake-out lead, then a push-in wherever the 40 % / 80 % marks or a > 4 s stretch has no reset
     (deterministic: no random draws, so a slot's cast and titles stay what the seed gave them)."""
-    resets = [{"at": TEASE_AT, "focus": lead, "z": TEASE_Z}]
+    z = TEASE_Z_MOVING if r.get("layout") in MOVING else TEASE_Z
+    resets = [{"at": TEASE_AT, "focus": lead, "z": z}]
     def focus_after(at):  # the racer the next beat is about: the next to fail, else the winner
         nxt = sorted((x["out"], i) for i, x in enumerate(r["racers"]) if x.get("out") is not None and x["out"] > at)
         return nxt[0][1] if nxt else next(i for i, x in enumerate(r["racers"]) if x.get("winner"))
@@ -326,7 +379,7 @@ def plan_resets(r, lead):
             for st in starts:
                 at = round(st + d, 2)
                 if _reset_free(r, at, resets):
-                    resets.append({"at": at, "focus": focus_after(at), "z": TEASE_Z})
+                    resets.append({"at": at, "focus": focus_after(at), "z": z})
                     resets.sort(key=lambda s: s["at"])
                     return True
         return False
@@ -363,7 +416,7 @@ def check(video, used, safety):
     if lay not in LAYOUTS:
         f["structure"].append(f"unknown layout {lay}")
         return f
-    need = {"barbell-elimination": (4, 4), "pullup-bar-endurance": (3, 3), "rope-climb-race": (4, 5), "mountain-climb-race": (3, 4)}[lay]
+    need = {"barbell-elimination": (4, 4), "pullup-bar-endurance": (3, 3), "rope-climb-race": (4, 5), "mountain-climb-race": (3, 4), "escape-chase": (4, 4)}[lay]
     racers = r.get("racers", [])
     if not need[0] <= len(racers) <= need[1]:
         f["structure"].append(f"{lay} needs {need[0]}–{need[1]} racers (got {len(racers)})")
@@ -378,6 +431,11 @@ def check(video, used, safety):
         f["structure"].append("finish < debate prompt < end")
     if not SECONDS[0] <= r["seconds"] <= SECONDS[1]:
         f["structure"].append(f"runtime {r['seconds']} s outside {SECONDS[0]:.0f}–{SECONDS[1]:.0f} s")
+    if r["seconds"] - r["prompt_at"] > 1.0 + 1e-9:  # tight loop: the prompt lands, then the video cuts back to frame 0
+        f["structure"].append(f"the end prompt holds {r['seconds'] - r['prompt_at']:.1f} s (max 1.0 s)")
+    # underdog twist: the winner starts last while the others flash "TOO SLOW" in the first seconds
+    if lay in UNDERDOG and (r.get("twist") != "underdog" or not any(b["text"] == TAUNT and b["at"] <= 2.5 for x in racers if not x.get("winner") for b in x.get("bubbles", []))):
+        f["structure"].append("no underdog twist (the winner starts last while the others flash TOO SLOW)")
     if video.get("voice") != "none":
         f["structure"].append("race videos have no voiceover (voice: none)")
     # plot-twist pacing (user, 2026-12-03): a twist (fail, time jump, false peak, finish, prompt) at least every 6 s
@@ -425,9 +483,10 @@ def check(video, used, safety):
         f["safe_zone_text_fit"].append(f"bet header “{r['header']}” must be 2–4 words on one line")
     if not 2 <= words(r["end_prompt"]) <= 4 or not card_lines(r["end_prompt"], 60, lines=1):
         f["safe_zone_text_fit"].append(f"end prompt “{r['end_prompt']}” must be 2–4 words on one line at 60 px")
-    if lay in ("rope-climb-race", "mountain-climb-race"):  # the live leader line: "EGO LEADS" → "DISCIPLINE WINS"
+    if lay in MOVING:  # the live leader line: "EGO LEADS" → "DISCIPLINE WINS" / "GRIT ESCAPES"
+        done = "ESCAPES" if lay == "escape-chase" else "WINS"
         for x in racers:
-            for line in ([f"{x['name']} LEADS"] if x.get("role") != "rookie" else []) + ([f"{x['name']} WINS"] if x.get("winner") else []):
+            for line in ([f"{x['name']} LEADS"] if x.get("role") != "rookie" else []) + ([f"{x['name']} {done}"] if x.get("winner") else []):
                 if not card_lines(line, 56, lines=1):
                     f["safe_zone_text_fit"].append(f"live line “{line}” is not one line at 56 px")
     for e in r.get("events", []):
@@ -437,6 +496,12 @@ def check(video, used, safety):
                    + [(e["at"], e["at"] + 38 / TICK) for e in r.get("events", [])])
     if any(b0 < a1 for (a0, a1), (b0, b1) in zip(shown, shown[1:])):
         f["safe_zone_text_fit"].append("Zone C: a callout and a DAYS LATER card would overlap")
+    if lay not in MOVING:  # stationary: the Zone A scoreboard — the bet as its title (one line ≥ 30 px), names in the cells ≥ 16 px
+        if not card_lines(r["header"], 30, CARD_W - 24, 1):
+            f["safe_zone_text_fit"].append(f"scoreboard title “{r['header']}” is not one line")
+        for x in racers:
+            if not board_fits(x["name"], len(racers)):
+                f["safe_zone_text_fit"].append(f"name {x['name']} does not fit its scoreboard cell at {BOARD_MIN} px")
     for x in racers:
         if len(x["name"]) > 13:
             f["safe_zone_text_fit"].append(f"name {x['name']} too long for its tag (≤ 13)")

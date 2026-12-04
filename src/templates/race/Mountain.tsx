@@ -1,17 +1,19 @@
 import React from "react";
 import { walk, type Pose, joints } from "../viral/rig";
-import { Bubble, Count, GoldenSpot, Impact, Racer, Smoke, Tag, bubbleBox, bubbleOn, countBox, hiddenCounts, measure, popAgeOf, useTick } from "./fx";
-import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, focusAt, fr, leaderAt, lerp, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
-import { GROUND, OFF_WHITE, mute, tagPlan } from "./zones";
+import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Smoke, measure, pillLifts, popAgeOf, useTick } from "./fx";
+import { ACCENTS, TICK, clamp, easeOut, focusAt, fr, glide, leaderAt, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { GROUND, OFF_WHITE, mute, PILL, PILL_H, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
 // mountain-climb-race: 3–4 colour-coded climbers race up a dark stormy face with live % counters. The leader hits a
 // false peak (the cloud cap hides the real summit until lightning tears it open) and slips back, the storm knocks one
 // down, the early leader runs out of gas — and the slow starter comes back to take the summit.
-// Zone B framing: the face rises from the floor (y 1176) to the summit flag (y ~420), routes stay inside x 120–920 and
-// the name tags sit under each route's start. (Authored on the earlier 1440-high face; X / Y map it onto Zone B.)
+// Zone B framing: the face rises from the floor (y 1176) to the summit flag (y ~420), routes stay inside x 120–920.
+// (Authored on the earlier 1440-high face; X / Y map it onto Zone B.) Creative Director (user, 2026-12-04): each climber's
+// name pill + live % rides above their head, the camera follows the pack up the face (×1.1) and pushes in ×1.32 on every
+// fall; the comeback winner starts last while the leaders flash "TOO SLOW".
 const X = (x: number) => x - 20, Y = (y: number) => Math.round(540 + (y - 560) * 0.716);
-const SCALE = 0.66, SUMMIT = { x: X(540), y: Y(520) }, FALSE_PEAK = { x: X(716), y: Y(842) }, COUNT_SIZE = 34;
+const SCALE = 0.66, SUMMIT = { x: X(540), y: Y(520) }, FALSE_PEAK = { x: X(716), y: Y(842) };
 const ROUTES = [
   [[230, 1430], [300, 1300], [280, 1180], [370, 1060], [420, 920], [470, 790], [500, 660], [540, 560]],
   [[430, 1440], [400, 1300], [460, 1160], [430, 1020], [480, 880], [510, 740], [530, 630], [540, 560]],
@@ -77,6 +79,20 @@ const liveAt = (r: RaceSpec, f: number) => {
   if (f >= fr(r.finish)) return `${r.racers[winnerIndex(r)].name} WINS`;
   return `${r.racers[leaderAt(r, "mountain", (i, t) => progress(r, i, r.racers[i], t), f)].name} LEADS`;
 };
+const pctOf = (r: RaceSpec, i: number, t: number) => `${Math.round(state(r, i, t).p * 100)}%`;
+const pillIn = (r: RaceSpec, i: number, t: number) => {
+  const x = r.racers[i], s = state(r, i, t), j = joints(s.pose), R = 22 * j.s;
+  const top = Math.min(j.head[1] - R * (propOf(x.name) === "crown" ? 2 : 1.05), j.aF.h[1] - 8, j.aB.h[1] - 8);
+  const prio = focusAt(r, t).i === i ? 3 : s.out ? 0 : 2;
+  return { x: j.head[0], headTop: top, feetY: Math.max(j.lF.ft[1], j.lB.ft[1]), w: pillWidth(x.name, pctOf(r, i, t), measure), prio };
+};
+// the camera follows the pack up the face: between the leader and the climbers' mean, eased (y 820 → 700)
+const followY = (r: RaceSpec, t: number) => {
+  const alive = r.racers.map((_, i) => i).filter((i) => !(r.racers[i].out !== undefined && t >= fr(r.racers[i].out!)));
+  const ys = alive.map((i) => { const j = joints(state(r, i, t).pose); return (j.hip[1] + j.sh[1]) / 2; });
+  if (!ys.length) return 700;
+  return clamp((Math.min(...ys) + ys.reduce((a, b) => a + b, 0) / ys.length) / 2 - 60, 700, 820);
+};
 
 // the cloud cap hides the real summit until the false peak, then lightning tears it open
 const capAt = (r: RaceSpec, f: number) => (r.false_peak === undefined ? 0 : 1 - smooth((f - fr(r.false_peak) - 6) / 40));
@@ -88,12 +104,9 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const flash = Math.max(0, ...strikes(r).map((s) => (f >= s && f < s + 8 ? 1 - (f - s) / 8 : 0)));
   const stormX = r.racers.findIndex((x) => x.role === "storm");
   const states = r.racers.map((_, i) => state(r, i, f)), heads = states.map((s) => joints(s.pose).head);
-  const spots = tagPlan(r.racers.map((x) => x.name), r.racers.map((_, i) => routeFor(r, i)[0][0]), measure);
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
-  // climbers converge on the summit: a % counter hides while it would touch a bubble or a higher-priority counter
-  const values = states.map((s) => `${Math.round(s.p * 100)}%`);
-  const bubbles = r.racers.flatMap((x, i) => (x.bubbles ?? []).filter((bb) => bubbleOn(f, fr(bb.at))).map((bb) => bubbleBox(heads[i][0], heads[i][1] - 14, bb.text, heads[i][0] > 600 ? -1 : 1)));
-  const hidden = hiddenCounts(states.map((s, i) => ({ i, box: countBox(heads[i][0], heads[i][1] - 34, values[i], COUNT_SIZE * (s.out ? 0.82 : 1)), prio: fo.i === i ? 2 : s.out ? 0 : 1 })), bubbles);
+  // climbers converge on the summit: the pills stack instead of touching (eased over neighbouring ticks)
+  const pills = r.racers.map((_, i) => pillIn(r, i, f)), lift = pillLifts((t) => r.racers.map((_, i) => pillIn(r, i, t)), f);
   return (
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
       <defs>
@@ -141,17 +154,19 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         const s = states[i], j = joints(s.pose);
         return (
           <g key={i}>
-            <Racer pose={s.pose} color={x.color} focus={accentOf(i)} glow={s.out ? (fo.i === i ? 0.6 : 0) : s.fin ? 1.7 : 0.95} dim={s.out ? 0.55 : 1} strain={strainOf(r, i, f)} />
+            <Racer pose={s.pose} color={x.color} focus={accentOf(i)} glow={s.out ? (fo.i === i ? 0.6 : 0) : s.fin ? 1.7 : 0.95} dim={s.out ? 0.55 : 1} strain={strainOf(r, i, f)}
+              prop={propOf(x.name)} rage={rageOf(r, i, f)} lost={s.out ? f - fr(x.out!) : -1} />
             {s.out && (() => { const jj = joints(state(r, i, fr(x.out!)).pose); return <Impact x={jj.hip[0]} y={jj.hip[1]} at={fr(x.out!)} size={0.7} />; })()}
             {s.out && x.role !== "surge" && <Smoke x={j.hip[0]} y={j.hip[1] + 40} at={fr(x.out!) + 4} seed={i + 2} scale={0.8} />}
-            <Count x={heads[i][0]} y={heads[i][1] - 34} value={values[i]} size={COUNT_SIZE} focus={accentOf(i)} out={s.out} hidden={hidden.has(i)}
-              popAge={s.out ? undefined : popAgeOf((t) => Math.floor(progress(r, i, x, t) * 4), f)} />
-            <Tag spot={spots[i]} text={x.name} color={x.color} focus={accentOf(i)} out={s.out && fo.i !== i} />
-            {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={heads[i][0]} y={heads[i][1] - 14} text={bb.text} at={fr(bb.at)} side={heads[i][0] > 600 ? -1 : 1} />)}
+            {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={heads[i][0]} y={pills[i].headTop - PILL.above - PILL_H - lift[i] - 4} text={bb.text} at={fr(bb.at)} side={heads[i][0] > 600 ? -1 : 1} />)}
           </g>
         );
       })}
-      {flash > 0 && <rect x={0} y={190} width={1080} height={1370} fill="#dfe8ff" opacity={0.35 * flash} />}
+      {r.racers.map((x, i) => (
+        <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} name={x.name} value={pctOf(r, i, f)}
+          color={x.color} focus={accentOf(i)} out={states[i].out} gone={pillGone(x.out, r.finish, f / TICK)} popAge={states[i].out ? undefined : popAgeOf((t) => Math.floor(progress(r, i, x, t) * 4), f)} />
+      ))}
+      {flash > 0 && <rect x={0} y={-400} width={1080} height={2600} fill="#dfe8ff" opacity={0.35 * flash} />}
       {won && w >= 0 && <circle cx={SUMMIT.x} cy={SUMMIT.y - 60} r={lerp(40, 160, easeOut((f - fr(r.finish)) / 24))} fill="none" stroke={rgba(ACCENTS.gold, 0.75)} strokeWidth={4} opacity={1 - clamp((f - fr(r.finish)) / 40)} />}
     </svg>
   );
@@ -160,7 +175,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
 export const mountain: LayoutKit = {
   Scene,
   pos: (r, i, f) => { const j = joints(state(r, i, f).pose); return { x: j.hip[0], y: (j.hip[1] + j.sh[1]) / 2 }; },
-  wide: () => ({ x: 540, y: STAGE_MID }),
+  wide: (r, f) => glide((t) => ({ x: 540, y: followY(r, t) }), f),
   live: liveAt, // "PRIDE LEADS" → "DISCIPLINE WINS"
   milestone: liveAt,
   weather: (r, f) => ({ kind: "storm", k: 0.85 - 0.6 * smooth((f - fr(r.finish)) / 30) }), // the storm clears as the winner tops out

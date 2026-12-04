@@ -198,10 +198,17 @@ NOTE = lambda m: 440 * 2 ** ((m - 69) / 12)
 PROGRESSIONS = [[(0, "m"), (8, "M"), (3, "M"), (10, "M")], [(0, "m"), (10, "M"), (8, "M"), (10, "M")],
                 [(0, "m"), (8, "M"), (10, "M"), (0, "m")], [(8, "M"), (10, "M"), (0, "m"), (0, "m")]]
 
-def synthwave(seconds, seed, bpm=None, root=None, events=()):
+JUMP_GAP = 0.3  # seconds of silence before each time jump (user, 2026-12-04)
+LOOP_RISE = 1.0  # seconds: the track rises into its last frame, so the loop cut lands on the 0.00 s hit
+
+def synthwave(seconds, seed, bpm=None, root=None, events=(), jumps=()):
     """Driving minor-key synthwave for one race video (122–131 BPM): four-on-the-floor kick, claps on 2 & 4, offbeat hats
     (16ths from the second event or the last third, energy lifting one step per event), side-chained 8th-note bass, detuned pads, a 16th-note arpeggio, a riser into every event (eliminations,
-    time jumps, the finish). Exactly `seconds` long with a smooth 0.5 s fade-out at the end (user, 2026-12-03)."""
+    time jumps, the finish). Exactly `seconds` long.
+    Creative Director (user, 2026-12-04): a full synth hit at 0.00 s (kick + chord stab + noise burst, no fade-in); the music
+    drops out for JUMP_GAP s before every time jump (`jumps`) and slams back in on it with a sub-bass drop and a higher-energy
+    layer (an octave saw stab on every 8th + open hats) that grows with each jump; the last LOOP_RISE s rise into the loop point
+    and only a 15 ms de-click ends the file, so the cut back to frame 0 lands on the opening hit."""
     g = np.random.default_rng(seed)
     bpm = bpm or int(g.integers(122, 132)); root = root or int(g.choice([45, 48, 50, 52]))  # higher-energy drive (user, 2026-12-03)
     evs = sorted(e for e in events if 0 < e < seconds)
@@ -259,9 +266,50 @@ def synthwave(seconds, seed, bpm=None, root=None, events=()):
         if L > 0 and i0 >= 0:
             tt = np.arange(L) / SR; ramp = (tt / (L / SR)) ** 2
             x[i0:i0 + L] += (hp(g.standard_normal(L), 3000) * 0.35 + np.sin(2 * np.pi * np.cumsum(300 + 1500 * ramp) / SR) * 0.08) * ramp
+    # the opening hit (0.00 s): a chord stab over the first kick + a bright noise burst
+    stab_t = t_(0.6); r0 = root + prog[0][0]; triad0 = [0, 3, 7] if prog[0][1] == "m" else [0, 4, 7]
+    stab = sum(saw(NOTE(r0 + 12 + iv), 0.6, d) for iv in triad0 for d in (-0.006, 0.006)) / 6 * np.exp(-stab_t * 4.5)
+    burst = hp(g.standard_normal(len(stab_t)), 2500) * np.exp(-stab_t * 9) * 0.35
+    add(lp(stab, 3200, 2) * 0.9 + burst, 0.0)
+    # the energy layer: from the first time jump on, an octave saw stab on every 8th + open hats, louder after each jump
+    jumps = sorted(j for j in jumps if JUMP_GAP < j < seconds)
+    if jumps:
+        energy = np.zeros(n + SR)
+        for b in range(nb * 2):
+            at = b * beat / 2
+            k = sum(1 for j in jumps if j <= at)
+            if not k:
+                continue
+            bar_i = int(at / bar); off, kind = prog[bar_i % len(prog)]; rr = root + off
+            tt = t_(beat / 2 * 0.8); sig = lp(saw(NOTE(rr + 24), beat / 2 * 0.8, 0.003) * np.exp(-tt * 9), 3800, 2) * (0.09 + 0.05 * min(k, 3))
+            oh = hp(g.standard_normal(int(0.12 * SR)), 6000) * np.exp(-t_(0.12) * 22) * 0.14 * min(k, 3) if b % 2 else 0
+            i = int(at * SR)
+            if i < len(energy):
+                energy[i:i + len(sig)] += sig[: len(energy) - i]
+                if b % 2: energy[i:i + len(oh)] += oh[: len(energy) - i]
+        x += energy
+    # the riser into the loop point
+    L = int(min(LOOP_RISE, seconds / 4) * SR); i0 = n - L
+    tt = np.arange(L) / SR; ramp = (tt / (L / SR)) ** 2
+    x[i0:n] += (hp(g.standard_normal(L), 2500) * 0.3 + np.sin(2 * np.pi * np.cumsum(260 + 1300 * ramp) / SR) * 0.07) * ramp
     x = x[:n]
+    # the time-jump drops: silence for JUMP_GAP s (12 ms edges), then the slam — a sub drop + a hit on the jump itself
+    gate = np.ones(n)
+    for j in jumps:
+        a, b = int((j - JUMP_GAP) * SR), int(j * SR); e = int(0.012 * SR)
+        gate[a:b] = 0; gate[a:a + e] = np.linspace(1, 0, e)[: len(gate[a:a + e])]
+        e2 = int(0.003 * SR); gate[b:b + e2] = np.minimum(gate[b:b + e2], np.linspace(0, 1, e2)[: len(gate[b:b + e2])])  # slam back in
+    x *= gate
+    for j in jumps:
+        tt = t_(0.9); boom = np.sin(2 * np.pi * np.cumsum(38 + 90 * np.exp(-tt * 9)) / SR) * np.exp(-tt * 3.2) * 1.1
+        crash = hp(g.standard_normal(len(tt)), 3000) * np.exp(-tt * 6) * 0.3
+        i = int(j * SR)
+        if i < n: x[i:i + len(tt)] += (boom + crash)[: n - i]
     x = np.tanh(1.25 * x) / np.tanh(1.25)
-    return norm(fade(x, 0.01, 0.5), 0.89)
+    return norm(fade(x, 0.0, 0.015), 0.89)
+
+def race_jumps(race):
+    return sorted(e["at"] for e in race.get("events", []))
 
 def race_events(race):
     ev = [r["out"] for r in race.get("racers", []) if r.get("out") is not None] + [e["at"] for e in race.get("events", [])]
@@ -279,7 +327,7 @@ def race_music(path_json="scripts.json"):
             continue
         m = race.get("music", {})
         seed = int(m.get("seed", zlib.crc32(v["id"].encode())))
-        save(synthwave(float(race["seconds"]), seed, m.get("bpm"), m.get("root"), race_events(race)), f"public/audio/race/{v['id']}.mp3", 6)
+        save(synthwave(float(race["seconds"]), seed, m.get("bpm"), m.get("root"), race_events(race), race_jumps(race)), f"public/audio/race/{v['id']}.mp3", 6)
 
 if __name__ == "__main__":
     import sys
