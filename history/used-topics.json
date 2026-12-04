@@ -213,6 +213,25 @@
       "date": "2026-12-03",
       "slot": "20261203-20",
       "source": "daily"
+    },
+    {
+      "key": "rope-climb-race:NEW YOU+OBSESSION+PERSISTENCE+QUICK FIX+SPEED",
+      "format": "race",
+      "layout": "rope-climb-race",
+      "racers": [
+        "SPEED",
+        "NEW YOU",
+        "PERSISTENCE",
+        "QUICK FIX",
+        "OBSESSION"
+      ],
+      "winner": "PERSISTENCE",
+      "spotlight_palette": "silver-blue",
+      "extra": 0,
+      "video_id": "rope-speed-new-you-persistence-20261204-00",
+      "date": "2026-12-04",
+      "slot": "20261204-00",
+      "source": "daily"
     }
   ]
 }
