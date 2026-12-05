@@ -346,6 +346,26 @@
       "date": "2026-12-05",
       "slot": "20261205-00",
       "source": "daily"
+    },
+    {
+      "key": "mountain-climb-race:DISCIPLINE+EGO+GREED+QUICK FIX",
+      "format": "race",
+      "layout": "mountain-climb-race",
+      "racers": [
+        "GREED",
+        "DISCIPLINE",
+        "EGO",
+        "QUICK FIX"
+      ],
+      "winner": "DISCIPLINE",
+      "spotlight_palette": "cool-cyan",
+      "music": "race-track-4.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "mountain-greed-discipline-ego-20261205-04",
+      "date": "2026-12-05",
+      "slot": "20261205-04",
+      "source": "daily"
     }
   ]
 }
