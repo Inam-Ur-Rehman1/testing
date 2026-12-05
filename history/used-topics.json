@@ -384,6 +384,26 @@
       "date": "2026-12-05",
       "slot": "20261205-08",
       "source": "daily"
+    },
+    {
+      "key": "barbell-elimination:???+ENVY+OVERTHINKING+REGRET|80-300kg",
+      "format": "race",
+      "layout": "barbell-elimination",
+      "racers": [
+        "REGRET",
+        "OVERTHINKING",
+        "ENVY",
+        "???"
+      ],
+      "winner": "???",
+      "spotlight_palette": "emerald",
+      "music": "race-track-1.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "barbell-regret-overthinking-envy-20261205-12",
+      "date": "2026-12-05",
+      "slot": "20261205-12",
+      "source": "daily"
     }
   ]
 }
