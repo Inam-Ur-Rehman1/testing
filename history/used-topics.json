@@ -325,6 +325,27 @@
       "date": "2026-12-04",
       "slot": "20261204-20",
       "source": "daily"
+    },
+    {
+      "key": "rope-climb-race:BEGINNER+GRIT+LUCK+OVERWORK+QUICK FIX",
+      "format": "race",
+      "layout": "rope-climb-race",
+      "racers": [
+        "LUCK",
+        "BEGINNER",
+        "GRIT",
+        "OVERWORK",
+        "QUICK FIX"
+      ],
+      "winner": "GRIT",
+      "spotlight_palette": "warm-amber",
+      "music": "race-track-3.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "rope-luck-beginner-grit-20261205-00",
+      "date": "2026-12-05",
+      "slot": "20261205-00",
+      "source": "daily"
     }
   ]
 }
