@@ -404,6 +404,26 @@
       "date": "2026-12-05",
       "slot": "20261205-12",
       "source": "daily"
+    },
+    {
+      "key": "escape-chase:LAZINESS+OVERDRIVE+ROUTINE+SHORTCUT|fire",
+      "format": "race",
+      "layout": "escape-chase",
+      "racers": [
+        "ROUTINE",
+        "LAZINESS",
+        "OVERDRIVE",
+        "SHORTCUT"
+      ],
+      "winner": "ROUTINE",
+      "spotlight_palette": "silver-blue",
+      "music": "race-track-5.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "escape-routine-laziness-overdrive-20261205-16",
+      "date": "2026-12-05",
+      "slot": "20261205-16",
+      "source": "daily"
     }
   ]
 }
