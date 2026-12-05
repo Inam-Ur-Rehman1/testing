@@ -366,6 +366,24 @@
       "date": "2026-12-05",
       "slot": "20261205-04",
       "source": "daily"
+    },
+    {
+      "key": "smart-vs-hard:GRIND+TOOLS|rollers-500kg",
+      "format": "race",
+      "layout": "smart-vs-hard",
+      "racers": [
+        "GRIND",
+        "TOOLS"
+      ],
+      "winner": "TOOLS",
+      "spotlight_palette": "crimson",
+      "music": "race-track-6.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "smart-grind-tools-20261205-08",
+      "date": "2026-12-05",
+      "slot": "20261205-08",
+      "source": "daily"
     }
   ]
 }
