@@ -445,6 +445,26 @@
       "date": "2026-12-05",
       "slot": "20261205-20",
       "source": "daily"
+    },
+    {
+      "key": "mountain-climb-race:CONSISTENCY+EGO+PANIC+TALENT",
+      "format": "race",
+      "layout": "mountain-climb-race",
+      "racers": [
+        "CONSISTENCY",
+        "TALENT",
+        "PANIC",
+        "EGO"
+      ],
+      "winner": "CONSISTENCY",
+      "spotlight_palette": "cool-cyan",
+      "music": "race-track-3.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "mountain-consistency-talent-panic-20261206-00",
+      "date": "2026-12-06",
+      "slot": "20261206-00",
+      "source": "daily"
     }
   ]
 }
