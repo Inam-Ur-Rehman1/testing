@@ -522,6 +522,27 @@
       "date": "2026-12-06",
       "slot": "20261206-12",
       "source": "daily"
+    },
+    {
+      "key": "rope-climb-race:ADRENALINE+BEGINNER+PATIENCE+RUSH+SHORTCUT",
+      "format": "race",
+      "layout": "rope-climb-race",
+      "racers": [
+        "ADRENALINE",
+        "RUSH",
+        "PATIENCE",
+        "BEGINNER",
+        "SHORTCUT"
+      ],
+      "winner": "PATIENCE",
+      "spotlight_palette": "warm-amber",
+      "music": "race-track-5.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "rope-adrenaline-rush-patience-20261206-16",
+      "date": "2026-12-06",
+      "slot": "20261206-16",
+      "source": "daily"
     }
   ]
 }
