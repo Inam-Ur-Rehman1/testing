@@ -465,6 +465,25 @@
       "date": "2026-12-06",
       "slot": "20261206-00",
       "source": "daily"
+    },
+    {
+      "key": "pullup-bar-endurance:DOUBT+HABIT+PERFECTION|storm-snow-dawn",
+      "format": "race",
+      "layout": "pullup-bar-endurance",
+      "racers": [
+        "DOUBT",
+        "HABIT",
+        "PERFECTION"
+      ],
+      "winner": "HABIT",
+      "spotlight_palette": "crimson",
+      "music": "race-track-4.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "pullup-doubt-habit-perfection-20261206-04",
+      "date": "2026-12-06",
+      "slot": "20261206-04",
+      "source": "daily"
     }
   ]
 }
