@@ -833,78 +833,122 @@ def check(video, used, safety, mode="fresh"):
     return f
 
 
-# ── standalone stories (Codex's scenes, PR #27; rotation wiring = Claude Code, 2026-12-07) ───────────────────────────────
-# underdog-comeback / rising-flood-chamber (src/templates/race/*.tsx via src/templates/stories) take NO casting input: every
-# render of one story is the same picture. So each is a ONE-SHOT slot: it airs once, then its key blocks it for good (YPP:
-# no repetitious uploads). Real rotation needs variant props from Codex (setting / medium / names) — until then a story is
-# never re-used, never in the rotate / reuse fallbacks, and at most one story every STORY_GAP videos. The scene plays its own
-# music (`story.music`, the slowed-phonk race-track-5 / 6 the scene's type allows) and SFX; the master normalises to -14 LUFS.
+# ── standalone stories (Codex's scenes; rotation wiring = Claude Code) ────────────────────────────────────────────────
+# underdog-comeback / rising-flood-chamber (src/templates/stories, PR #27 + #29 variants). Every slot casts a fresh variant:
+# underdog = setting × palette × hero + 2 mockers; flood = medium × mechanism × palette × panic / rage / doubt / calm names.
+# key = "<story>:<names>|<variant>", the same fresh → rotate → reuse variety as the races. At most one story every
+# STORY_GAP videos (≈ 1 in 4), so the race mix keeps most slots; the two stories alternate (least-recently-used).
 STORIES = ("underdog-comeback", "rising-flood-chamber")
 STORY_SHORT = {"underdog-comeback": "underdog", "rising-flood-chamber": "flood"}
-STORY_GAP = 6  # at most one story per 6 videos (≈ one a day), so the race mix and the smart-vs-hard share stay as they are
+STORY_GAP = 3  # a story only when none is in the last 3 videos
 STORY_SECONDS = 19.3  # story.ts STORY_SECONDS
 STORY_TRACKS = ("race-track-5.mp3", "race-track-6.mp3")  # story.ts StoryOptions.music
-STORY_META = {  # honest to what the fixed scene shows (no "They laughed", no firefighter / house)
-    "underdog-comeback": {
-        "title": "Not Selected on Day 1. Who Leads by Day 365?",
-        "hook": "Not picked for the crew on day 1, the apprentice practised alone for 365 days, then fixed the beacon when the crew needed help.",
-        "cta": "Which one are you?", "pin": "Would you have picked the apprentice on day 1?",
-        "text": ["WHO WOULD YOU CHOOSE?", "NOT SELECTED", "STILL PRACTICING", "NO AUDIENCE", "GET BACK UP", "THEY NEED HELP",
-                 "CREW LEAD", "STILL SHOWED UP.", "WHO WOULD YOU BE?"]},
-    "rising-flood-chamber": {
-        "title": "Water Keeps Rising: Who Keeps Calm?",
-        "hook": "Panic, Rage, Doubt and Discipline share one flooding room. A handle snaps, and only a calm grip opens the drain and the hatch.",
-        "cta": "Who did you pick?", "pin": "Which one would you be in that room?",
-        "text": ["WHO KEEPS CALM?", "WATER KEEPS RISING", "PANIC WASTES AIR", "HANDLE SNAPS", "GRIP SLIPS", "DRAIN OPENS",
-                 "EVERYONE IS SAFE", "EXIT UNLOCKED", "CALM MAKES ROOM.", "WHO WOULD YOU BE?"]},
-}
+SETTINGS = {"observatory": ("observatory", "beacon"), "radio-station": ("radio station", "signal"), "greenhouse": ("greenhouse", "pump")}
+CAREER = {"observatory": ("CREW LEAD", "BEACON OFFLINE"), "radio-station": ("RADIO LEAD", "SIGNAL LOST"), "greenhouse": ("GROWTH LEAD", "PUMP OFFLINE")}
+MEDIA = {"water": "WATER KEEPS RISING", "sand": "SAND KEEPS RISING", "closing-walls": "WALLS KEEP CLOSING"}
+MECHANISMS = ("valve", "hatch", "ladder")
+STORY_PALETTES = ("ice", "mint", "sunset")
+STORY_TITLES = {
+    "underdog-comeback": ["{H} vs {A}: Who Leads by Day 365?", "Not Selected on Day 1. Who Leads by Day 365?"],
+    "rising-flood-chamber": ["{M}: Who Keeps Calm?", "{P} vs {C}: Who Keeps Calm?"]}
+STORY_TEXT = {  # every fixed line the scene can show (checked for fit + advertiser safety)
+    "underdog-comeback": ["WHO WOULD YOU CHOOSE?", "NOT SELECTED", "STILL PRACTICING", "STILL SCROLLING", "STILL SITTING", "NO AUDIENCE",
+                          "GET BACK UP", "THEY NEED HELP", "STILL SHOWED UP.", "WHO WOULD YOU BE?"],
+    "rising-flood-chamber": ["WHO KEEPS CALM?", "PANIC LOSES TIME", "HANDLE SNAPS", "GRIP SLIPS", "DRAIN OPENS", "PRESS RELEASES",
+                             "EVERYONE IS SAFE", "EXIT UNLOCKED", "CALM MAKES ROOM.", "WHO WOULD YOU BE?"]}
+NAME_OK = re.compile(r"^[A-Z][A-Z ]{0,12}$")  # story.ts storyOptions actor-name rule
 
 
-def story_key(story):
-    return f"{story}:one-shot"
+def _pool(*kinds):
+    return sorted({n for k in kinds for n in TRAITS[k] if NAME_OK.match(n)})
 
 
 def stories_due(races):
-    """The stories that may take the next slot: never aired (one-shot), no story in the last STORY_GAP videos, ≠ previous."""
-    keys = {h.get("key") for h in races}
+    """The stories that may take the next slot, least-recently-used first: none if a story is in the last STORY_GAP videos."""
     if any(h.get("layout") in STORIES for h in races[-STORY_GAP:]):
         return []
-    return [s for s in STORIES if story_key(s) not in keys]
+    last = lambda s: max((i for i, h in enumerate(races) if h.get("layout") == s), default=-1)
+    return sorted(STORIES, key=lambda s: (last(s), STORIES.index(s)))
 
 
-def build_story(story, slot, races, tracks):
-    """(video, history-entry fields) for one standalone story slot."""
-    meta = STORY_META[story]
+def build_story(story, slot, races, tracks, rnd, used_keys, recent):
+    """(video, history-entry fields) for a fresh story variant, or None. `used_keys` = keys to avoid (variety mode);
+    `recent` = winner names in the cooldown window."""
     music = pick_track(races, [t for t in tracks if t in STORY_TRACKS] or list(STORY_TRACKS))
-    vid = f"{STORY_SHORT[story]}-{slot}"
-    video = {"id": vid, "template": story, "format": "race", "voice": "none", "slot": slot, "story": {"music": music},
-             "title": meta["text"][0], "seo_title": meta["title"], "hook": meta["hook"], "cta": meta["cta"], "pinned_comment": meta["pin"],
-             "scenes": [], "caption": meta["hook"], "hashtags": RACE_HASHTAGS.split(), "seconds": STORY_SECONDS}
-    entry = {"key": story_key(story), "format": "race", "layout": story, "racers": [], "winner": "", "music": music, "variety": "fresh"}
-    return video, entry
+    last_var = [h["key"].split("|")[1] for h in races if h.get("layout") == story and "|" in h.get("key", "")][-2:]
+    for _ in range(200):
+        pal = rnd.choice(STORY_PALETTES)
+        if story == "underdog-comeback":
+            setting = rnd.choice(list(SETTINGS))
+            hero = rnd.choice([n for n in _pool("winner") if n not in recent] or _pool("winner"))
+            a, b = rnd.sample([n for n in _pool("loser", "surge") if n != hero], 2)
+            cast = [("hero", hero), ("mockerA", a), ("mockerB", b)]
+            opts, variant, winner = {"setting": setting, "palette": pal}, f"{setting}-{pal}", hero
+            place, thing = SETTINGS[setting]
+            fmt = {"H": title_case(hero), "A": title_case(a)}
+            hook = f"Not picked for the {place} crew on day 1, {title_case(hero)} kept practising for 365 days, then fixed the {thing} when the crew needed help."
+            lines = [*CAREER[setting], f"{hero} WINS"]
+        else:
+            medium, mech = rnd.choice(list(MEDIA)), rnd.choice(MECHANISMS)
+            calm = rnd.choice([n for n in _pool("winner") if n not in recent] or _pool("winner"))
+            panic, rage, doubt = rnd.sample([n for n in _pool("loser", "burnout", "surge") if n != calm], 3)
+            cast = [("panic", panic), ("rage", rage), ("doubt", doubt), ("calm", calm)]
+            opts, variant, winner = {"medium": medium, "mechanism": mech, "palette": pal}, f"{medium}-{mech}-{pal}", calm
+            what = {"water": "a flooding room", "sand": "a room filling with sand", "closing-walls": "a room whose walls are closing in"}[medium]
+            fmt = {"M": MEDIA[medium].title().replace("Keeps", "Keeps").replace("Walls", "The Walls"), "P": title_case(panic), "C": title_case(calm)}
+            hook = f"{title_case(panic)}, {title_case(rage)}, {title_case(doubt)} and {title_case(calm)} are trapped in {what}. A handle snaps, and only the calm one finds the way out."
+            lines = [MEDIA[medium]]
+        names = [n for _, n in cast]
+        key = cast_key(story, names, variant)
+        if cast_used(key, used_keys) or variant in last_var:
+            continue
+        titles = [t.format(**fmt) for t in STORY_TITLES[story]]
+        title = rnd.choice([t for t in titles if len(t) + len(" #shorts") < 65] or titles[-1:])
+        vid = f"{STORY_SHORT[story]}-{slug('-'.join(names[:3]))}-{slot}"
+        story_opts = {**opts, "cast": [{"role": r, "name": n} for r, n in cast], "music": music}
+        video = {"id": vid, "template": story, "format": "race", "voice": "none", "slot": slot, "story": story_opts,
+                 "title": STORY_TEXT[story][0], "seo_title": title, "hook": hook, "cta": rnd.choice(CTAS), "pinned_comment": rnd.choice(PINS),
+                 "scenes": [], "caption": hook, "hashtags": RACE_HASHTAGS.split(), "seconds": STORY_SECONDS, "story_lines": lines}
+        entry = {"key": key, "format": "race", "layout": story, "racers": names, "winner": winner, "music": music}
+        return video, entry
+    return None
 
 
-def check_story(video, used, safety):
-    """The race gate's rules for a story slot: structure, one-shot variety, advertiser-friendly text (the metadata + every
-    line the fixed scene shows) and the HUD fit of the scene's lines."""
+def check_story(video, used, safety, mode="fresh"):
+    """The race gate's rules for a story slot: structure, variety (same fresh / rotate / reuse windows as the races + the
+    story gap), advertiser-friendly text and the HUD fit of every line the scene shows."""
     f = {k: [] for k in ("structure", "inauthentic_content", "advertiser_friendly", "safe_zone_text_fit", "honest_metadata")}
-    story = video.get("template")
+    story, o = video.get("template"), video.get("story", {})
     if story not in STORIES:
         return {**f, "structure": [f"unknown story {story}"]}
     if video.get("voice") != "none":
         f["structure"].append("stories have no voiceover (voice: none)")
     if not SECONDS[0] <= video.get("seconds", 0) <= SECONDS[1]:
         f["structure"].append(f"runtime {video.get('seconds')} s outside {SECONDS[0]:.0f}–{SECONDS[1]:.0f} s")
-    if video.get("story", {}).get("music") not in STORY_TRACKS:
+    if o.get("music") not in STORY_TRACKS:
         f["structure"].append(f"story music must be one of {STORY_TRACKS}")
+    roles = [a["role"] for a in o.get("cast", [])]
+    need = ["hero", "mockerA", "mockerB"] if story == "underdog-comeback" else ["panic", "rage", "doubt", "calm"]
+    if roles != need or not all(NAME_OK.match(a["name"]) for a in o["cast"]) or len({a["name"] for a in o["cast"]}) != len(need):
+        f["structure"].append(f"{story} cast must be {need} with distinct names matching story.ts")
+    if (o.get("palette") not in STORY_PALETTES or (story == "underdog-comeback" and o.get("setting") not in SETTINGS)
+            or (story == "rising-flood-chamber" and (o.get("medium") not in MEDIA or o.get("mechanism") not in MECHANISMS))):
+        f["structure"].append("unsupported story variant (story.ts would throw)")
     races = [h for h in used if h.get("format") == "race"]
-    if story_key(story) in {h.get("key") for h in races}:
-        f["inauthentic_content"].append(f"{story} already aired — it is a fixed one-shot scene (no casting input)")
+    names = [a["name"] for a in o.get("cast", [])]
+    variant = "-".join(str(o.get(k)) for k in (("setting", "palette") if story == "underdog-comeback" else ("medium", "mechanism", "palette")))
+    if mode not in VARIETY_MODES:
+        f["inauthentic_content"].append(f"unknown variety mode {mode}")
+    elif cast_used(cast_key(story, names, variant), variety_casts(races, mode)):
+        f["inauthentic_content"].append(f"story cast {names} | {variant} already used")
     if any(h.get("layout") in STORIES for h in races[-STORY_GAP:]):
         f["inauthentic_content"].append(f"a story aired in the last {STORY_GAP} videos")
-    meta = STORY_META[story]
-    f["advertiser_friendly"] += safety(" ".join([video["seo_title"], video["hook"], video["pinned_comment"], *meta["text"]]))
-    for line in meta["text"]:
+    win = (o.get("cast") or [{}])[0 if story == "underdog-comeback" else -1].get("name")
+    if mode != "reuse" and win in [h.get("winner") for h in races[-WINNER_WINDOW:]]:
+        f["inauthentic_content"].append(f"winner {win} headlined within the last {WINNER_WINDOW} videos")
+    text = STORY_TEXT[story] + video.get("story_lines", [])
+    f["advertiser_friendly"] += safety(" ".join([video["seo_title"], video["hook"], video["pinned_comment"], *names, *text]))
+    for line in text:
         if not 2 <= len(line.split()) <= 4 or not card_lines(line, 36, lines=1):
             f["safe_zone_text_fit"].append(f"scene line “{line}” must be 2–4 words on one line")
     return f
