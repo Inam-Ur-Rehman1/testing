@@ -1,4 +1,6 @@
 import React from "react";
+import { StoryComposition } from "./templates/stories/StoryComposition";
+import { isStory } from "./templates/stories/story";
 import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, FPS } from "./config";
 import { TimeScale, scaleForScene } from "./components/Draw";
@@ -94,6 +96,7 @@ const Sfx: React.FC<{ name: string; at: number; volume: number }> = ({ name, at,
   ) : null;
 
 export const VideoComposition: React.FC<{ video: VideoSpec }> = ({ video }) => {
+  if (isStory(video)) return <StoryComposition video={video} />;
   if (isRace(video)) return <RaceStudio video={video} />;
   if (isViral(video)) return <ViralContrast video={video} />;
   return <LegacyVideo video={video} />;

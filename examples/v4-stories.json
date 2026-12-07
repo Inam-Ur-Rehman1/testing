@@ -1,0 +1,38 @@
+{
+  "videos": [
+    {
+      "id": "underdog-comeback",
+      "template": "underdog-comeback",
+      "voice": "none",
+      "story": {
+        "music": "race-track-5.mp3"
+      },
+      "scenes": [],
+      "caption": "",
+      "hashtags": [
+        "shorts",
+        "motivation",
+        "discipline",
+        "mindset",
+        "stickman"
+      ]
+    },
+    {
+      "id": "rising-flood-chamber",
+      "template": "rising-flood-chamber",
+      "voice": "none",
+      "story": {
+        "music": "race-track-6.mp3"
+      },
+      "scenes": [],
+      "caption": "",
+      "hashtags": [
+        "shorts",
+        "motivation",
+        "discipline",
+        "mindset",
+        "stickman"
+      ]
+    }
+  ]
+}

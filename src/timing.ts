@@ -1,3 +1,4 @@
+import { isStory, STORY_FPS, STORY_FRAMES } from "./templates/stories/story";
 import manifest from "../public/voiceovers/manifest.json";
 import artManifest from "../public/art/manifest.json";
 import { DEFAULT_SCENE_SECONDS, FPS } from "./config";
@@ -38,9 +39,9 @@ export const END_CARD_FRAMES = 27; // 0.9 s COACHFLOW brand sting on the viral a
 const VIRAL = ["day-1-to-100", "side-by-side-stack", "timeline-evolution", "dark-psych-breakdown"];
 export const isViral = (video: VideoSpec) => VIRAL.includes(video.template ?? "");
 // race videos render at 60 fps (user, 2026-12-03: smoother zooms and limbs); the voiced format stays at 30 fps
-export const videoFps = (video: VideoSpec) => (isRace(video) ? RACE_FPS : FPS);
+export const videoFps = (video: VideoSpec) => (isStory(video) ? STORY_FPS : isRace(video) ? RACE_FPS : FPS);
 export const videoFrames = (video: VideoSpec) =>
-  isRace(video) ? raceFrames(video) : sceneFrames(video).reduce((a, b) => a + b, 0) + (isViral(video) ? END_CARD_FRAMES : 0);
+  isStory(video) ? STORY_FRAMES : isRace(video) ? raceFrames(video) : sceneFrames(video).reduce((a, b) => a + b, 0) + (isViral(video) ? END_CARD_FRAMES : 0);
 
 // Frame (inside the scene) at which each on-screen word is spoken
 export const wordStarts = (video: VideoSpec, i: number, dur: number): number[] => {
