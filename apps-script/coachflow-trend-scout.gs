@@ -10,8 +10,11 @@
  * Setup (once): paste this file into a new Apps Script project, add the YouTube Data API v3 service, run setup().
  */
 const SCOUT = {
-  keywords: ["stickman race", "who wins shorts stickman", "discipline vs motivation", "stickman elimination challenge",
+  keywords: ["stickman race", "who escapes stickman", "discipline vs motivation", "stickman elimination challenge",
              "stickman survival", "motivation vs discipline vs obsession"],
+  // niche guard: the title must read like a trait contest / mindset story, and never a game / art / unrelated clip
+  niche: /\b(vs|who|discipline|motivation|obsession|mindset|ego|haters?|escape[sd]?|survive[sd]?|race)\b/i,
+  offNiche: /\b(minecraft|roblox|fortnite|bedwars?|gta|drawing|draw|art|compilation|tutorial|asmr|job|business|money|prank)\b/i,
   days: 30,            // uploaded in the last 30 days
   minViews: 500000,    // proven viral only
   maxSeconds: 180,     // YouTube Shorts length limit
@@ -52,6 +55,7 @@ function collect_(now) {
       const views = +(v.statistics.viewCount || 0), likes = v.statistics.likeCount == null ? "" : +v.statistics.likeCount;
       const secs = isoSeconds_(v.contentDetails.duration), up = new Date(v.snippet.publishedAt);
       if (views < SCOUT.minViews || secs > SCOUT.maxSeconds || now - up > SCOUT.days * 86400000) return;
+      if (!SCOUT.niche.test(v.snippet.title) || SCOUT.offNiche.test(v.snippet.title)) return;
       const age = Math.max((now - up) / 86400000, 1 / 24); // days, at least one hour
       found[v.id] = [Math.round(views / age), views, likes, likes === "" ? "" : +(likes / views).toFixed(4), v.snippet.title,
         v.snippet.channelTitle, v.snippet.publishedAt, secs, "https://www.youtube.com/shorts/" + v.id, kw];
@@ -73,7 +77,7 @@ function scoutTrends() {
     const found = collect_(now);
     // refreshed videos get today's numbers; videos no longer returned keep their last checked row (Checked at shows when)
     const rows = {};
-    old.forEach((r) => { rows[r[8]] = r; });
+    old.filter((r) => SCOUT.niche.test(r[4]) && !SCOUT.offNiche.test(r[4])).forEach((r) => { rows[r[8]] = r; }); // drops old off-niche rows too
     Object.keys(found).forEach((id) => { const r = found[id]; rows[r[8]] = r.concat([firstSeen[r[8]] || stamp, stamp]); });
     const out = Object.keys(rows).map((k) => rows[k]).sort((a, b) => b[0] - a[0]);
     sh.clearContents();
