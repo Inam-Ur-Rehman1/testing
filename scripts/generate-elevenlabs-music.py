@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """On-demand ElevenLabs music tracks for race videos (user, 2026-12-04).
 
-Generates 6 distinct 30 s instrumental race tracks (1–4 driving phonk / synth, 5–6 super-slowed Brazilian phonk ~88 BPM
-for smart-vs-hard) with the ElevenLabs Music API and 2 SFX with the Sound Effects API,
+Generates 8 distinct 30 s instrumental race tracks (1–4 driving phonk / synth, 5–8 super-slowed Brazilian phonk ~80–88
+BPM for the winning layouts) with the ElevenLabs Music API and 2 SFX with the Sound Effects API,
 saves them in the repo and records them in public/audio/race-tracks.json. After that, every 4-hour render rotates across
 the cached files and spends 0 credits. It is NEVER run by the automated 4-hour workflow — only by hand, or when the owner
 says "generate new ElevenLabs music tracks".
@@ -63,6 +63,15 @@ TRACKS = [
      "punchy distorted 808 slides from second zero, a lazy swung hi-hat and cowbell groove, eerie slowed vocal-free synth "
      "pad and a minor-key bell hook. Laid-back but powerful, like effortless control. Brief breakdown from 9 to 11 seconds, "
      "then a heavy bass drop at 11 seconds. Clean, loud, hypnotic mix. " + NO_VOICE},
+    # 2026-12-07 (user): 2 more super-slowed dark Brazilian funk tracks for the slowed-phonk pool on every winning layout
+    {"file": "race-track-7.mp3", "style": "slowed-phonk", "prompt": "Super-slowed dark Brazilian funk phonk instrumental at 82 BPM, moody "
+     "tension from the first beat. Heavy rumbling 808 sub-bass with long pitch slides, a slow syncopated tamborzao kick pattern, "
+     "crisp half-time snare, a haunting slowed minor-key synth lead and dark reverb. Tension builds from 8 to 11 seconds, then "
+     "a heavy sub-bass drop at 11 seconds, menacing and steady to the end. " + NO_VOICE},
+    {"file": "race-track-8.mp3", "style": "slowed-phonk", "prompt": "Slow heavy Brazilian phonk / dark funk instrumental at 86 BPM, starts "
+     "instantly with a distorted deep 808 bassline and a dragging swung cowbell, slowed-tape texture, dark atmospheric pad and a "
+     "tense plucked minor melody. A filtered breakdown from 9 to 11 seconds, then the full groove slams back at 11 seconds with "
+     "massive sub-bass. Hypnotic, confident, clean loud mix. " + NO_VOICE},
 ]
 SFX = [
     {"file": "eleven-impact.mp3", "seconds": 1.5, "prompt": "Heavy cinematic impact hit with a deep sub boom and a short metallic crash tail, punchy, no voice"},
