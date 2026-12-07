@@ -1,0 +1,433 @@
+{
+  "videos": [
+    {
+      "id": "comeback-observatory",
+      "template": "underdog-comeback",
+      "voice": "none",
+      "story": {
+        "setting": "observatory",
+        "palette": "ice",
+        "cast": [
+          {
+            "role": "hero",
+            "name": "ROUTINE"
+          },
+          {
+            "role": "mockerA",
+            "name": "PRIDE"
+          },
+          {
+            "role": "mockerB",
+            "name": "COMFORT"
+          }
+        ]
+      },
+      "scenes": [],
+      "caption": "",
+      "hashtags": [
+        "shorts",
+        "motivation",
+        "discipline",
+        "mindset",
+        "stickman"
+      ]
+    },
+    {
+      "id": "comeback-radio-station",
+      "template": "underdog-comeback",
+      "voice": "none",
+      "story": {
+        "setting": "radio-station",
+        "palette": "mint",
+        "cast": [
+          {
+            "role": "hero",
+            "name": "COURAGE"
+          },
+          {
+            "role": "mockerA",
+            "name": "PRIDE"
+          },
+          {
+            "role": "mockerB",
+            "name": "COMFORT"
+          }
+        ]
+      },
+      "scenes": [],
+      "caption": "",
+      "hashtags": [
+        "shorts",
+        "motivation",
+        "discipline",
+        "mindset",
+        "stickman"
+      ]
+    },
+    {
+      "id": "comeback-greenhouse",
+      "template": "underdog-comeback",
+      "voice": "none",
+      "story": {
+        "setting": "greenhouse",
+        "palette": "sunset",
+        "cast": [
+          {
+            "role": "hero",
+            "name": "PATIENCE"
+          },
+          {
+            "role": "mockerA",
+            "name": "PRIDE"
+          },
+          {
+            "role": "mockerB",
+            "name": "COMFORT"
+          }
+        ]
+      },
+      "scenes": [],
+      "caption": "",
+      "hashtags": [
+        "shorts",
+        "motivation",
+        "discipline",
+        "mindset",
+        "stickman"
+      ]
+    },
+    {
+      "id": "water-valve",
+      "template": "rising-flood-chamber",
+      "voice": "none",
+      "story": {
+        "medium": "water",
+        "mechanism": "valve",
+        "palette": "ice",
+        "cast": [
+          {
+            "role": "calm",
+            "name": "PATIENCE"
+          },
+          {
+            "role": "panic",
+            "name": "FEAR"
+          },
+          {
+            "role": "rage",
+            "name": "IMPULSE"
+          },
+          {
+            "role": "doubt",
+            "name": "HESITATION"
+          }
+        ]
+      },
+      "scenes": [],
+      "caption": "",
+      "hashtags": [
+        "shorts",
+        "motivation",
+        "discipline",
+        "mindset",
+        "stickman"
+      ]
+    },
+    {
+      "id": "water-hatch",
+      "template": "rising-flood-chamber",
+      "voice": "none",
+      "story": {
+        "medium": "water",
+        "mechanism": "hatch",
+        "palette": "mint",
+        "cast": [
+          {
+            "role": "calm",
+            "name": "COURAGE"
+          },
+          {
+            "role": "panic",
+            "name": "FEAR"
+          },
+          {
+            "role": "rage",
+            "name": "IMPULSE"
+          },
+          {
+            "role": "doubt",
+            "name": "HESITATION"
+          }
+        ]
+      },
+      "scenes": [],
+      "caption": "",
+      "hashtags": [
+        "shorts",
+        "motivation",
+        "discipline",
+        "mindset",
+        "stickman"
+      ]
+    },
+    {
+      "id": "water-ladder",
+      "template": "rising-flood-chamber",
+      "voice": "none",
+      "story": {
+        "medium": "water",
+        "mechanism": "ladder",
+        "palette": "sunset",
+        "cast": [
+          {
+            "role": "calm",
+            "name": "ROUTINE"
+          },
+          {
+            "role": "panic",
+            "name": "FEAR"
+          },
+          {
+            "role": "rage",
+            "name": "IMPULSE"
+          },
+          {
+            "role": "doubt",
+            "name": "HESITATION"
+          }
+        ]
+      },
+      "scenes": [],
+      "caption": "",
+      "hashtags": [
+        "shorts",
+        "motivation",
+        "discipline",
+        "mindset",
+        "stickman"
+      ]
+    },
+    {
+      "id": "sand-valve",
+      "template": "rising-flood-chamber",
+      "voice": "none",
+      "story": {
+        "medium": "sand",
+        "mechanism": "valve",
+        "palette": "mint",
+        "cast": [
+          {
+            "role": "calm",
+            "name": "PATIENCE"
+          },
+          {
+            "role": "panic",
+            "name": "FEAR"
+          },
+          {
+            "role": "rage",
+            "name": "IMPULSE"
+          },
+          {
+            "role": "doubt",
+            "name": "HESITATION"
+          }
+        ]
+      },
+      "scenes": [],
+      "caption": "",
+      "hashtags": [
+        "shorts",
+        "motivation",
+        "discipline",
+        "mindset",
+        "stickman"
+      ]
+    },
+    {
+      "id": "sand-hatch",
+      "template": "rising-flood-chamber",
+      "voice": "none",
+      "story": {
+        "medium": "sand",
+        "mechanism": "hatch",
+        "palette": "sunset",
+        "cast": [
+          {
+            "role": "calm",
+            "name": "COURAGE"
+          },
+          {
+            "role": "panic",
+            "name": "FEAR"
+          },
+          {
+            "role": "rage",
+            "name": "IMPULSE"
+          },
+          {
+            "role": "doubt",
+            "name": "HESITATION"
+          }
+        ]
+      },
+      "scenes": [],
+      "caption": "",
+      "hashtags": [
+        "shorts",
+        "motivation",
+        "discipline",
+        "mindset",
+        "stickman"
+      ]
+    },
+    {
+      "id": "sand-ladder",
+      "template": "rising-flood-chamber",
+      "voice": "none",
+      "story": {
+        "medium": "sand",
+        "mechanism": "ladder",
+        "palette": "ice",
+        "cast": [
+          {
+            "role": "calm",
+            "name": "ROUTINE"
+          },
+          {
+            "role": "panic",
+            "name": "FEAR"
+          },
+          {
+            "role": "rage",
+            "name": "IMPULSE"
+          },
+          {
+            "role": "doubt",
+            "name": "HESITATION"
+          }
+        ]
+      },
+      "scenes": [],
+      "caption": "",
+      "hashtags": [
+        "shorts",
+        "motivation",
+        "discipline",
+        "mindset",
+        "stickman"
+      ]
+    },
+    {
+      "id": "closing-walls-valve",
+      "template": "rising-flood-chamber",
+      "voice": "none",
+      "story": {
+        "medium": "closing-walls",
+        "mechanism": "valve",
+        "palette": "sunset",
+        "cast": [
+          {
+            "role": "calm",
+            "name": "PATIENCE"
+          },
+          {
+            "role": "panic",
+            "name": "FEAR"
+          },
+          {
+            "role": "rage",
+            "name": "IMPULSE"
+          },
+          {
+            "role": "doubt",
+            "name": "HESITATION"
+          }
+        ]
+      },
+      "scenes": [],
+      "caption": "",
+      "hashtags": [
+        "shorts",
+        "motivation",
+        "discipline",
+        "mindset",
+        "stickman"
+      ]
+    },
+    {
+      "id": "closing-walls-hatch",
+      "template": "rising-flood-chamber",
+      "voice": "none",
+      "story": {
+        "medium": "closing-walls",
+        "mechanism": "hatch",
+        "palette": "ice",
+        "cast": [
+          {
+            "role": "calm",
+            "name": "COURAGE"
+          },
+          {
+            "role": "panic",
+            "name": "FEAR"
+          },
+          {
+            "role": "rage",
+            "name": "IMPULSE"
+          },
+          {
+            "role": "doubt",
+            "name": "HESITATION"
+          }
+        ]
+      },
+      "scenes": [],
+      "caption": "",
+      "hashtags": [
+        "shorts",
+        "motivation",
+        "discipline",
+        "mindset",
+        "stickman"
+      ]
+    },
+    {
+      "id": "closing-walls-ladder",
+      "template": "rising-flood-chamber",
+      "voice": "none",
+      "story": {
+        "medium": "closing-walls",
+        "mechanism": "ladder",
+        "palette": "mint",
+        "cast": [
+          {
+            "role": "calm",
+            "name": "ROUTINE"
+          },
+          {
+            "role": "panic",
+            "name": "FEAR"
+          },
+          {
+            "role": "rage",
+            "name": "IMPULSE"
+          },
+          {
+            "role": "doubt",
+            "name": "HESITATION"
+          }
+        ]
+      },
+      "scenes": [],
+      "caption": "",
+      "hashtags": [
+        "shorts",
+        "motivation",
+        "discipline",
+        "mindset",
+        "stickman"
+      ]
+    }
+  ]
+}
