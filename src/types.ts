@@ -18,7 +18,7 @@ export const ICONS = [
 export type Icon = (typeof ICONS)[number];
 
 export const TEMPLATES = ["metaphor", "split-comparison", "seamless-loop-diagram", "three-signs-list", "unsent-note", "artwork", "split-contrast",
-  "day-1-to-100", "side-by-side-stack", "timeline-evolution", "dark-psych-breakdown", "race"] as const;
+  "day-1-to-100", "side-by-side-stack", "timeline-evolution", "dark-psych-breakdown", "race", "underdog-comeback", "rising-flood-chamber"] as const;
 // Visual metaphor library (archetype → metaphors)
 export const METAPHORS = {
   "day-1-to-100": ["stone-wheel", "brick-staircase", "mountain-tunnel", "bridge-gap", "maze-breakthrough"],
@@ -65,6 +65,7 @@ export type Scene = {
 };
 
 export type VideoSpec = {
+  story?: import("./templates/stories/story").StoryOptions;
   id: string;
   title?: string;
   template?: Template; // default "metaphor"

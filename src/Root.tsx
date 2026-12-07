@@ -1,3 +1,4 @@
+import { storyDefaults } from "./templates/stories/story";
 import React from "react";
 import { Composition } from "remotion";
 import scripts from "../scripts.json";
@@ -12,7 +13,7 @@ export const RemotionRoot: React.FC = () => {
   const data = scripts as ScriptsFile;
   return (
     <>
-      {data.videos.map((v) => (
+      {[...data.videos, ...storyDefaults.filter((story) => !data.videos.some((v) => v.id === story.id))].map((v) => (
         <Composition
           key={v.id}
           id={v.id}
