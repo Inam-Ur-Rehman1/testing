@@ -1,6 +1,7 @@
 """No unneeded runs: batch renders never start by themselves, and the daily workflow makes ONE video a day.
 Run: python3 -m unittest discover -s tests -v
 """
+import json
 import os
 import re
 import subprocess
@@ -187,3 +188,25 @@ class DriveDeliveryScriptTests(unittest.TestCase):
         self.assertEqual(out["dispatched"], [])
         self.assertIn("Actions: Read and write", "\n".join(out["logs"]))
         self.assertEqual(out["created"], [["vid-1.json", "application/json"], ["vid-1.mp4", "video/mp4"]])
+
+
+class TrendScoutTests(unittest.TestCase):
+    """apps-script/coachflow-trend-scout.gs: exact API numbers, only viral recent Shorts, free quota, no duplicates."""
+
+    def test_scout_filters_and_keeps_exact_numbers(self):
+        import shutil
+        node = shutil.which("node")
+        r = subprocess.run([node, str(ROOT / "tests" / "gas_trend_harness.js"), str(ROOT / "apps-script" / "coachflow-trend-scout.gs")],
+                           capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = json.loads(r.stdout)
+        rows = out["rows"]
+        self.assertEqual([x[8].rsplit("/", 1)[1] for x in rows], ["a", "e"])  # ≥ 500K, ≤ 30 days, ≤ 180 s, sorted by views/day
+        self.assertEqual(rows[0][1:4], [3000000, 60000, 0.02])                 # exact views / likes / like rate
+        self.assertEqual(rows[0][0], 1000000)                                  # 3M views in 3 days
+        self.assertEqual(rows[1][2:4], ["", ""])                               # hidden likes stay blank
+        self.assertEqual(out["calls"]["opts"]["videoDuration"], "short")
+        gs = (ROOT / "apps-script" / "coachflow-trend-scout.gs").read_text()
+        n = len(re.search(r"keywords: \[(.*?)\]", gs, re.S).group(1).split('",'))
+        self.assertLess(n * 2 * 101, 10000)                                    # two runs a day would still be free quota
+        self.assertNotRegex(gs, r"AIza|key=")                                  # no API key anywhere
