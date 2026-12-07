@@ -1203,20 +1203,23 @@ class VThreeUpgradeTests(unittest.TestCase):
 
 
 class StoryRotationTests(unittest.TestCase):
-    """Codex's fixed scenes (PR #27) air once each, spaced, never repeated (rotation wiring, 2026-12-07)."""
+    """Codex's story scenes (PR #27 + #29 variants) rotate with a fresh cast + variant every time, spaced by STORY_GAP."""
 
-    def test_one_shot_and_spacing(self):
-        import importlib.util
+    def test_variants_rotate_and_never_repeat(self):
         spec = importlib.util.spec_from_file_location("agd", ROOT / "scripts" / "auto-generate-daily.py")
         agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(agd)
         hist, seen = [], []
-        for k in range(30):
-            v, res, e = agd.race_video(hist, f"20990101-{k % 6 * 4:02d}" if k < 6 else f"209901{k // 6 + 1:02d}-{k % 6 * 4:02d}")
+        for k in range(36):
+            v, res, e = agd.race_video(hist, f"209901{k // 6 + 1:02d}-{k % 6 * 4:02d}")
             self.assertTrue(agd.passed(res))
-            hist.append(e); seen.append(e["layout"])
-        idx = [i for i, l in enumerate(seen) if l in rs.STORIES]
-        self.assertEqual(sorted(seen[i] for i in idx), sorted(rs.STORIES))
-        self.assertGreaterEqual(idx[1] - idx[0], rs.STORY_GAP)
-        v, _, _ = agd.race_video([], "20990101-00", ["underdog-comeback"])
-        self.assertEqual(v["upload_meta"]["tags"], rs.RACE_TAGS)
-        self.assertIn(v["story"]["music"], rs.STORY_TRACKS)
+            if e["layout"] in rs.STORIES:
+                self.assertEqual([a["role"] for a in v["story"]["cast"]],
+                                 ["hero", "mockerA", "mockerB"] if e["layout"] == "underdog-comeback" else ["panic", "rage", "doubt", "calm"])
+                self.assertIn(v["story"]["music"], rs.STORY_TRACKS)
+                self.assertEqual(v["upload_meta"]["tags"], rs.RACE_TAGS)
+            hist.append(e); seen.append(e)
+        idx = [i for i, e in enumerate(seen) if e["layout"] in rs.STORIES]
+        self.assertEqual({seen[i]["layout"] for i in idx}, set(rs.STORIES))
+        self.assertTrue(all(b - a > rs.STORY_GAP for a, b in zip(idx, idx[1:])))
+        keys = [e["key"] for e in seen]
+        self.assertEqual(len(keys), len(set(keys)))

@@ -859,16 +859,24 @@ def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pac
     order = layout_order or race_studio.layout_order(races)
     palette = lru(PALETTES, hist_used, "spotlight_palette", exclude=[h.get("spotlight_palette") for h in hist_used[-PALETTE_WINDOW:]])[0]
     # standalone stories (Codex's fixed one-shot scenes): one takes the slot when it is due, before the race rotation
-    for story in [l for l in order if l in race_studio.STORIES] if layout_order else race_studio.stories_due(races):
-        video, part = race_studio.build_story(story, slot, races, tracks)
-        video["palette"] = palette
-        video["upload_meta"] = upload_meta.build_race(video)
-        video["description"] = video["upload_meta"]["description"]
-        res = race_studio.check_story(video, hist_used, safety_failures)
-        res["honest_metadata"] += upload_meta.validate_race(video["upload_meta"])
-        entry = {**part, "spotlight_palette": palette, "extra": extra, "video_id": video["id"], "date": race_studio.slot_date(slot), "slot": slot, "source": "daily"}
-        if passed(res):
-            return video, res, entry
+    stories = [l for l in order if l in race_studio.STORIES] if layout_order else race_studio.stories_due(races)
+    for mode in race_studio.VARIETY_MODES:
+        for story in stories:
+            rnd = random.Random(zlib.crc32(f"{slot}:{story}:{extra}:{mode}".encode()))
+            recent = [] if mode == "reuse" else [h.get("winner") for h in races[-race_studio.WINNER_WINDOW:]]
+            got = race_studio.build_story(story, slot, races, tracks, rnd, race_studio.variety_casts(races, mode), recent)
+            if not got:
+                continue
+            video, part = got
+            video["palette"] = palette
+            video["upload_meta"] = upload_meta.build_race(video)
+            video["description"] = video["upload_meta"]["description"]
+            res = race_studio.check_story(video, hist_used, safety_failures, mode)
+            res["honest_metadata"] += upload_meta.validate_race(video["upload_meta"])
+            entry = {**part, "spotlight_palette": palette, "extra": extra, "variety": mode, "video_id": video["id"],
+                     "date": race_studio.slot_date(slot), "slot": slot, "source": "daily"}
+            if passed(res):
+                return video, res, entry
     order = [l for l in order if l not in race_studio.STORIES]
     for mode, layout, seed in _race_attempts(slot, order, extra):
         rnd = random.Random(seed)
@@ -1029,7 +1037,7 @@ def cmd_check_race(samples=40):
             bad += 1
             print(f"✗ trait name {name} is too long for a tag")
     total = len(race_studio.LAYOUTS) * samples + len(race_studio.STORIES)
-    print(f"race library: {total - bad}/{total} sample videos pass (incl. {len(race_studio.STORIES)} one-shot stories) · "
+    print(f"race library: {total - bad}/{total} sample videos pass (incl. {len(race_studio.STORIES)} story layouts) · "
           f"{len(race_studio.COLORS)} traits · {sum(len(v) for v in race_studio.TRAITS.values())} role slots")
     return 1 if bad else 0
 
