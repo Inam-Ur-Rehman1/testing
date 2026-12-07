@@ -227,6 +227,17 @@ Supersedes the older lines above (and the Creative Director timings) where they 
 4. **Music:** the slowed-phonk pool (race-track-5..8, 7–8 generated 2026-12-07, ~80–88 BPM, zero vocals) is preferred on
    every active layout (`PHONK_LAYOUTS`); the master normalises the final MP4 to -14 LUFS.
 
+### Chaotic personality contrast (user, 2026-12-07) — upcoming renders only (`ChaosContrastTests`)
+Mechanic of a 2.09M-view chaotic-fail Short (mechanics only). `CHAOS` in `spec.ts` maps each moving layout to a hyper-speed role,
+a rage role and the equipment it breaks: rope surge / burnout (the rope SNAPS at the grip) · mountain falsepeak / storm (ice
+axe shatters) · escape rival / burnout (torch smashed) · the-mine surge / breaker (pick snaps). `chaosOf` → `Racer chaos`:
+**speed** = 3 afterimages + speed lines along the direction of travel and a ×1.8 limb cycle (`SPEED_CYCLE`) from frame 0, then a
+harder wipe-out (one-turn tumble / forward roll / flung pick, bigger impact, dizzy stars `dizzyOf`); **fury** = 0.55 from frame
+0 → 1 at the fail (violent tremble, crimson anger mark, steam, red aura via `propFor`), then `Shatter` (wood / steel / glass);
+**calm** = the winner keeps ONE even tempo (constant grip / stride / swing rate), never trembles, a slow 2.4 s breathing halo,
+and a near-even pace curve (`comeback(..., 1.25)`). Rotation option (a): rope, mountain and smart-vs-hard keep running; no
+new wheel / box / hiking variations.
+
 ### ElevenLabs music tracks (user, 2026-12-04) — new race videos only; never re-render delivered or uploaded ones
 - **Slowed phonk (user, 2026-12-04):** `race-track-5.mp3` / `race-track-6.mp3` = heavy super-slowed Brazilian phonk / dark funk
   (deep 808 sub-bass, hypnotic swung groove ~88 BPM — measured 88 / 87.5 BPM on the kick band, zero vocals), `"style":

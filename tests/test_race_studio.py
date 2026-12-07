@@ -643,8 +643,10 @@ class CreativeDirectorTests(unittest.TestCase):
         for part in ("export const Crown", "export const Headband", "const Sparks", 'prop === "crown"', 'prop === "headband"', "auraK > 0.02 && <Sparks"):
             self.assertIn(part, fx)
         self.assertIn('rage * rage * 0.8', fx)  # the aura also makes the limbs tremble
-        for f in ("Barbell", "Pullup", "Rope", "Mountain", "Escape"):
+        for f in ("Barbell", "Pullup"):
             self.assertIn("prop={propOf(x.name)} rage={rageOf(r, i, f)}", read(f"{RACE_DIR}/{f}.tsx"), f)
+        for f in ("Rope", "Mountain", "Escape", "Mine"):  # chaos contrast (2026-12-07): the rage role always wears the aura
+            self.assertIn("prop={propFor(r, x)} rage={rageOf(r, i, f)}", read(f"{RACE_DIR}/{f}.tsx"), f)
 
     def test_underdog_twist(self):
         for layout in rs.UNDERDOG:
@@ -958,6 +960,67 @@ class EndlessVarietyTests(unittest.TestCase):
         for lay in ("escape-chase", "pullup-bar-endurance", "barbell-elimination"):
             vs = [h["key"].split("|")[1] for h in sim if h["layout"] == lay]
             self.assertTrue(all(a != b for a, b in zip(vs, vs[1:])), (lay, vs))
+
+
+class ChaosContrastTests(unittest.TestCase):
+    """Chaotic personality contrast (user, 2026-12-07; the mechanic of a 2.09M-view chaotic-fail Short): on rope, mountain,
+    escape and the-mine one role goes hyper-speed and wipes out, one rages and smashes its equipment, and the calm winner keeps
+    one even tempo from frame 0 to the finish. Rotation option (a): rope / mountain / smart-vs-hard keep running, no new
+    wheel / box / hiking variations."""
+    CHAOS = {"rope-climb-race": {"speed": "surge", "rage": "burnout", "tool": "rope"},
+             "mountain-climb-race": {"speed": "falsepeak", "rage": "storm", "tool": "axe"},
+             "escape-chase": {"speed": "rival", "rage": "burnout", "tool": "torch"},
+             "the-mine": {"speed": "surge", "rage": "breaker", "tool": "pick"}}
+
+    def test_chaos_roles_per_layout(self):
+        self.assertEqual(node("spec.ts", "return m.CHAOS;"), self.CHAOS)
+        self.assertEqual(node("spec.ts", "return m.SPEED_CYCLE;"), 1.8)
+
+    def test_every_cast_has_a_speed_a_rage_and_a_calm_winner(self):
+        for layout, c in self.CHAOS.items():
+            for k in range(8):
+                r = sample(layout, k)[0]["race"]
+                roles = [x.get("role") for x in r["racers"] if not x.get("winner")]
+                self.assertEqual(roles.count(c["speed"]), 1, (layout, k, roles))
+                self.assertEqual(roles.count(c["rage"]), 1, (layout, k, roles))
+                body = (f"const r = {json.dumps(r)}; const f = (s) => Math.round(s * 30);"
+                        " const at = (i, s) => m.chaosOf(r, i, f(s));"
+                        " return r.racers.map((x, i) => ({ k: m.chaosKind(r, x), f0: at(i, 0), mid: at(i, 1.5),"
+                        " after: at(i, ((x.out ?? x.slip ?? r.finish) + 0.2)), end: at(i, r.finish + 0.1) }));")
+                for x, got in zip(r["racers"], node("spec.ts", body)):
+                    if got["k"] == "speed":  # hyper-speed from frame 0, gone once it wipes out
+                        self.assertEqual((got["f0"]["speed"], got["after"]["speed"]), (1, 0), (layout, x))
+                    if got["k"] == "rage":  # visibly raging from frame 0, building to the smash, gone after it
+                        self.assertGreaterEqual(got["f0"]["fury"], 0.55)
+                        self.assertEqual(got["after"]["fury"], 0)
+                    if got["k"] == "calm":  # the winner: calm from frame 0 to the finish, never speed or fury
+                        self.assertTrue(x.get("winner"))
+                        self.assertEqual((got["f0"]["calm"], got["mid"]["calm"], got["f0"]["speed"], got["f0"]["fury"]), (1, 1, 0, 0))
+                        self.assertEqual(got["end"]["calm"], 0)  # the celebration takes over
+
+    def test_scenes_draw_the_contrast(self):
+        fx = read(f"{RACE_DIR}/fx.tsx")
+        for part in ("const SpeedTrail", "const FuryMarks", "const CalmHalo", "const DizzyStars", "export const Shatter",
+                     "calm > 0.5 && strain < 0.05 ? 0", "1.4 * fury", "rotate(${P(spin)}"):
+            self.assertIn(part, fx)
+        for f, tool in (("Rope", 'kind="wood"'), ("Mountain", "<IceAxe"), ("Escape", "<Torch"), ("Mine", 'kind="steel"')):
+            src = read(f"{RACE_DIR}/{f}.tsx")
+            self.assertIn("chaos={{ ...chaosOf(r, i, f)", src, f)
+            self.assertIn("SPEED_CYCLE", src, f)  # the hyper-speed racer's frantic limb cycle
+            self.assertIn("<Shatter", src, f)  # the rage racer's equipment breaks apart
+            self.assertIn(tool, src, f)
+            self.assertIn("dizzyOf(r, i, f", src, f)  # the wipe-out: stars over the head
+        # the calm winner: one even tempo (rope grips, mountain stride, escape cadence) and a near-even pace curve
+        self.assertIn('k === "calm" ? (f / TICK) * CALM_TEMPO', read(f"{RACE_DIR}/Rope.tsx"))
+        self.assertIn('kind === "calm" ? (f / TICK) * 3.2', read(f"{RACE_DIR}/Mountain.tsx"))
+        self.assertIn('if (k === "calm") return (t * (worldX(r, i, r.finish)', read(f"{RACE_DIR}/Escape.tsx"))
+        for f in ("Rope", "Mountain", "Escape", "Mine"):
+            self.assertIn("1.25)", read(f"{RACE_DIR}/{f}.tsx"), f)
+
+    def test_rotation_option_a_and_no_new_variations(self):
+        for layout in ("rope-climb-race", "mountain-climb-race", "smart-vs-hard"):
+            self.assertIn(layout, rs.ACTIVE)  # (a): they keep running
+        self.assertEqual(set(rs.LEVER_TASKS), {"axe", "wheel", "bridge", "rollers"})  # no new wheel / box variations
 
 
 if __name__ == "__main__":

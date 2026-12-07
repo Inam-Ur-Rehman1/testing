@@ -1,7 +1,7 @@
 import React from "react";
 import { joints, standY, walk, type Pose } from "../viral/rig";
-import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Smoke, WinBurst, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, STAGE_MID, TICK, clamp, comeback, easeOut, focusAt, fr, glide, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Hazard, type RaceRacer, type RaceSpec } from "./spec";
+import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, WinBurst, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
+import { ACCENTS, SPEED_CYCLE, STAGE_MID, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, focusAt, fr, glide, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Hazard, type RaceRacer, type RaceSpec } from "./spec";
 import { GROUND, OFF_WHITE, PILL, PILL_H, mute, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -45,7 +45,7 @@ const offRaw = (r: RaceSpec, x: RaceRacer, t: number): number => {
     default: { // the underdog: last at frame 0, meets the rival exactly at the overtake, through the gate at the finish
       const rv = r.racers.find((y) => y.role === "rival"), over = r.overtake ?? fin - 1.7;
       if (!rv) return -250 + 480 * Math.pow(clamp(t / fin), 1.5);
-      return comeback(t, -250, over, rivalOff(rv, over), fin, 230);
+      return comeback(t, -250, over, rivalOff(rv, over), fin, 230, 1.25); // a near-even, calm pace
     }
   }
 };
@@ -66,12 +66,20 @@ export const engulfAt = (r: RaceSpec, i: number) => {
 };
 const worldX = (r: RaceSpec, i: number, t: number) => base(r, t) + offRaw(r, r.racers[i], t);
 
-type Run = { pose: Pose; X: number; lane: number; down: number; gone: number; out: boolean; safe: boolean };
+// the stride phase: follows the ground covered — frantic (×1.8) on the hyper-speed rival until it trips — except the calm
+// winner, who runs at ONE even cadence from frame 0 to the EXIT (the average of its whole run)
+const stridePhase = (r: RaceSpec, i: number, t: number) => {
+  const x = r.racers[i], k = chaosKind(r, x), X = worldX(r, i, t);
+  if (k === "calm") return (t * (worldX(r, i, r.finish) - worldX(r, i, 0))) / r.finish / 34;
+  if (k === "speed") { const w = x.slip ?? x.out ?? 99; return (X + (SPEED_CYCLE - 1) * worldX(r, i, Math.min(t, w))) / 34; }
+  return X / 34;
+};
+type Run = { pose: Pose; X: number; lane: number; down: number; gone: number; out: boolean; safe: boolean; spin?: number };
 const run = (r: RaceSpec, i: number, f: number): Run => {
   const x = r.racers[i], t = f / TICK, lane = laneOf(x, i), X = worldX(r, i, t);
   const out = x.out !== undefined && t >= x.out, after = out ? t - x.out! : -1, eng = engulfAt(r, i);
   const gone = eng !== undefined && t >= eng ? clamp((t - eng) / 0.6) : 0;
-  const ph = X / 34; // stride phase follows the distance covered
+  const ph = stridePhase(r, i, t);
   const w = walk(ph, 1.35), bob = Math.abs(Math.sin(ph)) * 9 * SCALE;
   const stand = standY(lane, SCALE);
   const runPose = (lean: number, arms = 1): Pose => ({ x: X, y: stand - bob + 4, scale: SCALE, torso: lean, head: -lean * 0.5, legF: w.legF, legB: w.legB,
@@ -99,7 +107,9 @@ const run = (r: RaceSpec, i: number, f: number): Run => {
         if (Math.abs(d) < 110) pose = { ...pose, y: pose.y - 92 * Math.cos((d / 110) * (Math.PI / 2)), legF: [70, 90], legB: [-40, 60] };
       }
     }
-    return { pose, X, lane, down: 0, gone, out: false, safe: false };
+    // the hyper-speed rival's trip is a full forward roll (head over heels) before it scrambles up
+    const spin = chaosKind(r, x) === "speed" && x.slip !== undefined && t >= x.slip && t < x.slip + 0.9 ? 360 * smooth((t - x.slip) / 0.9) : 0;
+    return { pose, X, lane, down: 0, gone, out: false, safe: false, spin };
   }
   if (x.role === "caught") { // swallowed: arms up, dragged back into the smoke
     return { pose: { x: X, y: stand - 10, scale: SCALE, torso: -18, head: -20, armF: [170, 10], armB: [-160, -14], legF: [30, 40], legB: [-40, 30] }, X, lane, down: 0, gone: Math.max(gone, clamp(after / 0.7)), out: true, safe: false };
@@ -175,6 +185,19 @@ const Wave: React.FC<{ front: number; f: number; hazard?: Hazard }> = ({ front, 
   );
 };
 
+// the overdriven runner's torch (2× prop scale): it swings with the arm, flame flickering — smashed on the deck in rage at the fail
+const Torch: React.FC<{ x: number; y: number; f: number }> = ({ x, y, f }) => {
+  const fl = 1 + 0.15 * Math.sin(f / 1.6);
+  return (
+    <g>
+      <line x1={x - 10} y1={y + 30} x2={x + 14} y2={y - 46} stroke="#6b4a2e" strokeWidth={12} strokeLinecap="round" />
+      <rect x={x + 2} y={y - 62} width={26} height={22} rx={5} fill="#3a3d44" stroke="#c9ced6" strokeWidth={3} />
+      <ellipse cx={x + 16} cy={y - 78} rx={14 * fl} ry={24 * fl} fill="#ffb347" style={{ filter: "drop-shadow(0 0 16px rgba(255,170,60,0.95))" }} />
+      <ellipse cx={x + 16} cy={y - 72} rx={6} ry={12 * fl} fill="#fff4c8" />
+    </g>
+  );
+};
+
 const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const f = useTick(), t = f / TICK, cam = useCam();
   const fo = focusAt(r, f), w = winnerIndex(r), fin = fr(r.finish), EX = exitX(r);
@@ -234,9 +257,12 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         if (s.gone >= 1) return null;
         return (
           <g key={i} opacity={1 - s.gone}>
-            {!s.out && !s.safe && <SpeedLines x={j.hip[0] - 50} y={j.sh[1]} color={mute(x.color)} f={f} seed={i} />}
+            {!s.out && !s.safe && chaosOf(r, i, f).speed === 0 && <SpeedLines x={j.hip[0] - 50} y={j.sh[1]} color={mute(x.color)} f={f} seed={i} />}
             <Racer pose={s.pose} color={x.color} focus={accentOf(i)} groundY={s.lane} glow={s.out ? (fo.i === i ? 0.6 : 0) : s.safe ? 1.7 : 0.9} dim={down ? lerp(1, 0.6, s.down) : 1}
-              strain={strainOf(r, i, f)} prop={propOf(x.name)} rage={rageOf(r, i, f)} lost={s.out ? f - fr(x.out!) : -1} />
+              strain={strainOf(r, i, f)} prop={propFor(r, x)} rage={rageOf(r, i, f)} lost={s.out ? f - fr(x.out!) : -1}
+              chaos={{ ...chaosOf(r, i, f), trail: [1, 0], dizzy: dizzyOf(r, i, f, 12), spin: s.spin }}
+              hand={chaosKind(r, x) === "rage" && !s.out ? (h) => <Torch x={h[0]} y={h[1]} f={f} /> : undefined} />
+            {s.out && chaosKind(r, x) === "rage" && (() => { const h = joints(run(r, i, fr(x.out!) - 1).pose).aF.h; return <><Shatter x={h[0]} y={h[1]} at={fr(x.out!)} kind="glass" scale={1.4} /><Impact x={h[0] + 20} y={s.lane - 10} at={fr(x.out!) + 6} size={1.1} /></>; })()}
             {s.out && <Impact x={j.hip[0]} y={j.hip[1]} at={fr(x.out!)} size={0.8} />}
             {down && <Smoke x={j.hip[0]} y={s.lane - 6} at={fr(x.out!) + 8} seed={i + 4} scale={0.9} />}
             {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={j.head[0]} y={pills[i].headTop - PILL.above - PILL_H - lift[i] - 4} text={bb.text} at={fr(bb.at)} side={j.head[0] - cam.x > 0 ? -1 : 1} />)}
@@ -278,9 +304,10 @@ export const escape: LayoutKit = {
     const out: Sfx[] = [{ name: "thunder", at: 2, volume: 0.45 }];
     r.racers.forEach((x, i) => {
       // footfalls: one tap per stride while running
-      let prev = Math.floor(worldX(r, i, 0) / (34 * Math.PI));
+      let prev = Math.floor(stridePhase(r, i, 0) / Math.PI);
       const end = fr(x.out ?? r.finish);
-      for (let f = 1; f < end; f++) { const k = Math.floor(worldX(r, i, f / TICK) / (34 * Math.PI)); if (k !== prev) { out.push({ name: "tap", at: f, volume: 0.07 }); prev = k; } }
+      for (let f = 1; f < end; f++) { const k = Math.floor(stridePhase(r, i, f / TICK) / Math.PI); if (k !== prev) { out.push({ name: "tap", at: f, volume: 0.07 }); prev = k; } }
+      if (x.out !== undefined && chaosKind(r, x) === "rage") out.push({ name: "clank", at: fr(x.out), volume: 0.8 });
       if (x.out !== undefined) {
         const t = fr(x.out);
         out.push({ name: "day100-drop", at: t, volume: 0.8 }, { name: x.role === "caught" ? "thunder" : "crash", at: x.role === "caught" ? t : t + 8, volume: 0.75 });

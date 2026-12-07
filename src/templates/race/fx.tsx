@@ -5,7 +5,7 @@ import { rand } from "../../components/Draw";
 import { joints, type Pose } from "../viral/rig";
 import { textWidth } from "../viral/textfit";
 import { SAFE } from "../viral/layout";
-import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, rgba, shade, smooth, type Accent, type Cam, type Prop, type Weather } from "./spec";
+import { ACCENTS, CALM_HZ, STAGE_MID, TICK, clamp, easeOut, rgba, shade, smooth, type Accent, type Cam, type Prop, type Weather } from "./spec";
 import { BOARD, COL, HUD, JUMP_BAND, LINE, OFF_WHITE, OFF_WHITE_RGB, PAD, PILL, PILL_H, WORD_GAP, ZONE, boardLayout, calloutLayout, headerLayout, jumpLayout, mute, pillWidth, promptLayout, stackPills, stampLayout, tooClose, type Box, type PillIn, type TagSpot } from "./zones";
 
 const P = (x: number) => Math.round(x * 10) / 10;
@@ -57,9 +57,15 @@ export const zoneFade = (c: CamState, b: Box) => {
 // glowing rim (the ??? racer). `strain` 0..1 (the last seconds before a fail): trembling limbs, crimson arms, sweat drops.
 // Signature props (user, 2026-12-04): `prop` crown / headband / aura; `rage` 0..1 = the aura's strength (red glow, sparks,
 // trembling limbs); `lost` = ticks since the fail (the crown tumbles off the head).
-export const Racer: React.FC<{ pose: Pose; color: string; focus?: Accent | null; glow?: number; dim?: number; mystery?: boolean; groundY?: number; hand?: (h: number[]) => React.ReactNode; strain?: number; prop?: Prop; rage?: number; lost?: number }> = ({ pose, color, focus = null, glow = 1, dim = 1, mystery = false, groundY, hand, strain = 0, prop, rage = 0, lost = -1 }) => {
+// Chaotic personality contrast (user, 2026-12-07): `speed` 0..1 = hyper-speed afterimages + speed lines trailing opposite
+// `trail` (the unit direction of travel); `fury` 0..1 = a violent tremble, a pulsing anger mark and steam puffs; `calm` 0..1 =
+// a slow, even breathing halo (the steady winner never trembles); `dizzy` 0..1 = stars circling the head after a wipe-out;
+// `spin` = a tumble (degrees) round the hip.
+export type ChaosLook = { speed?: number; trail?: [number, number]; fury?: number; calm?: number; dizzy?: number; spin?: number };
+export const Racer: React.FC<{ pose: Pose; color: string; focus?: Accent | null; glow?: number; dim?: number; mystery?: boolean; groundY?: number; hand?: (h: number[]) => React.ReactNode; strain?: number; prop?: Prop; rage?: number; lost?: number; chaos?: ChaosLook }> = ({ pose, color, focus = null, glow = 1, dim = 1, mystery = false, groundY, hand, strain = 0, prop, rage = 0, lost = -1, chaos = {} }) => {
   const f = useTick();
-  const tr = 5 * Math.max(strain, prop === "aura" ? rage * rage * 0.8 : 0), jit = (a: number, b: number) => (tr > 0.05 ? Math.sin(f * a + b) * tr : 0);
+  const { speed = 0, trail = [0, -1], fury = 0, calm = 0, dizzy = 0, spin = 0 } = chaos;
+  const tr = calm > 0.5 && strain < 0.05 ? 0 : 5 * Math.max(strain, prop === "aura" ? rage * rage * 0.8 : 0, 1.4 * fury), jit = (a: number, b: number) => (tr > 0.05 ? Math.sin(f * a + b) * tr : 0);
   const shake = (v: [number, number] | undefined, k: number): [number, number] | undefined => (v ? [v[0] + jit(2.9, k), v[1] + jit(3.7, k + 1)] : v);
   const j = joints(tr > 0.05 ? { ...pose, armF: shake(pose.armF, 1), armB: shake(pose.armB, 2), legF: shake(pose.legF, 3), legB: shake(pose.legB, 4) } : pose);
   const w = 15 * j.s, wt = 19 * j.s;
@@ -89,9 +95,12 @@ export const Racer: React.FC<{ pose: Pose; color: string; focus?: Accent | null;
     : `drop-shadow(0 0 ${P(9 * j.s * glow)}px ${rgba(c, 0.5)})`;
   // the aura: a red heat halo that pulses harder as the burnout nears
   const filter = (auraK > 0.02 ? `drop-shadow(0 0 ${P((10 + 22 * auraK) * j.s)}px ${rgba(AURA, P(0.35 + 0.5 * auraK * (0.8 + 0.2 * Math.sin(f / 2.4))))}) ` : "") + base || undefined;
+  const ghostC = rgba(c, 1);
   return (
-    <g opacity={dim} style={{ filter }}>
-      {groundY !== undefined && <ellipse cx={P(j.hip[0])} cy={groundY + 3} rx={62 * j.s} ry={10 * j.s} fill="#000" opacity={0.55} />}
+    <g opacity={dim} style={{ filter }} transform={spin ? `rotate(${P(spin)} ${P(j.hip[0])} ${P(j.hip[1])})` : undefined}>
+      {groundY !== undefined && !spin && <ellipse cx={P(j.hip[0])} cy={groundY + 3} rx={62 * j.s} ry={10 * j.s} fill="#000" opacity={0.55} />}
+      {calm > 0.02 && <CalmHalo j={j} k={calm} f={f} />}
+      {speed > 0.02 && <SpeedTrail j={j} k={speed} trail={trail} f={f} color={ghostC} ghost={(dx, dy, o) => <g key={`${dx}`} transform={`translate(${P(dx)} ${P(dy)})`} opacity={o}>{body(false)}</g>} />}
       {(mystery || focus) && body(true)}
       {body(false)}
       {!mystery && <circle cx={P(j.head[0] - 6 * j.s)} cy={P(j.head[1] - 7 * j.s)} r={7 * j.s} fill="#fff" opacity={0.35} />}
@@ -108,8 +117,73 @@ export const Racer: React.FC<{ pose: Pose; color: string; focus?: Accent | null;
       })}
       {hand ? hand(j.aF.h) : null}
       {auraK > 0.02 && <Sparks j={j} k={auraK} f={f} />}
+      {fury > 0.02 && <FuryMarks j={j} k={fury} f={f} />}
+      {dizzy > 0.02 && <DizzyStars j={j} k={dizzy} f={f} />}
       {prop === "crown" && !mystery && <Crown j={j} lost={lost} />}
       {prop === "headband" && !mystery && <Headband j={j} f={f} />}
+    </g>
+  );
+};
+
+// ── chaos looks (user, 2026-12-07) ─────────────────────────────────────────────────────────────────────────────────────
+type J = ReturnType<typeof joints>;
+// hyper-speed: three fading afterimages behind the racer + flickering speed lines along the direction of travel
+const SpeedTrail: React.FC<{ j: J; k: number; trail: [number, number]; f: number; color: string; ghost: (dx: number, dy: number, o: number) => React.ReactNode }> = ({ j, k, trail, f, color, ghost }) => {
+  const [tx, ty] = trail, n = [-ty, tx], mid = [(j.hip[0] + j.sh[0]) / 2, (j.hip[1] + j.sh[1]) / 2];
+  return (
+    <g>
+      {[3, 2, 1].map((g) => ghost(-tx * g * 26 * j.s, -ty * g * 26 * j.s, k * [0, 0.34, 0.2, 0.1][g]))}
+      {Array.from({ length: 7 }).map((_, i) => {
+        const LIFE = 9, age = (f + i * 3) % LIFE, ph = age / LIFE, R = rand(41 + i * 13 + Math.floor((f + i * 3) / LIFE) * 5);
+        const off = (R() - 0.5) * 150 * j.s, len = (50 + R() * 70) * j.s, back = (40 + ph * 90) * j.s;
+        const x0 = mid[0] + n[0] * off - tx * back, y0 = mid[1] + n[1] * off - ty * back;
+        return <line key={i} x1={P(x0)} y1={P(y0)} x2={P(x0 - tx * len)} y2={P(y0 - ty * len)} stroke={color} strokeWidth={P(4 * j.s)} strokeLinecap="round" opacity={P(k * 0.75 * (1 - ph))} />;
+      })}
+    </g>
+  );
+};
+// rage: a pulsing crimson anger mark beside the head + steam puffs rising off it
+const FuryMarks: React.FC<{ j: J; k: number; f: number }> = ({ j, k, f }) => {
+  const s = j.s, hx = j.head[0] + 26 * s, hy = j.head[1] - 26 * s, pulse = 1 + 0.22 * Math.abs(Math.sin(f / 3)), a = 9 * s * pulse;
+  return (
+    <g>
+      <g stroke={`rgb(${ACCENTS.crimson})`} strokeWidth={P(5 * s)} strokeLinecap="round" fill="none" opacity={P(Math.min(1, k * 1.3))} style={{ filter: `drop-shadow(0 0 ${P(6 * s)}px ${rgba(ACCENTS.crimson, 0.9)})` }}>
+        {[[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([sx, sy], i) => <path key={i} d={`M ${P(hx + sx * a * 0.35)} ${P(hy + sy * a * 1.1)} Q ${P(hx + sx * a * 0.35)} ${P(hy + sy * a * 0.35)} ${P(hx + sx * a * 1.1)} ${P(hy + sy * a * 0.35)}`} />)}
+      </g>
+      {[0, 1].map((i) => {
+        const LIFE = 20, ph = ((f + i * 10) % LIFE) / LIFE, side = i ? 1 : -1;
+        return <circle key={`st${i}`} cx={P(j.head[0] + side * (20 + 14 * ph) * s)} cy={P(j.head[1] - (24 + 46 * ph) * s)} r={P((7 + 12 * ph) * s)} fill="#e8e8ee" opacity={P(k * 0.55 * (1 - ph))} />;
+      })}
+    </g>
+  );
+};
+// calm: one slow, even breathing ring round the head (2.4 s per breath, never faster)
+const CalmHalo: React.FC<{ j: J; k: number; f: number }> = ({ j, k, f }) => {
+  const b = 0.5 + 0.5 * Math.sin((f / TICK) * CALM_HZ * 2 * Math.PI);
+  return <circle cx={P(j.head[0])} cy={P(j.head[1])} r={P((34 + 6 * b) * j.s)} fill="none" stroke="#e6f6ff" strokeWidth={P(3 * j.s)} opacity={P(k * (0.22 + 0.2 * b))} />;
+};
+// a wipe-out: three stars circling the head
+const DizzyStars: React.FC<{ j: J; k: number; f: number }> = ({ j, k, f }) => (
+  <g opacity={P(k)}>
+    {[0, 1, 2].map((i) => {
+      const a = f / 4 + (i * 2 * Math.PI) / 3, x = j.head[0] + Math.cos(a) * 42 * j.s, y = j.head[1] - 34 * j.s + Math.sin(a) * 12 * j.s, R = 11 * j.s;
+      const pts = Array.from({ length: 10 }).map((_, q) => { const rr = q % 2 ? R * 0.45 : R, aa = (q * Math.PI) / 5 - Math.PI / 2; return `${P(x + Math.cos(aa) * rr)},${P(y + Math.sin(aa) * rr)}`; }).join(" ");
+      return <polygon key={i} points={pts} fill={`rgb(${ACCENTS.gold})`} style={{ filter: `drop-shadow(0 0 ${P(5 * j.s)}px ${rgba(ACCENTS.gold, 0.9)})` }} />;
+    })}
+  </g>
+);
+// equipment smashed at a rage fail: `pieces` fly off from (x, y) on arcs, spinning, with splinters / glass shards
+export const Shatter: React.FC<{ x: number; y: number; at: number; kind: "wood" | "glass" | "steel"; scale?: number; dir?: number }> = ({ x, y, at, kind, scale = 1, dir = 1 }) => {
+  const f = useTick(), a = f - at;
+  if (a < 0 || a > 40) return null;
+  const q = a / 40, col = kind === "glass" ? "#bfe9ff" : kind === "steel" ? "#c9ced6" : "#c08a52";
+  return (
+    <g opacity={P(1 - smooth((a - 28) / 12))}>
+      {Array.from({ length: 12 }).map((_, i) => {
+        const R = rand(900 + i * 31), ang = (-150 + R() * 120) * (Math.PI / 180), v = (120 + R() * 180) * scale, sx = Math.cos(ang) * dir, sy = Math.sin(ang);
+        const px = x + sx * v * q, py = y + sy * v * q + 260 * scale * q * q, rot = (R() - 0.5) * 900 * q, L = (8 + R() * 14) * scale;
+        return <rect key={i} x={P(px - L / 2)} y={P(py - 2.5 * scale)} width={P(L)} height={P(5 * scale)} rx={1} fill={col} transform={`rotate(${P(rot)} ${P(px)} ${P(py)})`} />;
+      })}
     </g>
   );
 };

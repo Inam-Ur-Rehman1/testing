@@ -1,7 +1,7 @@
 import React from "react";
 import { walk, type Pose, joints } from "../viral/rig";
-import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Smoke, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, TICK, clamp, comeback, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
+import { ACCENTS, SPEED_CYCLE, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
 import { OFF_WHITE, mute, PILL, PILL_H, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -65,7 +65,7 @@ const progress = (r: RaceSpec, i: number, x: RaceRacer, f: number) => {
     default: { // the ??? comeback: slow start, then meets the rival exactly at the overtake and takes the summit
       const rv = r.racers.find((y) => y.role === "rival");
       if (!rv) return Math.min(1, 0.03 + 0.97 * Math.pow(clamp(t / fin), 1.8));
-      return Math.min(1, comeback(t, 0.03, r.overtake ?? fin - 1.7, rivalP(r, rv, r.overtake ?? fin - 1.7), fin, 1));
+      return Math.min(1, comeback(t, 0.03, r.overtake ?? fin - 1.7, rivalP(r, rv, r.overtake ?? fin - 1.7), fin, 1, 1.25)); // a near-even, calm pace
     }
   }
 };
@@ -74,7 +74,12 @@ const state = (r: RaceSpec, i: number, f: number) => {
   const pos = at(pts, p), out = x.out !== undefined && f >= fr(x.out), fin = x.winner && f >= fr(r.finish);
   const peak = x.role === "falsepeak" && r.false_peak !== undefined && f >= fr(r.false_peak) && !out;
   const sitK = out ? smooth((f - fr(x.out!)) / 30) : 0;
-  const ph = p * 60;
+  // the stride follows the ground covered — frantic (×1.8) on the hyper-speed leader — except the calm winner's one even tempo
+  const kind = chaosKind(r, x), ph = kind === "calm" ? (f / TICK) * 3.2 : p * 60 * (kind === "speed" ? SPEED_CYCLE : 1);
+  // direction of travel along the route (for the speed afterimages) and the wipe-out tumble as it slides back off the false peak
+  const back = at(pts, Math.max(0, p - 0.02)), dl = Math.hypot(pos[0] - back[0], pos[1] - back[1]) || 1;
+  const trail: [number, number] = [(pos[0] - back[0]) / dl, (pos[1] - back[1]) / dl];
+  const spin = kind === "speed" && out ? 360 * easeOut(clamp((f - fr(x.out!)) / 24)) : 0;
   let pose: Pose;
   if (fin || peak) {
     const v = smooth((f - fr(fin ? r.finish : r.false_peak!)) / 10);
@@ -86,7 +91,7 @@ const state = (r: RaceSpec, i: number, f: number) => {
     const t = f / TICK, sk = x.slip !== undefined && t >= x.slip && t < x.slip + 0.9 ? Math.sin(clamp((t - x.slip) / 0.9) * Math.PI) : 0;
     if (sk > 0) pose = { ...pose, torso: lerp(24, -10, sk), head: lerp(-14, -30, sk), armF: [lerp(150, 175, sk), -30 * sk], armB: [lerp(110, -150, sk), 30 * sk], legF: [lerp(pose.legF?.[0] ?? 0, 40, sk), 30 * sk] };
   }
-  return { pose, p, out, fin, peak };
+  return { pose, p, out, fin, peak, trail, spin };
 };
 const liveAt = (r: RaceSpec, f: number) => {
   if (f >= fr(r.finish)) return `${r.racers[winnerIndex(r)].name} WINS`;
@@ -113,6 +118,16 @@ const followY = (r: RaceSpec, t: number) =>
 // the cloud cap hides the real summit until the false peak, then lightning tears it open
 const capAt = (r: RaceSpec, f: number) => (r.false_peak === undefined ? 0 : 1 - smooth((f - fr(r.false_peak) - 6) / 40));
 const strikes = (r: RaceSpec) => [r.false_peak, ...r.racers.filter((x) => x.role === "storm").map((x) => x.out)].filter((t): t is number => t !== undefined).map(fr);
+
+// the storm climber's ice axe (drawn in the hand, 2× prop scale): a wooden shaft up from the grip, a steel pick + adze on top —
+// smashed into the rock in rage at the fail, it shatters (steel + splinters)
+const IceAxe: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g>
+    <line x1={x - 6} y1={y + 18} x2={x + 22} y2={y - 92} stroke="#b88a55" strokeWidth={11} strokeLinecap="round" />
+    <path d={`M ${x - 18} ${y - 96} L ${x + 22} ${y - 96} L ${x + 70} ${y - 76} L ${x + 24} ${y - 84} Z`} fill="#c9ced6" stroke="#2a2d33" strokeWidth={3} />
+    <rect x={x - 30} y={y - 104} width={16} height={18} rx={3} fill="#c9ced6" stroke="#2a2d33" strokeWidth={3} />
+  </g>
+);
 
 const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const f = useTick(), cam = useCam();
@@ -173,7 +188,10 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         return (
           <g key={i} opacity={fade}>
             <Racer pose={s.pose} color={x.color} focus={accentOf(i)} glow={s.out ? (fo.i === i ? 0.6 : 0) : s.fin ? 1.7 : 0.95} dim={s.out ? 0.55 : 1} strain={strainOf(r, i, f)} mystery={x.mystery}
-              prop={propOf(x.name)} rage={rageOf(r, i, f)} lost={s.out ? f - fr(x.out!) : -1} />
+              prop={propFor(r, x)} rage={rageOf(r, i, f)} lost={s.out ? f - fr(x.out!) : -1}
+              chaos={{ ...chaosOf(r, i, f), trail: s.trail, dizzy: dizzyOf(r, i, f, 24), spin: s.spin }}
+              hand={chaosKind(r, x) === "rage" && !s.out ? (h) => <IceAxe x={h[0]} y={h[1]} /> : undefined} />
+            {s.out && chaosKind(r, x) === "rage" && (() => { const h = joints(state(r, i, fr(x.out!) - 1).pose).aF.h; return <><Shatter x={h[0]} y={h[1] - 30} at={fr(x.out!)} kind="steel" scale={1.4} /><Shatter x={h[0]} y={h[1]} at={fr(x.out!) + 2} kind="wood" scale={1.1} dir={-1} /></>; })()}
             {s.out && (() => { const jj = joints(state(r, i, fr(x.out!)).pose); return <Impact x={jj.hip[0]} y={jj.hip[1]} at={fr(x.out!)} size={0.7} />; })()}
             {x.slip !== undefined && <Impact x={j.lF.ft[0]} y={j.lF.ft[1]} at={fr(x.slip)} size={0.8} />}
             {x.slip !== undefined && <Smoke x={j.lF.ft[0]} y={j.lF.ft[1]} at={fr(x.slip)} seed={i + 5} scale={0.6} />}
@@ -209,6 +227,8 @@ export const mountain: LayoutKit = {
       const end = x.out !== undefined ? fr(x.out) : fr(r.finish);
       for (let f = 1; f < end; f++) { const k = Math.floor(progress(r, i, x, f) * 30); if (k > prev) { out.push({ name: "rep", at: f, volume: 0.12 }); prev = k; } }
       if (x.out !== undefined) out.push({ name: "day100-drop", at: fr(x.out), volume: 0.75 }, { name: "crash", at: fr(x.out) + 6, volume: 0.6 });
+      if (x.out !== undefined && chaosKind(r, x) === "rage") out.push({ name: "clank", at: fr(x.out), volume: 0.85 });
+      if (x.out !== undefined && chaosKind(r, x) === "speed") out.push({ name: "air-whoosh", at: fr(x.out), volume: 0.55 }, { name: "sub-drop", at: fr(x.out) + 24, volume: 0.55 });
       if (x.slip !== undefined) out.push({ name: "crash", at: fr(x.slip), volume: 0.55 }, { name: "sub-drop", at: fr(x.slip), volume: 0.6 });
     });
     if (r.overtake !== undefined) out.push({ name: "air-whoosh", at: fr(r.overtake) - 6, volume: 0.6 });
