@@ -184,12 +184,12 @@ class RotationAndSlotTests(unittest.TestCase):
             video, res, entry = gen.race_video(sim, slot)
             self.assertNotEqual(entry["layout"], last)  # never the same layout twice in a row
             self.assertNotIn(entry["key"], [h["key"] for h in sim])  # a cast never repeats
-            if entry["winner"] != "???":
+            if entry["winner"] not in ("???", ""):  # stories have no winner
                 self.assertNotIn(entry["winner"], [h["winner"] for h in sim[-rs.WINNER_WINDOW:]])  # 7-video cooldown
             self.assertTrue(video["id"].endswith(slot))  # one file name per slot
             sim.append(entry)
             last = entry["layout"]
-        self.assertEqual({h["layout"] for h in sim}, set(rs.ACTIVE))  # v3: barbell / pull-up paused (user, 2026-12-07)
+        self.assertEqual({h["layout"] for h in sim} - set(rs.STORIES), set(rs.ACTIVE))  # v3: barbell / pull-up paused (user, 2026-12-07)
 
 
 class RaceMetadataTests(unittest.TestCase):
@@ -1128,7 +1128,7 @@ class VThreeUpgradeTests(unittest.TestCase):
         self.assertEqual(set(rs.PAUSED), {"barbell-elimination", "pullup-bar-endurance"})
         sim = self._sim(60)
         lays = [h["layout"] for h in sim]
-        self.assertEqual(set(lays), set(rs.ACTIVE))  # never a paused layout while an active one can be cast
+        self.assertEqual(set(lays) - set(rs.STORIES), set(rs.ACTIVE))  # never a paused layout while an active one can be cast
         self.assertTrue(all(a != b for a, b in zip(lays, lays[1:])))
         self.assertTrue(0.18 <= lays.count(rs.LEVER) / len(lays) <= 0.27, lays.count(rs.LEVER))
         tasks = [h["key"].split("|")[1].split("-")[0] for h in sim if h["layout"] == rs.LEVER]
@@ -1200,3 +1200,23 @@ class VThreeUpgradeTests(unittest.TestCase):
         self.assertEqual((z["HUD"]["top"], z["HUD"]["bottom"], z["B"]["top"]), (220, 360, 430))
         self.assertEqual((z["COL"]["left"], z["COL"]["right"], z["above"]), (100, 880, 75))
         self.assertIn("aboveHud", read(f"{RACE_DIR}/fx.tsx"))
+
+
+class StoryRotationTests(unittest.TestCase):
+    """Codex's fixed scenes (PR #27) air once each, spaced, never repeated (rotation wiring, 2026-12-07)."""
+
+    def test_one_shot_and_spacing(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("agd", ROOT / "scripts" / "auto-generate-daily.py")
+        agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(agd)
+        hist, seen = [], []
+        for k in range(30):
+            v, res, e = agd.race_video(hist, f"20990101-{k % 6 * 4:02d}" if k < 6 else f"209901{k // 6 + 1:02d}-{k % 6 * 4:02d}")
+            self.assertTrue(agd.passed(res))
+            hist.append(e); seen.append(e["layout"])
+        idx = [i for i, l in enumerate(seen) if l in rs.STORIES]
+        self.assertEqual(sorted(seen[i] for i in idx), sorted(rs.STORIES))
+        self.assertGreaterEqual(idx[1] - idx[0], rs.STORY_GAP)
+        v, _, _ = agd.race_video([], "20990101-00", ["underdog-comeback"])
+        self.assertEqual(v["upload_meta"]["tags"], rs.RACE_TAGS)
+        self.assertIn(v["story"]["music"], rs.STORY_TRACKS)
