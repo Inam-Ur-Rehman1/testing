@@ -21,7 +21,7 @@ export const Person: React.FC<{ x: number; floor?: number; color: string; lean?:
     <path d={mood === "sad" ? `M ${head[0] - 9},${head[1] + 13} q 9 -9 18 0` : mood === "laugh" ? `M ${head[0] - 10},${head[1] + 6} q 10 18 20 0` : `M ${head[0] - 8},${head[1] + 10} h 16`} strokeWidth={3} />
   </g>;
 };
-export const StoryStage: React.FC<{ t: number; hook: string; live: string; stamp: string; callout?: string; music: string; backdrop?: string; children: React.ReactNode }> = ({ t, hook, live, stamp, callout, music, backdrop, children }) => {
+export const StoryStage: React.FC<{ t: number; hook: string; live: string; stamp: string; callout?: string; music: string; backdrop?: string; atmosphere?: React.ReactNode; children: React.ReactNode }> = ({ t, hook, live, stamp, callout, music, backdrop, atmosphere, children }) => {
   const { fps } = useVideoConfig();
   const overlay = t >= STORY_BEATS.overlay;
   const events = [0, 4.2, 9, 13.4, 16.6, 18.3];
@@ -32,6 +32,7 @@ export const StoryStage: React.FC<{ t: number; hook: string; live: string; stamp
         <radialGradient id="storyLight"><stop stopColor={C.gold} stopOpacity={0.23}/><stop offset="1" stopColor={C.gold} stopOpacity={0}/></radialGradient>
         <clipPath id="storyAction"><rect x={100} y={430} width={780} height={850}/></clipPath></defs>
       <rect width={1080} height={1920} fill="url(#storySky)" opacity={backdrop ? 0.45 : 1}/>
+      {atmosphere}
       <g clipPath="url(#storyAction)">{children}</g>
       <rect x={100} y={205} width={780} height={162} rx={22} fill="#0b1221"/>
       {overlay ? <Text y={302} size={53}>WHO WOULD YOU BE?</Text> : <><Text y={270} size={49} color={C.gold}>{live}</Text><Text y={337} size={42}>{hook}</Text></>}
