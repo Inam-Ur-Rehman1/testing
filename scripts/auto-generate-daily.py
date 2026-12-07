@@ -860,7 +860,7 @@ def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pac
     palette = lru(PALETTES, hist_used, "spotlight_palette", exclude=[h.get("spotlight_palette") for h in hist_used[-PALETTE_WINDOW:]])[0]
     for mode, layout, seed in _race_attempts(slot, order, extra):
         rnd = random.Random(seed)
-        track = race_studio.pick_track(races, tracks, phonk if layout == race_studio.LEVER else ())  # smart-vs-hard: slowed phonk
+        track = race_studio.pick_track(races, tracks, phonk if layout in race_studio.PHONK_LAYOUTS else ())  # v3: every active layout prefers the slowed-phonk pool
         recent = [] if mode == "reuse" else [h.get("winner") for h in races[-race_studio.WINNER_WINDOW:]]
         got = race_studio.build_race(layout, rnd, recent, race_studio.variety_casts(races, mode), race_studio.recent_variants(races, layout))
         if not got:

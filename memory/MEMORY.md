@@ -11,8 +11,8 @@ Read the relevant note before building anything new. These are study notes; buil
 
 ## Current format (user, 2026-12-03) — read first
 - **Zero-voice multi-competitor race & elimination Shorts**, one every **4 hours** (6 a day, cron `0 */4 * * *`, slot key
-  `YYYYMMDD-HH`). 6 layouts: barbell-elimination, pullup-bar-endurance, rope-climb-race, mountain-climb-race, escape-chase,
-  smart-vs-hard
+  `YYYYMMDD-HH`). 8 layouts: barbell-elimination, pullup-bar-endurance (both paused since 2026-12-07), rope-climb-race,
+  mountain-climb-race, escape-chase, smart-vs-hard, the-mine, build-with-haters
   (`src/templates/race/`, `scripts/race_studio.py`). Never the same layout twice in a row; a cast never repeats; the winner
   trait doesn't headline again within 7 videos (the barbell's ??? is exempt).
 - Frame 0 mid-action (all racers + live counters + the bet header), a close-up zoom + 2–3 word callout + crash SFX on every
@@ -46,6 +46,16 @@ Read the relevant note before building anything new. These are study notes; buil
   0.5 s fade, 0.3 s gap before time jumps; generated ON DEMAND only (Actions → "ElevenLabs music tracks", or
   `scripts/generate-elevenlabs-music.py --refresh` when the user says "generate new ElevenLabs music tracks"); scheduled
   runs never call ElevenLabs; procedural synth fallback when a file is missing. CLAUDE.md "ElevenLabs music tracks".
+- **v3 upgrade (user, 2026-12-07) — supersedes the race lines above where they differ:** rotation = only the 6 ACTIVE layouts
+  (smart-vs-hard ≈ 22 %, rope, mountain, escape, **the-mine**, **build-with-haters**); barbell + pull-up PAUSED (fallback only).
+  Full-bleed 9:16 (no letterbox), HUD y 220–360, action ≥ y 430, column x 100–880, max 4 lanes, pills 75 px above the highest
+  limb in a dark pill. smart-vs-hard = 4 believable scenarios rotated (grindstone vs dull axe · chisel the same stone into a
+  wheel · plank bridge over a canyon · log rollers under 600 KG) — the sail is gone; identical materials on both lanes at
+  frame 0; HARD leans ~35° with both hands on the block. Beats: twist 0:03–0:05 · ≈ 9 s · a slip ≈ 13.4 s · the decisive
+  late overtake / quit ≈ 16.6 s · win ≈ 18.3 s → 0.4 s celebration → 0.6 s stamp + prompt overlay (≈ 19.3 s; 18–22 s gate).
+  Question titles ("Who Reaches the Top?", "Who Breaks Through?", "Who Moves It First?"), "vs ???" on rope / mountain.
+  Music: slowed-phonk tracks race-track-5..8 (7–8 added 2026-12-07) on every active layout; master -14 LUFS.
+  Responds to the 48 h breakdown (viewers swiped at 0:17–0:20 once the winner was clear; ??? had the best APV, 90 %).
 - GitHub's cron never fires here: the delivery Apps Script starts each 4-hour slot's render (token Actions: Read and write).
 - The owner's channel uploader runs every 4 hours (since 2026-12-03 11:24 PKT ≈ 2 h 24 min after each render slot). The
   Drive delivery checks GitHub every 15 minutes and a :41 backup run covers late / dropped :00 runs, so each slot's video

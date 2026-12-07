@@ -1,15 +1,18 @@
 // 9:16 eye-tracking layout for race videos (user, 2026-12-03). Pure geometry (no React), so tests/test_race_studio.py can
 // evaluate it with Node and check every text box against the zones.
-//   Zone A  y 200–380    hook / counter bar: the live counter + the bet header, later the one-line debate prompt
-//   Zone B  y 420–1280   action stage: every racer, name tag and per-racer counter at the wide shot; the camera centres its
+//   Zone A  y 200–380    hook / counter bar: the live counter + the bet header, later the one-line debate prompt — since the
+//                        v3 upgrade (user, 2026-12-07) the HUD text sits strictly inside y 220–360 (HUD)
+//   Zone B  y 430–1280   action stage: every racer, name tag and per-racer counter at the wide shot; the camera centres its
 //                        subject on y 850; at frame 0 at most 40 % of it may be empty black
 //   Zone C  y 1300–1520  caption anchor: fail callouts and DAYS LATER cards (1–2 lines, 2–4 words)
-// All text, labels and key visuals stay inside x 120–920 (≥ 160 px clear of the right-hand buttons), any two labels / pills /
+// All text, labels and key visuals stay inside x 100–880 (v3, user 2026-12-07: ≥ 200 px clear of the right-hand Shorts buttons), any two labels / pills /
 // HUD boxes keep ≥ 20 px between them, and words are set with an explicit 0.28 em gap. (No imports: the tests load this file
 // straight into Node.)
 
-export const ZONE = { A: { top: 200, bottom: 380 }, B: { top: 420, bottom: 1280 }, C: { top: 1300, bottom: 1520 } } as const;
-export const COL = { left: 120, right: 920, width: 800, mid: 520 } as const;
+export const ZONE = { A: { top: 200, bottom: 380 }, B: { top: 430, bottom: 1280 }, C: { top: 1300, bottom: 1520 } } as const;
+export const COL = { left: 100, right: 880, width: 780, mid: 490 } as const;
+// the top 2-line hook (live line over the bet, later the prompt) lives strictly inside y 220–360; character action starts at y 430
+export const HUD = { top: 220, bottom: 360 } as const;
 export const PAD = 20; // minimum gap between any two labels, callout pills or HUD boxes
 export const WORD_GAP = 0.28; // em between words (flex gap)
 export const LINE = 1.08; // caption line height
@@ -58,22 +61,28 @@ const centred = (lines: string[], size: number, top: number, m: Measure): Box =>
   return { x: COL.mid - w / 2, y: top, w, h: lines.length * size * LINE };
 };
 
-// Zone A: the live counter line (84 → 56 px, one line) over the bet (50 → 36 px, one line; two only without a live line)
+// HUD (y 220–360): the live counter line (66 → 48 px, one line) over the bet (46 → 34 px, one line; two only without a live line)
+export const HEADER_GAP = 12;
 export const headerLayout = (live: string | undefined, bet: string, m: Measure) => {
-  const L = live ? fitCard(live, 84, 56, 1, m) : null;
-  const B = fitCard(bet, 50, 36, L ? 1 : 2, m);
-  const liveTop = ZONE.A.top, liveH = L ? L.size * LINE : 0, betTop = liveTop + liveH + (L ? PAD : 0);
+  const L = live ? fitCard(live, 66, 48, 1, m) : null;
+  const B = fitCard(bet, 46, 34, L ? 1 : 2, m);
+  const liveTop = HUD.top, liveH = L ? L.size * LINE : 0, betTop = liveTop + liveH + (L ? HEADER_GAP : 0);
   const liveBox = L ? centred(L.lines, L.size, liveTop, m) : null, betBox = centred(B.lines, B.size, betTop, m);
   return { live: L, bet: B, liveTop, betTop, boxes: liveBox ? [liveBox, betBox] : [betBox], bottom: betTop + betBox.h };
 };
-// Zone A: the one-line debate prompt that replaces the header at the end
+// HUD: the one-line debate prompt that replaces the header at the end, centred in y 220–360
 export const promptLayout = (text: string, m: Measure) => {
-  const c = fitCard(text, 78, 56, 1, m), h = c.size * LINE, top = (ZONE.A.top + ZONE.A.bottom) / 2 - h / 2;
+  const c = fitCard(text, 78, 56, 1, m), h = c.size * LINE, top = (HUD.top + HUD.bottom) / 2 - h / 2;
   return { ...c, top, box: centred(c.lines, c.size, top, m) };
 };
 // Zone C: the fail callout (88 → 60 px, ≤ 2 lines), centred in the caption zone
 export const calloutLayout = (text: string, m: Measure) => {
   const c = fitCard(text, 88, 60, 2, m), h = c.lines.length * c.size * LINE, top = (ZONE.C.top + ZONE.C.bottom) / 2 - h / 2;
+  return { ...c, top, box: centred(c.lines, c.size, top, m) };
+};
+// Zone C: the 2–3 word punchline stamp over the final 0.6 s (v3, user 2026-12-07): one line, 96 → 64 px
+export const stampLayout = (text: string, m: Measure) => {
+  const c = fitCard(text, 96, 64, 1, m, COL.width - 60), h = c.size * LINE, top = (ZONE.C.top + ZONE.C.bottom) / 2 - h / 2;
   return { ...c, top, box: centred(c.lines, c.size, top, m) };
 };
 // Zone C: the time-jump card — a dark band across the caption zone with one line of text
@@ -133,7 +142,9 @@ export const boardLayout = (bet: string, names: string[], m: Measure) => {
 // coordinates), "NAME 62%" — the live counter inside the pill. Pills never touch (≥ PAD): where two would, the one with the
 // lower priority stacks above the other (a thin pointer still runs down to its head); the renderer averages the stacking over
 // neighbouring ticks so a pill glides, never jumps.
-export const PILL = { size: 22, value: 22, track: 0.08, padX: 14, line: 1.5, gap: 10, above: 18 } as const;
+// v3 (user, 2026-12-07): the pill floats 75 px above the racer's highest point (head, crown or raised hand) in a dark pill,
+// so its text never cuts across a head or an arm
+export const PILL = { size: 22, value: 22, track: 0.08, padX: 14, line: 1.5, gap: 10, above: 75 } as const;
 export const pillWidth = (name: string, value: string, m: Measure) =>
   m(name, PILL.size, PILL.size * PILL.track) + (value ? WORD_GAP * PILL.size + m(value, PILL.value) : 0) + 2 * PILL.padX;
 export const PILL_H = PILL.size * PILL.line;

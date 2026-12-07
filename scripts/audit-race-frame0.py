@@ -3,16 +3,16 @@
 
 Makes sample race videos for every layout (future 2099 slots: nothing is written to history, nothing goes to Drive),
 renders frame 0, 0.1 s and 0.5 s of each, and checks the pixels of what a viewer sees on the first frame:
-  Zone B (y 420–1280)  the subject fills it: at most 40 % of its 40 px cells are empty (featureless: luma range < 0.04
+  Zone B (y 430–1280)  the subject fills it: at most 40 % of its 40 px cells are empty (featureless: luma range < 0.04
                        inside the cell after a 4 px box blur that removes the film grain, whatever the brightness), and
                        at most 40 % are empty black (featureless + mean luma < 0.08)
-  Zone A (y 200–380)   the HUD is already on screen at frame 0 (bright text pixels) and every bright pixel sits in x 120–920
-  Zone C (y 1300–1520) nothing bright outside x 120–920
+  Zone A (y 200–380)   the HUD is already on screen at frame 0 (bright text pixels) and every bright pixel sits in x 100–880
+  Zone C (y 1300–1520) nothing bright outside x 100–880
   no fade-in           frame 0 is as bright as 0.5 s (≥ 90 % of its mean luma)
   mid-motion           Zone B already moves between frame 0 and 0.1 s (≥ 0.2 % of its pixels change)
 Contact sheet with the zone guides: output/race-audit/frame0.png. Exit code 1 if any sample fails.
 
-Usage: python3 scripts/audit-race-frame0.py [--seeds N]      (default 2 seeds × 4 layouts)
+Usage: python3 scripts/audit-race-frame0.py [--seeds N]      (default 2 seeds × the 6 active layouts)
 """
 import argparse
 import importlib.util
@@ -26,8 +26,8 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output" / "race-audit"
-ZONE = {"A": (200, 380), "B": (420, 1280), "C": (1300, 1520)}
-COL = (120, 920)
+ZONE = {"A": (200, 380), "B": (430, 1280), "C": (1300, 1520)}  # v3 (user, 2026-12-07): action starts at y 430
+COL = (100, 880)  # v3: the column x 100–880, clear of the right-hand Shorts buttons
 CELL, FLAT, BLACK, MAX_EMPTY = 40, 0.04, 0.08, 0.40
 BRIGHT = 0.9
 SECS = ("0", "0.1", "0.5")
@@ -47,7 +47,7 @@ def samples(seeds):
     gen = generator()
     vids = []
     for k in range(seeds):
-        for n, layout in enumerate(rs.LAYOUTS):
+        for n, layout in enumerate(rs.ACTIVE):
             video, res, _ = gen.race_video([], f"20990102-{(n * 4) % 24:02d}", [layout], extra=k)
             assert gen.passed(res), (layout, k, res)
             vids.append(video)

@@ -2,26 +2,33 @@
 // stickmen, live counters, dynamic close-up camera on every fail, a debate prompt on the final frame — no brand end card.
 import type { VideoSpec } from "../../types";
 
-export const RACE_LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase", "smart-vs-hard"] as const;
+export const RACE_LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine",
+  "build-with-haters"] as const;
 // moving races: the camera follows the race, labels ride above the heads; stationary challenges: the Zone A scoreboard
 export type RaceLayout = (typeof RACE_LAYOUTS)[number];
-export const MOVING: readonly RaceLayout[] = ["rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard"];
+export const MOVING: readonly RaceLayout[] = ["rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine", "build-with-haters"];
 export const isMoving = (r: { layout: RaceLayout }) => MOVING.includes(r.layout);
 
 export type RaceRacer = {
   name: string; // "FEAR" — colour-coded label: above the head (moving races) or in the Zone A scoreboard (stationary)
   color: string; // "r, g, b"
   out?: number; // seconds: the fail beat (cracks, drops, falls, burns out) — absent for finishers
-  callout?: string; // 2–3 words shown on the close-up of the fail ("FEAR FOLDS")
+  slip?: number; // seconds (v3): a setback that is NOT an elimination — the leader slips, a pickaxe cracks, a roller pops out;
+  //                it gets the same close-up + callout as a fail, then the racer recovers and races on
+  callout?: string; // 2–3 words shown on the close-up of the fail or the slip ("FEAR FOLDS", "PICK CRACKS")
   winner?: boolean;
   mystery?: boolean; // dark silhouette with a ??? tag (barbell)
-  role?: "steady" | "surge" | "burnout" | "quitter" | "rookie" | "comeback" | "falsepeak" | "storm" | "caught" | "smart";
+  role?: "steady" | "surge" | "burnout" | "quitter" | "rookie" | "comeback" | "falsepeak" | "storm" | "caught" | "smart" | "rival" | "breaker" | "hater" | "builder";
   bubbles?: { at: number; text: string }[]; // tiny 2–3 word speech bubbles
 };
 export type RaceEvent = { at: number; card: string; weather?: Weather; day?: number }; // time-jump title card
 export type Weather = "clear" | "rain" | "snow" | "storm" | "dawn";
 export type Hazard = "fire" | "flood" | "toxic" | "sand"; // escape-chase: what chases the runners (2026-12-04)
-export type Task = "rollers" | "wheels" | "sail"; // smart-vs-hard: the tool SMART builds (2026-12-04)
+// smart-vs-hard (v3, user 2026-12-07, "break repetition"): 4 physically believable scenarios — sharpen the dull axe on a grindstone,
+// chisel the same square stone into a wheel, lay planks across the canyon, slide log rollers under 600 KG. The materials lie in
+// BOTH lanes from frame 0 (HARD ignores them).
+export type Task = "axe" | "wheel" | "bridge" | "rollers";
+export type Ore = "diamond" | "gold" | "emerald" | "ruby"; // the-mine: what glows behind the rock (the variant)
 export type RaceSpec = {
   layout: RaceLayout;
   seconds: number; // 18–26 s (Creative Director, user 2026-12-04)
@@ -39,10 +46,12 @@ export type RaceSpec = {
   sfx_pack?: { impact?: string; whoosh?: string }; // cached ElevenLabs SFX in public/sfx, layered on the impacts / push-ins when present
   hazard?: Hazard; // escape-chase only; default "fire"
   twist?: "underdog"; // the winner starts last while the others flash "TOO SLOW", then overtakes
-  task?: Task; // smart-vs-hard: log rollers / a wheeled cart / a sail
+  task?: Task; // smart-vs-hard: grindstone vs dull axe / the stone carved into a wheel / a plank bridge / log rollers
   load?: number; // smart-vs-hard: the KG stencilled on both loads
   tool_at?: number; // smart-vs-hard: seconds when SMART's tool snaps solid
-  overtake?: number; // smart-vs-hard: seconds when SMART passes HARD
+  overtake?: number; // seconds when the winner passes the last rival (the late, decisive overtake)
+  ore?: Ore; // the-mine only; default "diamond"
+  stamp?: string; // v3: the 2–3 word punchline stamped in Zone C over the final 0.6 s ("KEEP SWINGING.")
 };
 // an attention reset: the camera pushes in on one racer (at = seconds, focus = racer index), holds, and pulls back out wide
 export type RaceReset = { at: number; focus: number; z?: number };
@@ -86,23 +95,33 @@ export type CamStyle = { close: number; win: number; wideZ: number };
 export const CAM_STYLE: Record<RaceLayout, CamStyle> = {
   "barbell-elimination": { close: CLOSE, win: WIN_CLOSE, wideZ: 1 },
   "pullup-bar-endurance": { close: CLOSE, win: WIN_CLOSE, wideZ: 1 },
-  "rope-climb-race": { close: 1.32, win: 1.2, wideZ: 1.1 },
-  "mountain-climb-race": { close: 1.32, win: 1.2, wideZ: 1.1 },
+  "rope-climb-race": { close: 1.32, win: 1.2, wideZ: 1 },
+  "mountain-climb-race": { close: 1.32, win: 1.2, wideZ: 1 },
   "escape-chase": { close: 1.32, win: 1.2, wideZ: 1 },
-  "smart-vs-hard": { close: 1.32, win: 1.2, wideZ: 1 },
+  "smart-vs-hard": { close: 1.25, win: 1.15, wideZ: 1 },
+  "the-mine": { close: 1.32, win: 1.2, wideZ: 1 },
+  "build-with-haters": { close: 1.32, win: 1.2, wideZ: 1 },
 };
 export const camStyle = (r: RaceSpec): CamStyle => CAM_STYLE[r.layout] ?? CAM_STYLE["barbell-elimination"];
 // key offsets in ticks — scripts/race_studio.py (attention_moments) mirrors these numbers
 export const KEY = { pre: 34, close: 8, hold: 24, pan: 44, wide: 66, finPre: 26, finClose: 4, finHold: 34, resetIn: 18, resetHold: 24, resetOut: 18 } as const;
+// the setbacks the camera covers in time order: every fail (out) and every slip (v3), each with its racer
+export const beats = (r: RaceSpec) => r.racers.flatMap((x, i) => [x.out, x.slip].filter((t): t is number => t !== undefined).map((at) => ({ i, at }))).sort((a, b) => a.at - b.at);
+// a beat this close to the finish (the decisive late quit / slip) only gets its push-in: no pan, the finale follows
+export const LATE = 3.1;
 export const cameraKeys = (r: RaceSpec): Key[] => {
   const st = camStyle(r), W = st.wideZ;
   const keys: Key[] = [{ f: 0, target: "wide", z: W }];
-  const os = outs(r);
-  os.forEach((o, k) => {
+  const bs = beats(r), fin = fr(r.finish);
+  let pre = true; // the finale's pull-out before the winner push-in (skipped when the late beat is still on screen then)
+  bs.forEach((o, k) => {
     const t = fr(o.at);
-    const alive = r.racers.map((_, i) => i).filter((i) => i !== o.i && !os.slice(0, k + 1).some((p) => p.i === i));
-    const next = os[k + 1] ? os[k + 1].i : alive.includes(winnerIndex(r)) ? winnerIndex(r) : alive[0];
-    keys.push({ f: t - KEY.pre, target: "wide", z: W }, { f: t - KEY.close, target: o.i, z: st.close }, { f: t + KEY.hold, target: o.i, z: st.close });
+    const gone = (i: number) => r.racers[i].out !== undefined && r.racers[i].out! <= o.at;
+    const alive = r.racers.map((_, i) => i).filter((i) => !gone(i));
+    const next = bs[k + 1] ? bs[k + 1].i : alive.includes(winnerIndex(r)) ? winnerIndex(r) : alive[0];
+    const late = o.at > r.finish - LATE, hold = late ? Math.min(t + KEY.hold, fin - 10) : t + KEY.hold;
+    keys.push({ f: t - KEY.pre, target: "wide", z: W }, { f: t - KEY.close, target: o.i, z: st.close }, { f: hold, target: o.i, z: st.close });
+    if (late) { if (t + KEY.hold > fin - KEY.finPre) pre = false; return; } // the late beat: pans straight on to the winner
     if (next !== undefined) keys.push({ f: t + KEY.pan, target: next, z: Math.max(W, st.close * 0.92) });
     keys.push({ f: t + KEY.wide, target: "wide", z: W });
   });
@@ -110,14 +129,20 @@ export const cameraKeys = (r: RaceSpec): Key[] => {
     const t = fr(s.at), z = s.z ?? TEASE_Z, held = t + KEY.resetIn + KEY.resetHold;
     keys.push({ f: t, target: "wide", z: W }, { f: t + KEY.resetIn, target: s.focus, z }, { f: held, target: s.focus, z }, { f: held + KEY.resetOut, target: "wide", z: W });
   }
-  const fin = fr(r.finish), w = winnerIndex(r);
-  keys.push({ f: fin - KEY.finPre, target: "wide", z: W }, { f: fin + KEY.finClose, target: w, z: st.win }, { f: fin + KEY.finHold, target: w, z: st.win }, { f: fr(r.prompt_at), target: "wide", z: W });
+  const w = winnerIndex(r);
+  // v3: the push-in on the winner holds through the 0.4 s celebration, then eases back out wide under the 0.6 s overlay, so
+  // the last frame matches frame 0 (the loop cut)
+  const pa = fr(r.prompt_at), end = fr(r.seconds);
+  if (pre) keys.push({ f: fin - KEY.finPre, target: "wide", z: W });
+  keys.push({ f: fin + KEY.finClose, target: w, z: st.win }, { f: Math.max(fin + KEY.finClose + 1, Math.min(fin + KEY.finHold, pa)), target: w, z: st.win },
+    { f: Math.max(pa + 1, end - 4), target: "wide", z: W });
   // keep keys strictly increasing (the generator spaces beats and resets apart; this only guards odd specs)
   return keys.sort((a, b) => a.f - b.f).filter((k, i, a) => i === 0 || k.f > a[i - 1].f);
 };
 
-// The scene world (default: the 1080 × 1920 stage; the escape chase is wider). The view only has to cover the safe window
-// (screen y 190–1560, everything else is clipped), so the camera may pan anywhere that keeps that window inside the world.
+// The scene world (default: the 1080 × 1920 stage; the escape chase is wider, the climbs / the mine / the stairs are taller).
+// v3 (user, 2026-12-07): full-bleed 9:16 — no letterbox, so the view covers the whole 1080 × 1920 screen and the camera may
+// pan anywhere that keeps the full screen inside the world.
 export type World = { w: number; h: number };
 export const STAGE: World = { w: 1080, h: 1920 };
 export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => Focus, wide: (f: number) => Focus, world: World = STAGE): Cam => {
@@ -130,8 +155,15 @@ export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => 
   const breathe = a.target === "wide" && b.target === "wide" ? 1 + 0.018 * Math.sin(f / 70) : 1;
   const z = lerp(A.z, B.z, u) * breathe;
   const x = clamp(lerp(A.x, B.x, u), 540 / z, world.w - 540 / z);
-  const y = clamp(lerp(A.y, B.y, u), (STAGE_MID - 190) / z, world.h - (1560 - STAGE_MID) / z);
+  const y = clamp(lerp(A.y, B.y, u), STAGE_MID / z, world.h - (1920 - STAGE_MID) / z);
   return { x, y, z };
+};
+// v3 follow camera (z = 1): the camera y that keeps every box (scene y top → bottom, pill included) inside Zone B (screen y
+// 430–1280) when the pack fits, else the one that keeps the HIGHEST box clear of the header (the strict rule)
+export const fitFollow = (boxes: { top: number; bottom: number }[]) => {
+  if (!boxes.length) return STAGE_MID;
+  const hi = Math.min(...boxes.map((b) => b.top)) + (STAGE_MID - 430), lo = Math.max(...boxes.map((b) => b.bottom)) - (1280 - STAGE_MID);
+  return lo <= hi ? (lo + hi) / 2 : hi;
 };
 // a follow target eased over neighbouring ticks (± half, every `step`), so the tracking camera glides when a racer drops out
 export const glide = (fn: (t: number) => Focus, f: number, half = 24, step = 6): Focus => {
@@ -141,7 +173,7 @@ export const glide = (fn: (t: number) => Focus, f: number, half = 24, step = 6):
 };
 // is the camera on a close-up of racer i right now (the fail beat)?
 export const closeOn = (r: RaceSpec, f: number): number | null => {
-  for (const o of outs(r)) { const t = fr(o.at); if (f >= t - KEY.close && f <= t + KEY.hold) return o.i; }
+  for (const o of beats(r)) { const t = fr(o.at); if (f >= t - KEY.close && f <= t + KEY.hold) return o.i; }
   return null;
 };
 
@@ -156,6 +188,7 @@ export const focusAt = (r: RaceSpec, f: number): { i: number; accent: Accent } =
   const w = winnerIndex(r), os = outs(r);
   if (f >= fr(r.finish) - KEY.finPre) return { i: w, accent: "gold" };
   for (const o of os) { const t = fr(o.at); if (f >= t - STRAIN && f < t + KEY.hold + 6) return { i: o.i, accent: "crimson" }; }
+  for (const x of r.racers) { if (x.slip === undefined) continue; const t = fr(x.slip); if (f >= t - 30 && f < t + KEY.hold + 6) return { i: r.racers.indexOf(x), accent: "crimson" }; }
   for (const s of r.resets ?? []) { const t = fr(s.at); if (f >= t && f < t + KEY.resetIn + KEY.resetHold + KEY.resetOut) return { i: s.focus, accent: "cyan" }; }
   const first = r.resets?.[0];
   if (first && os.length && f < fr(os[0].at) - STRAIN) return { i: first.focus, accent: "cyan" };
@@ -207,4 +240,11 @@ export const rageOf = (r: RaceSpec, i: number, f: number) => {
   const out = fr(x.out);
   return f >= out ? 0 : 0.3 + 0.7 * smooth((f - (out - RAGE)) / RAGE);
 };
-export const impactsOf = (r: RaceSpec) => [...r.racers.filter((x) => x.out !== undefined).map((x) => fr(x.out!)), ...(r.events ?? []).map((e) => fr(e.at))];
+export const impactsOf = (r: RaceSpec) => [...beats(r).map((b) => fr(b.at)), ...(r.events ?? []).map((e) => fr(e.at))];
+// 0 → 1 over `len` seconds after a slip (the setback), back to 0 over `back` seconds — for poses / progress dips
+export const slipK = (x: RaceRacer, t: number, len = 0.35, back = 0.9) =>
+  x.slip === undefined || t < x.slip ? 0 : t < x.slip + len ? smooth((t - x.slip) / len) : 1 - smooth((t - x.slip - len) / back);
+// the late, decisive overtake (v3): a winner curve that meets `rival(over)` exactly at `over`, then pulls ahead to `end` at
+// `fin` — convex before (it stays behind), so the lead changes at the overtake and nowhere else
+export const comeback = (t: number, start: number, over: number, atOver: number, fin: number, end: number, p = 1.6) =>
+  t <= over ? start + (atOver - start) * Math.pow(clamp(t / over), p) : atOver + (end - atOver) * Math.pow(clamp((t - over) / (fin - over)), 0.9);

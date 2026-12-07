@@ -1,7 +1,7 @@
 import React from "react";
 import { joints, standY, walk, type Pose } from "../viral/rig";
-import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Smoke, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, focusAt, fr, glide, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Hazard, type RaceRacer, type RaceSpec } from "./spec";
+import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Smoke, WinBurst, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
+import { ACCENTS, STAGE_MID, TICK, clamp, comeback, easeOut, focusAt, fr, glide, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Hazard, type RaceRacer, type RaceSpec } from "./spec";
 import { GROUND, OFF_WHITE, PILL, PILL_H, mute, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -12,15 +12,21 @@ import type { LayoutKit, Sfx } from "./kit";
 // the underdog, last at frame 0 while the others flash "TOO SLOW", overtakes everyone and makes the EXIT gate.
 // Every runner's position = the chase's base (the camera) + their own offset, so the whole pack always stays in the x 120–920
 // column at the wide shot; name pills ("FEAR 7 M": metres ahead of the wave) ride above the heads.
-const V = 230, SCALE = 0.8, UPPER = 820, LOWER = GROUND, M = 40; // px per second · runner scale · lane floors · px per metre
+// v3 (user, 2026-12-07): runners 1.08× (+35 % on 0.8) all on the tunnel floor — two decks can't hold bigger runners and their
+// pills below the header — centred on the x 100–880 column; the rival leader trips (~13.4 s), gets up, and is passed late (~16.6 s)
+const V = 230, SCALE = 1.08, LOWER = GROUND, M = 40; // px per second · runner scale · the floor · px per metre
 const WAVE = -385; // the wave's front, relative to the camera
-const laneOf = (x: RaceRacer, i: number) => (x.role === "caught" || x.role === "burnout" ? UPPER : x.role === "surge" || x.winner ? LOWER : i % 2 ? UPPER : LOWER);
+const laneOf = (x: RaceRacer, i: number) => { void x; void i; return LOWER; };
+const VIEW_DX = 50; // the camera sits 50 px right of the chase's base, so the pack is centred on the column (x 490 on screen)
 const base = (r: RaceSpec, t: number) => 540 + V * clamp(t, 0, r.finish);
 const waveOff = (t: number) => WAVE + 16 * Math.sin(t * 2.2);
 const exitX = (r: RaceSpec) => base(r, r.finish) + 230 + 40;
 // the camera leads to the right over the last 3 s so the EXIT gate slides in and the wave drops out of frame
 const leadOf = (r: RaceSpec, t: number) => 150 * smooth((t - (r.finish - 3.2)) / 2.6);
 
+// the rival leader: out front from frame 0, trips at its slip (loses ~170 px), scrambles up and keeps running — second out
+const tripK = (x: RaceRacer, t: number) => (x.slip === undefined || t < x.slip ? 0 : smooth((t - x.slip) / 0.5));
+const rivalOff = (x: RaceRacer, t: number) => 290 - 14 * Math.sin(t * 1.3) - 170 * tripK(x, t) + 30 * clamp((t - (x.slip ?? 99) - 0.6) / 4);
 // offset (px, relative to the camera's base) of runner i at time t (seconds) — before any engulf
 const offRaw = (r: RaceSpec, x: RaceRacer, t: number): number => {
   const out = x.out ?? Infinity, fin = r.finish;
@@ -35,8 +41,12 @@ const offRaw = (r: RaceSpec, x: RaceRacer, t: number): number => {
       const run = (u: number) => 290 - 14 * Math.sin(u * 1.3);
       return t < out ? run(t) : run(out) + 30 * easeOut((t - out) / 0.4) - V * (Math.min(t, fin) - out);
     }
-    default: // the underdog: last at frame 0, overtakes everyone, through the gate at the finish
-      return r.twist === "underdog" || x.winner ? -250 + 480 * Math.pow(clamp(t / fin), 1.5) : 0;
+    case "rival": return rivalOff(x, t);
+    default: { // the underdog: last at frame 0, meets the rival exactly at the overtake, through the gate at the finish
+      const rv = r.racers.find((y) => y.role === "rival"), over = r.overtake ?? fin - 1.7;
+      if (!rv) return -250 + 480 * Math.pow(clamp(t / fin), 1.5);
+      return comeback(t, -250, over, rivalOff(rv, over), fin, 230);
+    }
   }
 };
 // when the wave swallows a runner who went down (seconds), or undefined
@@ -75,6 +85,11 @@ const run = (r: RaceSpec, i: number, f: number): Run => {
     let pose = runPose(x.role === "caught" ? lerp(18, -6, smooth((t - (x.out! - 1.3)) / 1.0)) : x.role === "burnout" ? 24 : 18);
     if (x.role === "caught" && x.out !== undefined && t > x.out - 1.3) // panic: upright, arms flailing
       pose = { ...pose, armF: [130 + 30 * Math.sin(t * 19), 30], armB: [-120 + 30 * Math.cos(t * 17), -30] };
+    // the trip: pitches forward onto the hands, then scrambles back up (0.9 s)
+    if (x.slip !== undefined && t >= x.slip && t < x.slip + 0.9) {
+      const k = Math.sin(clamp((t - x.slip) / 0.9) * Math.PI);
+      pose = { ...pose, y: pose.y + 70 * k * SCALE, torso: lerp(pose.torso ?? 18, 72, k), head: lerp(pose.head ?? -9, -30, k), armF: [lerp(pose.armF?.[0] ?? 0, 150, k), lerp(pose.armF?.[1] ?? 0, 10, k)], armB: [lerp(pose.armB?.[0] ?? 0, 130, k), 10], legB: [lerp(pose.legB?.[0] ?? 0, -40, k), lerp(pose.legB?.[1] ?? 0, 60, k)] };
+    }
     // the underdog hops over a runner lying in its lane
     if (x.winner) {
       for (let k = 0; k < r.racers.length; k++) {
@@ -113,7 +128,7 @@ const liveAt = (r: RaceSpec, f: number) => {
   if (t >= r.finish) return `${r.racers[winnerIndex(r)].name} ESCAPES`;
   const alive = r.racers.map((_, i) => i).filter((i) => !(r.racers[i].out !== undefined && t >= r.racers[i].out!));
   // a little hysteresis: the lead changes only once a runner is clearly ahead
-  const lead = alive.reduce((a, b) => (worldX(r, b, t) > worldX(r, a, t) + 24 ? b : a), alive[0] ?? 0);
+  const lead = alive.reduce((a, b) => (worldX(r, b, t) > worldX(r, a, t) + 4 ? b : a), alive[0] ?? 0);
   return `${r.racers[lead].name} LEADS`;
 };
 
@@ -138,9 +153,9 @@ export const HAZARDS: Record<Hazard, { stops: [string, string, string, string]; 
 // the wave: a churning wall (fire / flood / toxic sludge / sandstorm) with a glowing front and particles blowing ahead of it
 const Wave: React.FC<{ front: number; f: number; hazard?: Hazard }> = ({ front, f, hazard = "fire" }) => {
   const hz = HAZARDS[hazard] ?? HAZARDS.fire, id = `esWave-${hazard}`;
-  const ys = Array.from({ length: 33 }, (_, k) => 300 + k * 34);
+  const ys = Array.from({ length: 58 }, (_, k) => k * 34); // full bleed: the wave fills the whole height
   const edge = ys.map((y) => [front + 24 * Math.sin(y / 58 + f / 5) + 14 * Math.sin(y / 21 - f / 3), y]);
-  const pts = [[front - 2200, 300], ...edge, [front - 2200, ys[ys.length - 1]]].map((p) => p.join(",")).join(" ");
+  const pts = [[front - 2200, 0], ...edge, [front - 2200, ys[ys.length - 1]]].map((p) => p.join(",")).join(" ");
   return (
     <g>
       <defs>
@@ -187,11 +202,9 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       <rect x={x0} y={440} width={x1 - x0} height={16} fill="#4b505b" /><rect x={x0} y={466} width={x1 - x0} height={10} fill="#3c414b" />
       {every(240, 120).map((x) => <rect key={`b${x}`} x={x - 8} y={432} width={16} height={50} rx={3} fill="#5a5f6a" />)}
       {every(480, 60).map((x) => { const on = Math.sin(f / 5 + x) > 0; return <g key={`l${x}`}><rect x={x - 16} y={500} width={32} height={18} rx={5} fill="#3a3326" /><ellipse cx={x} cy={520} rx={26} ry={9} fill={on ? "rgba(255,176,40,0.85)" : "rgba(255,176,40,0.25)"} /><polygon points={`${x - 14},524 ${x + 14},524 ${x + 90},780 ${x - 90},780`} fill={`rgba(255,176,40,${on ? 0.06 : 0.02})`} /></g>; })}
-      {/* the upper catwalk: railing, deck and struts down to the floor */}
-      <line x1={x0} y1={UPPER - 52} x2={x1} y2={UPPER - 52} stroke="#5d626d" strokeWidth={4} />
-      {every(120).map((x) => <line key={`p${x}`} x1={x} y1={UPPER - 52} x2={x} y2={UPPER} stroke="#4c515b" strokeWidth={4} />)}
-      {every(360, 180).map((x) => <path key={`t${x}`} d={`M ${x - 70} ${UPPER + 16} L ${x} ${UPPER + 150} L ${x + 70} ${UPPER + 16}`} fill="none" stroke="#2f343e" strokeWidth={8} />)}
-      <rect x={x0} y={UPPER} width={x1 - x0} height={16} fill="#6a6f7a" stroke="#2a2d34" strokeWidth={2} />
+      {/* a mid-height service rail (v3: the runners all race on the floor) */}
+      <rect x={x0} y={760} width={x1 - x0} height={12} fill="#3a3f4a" />
+      {every(240, 60).map((x) => <rect key={`r${x}`} x={x - 5} y={760} width={10} height={GROUND - 760} fill="#2a2e37" />)}
       <rect x={x0} y={GROUND} width={x1 - x0} height={1920 - GROUND} fill="url(#esFloor)" />
       <line x1={x0} y1={GROUND} x2={x1} y2={GROUND} stroke="#62666f" strokeWidth={3} />
       {every(160).map((x) => <line key={`g${x}`} x1={x} y1={GROUND + 6} x2={x - 40} y2={GROUND + 40} stroke="#2c2f36" strokeWidth={5} />)}
@@ -241,7 +254,8 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
           color={x.color} focus={accentOf(i)} out={runs[i].out} gone={Math.max(runs[i].gone, engulfAt(r, i) !== undefined && t >= engulfAt(r, i)! ? 1 : pillGone(x.out, r.finish, t))}
           popAge={runs[i].out ? undefined : popAgeOf((tt) => metres(r, i, tt / TICK), f)} />
       ))}
-      {won > 0 && <circle cx={base(r, r.finish) + 230} cy={GROUND - 200} r={lerp(60, 230, easeOut((t - r.finish) / 0.8))} fill="none" stroke={rgba(ACCENTS.gold, 0.8)} strokeWidth={5} opacity={1 - clamp((t - r.finish) / 1.3)} />}
+      {/* the celebration burst, centred on the winner */}
+      {(() => { const j = joints(runs[w].pose); return <WinBurst x={(j.sh[0] + j.hip[0]) / 2} y={(j.sh[1] + j.hip[1]) / 2} at={fin} />; })()}
     </svg>
   );
 };
@@ -251,12 +265,13 @@ export const escape: LayoutKit = {
   Scene,
   pos: (r, i, f) => { const j = joints(run(r, i, f).pose); return { x: j.hip[0], y: (j.hip[1] + j.sh[1]) / 2 }; },
   // the camera rides with the chase (and leads toward the EXIT over the last 3 s)
-  wide: (r, f) => glide((tt) => ({ x: base(r, tt / TICK) + leadOf(r, tt / TICK), y: STAGE_MID }), f, 12, 4),
+  wide: (r, f) => glide((tt) => ({ x: base(r, tt / TICK) + VIEW_DX + leadOf(r, tt / TICK), y: STAGE_MID }), f, 12, 4),
   world: exitWorld,
   live: liveAt, // "SHORTCUT LEADS" → "GRIT ESCAPES"
   milestone: liveAt,
   impacts: (r) => [
     ...r.racers.filter((x) => x.out !== undefined).map((x) => fr(x.out!)),
+    ...r.racers.filter((x) => x.slip !== undefined).map((x) => fr(x.slip!)),
     ...r.racers.map((_, i) => engulfAt(r, i)).filter((e, i): e is number => e !== undefined && r.racers[i].role !== "caught" && e < r.finish - 0.9).map(fr),
   ],
   sfx: (r) => {
@@ -271,10 +286,12 @@ export const escape: LayoutKit = {
         out.push({ name: "day100-drop", at: t, volume: 0.8 }, { name: x.role === "caught" ? "thunder" : "crash", at: x.role === "caught" ? t : t + 8, volume: 0.75 });
         if (x.role === "surge") out.push({ name: "air-whoosh", at: t - 6, volume: 0.5 });
       }
+      if (x.slip !== undefined) out.push({ name: "air-whoosh", at: fr(x.slip) - 6, volume: 0.5 }, { name: "crash", at: fr(x.slip) + 8, volume: 0.6 });
       const e = engulfAt(r, i);
       if (e !== undefined && x.role !== "caught" && e < r.seconds) out.push({ name: "air-whoosh", at: fr(e) - 6, volume: 0.45 }, { name: "sub-drop", at: fr(e), volume: 0.65 });
     });
     for (let f = 150; f < fr(r.seconds); f += 160) out.push({ name: "thunder", at: f, volume: 0.25 });
+    if (r.overtake !== undefined) out.push({ name: "air-whoosh", at: fr(r.overtake) - 6, volume: 0.6 }, { name: "sub-drop", at: fr(r.overtake), volume: 0.5 });
     out.push({ name: "deep-hit", at: fr(r.finish), volume: 0.85 }, { name: "clank", at: fr(r.finish) + 10, volume: 0.7 }, { name: "chime", at: fr(r.finish) + 14, volume: 0.55 });
     return out;
   },

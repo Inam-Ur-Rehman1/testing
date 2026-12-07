@@ -6,7 +6,7 @@ import { joints, type Pose } from "../viral/rig";
 import { textWidth } from "../viral/textfit";
 import { SAFE } from "../viral/layout";
 import { ACCENTS, STAGE_MID, TICK, clamp, easeOut, rgba, shade, smooth, type Accent, type Cam, type Prop, type Weather } from "./spec";
-import { BOARD, COL, JUMP_BAND, LINE, OFF_WHITE, OFF_WHITE_RGB, PAD, PILL, PILL_H, WORD_GAP, ZONE, boardLayout, calloutLayout, headerLayout, jumpLayout, mute, pillWidth, promptLayout, stackPills, tooClose, type Box, type PillIn, type TagSpot } from "./zones";
+import { BOARD, COL, HUD, JUMP_BAND, LINE, OFF_WHITE, OFF_WHITE_RGB, PAD, PILL, PILL_H, WORD_GAP, ZONE, boardLayout, calloutLayout, headerLayout, jumpLayout, mute, pillWidth, promptLayout, stackPills, stampLayout, tooClose, type Box, type PillIn, type TagSpot } from "./zones";
 
 const P = (x: number) => Math.round(x * 10) / 10;
 export const measure = (t: string, s: number, tr?: number) => textWidth(t, s, tr);
@@ -37,7 +37,7 @@ const popScale = (age: number | undefined, amount: number) => (age === undefined
 export type CamState = Cam & { sx: number; sy: number };
 export const CamContext = createContext<CamState>({ x: 540, y: STAGE_MID, z: 1, sx: 0, sy: 0 });
 export const useCam = () => useContext(CamContext);
-const toScreen = (c: CamState, x: number, y: number) => ({ x: (x - c.x) * c.z + 540 + c.sx, y: (y - c.y) * c.z + STAGE_MID + c.sy });
+export const toScreen = (c: CamState, x: number, y: number) => ({ x: (x - c.x) * c.z + 540 + c.sx, y: (y - c.y) * c.z + STAGE_MID + c.sy });
 // the scene-x shift that keeps a w-wide head pill centred at x inside the x 120–920 column on screen (0 when it already fits)
 export const pillShift = (c: CamState, x: number, w: number) => {
   const p0 = toScreen(c, x - w / 2, 0), p1 = toScreen(c, x + w / 2, 0);
@@ -453,6 +453,50 @@ export const EndPrompt: React.FC<{ text: string; at: number }> = ({ text, at }) 
   );
 };
 
+// Zone C — the 2–3 word punchline stamp over the final 0.6 s (v3, user 2026-12-07): gold on a dark plate, slammed in like a
+// rubber stamp (scale 1.6 → 1, a small tilt) on the frame the winner's 0.4 s celebration ends, held to the last frame
+export const Stamp: React.FC<{ text: string; at: number }> = ({ text, at }) => {
+  const f = useTick();
+  if (f < at) return null;
+  const s = pop(f - at, { damping: 12, stiffness: 420, mass: 0.6 }), g = ACCENTS.gold;
+  const c = stampLayout(text, measure), b = c.box;
+  return (
+    <div style={{ position: "absolute", inset: 0, transform: `scale(${1.6 - 0.6 * Math.min(1, s)}) rotate(-4deg)`, transformOrigin: `${COL.mid}px ${b.y + b.h / 2}px`, opacity: Math.min(1, s * 2) }}>
+      <div style={{ position: "absolute", left: b.x - 30, top: b.y - 14, width: b.w + 60, height: b.h + 28, borderRadius: 18, background: "rgba(8,9,12,0.86)",
+        border: `4px solid rgb(${g})`, boxShadow: `0 0 28px ${rgba(g, 0.6)}`, boxSizing: "border-box" }} />
+      <div style={{ ...textBlock(c.top, c.size), color: `rgb(${g})`, textShadow: `0 0 22px ${rgba(g, 0.55)}, ${SHADOW}`, ...STROKE }}>
+        {c.lines.map((l, i) => <Words key={i} line={l} />)}
+      </div>
+    </div>
+  );
+};
+
+// the winner's celebration burst (v3): gold rays + confetti centred on the winning stickman (scene coordinates), from the finish
+export const WinBurst: React.FC<{ x: number; y: number; at: number; size?: number }> = ({ x, y, at, size = 1 }) => {
+  const f = useTick(), t = f - at;
+  if (t < 0) return null;
+  const k = easeOut(t / 18), fade = 1 - clamp((t - 24) / 18), g = ACCENTS.gold;
+  return (
+    <g style={{ mixBlendMode: "screen" }}>
+      <circle cx={x} cy={y} r={(50 + 190 * k) * size} fill="none" stroke={rgba(g, 0.85)} strokeWidth={6 * size} opacity={1 - clamp(t / 26)} />
+      {Array.from({ length: 12 }).map((_, i) => {
+        const a = (i / 12) * Math.PI * 2, r0 = (40 + 80 * k) * size, r1 = (90 + 170 * k) * size;
+        return <line key={i} x1={x + Math.cos(a) * r0} y1={y + Math.sin(a) * r0} x2={x + Math.cos(a) * r1} y2={y + Math.sin(a) * r1} stroke={i % 2 ? "#fff" : `rgb(${g})`} strokeWidth={6 * size} strokeLinecap="round" opacity={fade} />;
+      })}
+      {Array.from({ length: 18 }).map((_, i) => {
+        const R = rand(i * 31 + 5), a = R() * Math.PI * 2, v = (6 + 7 * R()) * size, tt = Math.min(t, 40);
+        return <rect key={`c${i}`} x={x + Math.cos(a) * v * tt} y={y + Math.sin(a) * v * tt + 0.12 * tt * tt} width={10 * size} height={6 * size}
+          fill={["#FACC15", "#38BDF8", "#FFFFFF", "#EF4444"][i % 4]} transform={`rotate(${(f * 9 + i * 40) % 360} ${x + Math.cos(a) * v * tt} ${y + Math.sin(a) * v * tt + 0.12 * tt * tt})`} opacity={clamp(1 - t / 48)} />;
+      })}
+    </g>
+  );
+};
+
+// v3 (user, 2026-12-07): no stickman may overlap the header — a racer whose top edge would land above y 430 on screen fades out
+// (1 at y ≥ 430, 0 by y 380), so a climber above the camera's subject or a miner left behind in a shaft never sits under the HUD
+export const aboveHud = (c: CamState, topY: number) => clamp((toScreen(c, 0, topY).y - (ZONE.B.top - 50)) / 50);
+void HUD;
+
 // impact shake (user, 2026-12-04: 3–5 px) on every impact — fails, drops, engulfs, time-jump bass drops: a 4 px (x) / 3 px (y)
 // jolt (≈ 5 px at its peak), decaying over 12 ticks
 export const SHAKE = { x: 4, y: 3, decay: 12 } as const;
@@ -484,9 +528,11 @@ export const HeadPill: React.FC<{ x: number; headTop: number; feetY: number; lif
   return (
     <g opacity={k * (out ? 0.7 : 1)} transform={sc !== 1 ? `translate(${cx} ${y + h / 2}) scale(${sc}) translate(${-cx} ${-(y + h / 2)})` : undefined}
       style={focus ? { filter: `drop-shadow(0 0 10px ${rgba(ACCENTS[focus], 0.75)})` } : undefined}>
-      <path d={`M ${P(cx - 9)} ${P(edgeY)} L ${P(x)} ${P(tipY)} L ${P(cx + 9)} ${P(edgeY)} Z`} fill={`rgb(${ring})`} opacity={0.9} />
-      <rect x={P(cx - w / 2)} y={P(y)} width={P(w)} height={P(h)} rx={h / 2} fill="rgba(8,10,16,0.88)" />
-      <rect x={P(cx - w / 2)} y={P(y)} width={P(w)} height={P(h)} rx={h / 2} fill={focus ? rgba(ACCENTS[focus], 0.26) : out ? "rgba(255,255,255,0.05)" : rgba(color, 0.28)}
+      {/* v3: a thin leader line from the dark pill down to 6 px above the racer's highest point (never across the body) */}
+      <line x1={P(cx)} y1={P(edgeY)} x2={P(x)} y2={P(tipY - 4)} stroke={`rgb(${ring})`} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
+      <circle cx={P(x)} cy={P(tipY - 4)} r={4} fill={`rgb(${ring})`} opacity={0.9} />
+      <rect x={P(cx - w / 2)} y={P(y)} width={P(w)} height={P(h)} rx={h / 2} fill="rgba(6,8,12,0.94)" />
+      <rect x={P(cx - w / 2)} y={P(y)} width={P(w)} height={P(h)} rx={h / 2} fill={focus ? rgba(ACCENTS[focus], 0.2) : out ? "rgba(255,255,255,0.04)" : rgba(color, 0.16)}
         stroke={rgba(ring, out ? 0.45 : 1)} strokeWidth={focus ? 3 : 2.5} />
       <text x={P(left)} y={P(y + h / 2 + PILL.size * 0.36)} fontFamily={sans} fontWeight={800} fontSize={PILL.size} letterSpacing={PILL.size * PILL.track} fill={OFF_WHITE}
         textDecoration={out ? "line-through" : undefined}>{name}</text>
