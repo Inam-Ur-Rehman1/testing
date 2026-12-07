@@ -30,3 +30,17 @@ https://www.youtube.com/watch?v=H-Un3CblJr4
 MindsetEvolving, 2.09M (as given): https://www.youtube.com/watch?v=Oja48D9B06g — hyper-speed racer crashes, rage character
 snaps the equipment, CALM never changes pace. We already have surge / rage (`rageOf`) / steady roles; the lesson is to make
 the chaos bigger and the calm one visibly unchanged.
+
+## Decisions (user, 2026-12-07, after the v3 merge)
+- **Rotation (a):** rope, mountain and smart-vs-hard KEEP running (rope 60.8 % stayed to watch); just never add new wheel /
+  block / box / hiking variations.
+- **Who builds what (after the 1:40 PM PKT v3 check):** Codex builds Underdog Comeback + Rising-Flood Chamber from this
+  note, plus the two-builder boundary in AGENTS.md / CLAUDE.md. Claude Code does #3 (bigger chaotic personality contrast)
+  on the existing layouts, on its own branch. Neither touches the other's branch.
+- **Underdog originality:** no firefighter, no house fire, no "They laughed" title, no "KEEP GOING." stamp. Use original
+  career / team comebacks: cut from the squad / rejected → a DAY 1 → DAY 365 solo grind → returns as the captain /
+  paramedic / lead engineer. It must read silently in 0.5 s through posture (slumped → upright) and lighting (cold rain →
+  warm gold).
+- **Registering a new layout (Claude's suggestion A, "add-only"):** Codex may ADD new lines for its layout in
+  race_studio.py, RaceStudio.tsx (one import + one map entry), spec.ts (a RaceSpec field) and tests (a new test class),
+  but never edit or refactor existing lines. Still to be confirmed by the user in the boundary PR.
