@@ -47,3 +47,6 @@ node scripts/render-stills.mjs --json examples/v4-stories.json underdog-comeback
 ```
 
 Never put these previews in Drive. No workflow or MP4 render is required for this PR. Merge only on the owner's explicit `merge`.
+
+### Real-render Underdog readability revision
+The Underdog atmosphere is now full-frame cladding/rain rather than an action-sized rectangular fill. Only its decorative layer renders outside the safe action clip; actors, text, console and materials stay inside it. Flood rendering is unchanged. Dedicated `comebackPose.ts` / `ComebackFigure.tsx` supply explicit seated thighs, knees, supported feet, held phones, Day 100 reclining/crossed-leg silhouettes, a ground-contact knee/palm at 13.9 s and standing recovery. The finale separates the former mockers at x230/775 from the hero at x490, with a compact console at x580..700 below the deck (y930..1135). No core IK, race scene, generator, audio, rotation or workflow changes. These are visual fixes; retention >=60% and like-rate >=1.3% remain future-upload experiment targets, not passed engineering checks.
