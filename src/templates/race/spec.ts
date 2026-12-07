@@ -9,6 +9,7 @@ export type RaceLayout = (typeof RACE_LAYOUTS)[number];
 export const MOVING: readonly RaceLayout[] = ["rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine", "build-with-haters"];
 export const isMoving = (r: { layout: RaceLayout }) => MOVING.includes(r.layout);
 
+export type RaceRole = "steady" | "surge" | "burnout" | "quitter" | "rookie" | "comeback" | "falsepeak" | "storm" | "caught" | "smart" | "rival" | "breaker" | "hater" | "builder";
 export type RaceRacer = {
   name: string; // "FEAR" — colour-coded label: above the head (moving races) or in the Zone A scoreboard (stationary)
   color: string; // "r, g, b"
@@ -18,7 +19,7 @@ export type RaceRacer = {
   callout?: string; // 2–3 words shown on the close-up of the fail or the slip ("FEAR FOLDS", "PICK CRACKS")
   winner?: boolean;
   mystery?: boolean; // dark silhouette with a ??? tag (barbell)
-  role?: "steady" | "surge" | "burnout" | "quitter" | "rookie" | "comeback" | "falsepeak" | "storm" | "caught" | "smart" | "rival" | "breaker" | "hater" | "builder";
+  role?: RaceRole;
   bubbles?: { at: number; text: string }[]; // tiny 2–3 word speech bubbles
 };
 export type RaceEvent = { at: number; card: string; weather?: Weather; day?: number }; // time-jump title card
@@ -235,11 +236,51 @@ export const RAGE = 120; // ticks: the aura builds over the 4 s before the fail
 // aura 0..1 of racer i at tick f: a faint signature glow from frame 0 (0.3), building to 1 just before the fail, gone after it
 export const rageOf = (r: RaceSpec, i: number, f: number) => {
   const x = r.racers[i];
-  if (propOf(x.name) !== "aura") return 0;
+  if (propOf(x.name) !== "aura" && chaosKind(r, x) !== "rage") return 0;
   if (x.out === undefined) return 0.3;
   const out = fr(x.out);
   return f >= out ? 0 : 0.3 + 0.7 * smooth((f - (out - RAGE)) / RAGE);
 };
+// ── chaotic personality contrast (user, 2026-12-07; the mechanic of a 2.09M-view chaotic-fail Short) ──────────────────
+// On the moving races one role goes HYPER-SPEED (afterimages, speed lines, a frantic limb cycle) and wipes out hard (tumble +
+// dizzy stars), one RAGES (violent tremble, anger mark, steam, red heat) and smashes its equipment at its fail (`tool`), and the
+// calm winner keeps one unchanged tempo and a level head from frame 0 to the finish (a slow breathing halo, no tremble).
+export type ChaosTool = "rope" | "axe" | "torch" | "pick";
+export const CHAOS: Partial<Record<RaceLayout, { speed: RaceRole; rage: RaceRole; tool: ChaosTool }>> = {
+  "rope-climb-race": { speed: "surge", rage: "burnout", tool: "rope" },
+  "mountain-climb-race": { speed: "falsepeak", rage: "storm", tool: "axe" },
+  "escape-chase": { speed: "rival", rage: "burnout", tool: "torch" },
+  "the-mine": { speed: "surge", rage: "breaker", tool: "pick" },
+};
+export const SPEED_CYCLE = 1.8; // the hyper-speed racer's limb cycle vs a normal one
+export const CALM_HZ = 1 / 2.4; // the calm winner's breathing halo
+export const chaosKind = (r: RaceSpec, x: RaceRacer): "speed" | "rage" | "calm" | null => {
+  const c = CHAOS[r.layout];
+  if (!c) return null;
+  return x.winner ? "calm" : x.role === c.speed ? "speed" : x.role === c.rage ? "rage" : null;
+};
+// when the speed racer wipes out (its fail, or its trip for a racer that recovers), in seconds
+export const wipeAt = (x: RaceRacer) => x.out ?? x.slip;
+// 0..1 chaos levels of racer i at tick f: speed = 1 from frame 0 until the wipe-out; fury = 0.55 from frame 0 building to 1
+// just before the fail, 0 after it; calm = 1 until the finish (then the celebration takes over)
+export const chaosOf = (r: RaceSpec, i: number, f: number) => {
+  const x = r.racers[i], k = chaosKind(r, x), t = f / TICK;
+  const w = wipeAt(x);
+  const stop = x.role === "falsepeak" && r.false_peak !== undefined ? Math.min(w ?? 99, r.false_peak) : w; // it stands on the false peak
+  const speed = k === "speed" && (stop === undefined || t < stop) ? 1 : 0;
+  const fury = k === "rage" && x.out !== undefined && t < x.out ? 0.55 + 0.45 * smooth((f - (fr(x.out) - RAGE)) / RAGE) : 0;
+  const calm = k === "calm" && t < r.finish ? 1 : 0;
+  return { kind: k, speed, fury, calm };
+};
+// dizzy stars over the speed racer's head: in for 0.2 s after it lands (`land` ticks after the wipe-out), out after 2 s
+export const dizzyOf = (r: RaceSpec, i: number, f: number, land = 14) => {
+  const x = r.racers[i], w = wipeAt(x);
+  if (chaosKind(r, x) !== "speed" || w === undefined) return 0;
+  const a = f - fr(w) - land;
+  return a < 0 ? 0 : smooth(a / 6) * (1 - smooth((a - 54) / 12));
+};
+// the signature prop: the rage role always wears the red aura (whatever its name)
+export const propFor = (r: RaceSpec, x: RaceRacer): Prop | undefined => (chaosKind(r, x) === "rage" ? "aura" : propOf(x.name));
 export const impactsOf = (r: RaceSpec) => [...beats(r).map((b) => fr(b.at)), ...(r.events ?? []).map((e) => fr(e.at))];
 // 0 → 1 over `len` seconds after a slip (the setback), back to 0 over `back` seconds — for poses / progress dips
 export const slipK = (x: RaceRacer, t: number, len = 0.35, back = 0.9) =>

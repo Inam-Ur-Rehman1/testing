@@ -1,8 +1,8 @@
 import React from "react";
 import { rand } from "../../components/Draw";
 import { joints, type Limb, type Pose } from "../viral/rig";
-import { pillGone, Bubble, Embers, GoldenSpot, HeadPill, Impact, Racer, Smoke, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, TICK, clamp, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Ore, type RaceRacer, type RaceSpec } from "./spec";
+import { pillGone, Bubble, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
+import { ACCENTS, SPEED_CYCLE, TICK, chaosKind, chaosOf, clamp, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Ore, type RaceRacer, type RaceSpec } from "./spec";
 import { lanes, mute, PILL, PILL_H, pillWidth } from "./zones";
 import { shoulderOf, solvePose, type P2 } from "./ik";
 import type { LayoutKit, Sfx } from "./kit";
@@ -18,7 +18,9 @@ const S = 1.15, WORLD = { w: 1080, h: 2200 };
 const SURF = 700, D0 = 1100, D1 = 1600, ORE_Y = 1680, HALF = 84, HL = 125, REPAIR = 1.0;
 const XS = lanes(4, 195);
 export const ORE_RGB: Record<Ore, string> = { diamond: "190, 236, 255", gold: "250, 204, 21", emerald: "52, 211, 120", ruby: "244, 63, 94" };
-const RATE: Record<string, number> = { surge: 2.3, breaker: 1.5, quitter: 1.65 };
+// swings a second: the hyper-speed surger hacks ×1.8 (chaos contrast, 2026-12-07), the raging breaker hammers harder than
+// it should, the calm winner keeps ONE even 1.6 swings a second from frame 0 to the breakthrough
+const RATE: Record<string, number> = { surge: 2.3 * SPEED_CYCLE, breaker: 2.0, quitter: 1.65 };
 const xOf = (i: number) => XS[Math.min(i, 3)];
 const oreOf = (r: RaceSpec): Ore => r.ore ?? "diamond";
 const floorAt = (d: number) => lerp(D0, D1, d);
@@ -39,7 +41,7 @@ const depthT = (r: RaceSpec, x: RaceRacer, t: number): number => {
     case "quitter": return 0.1 + 0.87 * Math.pow(clamp(u / out), 0.95); // stops ONE HIT short: 97 %
     default: { // the underdog: last at frame 0, passes the quitter's 97 % ~0.4 s before it breaks through at the finish
       const end = r.finish - (x.slip === undefined ? 0 : REPAIR);
-      return Math.min(1, 0.03 + 0.97 * Math.pow(clamp(warp(x, t) / end), 1.45));
+      return Math.min(1, 0.03 + 0.97 * Math.pow(clamp(warp(x, t) / end), 1.25)); // a near-even, calm pace
     }
   }
 };
@@ -100,7 +102,12 @@ const state = (r: RaceSpec, i: number, f: number) => {
       loose = { at: [lerp(E[0], X + 52, q), lerp(E[1], Fy - 12, q) - 150 * Math.sin(Math.PI * q)], rot: 560 * easeOut(q), head: true, handle: false };
       if (after < 40) pick = { g: joints(pose).aF.h, dir: unit(lerp(-60, -78, smooth(after / 8))), head: false };
       else loose = { ...loose, handle: true };
-    } else { // burns out / quits: the pick drops to the floor, they slump against the wall
+    } else if (x.role === "surge") { // the hyper-speed surger wipes out: the pick flies out of its hands, spinning, and it drops
+      pose = mixPose(at.pose, sit(X, Fy), smooth(after / 10));
+      lying = smooth(after / 10);
+      const q = clamp(after / 26), E = add(at.pick.g, at.pick.dir, HL * 0.5);
+      loose = { at: [lerp(E[0], X + 30, q), lerp(E[1], Fy - 14, q) - 230 * Math.sin(Math.PI * q)], rot: lerp(0, -728, easeOut(q)), head: true, handle: true };
+    } else { // quits: the pick drops to the floor, they slump against the wall
       pose = mixPose(at.pose, sit(X, Fy), fall);
       lying = fall;
       if (after < 6) pick = at.pick;
@@ -253,16 +260,18 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
             </g>}
             {x.role === "breaker" && s.loose?.handle && <line x1={X - 60} y1={s.Fy - 6} x2={X + 40} y2={s.Fy - 10} stroke="#b88a55" strokeWidth={10} strokeLinecap="round" />}
             <Racer pose={s.pose} color={x.color} focus={accentOf(i)} glow={out ? (fo.i === i ? 0.6 : 0) : x.winner && f >= fin ? 1.6 : 0.9} dim={out ? lerp(1, 0.6, s.lying) : 1} groundY={s.Fy}
-              mystery={x.mystery} strain={strainOf(r, i, f)} prop={propOf(x.name)} rage={rageOf(r, i, f)} lost={out ? s.after : -1} />
+              mystery={x.mystery} strain={strainOf(r, i, f)} prop={propFor(r, x)} rage={rageOf(r, i, f)} lost={out ? s.after : -1}
+              chaos={{ ...chaosOf(r, i, f), trail: [0, 1], dizzy: dizzyOf(r, i, f, 10) }} />
             {s.pick && <PickAxe p={s.pick} crack={s.crack} />}
             {/* rock chips off every strike */}
             {strike && s.strikeAge < 10 && [0, 1, 2, 3, 4].map((k) => {
               const a = -Math.PI / 2 + (k - 2) * 0.5, v = 5 + k, q = s.strikeAge;
               return <rect key={k} x={P(X + 40 + Math.cos(a) * v * q)} y={P(s.Fy - 4 + Math.sin(a) * v * q + 0.35 * q * q)} width={8} height={7} fill={k % 2 ? "#7a6a5e" : "#d8cfc4"} opacity={1 - q / 10} />;
             })}
-            {out && x.role === "breaker" && <Impact x={X + 70} y={s.Fy - 20} at={fr(x.out!)} size={1} />}
+            {out && x.role === "breaker" && <Impact x={X + 70} y={s.Fy - 20} at={fr(x.out!)} size={1.3} />}
+            {out && chaosKind(r, x) === "rage" && <><Shatter x={X + 70} y={s.Fy - 30} at={fr(x.out!)} kind="steel" scale={1.3} /><Shatter x={X + 30} y={s.Fy - 60} at={fr(x.out!) + 1} kind="wood" scale={1.1} dir={-1} /></>}
             {out && x.role !== "breaker" && <Smoke x={X - 10} y={s.Fy - 8} at={fr(x.out!) + 10} seed={i + 7} scale={1.1} />}
-            {out && x.role !== "breaker" && <Impact x={s.j.hip[0]} y={s.Fy - 30} at={fr(x.out!) + 12} size={0.8} />}
+            {out && x.role !== "breaker" && <Impact x={s.j.hip[0]} y={s.Fy - 30} at={fr(x.out!) + (x.role === "surge" ? 8 : 12)} size={x.role === "surge" ? 1.4 : 0.8} />}
             {x.slip !== undefined && <Impact x={X + 40} y={s.Fy - 160} at={fr(x.slip)} size={0.9} />}
             {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={s.j.head[0] + (X > 520 ? -16 : 16)} y={s.j.head[1] - 30} text={bb.text} at={fr(bb.at)} side={X > 520 ? -1 : 1} />)}
           </g>
@@ -310,6 +319,7 @@ export const mine: LayoutKit = {
         const o = fr(x.out);
         if (x.role === "breaker") out.push({ name: "clank", at: o, volume: 0.9 }, { name: "day100-drop", at: o, volume: 0.7 }, { name: "tap", at: o + 18, volume: 0.5 });
         else out.push({ name: "day100-drop", at: o, volume: 0.75 }, { name: "clank", at: o + 6, volume: 0.45 }, { name: "crash", at: o + 12, volume: 0.6 });
+        if (x.role === "surge") out.push({ name: "air-whoosh", at: o, volume: 0.5 }, { name: "clank", at: o + 26, volume: 0.55 }); // the flung pick lands
       }
       if (x.slip !== undefined) out.push({ name: "clank", at: fr(x.slip), volume: 0.6 }, { name: "sub-drop", at: fr(x.slip), volume: 0.6 }, { name: "scribble", at: fr(x.slip + 0.25), volume: 0.45 });
     });

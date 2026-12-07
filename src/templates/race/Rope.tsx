@@ -1,7 +1,7 @@
 import React from "react";
 import { joints, type Pose } from "../viral/rig";
-import { pillGone, Bubble, Embers, GoldenSpot, HeadPill, Impact, Racer, Smoke, Streaks, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, TICK, clamp, comeback, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { pillGone, Bubble, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, Streaks, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
+import { ACCENTS, SPEED_CYCLE, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
 import { lanes, mute, PILL, PILL_H, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -28,10 +28,17 @@ const climbT = (r: RaceSpec, x: RaceRacer, t: number): number => {
     case "surge": return 0.26 + 0.3 * easeOut(Math.min(t, out) / out);
     case "burnout": return 0.2 + 0.42 * Math.pow(clamp(Math.min(t, out) / out), 0.8);
     case "rival": return rivalH(r, x, Math.min(t, r.finish + 1));
-    default: return Math.min(1, comeback(t, 0.03, over, rivalH(r, rivalOf(r), over), r.finish, 1)); // the ??? underdog
+    default: return Math.min(1, comeback(t, 0.03, over, rivalH(r, rivalOf(r), over), r.finish, 1, 1.25)); // the ??? underdog: a near-even, calm pace
   }
 };
 const climb = (r: RaceSpec, x: RaceRacer, f: number) => climbT(r, x, f / TICK);
+// the hand-over-hand phase (half cycles): follows the height climbed — frantic (×1.8) on the hyper-speed surger — except the
+// calm winner, who keeps ONE even tempo from frame 0 to the beam (2.45 half cycles a second)
+const CALM_TEMPO = 2.45;
+const gripPhase = (r: RaceSpec, x: RaceRacer, i: number, f: number) => {
+  const k = chaosKind(r, x);
+  return k === "calm" ? (f / TICK) * CALM_TEMPO + i * 0.37 : climb(r, x, f) * 46 * (k === "speed" ? SPEED_CYCLE : 1) + i * 0.37;
+};
 const state = (r: RaceSpec, i: number, f: number) => {
   const x = r.racers[i], X = xOf(r, i), t = f / TICK;
   const out = x.out !== undefined ? fr(x.out) : Infinity, after = f - out;
@@ -40,21 +47,23 @@ const state = (r: RaceSpec, i: number, f: number) => {
   const won = x.winner && t >= r.finish;
   if (after < 0) {
     // hand over hand on the rope (one hand straight up, the other lower with the elbow out), legs wrapped round it
-    const u = 0.5 + 0.5 * Math.sin((h * 46 + i * 0.37) * Math.PI);
+    const u = 0.5 + 0.5 * Math.sin(gripPhase(r, x, i, Math.min(f, out)) * Math.PI);
     let pose: Pose = { x: X + 4, y: hip, scale: SCALE, torso: 2, head: -8, armF: mixL(HI, LO, u), armB: mixL(LO, HI, u), legF: [lerp(60, 48, u), lerp(120, 96, u)], legB: [lerp(48, 60, u), lerp(96, 120, u)] };
     // the slip: the hands lose the rope for an instant (arms flung up, legs kicking) before they catch it again
     const sk = x.slip !== undefined && t >= x.slip && t < x.slip + 0.9 ? Math.sin(clamp((t - x.slip) / 0.9) * Math.PI) : 0;
     if (sk > 0) pose = { ...pose, torso: 2 - 10 * sk, head: -8 - 16 * sk, armF: mixL(pose.armF!, [-160, -30], sk), armB: mixL(pose.armB!, [-150, 30], sk), legF: mixL(pose.legF!, [20, 10], sk), legB: mixL(pose.legB!, [-30, 20], sk) };
     // the win: one hand on the beam, the other punches the air for the 0.4 s celebration
     if (won) { const v = smooth((t - r.finish) / 0.2); pose = { ...pose, armF: HI, armB: mixL(pose.armB!, [-140, -40], v), head: lerp(-8, -22, v) }; }
-    return { pose, h, after, lying: 0, speed: Math.abs(climb(r, x, f) - climb(r, x, f - 3)) * 30 };
+    return { pose, h, after, lying: 0, speed: Math.abs(climb(r, x, f) - climb(r, x, f - 3)) * 30, spin: 0 };
   }
   // the fall: drop to the floor (14 ticks), then lie there in the smoke
   const ft = clamp(after / 14), y = hip + (GROUND - 40 - hip) * ft * ft, k = smooth((after - 14) / 12);
   const pose: Pose = after < 14
     ? { x: X + 6 + ft * 18, y, scale: SCALE, torso: 18 * ft, head: 20 * ft, armF: [150, 20], armB: [-140, -20], legF: [20, 40], legB: [-30, 30] }
     : { x: X + 24, y: lerp(GROUND - 40, GROUND - 28 * SCALE, k), scale: SCALE, torso: lerp(18, 80, k), head: lerp(20, 10, k), armF: [lerp(150, 40, k), 20], armB: [lerp(-140, 70, k), 20], legF: [lerp(20, 96, k), 10], legB: [lerp(-30, 86, k), 6] };
-  return { pose, h, after, lying: k, speed: 0 };
+  // the hyper-speed surger tumbles head over heels on the way down (one full turn)
+  const spin = chaosKind(r, x) === "speed" ? 360 * easeOut(clamp(after / 14)) : 0;
+  return { pose, h, after, lying: k, speed: 0, spin };
 };
 // the highest point of climber i (crown, head or top hand) and the lowest (feet) — the pill rides 75 px above the highest
 const extent = (r: RaceSpec, i: number, f: number) => {
@@ -116,7 +125,20 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       <rect x={104} y={BEAM_Y - 5} width={772} height={18} fill="#141414" />
       <rect x={104} y={BEAM_Y - 5} width={772} height={18} fill="url(#rcCheck)" opacity={0.9} />
       {won > 0 && <rect x={xOf(r, w) - 80} y={BEAM_Y - 18} width={160} height={34} rx={6} fill={rgba(ACCENTS.gold, 0.9 * won)} style={{ filter: `drop-shadow(0 0 18px ${rgba(ACCENTS.gold, 0.95)})` }} />}
-      {r.racers.map((x, i) => <line key={i} x1={xOf(r, i)} y1={BEAM_Y + 14} x2={xOf(r, i) + Math.sin(f / 17 + i) * 4} y2={GROUND} stroke="#c2a578" strokeWidth={9} strokeLinecap="round" />)}
+      {r.racers.map((x, i) => {
+        const X = xOf(r, i), ch = chaosOf(r, i, f), sway = Math.sin(f / 17 + i) * 4 + Math.sin(f / 1.7) * 14 * ch.fury;
+        if (chaosKind(r, x) !== "rage" || x.out === undefined || f < fr(x.out))
+          return <line key={i} x1={X} y1={BEAM_Y + 14} x2={X + sway} y2={GROUND} stroke="#c2a578" strokeWidth={9} strokeLinecap="round" />;
+        // the rage climber yanks the rope until it SNAPS at the grip: the top end whips up and swings, the rest drops with them
+        const a = f - fr(x.out), cut = joints(state(r, i, fr(x.out) - 1).pose).aF.h[1], up = lerp(cut, BEAM_Y + 150, easeOut(clamp(a / 10)));
+        const whip = Math.sin(a / 2.2) * 60 * Math.exp(-a / 30), hand = ex[i].j.aF.h;
+        return (
+          <g key={i}>
+            <path d={`M ${X} ${BEAM_Y + 14} Q ${X + whip * 0.5} ${(BEAM_Y + up) / 2} ${X + whip} ${up}`} fill="none" stroke="#c2a578" strokeWidth={9} strokeLinecap="round" />
+            <path d={`M ${hand[0]} ${hand[1]} Q ${X + 40} ${(hand[1] + GROUND) / 2} ${X + 70} ${GROUND - 6}`} fill="none" stroke="#c2a578" strokeWidth={9} strokeLinecap="round" />
+          </g>
+        );
+      })}
       <rect x={0} y={GROUND} width={WORLD.w} height={WORLD.h - GROUND} fill="url(#rcFloor)" />
       <line x1={0} y1={GROUND} x2={WORLD.w} y2={GROUND} stroke="#5b5f68" strokeWidth={3} />
       <GoldenSpot x={xOf(r, w)} y={TOP_HIP + 200} at={fin} top={BEAM_Y} />
@@ -127,12 +149,14 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         if (fade <= 0.01) return null;
         return (
           <g key={i} opacity={fade}>
-            {(x.role === "surge" || (x.winner && t > (r.overtake ?? 99) - 1.2)) && !out && <Streaks x={j.hip[0]} y={j.hip[1] + 70} color={mute(x.color)} k={clamp(s.speed * 2)} dir={1} seed={i + 4} />}
+            {x.winner && t > (r.overtake ?? 99) - 1.2 && !out && <Streaks x={j.hip[0]} y={j.hip[1] + 70} color={mute(x.color)} k={clamp(s.speed * 2)} dir={1} seed={i + 4} />}
             <Embers x={j.sh[0]} y={j.sh[1] + 50} k={burn} seed={i + 1} />
             <Racer pose={s.pose} color={x.color} focus={accentOf(i)} glow={out ? (fo.i === i ? 0.6 : 0) : x.winner && f >= fin ? 1.6 : 0.9} dim={out ? lerp(1, 0.55, s.lying) : 1} groundY={out ? GROUND : undefined}
-              mystery={x.mystery} strain={strainOf(r, i, f)} prop={propOf(x.name)} rage={rageOf(r, i, f)} lost={out ? s.after : -1} />
+              mystery={x.mystery} strain={strainOf(r, i, f)} prop={propFor(r, x)} rage={rageOf(r, i, f)} lost={out ? s.after : -1}
+              chaos={{ ...chaosOf(r, i, f), trail: [0, -1], dizzy: dizzyOf(r, i, f, 14), spin: s.spin }} />
+            {out && chaosKind(r, x) === "rage" && (() => { const h = joints(state(r, i, fr(x.out!) - 1).pose).aF.h; return <Shatter x={h[0]} y={h[1]} at={fr(x.out!)} kind="wood" scale={1.3} />; })()}
             {out && (() => { const h = joints(state(r, i, fr(x.out!) - 1).pose).aF.h; return <Impact x={h[0]} y={h[1]} at={fr(x.out!)} size={0.9} />; })()}
-            {out && <Impact x={xOf(r, i)} y={GROUND - 20} at={fr(x.out!) + 14} size={1} />}
+            {out && <Impact x={xOf(r, i)} y={GROUND - 20} at={fr(x.out!) + 14} size={chaosKind(r, x) === "speed" ? 1.5 : 1} />}
             {out && <Smoke x={xOf(r, i) + 24} y={GROUND - 10} at={fr(x.out!) + 14} seed={i + 7} scale={1.3} />}
             {x.slip !== undefined && <Impact x={j.aF.h[0]} y={j.aF.h[1]} at={fr(x.slip)} size={0.8} />}
             {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={j.head[0]} y={pills[i].headTop - PILL.above - PILL_H - lift[i] - 4} text={bb.text} at={fr(bb.at)} side={xOf(r, i) > 520 ? -1 : 1} />)}
@@ -162,9 +186,11 @@ export const rope: LayoutKit = {
     const out: Sfx[] = [];
     r.racers.forEach((x, i) => {
       // a rope grab on every hand switch (until a fall)
-      let prev = Math.floor(climb(r, x, 0) * 46 + i * 0.37);
+      let prev = Math.floor(gripPhase(r, x, i, 0));
       const end = x.out !== undefined ? fr(x.out) : fr(r.finish);
-      for (let f = 1; f < end; f++) { const k = Math.floor(climb(r, x, f) * 46 + i * 0.37); if (k !== prev) { out.push({ name: "rep", at: f, volume: 0.13 }); prev = k; } }
+      for (let f = 1; f < end; f++) { const k = Math.floor(gripPhase(r, x, i, f)); if (k !== prev) { out.push({ name: "rep", at: f, volume: 0.13 }); prev = k; } }
+      if (x.out !== undefined && chaosKind(r, x) === "rage") out.push({ name: "clank", at: fr(x.out), volume: 0.8 });
+      if (x.out !== undefined && chaosKind(r, x) === "speed") out.push({ name: "sub-drop", at: fr(x.out) + 14, volume: 0.6 });
       if (x.out !== undefined) out.push({ name: "air-whoosh", at: fr(x.out), volume: 0.55 }, { name: "day100-drop", at: fr(x.out), volume: 0.75 }, { name: "crash", at: fr(x.out) + 14, volume: 0.85 });
       if (x.slip !== undefined) out.push({ name: "air-whoosh", at: fr(x.slip) - 3, volume: 0.5 }, { name: "sub-drop", at: fr(x.slip), volume: 0.6 });
     });
