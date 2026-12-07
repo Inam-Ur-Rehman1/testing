@@ -86,8 +86,13 @@ def validate_race(meta):
     return f
 
 
+def is_race(video):
+    """Race videos and the standalone stories (format "race", no voice) share the race metadata shape."""
+    return video.get("template") == "race" or video.get("format") == "race"
+
+
 def build(video):
-    if video.get("template") == "race":
+    if is_race(video):
         return build_race(video)
     """Metadata dict for one scripts.json video (daily videos carry keyword / seo_line / insight / pinned_comment;
     older batches fall back to their own fields)."""
@@ -166,7 +171,7 @@ def sidecar_path(video, out_dir):
 
 def write(video, out_dir):
     meta = video.get("upload_meta") or build(video)
-    problems = validate_race(meta) if video.get("template") == "race" else validate(meta, keyword=video.get("keyword"))
+    problems = validate_race(meta) if is_race(video) else validate(meta, keyword=video.get("keyword"))
     if problems:
         raise ValueError(f"{video['id']}: " + "; ".join(problems))
     path = sidecar_path(video, out_dir)

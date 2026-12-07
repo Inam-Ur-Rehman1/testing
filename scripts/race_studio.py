@@ -831,3 +831,80 @@ def check(video, used, safety, mode="fresh"):
             if len(b["text"].split()) > 3 or text_width(b["text"], 30, 0.5) > 360:
                 f["safe_zone_text_fit"].append(f"bubble “{b['text']}” must be ≤ 3 short words")
     return f
+
+
+# ── standalone stories (Codex's scenes, PR #27; rotation wiring = Claude Code, 2026-12-07) ───────────────────────────────
+# underdog-comeback / rising-flood-chamber (src/templates/race/*.tsx via src/templates/stories) take NO casting input: every
+# render of one story is the same picture. So each is a ONE-SHOT slot: it airs once, then its key blocks it for good (YPP:
+# no repetitious uploads). Real rotation needs variant props from Codex (setting / medium / names) — until then a story is
+# never re-used, never in the rotate / reuse fallbacks, and at most one story every STORY_GAP videos. The scene plays its own
+# music (`story.music`, the slowed-phonk race-track-5 / 6 the scene's type allows) and SFX; the master normalises to -14 LUFS.
+STORIES = ("underdog-comeback", "rising-flood-chamber")
+STORY_SHORT = {"underdog-comeback": "underdog", "rising-flood-chamber": "flood"}
+STORY_GAP = 6  # at most one story per 6 videos (≈ one a day), so the race mix and the smart-vs-hard share stay as they are
+STORY_SECONDS = 19.3  # story.ts STORY_SECONDS
+STORY_TRACKS = ("race-track-5.mp3", "race-track-6.mp3")  # story.ts StoryOptions.music
+STORY_META = {  # honest to what the fixed scene shows (no "They laughed", no firefighter / house)
+    "underdog-comeback": {
+        "title": "Not Selected on Day 1. Who Leads by Day 365?",
+        "hook": "Not picked for the crew on day 1, the apprentice practised alone for 365 days, then fixed the beacon when the crew needed help.",
+        "cta": "Which one are you?", "pin": "Would you have picked the apprentice on day 1?",
+        "text": ["WHO WOULD YOU CHOOSE?", "NOT SELECTED", "STILL PRACTICING", "NO AUDIENCE", "GET BACK UP", "THEY NEED HELP",
+                 "CREW LEAD", "STILL SHOWED UP.", "WHO WOULD YOU BE?"]},
+    "rising-flood-chamber": {
+        "title": "Water Keeps Rising: Who Keeps Calm?",
+        "hook": "Panic, Rage, Doubt and Discipline share one flooding room. A handle snaps, and only a calm grip opens the drain and the hatch.",
+        "cta": "Who did you pick?", "pin": "Which one would you be in that room?",
+        "text": ["WHO KEEPS CALM?", "WATER KEEPS RISING", "PANIC WASTES AIR", "HANDLE SNAPS", "GRIP SLIPS", "DRAIN OPENS",
+                 "EVERYONE IS SAFE", "EXIT UNLOCKED", "CALM MAKES ROOM.", "WHO WOULD YOU BE?"]},
+}
+
+
+def story_key(story):
+    return f"{story}:one-shot"
+
+
+def stories_due(races):
+    """The stories that may take the next slot: never aired (one-shot), no story in the last STORY_GAP videos, ≠ previous."""
+    keys = {h.get("key") for h in races}
+    if any(h.get("layout") in STORIES for h in races[-STORY_GAP:]):
+        return []
+    return [s for s in STORIES if story_key(s) not in keys]
+
+
+def build_story(story, slot, races, tracks):
+    """(video, history-entry fields) for one standalone story slot."""
+    meta = STORY_META[story]
+    music = pick_track(races, [t for t in tracks if t in STORY_TRACKS] or list(STORY_TRACKS))
+    vid = f"{STORY_SHORT[story]}-{slot}"
+    video = {"id": vid, "template": story, "format": "race", "voice": "none", "slot": slot, "story": {"music": music},
+             "title": meta["text"][0], "seo_title": meta["title"], "hook": meta["hook"], "cta": meta["cta"], "pinned_comment": meta["pin"],
+             "scenes": [], "caption": meta["hook"], "hashtags": RACE_HASHTAGS.split(), "seconds": STORY_SECONDS}
+    entry = {"key": story_key(story), "format": "race", "layout": story, "racers": [], "winner": "", "music": music, "variety": "fresh"}
+    return video, entry
+
+
+def check_story(video, used, safety):
+    """The race gate's rules for a story slot: structure, one-shot variety, advertiser-friendly text (the metadata + every
+    line the fixed scene shows) and the HUD fit of the scene's lines."""
+    f = {k: [] for k in ("structure", "inauthentic_content", "advertiser_friendly", "safe_zone_text_fit", "honest_metadata")}
+    story = video.get("template")
+    if story not in STORIES:
+        return {**f, "structure": [f"unknown story {story}"]}
+    if video.get("voice") != "none":
+        f["structure"].append("stories have no voiceover (voice: none)")
+    if not SECONDS[0] <= video.get("seconds", 0) <= SECONDS[1]:
+        f["structure"].append(f"runtime {video.get('seconds')} s outside {SECONDS[0]:.0f}–{SECONDS[1]:.0f} s")
+    if video.get("story", {}).get("music") not in STORY_TRACKS:
+        f["structure"].append(f"story music must be one of {STORY_TRACKS}")
+    races = [h for h in used if h.get("format") == "race"]
+    if story_key(story) in {h.get("key") for h in races}:
+        f["inauthentic_content"].append(f"{story} already aired — it is a fixed one-shot scene (no casting input)")
+    if any(h.get("layout") in STORIES for h in races[-STORY_GAP:]):
+        f["inauthentic_content"].append(f"a story aired in the last {STORY_GAP} videos")
+    meta = STORY_META[story]
+    f["advertiser_friendly"] += safety(" ".join([video["seo_title"], video["hook"], video["pinned_comment"], *meta["text"]]))
+    for line in meta["text"]:
+        if not 2 <= len(line.split()) <= 4 or not card_lines(line, 36, lines=1):
+            f["safe_zone_text_fit"].append(f"scene line “{line}” must be 2–4 words on one line")
+    return f
