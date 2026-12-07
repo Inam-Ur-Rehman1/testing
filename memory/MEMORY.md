@@ -7,6 +7,7 @@ Read the relevant note before building anything new. These are study notes; buil
 |---|---|
 | [day100-split-stickman-format.md](day100-split-stickman-format.md) | The "Overthinker vs Doer" DAY 1 → DAY 100 split-screen stickman format (no-voice and voiceover versions), originality rule, original metaphors, build plan — **built 2026-12-01** as the 4 viral archetypes |
 | [channel-compliance-and-safe-zones.md](channel-compliance-and-safe-zones.md) | 11 metaphors, anti-repetition rotation, YouTube compliance gate, +20 % captions and the 9:16 safe window — **built 2026-12-01** |
+| [v4-underdog-flood-study.md](v4-underdog-flood-study.md) | Non-race ideas after v3 (2026-12-07): underdog comeback, rising-flood chamber, chaotic contrast — **studied only, not built** |
 | [viral-shorts-research.md](viral-shorts-research.md) | Viral Dark Psychology / stickman Shorts data: silent comparisons (4–13M views, 10–26 s) vs narrated Dark Psychology (1–2M views, higher like rates, 29–58 s); story > list; suggested silent-vs-voice A/B test |
 
 ## Current format (user, 2026-12-03) — read first
