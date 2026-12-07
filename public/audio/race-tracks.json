@@ -73,6 +73,32 @@
       "prompt": "Dark slowed funk phonk instrumental, 86 BPM, massive deep sub-bass and punchy distorted 808 slides from second zero, a lazy swung hi-hat and cowbell groove, eerie slowed vocal-free synth pad and a minor-key bell hook. Laid-back but powerful, like effortless control. Brief breakdown from 9 to 11 seconds, then a heavy bass drop at 11 seconds. Clean, loud, hypnotic mix. Instrumental only: no vocals, no voice, no spoken words, no choir, no lyrics.",
       "licence": "commercial:starter",
       "generated": "2026-12-04"
+    },
+    {
+      "file": "race-track-7.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2_5",
+      "seconds": 30.0,
+      "format": "mp3_44100_128",
+      "instrumental": true,
+      "style": "slowed-phonk",
+      "loudness_lufs": -10.1,
+      "prompt": "Super-slowed dark Brazilian funk phonk instrumental at 82 BPM, moody tension from the first beat. Heavy rumbling 808 sub-bass with long pitch slides, a slow syncopated tamborzao kick pattern, crisp half-time snare, a haunting slowed minor-key synth lead and dark reverb. Tension builds from 8 to 11 seconds, then a heavy sub-bass drop at 11 seconds, menacing and steady to the end. Instrumental only: no vocals, no voice, no spoken words, no choir, no lyrics.",
+      "licence": "commercial:starter",
+      "generated": "2026-12-07"
+    },
+    {
+      "file": "race-track-8.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2_5",
+      "seconds": 30.0,
+      "format": "mp3_44100_128",
+      "instrumental": true,
+      "style": "slowed-phonk",
+      "loudness_lufs": -10.6,
+      "prompt": "Slow heavy Brazilian phonk / dark funk instrumental at 86 BPM, starts instantly with a distorted deep 808 bassline and a dragging swung cowbell, slowed-tape texture, dark atmospheric pad and a tense plucked minor melody. A filtered breakdown from 9 to 11 seconds, then the full groove slams back at 11 seconds with massive sub-bass. Hypnotic, confident, clean loud mix. Instrumental only: no vocals, no voice, no spoken words, no choir, no lyrics.",
+      "licence": "commercial:starter",
+      "generated": "2026-12-07"
     }
   ],
   "sfx": [
