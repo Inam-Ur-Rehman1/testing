@@ -21,8 +21,10 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
 | `pullup-bar-endurance` | quitter · burnout · steady winner | live rep counters; 30 / 100 / 365 DAYS LATER cards (bass drop + rain / snow / dawn); 2–3 word bubbles ("I'll start tomorrow", "He was lucky"); the obsessive burns out, the steady one wins |
 | `rope-climb-race` | 2 surgers · burnout · winner · DAY 1 rookie | "X LEADS" live line + % counters; the surgers shoot ahead then fall in smoke; the winner reaches the checkered finish beam (it lights gold) and pulls DAY 1 up |
 | `mountain-climb-race` | false-peak leader · storm victim · fader · comeback winner | stormy face in front of a distant range, "X LEADS" live line + % counters, a false peak (lightning tears the cloud cap off the real summit), the slow starter comes back to win |
-| `smart-vs-hard` | HARD (`surge`) vs SMART (winner): "HARD WORK" vs "SMART WORK", "FORCE" vs "LEVERAGE" (half the time) or any `LEVER_HARD` × `LEVER_SMART` pair | the same load (300–900 KG) to the same FINISH line in two stacked lanes (`Leverage.tsx`); HARD shoves from frame 0 and leads ("X LEADS" + % pills), mocks "LAZY?" by 1.5 s while SMART kneels and builds a tool (log rollers / a wheeled cart / a sail — a cyan blueprint that fills in with each hammer strike); the tool snaps solid (~4.4 s: impact + push-in), SMART glides past (~8.8 s), HARD gives out (~13.2 s: close-up + "OUT OF GAS"-style callout + crash), SMART wins (~16.8 s), HARD says "HOW?!" → "WORK SMART." / "WHICH ONE ARE YOU?" (user, 2026-12-04; mechanics of a 38.3M-view "work smart over hard" Short) |
+| `smart-vs-hard` | HARD (`surge`) vs SMART (winner): "HARD WORK" vs "SMART WORK", "FORCE" vs "LEVERAGE" (half the time) or any `LEVER_HARD` × `LEVER_SMART` pair | **v3 (user, 2026-12-07): 4 physically believable scenarios, rotated (all 4 before a repeat)** in two stacked lanes (`Leverage.tsx`), identical materials on the floor of BOTH lanes from frame 0: `axe` grindstone vs dull axe (SMART sharpens ~3 s, then 3 clean strikes) · `wheel` the same square stone (SMART chisels the corners round and rolls it) · `bridge` a canyon with planks (HARD climbs down and up, SMART tips two planks across) · `rollers` 600 KG on log rollers (HARD leans ~35° with both hands on the block face, never kicking). No sail. HARD leads and mocks "LAZY?"; the tool lands at 0:03–0:05 (ring + push-in), HARD slips ~9 s, SMART's tool slips ~13.4 s, SMART passes late (~16.6 s) and wins ~18.3 s, the burst centred on SMART; HARD says "HOW?!" → "WHICH ONE ARE YOU?" / "SMART OR HARD?" |
 | `escape-chase` | caught · burnout · surger (trips) · underdog winner | a churning hazard wave chases four runners through a tunnel (catwalk + floor lanes) toward a glowing EXIT; "X LEADS" → "X ESCAPES" live line + metre counters; one freezes and is caught, one stops, the surger trips; the winner starts last and dives through the exit (2026-12-04) |
+| `the-mine` (v3, 2026-12-07) | surger (burns out) · breaker (pick snaps) · quitter (quits ONE HIT short, 97 %) · underdog winner | 4 miners dig 4 shafts (`Mine.tsx`, 1.15×, 2× pickaxes) toward ore glowing through the rock from frame 0 (`ore`: diamond / gold / emerald / ruby = the variant); "X LEADS" + depth % pills; the underdog starts last ("TOO SLOW"), cracks the pick ~13.4 s and tapes it in a 1 s QUICK REPAIR, the leader quits at 97 % ~16.6 s with the ore glowing under their feet, the underdog breaks through ~18.3 s (rock burst, ore flare) |
+| `build-with-haters` (v3, 2026-12-07) | 3 haters · the builder (winner) | 3 haters on the ground jeer and throw bricks (`Haters.tsx`); the builder catches every one and lays it as the next stair toward the gold flag (the whole staircase is a dashed blueprint from frame 0); "STEP n OF 12" live line + n/12 pill; the haters give up (~4.2 s), walk off (~9 s) and go quiet (~16.6 s); a brick knocks the builder two steps down (~13.5 s, KNOCKED DOWN); they climb back and lay the last step ~18.3 s |
 - **Frame 0 = mid-action:** every racer, every live counter and the bet header ("LAST ONE HOLDING WINS", "WHO REACHES THE
   TOP?") are on screen at frame 0 — no fade-in; the music and a deep synth hit start at 0.00 s.
 - **Camera** (`cameraKeys` in `spec.ts`; the wide shot is scene = screen, centred on Zone B at y 850 = `STAGE_MID`): an
@@ -33,7 +35,7 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
 - **End:** the one-line, 2–4 word debate / comment prompt ("WHICH ONE ARE YOU?", "WHO DID YOU PICK?", "WHO IS ??? COMMENT.")
   replaces the bet header in Zone A and holds to the last frame, over the still-visible race — never "COACHFLOW", "FOLLOW
   FOR MORE" or any brand card.
-- **Length 18–23 s** (retention data, user 2026-12-04; the generator makes ≈ 19.2–20.2 s).
+- **Length 18–22 s** (v3, user 2026-12-07; the generator makes ≈ 19.3 s: win ≈ 18.3 s + 0.4 s celebration + 0.6 s overlay).
 - **Music = cached ElevenLabs tracks (user, 2026-12-04), see "ElevenLabs music tracks" below;** the procedural fallback when
   none is cached is a driving synthwave track per video (`generate-audio-assets.py --race`: 122–131 BPM; key / tempo / progression seeded per
   video, four-on-the-floor kick, side-chained bass, pads, a 16th-note arp, a riser into every event) exactly as long as the
@@ -41,6 +43,8 @@ Shorts — never their characters, lines or titles. `template: "race"` + a `race
   and time jump. Every sound fades over the final 0.5 s so the loop back to frame 0 is clean. All synthesized here → owned.
 - **No voice:** race videos are `voice: "none"`; the workflow skips the ElevenLabs step (no key needed) and the generator
   writes `output/voice-licence.txt` as `<id> commercial:no-voice`, which the Drive delivery accepts (`^<id> commercial:`).
+- **v3 rotation (user, 2026-12-07) overrides this bullet:** barbell + pull-up are PAUSED (fallback only); the active pool is
+  smart-vs-hard, rope, mountain, escape, the-mine, build-with-haters (see "v3 upgrade" below).
 - **Layout mix — motion races first (user, 2026-12-04, 48 h YouTube Studio data: rope 57.8 % / mountain 56.6 % stayed to
   watch vs barbell 44.3 % with 0 feed reach):** `race_studio.layout_order` → ~**75 %** of slots are "who gets to the flag /
   summit / exit?" motion races (`rope-climb-race`, `mountain-climb-race`, `escape-chase`, least-recently-used); a
@@ -203,6 +207,25 @@ Supersedes the older lines above where they differ (`CreativeDirectorTests` in `
    → 16.8 · mountain false peak 3.0 / storm 8.8 / stall 13.2 → 16.8 · pull-up cards 3.6 / 9.0 / 14.2 · escape 4.4 / 8.8 /
    13.2 → 16.8 · smart-vs-hard tool 4.4 / overtake 8.8 / give-out 13.2 → 16.8 (all ± 0.2); the prompt follows the finish by
    1.6–2.4 s.
+
+### v3 upgrade (user, 2026-12-07) — upcoming renders only; never re-render delivered or uploaded ones
+Supersedes the older lines above (and the Creative Director timings) where they differ (`VThreeUpgradeTests`).
+1. **Rotation & titles:** `ACTIVE` = smart-vs-hard, rope, mountain, escape, the-mine, build-with-haters; `PAUSED` = barbell +
+   pull-up (only a fallback when nothing active can be cast). smart-vs-hard keeps `LEVER_GAP` (≈ 22 % in the one-year sim);
+   its 4 scenarios rotate (`recent_variants` n = 3), and once a scenario has no fresh cast left any other one is used. Titles
+   are question hooks ("Who Reaches the Top?", "Who Breaks Through?", "Who Moves It First?"); "The Summit Race" is retired;
+   rope and mountain carry the ??? mystery winner and "vs ???" titles.
+2. **0.5-second clarity:** full-bleed 9:16 (no letterbox; the camera keeps the whole screen inside the scene world), the
+   2-line hook in y 220–360 (`HUD`), all character action from y 430 (`ZONE.B`; a racer whose top would cross it fades,
+   `aboveHud`), the column x 100–880 (`COL`), at most 4 lanes (`lanes(4, 195)`), stickmen ≈ +35 %, pills 75 px above the
+   highest limb in a dark pill with a leader line (`PILL.above`).
+3. **Beats** (`BEAT`, `FINISH`, `CELEBRATE`, `PROMPT_HOLD` in `race_studio.py`): a twist inside 0:03–0:05 (fail / tool /
+   slip), ≈ 9.0 s, a non-elimination `slip` ≈ 13.4 s (same close-up + callout, the racer recovers), the decisive late
+   overtake / quit ≈ 16.6 s (1.2–2.4 s before the win, `DECISIVE`), the win ≈ 18.3 s (≈ 1.5 s later than v2, so viewers
+   don't swipe at 0:17), a 0.4 s celebration pose (camera on the winner, `WinBurst` centred on them), then the 2–3 word
+   `stamp` ("KEEP SWINGING.") + the prompt for 0.6 s while the camera eases back out wide to match frame 0 for the loop.
+4. **Music:** the slowed-phonk pool (race-track-5..8, 7–8 generated 2026-12-07, ~80–88 BPM, zero vocals) is preferred on
+   every active layout (`PHONK_LAYOUTS`); the master normalises the final MP4 to -14 LUFS.
 
 ### ElevenLabs music tracks (user, 2026-12-04) — new race videos only; never re-render delivered or uploaded ones
 - **Slowed phonk (user, 2026-12-04):** `race-track-5.mp3` / `race-track-6.mp3` = heavy super-slowed Brazilian phonk / dark funk

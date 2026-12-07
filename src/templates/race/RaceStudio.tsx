@@ -2,10 +2,9 @@ import React from "react";
 import { AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { VideoSpec } from "../../types";
 import { PALETTES } from "../../types";
-import { SAFE } from "../viral/layout";
-import { CamContext, Callout, EndPrompt, Grain, Header, JumpCard, Scoreboard, WeatherLayer, popAgeOf, shakeAt } from "./fx";
+import { CamContext, Callout, EndPrompt, Grain, Header, JumpCard, Scoreboard, Stamp, WeatherLayer, popAgeOf, shakeAt } from "./fx";
 import { STAGE_MID, TICK, cameraAt, camStyle, clamp, fr, impactsOf, raceOf, type RaceLayout } from "./spec";
-import { ZONE } from "./zones";
+import { HUD, ZONE } from "./zones";
 import type { LayoutKit } from "./kit";
 import { barbell } from "./Barbell";
 import { pullup } from "./Pullup";
@@ -13,6 +12,8 @@ import { rope } from "./Rope";
 import { mountain } from "./Mountain";
 import { escape } from "./Escape";
 import { leverage } from "./Leverage";
+import { mine } from "./Mine";
+import { haters } from "./Haters";
 
 export const KITS: Record<RaceLayout, LayoutKit> = {
   "barbell-elimination": barbell,
@@ -21,6 +22,8 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "mountain-climb-race": mountain,
   "escape-chase": escape,
   "smart-vs-hard": leverage,
+  "the-mine": mine,
+  "build-with-haters": haters,
 };
 
 // Sound: the per-video synth track (scripts/generate-audio-assets.py --race, exactly as long as the video) hits at 0.00 s — a
@@ -93,8 +96,9 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const board = kit.board?.(r, f);
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      {/* the race, clipped to the safe window; the camera moves the scene, never the text */}
-      <AbsoluteFill style={{ clipPath: `inset(${SAFE.top}px 0px ${1920 - SAFE.bottom}px 0px)` }}>
+      {/* v3 (user, 2026-12-07): full-bleed 9:16 — the scene fills the whole frame (no letterbox bars); the camera moves the
+          scene, never the text */}
+      <AbsoluteFill>
         <CamContext.Provider value={{ ...cam, sx: sh.x, sy: sh.y }}>
           <AbsoluteFill style={{ transformOrigin: "0 0", transform: `translate(${tx}px, ${ty}px) scale(${cam.z})` }}>
             <kit.Scene race={r} />
@@ -103,17 +107,19 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
         {wx && <WeatherLayer kind={wx.kind} k={wx.k} />}
         {/* the video's palette as a soft ambient light on the stage (rotated per video) */}
         <AbsoluteFill style={{ background: `radial-gradient(ellipse 62% 30% at 48% 44%, rgba(${tint},0.11) 0%, rgba(${tint},0) 100%)`, mixBlendMode: "screen" }} />
-        {/* Zone A / Zone C read on a darker band so the HUD stays high-contrast over any scene; in a close-up the magnified
-            scene (bars, the finish beam) fills the frame, so the band deepens with the zoom and nothing fights the header */}
-        <AbsoluteFill style={{ background: `linear-gradient(to bottom, rgba(0,0,0,${P2(0.6 + 0.28 * busy)}) ${SAFE.top}px, rgba(0,0,0,${P2(0.15 + 0.65 * busy)}) ${ZONE.A.bottom - 8}px, rgba(0,0,0,0) ${ZONE.B.top + 10}px, rgba(0,0,0,0) ${ZONE.B.bottom}px, rgba(0,0,0,${P2(0.5 + 0.2 * busy)}) ${SAFE.bottom}px)` }} />
+        {/* a soft scrim behind the HUD (y 220–360) and the Zone C captions so the text stays high-contrast over any scene; it
+            fades to clear by y 430 (the action) and deepens a little with the zoom — the background still shows through */}
+        <AbsoluteFill style={{ background: `linear-gradient(to bottom, rgba(0,0,0,${P2(0.5 + 0.2 * busy)}) 0px, rgba(0,0,0,${P2(0.46 + 0.2 * busy)}) ${HUD.bottom}px, rgba(0,0,0,0) ${ZONE.B.top}px, rgba(0,0,0,0) ${ZONE.B.bottom}px, rgba(0,0,0,${P2(0.38 + 0.12 * busy)}) ${ZONE.C.top + 60}px, rgba(0,0,0,${P2(0.42 + 0.12 * busy)}) 1920px)` }} />
       </AbsoluteFill>
       {/* HUD — Zone A: the live counter + bet, on screen at frame 0, giving way to the debate prompt at the end (no brand card) */}
       {board ? <Scoreboard bet={r.header} hub={board.hub} cells={board.cells} hide={clamp((f - promptAt) / 4)} />
         : <Header live={kit.live?.(r, f)} bet={r.header} hide={clamp((f - promptAt) / 4)} livePop={livePop} />}
       {/* Zone C: the fail callouts and the DAYS LATER cards */}
-      {r.racers.map((x, i) => (x.out !== undefined && x.callout ? <Callout key={i} text={x.callout} at={fr(x.out) + 2} /> : null))}
+      {r.racers.map((x, i) => { const at = x.out ?? x.slip; return at !== undefined && x.callout ? <Callout key={i} text={x.callout} at={fr(at) + 2} /> : null; })}
       {(r.events ?? []).map((e, i) => <JumpCard key={i} text={e.card} at={fr(e.at)} />)}
       <EndPrompt text={r.end_prompt} at={promptAt} />
+      {/* v3: the winner's 0.4 s celebration, then the 2–3 word punchline stamp over the final 0.6 s, looping straight to frame 0 */}
+      {r.stamp && <Stamp text={r.stamp} at={promptAt} />}
       <Grain />
       <Audio src={staticFile(`audio/${musicFile(video)}`)} volume={(t) => (MUSIC_FADE_IN > 0 ? interpolate(t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * musicVolume(r, t, durationInFrames, fps)} />
       {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={s.name} at={s.at} volume={s.volume} total={durationInFrames} fps={fps} />)}

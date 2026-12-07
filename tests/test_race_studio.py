@@ -42,13 +42,14 @@ def camera(race, times, pos, wide=(540, 905)):
 
 class RaceVideoTests(unittest.TestCase):
     def test_every_layout_builds_checked_videos(self):
-        counts = {"barbell-elimination": (4, 4), "pullup-bar-endurance": (3, 3), "rope-climb-race": (4, 5), "mountain-climb-race": (3, 4), "escape-chase": (4, 4), "smart-vs-hard": (2, 2)}
+        counts = {"barbell-elimination": (4, 4), "pullup-bar-endurance": (3, 3), "rope-climb-race": (4, 5), "mountain-climb-race": (3, 4), "escape-chase": (4, 4), "smart-vs-hard": (2, 2),
+                  "the-mine": (4, 4), "build-with-haters": (4, 4)}
         for layout in rs.LAYOUTS:
             for k in range(12):
                 video, res, entry = sample(layout, k)
                 r = video["race"]
                 self.assertTrue(gen.passed(res), (layout, k, res))
-                self.assertTrue(18 <= r["seconds"] <= 23, r["seconds"])  # retention data (user, 2026-12-04): 18–23 s
+                self.assertTrue(18 <= r["seconds"] <= 22, r["seconds"])  # v3 (user, 2026-12-07): 18–22 s
                 self.assertLessEqual(r["seconds"] - r["prompt_at"], 1.0 + 1e-9)  # the prompt holds ≤ 1.0 s
                 lo, hi = counts[layout]
                 self.assertTrue(lo <= len(r["racers"]) <= hi)
@@ -78,8 +79,8 @@ class RaceVideoTests(unittest.TestCase):
     def test_rope_and_mountain_stories(self):
         rope, _, _ = sample("rope-climb-race")
         roles = [x["role"] for x in rope["race"]["racers"]]
-        self.assertEqual(roles.count("surge"), 2)
-        self.assertIn("rookie", roles)  # the winner pulls DAY 1 up
+        self.assertEqual(sorted(roles), ["burnout", "comeback", "rival", "surge"])  # v3: the rival slips and is passed late by ???
+        self.assertTrue(next(x for x in rope["race"]["racers"] if x.get("winner")).get("mystery"))  # vs ??? (user, 2026-12-07)
         mtn, _, _ = sample("mountain-climb-race")
         self.assertIn("false_peak", mtn["race"])
         self.assertEqual(mtn["race"]["racers"][-1]["role"], "falsepeak")  # right-hand route crosses the false peak
@@ -93,7 +94,7 @@ class RetentionStudyRuleTests(unittest.TestCase):
         for layout in rs.LAYOUTS:
             for k in range(12):
                 r = sample(layout, k)[0]["race"]
-                twists = sorted([x["out"] for x in r["racers"] if "out" in x] + [e["at"] for e in r.get("events", [])]
+                twists = sorted([x[k] for x in r["racers"] for k in ("out", "slip") if k in x] + [e["at"] for e in r.get("events", [])]
                                 + [r["finish"], r["prompt_at"]] + ([r["false_peak"]] if r.get("false_peak") else [])
                                 + [r[k] for k in ("tool_at", "overtake") if r.get(k)])  # smart-vs-hard: the tool snap + the overtake
                 gaps = [b - a for a, b in zip([0.0] + twists, twists)]
@@ -102,7 +103,7 @@ class RetentionStudyRuleTests(unittest.TestCase):
     def test_every_race_has_a_fake_out(self):
         for layout in rs.LAYOUTS:
             r = sample(layout)[0]["race"]
-            fake = any(x.get("role") in ("surge", "burnout", "falsepeak") for x in r["racers"]) or any(x.get("mystery") and x.get("winner") for x in r["racers"])
+            fake = any(x.get("role") in ("surge", "burnout", "falsepeak", "rival", "hater") for x in r["racers"]) or any(x.get("mystery") and x.get("winner") for x in r["racers"])
             self.assertTrue(fake, layout)
 
     def test_the_gate_rejects_a_slow_or_smooth_race(self):
@@ -115,8 +116,9 @@ class RetentionStudyRuleTests(unittest.TestCase):
         self.assertTrue(any("without a twist" in m for m in res["structure"]), res["structure"])
         smooth = json.loads(json.dumps(video))
         for x in smooth["race"]["racers"]:
-            if x.get("role") in ("surge", "burnout"):
+            if not x.get("winner"):
                 x["role"] = "loser"
+            x.pop("mystery", None)
         self.assertTrue(any("fake-out" in m for m in rs.check(smooth, [], gen.safety_failures)["structure"]))
 
     def test_the_debate_prompt_is_one_clean_line(self):
@@ -187,7 +189,7 @@ class RotationAndSlotTests(unittest.TestCase):
             self.assertTrue(video["id"].endswith(slot))  # one file name per slot
             sim.append(entry)
             last = entry["layout"]
-        self.assertEqual({h["layout"] for h in sim}, set(rs.LAYOUTS))
+        self.assertEqual({h["layout"] for h in sim}, set(rs.ACTIVE))  # v3: barbell / pull-up paused (user, 2026-12-07)
 
 
 class RaceMetadataTests(unittest.TestCase):
@@ -296,8 +298,8 @@ class MicroDramaTests(unittest.TestCase):
         self.assertIn("HOW?!", [b["text"] for b in burn["bubbles"]])
         r = sample("mountain-climb-race")[0]["race"]
         self.assertTrue(any(b["text"] == "HOW?!" for x in r["racers"] for b in x.get("bubbles", [])))
-        rope = read(f"{RACE_DIR}/Rope.tsx")
-        self.assertIn("the winner pulls DAY 1 up", rope)
+        r = sample("rope-climb-race")[0]["race"]  # v3: the passed rival asks "HOW?!" once ??? tops out
+        self.assertTrue(any(b["text"] == "HOW?!" and b["at"] >= r["finish"] for x in r["racers"] for b in x.get("bubbles", [])))
 
     def test_music_drives_harder_after_each_event(self):
         aspec = importlib.util.spec_from_file_location("assets", ROOT / "scripts" / "generate-audio-assets.py")
@@ -338,19 +340,20 @@ class NineSixteenZoneTests(unittest.TestCase):
     """CLAUDE.md "9:16 eye-tracking layout" (user, 2026-12-03): Zone A y 200–380, Zone B 420–1280, Zone C 1300–1520,
     everything inside x 120–920, ≥ 20 px between labels / pills / HUD boxes, 2–4 word cards with a 0.28 em word gap."""
 
-    def inside(self, b, top, bottom, what):
+    def inside(self, b, top, bottom, what, left=100, right=880):  # v3 (user, 2026-12-07): the column is x 100–880
         self.assertGreaterEqual(b["y"], top - 0.01, what)
         self.assertLessEqual(b["y"] + b["h"], bottom + 0.01, what)
-        self.assertGreaterEqual(b["x"], 120 - 0.01, what)
-        self.assertLessEqual(b["x"] + b["w"], 920 + 0.01, what)
+        self.assertGreaterEqual(b["x"], left - 0.01, what)
+        self.assertLessEqual(b["x"] + b["w"], right + 0.01, what)
 
     def test_layout_sources_match_the_tested_lanes(self):
         self.assertIn("XS = lanes(4, 190)", read(f"{RACE_DIR}/Barbell.tsx"))
         self.assertIn("XS = lanes(3, 250)", read(f"{RACE_DIR}/Pullup.tsx"))
-        self.assertIn("lanes(n, n >= 5 ? 170 : 200)", read(f"{RACE_DIR}/Rope.tsx"))
+        self.assertIn("XS = lanes(4, 195)", read(f"{RACE_DIR}/Rope.tsx"))  # v3: max 4 lanes inside x 100–880
+        self.assertIn("XS = lanes(4, 195)", read(f"{RACE_DIR}/Mine.tsx"))
         mtn = read(f"{RACE_DIR}/Mountain.tsx")
-        self.assertIn("const X = (x: number) => x - 20", mtn)
-        self.assertTrue(all(f"[[{x}, 14" in mtn for x in (230, 430, 640, 840)))  # route starts 230 / 430 / 640 / 840 → −20
+        self.assertIn("const X = (x: number) => x - 50", mtn)  # v3: routes shifted left, clear of the right-hand Shorts UI
+        self.assertTrue(all(f"[[{x}, 14" in mtn for x in (230, 430, 640, 840)))  # route starts 230 / 430 / 640 / 840 → −50
 
     def test_hud_cards_sit_in_their_zones_with_a_20_px_gap(self):
         for layout in rs.LAYOUTS:
@@ -372,7 +375,7 @@ class NineSixteenZoneTests(unittest.TestCase):
                     for b in h["boxes"]:
                         self.inside(b, 200, 380, (layout, "header", b))
                     live, bet = h["boxes"]
-                    self.assertGreaterEqual(bet["y"] - (live["y"] + live["h"]), 20 - 0.01)  # live line ↔ bet
+                    self.assertGreaterEqual(bet["y"] - (live["y"] + live["h"]), 12 - 0.01)  # v3: the 2-line hook (live + bet) inside y 220–360
                 p = got["prompt"]
                 self.assertTrue(p["fits"] and len(p["lines"]) == 1 and p["size"] >= 56, p)
                 self.inside(p["box"], 200, 380, (layout, "prompt"))
@@ -458,7 +461,7 @@ class AttentionResetTests(unittest.TestCase):
                     self.assertTrue(any(abs(a - mark * r["seconds"]) <= rs.MARK_TOL for a in rs.attention_moments(r)), (layout, k, mark))
                 self.assertLessEqual(r["resets"][0]["at"], 2.0)  # the opening tease push-in
                 lead = r["racers"][r["resets"][0]["focus"]]
-                self.assertTrue(lead.get("mystery") or lead.get("role") in ("surge", "burnout", "falsepeak"), (layout, lead))
+                self.assertTrue(lead.get("mystery") or lead.get("role") in ("surge", "burnout", "falsepeak", "rival", "hater"), (layout, lead))
 
     def test_the_gate_rejects_a_flat_stretch(self):
         video = sample("pullup-bar-endurance")[0]
@@ -600,7 +603,8 @@ class CreativeDirectorTests(unittest.TestCase):
     def test_moving_races_follow_and_push_in_130_to_135_on_each_fail(self):
         style = node("spec.ts", "return m.CAM_STYLE;")
         for layout in rs.MOVING:
-            self.assertTrue(1.30 <= style[layout]["close"] <= 1.35, (layout, style[layout]))
+            lo = 1.25 if layout == rs.LEVER else 1.30  # smart-vs-hard: 2 stacked lanes, a gentler push keeps both loads in frame
+            self.assertTrue(lo <= style[layout]["close"] <= 1.35, (layout, style[layout]))
             self.assertLess(style[layout]["win"], style[layout]["close"])  # pulls back for the winner
         for layout in ("barbell-elimination", "pullup-bar-endurance"):
             self.assertEqual(style[layout]["close"], 1.85)
@@ -611,14 +615,14 @@ class CreativeDirectorTests(unittest.TestCase):
             outs = sorted((x["out"], i) for i, x in enumerate(r["racers"]) if "out" in x)
             cams = camera(r, [t for t, _ in outs] + [r["finish"] + 0.4, r["seconds"] - 0.05], pos, wide=(540, 850))
             for (t, i), c in zip(outs, cams):
-                self.assertTrue(1.30 <= c["z"] <= 1.36, (layout, t, c))
+                self.assertTrue((1.25 if layout == rs.LEVER else 1.30) <= c["z"] <= 1.36, (layout, t, c))
                 self.assertLess(abs(c["x"] - max(540 / c["z"], min(1080 - 540 / c["z"], pos[i][0]))), 2)
             self.assertLess(cams[-2]["z"], 1.3)
             self.assertLess(cams[-1]["z"], 1.15)
         # the follow shot: the camera tracks a moving wide target (here a target that climbs 300 px)
         r = sample("rope-climb-race", 3)[0]["race"]
         js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(r)};"
-              " const out = [15, 75].map((f) => m.cameraAt(r, f, () => ({ x: 540, y: 900 }), (t) => ({ x: 540, y: 1000 - t * 2 })).y);"
+              " const out = [15, 75].map((f) => m.cameraAt(r, f, () => ({ x: 540, y: 900 }), (t) => ({ x: 540, y: 1000 - t * 2 }), { w: 1080, h: 2500 }).y);"  # v3 full bleed: a tall world (the climbs)
               " const g = [90, 100, 110].map((f) => m.glide((t) => ({ x: 0, y: t > 100 ? 500 : 0 }), f).y); console.log(JSON.stringify([out, g])); });")
         res = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], capture_output=True, text=True)
         (y0, y1), g = json.loads(res.stdout.strip().splitlines()[-1])
@@ -654,7 +658,7 @@ class CreativeDirectorTests(unittest.TestCase):
         for x in bad["race"]["racers"]:
             x["bubbles"] = [b for b in x.get("bubbles", []) if b["text"] != "TOO SLOW"]
         self.assertTrue(any("underdog" in m for m in rs.check(bad, [], gen.safety_failures)["structure"]))
-        self.assertIn('if (x.winner && r.twist === "underdog") return 0.03', read(f"{RACE_DIR}/Rope.tsx"))  # last on the ropes
+        self.assertIn("comeback(t, 0.03,", read(f"{RACE_DIR}/Rope.tsx"))  # last on the ropes at frame 0
         self.assertIn("steady: 1.2", read(f"{RACE_DIR}/Pullup.tsx"))  # fewest reps at frame 0
 
     def test_escape_chase_layout(self):
@@ -664,7 +668,7 @@ class CreativeDirectorTests(unittest.TestCase):
         for k in range(8):
             video, res, _ = sample("escape-chase", k)
             r = video["race"]
-            self.assertEqual(sorted(x["role"] for x in r["racers"]), ["burnout", "caught", "comeback", "surge"])
+            self.assertEqual(sorted(x["role"] for x in r["racers"]), ["burnout", "caught", "comeback", "rival"])  # v3: the leader trips (slip)
             self.assertIn(r["header"], ("WHO SURVIVES?", "WHO ESCAPES?", "WHO MAKES IT OUT?",
                                     *(h.replace("{H}", rs.HAZARDS[r["hazard"]]) for h in rs.HAZARD_HEADERS)))
             self.assertTrue(video["id"].startswith("escape-"))
@@ -692,7 +696,7 @@ class CreativeDirectorTests(unittest.TestCase):
     def test_tight_loop_prompt_under_a_second(self):
         studio = read(f"{RACE_DIR}/RaceStudio.tsx")
         self.assertIn("END_FADE_S = 0.05", studio)
-        self.assertEqual((rs.SECONDS, rs.PROMPT_HOLD), ((18.0, 23.0), 0.9))
+        self.assertEqual((rs.SECONDS, rs.PROMPT_HOLD, rs.CELEBRATE), ((18.0, 22.0), 0.6, 0.4))  # v3 (user, 2026-12-07)
         video = sample("barbell-elimination")[0]
         slow = json.loads(json.dumps(video))
         slow["race"]["seconds"] = round(slow["race"]["prompt_at"] + 1.5, 1)
@@ -726,12 +730,12 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
 
     def test_rotation_is_least_recently_used_and_never_back_to_back(self):
         tracks = rs.MUSIC_TRACKS
-        self.assertEqual(tracks, [f"race-track-{n}.mp3" for n in range(1, 7)])  # 1–4 synth / phonk drive, 5–6 slowed phonk (2026-12-04)
+        self.assertEqual(tracks, [f"race-track-{n}.mp3" for n in range(1, 9)])  # 1–4 synth / phonk drive, 5–8 slowed phonk (5–6 2026-12-04, 7–8 2026-12-07)
         races, picked = [], []
         for _ in range(12):
             t = rs.pick_track(races, tracks)
             picked.append(t); races.append({"music": t})
-        self.assertEqual(picked[:6], tracks)  # every track before any repeats
+        self.assertEqual(picked[:8], tracks)  # every track before any repeats
         self.assertTrue(all(a != b for a, b in zip(picked, picked[1:])))
         self.assertEqual(rs.pick_track([{"music": "race-track-1.mp3"}], ["race-track-1.mp3"]), "race-track-1.mp3")  # only one left
         self.assertIsNone(rs.pick_track(races, []))
@@ -821,7 +825,7 @@ class MotionPriorityTests(unittest.TestCase):
         order = rs.layout_order([{"layout": "barbell-elimination"}])
         self.assertNotEqual(order[0], "barbell-elimination")
         self.assertNotIn("barbell-elimination", order)  # never back-to-back, not even as a fallback
-        self.assertEqual(set(order[:4]), set(rs.MOVING))  # 3 motion races + smart-vs-hard
+        self.assertEqual(set(order[:6]), set(rs.ACTIVE))  # v3: the six active layouts first, the paused ones only as a fallback
         self.assertEqual(order[-1], "pullup-bar-endurance")
 
     def test_daily_pick_uses_the_priority_order(self):
@@ -983,19 +987,23 @@ class SmartVsHardTests(unittest.TestCase):
             self.assertEqual((hard["role"], smart["role"], smart.get("winner"), hard.get("winner")), ("surge", "smart", True, None))
             self.assertIn(hard["name"], rs.LEVER_HARD)
             self.assertIn(smart["name"], rs.LEVER_SMART)
-            self.assertTrue(1.0 <= r["tool_at"] < r["overtake"] < hard["out"] < r["finish"] < r["prompt_at"] < r["seconds"])
-            self.assertGreaterEqual(r["overtake"] - r["tool_at"], 3)
+            # v3: the tool at 0:03–0:05 → HARD slips → SMART's tool slips → the late overtake → the win (nobody drops out)
+            self.assertTrue(3.0 <= r["tool_at"] <= 5.0 and r["tool_at"] < hard["slip"] < smart["slip"] < r["overtake"] < r["finish"] < r["prompt_at"] < r["seconds"], r)
+            self.assertNotIn("out", hard)
             lazy = [b for b in hard["bubbles"] if b["text"] == rs.LEVER_MOCK]
             self.assertTrue(lazy and lazy[0]["at"] <= rs.LEVER_MOCK_BY)  # the 2-word mock lands while SMART builds
             self.assertIn(r["task"], rs.LEVER_TASKS)
-            self.assertIn(r["load"], rs.LEVER_LOADS)
-            self.assertTrue(18 <= r["seconds"] <= 23)
+            if r["task"] in rs.LEVER_KG:
+                self.assertIn(r["load"], rs.LEVER_LOADS)
+            else:
+                self.assertNotIn("load", r)
+            self.assertTrue(18 <= r["seconds"] <= 22)
             self.assertLessEqual(r["seconds"] - r["prompt_at"], 1.0 + 1e-9)
             self.assertIn(r["end_prompt"], rs.PROMPTS[rs.LEVER])
-            self.assertTrue(entry["key"].endswith(f"|{r['task']}-{r['load']}kg"), entry["key"])
+            self.assertTrue(entry["key"].endswith("|" + rs.variant_of(r)), entry["key"])
             tasks.add(r["task"]); prompts.add(r["end_prompt"])
         self.assertEqual(tasks, set(rs.LEVER_TASKS))
-        self.assertEqual(prompts, {"WORK SMART.", "WHICH ONE ARE YOU?"})
+        self.assertEqual(prompts, set(rs.PROMPTS[rs.LEVER]))
 
     def test_the_gate_rejects_a_broken_twist(self):
         video = sample(rs.LEVER)[0]
@@ -1012,12 +1020,12 @@ class SmartVsHardTests(unittest.TestCase):
 
     def test_phonk_is_preferred_on_smart_vs_hard(self):
         tracks = rs.MUSIC_TRACKS
-        phonk = ["race-track-5.mp3", "race-track-6.mp3"]
+        phonk = [f"race-track-{n}.mp3" for n in range(5, 9)]
         races = []
-        for _ in range(6):
+        for _ in range(8):
             t = rs.pick_track(races, tracks, phonk)
             self.assertIn(t, phonk); races.append({"music": t})
-        self.assertEqual([r["music"] for r in races[:2]], phonk)  # LRU inside the phonk pool, never back-to-back
+        self.assertEqual([r["music"] for r in races[:4]], phonk)  # LRU inside the phonk pool, never back-to-back
         self.assertTrue(all(a["music"] != b["music"] for a, b in zip(races, races[1:])))
         self.assertEqual(rs.pick_track([{"music": "race-track-1.mp3"}], tracks, []), "race-track-2.mp3")  # other layouts: the whole cache
         self.assertEqual(rs.pick_track([], tracks, ["race-track-9.mp3"]), "race-track-1.mp3")  # preference not cached → whole cache
@@ -1034,6 +1042,98 @@ class SmartVsHardTests(unittest.TestCase):
     def test_scene_is_registered(self):
         spec, studio, scene = read(f"{RACE_DIR}/spec.ts"), read(f"{RACE_DIR}/RaceStudio.tsx"), read(f"{RACE_DIR}/Leverage.tsx")
         self.assertIn('"smart-vs-hard": leverage', studio)
-        self.assertIn('"smart-vs-hard": { close: 1.32, win: 1.2, wideZ: 1 }', spec)
-        for part in ("const LANE = [770, GROUND]", "HeadPill", "Impact", "GoldenSpot", "impacts:", "rollers", "wheels", "sail"):
+        self.assertIn('"smart-vs-hard": { close: 1.25, win: 1.15, wideZ: 1 }', spec)
+        for part in ("const LANE = [890, 1310]", "HeadPill", "Impact", "GoldenSpot", "WinBurst", "impacts:", "ROLL", "GRIND", "PLANK", "STONE"):
             self.assertIn(part, scene)
+        self.assertNotIn("sail", scene.lower())  # v3: the sail variant is gone (unrealistic for 600 KG indoors)
+
+
+class VThreeUpgradeTests(unittest.TestCase):
+    """v3 upgrade (user, 2026-12-07): rotation, the-mine + build-with-haters, the 4 smart-vs-hard scenarios, the late win,
+    the 0.4 s celebration + 0.6 s overlay, question titles, the slowed-phonk pool on every active layout."""
+
+    def _sim(self, n):
+        sim, t0 = [], dt.datetime(2099, 3, 1, tzinfo=dt.timezone.utc)
+        for k in range(n):
+            video, res, entry = gen.race_video(sim, rs.slot_key(t0 + dt.timedelta(hours=4 * k)), tracks=rs.MUSIC_TRACKS)
+            self.assertTrue(gen.passed(res), res)
+            sim.append(entry)
+        return sim
+
+    def test_rotation_pauses_barbell_and_pullup(self):
+        self.assertEqual(set(rs.ACTIVE), {"smart-vs-hard", "rope-climb-race", "mountain-climb-race", "escape-chase", "the-mine", "build-with-haters"})
+        self.assertEqual(set(rs.PAUSED), {"barbell-elimination", "pullup-bar-endurance"})
+        sim = self._sim(60)
+        lays = [h["layout"] for h in sim]
+        self.assertEqual(set(lays), set(rs.ACTIVE))  # never a paused layout while an active one can be cast
+        self.assertTrue(all(a != b for a, b in zip(lays, lays[1:])))
+        self.assertTrue(0.18 <= lays.count(rs.LEVER) / len(lays) <= 0.27, lays.count(rs.LEVER))
+        tasks = [h["key"].split("|")[1].split("-")[0] for h in sim if h["layout"] == rs.LEVER]
+        for a in range(len(tasks) - 3):  # the 4 scenarios rotate: all 4 before any repeats
+            self.assertEqual(len(set(tasks[a:a + 4])), 4, tasks)
+        self.assertTrue(all(h["music"] in [f"race-track-{n}.mp3" for n in range(5, 9)] for h in sim))  # slowed phonk on every layout
+
+    def test_smart_vs_hard_has_four_believable_scenarios_and_no_sail(self):
+        self.assertEqual(set(rs.LEVER_TASKS), {"axe", "wheel", "bridge", "rollers"})
+        self.assertEqual(set(rs.LEVER_KG), {"wheel", "rollers"})
+        src = read(f"{RACE_DIR}/Leverage.tsx")
+        self.assertNotIn("sail", src.lower())
+        self.assertIn('export type Task = "axe" | "wheel" | "bridge" | "rollers";', read(f"{RACE_DIR}/spec.ts"))
+        for part in ("pusher(", "35", "WinBurst"):  # HARD leans ~35° with both hands on the face; the burst sits on SMART
+            self.assertIn(part, src)
+
+    def test_late_win_celebration_and_short_overlay(self):
+        for layout in rs.ACTIVE:
+            for k in range(6):
+                r = sample(layout, k)[0]["race"]
+                self.assertTrue(18.0 <= r["seconds"] <= 22.0, (layout, r["seconds"]))
+                self.assertTrue(abs(r["finish"] - rs.FINISH) <= 0.25, (layout, r["finish"]))  # the decisive win ~1.5 s later than v2
+                self.assertAlmostEqual(r["prompt_at"] - r["finish"], rs.CELEBRATE, places=2)  # 0.4 s celebration pose
+                self.assertAlmostEqual(r["seconds"] - r["prompt_at"], rs.PROMPT_HOLD, places=2)  # 0.6 s stamp + prompt overlay
+                self.assertTrue(r.get("stamp") and 2 <= len(r["stamp"].split()) <= 3, r.get("stamp"))
+                first = min(t for x in r["racers"] for t in (x.get("out"), x.get("slip")) if t is not None)
+                first = min(first, r.get("tool_at", 99))
+                self.assertTrue(3.0 <= first <= 5.0, (layout, first))  # the 0:03–0:05 twist
+
+    def test_the_mine(self):
+        for k in range(8):
+            video, res, _ = sample(rs.MINE, k)
+            r = video["race"]
+            roles = {x["role"]: x for x in r["racers"]}
+            self.assertEqual(set(roles), {"surge", "breaker", "quitter", "comeback"})
+            self.assertTrue(roles["comeback"].get("winner") and "slip" in roles["comeback"])  # cracks the pick, repairs it
+            self.assertTrue(rs.DECISIVE[0] <= r["finish"] - roles["quitter"]["out"] <= rs.DECISIVE[1])  # quits one hit short, late
+            self.assertIn(r["ore"], rs.ORES)
+            self.assertEqual(r.get("twist"), "underdog")
+        src = read(f"{RACE_DIR}/Mine.tsx")
+        for part in ("XS = lanes(4, 195)", "ORE_RGB", "const PickAxe", "REPAIR", "0.87 * Math.pow", "WinBurst", "world: () => WORLD"):
+            self.assertIn(part, src)
+        self.assertIn('"the-mine": mine', read(f"{RACE_DIR}/RaceStudio.tsx"))
+
+    def test_build_with_haters(self):
+        for k in range(8):
+            video, res, _ = sample(rs.HATERS, k)
+            r = video["race"]
+            self.assertEqual(sorted(x["role"] for x in r["racers"]), ["builder", "hater", "hater", "hater"])
+            self.assertTrue(r["racers"][-1].get("winner") and "slip" in r["racers"][-1])  # knocked down once, gets back up
+            self.assertTrue(all(x.get("bubbles") for x in r["racers"][:3]))  # every hater jeers
+        src = read(f"{RACE_DIR}/Haters.tsx")
+        for part in ("const Brick", "throws", "lays", "STEP ${", "strokeDasharray", "WinBurst", "world: () => WORLD"):
+            self.assertIn(part, src)
+        self.assertIn('"build-with-haters": haters', read(f"{RACE_DIR}/RaceStudio.tsx"))
+
+    def test_question_titles_and_mystery_on_rope_and_mountain(self):
+        for layout in rs.ACTIVE:
+            for k in range(6):
+                video, _, _ = sample(layout, k)
+                title = video["upload_meta"]["title"]
+                self.assertNotIn("Summit Race", title)
+                if layout in ("rope-climb-race", "mountain-climb-race"):
+                    self.assertTrue("???" in title or title.split(" #")[0].endswith("?"), title)
+                    self.assertTrue(any(x.get("mystery") and x.get("winner") for x in video["race"]["racers"]))
+
+    def test_safe_zone_geometry(self):
+        z = node("zones.ts", "return { A: m.ZONE.A, B: m.ZONE.B, HUD: m.HUD, COL: m.COL, above: m.PILL.above };")
+        self.assertEqual((z["HUD"]["top"], z["HUD"]["bottom"], z["B"]["top"]), (220, 360, 430))
+        self.assertEqual((z["COL"]["left"], z["COL"]["right"], z["above"]), (100, 880, 75))
+        self.assertIn("aboveHud", read(f"{RACE_DIR}/fx.tsx"))
