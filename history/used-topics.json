@@ -656,6 +656,24 @@
       "date": "2026-12-07",
       "slot": "20261207-16",
       "source": "daily"
+    },
+    {
+      "key": "smart-vs-hard:HARD WORK+SMART WORK|axe",
+      "format": "race",
+      "layout": "smart-vs-hard",
+      "racers": [
+        "HARD WORK",
+        "SMART WORK"
+      ],
+      "winner": "SMART WORK",
+      "spotlight_palette": "crimson",
+      "music": "race-track-6.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "smart-hard-work-smart-work-20261207-20",
+      "date": "2026-12-07",
+      "slot": "20261207-20",
+      "source": "daily"
     }
   ]
 }
