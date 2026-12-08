@@ -60,6 +60,10 @@ LEVER_STYLE = "slowed-phonk"  # the track style every active layout prefers (rac
 PHONK_LAYOUTS = ACTIVE
 MUSIC_MANIFEST = ROOT / "public" / "audio" / "race-tracks.json"
 SFX_PACK = {"impact": "eleven-impact", "whoosh": "eleven-whoosh"}
+# 2026-12-08 (user): every synthesized race SFX has an ElevenLabs twin public/sfx/eleven-<name>.mp3; the ones that exist with a
+# commercial licence go into race.sfx_pack.swap and RaceStudio plays them instead of the synth file (missing → synth stays)
+SFX_SWAP = ("deep-hit", "crash", "clank", "sub-drop", "day100-drop", "air-whoosh", "whoosh", "chime", "thunder", "tap", "tick",
+            "rep", "soft-pop", "scribble")
 
 
 def cached_tracks(root=ROOT):
@@ -86,7 +90,10 @@ def cached_sfx(root=ROOT):
         known = {x["file"]: x for x in json.loads((root / "public" / "audio" / "race-tracks.json").read_text(encoding="utf-8")).get("sfx", [])}
     except (OSError, ValueError):
         return {}
-    return {k: v for k, v in SFX_PACK.items() if (root / "public" / "sfx" / f"{v}.mp3").exists() and str(known.get(f"{v}.mp3", {}).get("licence", "")).startswith("commercial:")}
+    ok = lambda v: (root / "public" / "sfx" / f"{v}.mp3").exists() and str(known.get(f"{v}.mp3", {}).get("licence", "")).startswith("commercial:")
+    pack = {k: v for k, v in SFX_PACK.items() if ok(v)}
+    swap = [n for n in SFX_SWAP if ok(f"eleven-{n}")]
+    return {**pack, "swap": swap} if swap else pack
 
 
 def layout_order(races):

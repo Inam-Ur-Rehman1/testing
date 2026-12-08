@@ -59,7 +59,10 @@ export const musicFile = (video: VideoSpec) => video.audio ?? `race/${video.id}.
 
 // cached ElevenLabs SFX (only when the generator found them): an impact layered on every shake frame (each fail / landing /
 // time jump), a whoosh into every attention push-in and every fail close-up
-export const packSfx = (r: { sfx_pack?: { impact?: string; whoosh?: string }; resets?: { at: number }[]; racers: { out?: number }[] }, impacts: number[]) => {
+// ElevenLabs twins (2026-12-08): a synth SFX listed in sfx_pack.swap plays as public/sfx/eleven-<name>.mp3
+export const sfxFile = (name: string, swap?: string[]) => (swap?.includes(name) ? `eleven-${name}` : name);
+
+export const packSfx = (r: { sfx_pack?: { impact?: string; whoosh?: string; swap?: string[] }; resets?: { at: number }[]; racers: { out?: number }[] }, impacts: number[]) => {
   const p = r.sfx_pack ?? {};
   return [
     ...(p.impact ? impacts.map((at) => ({ name: p.impact!, at, volume: 0.55 })) : []),
@@ -122,7 +125,7 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
       {r.stamp && <Stamp text={r.stamp} at={promptAt} />}
       <Grain />
       <Audio src={staticFile(`audio/${musicFile(video)}`)} volume={(t) => (MUSIC_FADE_IN > 0 ? interpolate(t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * musicVolume(r, t, durationInFrames, fps)} />
-      {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={s.name} at={s.at} volume={s.volume} total={durationInFrames} fps={fps} />)}
+      {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={sfxFile(s.name, r.sfx_pack?.swap)} at={s.at} volume={s.volume} total={durationInFrames} fps={fps} />)}
     </AbsoluteFill>
   );
 };

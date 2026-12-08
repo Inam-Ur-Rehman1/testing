@@ -77,6 +77,54 @@ SFX = [
     {"file": "eleven-impact.mp3", "seconds": 1.5, "prompt": "Heavy cinematic impact hit with a deep sub boom and a short metallic crash tail, punchy, no voice"},
     {"file": "eleven-whoosh.mp3", "seconds": 1.0, "prompt": "Fast tight cinematic whoosh swish passing by, clean and punchy, for a camera zoom, no voice"},
 ]
+# 2026-12-08 (user: "use ElevenLabs as much as possible"): an ElevenLabs version of EVERY synthesized race SFX. Each file
+# `eleven-<name>.mp3` replaces public/sfx/<name>.mp3 at render time (race_studio.SFX_SWAP → race.sfx_pack.swap → RaceStudio
+# Sfx); leading silence is cut so the hit lands on the cue frame, it is trimmed near the synth's length (a short fade) and
+# peak-matched to the synth file, so every cue volume tuned in the layouts still fits. A missing one keeps the synth sound.
+# ("whoosh" reuses the existing eleven-whoosh.mp3.)
+NV = ", no voice, no music"
+SWAP_SFX = {
+    "deep-hit": (1.2, "Deep cinematic bass hit, a single huge sub boom with a punchy transient and a short dark tail" + NV),
+    "crash": (1.0, "Body falling hard onto a wooden floor, a heavy thud with a short rattle of debris" + NV),
+    "clank": (1.2, "Heavy steel tool clanking hard on metal and stone, a sharp metallic ring with a short decay" + NV),
+    "sub-drop": (1.8, "Cinematic sub bass drop, a deep descending boom that falls in pitch and fades" + NV),
+    "day100-drop": (3.0, "Massive trailer bass drop braam, a deep distorted hit with a long rumbling tail" + NV),
+    "air-whoosh": (0.6, "Quick air whoosh swish, a short fast swoosh passing close by" + NV),
+    "chime": (2.5, "Bright victory chime, a shimmering golden bell sparkle that rings and fades, triumphant" + NV),
+    "thunder": (3.0, "Distant rolling thunder rumble in a storm, deep and ominous, fading out" + NV),
+    "tap": (0.5, "A single quick footstep on a hard floor, short dry tap" + NV),
+    "tick": (0.5, "A single sharp hammer tap on a steel chisel against stone, short click" + NV),
+    "rep": (0.5, "A single short metallic barbell plate tick, quick dry click" + NV),
+    "soft-pop": (0.5, "A single soft satisfying pop, short and clean, like a brick snapping into place" + NV),
+    "scribble": (0.6, "Short scraping of stone on a grindstone, a rough quick grinding scrape" + NV),
+}
+SFX += [{"file": f"eleven-{n}.mp3", "seconds": sec, "prompt": pr, "match": n} for n, (sec, pr) in SWAP_SFX.items()]
+
+
+def fit_sfx(data, match):
+    """Cut leading silence, trim near the synth file's length with a short fade and peak-match it to public/sfx/<match>.mp3."""
+    ref = SFX_DIR / f"{match}.mp3"
+    if not shutil.which("ffmpeg") or not ref.exists():
+        return data
+    def peak(path):
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True)
+        v = [float(l.split("max_volume:")[1].split("dB")[0]) for l in r.stderr.splitlines() if "max_volume:" in l]
+        return v[-1] if v else None
+    def dur(path):
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+        return float(r.stdout.strip() or 0)
+    with tempfile.TemporaryDirectory() as d:
+        src, cut, out = Path(d) / "in.mp3", Path(d) / "cut.wav", Path(d) / "out.mp3"
+        src.write_bytes(data)
+        keep = max(dur(ref) * 1.6, 0.25)
+        fade = min(0.12, keep / 3)
+        r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af",
+                            f"silenceremove=start_periods=1:start_threshold=-45dB,atrim=0:{keep:.3f},afade=t=out:st={keep - fade:.3f}:d={fade:.3f}", str(cut)], capture_output=True)
+        a, b = peak(ref), peak(cut) if r.returncode == 0 else None
+        if a is None or b is None:
+            return data
+        r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(cut), "-af", f"volume={a - b:.2f}dB", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "192k", str(out)], capture_output=True)
+        return out.read_bytes() if r.returncode == 0 else data
 
 
 def lufs(path):
@@ -204,7 +252,7 @@ def generate(refresh=False):
             msg = gv.api_message(json.loads(data) if isinstance(data, (bytes, bytearray)) and data[:1] == b"{" else data)
             print(f"  {it['file']}: sound effects refused (HTTP {code}: {msg}) — the synthesized SFX stay in use")
             continue  # SFX are optional ("if supported")
-        (SFX_DIR / it["file"]).write_bytes(data)
+        (SFX_DIR / it["file"]).write_bytes(fit_sfx(data, it["match"]) if it.get("match") else data)
         m["sfx"] = [x for x in m["sfx"] if x["file"] != it["file"]] + [
             {"file": it["file"], "source": "elevenlabs:sound-effects", "model": SFX_MODEL, "seconds": it["seconds"],
              "prompt": it["prompt"], "licence": licence, "generated": today}]
