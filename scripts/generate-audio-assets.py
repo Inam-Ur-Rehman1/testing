@@ -316,6 +316,28 @@ def race_events(race):
     ev += [race["finish"]] + ([race["false_peak"]] if race.get("false_peak") is not None else [])
     return sorted(ev)
 
+def prune_sfx(race, root=None):
+    """Drop only the ElevenLabs SFX whose file is missing: a missing impact / whoosh key goes, a missing swap twin leaves the
+    list (that cue plays its synth sound), every valid entry stays. Returns True when something was removed."""
+    pack, root = race.get("sfx_pack"), root or ROOT
+    if not pack:
+        return False
+    ok = lambda name: os.path.exists(os.path.join(root, "public", "sfx", f"{name}.mp3"))
+    keep = {k: v for k, v in pack.items() if k != "swap" and ok(v)}
+    swap = [n for n in pack.get("swap", []) if ok(f"eleven-{n}")]
+    if swap:
+        keep["swap"] = swap
+    if keep == pack:
+        return False
+    if keep:
+        race["sfx_pack"] = keep
+    else:
+        race.pop("sfx_pack")
+    for k in sorted(set(pack) - set(keep)) + sorted(set(pack.get("swap", [])) - set(swap)):
+        print(f"⚠ {race.get('layout', 'race')}: ElevenLabs SFX {k} missing — synth sound for that cue")
+    return True
+
+
 def race_music(path_json="scripts.json"):
     """Music for each race video in scripts.json. A video that rotates onto a cached ElevenLabs track (public/audio/
     race-track-N.mp3, made on demand by scripts/generate-elevenlabs-music.py) needs nothing — no API call here, ever. If
@@ -329,6 +351,7 @@ def race_music(path_json="scripts.json"):
         race = v.get("race")
         if v.get("template") != "race" or not race:
             continue
+        changed |= prune_sfx(race)  # before the cached-music return: both paths drop only the missing SFX (QA, PR #33)
         m = race.get("music", {})
         track = m.get("track")
         if track and os.path.exists(os.path.join(ROOT, "public", "audio", track)):
@@ -337,11 +360,6 @@ def race_music(path_json="scripts.json"):
         if track:
             print(f"⚠ {v['id']}: {track} is missing — procedural synth fallback")
             m.pop("track"); v["audio"] = f"race/{v['id']}.mp3"; changed = True
-        pack = race.get("sfx_pack", {})
-        for name in [v for k, v in pack.items() if k != "swap"] + [f"eleven-{n}" for n in pack.get("swap", [])]:
-            if not os.path.exists(os.path.join(ROOT, "public", "sfx", f"{name}.mp3")):
-                race.pop("sfx_pack", None); changed = True
-                break
         seed = int(m.get("seed", zlib.crc32(v["id"].encode())))
         save(synthwave(float(race["seconds"]), seed, m.get("bpm"), m.get("root"), race_events(race), race_jumps(race)), f"public/audio/race/{v['id']}.mp3", 6)
     if changed:
