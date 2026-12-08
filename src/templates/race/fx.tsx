@@ -5,7 +5,7 @@ import { rand } from "../../components/Draw";
 import { joints, type Pose } from "../viral/rig";
 import { textWidth } from "../viral/textfit";
 import { SAFE } from "../viral/layout";
-import { ACCENTS, CALM_HZ, STAGE_MID, TICK, clamp, easeOut, rgba, shade, smooth, type Accent, type Cam, type Prop, type Weather } from "./spec";
+import { ACCENTS, BODY_HALF, CALM_HZ, STAGE_MID, TICK, clamp, easeOut, rgba, shade, smooth, type Accent, type Cam, type Prop, type Weather } from "./spec";
 import { BOARD, COL, HUD, JUMP_BAND, LINE, OFF_WHITE, OFF_WHITE_RGB, PAD, PILL, PILL_H, WORD_GAP, ZONE, boardLayout, calloutLayout, headerLayout, jumpLayout, mute, pillWidth, promptLayout, stackPills, stampLayout, tooClose, type Box, type PillIn, type TagSpot } from "./zones";
 
 const P = (x: number) => Math.round(x * 10) / 10;
@@ -605,7 +605,11 @@ export const HeadPill: React.FC<{ x: number; headTop: number; feetY: number; lif
   const y = headTop - PILL.above - h - lift, below = false;
   void feetY;
   const dx = pillShift(cam, x, w);
-  const k = zoneFade(cam, { x: x - w / 2 + dx, y, w, h }) * (1 - gone);
+  // a racer the camera has left fully off frame takes its pill + leader line with it (Codex QA 2026-12-08); both fade back
+  // together as the body re-enters (the visible share of a ±BODY_HALF body, over a 40 px ramp)
+  const bx = toScreen(cam, x, 0).x, bh = BODY_HALF * cam.z;
+  const inFrame = clamp((bx + bh) / 40) * clamp((1080 - (bx - bh)) / 40);
+  const k = zoneFade(cam, { x: x - w / 2 + dx, y, w, h }) * (1 - gone) * inFrame;
   if (k <= 0.01) return null;
   const cx = x + dx, sc = out ? 1 : popScale(popAge, 0.22);
   const ring = focus ? ACCENTS[focus] : out ? OFF_WHITE_RGB : mute(color);

@@ -147,19 +147,22 @@ export const cameraKeys = (r: RaceSpec): Key[] => {
 export type World = { w: number; h: number };
 export const STAGE: World = { w: 1080, h: 1920 };
 const EDGE = 12; // px a racer keeps from the frame edge when it is in shot
-export const BODY_HALF = 100; // half a stickman's width incl. a swung limb (scene px)
+export const BODY_HALF = 100;
+const REST_HALF = 80; // the other racers' body half-width for the in-or-out-of-frame test (their limbs swing less wide) // half a stickman's width incl. a swung limb (scene px)
 // moving-race push-in framing (Codex QA 2026-12-08): the camera x at zoom z that keeps the target racer(s) fully inside the
 // x 100–880 column and the winner (xs) either fully inside that column too or fully off the frame (owner, 2026-12-08:
 // "close-up hides ???") — never a limb under the side UI or half a silhouette at the edge. null when no x works at this zoom.
-const frameNoCrop = (x0: number, z: number, tgt: number[], xs: number[], world: World): number | null => {
+const frameNoCrop = (x0: number, z: number, tgt: number[], xs: number[], world: World, rest: number[] = []): number | null => {
   const sx = (X: number, cx: number) => 540 + (X - cx) * z, h = BODY_HALF * z;
   const ok = (cx: number) => tgt.every((X) => sx(X, cx) - h >= 100 && sx(X, cx) + h <= 880) && cx >= 540 / z - 0.01 && cx <= world.w - 540 / z + 0.01;
-  const clean = (cx: number) => xs.every((X) => { const c = sx(X, cx); return (c - h >= 100 && c + h <= 880) || c + h <= 0 || c - h >= 1080; });
+  const clean = (cx: number) => xs.every((X) => { const c = sx(X, cx); return (c - h >= 100 && c + h <= 880) || c + h <= 0 || c - h >= 1080; })
+    && rest.every((X) => { const c = sx(X, cx), g = REST_HALF * z; return (c - g >= 0 && c + g <= 1080) || c + g <= 0 || c - g >= 1080; }); // others: in frame or out
   let x = clamp(x0, 540 / z, world.w - 540 / z);
   if (tgt.length) { const lo = Math.max(...tgt) + BODY_HALF - 340 / z, hi = Math.min(...tgt) - BODY_HALF + 440 / z; if (lo <= hi) x = clamp(x, lo, hi); }
   if (ok(x) && clean(x)) return x;
   // candidate slides: each racer's edges brought just inside or just outside the frame
-  const cands = xs.flatMap((X) => { const c = sx(X, x); return [c - h - 100, c + h - 880, c + h, c - h - 1080].map((d) => x + d / z); })
+  const cands = [...xs.flatMap((X) => { const c = sx(X, x); return [c - h - 100, c + h - 880, c + h, c - h - 1080]; }),
+    ...rest.flatMap((X) => { const c = sx(X, x), g = REST_HALF * z; return [c - g, c + g - 1080, c + g, c - g - 1080]; })].map((d) => x + d / z)
     .filter((cx) => ok(cx) && clean(cx)).sort((p, q) => Math.abs(p - x0) - Math.abs(q - x0));
   return cands.length ? cands[0] : tgt.length ? null : x;
 };
@@ -172,11 +175,12 @@ export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => 
   const fit = (k: Key) => {
     if (k.target === "wide" || !isMoving(r) || k.z <= camStyle(r).wideZ + 0.01 || r.racers.length < 2) return null;
     if (!framed.has(k)) {
-      const t = Math.max(0, k.f), X = pos(k.target, t).x, W = [pos(winnerIndex(r), t).x];
+      const t = Math.max(0, k.f), X = pos(k.target, t).x, wi = winnerIndex(r), W = [pos(wi, t).x];
+      const rest = r.racers.map((_, i) => i).filter((i) => i !== wi && i !== k.target && (r.racers[i].out === undefined || fr(r.racers[i].out!) > t)).map((i) => pos(i, t).x);
       const floor = Math.max(camStyle(r).wideZ, k.z - 0.12), tries = [k.z];
       for (let d = 0.02; d <= 0.351; d += 0.02) { tries.push(k.z + d); if (k.z - d >= floor - 1e-9) tries.push(k.z - d); }
       let got: { x: number; z: number } | null = null;
-      for (const zc of tries) { const x = frameNoCrop(X, zc, [X], W, world); if (x !== null) { got = { x, z: zc }; break; } }
+      for (const zc of tries) { const x = frameNoCrop(X, zc, [X], W, world, rest); if (x !== null) { got = { x, z: zc }; break; } }
       framed.set(k, got ?? { x: X, z: k.z });
     }
     return framed.get(k)!;
