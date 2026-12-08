@@ -1,8 +1,8 @@
 import React from "react";
 import { joints, type Pose } from "../viral/rig";
-import { pillGone, Bubble, BUBBLE_SPOTS, bubbleFree, pillBox, bodyInFrame, type CamState, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, Streaks, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, SPEED_CYCLE, cameraAt, jointXs, jointYs, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
-import { lanes, mute, PILL, PILL_H, pillWidth } from "./zones";
+import { pillGone, Bubble, BUBBLE_SPOTS, type BubbleSpot, bubbleFree, pillBox, colFit, pillDropY, type CamState, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, Streaks, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
+import { ACCENTS, STAGE_MID, SPEED_CYCLE, cameraAt, jointXs, jointYs, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { lanes, mute, PILL, PILL_H, ZONE, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
 // rope-climb-race (v3, user 2026-12-07): 4 colour-coded climbers (max 4 lanes, inside x 100–880) race up vertical ropes to the
@@ -126,16 +126,19 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const w = winnerIndex(r), fin = fr(r.finish), fo = focusAt(r, f);
   const ex = r.racers.map((_, i) => extent(r, i, f)), Wj = ex[w].j;
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
-  const pills = r.racers.map((_, i) => pillIn(r, i, f)), lift = pillLifts((tt) => r.racers.map((_, i) => pillIn(r, i, tt)), f, cam);
   const won = f >= fin ? smooth((f - fin) / 6) : 0;
-  // the real drawn body (scene l / r) of each climber: the whole actor HUD (pill, leader, bubble) leaves the frame with it
-  const bodies = r.racers.map((_, i): [number, number] => { const b = bodyOf(r, i, f); return [b.l, b.r]; });
-  const shownPills = shownPillBoxes(r, f, cam, pills, lift);
+  // each climber's whole actor HUD (pill, leader, bubble) shows only while its drawn silhouette fits the column (see hudAt)
+  const hud = hudAt(r, f, cam), { pills, lift } = hud;
+  // the fail callout's band (Zone C) is masked off a fallen climber while a callout is up: a body the camera swings down
+  // through y 1300-1520 as it opens out never shows behind the caption (Codex QA 2026-12-08, re-test of 42d814b, 5.57 s)
+  const capK = calloutK(r, f), capY = (Y: number) => cam.y + (Y - STAGE_MID - cam.sy) / cam.z;
   return (
     <svg viewBox={`0 0 ${WORLD.w} ${WORLD.h}`} width={WORLD.w} height={WORLD.h} style={{ position: "absolute", left: 0, top: 0 }}>
       <defs>
         <linearGradient id="rcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1c2030" /><stop offset="0.5" stopColor="#242836" /><stop offset="1" stopColor="#1d212a" /></linearGradient>
         <pattern id="rcCheck" x={0} y={BEAM_Y - 4} width={16} height={16} patternUnits="userSpaceOnUse"><rect width={8} height={8} fill="#f2f2f2" /><rect x={8} y={8} width={8} height={8} fill="#f2f2f2" /></pattern>
+        {capK > 0 && <linearGradient id="rcCapG" gradientUnits="userSpaceOnUse" x1={0} y1={capY(ZONE.C.top - 40)} x2={0} y2={capY(ZONE.C.top)}><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity={1 - capK} /></linearGradient>}
+        {capK > 0 && <mask id="rcCap" maskUnits="userSpaceOnUse" x={0} y={0} width={WORLD.w} height={WORLD.h}><rect x={0} y={0} width={WORLD.w} height={WORLD.h} fill="url(#rcCapG)" /></mask>}
         <linearGradient id="rcFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#32353d" /><stop offset="0.3" stopColor="#212328" /><stop offset="1" stopColor="#17181c" /></linearGradient>
       </defs>
       <rect x={0} y={0} width={WORLD.w} height={GROUND} fill="url(#rcSky)" />
@@ -179,10 +182,12 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       {r.racers.map((x, i) => {
         const e = ex[i], s = e.s, out = s.after >= 0, j = e.j;
         const burn = x.role === "burnout" && !out ? clamp((f - (fr(x.out ?? r.finish) - 150)) / 120) : 0;
-        const fade = aboveHud(cam, e.top);
+        // the ??? is revealed only once its silhouette fits the column, together with its pill and leader (Codex QA 2026-12-08:
+        // it entered clipped at the right edge at 5.52 s)
+        const fade = aboveHud(cam, e.top) * (x.mystery ? hud.fit[i] : 1);
         if (fade <= 0.01) return null;
         return (
-          <g key={i} opacity={fade}>
+          <g key={i} opacity={fade} mask={out && capK > 0 ? "url(#rcCap)" : undefined}>
             {x.winner && t > (r.overtake ?? 99) - 1.2 && !out && <Streaks x={j.hip[0]} y={j.hip[1] + 70} color={mute(x.color)} k={clamp(s.speed * 2)} dir={1} seed={i + 4} />}
             <Embers x={j.sh[0]} y={j.sh[1] + 50} k={burn} seed={i + 1} />
             <Racer pose={s.pose} color={x.color} focus={accentOf(i)} glow={out ? (fo.i === i ? 0.6 : 0) : x.winner && f >= fin ? 1.6 : 0.9} dim={out ? lerp(1, 0.55, s.lying) : 1} groundY={out ? GROUND : undefined}
@@ -194,10 +199,10 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
             {out && <Smoke x={xOf(r, i) + (xOf(r, i) < 540 ? 24 : -24)} y={GROUND - 10} at={fr(x.out!) + 14} seed={i + 7} scale={1.3} />}
             {x.slip !== undefined && <Impact x={j.aF.h[0]} y={j.aF.h[1]} at={fr(x.slip)} size={0.8} />}
             {(x.bubbles ?? []).map((bb, k) => {
-              // one spot for the whole bubble (chosen over its life, see bubbleSpot); hidden on a frame where it isn't clear
-              const sp = bubbleSpot(r, i, k), y0 = pills[i].headTop - PILL.above - PILL_H - lift[i] - 4;
-              if (!sp || !bubbleFree(cam, j.head[0], y0 + sp.dy, bb.text, sp.side, shownPills)) return null;
-              return <Bubble key={k} x={j.head[0]} y={y0 + sp.dy} text={bb.text} at={fr(bb.at)} side={sp.side} vis={bodyInFrame(cam, bodies[i])} />;
+              // one spot and one continuous hold for the whole bubble, planned over every 60 fps frame of it (see bubblePlan):
+              // never hidden or moved on a single frame
+              const sp = bubblePlan(r, i, k);
+              return sp ? <Bubble key={k} x={j.head[0]} y={hud.top[i] - 4 + sp.dy} text={bb.text} at={fr(bb.at)} hold={sp.hold} side={sp.side} beside={sp.beside ? besideOf(hud, i, sp.side) : undefined} /> : null;
             })}
           </g>
         );
@@ -207,7 +212,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       {/* the name pills ride 75 px above the highest point, on top of everything in the scene */}
       {r.racers.map((x, i) => (
         <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} name={x.name} value={`${pctAt(r, i, f)}%`}
-          color={x.color} focus={accentOf(i)} out={ex[i].s.after >= 0} gone={pillGone(x.out, r.finish, t)} body={bodies[i]} popAge={ex[i].s.after >= 0 ? undefined : popAgeOf((tt) => Math.floor(pctAt(r, i, tt) / 25), f)} />
+          color={x.color} focus={accentOf(i)} out={ex[i].s.after >= 0} gone={pillGone(x.out, r.finish, t)} fit={hud.fit[i]} tip={pills[i].tip} popAge={ex[i].s.after >= 0 ? undefined : popAgeOf((tt) => Math.floor(pctAt(r, i, tt) / 25), f)} />
       ))}
     </svg>
   );
@@ -215,35 +220,71 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
 
 // the tumble pivot: midway between the hip and the shoulders
 const pivotOf = (p: Pose): [number, number] => { const j = joints(p); return [(j.hip[0] + j.sh[0]) / 2, (j.hip[1] + j.sh[1]) / 2]; };
-// every head pill that is drawn at tick f, as the box it occupies (after the camera + column clamp, grown for its pop)
-const shownPillBoxes = (r: RaceSpec, f: number, cam: CamState, pills: ReturnType<typeof pillIn>[], lift: number[]) =>
-  r.racers.map((x, i) => {
-    const b = bodyOf(r, i, f), k = bodyInFrame(cam, [b.l, b.r]) * (1 - pillGone(x.out, r.finish, f / TICK));
-    return k > 0.01 ? pillBox(cam, pills[i].x, pills[i].headTop, lift[i], pills[i].w) : null;
-  }).filter((b): b is NonNullable<typeof b> => !!b);
-// the ONE spot bubble k of climber i takes for its whole life (Codex QA 2026-12-08: never a different spot per frame): the
-// first of BUBBLE_SPOTS that is clear of every drawn pill on every sampled tick of the bubble, else the one clear on the most
-// ticks (the bubble then hides on the others); null when no spot is ever clear. Uses the real (shake-free) camera.
-const spots = new WeakMap<RaceSpec, Map<string, { dy: number; side: 1 | -1 } | null>>();
-const bubbleSpot = (r: RaceSpec, i: number, k: number) => {
-  let m = spots.get(r);
-  if (!m) spots.set(r, (m = new Map()));
+// the drawn silhouette's scene x extent (limb strokes, the head, rotated by the tumble: see ropeShape)
+const silX = (r: RaceSpec, i: number, f: number): [number, number] => {
+  const sh = ropeShape(r, i, f);
+  let l = sh.head.c[0] - sh.head.r, rr = sh.head.c[0] + sh.head.r;
+  for (const [a, b, w] of sh.segs) { l = Math.min(l, a[0] - w, b[0] - w); rr = Math.max(rr, a[0] + w, b[0] + w); }
+  return [l, rr];
+};
+// the actor HUD at tick f: each climber's pill (slid down inside Zone B, then stacked and column-clamped), how fully its silhouette
+// fits the column (`fit`: its pill, leader and bubble show only while it does), the pill's drawn top and the boxes of every
+// pill that is drawn (grown for its pop) — what a bubble must keep 14 px from. Pure, so tests read exactly what renders.
+// every pill at tick tt, its head anchor dropped so it stays inside Zone B (pillDropY, before stacking); `tip` = the real top
+const pillsAt = (r: RaceSpec, tt: number, cam: CamState) => r.racers.map((_, i) => {
+  const p = pillIn(r, i, tt);
+  return { ...p, tip: p.headTop, headTop: p.headTop + pillDropY(cam, p.headTop) };
+});
+export const hudAt = (r: RaceSpec, f: number, cam: CamState) => {
+  const pills = pillsAt(r, f, cam), lift = pillLifts((tt) => pillsAt(r, tt, cam), f, cam);
+  const fit = r.racers.map((_, i) => { const [l, rr] = silX(r, i, f); return colFit(cam, l, rr); });
+  const k = r.racers.map((x, i) => fit[i] * (1 - pillGone(x.out, r.finish, f / TICK)));
+  const top = r.racers.map((_, i) => pills[i].headTop - PILL.above - PILL_H - lift[i]);
+  const boxes = r.racers.map((_, i) => (k[i] > 0.01 ? pillBox(cam, pills[i].x, pills[i].headTop, lift[i], pills[i].w) : null));
+  return { pills, lift, fit, k, top, boxes, shown: boxes.filter((b): b is NonNullable<typeof b> => !!b) };
+};
+// the ONE spot and the ONE continuous hold of bubble k of climber i (Codex QA 2026-12-08, re-test of 42d814b: TOO SLOW vanished
+// on single frames): every 60 fps frame of its life (pop, 48-tick hold, 8-tick fade) is checked with the real (shake-free)
+// camera; the first of BUBBLE_SPOTS clear of every drawn pill (>= 14 px) on all of them, with the speaker inside the column,
+// wins. If none is, the spot clear for the longest unbroken run from the start, with the hold cut so the fade ends inside it
+// (>= 22 ticks of hold, else the bubble is left out). The bubble is then drawn on every frame of that hold, no per-frame check.
+export const BUBBLE_HOLD = 48, BUBBLE_MIN_HOLD = 22;
+const plans = new WeakMap<RaceSpec, Map<string, (BubbleSpot & { hold: number }) | null>>();
+// the scene x of climber i's drawn pill edge on a beside bubble's side (the pill as drawn, grown for its pop)
+export const besideOf = (h: ReturnType<typeof hudAt>, i: number, side: 1 | -1) => {
+  const b = h.boxes[i];
+  return b ? (side > 0 ? b.x + b.w : b.x) : h.pills[i].x;
+};
+export const bubblePlan = (r: RaceSpec, i: number, k: number) => {
+  let m = plans.get(r);
+  if (!m) plans.set(r, (m = new Map()));
   const key = `${i}:${k}`;
   if (m.has(key)) return m.get(key)!;
-  const bb = r.racers[i].bubbles![k], t0 = fr(bb.at), cands = BUBBLE_SPOTS(xOf(r, i) > 520 ? -1 : 1), free = cands.map(() => 0);
-  let n = 0;
-  for (let tt = t0; tt <= t0 + 48; tt += 2) {
+  const bb = r.racers[i].bubbles![k], t0 = fr(bb.at), cands = BUBBLE_SPOTS(xOf(r, i) > 520 ? -1 : 1), run = cands.map(() => -1);
+  const end = t0 + BUBBLE_HOLD + 8;
+  for (let tt = t0; tt <= end + 1e-9; tt += 0.5) {
     const c = cameraAt(r, tt, (q, ff) => bodyOf(r, q, ff), (ff) => rope.wide(r, ff), WORLD), cam: CamState = { ...c, sx: 0, sy: 0 };
-    const pills = r.racers.map((_, q) => pillIn(r, q, tt)), lift = pillLifts((u) => r.racers.map((_, q) => pillIn(r, q, u)), tt, cam);
-    const boxes = shownPillBoxes(r, tt, cam, pills, lift), hx = extent(r, i, tt).j.head[0], y0 = pills[i].headTop - PILL.above - PILL_H - lift[i] - 4;
-    cands.forEach((s, q) => { if (bubbleFree(cam, hx, y0 + s.dy, bb.text, s.side, boxes)) free[q]++; });
-    n++;
+    const h = hudAt(r, tt, cam), hx = extent(r, i, tt).j.head[0];
+    cands.forEach((s, q) => {
+      if (run[q] < 0 && !(h.fit[i] >= 0.99 && bubbleFree(cam, hx, h.top[i] - 4 + s.dy, bb.text, s.side, h.shown, 14, s.beside ? besideOf(h, i, s.side) : undefined))) run[q] = tt - t0;
+    });
+    if (run[0] >= 0 && run.every((v) => v >= 0)) break;
   }
-  const all = free.findIndex((v) => v === n), best = free.indexOf(Math.max(...free));
-  const got = all >= 0 ? cands[all] : free[best] > 0 ? cands[best] : null;
+  const all = run.findIndex((v) => v < 0), best = run.indexOf(Math.max(...run));
+  const hold = all >= 0 ? BUBBLE_HOLD : Math.floor(run[best] - 8 - 0.5);
+  const got = all >= 0 ? { ...cands[all], hold } : hold >= BUBBLE_MIN_HOLD ? { ...cands[best], hold } : null;
   m.set(key, got);
   return got;
 };
+// the callout band mask, 0 -> 1: on over the 4 ticks before a fail / slip callout pops, full while it is up (its 34-tick hold +
+// 6-tick fade), off over the 6 ticks after it has cleared — a body under the caption never crossfades with it
+export const CALLOUT_HOLD = 34;
+export const calloutK = (r: RaceSpec, f: number) => Math.max(0, ...r.racers.map((x) => {
+  const at0 = x.out ?? x.slip;
+  if (at0 === undefined || !x.callout) return 0;
+  const d = f - (fr(at0) + 2), end = CALLOUT_HOLD + 6;
+  return d < -4 || d > end + 6 ? 0 : d < 0 ? 1 + d / 4 : d > end ? 1 - (d - end) / 6 : 1;
+}));
 // climber i's camera focus and its real reach: the body is drawn rotated round its centre by `spin` during a tumble, so the
 // joints are rotated the same way (l / r include the limb + rim width)
 const bodyOf = (r: RaceSpec, i: number, f: number) => {

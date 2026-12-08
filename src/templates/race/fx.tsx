@@ -312,13 +312,16 @@ export const Count: React.FC<{ x: number; y: number; value: string; size?: numbe
 
 // tiny 1–3 word speech bubble (pops in, holds ~1.6 s), kept inside Zone B and the column on screen
 const BUBBLE = { size: 30, h: 58 } as const;
-export const bubbleBox = (x: number, y: number, text: string, side: 1 | -1): Box => {
+// `beside` (scene x of the speaker's pill edge on the bubble's side): the box sits level with the pill, 18 px out from it,
+// with its tail pointing back at the pill — for a speaker whose pill is too close to the top of Zone B for a bubble above it
+export const bubbleBox = (x: number, y: number, text: string, side: 1 | -1, beside?: number): Box => {
   const w = textWidth(text, BUBBLE.size, 0.5) + 36;
-  return { x: x + side * 30 - (side < 0 ? w : 0), y: y - BUBBLE.h - 24, w, h: BUBBLE.h };
+  const bx = beside !== undefined ? beside + side * 18 - (side < 0 ? w : 0) : x + side * 30 - (side < 0 ? w : 0);
+  return { x: bx, y: y - BUBBLE.h - 24, w, h: BUBBLE.h };
 };
 // where a bubble anchored at (x, y) is finally drawn: its box nudged (scene units) into Zone B and the x 120–920 column
-const bubbleAt = (cam: CamState, x: number, y: number, text: string, side: 1 | -1): Box => {
-  const b = bubbleBox(x, y, text, side);
+export const bubbleAt = (cam: CamState, x: number, y: number, text: string, side: 1 | -1, beside?: number): Box => {
+  const b = bubbleBox(x, y, text, side, beside);
   const p0 = toScreen(cam, b.x, b.y), p1 = toScreen(cam, b.x + b.w, b.y + b.h);
   const dx = (Math.max(0, COL.left + 6 - p0.x) - Math.max(0, p1.x - (COL.right - 6))) / cam.z;
   const dy = (Math.max(0, ZONE.B.top + 6 - p0.y) - Math.max(0, p1.y - (ZONE.B.bottom - 6))) / cam.z;
@@ -327,20 +330,22 @@ const bubbleAt = (cam: CamState, x: number, y: number, text: string, side: 1 | -
 // a bubble anchored at (x, y) is clear when its drawn box keeps `gap` screen px from every given box — the name pills exactly
 // where they are drawn (after the camera and the column clamp, the speaker's own pill included, each grown for its pop)
 // (Codex QA 2026-12-08, re-test of 8d86821: TOO SLOW sat on a neighbour's counter after the clamp)
-export const bubbleFree = (cam: CamState, x: number, y: number, text: string, side: 1 | -1, boxes: Box[], gap = 14) => {
-  const b = bubbleAt(cam, x, y, text, side), g = gap / cam.z;
+export const bubbleFree = (cam: CamState, x: number, y: number, text: string, side: 1 | -1, boxes: Box[], gap = 14, beside?: number) => {
+  const b = bubbleAt(cam, x, y, text, side, beside), g = gap / cam.z;
   return !boxes.some((k) => k.x < b.x + b.w + g && k.x + k.w > b.x - g && k.y < b.y + b.h + g && k.y + k.h > b.y - g);
 };
-// the spots a bubble may take, in order of preference: above the speaker's pill on its side, higher, the other side, then
-// beside the head below the pill (scene px from the default anchor). A layout picks ONE spot for the whole bubble (never a
-// different spot per frame) and hides the bubble on any frame where that spot is not clear — the name pills always win.
-export const BUBBLE_SPOTS = (side: 1 | -1) => {
-  const up = [0, -20, -40, -60, -80, -100, -120], down = [20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240];
+// the spots a bubble may take, in order of preference: above the speaker's pill on its side, higher, the other side, level
+// with the pill beside it (`beside`), then beside the head below the pill (scene px from the default anchor). A layout picks
+// ONE spot and ONE continuous hold for the whole bubble — never a different spot, and never hidden, on a single frame.
+export type BubbleSpot = { dy: number; side: 1 | -1; beside?: boolean };
+export const BUBBLE_SPOTS = (side: 1 | -1): BubbleSpot[] => {
+  const up = [0, -20, -40, -60, -80, -100, -120], level = [72, 56, 88, 40, 104], down = [20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240];
   const o = -side as 1 | -1;
-  return [...up.map((dy) => ({ dy, side })), ...up.map((dy) => ({ dy, side: o })), ...down.flatMap((dy) => [{ dy, side }, { dy, side: o }])];
+  return [...up.map((dy) => ({ dy, side })), ...up.map((dy) => ({ dy, side: o })), ...level.flatMap((dy) => [{ dy, side, beside: true }, { dy, side: o, beside: true }]),
+    ...down.flatMap((dy) => [{ dy, side }, { dy, side: o }])];
 };
 export const bubbleOn = (f: number, at: number, hold = 48) => f >= at && f <= at + hold + 8;
-export const Bubble: React.FC<{ x: number; y: number; text: string; at: number; hold?: number; side?: 1 | -1; vis?: number }> = ({ x, y, text, at, hold = 48, side = 1, vis = 1 }) => {
+export const Bubble: React.FC<{ x: number; y: number; text: string; at: number; hold?: number; side?: 1 | -1; vis?: number; beside?: number }> = ({ x, y, text, at, hold = 48, side = 1, vis = 1, beside }) => {
   const f = useTick();
   const cam = useCam();
   if (!bubbleOn(f, at, hold)) return null;
@@ -348,12 +353,18 @@ export const Bubble: React.FC<{ x: number; y: number; text: string; at: number; 
   const out = (f > at + hold ? 1 - (f - at - hold) / 8 : 1) * vis;
   if (out <= 0.01) return null;
   // nudged (in scene units) so its screen box stays inside Zone B and the column
-  const b = bubbleAt(cam, x, y, text, side), bx = b.x, by = b.y, tx = clamp(x + side * 30, bx + 24, bx + b.w - 24);
+  const b = bubbleAt(cam, x, y, text, side, beside), bx = b.x, by = b.y, tx = clamp(x + side * 30, bx + 24, bx + b.w - 24);
+  // a beside bubble pops from (and points its tail back at) the pill edge, level with its own middle
+  const ex = side > 0 ? bx : bx + b.w, my = by + b.h / 2, ox = beside !== undefined ? beside : x, oy = beside !== undefined ? my : y;
   return (
-    <g opacity={clamp(out)} transform={`translate(${x} ${y}) scale(${0.6 + 0.4 * s}) translate(${-x} ${-y})`}>
-      <path d={`M ${tx - 14} ${by + b.h - 2} L ${x + side * 8} ${y - 4} L ${tx + 14} ${by + b.h - 2} Z`} fill={OFF_WHITE} stroke="#111" strokeWidth={3} strokeLinejoin="round" />
+    <g opacity={clamp(out)} transform={`translate(${ox} ${oy}) scale(${0.6 + 0.4 * s}) translate(${-ox} ${-oy})`}>
+      {beside !== undefined
+        ? <path d={`M ${ex + side * 2} ${my - 12} L ${beside + side * 3} ${my + 4} L ${ex + side * 2} ${my + 12} Z`} fill={OFF_WHITE} stroke="#111" strokeWidth={3} strokeLinejoin="round" />
+        : <path d={`M ${tx - 14} ${by + b.h - 2} L ${x + side * 8} ${y - 4} L ${tx + 14} ${by + b.h - 2} Z`} fill={OFF_WHITE} stroke="#111" strokeWidth={3} strokeLinejoin="round" />}
       <rect x={bx} y={by} width={b.w} height={b.h} rx={18} fill={OFF_WHITE} stroke="#111" strokeWidth={3} />
-      <rect x={tx - 12} y={by + b.h - 5} width={24} height={4} fill={OFF_WHITE} />
+      {beside !== undefined
+        ? <rect x={side > 0 ? ex + 1 : ex - 5} y={my - 10} width={4} height={20} fill={OFF_WHITE} />
+        : <rect x={tx - 12} y={by + b.h - 5} width={24} height={4} fill={OFF_WHITE} />}
       <text x={bx + b.w / 2} y={by + b.h / 2 + BUBBLE.size * 0.36} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={BUBBLE.size} fill="#111">{text}</text>
     </g>
   );
@@ -608,13 +619,24 @@ export const shakeAt = (impacts: number[], f: number) => {
 // final question.
 // the visible share of a body spanning scene x l…r on the 1080 px frame (0 fully off, 1 fully on, a 40 px ramp at each edge)
 export const bodyInFrame = (cam: CamState, [l, r]: [number, number]) => clamp(toScreen(cam, r, 0).x / 40) * clamp((1080 - toScreen(cam, l, 0).x) / 40);
+// how far (scene px) a pill riding over a head at scene y `headTop` slides down so it stays inside Zone B on screen — at most
+// `cap` screen px: in a push-in the pill rests against the top of Zone B instead of fading out against it (Codex QA
+// 2026-12-08, re-test of 42d814b: SPEED's pill blinked at 1.42–1.60 s while the climbing hands bobbed it across the line);
+// a racer far above the frame keeps its pill above it too (it then fades as before). Apply BEFORE stacking (stackPills).
+export const pillDropY = (c: CamState, headTop: number, cap = 80) =>
+  Math.min(cap, Math.max(0, ZONE.B.top + 4 - toScreen(c, 0, headTop - PILL.above - PILL_H).y)) / c.z;
+// how fully a body whose drawn silhouette spans scene x l…r sits inside the x 100–880 column on screen: 1 inside (12 px of
+// stroke + anti-aliasing allowed), 0 once it reaches 28 px past an edge — a racer's HUD (and the ??? itself) only shows while it fits,
+// so a body clipped by the frame edge never carries a counter (Codex QA 2026-12-08, re-test of 42d814b, 5.52–5.87 s)
+export const colFit = (c: CamState, l: number, r: number) =>
+  clamp(1 - Math.max(COL.left - 12 - toScreen(c, l, 0).x, toScreen(c, r, 0).x - (COL.right + 12), 0) / 16);
 // the box a head pill is drawn in (scene units: after the column clamp), grown by its 22 % milestone pop — what a bubble must clear
 export const pillBox = (cam: CamState, x: number, headTop: number, lift: number, w: number): Box => {
   const y = headTop - PILL.above - PILL_H - lift, cx = x + pillShift(cam, x, w), gw = w * 1.22, gh = PILL_H * 1.22;
   return { x: cx - gw / 2, y: y + PILL_H / 2 - gh / 2, w: gw, h: gh };
 };
 export const HeadPill: React.FC<{ x: number; headTop: number; feetY: number; lift?: number; name: string; value?: string; color: string;
-  focus?: Accent | null; out?: boolean; popAge?: number; gone?: number; body?: [number, number] }> = ({ x, headTop, feetY, lift = 0, name, value = "", color, focus = null, out = false, popAge, gone = 0, body }) => {
+  focus?: Accent | null; out?: boolean; popAge?: number; gone?: number; body?: [number, number]; fit?: number; tip?: number }> = ({ x, headTop, feetY, lift = 0, name, value = "", color, focus = null, out = false, popAge, gone = 0, body, fit, tip }) => {
   const cam = useCam();
   const w = pillWidth(name, value, measure), h = PILL_H;
   const y = headTop - PILL.above - h - lift, below = false;
@@ -623,13 +645,14 @@ export const HeadPill: React.FC<{ x: number; headTop: number; feetY: number; lif
   // a racer the camera has left fully off frame takes its pill + leader line with it (Codex QA 2026-12-08); both fade back
   // together as the body re-enters — measured on the real drawn body (`body` = scene l / r incl. limbs) before the column
   // clamp, so a clamped pill can never point at a racer that is off screen (re-test of 8d86821, 0.80 s)
-  const inFrame = bodyInFrame(cam, body ?? [x - BODY_HALF, x + BODY_HALF]);
+  const inFrame = fit ?? bodyInFrame(cam, body ?? [x - BODY_HALF, x + BODY_HALF]);
   const k = zoneFade(cam, { x: x - w / 2 + dx, y, w, h }) * (1 - gone) * inFrame;
   if (k <= 0.01) return null;
   const cx = x + dx, sc = out ? 1 : popScale(popAge, 0.22);
   const ring = focus ? ACCENTS[focus] : out ? OFF_WHITE_RGB : mute(color);
   const nameW = measure(name, PILL.size, PILL.size * PILL.track), left = cx - w / 2 + PILL.padX;
-  const tipY = below ? feetY + 6 : headTop - 6, edgeY = below ? y : y + h;
+  // `tip`: the racer's real highest point when the pill rides a dropped `headTop` (pillDropY) — the leader still ends at it
+  const tipY = below ? feetY + 6 : (tip ?? headTop) - 6, edgeY = below ? y : y + h;
   return (
     <g opacity={k * (out ? 0.7 : 1)} transform={sc !== 1 ? `translate(${cx} ${y + h / 2}) scale(${sc}) translate(${-cx} ${-(y + h / 2)})` : undefined}
       style={focus ? { filter: `drop-shadow(0 0 10px ${rgba(ACCENTS[focus], 0.75)})` } : undefined}>
