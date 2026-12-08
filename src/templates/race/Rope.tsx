@@ -1,8 +1,8 @@
 import React from "react";
 import { joints, type Pose } from "../viral/rig";
-import { pillGone, Bubble, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, Streaks, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, SPEED_CYCLE, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
-import { lanes, mute, PILL, PILL_H, pillWidth } from "./zones";
+import { pillGone, Bubble, BUBBLE_SPOTS, type BubbleSpot, bubbleFree, pillBox, colFit, pillDropY, pillShift, zoneFade, type CamState, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, Streaks, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
+import { ACCENTS, STAGE_MID, SPEED_CYCLE, cameraAt, jointXs, jointYs, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { lanes, mute, PILL, PILL_H, ZONE, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
 // rope-climb-race (v3, user 2026-12-07): 4 colour-coded climbers (max 4 lanes, inside x 100–880) race up vertical ropes to the
@@ -15,8 +15,15 @@ const SCALE = 1.2, BEAM_Y = 600, SPAN = 800, WORLD = { w: 1080, h: 2500 };
 const REACH = (112 + 62 + 58) * SCALE; // hip → top hand when the arm is straight up the rope
 const TOP_HIP = BEAM_Y + 18 + Math.round(REACH), BOTTOM_HIP = TOP_HIP + SPAN, GROUND = BOTTOM_HIP + Math.round(156 * SCALE);
 const XS = lanes(4, 195);
+// the speed tumble (Codex QA 2026-12-08, re-test of 8d86821): a tight ball (0.68× — falling away from the lens) turned round a
+// pivot 14 px left of the rope, thighs tucked over the top (220° = -140°, so the unfold to the resting pose swings over the
+// head, never out to the left) — the drawn silhouette keeps ≥ 20 px from the next climber on every 60 fps frame of 4.0–5.4 s
+const TUCK_S = 0.68, TUCK_DX = -14, TUCK_ARM = 80, TUCK_LEG = 220;
 const HI: [number, number] = [-178, 0], LO: [number, number] = [-120, -128]; // top hand straight up / lower hand, elbow out
 const mixL = (a: [number, number], b: [number, number], t: number): [number, number] => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
+// the same, turning each angle the short way round (−178° → 160° swings 22° over the top, never 338° out through the side)
+const near = (a: number, b: number) => b + 360 * Math.round((a - b) / 360);
+const mixA = (a: [number, number], b: [number, number], t: number): [number, number] => [lerp(a[0], near(a[0], b[0]), t), lerp(a[1], near(a[1], b[1]), t)];
 const xOf = (r: RaceSpec, i: number) => XS[Math.min(i, 3)];
 
 // height 0 → 1 (top) of climber i at time t (s), before any fall — the race is on at frame 0 (mid-action hook)
@@ -41,6 +48,9 @@ const gripPhase = (r: RaceSpec, x: RaceRacer, i: number, f: number) => {
 };
 const state = (r: RaceSpec, i: number, f: number) => {
   const x = r.racers[i], X = xOf(r, i), t = f / TICK;
+  // flung limbs (a slip, a fall) swing toward the middle of the wall: a left-lane climber's arms never reach out past the
+  // frame's left edge, where the camera could only follow with a sudden zoom (camera continuity, Codex QA 2026-12-08)
+  const cl = X < 540 ? -1 : 1;
   const out = x.out !== undefined ? fr(x.out) : Infinity, after = f - out;
   const h = climb(r, x, Math.min(f, out));
   const hip = lerp(BOTTOM_HIP, TOP_HIP, h);
@@ -51,18 +61,39 @@ const state = (r: RaceSpec, i: number, f: number) => {
     let pose: Pose = { x: X + 4, y: hip, scale: SCALE, torso: 2, head: -8, armF: mixL(HI, LO, u), armB: mixL(LO, HI, u), legF: [lerp(60, 48, u), lerp(120, 96, u)], legB: [lerp(48, 60, u), lerp(96, 120, u)] };
     // the slip: the hands lose the rope for an instant (arms flung up, legs kicking) before they catch it again
     const sk = x.slip !== undefined && t >= x.slip && t < x.slip + 0.9 ? Math.sin(clamp((t - x.slip) / 0.9) * Math.PI) : 0;
-    if (sk > 0) pose = { ...pose, torso: 2 - 10 * sk, head: -8 - 16 * sk, armF: mixL(pose.armF!, [-160, -30], sk), armB: mixL(pose.armB!, [-150, 30], sk), legF: mixL(pose.legF!, [20, 10], sk), legB: mixL(pose.legB!, [-30, 20], sk) };
+    if (sk > 0) pose = { ...pose, torso: 2 - 10 * sk * cl, head: -8 - 16 * sk * cl, armF: mixA(pose.armF!, [-160 * cl, -30 * cl], sk), armB: mixA(pose.armB!, [-150 * cl, 30 * cl], sk), legF: mixA(pose.legF!, [20 * cl, 10 * cl], sk), legB: mixA(pose.legB!, [-30 * cl, 20 * cl], sk) };
     // the win: one hand on the beam, the other punches the air for the 0.4 s celebration
     if (won) { const v = smooth((t - r.finish) / 0.2); pose = { ...pose, armF: HI, armB: mixL(pose.armB!, [-140, -40], v), head: lerp(-8, -22, v) }; }
     return { pose, h, after, lying: 0, speed: Math.abs(climb(r, x, f) - climb(r, x, f - 3)) * 30, spin: 0 };
   }
   // the fall: drop to the floor (14 ticks), then lie there in the smoke
   const ft = clamp(after / 14), y = hip + (GROUND - 40 - hip) * ft * ft, k = smooth((after - 14) / 12);
-  const pose: Pose = after < 14
-    ? { x: X + 6 + ft * 18, y, scale: SCALE, torso: 18 * ft, head: 20 * ft, armF: [150, 20], armB: [-140, -20], legF: [20, 40], legB: [-30, 30] }
-    : { x: X + 24, y: lerp(GROUND - 40, GROUND - 28 * SCALE, k), scale: SCALE, torso: lerp(18, 80, k), head: lerp(20, 10, k), armF: [lerp(150, 40, k), 20], armB: [lerp(-140, 70, k), 20], legF: [lerp(20, 96, k), 10], legB: [lerp(-30, 86, k), 6] };
-  // the hyper-speed surger tumbles head over heels on the way down (one full turn)
-  const spin = chaosKind(r, x) === "speed" ? 360 * easeOut(clamp(after / 14)) : 0;
+  // the hyper-speed surger tucks into a tight ball (drawn a touch smaller, falling away from the lens) and turns head over
+  // heels round the body's centre, so the spin stays inside its own lane (Codex QA 2026-12-08: never past x 100 on the left,
+  // never across the next climber); the landing then unfolds FROM that tuck at the same x (no jump at the 14-tick switch)
+  const tuck = chaosKind(r, x) === "speed";
+  const TA = { armF: [TUCK_ARM, 150] as [number, number], armB: [TUCK_ARM - 20, 150] as [number, number], legF: [TUCK_LEG, 150] as [number, number], legB: [TUCK_LEG + 10, 140] as [number, number] };
+  // the tuck unfolds straight into the resting pose (never through the flung landing arm, which swept past x 100 at ~5.05 s)
+  const REST = { armF: [40, 20] as [number, number], armB: [70, 20] as [number, number], legF: [96, 10] as [number, number], legB: [86, 6] as [number, number] };
+  // a fall faces the middle of the wall (facing −1 mirrors the whole pose for the two right lanes), so flung arms and the body
+  // lying on the floor never reach out past a world edge, where the camera could only follow with a sudden zoom (camera
+  // continuity, Codex QA 2026-12-08); both arms fling up toward the middle
+  const c = X < 540 ? 1 : -1;
+  const land = { armF: [lerp(150, 40, k), 20] as [number, number], armB: [lerp(140, 70, k), 20] as [number, number], legF: [lerp(20, 96, k), lerp(40, 10, k)] as [number, number], legB: [lerp(10, 86, k), lerp(30, 6, k)] as [number, number] };
+  // the first 6 ticks of a fall blend from the last grip on the rope into the fling (no one-frame snap of the limbs); the
+  // grip's angles are mirrored into the fall's facing. The tuck snaps into its small ball.
+  const grip = after < 6 && !tuck ? state(r, i, out - 0.001).pose : null, g = smooth(after / 6);
+  const m = (v: [number, number] | undefined): [number, number] => [(v?.[0] ?? 0) * c, (v?.[1] ?? 0) * c];
+  const ease = (p: Pose): Pose => (grip ? { ...p, torso: lerp((grip.torso ?? 0) * c, p.torso ?? 0, g), head: lerp((grip.head ?? 0) * c, p.head ?? 0, g), armF: mixA(m(grip.armF), p.armF!, g),
+    armB: mixA(m(grip.armB), p.armB!, g), legF: mixA(m(grip.legF), p.legF!, g), legB: mixA(m(grip.legB), p.legB!, g), x: lerp(grip.x, p.x, g) } : p);
+  const pose: Pose = ease(after < 14
+    ? tuck
+      ? { x: X + TUCK_DX * c, y, scale: SCALE * TUCK_S, torso: 40, head: 30, facing: c, ...TA }
+      : { x: X + (6 + ft * 18) * c, y, scale: SCALE, torso: 18 * ft, head: 20 * ft, facing: c, armF: [150, 20], armB: [140, 20], legF: [20, 40], legB: [10, 30] }
+    : tuck
+      ? { x: X + TUCK_DX * c, y: lerp(GROUND - 40, GROUND - 28 * SCALE, k), scale: lerp(SCALE * TUCK_S, SCALE, k), torso: lerp(40, 80, k), head: lerp(30, 10, k), facing: c, armF: mixL(TA.armF, REST.armF, k), armB: mixL(TA.armB, REST.armB, k), legF: mixL(TA.legF, REST.legF, k), legB: mixL(TA.legB, REST.legB, k) }
+      : { x: X + 24 * c, y: lerp(GROUND - 40, GROUND - 28 * SCALE, k), scale: SCALE, torso: lerp(18, 80, k), head: lerp(20, 10, k), facing: c, ...land });
+  const spin = tuck ? 360 * easeOut(clamp(after / 14)) : 0;
   return { pose, h, after, lying: k, speed: 0, spin };
 };
 // the highest point of climber i (crown, head or top hand) and the lowest (feet) — the pill rides 75 px above the highest
@@ -95,13 +126,19 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const w = winnerIndex(r), fin = fr(r.finish), fo = focusAt(r, f);
   const ex = r.racers.map((_, i) => extent(r, i, f)), Wj = ex[w].j;
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
-  const pills = r.racers.map((_, i) => pillIn(r, i, f)), lift = pillLifts((tt) => r.racers.map((_, i) => pillIn(r, i, tt)), f, cam);
   const won = f >= fin ? smooth((f - fin) / 6) : 0;
+  // each climber's whole actor HUD (pill, leader, bubble) shows only while its drawn silhouette fits the column (see hudAt)
+  const hud = hudAt(r, f, cam), { pills, lift } = hud, line = hudLineAt(r, f);
+  // the fail callout's band (Zone C) is masked off a fallen climber while a callout is up: a body the camera swings down
+  // through y 1300-1520 as it opens out never shows behind the caption (Codex QA 2026-12-08, re-test of 42d814b, 5.57 s)
+  const capK = calloutK(r, f), capY = (Y: number) => cam.y + (Y - STAGE_MID - cam.sy) / cam.z;
   return (
     <svg viewBox={`0 0 ${WORLD.w} ${WORLD.h}`} width={WORLD.w} height={WORLD.h} style={{ position: "absolute", left: 0, top: 0 }}>
       <defs>
         <linearGradient id="rcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1c2030" /><stop offset="0.5" stopColor="#242836" /><stop offset="1" stopColor="#1d212a" /></linearGradient>
         <pattern id="rcCheck" x={0} y={BEAM_Y - 4} width={16} height={16} patternUnits="userSpaceOnUse"><rect width={8} height={8} fill="#f2f2f2" /><rect x={8} y={8} width={8} height={8} fill="#f2f2f2" /></pattern>
+        {capK > 0 && <linearGradient id="rcCapG" gradientUnits="userSpaceOnUse" x1={0} y1={capY(ZONE.C.top - 40)} x2={0} y2={capY(ZONE.C.top)}><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity={1 - capK} /></linearGradient>}
+        {capK > 0 && <mask id="rcCap" maskUnits="userSpaceOnUse" x={0} y={0} width={WORLD.w} height={WORLD.h}><rect x={0} y={0} width={WORLD.w} height={WORLD.h} fill="url(#rcCapG)" /></mask>}
         <linearGradient id="rcFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#32353d" /><stop offset="0.3" stopColor="#212328" /><stop offset="1" stopColor="#17181c" /></linearGradient>
       </defs>
       <rect x={0} y={0} width={WORLD.w} height={GROUND} fill="url(#rcSky)" />
@@ -145,21 +182,28 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       {r.racers.map((x, i) => {
         const e = ex[i], s = e.s, out = s.after >= 0, j = e.j;
         const burn = x.role === "burnout" && !out ? clamp((f - (fr(x.out ?? r.finish) - 150)) / 120) : 0;
-        const fade = aboveHud(cam, e.top);
+        // the ??? is revealed only once its silhouette fits the column, together with its pill and leader (Codex QA 2026-12-08:
+        // it entered clipped at the right edge at 5.52 s)
+        const fade = aboveHud(cam, e.top) * (x.mystery ? line.vis[i] : 1);
         if (fade <= 0.01) return null;
         return (
-          <g key={i} opacity={fade}>
+          <g key={i} opacity={fade} mask={out && capK > 0 ? "url(#rcCap)" : undefined}>
             {x.winner && t > (r.overtake ?? 99) - 1.2 && !out && <Streaks x={j.hip[0]} y={j.hip[1] + 70} color={mute(x.color)} k={clamp(s.speed * 2)} dir={1} seed={i + 4} />}
             <Embers x={j.sh[0]} y={j.sh[1] + 50} k={burn} seed={i + 1} />
             <Racer pose={s.pose} color={x.color} focus={accentOf(i)} glow={out ? (fo.i === i ? 0.6 : 0) : x.winner && f >= fin ? 1.6 : 0.9} dim={out ? lerp(1, 0.55, s.lying) : 1} groundY={out ? GROUND : undefined}
               mystery={x.mystery} strain={strainOf(r, i, f)} prop={propFor(r, x)} rage={rageOf(r, i, f)} lost={out ? s.after : -1}
-              chaos={{ ...chaosOf(r, i, f), trail: [0, -1], dizzy: dizzyOf(r, i, f, 14), spin: s.spin }} />
+              chaos={{ ...chaosOf(r, i, f), trail: [0, -1], dizzy: dizzyOf(r, i, f, 14), spin: s.spin, pivot: s.spin ? pivotOf(s.pose) : undefined }} />
             {out && chaosKind(r, x) === "rage" && (() => { const h = joints(state(r, i, fr(x.out!) - 1).pose).aF.h; return <Shatter x={h[0]} y={h[1]} at={fr(x.out!)} kind="wood" scale={1.3} />; })()}
             {out && (() => { const h = joints(state(r, i, fr(x.out!) - 1).pose).aF.h; return <Impact x={h[0]} y={h[1]} at={fr(x.out!)} size={0.9} />; })()}
             {out && <Impact x={xOf(r, i)} y={GROUND - 20} at={fr(x.out!) + 14} size={chaosKind(r, x) === "speed" ? 1.5 : 1} />}
-            {out && <Smoke x={xOf(r, i) + 24} y={GROUND - 10} at={fr(x.out!) + 14} seed={i + 7} scale={1.3} />}
+            {out && <Smoke x={xOf(r, i) + (xOf(r, i) < 540 ? 24 : -24)} y={GROUND - 10} at={fr(x.out!) + 14} seed={i + 7} scale={1.3} />}
             {x.slip !== undefined && <Impact x={j.aF.h[0]} y={j.aF.h[1]} at={fr(x.slip)} size={0.8} />}
-            {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={j.head[0]} y={pills[i].headTop - PILL.above - PILL_H - lift[i] - 4} text={bb.text} at={fr(bb.at)} side={xOf(r, i) > 520 ? -1 : 1} />)}
+            {(x.bubbles ?? []).map((bb, k) => {
+              // one spot and one continuous hold for the whole bubble, planned over every 60 fps frame of it (see bubblePlan):
+              // never hidden or moved on a single frame
+              const sp = bubblePlan(r, i, k);
+              return sp ? <Bubble key={k} x={j.head[0]} y={hud.top[i] - 4 + sp.dy} text={bb.text} at={fr(bb.at)} hold={sp.hold} side={sp.side} beside={sp.beside ? besideOf(hud, i, sp.side) : undefined} /> : null;
+            })}
           </g>
         );
       })}
@@ -168,15 +212,156 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       {/* the name pills ride 75 px above the highest point, on top of everything in the scene */}
       {r.racers.map((x, i) => (
         <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} name={x.name} value={`${pctAt(r, i, f)}%`}
-          color={x.color} focus={accentOf(i)} out={ex[i].s.after >= 0} gone={pillGone(x.out, r.finish, t)} popAge={ex[i].s.after >= 0 ? undefined : popAgeOf((tt) => Math.floor(pctAt(r, i, tt) / 25), f)} />
+          color={x.color} focus={accentOf(i)} out={ex[i].s.after >= 0} gone={pillGone(x.out, r.finish, t)} vis={line.pill[i]} tip={pills[i].tip} popAge={ex[i].s.after >= 0 ? undefined : popAgeOf((tt) => Math.floor(pctAt(r, i, tt) / 25), f)} />
       ))}
     </svg>
   );
 };
 
+// the tumble pivot: midway between the hip and the shoulders
+const pivotOf = (p: Pose): [number, number] => { const j = joints(p); return [(j.hip[0] + j.sh[0]) / 2, (j.hip[1] + j.sh[1]) / 2]; };
+// the drawn silhouette's scene x extent (limb strokes, the head, rotated by the tumble: see ropeShape)
+const silX = (r: RaceSpec, i: number, f: number): [number, number] => {
+  const sh = ropeShape(r, i, f);
+  let l = sh.head.c[0] - sh.head.r, rr = sh.head.c[0] + sh.head.r;
+  for (const [a, b, w] of sh.segs) { l = Math.min(l, a[0] - w, b[0] - w); rr = Math.max(rr, a[0] + w, b[0] + w); }
+  return [l, rr];
+};
+// the actor HUD at tick f: each climber's pill (slid down inside Zone B, then stacked and column-clamped), how fully its silhouette
+// fits the column (`fit`: its pill, leader and bubble show only while it does), the pill's drawn top and the boxes of every
+// pill that is drawn (grown for its pop) — what a bubble must keep 14 px from. Pure, so tests read exactly what renders.
+// every pill at tick tt, its head anchor dropped so it stays inside Zone B (pillDropY, before stacking); `tip` = the real top
+const pillsAt = (r: RaceSpec, tt: number, cam: CamState) => r.racers.map((_, i) => {
+  const p = pillIn(r, i, tt);
+  return { ...p, tip: p.headTop, headTop: p.headTop + pillDropY(cam, p.headTop) };
+});
+export const hudAt = (r: RaceSpec, f: number, cam: CamState) => {
+  const pills = pillsAt(r, f, cam), lift = pillLifts((tt) => pillsAt(r, tt, cam), f, cam);
+  const fit = r.racers.map((_, i) => { const [l, rr] = silX(r, i, f); return colFit(cam, l, rr); });
+  const k = r.racers.map((x, i) => fit[i] * (1 - pillGone(x.out, r.finish, f / TICK)));
+  const top = r.racers.map((_, i) => pills[i].headTop - PILL.above - PILL_H - lift[i]);
+  const boxes = r.racers.map((_, i) => (k[i] > 0.01 ? pillBox(cam, pills[i].x, pills[i].headTop, lift[i], pills[i].w) : null));
+  return { pills, lift, fit, k, top, boxes, shown: boxes.filter((b): b is NonNullable<typeof b> => !!b) };
+};
+// the ONE spot and the ONE continuous hold of bubble k of climber i (Codex QA 2026-12-08, re-test of 42d814b: TOO SLOW vanished
+// on single frames): every 60 fps frame of its life (pop, 48-tick hold, 8-tick fade) is checked with the real (shake-free)
+// camera; the first of BUBBLE_SPOTS clear of every drawn pill (>= 14 px) on all of them, with the speaker inside the column,
+// wins. If none is, the spot clear for the longest unbroken run from the start, with the hold cut so the fade ends inside it
+// (>= 22 ticks of hold, else the bubble is left out). The bubble is then drawn on every frame of that hold, no per-frame check.
+export const BUBBLE_HOLD = 48, BUBBLE_MIN_HOLD = 22;
+// the HUD planned over the whole race (Codex QA 2026-12-08, re-test of b31abe3), on every 60 fps frame (half tick) with the real
+// (shake-free) camera, memoized per race:
+// - `vis`: the ??? body, pill and leader. Once fully out (fit 0) it stays hidden until its WHOLE drawn silhouette is inside
+//   x 100–880 (no tolerance), then all three fade in together over 6 ticks from that first safe frame (it leaked 7–18 px past
+//   x 880 at 5.75–5.77 s). Every other racer: `fit` as is.
+// - `pill`: each pill's opacity (Zone B fade × out-fade × vis). A pill that fades never comes back until it has held steady
+//   for 0.2 s and then fades back in over 0.2 s (every dip in the last 24 frames in which the racer was visible caps it), so a supporting counter gives one uninterrupted fade out instead of a
+//   faint 3-frame return (QUICK FIX at 9.15–9.22 s).
+export const HUD_HOLD = 24, REVEAL_FADE = 12;
+const lines = new WeakMap<RaceSpec, { pill: number[][]; vis: number[][] }>();
+export const hudLine = (r: RaceSpec) => {
+  const got = lines.get(r);
+  if (got) return got;
+  const N = Math.ceil(r.seconds * TICK * 2) + 2, raw: number[][] = [], fit: number[][] = [], safe: boolean[][] = [];
+  for (let n = 0; n <= N; n++) {
+    const f = n / 2, c = cameraAt(r, f, (q, ff) => bodyOf(r, q, ff), (ff) => rope.wide(r, ff), WORLD), cam: CamState = { ...c, sx: 0, sy: 0 };
+    const h = hudAt(r, f, cam);
+    raw.push(r.racers.map((x, i) => { const p = h.pills[i]; return zoneFade(cam, { x: p.x - p.w / 2 + pillShift(cam, p.x, p.w), y: h.top[i], w: p.w, h: PILL_H }) * (1 - pillGone(x.out, r.finish, f / TICK)); }));
+    fit.push(h.fit);
+    safe.push(r.racers.map((_, i) => { const [l, rr] = silX(r, i, f); return (l - cam.x) * cam.z + 540 >= 100 && (rr - cam.x) * cam.z + 540 <= 880; }));
+  }
+  const vis = fit.map((row) => [...row]);
+  r.racers.forEach((x, i) => {
+    if (!x.mystery) return;
+    let shown = fit[0][i] >= 0.99, from = -REVEAL_FADE;
+    for (let n = 0; n <= N; n++) {
+      if (shown && fit[n][i] <= 0) shown = false;
+      else if (!shown && safe[n][i]) { shown = true; from = n; }
+      vis[n][i] = shown ? Math.min(fit[n][i], clamp((n - from) / REVEAL_FADE)) : 0;
+    }
+  });
+  // every dip in the window caps the pill: hold 0.2 s, then fade back in over 0.2 s. The ??? counts only the frames in which
+  // its body could be seen, so its pill fades in WITH the body at the reveal; everyone else counts being off the column too.
+  const back = (n: number, q: number) => clamp((n - q - HUD_HOLD / 2) / (HUD_HOLD / 2));
+  const pill = raw.map((row, n) => row.map((_, i) => {
+    const mys = !!r.racers[i].mystery;
+    let m = 1;
+    for (let q = Math.max(0, n - HUD_HOLD); q <= n; q++) {
+      if (mys && vis[q][i] <= 0 && q !== n) continue;
+      m = Math.min(m, Math.max(mys ? raw[q][i] : raw[q][i] * vis[q][i], back(n, q)));
+    }
+    return mys ? m * vis[n][i] : m;
+  }));
+  const out = { pill, vis };
+  lines.set(r, out);
+  return out;
+};
+export const hudLineAt = (r: RaceSpec, f: number) => {
+  const L = hudLine(r), n = Math.max(0, Math.min(L.pill.length - 1, Math.round(f * 2)));
+  return { pill: L.pill[n], vis: L.vis[n] };
+};
+const plans = new WeakMap<RaceSpec, Map<string, (BubbleSpot & { hold: number }) | null>>();
+// the scene x of climber i's drawn pill edge on a beside bubble's side (the pill as drawn, grown for its pop)
+export const besideOf = (h: ReturnType<typeof hudAt>, i: number, side: 1 | -1) => {
+  const b = h.boxes[i];
+  return b ? (side > 0 ? b.x + b.w : b.x) : h.pills[i].x;
+};
+export const bubblePlan = (r: RaceSpec, i: number, k: number) => {
+  let m = plans.get(r);
+  if (!m) plans.set(r, (m = new Map()));
+  const key = `${i}:${k}`;
+  if (m.has(key)) return m.get(key)!;
+  const bb = r.racers[i].bubbles![k], t0 = fr(bb.at), cands = BUBBLE_SPOTS(xOf(r, i) > 520 ? -1 : 1), run = cands.map(() => -1);
+  const end = t0 + BUBBLE_HOLD + 8;
+  for (let tt = t0; tt <= end + 1e-9; tt += 0.5) {
+    const c = cameraAt(r, tt, (q, ff) => bodyOf(r, q, ff), (ff) => rope.wide(r, ff), WORLD), cam: CamState = { ...c, sx: 0, sy: 0 };
+    const h = hudAt(r, tt, cam), hx = extent(r, i, tt).j.head[0];
+    cands.forEach((s, q) => {
+      if (run[q] < 0 && !(h.fit[i] >= 0.99 && bubbleFree(cam, hx, h.top[i] - 4 + s.dy, bb.text, s.side, h.shown, 14, s.beside ? besideOf(h, i, s.side) : undefined))) run[q] = tt - t0;
+    });
+    if (run[0] >= 0 && run.every((v) => v >= 0)) break;
+  }
+  const all = run.findIndex((v) => v < 0), best = run.indexOf(Math.max(...run));
+  const hold = all >= 0 ? BUBBLE_HOLD : Math.floor(run[best] - 8 - 0.5);
+  const got = all >= 0 ? { ...cands[all], hold } : hold >= BUBBLE_MIN_HOLD ? { ...cands[best], hold } : null;
+  m.set(key, got);
+  return got;
+};
+// the callout band mask, 0 -> 1: on over the 4 ticks before a fail / slip callout pops, full while it is up (its 34-tick hold +
+// 6-tick fade), off over the 6 ticks after it has cleared — a body under the caption never crossfades with it
+export const CALLOUT_HOLD = 34;
+export const calloutK = (r: RaceSpec, f: number) => Math.max(0, ...r.racers.map((x) => {
+  const at0 = x.out ?? x.slip;
+  if (at0 === undefined || !x.callout) return 0;
+  const d = f - (fr(at0) + 2), end = CALLOUT_HOLD + 6;
+  return d < -4 || d > end + 6 ? 0 : d < 0 ? 1 + d / 4 : d > end ? 1 - (d - end) / 6 : 1;
+}));
+// climber i's camera focus and its real reach: the body is drawn rotated round its centre by `spin` during a tumble, so the
+// joints are rotated the same way (l / r include the limb + rim width)
+const bodyOf = (r: RaceSpec, i: number, f: number) => {
+  const s = state(r, i, f), j = joints(s.pose), xs = jointXs(j), ys = jointYs(j), [px, py] = pivotOf(s.pose);
+  const a = (s.spin * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a);
+  const rx = xs.map((x, k) => px + (x - px) * c - (ys[k] - py) * sn);
+  return { x: xOf(r, i), y: (j.hip[1] + j.sh[1]) / 2 - 40, l: Math.min(...rx) - 36, r: Math.max(...rx) + 36 };
+};
+// the drawn silhouette of climber i at tick f in scene space (Codex QA 2026-12-08: silhouettes, not lane centres): the limb /
+// torso segments and the head, rotated by the tumble exactly as `Racer` draws them, with the stroke half-width incl. the
+// focus rim (limbs (15 + 9) / 2 · s, torso (19 + 9) / 2 · s, head 22 · s + 4.5 · s)
+export const ropeShape = (r: RaceSpec, i: number, f: number) => {
+  const s = state(r, i, f), j = joints(s.pose), [px, py] = pivotOf(s.pose);
+  const a = (s.spin * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a);
+  const R = (q: number[]): [number, number] => [px + (q[0] - px) * c - (q[1] - py) * sn, py + (q[0] - px) * sn + (q[1] - py) * c];
+  const limb = 12 * j.s, torso = 14 * j.s;
+  const segs: [[number, number], [number, number], number][] = [
+    [R(j.sh), R(j.aB.e), limb], [R(j.aB.e), R(j.aB.h), limb], [R(j.hip), R(j.lB.k), limb], [R(j.lB.k), R(j.lB.ft), limb],
+    [R(j.hip), R(j.sh), torso], [R(j.hip), R(j.lF.k), limb], [R(j.lF.k), R(j.lF.ft), limb], [R(j.sh), R(j.aF.e), limb], [R(j.aF.e), R(j.aF.h), limb],
+  ];
+  return { segs, head: { c: R(j.head), r: 26.5 * j.s } };
+};
+
 export const rope: LayoutKit = {
   Scene,
-  pos: (r, i, f) => { const j = joints(state(r, i, f).pose); return { x: xOf(r, i), y: (j.hip[1] + j.sh[1]) / 2 - 40 }; },
+  pos: bodyOf,
   wide: (r, f) => glide((t) => ({ x: 540, y: followY(r, t) }), f),
   world: () => WORLD,
   live: liveAt, // "EGO LEADS" → "??? LEADS" → "??? WINS"

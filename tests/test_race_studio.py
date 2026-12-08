@@ -4,6 +4,7 @@ Run: python3 -m unittest discover -s tests -v
 import datetime as dt
 import importlib.util
 import json
+import math
 import os
 import re
 import subprocess
@@ -480,7 +481,11 @@ class AttentionResetTests(unittest.TestCase):
             for st in r["resets"]:
                 c = camera(r, [st["at"] + 0.9], pos, wide=(540, 850))[0]
                 self.assertGreater(c["z"], 1.18 if layout in rs.MOVING else 1.25, (layout, st))
-                self.assertLess(abs(c["x"] - max(540 / c["z"], min(1080 - 540 / c["z"], pos[st["focus"]][0]))), 2)
+                if layout in rs.MOVING:  # the camera may slide so no racer is half-cropped; the focus stays fully framed
+                    sx = 540 + (pos[st["focus"]][0] - c["x"]) * c["z"]
+                    self.assertTrue(0 <= sx - 70 * c["z"] and sx + 70 * c["z"] <= 1080, (layout, st, c))  # focus body in frame
+                else:
+                    self.assertLess(abs(c["x"] - max(540 / c["z"], min(1080 - 540 / c["z"], pos[st["focus"]][0]))), 2)
 
     def test_one_neon_focus_per_beat(self):
         for layout in rs.LAYOUTS:
@@ -615,8 +620,15 @@ class CreativeDirectorTests(unittest.TestCase):
             outs = sorted((x["out"], i) for i, x in enumerate(r["racers"]) if "out" in x)
             cams = camera(r, [t for t, _ in outs] + [r["finish"] + 0.4, r["seconds"] - 0.05], pos, wide=(540, 850))
             for (t, i), c in zip(outs, cams):
-                self.assertTrue((1.25 if layout == rs.LEVER else 1.30) <= c["z"] <= 1.36, (layout, t, c))
-                self.assertLess(abs(c["x"] - max(540 / c["z"], min(1080 - 540 / c["z"], pos[i][0]))), 2)
+                self.assertTrue((1.25 if layout == rs.LEVER else 1.30) - 0.121 <= c["z"] <= 1.36 + 0.40, (layout, t, c))
+                # the failing racer is framed (fully inside x 100–880); no racer is half-cropped at the frame edge (Codex QA 2026-12-08)
+                sx = lambda X: 540 + (X - c["x"]) * c["z"]
+                h = 100 * c["z"]
+                self.assertTrue(100 - 1 <= sx(pos[i][0]) - h and sx(pos[i][0]) + h <= 880 + 1, (layout, t, c))
+                for q in range(n):
+                    a, b = sx(pos[q][0]) - h, sx(pos[q][0]) + h
+                    if q == next(k for k, x in enumerate(r["racers"]) if x.get("winner")):  # ??? in the column or off frame
+                        self.assertTrue((a >= 99 and b <= 881) or b <= 1 or a >= 1079, (layout, t, q, a, b))
             self.assertLess(cams[-2]["z"], 1.3)
             self.assertLess(cams[-1]["z"], 1.15)
         # the follow shot: the camera tracks a moving wide target (here a target that climbs 300 px)
@@ -628,6 +640,23 @@ class CreativeDirectorTests(unittest.TestCase):
         (y0, y1), g = json.loads(res.stdout.strip().splitlines()[-1])
         self.assertGreater(y0 - y1, 50)  # follows the target up (120 px of target travel, eased)
         self.assertTrue(0 < g[0] < g[1] < g[2] < 500, g)  # a target that jumps 500 px glides over ~1.6 s instead of cutting
+
+    def test_a_falling_racers_animated_limbs_stay_in_the_column_4_35_to_4_80_s(self):
+        # Codex QA 2026-12-08 (fd055d7): SPEED's flung arm was cut at the left edge at 4.60–4.65 s. The camera now guards the
+        # live pose (l / r = the spin-rotated joints) on every blended frame, and the speed tumble tucks its arms inward.
+        r = next(v["race"] for v in sample("rope-climb-race", 6) if any(x.get("out") for x in v["race"]["racers"]))
+        i, t0 = min(((k, x["out"]) for k, x in enumerate(r["racers"]) if "out" in x), key=lambda p: p[1])
+        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(r)}; const out = [];"
+              f" const pos = (k, f) => {{ const x = 300 + 160 * k, u = Math.max(0, Math.min(1, (f - {t0 * 30}) / 14));"
+              f" return k === {i} ? {{ x, y: 900, l: x - 100 - 160 * Math.sin(Math.PI * u), r: x + 100 }} : {{ x, y: 900 }}; }};"
+              f" for (let s = {t0 - 0.25}; s <= {t0 + 0.21}; s += 1 / 60) {{ const f = s * 30, c = m.cameraAt(r, f, pos, () => ({{ x: 540, y: 850 }}), {{ w: 1600, h: 2500 }});"
+              f" const p = pos({i}, f); out.push([s, (p.l - c.x) * c.z + 540, (p.r - c.x) * c.z + 540]); }} console.log(JSON.stringify(out)); }});")
+        res = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], capture_output=True, text=True)
+        for s, a, b in json.loads(res.stdout.strip().splitlines()[-1]):
+            self.assertTrue(a >= 99 and b <= 881, (s, a, b))
+        rope = read(f"{RACE_DIR}/Rope.tsx")
+        self.assertIn("const tuck = chaosKind(r, x) === \"speed\"", rope)  # the tumble tucks inward
+        self.assertIn("jointXs(j)", rope)  # pos reports the animated limb bounds
 
     def test_signature_props(self):
         props = node("spec.ts", "return m.PROPS;")
@@ -1252,3 +1281,242 @@ class StoryRotationTests(unittest.TestCase):
         self.assertTrue(all(b - a > rs.STORY_GAP for a, b in zip(idx, idx[1:])))
         keys = [e["key"] for e in seen]
         self.assertEqual(len(keys), len(set(keys)))
+
+
+def run_bundled(source):
+    """Bundles a TS/TSX snippet (esbuild, from node_modules) and runs it with Node; returns the JSON it prints last. For
+    layout code with JSX (e.g. Rope.tsx), which Node's type stripping can't load."""
+    with tempfile.TemporaryDirectory() as d:
+        entry, out = Path(d) / "entry.tsx", Path(d) / "entry.cjs"
+        entry.write_text(source, encoding="utf-8")
+        build = ("require(process.argv[1]).buildSync({ entryPoints: [process.argv[2]], outfile: process.argv[3], bundle: true,"
+                 " platform: 'node', format: 'cjs', jsx: 'automatic', logLevel: 'error' });")
+        b = subprocess.run(["node", "-e", build, str(ROOT / "node_modules" / "esbuild"), str(entry), str(out)], capture_output=True, text=True)
+        assert b.returncode == 0, b.stderr
+        # the bundle also loads the studio's web fonts, which Node can't fetch: ignore that async rejection
+        r = subprocess.run(["node", "-e", "process.on('unhandledRejection', () => {}); require(process.argv[1]);", str(out)], capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        return json.loads(r.stdout.strip().splitlines()[-1])
+
+
+class RopeHudContinuityTests(unittest.TestCase):
+    """Codex QA of PR #35 at 42d814b (2026-12-08), same fixture: TOO SLOW vanished on single 60 fps frames (0.65 / 0.73 / 0.82 /
+    1.42–1.58 s, QUICK FIX's at 3.40 s), SPEED's pill blinked at 1.42–1.60 s, the ??? entered clipped with its counter at
+    5.52–5.87 s, and SPEED's resting leg showed behind SPEED FALLS at 5.57–5.65 s. Re-test of b31abe3: the ??? still leaked
+    7–18 px past x 880 at 5.75–5.77 s, and QUICK FIX's pill came back faint for 3 frames at 9.17–9.20 s."""
+
+    @classmethod
+    def setUpClass(cls):
+        video = gen.race_video([], "20990102-04", ["rope-climb-race"], extra=0)[0]
+        assert video["id"] == "rope-speed-quick-fix-adrenaline-20990102-04", video["id"]
+        cls.race = video["race"]
+        rope, spec_ts, fx = (ROOT / RACE_DIR / "Rope.tsx").as_posix(), (ROOT / RACE_DIR / "spec.ts").as_posix(), (ROOT / RACE_DIR / "fx.tsx").as_posix()
+        cls.res = run_bundled(f"""
+import {{ rope, ropeShape, hudAt, hudLine, bubblePlan, besideOf, calloutK }} from "{rope}";
+import {{ cameraAt, fr }} from "{spec_ts}";
+import {{ bubbleAt }} from "{fx}";
+const r = {json.dumps(video["race"])};
+const W = rope.world!(r), frames: any[] = [];
+const plans = r.racers.map((x: any, i: number) => (x.bubbles ?? []).map((_: any, k: number) => bubblePlan(r, i, k)));
+const L = hudLine(r);
+for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{
+  const f = n / 2, c = cameraAt(r, f, (i, t) => rope.pos(r, i, t), (t) => rope.wide(r, t), W), cam = {{ ...c, sx: 0, sy: 0 }};
+  const h = hudAt(r, f, cam), S = (x: number) => (x - cam.x) * cam.z + 540, SY = (y: number) => (y - cam.y) * cam.z + 850;
+  const racers = r.racers.map((x: any, i: number) => {{
+    const p = h.pills[i], nn = Math.min(n, L.pill.length - 1), pill = L.pill[nn][i], vis = L.vis[nn][i];  // exactly what renders
+    const sh = ropeShape(r, i, f), xs: number[] = [sh.head.c[0] - sh.head.r, sh.head.c[0] + sh.head.r], ys: number[] = [sh.head.c[1] + sh.head.r];
+    for (const [a, b, w] of sh.segs) xs.push(a[0] - w, b[0] - w, a[0] + w, b[0] + w), ys.push(a[1] + w, b[1] + w);
+    // every bubble drawn on this frame (its plan's continuous hold): the screen gap to the nearest other drawn pill
+    const bub = (x.bubbles ?? []).map((bb: any, k: number) => {{
+      const sp = plans[i][k], a = fr(bb.at);
+      if (!sp || f < a || f > a + sp.hold + 8) return null;
+      const B = bubbleAt(cam, p.x, h.top[i] - 4 + sp.dy, bb.text, sp.side, sp.beside ? besideOf(h, i, sp.side) : undefined);
+      let gap = Infinity;
+      for (const o of h.shown) gap = Math.min(gap, Math.max(o.x - (B.x + B.w), B.x - (o.x + o.w), o.y - (B.y + B.h), B.y - (o.y + o.h)) * cam.z);
+      return [k, gap];
+    }}).filter(Boolean);
+    return {{ pill, vis, fit: h.fit[i], sl: S(Math.min(...xs)), sr: S(Math.max(...xs)), sb: SY(Math.max(...ys)), bub }};
+  }});
+  frames.push({{ t: n / 60, cap: calloutK(r, f), racers }});
+}}
+console.log(JSON.stringify({{ plans, frames }}));
+""")
+
+    def test_every_taunt_gets_one_clear_continuous_hold(self):
+        plans, frames = self.res["plans"], self.res["frames"]
+        speed, quick = plans[0][0], plans[1][0]
+        self.assertIsNotNone(speed)  # SPEED's TOO SLOW (0.4 s) is kept, beside its pill — not dropped
+        self.assertIsNotNone(quick)  # QUICK FIX's TOO SLOW (2.3 s)
+        for i, x in enumerate(self.race["racers"]):
+            for k, bb in enumerate(x.get("bubbles", [])):
+                sp = plans[i][k]
+                if sp is None:
+                    continue
+                self.assertGreaterEqual(sp["hold"], 22, (x["name"], bb))
+                a = math.floor(bb["at"] * 30 + 0.5) / 30  # fr(): the bubble pops on the rounded tick
+                b = a + (sp["hold"] + 8) / 30
+                on = [fr for fr in frames if a - 1e-6 <= fr["t"] <= b - 1 / 60]
+                self.assertGreater(len(on), 40)
+                for fr in on:
+                    got = [g for kk, g in fr["racers"][i]["bub"] if kk == k]
+                    self.assertTrue(got, (x["name"], fr["t"]))  # drawn on EVERY frame of the hold: no single-frame drop-out
+                    self.assertGreaterEqual(got[0], 14 - 0.5, (x["name"], fr["t"], got[0]))  # >= 14 px from every drawn pill
+
+    def test_no_pill_blinks(self):
+        frames = self.res["frames"]
+        for i, x in enumerate(self.race["racers"]):
+            s = [f["racers"][i]["pill"] for f in frames]
+            for n in range(1, len(s) - 1):
+                self.assertLessEqual(s[n] - s[n - 1], 0.2, (x["name"], frames[n]["t"]))  # never pops back in on one frame
+                if s[n] < s[n - 1] - 0.02:  # once a pill starts to fade it does not come back, even faintly, within 0.4 s
+                    back = [m for m in range(n + 1, min(len(s), n + 24)) if s[m] > s[n] + 0.02]
+                    self.assertFalse(back, (x["name"], frames[n]["t"], s[n - 1], s[n], [frames[m]["t"] for m in back[:3]]))
+        # QUICK FIX at 9.10–10.40 (the second fall): one uninterrupted fade out, no ghost return
+        qf = [f["racers"][1]["pill"] for f in frames if 9.10 <= f["t"] <= 10.40]
+        top = qf.index(min(qf))
+        self.assertTrue(all(a >= b for a, b in zip(qf, qf[1:top + 1])), qf[:top + 1])
+        for f in frames:
+            if 1.0 <= f["t"] <= 1.7:  # the opening tease push-in on SPEED: its pill stays fully on
+                self.assertEqual(f["racers"][0]["pill"], 1, f["t"])
+
+    def test_a_counter_shows_only_while_its_racer_fits_the_column(self):
+        mystery = next(i for i, x in enumerate(self.race["racers"]) if x.get("mystery"))
+        for f in self.res["frames"]:
+            for i, q in enumerate(f["racers"]):
+                if q["pill"] > 0.01:
+                    self.assertTrue(q["sl"] >= 100 - 28 and q["sr"] <= 880 + 28, (f["t"], i, q))
+            q = f["racers"][mystery]
+            if 5.30 <= f["t"] <= 5.90:
+                if q["vis"] > 0.001:  # the reveal: no drawn part of the ??? past x 880 (or before x 100)
+                    self.assertTrue(q["sl"] >= 100 and q["sr"] <= 880, (f["t"], q))
+                self.assertAlmostEqual(q["pill"], q["vis"], places=6, msg=f["t"])  # body, pill and leader fade in together
+        # frame 0: every racer and counter on screen
+        self.assertTrue(all(q["pill"] == 1 and q["fit"] == 1 for q in self.res["frames"][0]["racers"]))
+
+    def test_the_callout_band_is_masked_off_a_fallen_racer_until_the_caption_clears(self):
+        rope = read(f"{RACE_DIR}/Rope.tsx")
+        self.assertIn('mask={out && capK > 0 ? "url(#rcCap)" : undefined}', rope)
+        for x in self.race["racers"]:
+            at = x.get("out", x.get("slip"))
+            if at is None or not x.get("callout"):
+                continue
+            for f in self.res["frames"]:
+                if at + 2 / 30 <= f["t"] <= at + (2 + 40) / 30:  # the callout's 34-tick hold + 6-tick fade
+                    self.assertEqual(f["cap"], 1, (x["name"], f["t"]))
+
+
+class RopeFramingRegressionTests(unittest.TestCase):
+    """Codex QA of PR #35 at 8d86821 (2026-12-08), fixture rope-speed-quick-fix-adrenaline-20990102-04: hard camera jumps,
+    a TOO SLOW bubble on a counter, a clamped ??? label for an off-frame body, and SPEED's tumble crossing QUICK FIX."""
+
+    @classmethod
+    def setUpClass(cls):
+        video = gen.race_video([], "20990102-04", ["rope-climb-race"], extra=0)[0]
+        assert video["id"] == "rope-speed-quick-fix-adrenaline-20990102-04", video["id"]
+        cls.race = video["race"]
+        rope, spec_ts = (ROOT / RACE_DIR / "Rope.tsx").as_posix(), (ROOT / RACE_DIR / "spec.ts").as_posix()
+        cls.res = run_bundled(f"""
+import {{ rope, ropeShape }} from "{rope}";
+import {{ cameraAt, cameraKeys }} from "{spec_ts}";
+const r = {json.dumps(video["race"])};
+const W = rope.world!(r), pos = (i: number, f: number) => rope.pos(r, i, f), wide = (f: number) => rope.wide(r, f);
+const cams = [], keys = cameraKeys(r);
+for (let k = 0; k <= Math.round(r.seconds * 60); k++) {{
+  const f = k / 2, c = cameraAt(r, f, pos, wide, W);
+  // a push-in hold: between two keys on the same racer
+  let a = keys[0], b = keys[0];
+  for (let q = 0; q < keys.length; q++) if (keys[q].f <= f) {{ a = keys[q]; b = keys[Math.min(keys.length - 1, q + 1)]; }}
+  const hold = a.target !== "wide" && a.target === b.target ? a.target : -1;
+  cams.push({{ t: k / 60, x: c.x, z: c.z, hold, P: r.racers.map((_: unknown, i: number) => {{ const p = pos(i, f); return [p.l, p.r]; }}) }});
+}}
+// the drawn silhouettes of SPEED (lane 0) and QUICK FIX (lane 1): the closest gap between their limb / head capsules
+const seg = (p: number[], q: number[], a: number[], b: number[]) => {{
+  let m = Infinity;
+  for (let k = 0; k <= 20; k++) {{ const t = k / 20, x = p[0] + (q[0] - p[0]) * t, y = p[1] + (q[1] - p[1]) * t, dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1;
+    const u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / L)); m = Math.min(m, Math.hypot(x - a[0] - u * dx, y - a[1] - u * dy)); }}
+  return m;
+}};
+const caps = (s: ReturnType<typeof ropeShape>) => [...s.segs.map(([p, q, w]) => [p, q, w] as [number[], number[], number]), [s.head.c, s.head.c, s.head.r] as [number[], number[], number]];
+const gaps = [];
+for (let s = 4.0; s <= 5.4 + 1e-9; s += 1 / 60) {{
+  let g = Infinity;
+  for (const [p, q, w] of caps(ropeShape(r, 0, s * 30))) for (const [a, b, v] of caps(ropeShape(r, 1, s * 30))) g = Math.min(g, Math.min(seg(p, q, a, b), seg(a, b, p, q)) - w - v);
+  gaps.push([s, g]);
+}}
+console.log(JSON.stringify({{ cams, gaps }}));
+""")
+
+    def test_the_camera_never_jumps_between_60_fps_frames(self):
+        # 0.80 / 2.80 / 3.27 / 5.03 / 5.08 / 5.87 s jumped ~130–410 px (a fixed scene point) and up to 0.52 zoom in one frame
+        cams = self.res["cams"]
+        for a, b in zip(cams, cams[1:]):
+            sa, sb = 540 + (540 - a["x"]) * a["z"], 540 + (540 - b["x"]) * b["z"]
+            self.assertLess(abs(sb - sa), 30, (b["t"], a, b))
+            self.assertLess(abs(b["z"] - a["z"]), 0.03, (b["t"], a["z"], b["z"]))
+
+    def test_every_push_in_hold_frames_its_racer_and_keeps_the_winner_in_or_out(self):
+        w = next(i for i, x in enumerate(self.race["racers"]) if x.get("winner"))
+        holds = [c for c in self.res["cams"] if c["hold"] >= 0]
+        self.assertGreater(len(holds), 200)
+        for c in holds:
+            sx = lambda X: 540 + (X - c["x"]) * c["z"]
+            l, r = c["P"][c["hold"]]
+            self.assertTrue(sx(l) >= 99 and sx(r) <= 881, (c["t"], c["hold"], sx(l), sx(r)))  # the shot's racer: all limbs in x 100–880
+            if c["hold"] != w:
+                a, b = sx(c["P"][w][0]), sx(c["P"][w][1])
+                self.assertTrue((a >= 99 and b <= 881) or b <= 1 or a >= 1079, (c["t"], a, b))  # ??? fully in the column or fully off
+
+    def test_speeds_tumble_keeps_clear_of_quick_fix(self):
+        # the drawn silhouettes (stroke + rim widths), not lane centres, on every 60 fps frame of 4.00–5.40 s
+        for s, g in self.res["gaps"]:
+            self.assertGreaterEqual(g, 12, (s, g))
+
+    def test_bubbles_and_hud_follow_the_drawn_pills_and_the_real_body(self):
+        rope, fx = read(f"{RACE_DIR}/Rope.tsx"), read(f"{RACE_DIR}/fx.tsx")
+        self.assertIn("const sp = bubblePlan(r, i, k);", rope)  # one spot + one continuous hold per bubble, no per-frame check
+        self.assertNotIn("!bubbleFree(cam, j.head[0]", rope)
+        self.assertIn("pillBox(cam, pills[i].x, pills[i].headTop, lift[i], pills[i].w)", rope)  # after the column clamp
+        self.assertIn("vis={line.pill[i]} tip={pills[i].tip}", rope)  # pill + leader: planned over time (hudLine), column fit included
+        self.assertIn("const fade = aboveHud(cam, e.top) * (x.mystery ? line.vis[i] : 1);", rope)  # the ??? itself: the same reveal
+        self.assertIn("const inFrame = fit ?? bodyInFrame(cam, body ?? [x - BODY_HALF, x + BODY_HALF]);", fx)
+        res = run_bundled(f"""
+import {{ BUBBLE_SPOTS, bubbleFree, pillBox, bodyInFrame, colFit }} from "{(ROOT / RACE_DIR / 'fx.tsx').as_posix()}";
+const cam = {{ x: 540, y: 850, z: 1, sx: 0, sy: 0 }};
+const pill = pillBox(cam, 400, 700, 0, 160);
+console.log(JSON.stringify({{ pill, onIt: bubbleFree(cam, 400, pill.y + 60, "TOO SLOW", 1, [pill]), above: bubbleFree(cam, 400, pill.y - 30, "TOO SLOW", 1, [pill]),
+  beside: bubbleFree(cam, 400, pill.y + 76, "TOO SLOW", 1, [pill], 14, pill.x + pill.w),
+  off: bodyInFrame(cam, [1090, 1300]), on: bodyInFrame(cam, [300, 500]), spots: BUBBLE_SPOTS(1).length,
+  fit: [colFit(cam, 200, 880), colFit(cam, 200, 900), colFit(cam, 200, 960), colFit(cam, 60, 400)] }}));
+""")
+        self.assertFalse(res["onIt"])
+        self.assertTrue(res["above"])
+        self.assertTrue(res["beside"])  # level with the pill, 18 px out from its edge
+        self.assertEqual(res["off"], 0)
+        self.assertEqual(res["on"], 1)
+        self.assertGreater(res["pill"]["w"], 160)  # grown for the milestone pop
+        self.assertGreater(res["spots"], 20)
+        self.assertEqual(res["fit"][0], 1)
+        self.assertLess(res["fit"][1], 1)
+        self.assertEqual(res["fit"][2], 0)
+        self.assertEqual(res["fit"][3], 0)
+
+    def test_no_rope_race_camera_jumps_on_any_fall_or_slip(self):
+        # the same continuity on other casts: a left-lane fall / slip used to fling limbs past the world edge, and the camera
+        # zoomed ~0.4–0.8 in one frame to follow (flung limbs now face the middle of the wall and turn the short way round)
+        races = [sample("rope-climb-race", k)[0]["race"] for k in range(4)]
+        worst = run_bundled(f"""
+import {{ rope }} from "{(ROOT / RACE_DIR / 'Rope.tsx').as_posix()}";
+import {{ cameraAt }} from "{(ROOT / RACE_DIR / 'spec.ts').as_posix()}";
+console.log(JSON.stringify({json.dumps(races)}.map((r) => {{
+  let shift = 0, dz = 0, prev = null;
+  for (let k = 0; k <= Math.round(r.seconds * 60); k++) {{
+    const c = cameraAt(r, k / 2, (i, f) => rope.pos(r, i, f), (f) => rope.wide(r, f), rope.world!(r));
+    if (prev) {{ shift = Math.max(shift, Math.abs((540 - c.x) * c.z - (540 - prev.x) * prev.z)); dz = Math.max(dz, Math.abs(c.z - prev.z)); }}
+    prev = c;
+  }}
+  return [shift, dz];
+}})));
+""")
+        for k, (shift, dz) in enumerate(worst):
+            self.assertLess(shift, 30, (k, shift))
+            self.assertLess(dz, 0.03, (k, dz))

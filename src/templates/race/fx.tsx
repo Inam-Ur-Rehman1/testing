@@ -5,7 +5,7 @@ import { rand } from "../../components/Draw";
 import { joints, type Pose } from "../viral/rig";
 import { textWidth } from "../viral/textfit";
 import { SAFE } from "../viral/layout";
-import { ACCENTS, CALM_HZ, STAGE_MID, TICK, clamp, easeOut, rgba, shade, smooth, type Accent, type Cam, type Prop, type Weather } from "./spec";
+import { ACCENTS, BODY_HALF, CALM_HZ, STAGE_MID, TICK, clamp, easeOut, rgba, shade, smooth, type Accent, type Cam, type Prop, type Weather } from "./spec";
 import { BOARD, COL, HUD, JUMP_BAND, LINE, OFF_WHITE, OFF_WHITE_RGB, PAD, PILL, PILL_H, WORD_GAP, ZONE, boardLayout, calloutLayout, headerLayout, jumpLayout, mute, pillWidth, promptLayout, stackPills, stampLayout, tooClose, type Box, type PillIn, type TagSpot } from "./zones";
 
 const P = (x: number) => Math.round(x * 10) / 10;
@@ -60,11 +60,11 @@ export const zoneFade = (c: CamState, b: Box) => {
 // Chaotic personality contrast (user, 2026-12-07): `speed` 0..1 = hyper-speed afterimages + speed lines trailing opposite
 // `trail` (the unit direction of travel); `fury` 0..1 = a violent tremble, a pulsing anger mark and steam puffs; `calm` 0..1 =
 // a slow, even breathing halo (the steady winner never trembles); `dizzy` 0..1 = stars circling the head after a wipe-out;
-// `spin` = a tumble (degrees) round the hip.
-export type ChaosLook = { speed?: number; trail?: [number, number]; fury?: number; calm?: number; dizzy?: number; spin?: number };
+// `spin` = a tumble (degrees) round the hip, or round `pivot` (scene x / y) when given.
+export type ChaosLook = { speed?: number; trail?: [number, number]; fury?: number; calm?: number; dizzy?: number; spin?: number; pivot?: [number, number] };
 export const Racer: React.FC<{ pose: Pose; color: string; focus?: Accent | null; glow?: number; dim?: number; mystery?: boolean; groundY?: number; hand?: (h: number[]) => React.ReactNode; strain?: number; prop?: Prop; rage?: number; lost?: number; chaos?: ChaosLook }> = ({ pose, color, focus = null, glow = 1, dim = 1, mystery = false, groundY, hand, strain = 0, prop, rage = 0, lost = -1, chaos = {} }) => {
   const f = useTick();
-  const { speed = 0, trail = [0, -1], fury = 0, calm = 0, dizzy = 0, spin = 0 } = chaos;
+  const { speed = 0, trail = [0, -1], fury = 0, calm = 0, dizzy = 0, spin = 0, pivot } = chaos;
   const tr = calm > 0.5 && strain < 0.05 ? 0 : 5 * Math.max(strain, prop === "aura" ? rage * rage * 0.8 : 0, 1.4 * fury), jit = (a: number, b: number) => (tr > 0.05 ? Math.sin(f * a + b) * tr : 0);
   const shake = (v: [number, number] | undefined, k: number): [number, number] | undefined => (v ? [v[0] + jit(2.9, k), v[1] + jit(3.7, k + 1)] : v);
   const j = joints(tr > 0.05 ? { ...pose, armF: shake(pose.armF, 1), armB: shake(pose.armB, 2), legF: shake(pose.legF, 3), legB: shake(pose.legB, 4) } : pose);
@@ -97,7 +97,7 @@ export const Racer: React.FC<{ pose: Pose; color: string; focus?: Accent | null;
   const filter = (auraK > 0.02 ? `drop-shadow(0 0 ${P((10 + 22 * auraK) * j.s)}px ${rgba(AURA, P(0.35 + 0.5 * auraK * (0.8 + 0.2 * Math.sin(f / 2.4))))}) ` : "") + base || undefined;
   const ghostC = rgba(c, 1);
   return (
-    <g opacity={dim} style={{ filter }} transform={spin ? `rotate(${P(spin)} ${P(j.hip[0])} ${P(j.hip[1])})` : undefined}>
+    <g opacity={dim} style={{ filter }} transform={spin ? `rotate(${P(spin)} ${P((pivot ?? j.hip)[0])} ${P((pivot ?? j.hip)[1])})` : undefined}>
       {groundY !== undefined && !spin && <ellipse cx={P(j.hip[0])} cy={groundY + 3} rx={62 * j.s} ry={10 * j.s} fill="#000" opacity={0.55} />}
       {calm > 0.02 && <CalmHalo j={j} k={calm} f={f} />}
       {speed > 0.02 && <SpeedTrail j={j} k={speed} trail={trail} f={f} color={ghostC} ghost={(dx, dy, o) => <g key={`${dx}`} transform={`translate(${P(dx)} ${P(dy)})`} opacity={o}>{body(false)}</g>} />}
@@ -312,28 +312,59 @@ export const Count: React.FC<{ x: number; y: number; value: string; size?: numbe
 
 // tiny 1–3 word speech bubble (pops in, holds ~1.6 s), kept inside Zone B and the column on screen
 const BUBBLE = { size: 30, h: 58 } as const;
-export const bubbleBox = (x: number, y: number, text: string, side: 1 | -1): Box => {
+// `beside` (scene x of the speaker's pill edge on the bubble's side): the box sits level with the pill, 18 px out from it,
+// with its tail pointing back at the pill — for a speaker whose pill is too close to the top of Zone B for a bubble above it
+export const bubbleBox = (x: number, y: number, text: string, side: 1 | -1, beside?: number): Box => {
   const w = textWidth(text, BUBBLE.size, 0.5) + 36;
-  return { x: x + side * 30 - (side < 0 ? w : 0), y: y - BUBBLE.h - 24, w, h: BUBBLE.h };
+  const bx = beside !== undefined ? beside + side * 18 - (side < 0 ? w : 0) : x + side * 30 - (side < 0 ? w : 0);
+  return { x: bx, y: y - BUBBLE.h - 24, w, h: BUBBLE.h };
+};
+// where a bubble anchored at (x, y) is finally drawn: its box nudged (scene units) into Zone B and the x 120–920 column
+export const bubbleAt = (cam: CamState, x: number, y: number, text: string, side: 1 | -1, beside?: number): Box => {
+  const b = bubbleBox(x, y, text, side, beside);
+  const p0 = toScreen(cam, b.x, b.y), p1 = toScreen(cam, b.x + b.w, b.y + b.h);
+  const dx = (Math.max(0, COL.left + 6 - p0.x) - Math.max(0, p1.x - (COL.right - 6))) / cam.z;
+  const dy = (Math.max(0, ZONE.B.top + 6 - p0.y) - Math.max(0, p1.y - (ZONE.B.bottom - 6))) / cam.z;
+  return { x: b.x + dx, y: b.y + dy, w: b.w, h: b.h };
+};
+// a bubble anchored at (x, y) is clear when its drawn box keeps `gap` screen px from every given box — the name pills exactly
+// where they are drawn (after the camera and the column clamp, the speaker's own pill included, each grown for its pop)
+// (Codex QA 2026-12-08, re-test of 8d86821: TOO SLOW sat on a neighbour's counter after the clamp)
+export const bubbleFree = (cam: CamState, x: number, y: number, text: string, side: 1 | -1, boxes: Box[], gap = 14, beside?: number) => {
+  const b = bubbleAt(cam, x, y, text, side, beside), g = gap / cam.z;
+  return !boxes.some((k) => k.x < b.x + b.w + g && k.x + k.w > b.x - g && k.y < b.y + b.h + g && k.y + k.h > b.y - g);
+};
+// the spots a bubble may take, in order of preference: above the speaker's pill on its side, higher, the other side, level
+// with the pill beside it (`beside`), then beside the head below the pill (scene px from the default anchor). A layout picks
+// ONE spot and ONE continuous hold for the whole bubble — never a different spot, and never hidden, on a single frame.
+export type BubbleSpot = { dy: number; side: 1 | -1; beside?: boolean };
+export const BUBBLE_SPOTS = (side: 1 | -1): BubbleSpot[] => {
+  const up = [0, -20, -40, -60, -80, -100, -120], level = [72, 56, 88, 40, 104], down = [20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240];
+  const o = -side as 1 | -1;
+  return [...up.map((dy) => ({ dy, side })), ...up.map((dy) => ({ dy, side: o })), ...level.flatMap((dy) => [{ dy, side, beside: true }, { dy, side: o, beside: true }]),
+    ...down.flatMap((dy) => [{ dy, side }, { dy, side: o }])];
 };
 export const bubbleOn = (f: number, at: number, hold = 48) => f >= at && f <= at + hold + 8;
-export const Bubble: React.FC<{ x: number; y: number; text: string; at: number; hold?: number; side?: 1 | -1 }> = ({ x, y, text, at, hold = 48, side = 1 }) => {
+export const Bubble: React.FC<{ x: number; y: number; text: string; at: number; hold?: number; side?: 1 | -1; vis?: number; beside?: number }> = ({ x, y, text, at, hold = 48, side = 1, vis = 1, beside }) => {
   const f = useTick();
   const cam = useCam();
   if (!bubbleOn(f, at, hold)) return null;
   const s = pop(f - at, { damping: 11, stiffness: 190 });
-  const out = f > at + hold ? 1 - (f - at - hold) / 8 : 1;
-  const b = bubbleBox(x, y, text, side);
-  // nudge the bubble (in scene units) so its screen box stays inside Zone B and the column
-  const p0 = toScreen(cam, b.x, b.y), p1 = toScreen(cam, b.x + b.w, b.y + b.h);
-  const dx = (Math.max(0, COL.left + 6 - p0.x) - Math.max(0, p1.x - (COL.right - 6))) / cam.z;
-  const dy = (Math.max(0, ZONE.B.top + 6 - p0.y) - Math.max(0, p1.y - (ZONE.B.bottom - 6))) / cam.z;
-  const bx = b.x + dx, by = b.y + dy, tx = clamp(x + side * 30, bx + 24, bx + b.w - 24);
+  const out = (f > at + hold ? 1 - (f - at - hold) / 8 : 1) * vis;
+  if (out <= 0.01) return null;
+  // nudged (in scene units) so its screen box stays inside Zone B and the column
+  const b = bubbleAt(cam, x, y, text, side, beside), bx = b.x, by = b.y, tx = clamp(x + side * 30, bx + 24, bx + b.w - 24);
+  // a beside bubble pops from (and points its tail back at) the pill edge, level with its own middle
+  const ex = side > 0 ? bx : bx + b.w, my = by + b.h / 2, ox = beside !== undefined ? beside : x, oy = beside !== undefined ? my : y;
   return (
-    <g opacity={clamp(out)} transform={`translate(${x} ${y}) scale(${0.6 + 0.4 * s}) translate(${-x} ${-y})`}>
-      <path d={`M ${tx - 14} ${by + b.h - 2} L ${x + side * 8} ${y - 4} L ${tx + 14} ${by + b.h - 2} Z`} fill={OFF_WHITE} stroke="#111" strokeWidth={3} strokeLinejoin="round" />
+    <g opacity={clamp(out)} transform={`translate(${ox} ${oy}) scale(${0.6 + 0.4 * s}) translate(${-ox} ${-oy})`}>
+      {beside !== undefined
+        ? <path d={`M ${ex + side * 2} ${my - 12} L ${beside + side * 3} ${my + 4} L ${ex + side * 2} ${my + 12} Z`} fill={OFF_WHITE} stroke="#111" strokeWidth={3} strokeLinejoin="round" />
+        : <path d={`M ${tx - 14} ${by + b.h - 2} L ${x + side * 8} ${y - 4} L ${tx + 14} ${by + b.h - 2} Z`} fill={OFF_WHITE} stroke="#111" strokeWidth={3} strokeLinejoin="round" />}
       <rect x={bx} y={by} width={b.w} height={b.h} rx={18} fill={OFF_WHITE} stroke="#111" strokeWidth={3} />
-      <rect x={tx - 12} y={by + b.h - 5} width={24} height={4} fill={OFF_WHITE} />
+      {beside !== undefined
+        ? <rect x={side > 0 ? ex + 1 : ex - 5} y={my - 10} width={4} height={20} fill={OFF_WHITE} />
+        : <rect x={tx - 12} y={by + b.h - 5} width={24} height={4} fill={OFF_WHITE} />}
       <text x={bx + b.w / 2} y={by + b.h / 2 + BUBBLE.size * 0.36} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={BUBBLE.size} fill="#111">{text}</text>
     </g>
   );
@@ -586,19 +617,43 @@ export const shakeAt = (impacts: number[], f: number) => {
 // and a pointer runs down to the head. On screen it is nudged into the x 120–920 column and fades out beyond Zone B.
 // A racer who is out keeps a struck-through pill for 1 s, which then clears away (`pillGone`) and returns, dimmed, for the
 // final question.
+// the visible share of a body spanning scene x l…r on the 1080 px frame (0 fully off, 1 fully on, a 40 px ramp at each edge)
+export const bodyInFrame = (cam: CamState, [l, r]: [number, number]) => clamp(toScreen(cam, r, 0).x / 40) * clamp((1080 - toScreen(cam, l, 0).x) / 40);
+// how far (scene px) a pill riding over a head at scene y `headTop` slides down so it stays inside Zone B on screen — at most
+// `cap` screen px: in a push-in the pill rests against the top of Zone B instead of fading out against it (Codex QA
+// 2026-12-08, re-test of 42d814b: SPEED's pill blinked at 1.42–1.60 s while the climbing hands bobbed it across the line);
+// a racer far above the frame keeps its pill above it too (it then fades as before). Apply BEFORE stacking (stackPills).
+export const pillDropY = (c: CamState, headTop: number, cap = 80) =>
+  Math.min(cap, Math.max(0, ZONE.B.top + 4 - toScreen(c, 0, headTop - PILL.above - PILL_H).y)) / c.z;
+// how fully a body whose drawn silhouette spans scene x l…r sits inside the x 100–880 column on screen: 1 inside (12 px of
+// stroke + anti-aliasing allowed), 0 once it reaches 28 px past an edge — a racer's HUD (and the ??? itself) only shows while it fits,
+// so a body clipped by the frame edge never carries a counter (Codex QA 2026-12-08, re-test of 42d814b, 5.52–5.87 s)
+export const colFit = (c: CamState, l: number, r: number) =>
+  clamp(1 - Math.max(COL.left - 12 - toScreen(c, l, 0).x, toScreen(c, r, 0).x - (COL.right + 12), 0) / 16);
+// the box a head pill is drawn in (scene units: after the column clamp), grown by its 22 % milestone pop — what a bubble must clear
+export const pillBox = (cam: CamState, x: number, headTop: number, lift: number, w: number): Box => {
+  const y = headTop - PILL.above - PILL_H - lift, cx = x + pillShift(cam, x, w), gw = w * 1.22, gh = PILL_H * 1.22;
+  return { x: cx - gw / 2, y: y + PILL_H / 2 - gh / 2, w: gw, h: gh };
+};
 export const HeadPill: React.FC<{ x: number; headTop: number; feetY: number; lift?: number; name: string; value?: string; color: string;
-  focus?: Accent | null; out?: boolean; popAge?: number; gone?: number }> = ({ x, headTop, feetY, lift = 0, name, value = "", color, focus = null, out = false, popAge, gone = 0 }) => {
+  focus?: Accent | null; out?: boolean; popAge?: number; gone?: number; body?: [number, number]; fit?: number; tip?: number; vis?: number }> = ({ x, headTop, feetY, lift = 0, name, value = "", color, focus = null, out = false, popAge, gone = 0, body, fit, tip, vis }) => {
   const cam = useCam();
   const w = pillWidth(name, value, measure), h = PILL_H;
   const y = headTop - PILL.above - h - lift, below = false;
   void feetY;
   const dx = pillShift(cam, x, w);
-  const k = zoneFade(cam, { x: x - w / 2 + dx, y, w, h }) * (1 - gone);
+  // a racer the camera has left fully off frame takes its pill + leader line with it (Codex QA 2026-12-08); both fade back
+  // together as the body re-enters — measured on the real drawn body (`body` = scene l / r incl. limbs) before the column
+  // clamp, so a clamped pill can never point at a racer that is off screen (re-test of 8d86821, 0.80 s)
+  const inFrame = fit ?? bodyInFrame(cam, body ?? [x - BODY_HALF, x + BODY_HALF]);
+  // `vis`: a layout that plans its pills over time (Rope's hudLine) passes the final opacity, which replaces this frame's own
+  const k = vis ?? zoneFade(cam, { x: x - w / 2 + dx, y, w, h }) * (1 - gone) * inFrame;
   if (k <= 0.01) return null;
   const cx = x + dx, sc = out ? 1 : popScale(popAge, 0.22);
   const ring = focus ? ACCENTS[focus] : out ? OFF_WHITE_RGB : mute(color);
   const nameW = measure(name, PILL.size, PILL.size * PILL.track), left = cx - w / 2 + PILL.padX;
-  const tipY = below ? feetY + 6 : headTop - 6, edgeY = below ? y : y + h;
+  // `tip`: the racer's real highest point when the pill rides a dropped `headTop` (pillDropY) — the leader still ends at it
+  const tipY = below ? feetY + 6 : (tip ?? headTop) - 6, edgeY = below ? y : y + h;
   return (
     <g opacity={k * (out ? 0.7 : 1)} transform={sc !== 1 ? `translate(${cx} ${y + h / 2}) scale(${sc}) translate(${-cx} ${-(y + h / 2)})` : undefined}
       style={focus ? { filter: `drop-shadow(0 0 10px ${rgba(ACCENTS[focus], 0.75)})` } : undefined}>
