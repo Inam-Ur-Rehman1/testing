@@ -1534,17 +1534,13 @@ console.log(JSON.stringify({{ cams, gaps }}));
 
     def test_the_camera_never_jumps_between_60_fps_frames(self):
         # 0.80 / 2.80 / 3.27 / 5.03 / 5.08 / 5.87 s jumped ~130–410 px (a fixed scene point) and up to 0.52 zoom in one frame
-        # owner direction (Dec 8 2026, PR #37): the rope camera CUTS between shots and holds one zoom per shot — so no jump and
-        # no zoom change inside a shot; a zoom change is a cut, never closer than 0.3 s to the previous one
+        # a normal rope race keeps the eased camera (the cut camera is bound to the named preview only, Codex QA of 97487b3)
+        self.assertNotIn("cam", self.race)
         cams = self.res["cams"]
-        cuts = [b["t"] for a, b in zip(cams, cams[1:]) if b["z"] != a["z"]]
         for a, b in zip(cams, cams[1:]):
-            if b["z"] != a["z"]:
-                continue
             sa, sb = 540 + (540 - a["x"]) * a["z"], 540 + (540 - b["x"]) * b["z"]
             self.assertLess(abs(sb - sa), 30, (b["t"], a, b))
-        self.assertTrue(4 <= len(cuts) <= 24, cuts)
-        self.assertTrue(all(q - p >= 0.3 for p, q in zip(cuts, cuts[1:])), cuts)
+            self.assertLess(abs(b["z"] - a["z"]), 0.03, (b["t"], a["z"], b["z"]))
 
     def test_every_push_in_hold_frames_its_racer_and_keeps_the_winner_in_or_out(self):
         w = next(i for i, x in enumerate(self.race["racers"]) if x.get("winner"))
@@ -1600,16 +1596,65 @@ console.log(JSON.stringify({{ pill, onIt: bubbleFree(cam, 400, pill.y + 60, "TOO
 import {{ rope }} from "{(ROOT / RACE_DIR / 'Rope.tsx').as_posix()}";
 import {{ cameraAt }} from "{(ROOT / RACE_DIR / 'spec.ts').as_posix()}";
 console.log(JSON.stringify({json.dumps(races)}.map((r) => {{
-  let shift = 0, gap = 99, prev = null, cut = -99;
+  let shift = 0, dz = 0, prev = null;
   for (let k = 0; k <= Math.round(r.seconds * 60); k++) {{
     const c = cameraAt(r, k / 2, (i, f) => rope.pos(r, i, f), (f) => rope.wide(r, f), rope.world!(r));
-    if (prev && c.z === prev.z) shift = Math.max(shift, Math.abs((540 - c.x) * c.z - (540 - prev.x) * prev.z));
-    if (prev && c.z !== prev.z) {{ gap = Math.min(gap, k / 60 - cut); cut = k / 60; }}
+    if (prev) {{ shift = Math.max(shift, Math.abs((540 - c.x) * c.z - (540 - prev.x) * prev.z)); dz = Math.max(dz, Math.abs(c.z - prev.z)); }}
     prev = c;
   }}
-  return [shift, gap];
+  return [shift, dz];
 }})));
 """)
-        for k, (shift, gap) in enumerate(worst):
-            self.assertLess(shift, 30, (k, shift))  # inside a shot (the rope camera cuts between shots, one zoom per shot)
-            self.assertGreaterEqual(gap, 0.3, (k, gap))
+        for k, (shift, dz) in enumerate(worst):
+            self.assertLess(shift, 30, (k, shift))
+            self.assertLess(dz, 0.03, (k, dz))
+
+
+class RopeCutPreviewTests(unittest.TestCase):
+    """Owner direction (Dec 8 2026) + Codex QA of PR #37 at 97487b3: the no-zoom cut camera is bound to the named rope preview
+    only (`race.cam = "cut"`, never set by the generator), and a fall shot cuts away while the faller is still drawn, so no
+    frame holds empty ropes (5.650 / 10.550 s on rope-intensity-rush-quick-fix-20261209-12)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.races = []
+        for k in range(3):
+            r = dict(sample("rope-climb-race", k)[0]["race"])
+            assert "cam" not in r
+            r["cam"] = "cut"
+            cls.races.append(r)
+        rope, spec_ts = (ROOT / RACE_DIR / "Rope.tsx").as_posix(), (ROOT / RACE_DIR / "spec.ts").as_posix()
+        cls.res = run_bundled(f"""
+import {{ rope, hudLine, ropeShape }} from "{rope}";
+import {{ cameraAt }} from "{spec_ts}";
+console.log(JSON.stringify({json.dumps(cls.races)}.map((r: any) => {{
+  const L = hudLine(r), out = [];
+  for (let n = 0; n < L.vis.length; n++) {{
+    const f = n / 2, c = cameraAt(r, f, (i, t) => rope.pos(r, i, t), (t) => rope.wide(r, t), rope.world!(r));
+    const live = r.racers.map((_: any, i: number) => {{ const sh = ropeShape(r, i, f); let l = sh.head.c[0] - sh.head.r, rr = sh.head.c[0] + sh.head.r;
+      for (const [a, b, w] of sh.segs) {{ l = Math.min(l, a[0] - w, b[0] - w); rr = Math.max(rr, a[0] + w, b[0] + w); }}
+      const sl = (l - c.x) * c.z + 540, sr = (rr - c.x) * c.z + 540;
+      return L.vis[n][i] > 0.5 && sl >= 100 && sr <= 880 && (r.racers[i].out === undefined || f <= r.racers[i].out * 30 + 15); }});
+    out.push([n / 60, c.x, c.z, live.filter(Boolean).length]);
+  }}
+  return out;
+}})));
+""")
+
+    def test_the_generator_never_sets_the_cut_camera(self):
+        for layout in ("rope-climb-race", "mountain-climb-race", "escape-chase"):
+            self.assertNotIn("cam", sample(layout)[0]["race"])
+
+    def test_cuts_only_between_shots(self):
+        for rows in self.res:
+            cuts = [b[0] for a, b in zip(rows, rows[1:]) if b[2] != a[2]]
+            for a, b in zip(rows, rows[1:]):
+                if b[2] == a[2]:
+                    self.assertLess(abs((540 - b[1]) * b[2] - (540 - a[1]) * a[2]), 30, b[0])  # no jump inside a shot
+            self.assertTrue(4 <= len(cuts) <= 24, cuts)
+            self.assertTrue(all(q - p >= 0.3 for p, q in zip(cuts, cuts[1:])), cuts)
+
+    def test_every_frame_shows_a_live_climber(self):
+        for rows in self.res:
+            for t, x, z, live in rows:
+                self.assertGreater(live, 0, t)

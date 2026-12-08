@@ -53,6 +53,9 @@ export type RaceSpec = {
   overtake?: number; // seconds when the winner passes the last rival (the late, decisive overtake)
   ore?: Ore; // the-mine only; default "diamond"
   stamp?: string; // v3: the 2–3 word punchline stamped in Zone C over the final 0.6 s ("KEEP SWINGING.")
+  // the cut camera (owner direction, Dec 8 2026): set ONLY on the named rope preview (rope-intensity-rush-quick-fix-20261209-12,
+  // PR #37). The generator never sets it, so every other race keeps the eased camera
+  cam?: "cut";
 };
 // an attention reset: the camera pushes in on one racer (at = seconds, focus = racer index), holds, and pulls back out wide
 export type RaceReset = { at: number; focus: number; z?: number };
@@ -92,13 +95,11 @@ export const CLOSE = 1.85, WIN_CLOSE = 1.55, TEASE_Z = 1.35, STAGE_MID = 850;
 // Creative Director (user, 2026-12-04): on moving races the wide shot FOLLOWS the race (the layout's `wide` target tracks the
 // pack, at a slight zoom), each fail gets a 1.30–1.35× push-in (+ a 3–5 px impact shake), then the camera pulls back to
 // follow the winner; stationary challenges keep the deep ×1.85 close-up.
-// `cut` (owner direction, Dec 8 2026, the rope candidate in PR #37): no animated zoom — every shot change is a direct cut and
-// each shot holds ONE zoom (see cameraAt)
-export type CamStyle = { close: number; win: number; wideZ: number; cut?: boolean };
+export type CamStyle = { close: number; win: number; wideZ: number };
 export const CAM_STYLE: Record<RaceLayout, CamStyle> = {
   "barbell-elimination": { close: CLOSE, win: WIN_CLOSE, wideZ: 1 },
   "pullup-bar-endurance": { close: CLOSE, win: WIN_CLOSE, wideZ: 1 },
-  "rope-climb-race": { close: 1.32, win: 1.2, wideZ: 1, cut: true },
+  "rope-climb-race": { close: 1.32, win: 1.2, wideZ: 1 },
   "mountain-climb-race": { close: 1.32, win: 1.2, wideZ: 1 },
   "escape-chase": { close: 1.32, win: 1.2, wideZ: 1 },
   "smart-vs-hard": { close: 1.25, win: 1.15, wideZ: 1 },
@@ -238,7 +239,7 @@ export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => 
     }
     return { x, y: p.y, z };
   };
-  if (camStyle(r).cut) return cutCam(r, f, keys, pos, wide, world, fit);
+  if (r.cam === "cut") return cutCam(r, f, keys, pos, wide, world, fit);
   let a = keys[0], b = keys[0];
   for (let i = 0; i < keys.length; i++) { if (keys[i].f <= f) { a = keys[i]; b = keys[Math.min(keys.length - 1, i + 1)]; } }
   const u = b.f > a.f ? smooth((f - a.f) / (b.f - a.f)) : 0;
@@ -276,40 +277,76 @@ export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => 
 // limb guard needs over the whole shot, so the racer it is on stays inside x 100–880 with no scale change inside the shot.
 // The camera still pans to follow (the wide shot follows the pack, a close-up follows its racer and slides just enough to
 // keep the pose in the column).
-const shotZoom = new WeakMap<RaceSpec, Map<number, number>>();
+// A FALL shot (its racer goes out inside it) ends while the faller is still fully inside x 100–880 — at most FALL_CUT ticks
+// after the fall — and the next shot (the survivor the camera pans to) starts right there with a hard cut (Codex QA of
+// 97487b3: at 5.650 / 10.550 s the frame held empty ropes while the headline still named a leader).
+export const FALL_CUT = 12;
+type Shot = { key: number; from: number; z: number };
+const shotList = new WeakMap<RaceSpec, Shot[]>();
 const cutCam = (r: RaceSpec, f: number, keys: Key[], pos: (i: number, f: number) => Focus, wide: (f: number) => Focus, world: World,
   fit: (k: Key) => { x: number; z: number } | null): Cam => {
-  let s = 0;
-  for (let i = 0; i < keys.length; i++) if (keys[i].f <= f) s = i;
-  while (s > 0 && keys[s - 1].target === keys[s].target && keys[s - 1].z === keys[s].z) s--; // the shot's first key
-  let e = s + 1;
-  while (e < keys.length && keys[e].target === keys[s].target && keys[e].z === keys[s].z) e++; // the next shot's key
-  const k = keys[s], end = e < keys.length ? keys[e].f : Infinity;
   const clampY = (y: number, z: number) => clamp(y, STAGE_MID / z, world.h - (1920 - STAGE_MID) / z);
-  if (k.target === "wide") {
-    const w = wide(f), z = k.z;
-    return { x: clamp(w.x, 540 / z, world.w - 540 / z), y: clampY(w.y, z), z };
-  }
-  const T = k.target, g = fit(k), t0 = Math.max(0, k.f), ref = pos(T, t0).x;
-  const xAt = (tt: number) => pos(T, tt).x + (g ? g.x - ref : 0);
-  let memo = shotZoom.get(r);
-  if (!memo) shotZoom.set(r, (memo = new Map()));
-  if (!memo.has(s)) {
-    let z = g ? g.z : k.z;
-    const last = Math.min(end, fr(r.seconds)) - 0.5;
-    for (let tt = t0; tt <= last; tt += 0.5) {
-      const p = pos(T, tt);
-      if (p.l !== undefined && p.r !== undefined) z = Math.min(z, guardPose(p.l, p.r, xAt(tt), z, world).z);
+  // one shot's camera at tick tt: a wide shot follows the pack; a close-up follows its racer (offset by its framed key) and
+  // slides just enough to keep the live pose in the column
+  const camOf = (sh: Shot, tt: number): Cam => {
+    const k = keys[sh.key], z = sh.z;
+    if (k.target === "wide") { const w = wide(tt); return { x: clamp(w.x, 540 / z, world.w - 540 / z), y: clampY(w.y, z), z }; }
+    const T = k.target, g = fit(k), p = pos(T, tt);
+    let x = p.x + (g ? g.x - pos(T, Math.max(0, k.f)).x : 0);
+    if (p.l !== undefined && p.r !== undefined) {
+      const lo = p.r - 340 / z, hi = p.l + 440 / z;
+      x = lo <= hi ? clamp(x, lo, hi) : (p.l + p.r) / 2 - 50 / z;
     }
-    memo.set(s, Math.max(camStyle(r).wideZ, z));
+    return { x: clamp(x, 540 / z, world.w - 540 / z), y: clampY(p.y, z), z };
+  };
+  // the shot's one zoom: the widest the limb guard needs from its start to its end
+  const zoomOf = (s: number, from: number, end: number) => {
+    const k = keys[s];
+    if (k.target === "wide") return k.z;
+    const T = k.target, g = fit(k), ref = pos(T, Math.max(0, k.f)).x;
+    let z = g ? g.z : k.z;
+    for (let tt = Math.max(0, from); tt <= Math.min(end, fr(r.seconds)) - 0.5; tt += 0.5) {
+      const p = pos(T, tt);
+      if (p.l !== undefined && p.r !== undefined) z = Math.min(z, guardPose(p.l, p.r, p.x + (g ? g.x - ref : 0), z, world).z);
+    }
+    return Math.max(camStyle(r).wideZ, z);
+  };
+  let shots = shotList.get(r);
+  if (!shots) {
+    shots = [];
+    const runEnd = (s: number) => { let e = s + 1; while (e < keys.length && keys[e].target === keys[s].target && keys[e].z === keys[s].z) e++; return e; };
+    let s = 0, from = -Infinity;
+    while (s < keys.length) {
+      const e = runEnd(s), end = e < keys.length ? keys[e].f : Infinity, sh: Shot = { key: s, from, z: zoomOf(s, from, end) };
+      shots.push(sh);
+      const T = keys[s].target, out = T === "wide" ? undefined : r.racers[T].out;
+      if (T !== "wide" && out !== undefined && e < keys.length && keys[s].f <= fr(out) && fr(out) + FALL_CUT < end) {
+        // the fall shot cuts on the first half-tick after the fall where the faller's pose would leave the column
+        let cut = fr(out) + FALL_CUT;
+        for (let tt = fr(out); tt < cut; tt += 0.5) {
+          const p = pos(T, tt), c = camOf(sh, tt);
+          if (p.l !== undefined && p.r !== undefined && ((p.l - c.x) * c.z + 540 < 100 || (p.r - c.x) * c.z + 540 > 880)) { cut = tt; break; }
+        }
+        const e2 = runEnd(e), end2 = e2 < keys.length ? keys[e2].f : Infinity;
+        shots.push({ key: e, from: cut, z: zoomOf(e, cut, end2) }); // the next shot starts early, straight after the fall
+        s = e2; from = end2;
+        continue;
+      }
+      s = e; from = end;
+    }
+    shotList.set(r, shots);
   }
-  const z = memo.get(s)!, p = pos(T, f);
-  let x = xAt(f);
-  if (p.l !== undefined && p.r !== undefined) {
-    const lo = p.r - 340 / z, hi = p.l + 440 / z;
-    x = lo <= hi ? clamp(x, lo, hi) : (p.l + p.r) / 2 - 50 / z;
-  }
-  return { x: clamp(x, 540 / z, world.w - 540 / z), y: clampY(p.y, z), z };
+  let n = 0;
+  for (let i = 0; i < shots.length; i++) if (shots[i].from <= f) n = i;
+  return camOf(shots[n], f);
+};
+// the half-tick indices (f × 2) where the cut camera changes shot — a fade never spans one (hudLine)
+export const cutFrames = (r: RaceSpec, pos: (i: number, f: number) => Focus, wide: (f: number) => Focus, world: World = STAGE): Set<number> => {
+  const got = new Set<number>();
+  if (r.cam !== "cut") return got;
+  cameraAt(r, 0, pos, wide, world);
+  for (const sh of shotList.get(r) ?? []) if (Number.isFinite(sh.from)) got.add(Math.round(sh.from * 2));
+  return got;
 };
 // v3 follow camera (z = 1): the camera y that keeps every box (scene y top → bottom, pill included) inside Zone B (screen y
 // 430–1280) when the pack fits, else the one that keeps the HIGHEST box clear of the header (the strict rule)

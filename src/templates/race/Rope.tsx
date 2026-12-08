@@ -1,7 +1,7 @@
 import React from "react";
 import { joints, type Pose } from "../viral/rig";
 import { pillGone, Bubble, BUBBLE_SPOTS, type BubbleSpot, bubbleFree, pillBox, colFit, pillDropY, pillShift, zoneFade, type CamState, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, Streaks, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, STAGE_MID, SPEED_CYCLE, cameraAt, jointXs, jointYs, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { ACCENTS, STAGE_MID, SPEED_CYCLE, cameraAt, cutFrames, jointXs, jointYs, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
 import { lanes, mute, PILL, PILL_H, ZONE, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -276,14 +276,18 @@ export const hudLine = (r: RaceSpec) => {
     safe.push(r.racers.map((_, i) => { const [l, rr] = silX(r, i, f); return (l - cam.x) * cam.z + 540 >= 100 && (rr - cam.x) * cam.z + 540 <= 880; }));
   }
   const vis = fit.map((row) => [...row]);
+  // the cut camera (named preview only): a climber already inside the column on both sides of a cut is simply there in the
+  // new shot — no fade-in after the cut and no fade-out before it
+  const cuts = cutFrames(r, (q, ff) => bodyOf(r, q, ff), (ff) => rope.wide(r, ff), WORLD);
   r.racers.forEach((_, i) => {
     // every climber (the ??? since Codex QA 2026-12-08; every supporting climber since the re-test of PR #37: INTENSITY was
     // cut by the left screen edge at 4.0 s in the push to QUICK FIX) is drawn only on frames where ALL of its silhouette is inside x 100–880, fading over 6 ticks toward every frame
     // where it is not — in before a reveal, out ahead of an exit — so no part of it ever shows past the column
     let last = -Infinity;
-    const dist = safe.map((row, n) => (row[i] ? n - last : ((last = n), 0)));
+    const dist = safe.map((row, n) => { if (cuts.has(n)) last = -Infinity; return row[i] ? n - last : ((last = n), 0); });
     let next = Infinity;
     for (let n = N; n >= 0; n--) {
+      if (cuts.has(n + 1)) next = Infinity;
       if (!safe[n][i]) next = n;
       vis[n][i] = clamp(Math.min(dist[n], next - n) / REVEAL_FADE);
     }
