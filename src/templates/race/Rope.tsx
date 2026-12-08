@@ -14,7 +14,11 @@ import type { LayoutKit, Sfx } from "./kit";
 const SCALE = 1.2, BEAM_Y = 600, SPAN = 800, WORLD = { w: 1080, h: 2500 };
 const REACH = (112 + 62 + 58) * SCALE; // hip → top hand when the arm is straight up the rope
 const TOP_HIP = BEAM_Y + 18 + Math.round(REACH), BOTTOM_HIP = TOP_HIP + SPAN, GROUND = BOTTOM_HIP + Math.round(156 * SCALE);
-const XS = lanes(4, 195);
+// the 4 ropes, 188 px apart and centred 12 px left of the column's middle (Codex QA 2026-12-08, strict safe column): a climber's
+// drawn silhouette reaches 70 px left / 102 px right of its rope (the elbow-out hand), so the pack spans x ≈ 126–862 in the
+// wide shot — inside x 100–880 with ≥ 13 px left for the stroke highlight even at the wide follow's ×1.016 (it was 127–885)
+const LANE_GAP = 188, LANE_SHIFT = -12;
+const XS = lanes(4, LANE_GAP).map((x) => x + LANE_SHIFT);
 // the speed tumble (Codex QA 2026-12-08, re-test of 8d86821): a tight ball (0.68× — falling away from the lens) turned round a
 // pivot 14 px left of the rope, thighs tucked over the top (220° = -140°, so the unfold to the resting pose swings over the
 // head, never out to the left) — the drawn silhouette keeps ≥ 20 px from the next climber on every 60 fps frame of 4.0–5.4 s
@@ -251,9 +255,9 @@ export const hudAt = (r: RaceSpec, f: number, cam: CamState) => {
 export const BUBBLE_HOLD = 48, BUBBLE_MIN_HOLD = 22;
 // the HUD planned over the whole race (Codex QA 2026-12-08, re-test of b31abe3), on every 60 fps frame (half tick) with the real
 // (shake-free) camera, memoized per race:
-// - `vis`: the ??? body, pill and leader. Once fully out (fit 0) it stays hidden until its WHOLE drawn silhouette is inside
-//   x 100–880 (no tolerance), then all three fade in together over 6 ticks from that first safe frame (it leaked 7–18 px past
-//   x 880 at 5.75–5.77 s). Every other racer: `fit` as is.
+// - `vis`: the ??? body, pill and leader: shown only while its WHOLE drawn silhouette is inside x 100–880 (no tolerance), all
+//   three fading together over 6 ticks into and out of every such stretch (it leaked 7–18 px past x 880 at 5.75–5.77 s, and
+//   on its way out at 0.87 / 3.35 s). Every other racer: `fit` as is.
 // - `pill`: each pill's opacity (Zone B fade × out-fade × vis). A pill that fades never comes back until it has held steady
 //   for 0.2 s and then fades back in over 0.2 s (every dip in the last 24 frames in which the racer was visible caps it), so a supporting counter gives one uninterrupted fade out instead of a
 //   faint 3-frame return (QUICK FIX at 9.15–9.22 s).
@@ -273,11 +277,14 @@ export const hudLine = (r: RaceSpec) => {
   const vis = fit.map((row) => [...row]);
   r.racers.forEach((x, i) => {
     if (!x.mystery) return;
-    let shown = fit[0][i] >= 0.99, from = -REVEAL_FADE;
-    for (let n = 0; n <= N; n++) {
-      if (shown && fit[n][i] <= 0) shown = false;
-      else if (!shown && safe[n][i]) { shown = true; from = n; }
-      vis[n][i] = shown ? Math.min(fit[n][i], clamp((n - from) / REVEAL_FADE)) : 0;
+    // the ??? is drawn only on frames where ALL of its silhouette is inside x 100–880, fading over 6 ticks toward every frame
+    // where it is not — in before a reveal, out ahead of an exit — so no part of it ever shows past the column
+    let last = -Infinity;
+    const dist = safe.map((row, n) => (row[i] ? n - last : ((last = n), 0)));
+    let next = Infinity;
+    for (let n = N; n >= 0; n--) {
+      if (!safe[n][i]) next = n;
+      vis[n][i] = clamp(Math.min(dist[n], next - n) / REVEAL_FADE);
     }
   });
   // every dip in the window caps the pill: hold 0.2 s, then fade back in over 0.2 s. The ??? counts only the frames in which

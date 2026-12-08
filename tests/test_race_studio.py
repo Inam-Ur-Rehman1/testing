@@ -350,7 +350,9 @@ class NineSixteenZoneTests(unittest.TestCase):
     def test_layout_sources_match_the_tested_lanes(self):
         self.assertIn("XS = lanes(4, 190)", read(f"{RACE_DIR}/Barbell.tsx"))
         self.assertIn("XS = lanes(3, 250)", read(f"{RACE_DIR}/Pullup.tsx"))
-        self.assertIn("XS = lanes(4, 195)", read(f"{RACE_DIR}/Rope.tsx"))  # v3: max 4 lanes inside x 100–880
+        rope = read(f"{RACE_DIR}/Rope.tsx")  # v3: max 4 lanes inside x 100–880; 188 px apart, 12 px left of centre (strict column)
+        self.assertIn("const LANE_GAP = 188, LANE_SHIFT = -12;", rope)
+        self.assertIn("XS = lanes(4, LANE_GAP).map((x) => x + LANE_SHIFT)", rope)
         self.assertIn("XS = lanes(4, 195)", read(f"{RACE_DIR}/Mine.tsx"))
         mtn = read(f"{RACE_DIR}/Mountain.tsx")
         self.assertIn("const X = (x: number) => x - 50", mtn)  # v3: routes shifted left, clear of the right-hand Shorts UI
@@ -1392,6 +1394,21 @@ console.log(JSON.stringify({{ plans, frames }}));
                 self.assertAlmostEqual(q["pill"], q["vis"], places=6, msg=f["t"])  # body, pill and leader fade in together
         # frame 0: every racer and counter on screen
         self.assertTrue(all(q["pill"] == 1 and q["fit"] == 1 for q in self.res["frames"][0]["racers"]))
+
+    def test_the_mystery_racer_never_shows_past_the_safe_column(self):
+        # Codex QA of 895140f (owner exception for that head only): in the wide shot the ??? reached x 887–895 (15.30–17.40 s)
+        # and sat on the border at frame 0. The ropes are now 188 px apart, 12 px left of centre, and the ??? is drawn only
+        # while its whole silhouette is inside x 100–880 (fading over 6 ticks into and out of every such stretch).
+        mystery = next(i for i, x in enumerate(self.race["racers"]) if x.get("mystery"))
+        for f in self.res["frames"]:
+            q = f["racers"][mystery]
+            if q["vis"] > 0:
+                self.assertTrue(q["sl"] >= 100 and q["sr"] <= 880, (f["t"], q))
+            if f["t"] <= 0.5 or 15.15 <= f["t"] <= 17.45:  # the wide shots Codex measured: full on, with 8 px for the highlight
+                self.assertEqual(q["vis"], 1, f["t"])
+                for i, r in enumerate(f["racers"]):
+                    if not self.race["racers"][i].get("out") or f["t"] < self.race["racers"][i]["out"]:
+                        self.assertTrue(r["sl"] >= 108 and r["sr"] <= 872, (f["t"], i, r["sl"], r["sr"]))
 
     def test_the_callout_band_is_masked_off_a_fallen_racer_until_the_caption_clears(self):
         rope = read(f"{RACE_DIR}/Rope.tsx")
