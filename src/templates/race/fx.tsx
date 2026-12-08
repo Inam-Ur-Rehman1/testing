@@ -60,11 +60,11 @@ export const zoneFade = (c: CamState, b: Box) => {
 // Chaotic personality contrast (user, 2026-12-07): `speed` 0..1 = hyper-speed afterimages + speed lines trailing opposite
 // `trail` (the unit direction of travel); `fury` 0..1 = a violent tremble, a pulsing anger mark and steam puffs; `calm` 0..1 =
 // a slow, even breathing halo (the steady winner never trembles); `dizzy` 0..1 = stars circling the head after a wipe-out;
-// `spin` = a tumble (degrees) round the hip.
-export type ChaosLook = { speed?: number; trail?: [number, number]; fury?: number; calm?: number; dizzy?: number; spin?: number };
+// `spin` = a tumble (degrees) round the hip, or round `pivot` (scene x / y) when given.
+export type ChaosLook = { speed?: number; trail?: [number, number]; fury?: number; calm?: number; dizzy?: number; spin?: number; pivot?: [number, number] };
 export const Racer: React.FC<{ pose: Pose; color: string; focus?: Accent | null; glow?: number; dim?: number; mystery?: boolean; groundY?: number; hand?: (h: number[]) => React.ReactNode; strain?: number; prop?: Prop; rage?: number; lost?: number; chaos?: ChaosLook }> = ({ pose, color, focus = null, glow = 1, dim = 1, mystery = false, groundY, hand, strain = 0, prop, rage = 0, lost = -1, chaos = {} }) => {
   const f = useTick();
-  const { speed = 0, trail = [0, -1], fury = 0, calm = 0, dizzy = 0, spin = 0 } = chaos;
+  const { speed = 0, trail = [0, -1], fury = 0, calm = 0, dizzy = 0, spin = 0, pivot } = chaos;
   const tr = calm > 0.5 && strain < 0.05 ? 0 : 5 * Math.max(strain, prop === "aura" ? rage * rage * 0.8 : 0, 1.4 * fury), jit = (a: number, b: number) => (tr > 0.05 ? Math.sin(f * a + b) * tr : 0);
   const shake = (v: [number, number] | undefined, k: number): [number, number] | undefined => (v ? [v[0] + jit(2.9, k), v[1] + jit(3.7, k + 1)] : v);
   const j = joints(tr > 0.05 ? { ...pose, armF: shake(pose.armF, 1), armB: shake(pose.armB, 2), legF: shake(pose.legF, 3), legB: shake(pose.legB, 4) } : pose);
@@ -97,7 +97,7 @@ export const Racer: React.FC<{ pose: Pose; color: string; focus?: Accent | null;
   const filter = (auraK > 0.02 ? `drop-shadow(0 0 ${P((10 + 22 * auraK) * j.s)}px ${rgba(AURA, P(0.35 + 0.5 * auraK * (0.8 + 0.2 * Math.sin(f / 2.4))))}) ` : "") + base || undefined;
   const ghostC = rgba(c, 1);
   return (
-    <g opacity={dim} style={{ filter }} transform={spin ? `rotate(${P(spin)} ${P(j.hip[0])} ${P(j.hip[1])})` : undefined}>
+    <g opacity={dim} style={{ filter }} transform={spin ? `rotate(${P(spin)} ${P((pivot ?? j.hip)[0])} ${P((pivot ?? j.hip)[1])})` : undefined}>
       {groundY !== undefined && !spin && <ellipse cx={P(j.hip[0])} cy={groundY + 3} rx={62 * j.s} ry={10 * j.s} fill="#000" opacity={0.55} />}
       {calm > 0.02 && <CalmHalo j={j} k={calm} f={f} />}
       {speed > 0.02 && <SpeedTrail j={j} k={speed} trail={trail} f={f} color={ghostC} ghost={(dx, dy, o) => <g key={`${dx}`} transform={`translate(${P(dx)} ${P(dy)})`} opacity={o}>{body(false)}</g>} />}

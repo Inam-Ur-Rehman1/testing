@@ -220,15 +220,37 @@ export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => 
   // camera slides so the racer the shot is on stays fully inside x 100–880 and the winner is fully inside the column or
   // fully off the frame; when a slide can't do it the zoom tightens (≤ +0.35) or eases out a little (≤ 0.12).
   let zz = z;
-  // final limb guard on the blended shot: the racer the shot is on (or easing onto) keeps its whole live pose in x 100–880
+  // final limb guard on the blended shot (Codex QA 2026-12-08): the racer the shot is on (or easing onto) keeps its whole
+  // live pose (l / r = the animated limbs) inside x 100–880, the winner (???) is fully inside the column or fully off the
+  // frame, and the scene edge is respected. Zoom and slide are solved together — at the scene edge only a TIGHTER zoom pulls
+  // a body away from the frame edge — picking the zoom nearest the eased one; the inputs are continuous, so no pops.
   const tgt = a.target !== "wide" ? a.target : b.target;
   if (tgt !== "wide" && isMoving(r)) {
-    const p = pos(tgt, f);
+    const p = pos(tgt, f), wi = winnerIndex(r), w = wi !== tgt && wi >= 0 ? pos(wi, f) : null;
     if (p.l !== undefined && p.r !== undefined) {
-      zz = Math.min(zz, 780 / (p.r - p.l));
-      const lo = p.r - 340 / zz, hi = p.l + 440 / zz;
-      if (lo <= hi) x = clamp(x, lo, hi); else x = (p.l + p.r) / 2 - 50 / zz;
-      x = clamp(x, 540 / zz, world.w - 540 / zz);
+      const pl = p.l, pr = p.r;
+      const solve = (zc: number): number | null => {
+        let lo = Math.max(540 / zc, pr - 340 / zc), hi = Math.min(world.w - 540 / zc, pl + 440 / zc);
+        if (lo > hi + 1e-6) return null;
+        const xc = clamp(x, lo, hi);
+        if (!w || w.l === undefined || w.r === undefined) return xc;
+        const wl = w.l, wr = w.r;
+        const sl = (wl - xc) * zc + 540, sr = (wr - xc) * zc + 540;
+        if ((sl >= 100 && sr <= 880) || sr <= 0 || sl >= 1080) return xc;
+        // slide the smallest amount that puts ??? fully inside the column or fully off the frame, if the target allows it
+        const opts = [wr - 340 / zc, wl + 440 / zc, wr + 540 / zc, wl - 540 / zc].filter((c) => c >= lo - 1e-6 && c <= hi + 1e-6 &&
+          (() => { const a2 = (wl - c) * zc + 540, b2 = (wr - c) * zc + 540; return (a2 >= 99.9 && b2 <= 880.1) || b2 <= 0.1 || a2 >= 1079.9; })());
+        return opts.length ? opts.reduce((m, c) => (Math.abs(c - xc) < Math.abs(m - xc) ? c : m)) : null;
+      };
+      let best: { x: number; z: number } | null = null;
+      for (let d = 0; d <= 0.8 && !best; d += 0.005) {
+        for (const zc of [zz - d, zz + d]) {
+          if (zc < 1 || zc > 2.2) continue;
+          const xc = solve(zc);
+          if (xc !== null) { best = { x: xc, z: zc }; break; }
+        }
+      }
+      if (best) { x = best.x; zz = best.z; }
     }
   }
   const y = clamp(lerp(A.y, B.y, u), STAGE_MID / zz, world.h - (1920 - STAGE_MID) / zz);

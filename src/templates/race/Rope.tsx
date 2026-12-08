@@ -58,13 +58,20 @@ const state = (r: RaceSpec, i: number, f: number) => {
   }
   // the fall: drop to the floor (14 ticks), then lie there in the smoke
   const ft = clamp(after / 14), y = hip + (GROUND - 40 - hip) * ft * ft, k = smooth((after - 14) / 12);
-  // the hyper-speed tumble tucks its arms in (a real tuck, and the spin never flings a limb past the frame edge)
+  // the hyper-speed surger tucks into a tight ball (drawn a touch smaller, falling away from the lens) and turns head over
+  // heels round the body's centre, so the spin stays inside its own lane (Codex QA 2026-12-08: never past x 100 on the left,
+  // never across the next climber); the landing then unfolds FROM that tuck at the same x (no jump at the 14-tick switch)
   const tuck = chaosKind(r, x) === "speed";
+  const TA = { armF: [80, 150] as [number, number], armB: [-70, 150] as [number, number], legF: [-100, 150] as [number, number], legB: [-90, 140] as [number, number] };
+  const land = { armF: [lerp(150, 40, k), 20] as [number, number], armB: [lerp(-140, 70, k), 20] as [number, number], legF: [lerp(20, 96, k), 10] as [number, number], legB: [lerp(-30, 86, k), 6] as [number, number] };
   const pose: Pose = after < 14
-    ? { x: X + 6 + ft * (tuck ? 110 : 18), y, scale: SCALE, torso: 18 * ft, head: 20 * ft, armF: tuck ? [80, 60] : [150, 20], armB: tuck ? [-70, 60] : [-140, -20], legF: [20, 40], legB: [-30, 30] }
-    : { x: X + 24, y: lerp(GROUND - 40, GROUND - 28 * SCALE, k), scale: SCALE, torso: lerp(18, 80, k), head: lerp(20, 10, k), armF: [lerp(150, 40, k), 20], armB: [lerp(-140, 70, k), 20], legF: [lerp(20, 96, k), 10], legB: [lerp(-30, 86, k), 6] };
-  // the hyper-speed surger tumbles head over heels on the way down (one full turn)
-  const spin = chaosKind(r, x) === "speed" ? 360 * easeOut(clamp(after / 14)) : 0;
+    ? tuck
+      ? { x: X + 6, y, scale: SCALE * 0.82, torso: 40, head: 30, ...TA }
+      : { x: X + 6 + ft * 18, y, scale: SCALE, torso: 18 * ft, head: 20 * ft, armF: [150, 20], armB: [-140, -20], legF: [20, 40], legB: [-30, 30] }
+    : tuck
+      ? { x: X + 6, y: lerp(GROUND - 40, GROUND - 28 * SCALE, k), scale: lerp(SCALE * 0.82, SCALE, k), torso: lerp(40, 80, k), head: lerp(30, 10, k), armF: mixL(TA.armF, land.armF, k), armB: mixL(TA.armB, land.armB, k), legF: mixL(TA.legF, land.legF, k), legB: mixL(TA.legB, land.legB, k) }
+      : { x: X + 24, y: lerp(GROUND - 40, GROUND - 28 * SCALE, k), scale: SCALE, torso: lerp(18, 80, k), head: lerp(20, 10, k), ...land };
+  const spin = tuck ? 360 * easeOut(clamp(after / 14)) : 0;
   return { pose, h, after, lying: k, speed: 0, spin };
 };
 // the highest point of climber i (crown, head or top hand) and the lowest (feet) — the pill rides 75 px above the highest
@@ -155,7 +162,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
             <Embers x={j.sh[0]} y={j.sh[1] + 50} k={burn} seed={i + 1} />
             <Racer pose={s.pose} color={x.color} focus={accentOf(i)} glow={out ? (fo.i === i ? 0.6 : 0) : x.winner && f >= fin ? 1.6 : 0.9} dim={out ? lerp(1, 0.55, s.lying) : 1} groundY={out ? GROUND : undefined}
               mystery={x.mystery} strain={strainOf(r, i, f)} prop={propFor(r, x)} rage={rageOf(r, i, f)} lost={out ? s.after : -1}
-              chaos={{ ...chaosOf(r, i, f), trail: [0, -1], dizzy: dizzyOf(r, i, f, 14), spin: s.spin }} />
+              chaos={{ ...chaosOf(r, i, f), trail: [0, -1], dizzy: dizzyOf(r, i, f, 14), spin: s.spin, pivot: s.spin ? pivotOf(s.pose) : undefined }} />
             {out && chaosKind(r, x) === "rage" && (() => { const h = joints(state(r, i, fr(x.out!) - 1).pose).aF.h; return <Shatter x={h[0]} y={h[1]} at={fr(x.out!)} kind="wood" scale={1.3} />; })()}
             {out && (() => { const h = joints(state(r, i, fr(x.out!) - 1).pose).aF.h; return <Impact x={h[0]} y={h[1]} at={fr(x.out!)} size={0.9} />; })()}
             {out && <Impact x={xOf(r, i)} y={GROUND - 20} at={fr(x.out!) + 14} size={chaosKind(r, x) === "speed" ? 1.5 : 1} />}
@@ -180,13 +187,16 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   );
 };
 
+// the tumble pivot: midway between the hip and the shoulders
+const pivotOf = (p: Pose): [number, number] => { const j = joints(p); return [(j.hip[0] + j.sh[0]) / 2, (j.hip[1] + j.sh[1]) / 2]; };
+
 export const rope: LayoutKit = {
   Scene,
   pos: (r, i, f) => {
-    const s = state(r, i, f), j = joints(s.pose), xs = jointXs(j);
-    // the body is drawn rotated round the hip by `spin` during a tumble: rotate the joints the same way for its real reach
-    const a = (s.spin * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a), ys = jointYs(j);
-    const rx = xs.map((x, k) => j.hip[0] + (x - j.hip[0]) * c - (ys[k] - j.hip[1]) * sn);
+    const s = state(r, i, f), j = joints(s.pose), xs = jointXs(j), ys = jointYs(j), [px, py] = pivotOf(s.pose);
+    // the body is drawn rotated round its centre by `spin` during a tumble: rotate the joints the same way for its real reach
+    const a = (s.spin * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a);
+    const rx = xs.map((x, k) => px + (x - px) * c - (ys[k] - py) * sn);
     return { x: xOf(r, i), y: (j.hip[1] + j.sh[1]) / 2 - 40, l: Math.min(...rx) - 36, r: Math.max(...rx) + 36 };
   },
   wide: (r, f) => glide((t) => ({ x: 540, y: followY(r, t) }), f),
