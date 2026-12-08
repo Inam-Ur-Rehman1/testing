@@ -85,7 +85,7 @@ export const isOut = (r: RaceSpec, i: number, f: number) => r.racers[i].out !== 
 // and for the finale: wide → close-up on the winner → back out wide for the debate prompt. Attention resets (r.resets) add a
 // push-in on one racer between the beats (the opening tease on the fake-out lead, any 40 % / 80 % runtime reset).
 // The subject is centred on Zone B (y 850, see zones.ts); at z = 1 the scene maps 1:1 onto the screen.
-export type Focus = { x: number; y: number };
+export type Focus = { x: number; y: number; l?: number; r?: number }; // l / r = the body's real left / right edge (limbs), when known
 export type Cam = { x: number; y: number; z: number };
 type Key = { f: number; target: "wide" | number; z: number };
 export const CLOSE = 1.85, WIN_CLOSE = 1.55, TEASE_Z = 1.35, STAGE_MID = 850;
@@ -148,20 +148,29 @@ export type World = { w: number; h: number };
 export const STAGE: World = { w: 1080, h: 1920 };
 const EDGE = 12; // px a racer keeps from the frame edge when it is in shot
 export const BODY_HALF = 100;
+// every x in a joints object (points are [x, y] pairs, nested in limb groups) — a pose's real left / right reach
+const jointAxis = (j: unknown, k: 0 | 1): number[] => {
+  const out: number[] = [];
+  const walk = (v: unknown) => { if (Array.isArray(v) && v.length === 2 && typeof v[0] === "number") out.push(v[k] as number); else if (v && typeof v === "object") Object.values(v as object).forEach(walk); };
+  walk(j);
+  return out.length ? out : [0];
+};
+export const jointXs = (j: unknown) => jointAxis(j, 0);
+export const jointYs = (j: unknown) => jointAxis(j, 1);
 const REST_HALF = 80; // the other racers' body half-width for the in-or-out-of-frame test (their limbs swing less wide) // half a stickman's width incl. a swung limb (scene px)
 // moving-race push-in framing (Codex QA 2026-12-08): the camera x at zoom z that keeps the target racer(s) fully inside the
 // x 100–880 column and the winner (xs) either fully inside that column too or fully off the frame (owner, 2026-12-08:
 // "close-up hides ???") — never a limb under the side UI or half a silhouette at the edge. null when no x works at this zoom.
-const frameNoCrop = (x0: number, z: number, tgt: number[], xs: number[], world: World, rest: number[] = []): number | null => {
+const frameNoCrop = (x0: number, z: number, tgt: [number, number][], xs: number[], world: World, rest: number[] = []): number | null => {
   const sx = (X: number, cx: number) => 540 + (X - cx) * z, h = BODY_HALF * z;
-  const ok = (cx: number) => tgt.every((X) => sx(X, cx) - h >= 100 && sx(X, cx) + h <= 880) && cx >= 540 / z - 0.01 && cx <= world.w - 540 / z + 0.01;
+  const ok = (cx: number) => tgt.every(([l, r]) => sx(l, cx) >= 100 && sx(r, cx) <= 880) && cx >= 540 / z - 0.01 && cx <= world.w - 540 / z + 0.01;
   const clean = (cx: number) => xs.every((X) => { const c = sx(X, cx); return (c - h >= 100 && c + h <= 880) || c + h <= 0 || c - h >= 1080; })
     && rest.every((X) => { const c = sx(X, cx), g = REST_HALF * z; return (c - g >= 0 && c + g <= 1080) || c + g <= 0 || c - g >= 1080; }); // others: in frame or out
   let x = clamp(x0, 540 / z, world.w - 540 / z);
-  if (tgt.length) { const lo = Math.max(...tgt) + BODY_HALF - 340 / z, hi = Math.min(...tgt) - BODY_HALF + 440 / z; if (lo <= hi) x = clamp(x, lo, hi); }
+  if (tgt.length) { const lo = Math.max(...tgt.map((b) => b[1])) - 340 / z, hi = Math.min(...tgt.map((b) => b[0])) + 440 / z; if (lo <= hi) x = clamp(x, lo, hi); }
   if (ok(x) && clean(x)) return x;
   // candidate slides: each racer's edges brought just inside or just outside the frame
-  const cands = [...xs.flatMap((X) => { const c = sx(X, x); return [c - h - 100, c + h - 880, c + h, c - h - 1080]; }),
+  const cands = [...tgt.flatMap(([l, r]) => [sx(l, x) - 100, sx(r, x) - 880]), ...xs.flatMap((X) => { const c = sx(X, x); return [c - h - 100, c + h - 880, c + h, c - h - 1080]; }),
     ...rest.flatMap((X) => { const c = sx(X, x), g = REST_HALF * z; return [c - g, c + g - 1080, c + g, c - g - 1080]; })].map((d) => x + d / z)
     .filter((cx) => ok(cx) && clean(cx)).sort((p, q) => Math.abs(p - x0) - Math.abs(q - x0));
   return cands.length ? cands[0] : tgt.length ? null : x;
@@ -176,11 +185,12 @@ export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => 
     if (k.target === "wide" || !isMoving(r) || k.z <= camStyle(r).wideZ + 0.01 || r.racers.length < 2) return null;
     if (!framed.has(k)) {
       const t = Math.max(0, k.f), X = pos(k.target, t).x, wi = winnerIndex(r), W = [pos(wi, t).x];
+      const box: [number, number] = [X - BODY_HALF, X + BODY_HALF];
       const rest = r.racers.map((_, i) => i).filter((i) => i !== wi && i !== k.target && (r.racers[i].out === undefined || fr(r.racers[i].out!) > t)).map((i) => pos(i, t).x);
       const floor = Math.max(camStyle(r).wideZ, k.z - 0.12), tries = [k.z];
       for (let d = 0.02; d <= 0.351; d += 0.02) { tries.push(k.z + d); if (k.z - d >= floor - 1e-9) tries.push(k.z - d); }
       let got: { x: number; z: number } | null = null;
-      for (const zc of tries) { const x = frameNoCrop(X, zc, [X], W, world, rest); if (x !== null) { got = { x, z: zc }; break; } }
+      for (const zc of tries) { const x = frameNoCrop(X, zc, [box], W, world, rest); if (x !== null) { got = { x, z: zc }; break; } }
       framed.set(k, got ?? { x: X, z: k.z });
     }
     return framed.get(k)!;
@@ -188,7 +198,16 @@ export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => 
   const at = (k: Key) => {
     if (k.target === "wide") return { ...wide(f), z: k.z };
     const p = pos(k.target, f), g = fit(k);
-    return g ? { x: p.x + (g.x - pos(k.target, Math.max(0, k.f)).x), y: p.y, z: g.z } : { ...p, z: k.z };
+    if (!g) return { ...p, z: k.z };
+    let x = p.x + (g.x - pos(k.target, Math.max(0, k.f)).x), z = g.z;
+    // live limb guard (Codex QA 2026-12-08): when the layout reports the body's real edges (a falling racer's flung arm),
+    // ease the zoom out and slide just enough that the whole pose stays inside x 100–880 — continuous, so no pops
+    if (p.l !== undefined && p.r !== undefined) {
+      z = Math.min(z, 780 / (p.r - p.l));
+      const lo = p.r - 340 / z, hi = p.l + 440 / z;
+      x = lo <= hi ? clamp(x, lo, hi) : (p.l + p.r) / 2 - 50 / z;
+    }
+    return { x, y: p.y, z };
   };
   let a = keys[0], b = keys[0];
   for (let i = 0; i < keys.length; i++) { if (keys[i].f <= f) { a = keys[i]; b = keys[Math.min(keys.length - 1, i + 1)]; } }
@@ -200,7 +219,18 @@ export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => 
   // moving races (Codex QA 2026-12-08): a push-in never CROPS the winner (the ??? the viewer tracks) at the frame edge. The
   // camera slides so the racer the shot is on stays fully inside x 100–880 and the winner is fully inside the column or
   // fully off the frame; when a slide can't do it the zoom tightens (≤ +0.35) or eases out a little (≤ 0.12).
-  const zz = z;
+  let zz = z;
+  // final limb guard on the blended shot: the racer the shot is on (or easing onto) keeps its whole live pose in x 100–880
+  const tgt = a.target !== "wide" ? a.target : b.target;
+  if (tgt !== "wide" && isMoving(r)) {
+    const p = pos(tgt, f);
+    if (p.l !== undefined && p.r !== undefined) {
+      zz = Math.min(zz, 780 / (p.r - p.l));
+      const lo = p.r - 340 / zz, hi = p.l + 440 / zz;
+      if (lo <= hi) x = clamp(x, lo, hi); else x = (p.l + p.r) / 2 - 50 / zz;
+      x = clamp(x, 540 / zz, world.w - 540 / zz);
+    }
+  }
   const y = clamp(lerp(A.y, B.y, u), STAGE_MID / zz, world.h - (1920 - STAGE_MID) / zz);
   return { x, y, z: zz };
 };

@@ -640,6 +640,23 @@ class CreativeDirectorTests(unittest.TestCase):
         self.assertGreater(y0 - y1, 50)  # follows the target up (120 px of target travel, eased)
         self.assertTrue(0 < g[0] < g[1] < g[2] < 500, g)  # a target that jumps 500 px glides over ~1.6 s instead of cutting
 
+    def test_a_falling_racers_animated_limbs_stay_in_the_column_4_35_to_4_80_s(self):
+        # Codex QA 2026-12-08 (fd055d7): SPEED's flung arm was cut at the left edge at 4.60–4.65 s. The camera now guards the
+        # live pose (l / r = the spin-rotated joints) on every blended frame, and the speed tumble tucks its arms inward.
+        r = next(v["race"] for v in sample("rope-climb-race", 6) if any(x.get("out") for x in v["race"]["racers"]))
+        i, t0 = min(((k, x["out"]) for k, x in enumerate(r["racers"]) if "out" in x), key=lambda p: p[1])
+        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(r)}; const out = [];"
+              f" const pos = (k, f) => {{ const x = 300 + 160 * k, u = Math.max(0, Math.min(1, (f - {t0 * 30}) / 14));"
+              f" return k === {i} ? {{ x, y: 900, l: x - 100 - 160 * Math.sin(Math.PI * u), r: x + 100 }} : {{ x, y: 900 }}; }};"
+              f" for (let s = {t0 - 0.25}; s <= {t0 + 0.21}; s += 1 / 60) {{ const f = s * 30, c = m.cameraAt(r, f, pos, () => ({{ x: 540, y: 850 }}), {{ w: 1600, h: 2500 }});"
+              f" const p = pos({i}, f); out.push([s, (p.l - c.x) * c.z + 540, (p.r - c.x) * c.z + 540]); }} console.log(JSON.stringify(out)); }});")
+        res = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], capture_output=True, text=True)
+        for s, a, b in json.loads(res.stdout.strip().splitlines()[-1]):
+            self.assertTrue(a >= 99 and b <= 881, (s, a, b))
+        rope = read(f"{RACE_DIR}/Rope.tsx")
+        self.assertIn("const tuck = chaosKind(r, x) === \"speed\"", rope)  # the tumble tucks inward
+        self.assertIn("jointXs(j)", rope)  # pos reports the animated limb bounds
+
     def test_signature_props(self):
         props = node("spec.ts", "return m.PROPS;")
         self.assertEqual(props, {"EGO": "crown", "PRIDE": "crown", "DISCIPLINE": "headband", "GRIT": "headband", "CONSISTENCY": "headband",

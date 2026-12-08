@@ -1,7 +1,7 @@
 import React from "react";
 import { joints, type Pose } from "../viral/rig";
 import { pillGone, Bubble, clearBubbleY, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, Streaks, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, SPEED_CYCLE, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { ACCENTS, SPEED_CYCLE, jointXs, jointYs, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
 import { lanes, mute, PILL, PILL_H, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -58,8 +58,10 @@ const state = (r: RaceSpec, i: number, f: number) => {
   }
   // the fall: drop to the floor (14 ticks), then lie there in the smoke
   const ft = clamp(after / 14), y = hip + (GROUND - 40 - hip) * ft * ft, k = smooth((after - 14) / 12);
+  // the hyper-speed tumble tucks its arms in (a real tuck, and the spin never flings a limb past the frame edge)
+  const tuck = chaosKind(r, x) === "speed";
   const pose: Pose = after < 14
-    ? { x: X + 6 + ft * 18, y, scale: SCALE, torso: 18 * ft, head: 20 * ft, armF: [150, 20], armB: [-140, -20], legF: [20, 40], legB: [-30, 30] }
+    ? { x: X + 6 + ft * (tuck ? 110 : 18), y, scale: SCALE, torso: 18 * ft, head: 20 * ft, armF: tuck ? [80, 60] : [150, 20], armB: tuck ? [-70, 60] : [-140, -20], legF: [20, 40], legB: [-30, 30] }
     : { x: X + 24, y: lerp(GROUND - 40, GROUND - 28 * SCALE, k), scale: SCALE, torso: lerp(18, 80, k), head: lerp(20, 10, k), armF: [lerp(150, 40, k), 20], armB: [lerp(-140, 70, k), 20], legF: [lerp(20, 96, k), 10], legB: [lerp(-30, 86, k), 6] };
   // the hyper-speed surger tumbles head over heels on the way down (one full turn)
   const spin = chaosKind(r, x) === "speed" ? 360 * easeOut(clamp(after / 14)) : 0;
@@ -180,7 +182,13 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
 
 export const rope: LayoutKit = {
   Scene,
-  pos: (r, i, f) => { const j = joints(state(r, i, f).pose); return { x: xOf(r, i), y: (j.hip[1] + j.sh[1]) / 2 - 40 }; },
+  pos: (r, i, f) => {
+    const s = state(r, i, f), j = joints(s.pose), xs = jointXs(j);
+    // the body is drawn rotated round the hip by `spin` during a tumble: rotate the joints the same way for its real reach
+    const a = (s.spin * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a), ys = jointYs(j);
+    const rx = xs.map((x, k) => j.hip[0] + (x - j.hip[0]) * c - (ys[k] - j.hip[1]) * sn);
+    return { x: xOf(r, i), y: (j.hip[1] + j.sh[1]) / 2 - 40, l: Math.min(...rx) - 36, r: Math.max(...rx) + 36 };
+  },
   wide: (r, f) => glide((t) => ({ x: 540, y: followY(r, t) }), f),
   world: () => WORLD,
   live: liveAt, // "EGO LEADS" → "??? LEADS" → "??? WINS"
