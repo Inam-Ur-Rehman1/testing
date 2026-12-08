@@ -775,6 +775,30 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
         self.assertNotIn("sfx_pack", out["race"])
         self.assertEqual(saved, [f"public/audio/race/{v['id']}.mp3"])
 
+    def test_a_missing_sfx_twin_drops_only_itself_on_both_music_paths(self):
+        """QA finding on PR #33: a missing eleven-tick.mp3 must not disable the valid ElevenLabs SFX, and the cached-music
+        path must validate too (it used to return before the check)."""
+        aspec = importlib.util.spec_from_file_location("assets_sfx", ROOT / "scripts" / "generate-audio-assets.py")
+        assets = importlib.util.module_from_spec(aspec)
+        aspec.loader.exec_module(assets)
+        pack = {"impact": "eleven-impact", "swap": ["crash", "tick"]}
+        for track_exists in (True, False):
+            v = gen.race_video([], "20990102-04", ["rope-climb-race"], tracks=["race-track-4.mp3"], sfx_pack=pack)[0]
+            with tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                (root / "public" / "sfx").mkdir(parents=True); (root / "public" / "audio").mkdir(parents=True)
+                for n in ("eleven-impact", "eleven-crash"):  # eleven-tick.mp3 is missing
+                    (root / "public" / "sfx" / f"{n}.mp3").write_bytes(b"x")
+                if track_exists:
+                    (root / "public" / "audio" / "race-track-4.mp3").write_bytes(b"x")
+                (root / "s.json").write_text(json.dumps({"videos": [v]}))
+                assets.ROOT = str(root)
+                assets.save = lambda *a: None
+                assets.race_music("s.json")
+                out = json.loads((root / "s.json").read_text())["videos"][0]
+            self.assertEqual(out["race"]["sfx_pack"], {"impact": "eleven-impact", "swap": ["crash"]}, track_exists)
+            self.assertEqual("track" in out["race"]["music"], track_exists)
+
     def test_scheduled_runs_never_call_elevenlabs(self):
         daily = read(".github/workflows/daily-forever-render.yml")
         self.assertNotIn("generate-elevenlabs-music", daily)
