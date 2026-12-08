@@ -149,23 +149,43 @@ export const STAGE: World = { w: 1080, h: 1920 };
 const EDGE = 12; // px a racer keeps from the frame edge when it is in shot
 export const BODY_HALF = 100; // half a stickman's width incl. a swung limb (scene px)
 // moving-race push-in framing (Codex QA 2026-12-08): the camera x at zoom z that keeps the target racer(s) fully inside the
-// x 100–880 column and the winner (xs) either fully inside the frame (EDGE margin) or fully off it — never half a
-// silhouette at the frame edge. null when no such x exists at this zoom.
+// x 100–880 column and the winner (xs) either fully inside that column too or fully off the frame (owner, 2026-12-08:
+// "close-up hides ???") — never a limb under the side UI or half a silhouette at the edge. null when no x works at this zoom.
 const frameNoCrop = (x0: number, z: number, tgt: number[], xs: number[], world: World): number | null => {
   const sx = (X: number, cx: number) => 540 + (X - cx) * z, h = BODY_HALF * z;
   const ok = (cx: number) => tgt.every((X) => sx(X, cx) - h >= 100 && sx(X, cx) + h <= 880) && cx >= 540 / z - 0.01 && cx <= world.w - 540 / z + 0.01;
-  const clean = (cx: number) => xs.every((X) => { const c = sx(X, cx); return (c - h >= EDGE && c + h <= 1080 - EDGE) || c + h <= 0 || c - h >= 1080; });
+  const clean = (cx: number) => xs.every((X) => { const c = sx(X, cx); return (c - h >= 100 && c + h <= 880) || c + h <= 0 || c - h >= 1080; });
   let x = clamp(x0, 540 / z, world.w - 540 / z);
   if (tgt.length) { const lo = Math.max(...tgt) + BODY_HALF - 340 / z, hi = Math.min(...tgt) - BODY_HALF + 440 / z; if (lo <= hi) x = clamp(x, lo, hi); }
   if (ok(x) && clean(x)) return x;
   // candidate slides: each racer's edges brought just inside or just outside the frame
-  const cands = xs.flatMap((X) => { const c = sx(X, x); return [c - h - EDGE, c + h - (1080 - EDGE), c + h, c - h - 1080].map((d) => x + d / z); })
+  const cands = xs.flatMap((X) => { const c = sx(X, x); return [c - h - 100, c + h - 880, c + h, c - h - 1080].map((d) => x + d / z); })
     .filter((cx) => ok(cx) && clean(cx)).sort((p, q) => Math.abs(p - x0) - Math.abs(q - x0));
   return cands.length ? cands[0] : tgt.length ? null : x;
 };
 export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => Focus, wide: (f: number) => Focus, world: World = STAGE): Cam => {
   const keys = cameraKeys(r);
-  const at = (k: Key) => (k.target === "wide" ? { ...wide(f), z: k.z } : { ...pos(k.target, f), z: k.z });
+  // moving races (Codex QA + owner "close-up hides ???", 2026-12-08): each push-in KEY is framed once, at its own tick, so
+  // the racer it is on sits fully inside x 100–880 and the winner is fully inside that column too or fully off the frame;
+  // the camera then eases between keys as usual (no per-frame pops). Tighter zoom (≤ +0.35) or a little wider (≤ −0.12).
+  const framed = new Map<Key, { x: number; z: number }>();
+  const fit = (k: Key) => {
+    if (k.target === "wide" || !isMoving(r) || k.z <= camStyle(r).wideZ + 0.01 || r.racers.length < 2) return null;
+    if (!framed.has(k)) {
+      const t = Math.max(0, k.f), X = pos(k.target, t).x, W = [pos(winnerIndex(r), t).x];
+      const floor = Math.max(camStyle(r).wideZ, k.z - 0.12), tries = [k.z];
+      for (let d = 0.02; d <= 0.351; d += 0.02) { tries.push(k.z + d); if (k.z - d >= floor - 1e-9) tries.push(k.z - d); }
+      let got: { x: number; z: number } | null = null;
+      for (const zc of tries) { const x = frameNoCrop(X, zc, [X], W, world); if (x !== null) { got = { x, z: zc }; break; } }
+      framed.set(k, got ?? { x: X, z: k.z });
+    }
+    return framed.get(k)!;
+  };
+  const at = (k: Key) => {
+    if (k.target === "wide") return { ...wide(f), z: k.z };
+    const p = pos(k.target, f), g = fit(k);
+    return g ? { x: p.x + (g.x - pos(k.target, Math.max(0, k.f)).x), y: p.y, z: g.z } : { ...p, z: k.z };
+  };
   let a = keys[0], b = keys[0];
   for (let i = 0; i < keys.length; i++) { if (keys[i].f <= f) { a = keys[i]; b = keys[Math.min(keys.length - 1, i + 1)]; } }
   const u = b.f > a.f ? smooth((f - a.f) / (b.f - a.f)) : 0;
@@ -174,22 +194,9 @@ export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => 
   const z = lerp(A.z, B.z, u) * breathe;
   let x = clamp(lerp(A.x, B.x, u), 540 / z, world.w - 540 / z);
   // moving races (Codex QA 2026-12-08): a push-in never CROPS the winner (the ??? the viewer tracks) at the frame edge. The
-  // camera slides so the racer the shot is on stays fully inside x 100–880 and the winner is fully in frame or fully out;
-  // only when a slide can't do it does the zoom ease out a little (≤ 0.12).
-  let zz = z;
-  if (isMoving(r) && z > camStyle(r).wideZ + 0.01 && r.racers.length > 1) {
-    const main = u < 0.5 && a.target !== "wide" ? a : b.target !== "wide" ? b : a; // the shot the move is heading into
-    const tgt = main.target !== "wide" ? [pos(main.target as number, f).x] : [];
-    const xs = [pos(winnerIndex(r), f).x]; // the ??? / winner the viewer is tracking is never cut at the frame edge
-    const x0 = lerp(A.x, B.x, u);
-    // try the full zoom first, then ease out at most 0.12 in small steps (never below the wide shot) until the winner is
-    // clear of the edge; if even that can't work, keep the full push-in as authored
-    const floor = Math.max(camStyle(r).wideZ, z - 0.12);
-    for (let zc = z; zc >= floor - 1e-9; zc -= 0.02) {
-      const got = frameNoCrop(x0, zc, tgt, xs, world);
-      if (got !== null) { zz = zc; x = got; break; }
-    }
-  }
+  // camera slides so the racer the shot is on stays fully inside x 100–880 and the winner is fully inside the column or
+  // fully off the frame; when a slide can't do it the zoom tightens (≤ +0.35) or eases out a little (≤ 0.12).
+  const zz = z;
   const y = clamp(lerp(A.y, B.y, u), STAGE_MID / zz, world.h - (1920 - STAGE_MID) / zz);
   return { x, y, z: zz };
 };
