@@ -772,6 +772,25 @@
       "date": "2026-12-08",
       "slot": "20261208-16",
       "source": "daily"
+    },
+    {
+      "key": "underdog-comeback:DOUBT+FOCUS+QUICK FIX|observatory-ice",
+      "format": "race",
+      "layout": "underdog-comeback",
+      "racers": [
+        "FOCUS",
+        "QUICK FIX",
+        "DOUBT"
+      ],
+      "winner": "FOCUS",
+      "music": "race-track-5.mp3",
+      "spotlight_palette": "emerald",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "underdog-focus-quick-fix-doubt-20261208-20",
+      "date": "2026-12-08",
+      "slot": "20261208-20",
+      "source": "daily"
     }
   ]
 }
