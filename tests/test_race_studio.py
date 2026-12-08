@@ -1263,6 +1263,39 @@ class VThreeUpgradeTests(unittest.TestCase):
         self.assertIn("aboveHud", read(f"{RACE_DIR}/fx.tsx"))
 
 
+class MineBubbleClearanceTests(unittest.TestCase):
+    """Codex QA of PR #37 (mine-fear-hype-patience-20261208-20): the white TOO SLOW bubble was covered by HYPE's 60 % pill at
+    3.80 s. Each bubble now gets one spot and one hold, planned over every 60 fps frame of its life, >= 20 px from every drawn
+    pill (or it fades before the conflict)."""
+
+    def test_every_drawn_bubble_keeps_20_px_from_every_pill(self):
+        races = [gen.race_video([], f"2099010{k}-04", ["the-mine"], extra=0)[0]["race"] for k in range(1, 7)]
+        mine, spec_ts, fx = (ROOT / RACE_DIR / "Mine.tsx").as_posix(), (ROOT / RACE_DIR / "spec.ts").as_posix(), (ROOT / RACE_DIR / "fx.tsx").as_posix()
+        res = run_bundled(f"""
+import {{ mine, mineHud, mineBubblePlan, mineBesideOf }} from "{mine}";
+import {{ cameraAt, fr }} from "{spec_ts}";
+import {{ bubbleAt }} from "{fx}";
+const rs = {json.dumps(races)};
+console.log(JSON.stringify(rs.flatMap((r: any) => r.racers.flatMap((x: any, i: number) => (x.bubbles ?? []).map((bb: any, k: number) => {{
+  const sp = mineBubblePlan(r, i, k);
+  if (!sp) return [x.name, bb.text, null, null];
+  let gap = Infinity; const a = fr(bb.at);
+  for (let f = a; f <= a + sp.hold + 8; f += 0.5) {{
+    const c = cameraAt(r, f, (q, t) => mine.pos(r, q, t), (t) => mine.wide(r, t), mine.world!(r)), cam = {{ ...c, sx: 0, sy: 0 }}, h = mineHud(r, f, cam);
+    const B = bubbleAt(cam, h.pills[i].x, h.top[i] - 4 + sp.dy, bb.text, sp.side, sp.beside ? mineBesideOf(h, i, sp.side) : undefined);
+    for (const o of h.shown) gap = Math.min(gap, Math.max(o.x - (B.x + B.w), B.x - (o.x + o.w), o.y - (B.y + B.h), B.y - (o.y + o.h)) * cam.z);
+  }}
+  return [x.name, bb.text, sp.hold, gap];
+}})))));
+""")
+        kept = [b for b in res if b[2] is not None]
+        self.assertGreater(len(kept), len(res) // 2)  # most taunts still show
+        for name, text, hold, gap in kept:
+            self.assertGreaterEqual(hold, 22, (name, text))
+            self.assertGreaterEqual(gap, 20 - 0.5, (name, text, gap))
+        self.assertIn("mineBubblePlan(r, i, k)", read(f"{RACE_DIR}/Mine.tsx"))
+
+
 class StoryRotationTests(unittest.TestCase):
     """Codex's story scenes (PR #27 + #29 variants) rotate with a fresh cast + variant every time, spaced by STORY_GAP."""
 
@@ -1430,6 +1463,22 @@ console.log(JSON.stringify({{ plans, frames }}));
                     if not self.race["racers"][i].get("out") or f["t"] < self.race["racers"][i]["out"]:
                         self.assertTrue(r["sl"] >= 108 and r["sr"] <= 872, (f["t"], i, r["sl"], r["sr"]))
 
+    def test_no_climber_is_drawn_past_the_safe_column(self):
+        # Codex QA of PR #37 (rope-intensity-rush-quick-fix-20261209-12): INTENSITY's supporting silhouette was cut by the left
+        # screen edge at 4.0 s in the push to QUICK FIX. Every climber, not just the ???, is now drawn (body, pill and leader)
+        # only while its whole silhouette is inside x 100–880, and the racer a push-in is on stays fully drawn through its fall.
+        for f in self.res["frames"]:
+            for i, q in enumerate(f["racers"]):
+                if q["vis"] > 0.001:
+                    self.assertTrue(q["sl"] >= 100 and q["sr"] <= 880, (f["t"], i, q["sl"], q["sr"], q["vis"]))
+        for i, x in enumerate(self.race["racers"]):
+            at = x.get("out", x.get("slip"))
+            if at is None:
+                continue
+            for f in self.res["frames"]:
+                if at - 0.3 <= f["t"] <= at + 0.5:  # the fall itself, on screen in full
+                    self.assertEqual(f["racers"][i]["vis"], 1, (x["name"], f["t"]))
+
     def test_the_callout_band_is_masked_off_a_fallen_racer_until_the_caption_clears(self):
         rope = read(f"{RACE_DIR}/Rope.tsx")
         self.assertIn('mask={out && capK > 0 ? "url(#rcCap)" : undefined}', rope)
@@ -1485,11 +1534,17 @@ console.log(JSON.stringify({{ cams, gaps }}));
 
     def test_the_camera_never_jumps_between_60_fps_frames(self):
         # 0.80 / 2.80 / 3.27 / 5.03 / 5.08 / 5.87 s jumped ~130–410 px (a fixed scene point) and up to 0.52 zoom in one frame
+        # owner direction (Dec 8 2026, PR #37): the rope camera CUTS between shots and holds one zoom per shot — so no jump and
+        # no zoom change inside a shot; a zoom change is a cut, never closer than 0.3 s to the previous one
         cams = self.res["cams"]
+        cuts = [b["t"] for a, b in zip(cams, cams[1:]) if b["z"] != a["z"]]
         for a, b in zip(cams, cams[1:]):
+            if b["z"] != a["z"]:
+                continue
             sa, sb = 540 + (540 - a["x"]) * a["z"], 540 + (540 - b["x"]) * b["z"]
             self.assertLess(abs(sb - sa), 30, (b["t"], a, b))
-            self.assertLess(abs(b["z"] - a["z"]), 0.03, (b["t"], a["z"], b["z"]))
+        self.assertTrue(4 <= len(cuts) <= 24, cuts)
+        self.assertTrue(all(q - p >= 0.3 for p, q in zip(cuts, cuts[1:])), cuts)
 
     def test_every_push_in_hold_frames_its_racer_and_keeps_the_winner_in_or_out(self):
         w = next(i for i, x in enumerate(self.race["racers"]) if x.get("winner"))
@@ -1514,7 +1569,7 @@ console.log(JSON.stringify({{ cams, gaps }}));
         self.assertNotIn("!bubbleFree(cam, j.head[0]", rope)
         self.assertIn("pillBox(cam, pills[i].x, pills[i].headTop, lift[i], pills[i].w)", rope)  # after the column clamp
         self.assertIn("vis={line.pill[i]} tip={pills[i].tip}", rope)  # pill + leader: planned over time (hudLine), column fit included
-        self.assertIn("const fade = aboveHud(cam, e.top) * (x.mystery ? line.vis[i] : 1);", rope)  # the ??? itself: the same reveal
+        self.assertIn("const fade = aboveHud(cam, e.top) * line.vis[i];", rope)  # every climber itself: the same strict column fade
         self.assertIn("const inFrame = fit ?? bodyInFrame(cam, body ?? [x - BODY_HALF, x + BODY_HALF]);", fx)
         res = run_bundled(f"""
 import {{ BUBBLE_SPOTS, bubbleFree, pillBox, bodyInFrame, colFit }} from "{(ROOT / RACE_DIR / 'fx.tsx').as_posix()}";
@@ -1545,15 +1600,16 @@ console.log(JSON.stringify({{ pill, onIt: bubbleFree(cam, 400, pill.y + 60, "TOO
 import {{ rope }} from "{(ROOT / RACE_DIR / 'Rope.tsx').as_posix()}";
 import {{ cameraAt }} from "{(ROOT / RACE_DIR / 'spec.ts').as_posix()}";
 console.log(JSON.stringify({json.dumps(races)}.map((r) => {{
-  let shift = 0, dz = 0, prev = null;
+  let shift = 0, gap = 99, prev = null, cut = -99;
   for (let k = 0; k <= Math.round(r.seconds * 60); k++) {{
     const c = cameraAt(r, k / 2, (i, f) => rope.pos(r, i, f), (f) => rope.wide(r, f), rope.world!(r));
-    if (prev) {{ shift = Math.max(shift, Math.abs((540 - c.x) * c.z - (540 - prev.x) * prev.z)); dz = Math.max(dz, Math.abs(c.z - prev.z)); }}
+    if (prev && c.z === prev.z) shift = Math.max(shift, Math.abs((540 - c.x) * c.z - (540 - prev.x) * prev.z));
+    if (prev && c.z !== prev.z) {{ gap = Math.min(gap, k / 60 - cut); cut = k / 60; }}
     prev = c;
   }}
-  return [shift, dz];
+  return [shift, gap];
 }})));
 """)
-        for k, (shift, dz) in enumerate(worst):
-            self.assertLess(shift, 30, (k, shift))
-            self.assertLess(dz, 0.03, (k, dz))
+        for k, (shift, gap) in enumerate(worst):
+            self.assertLess(shift, 30, (k, shift))  # inside a shot (the rope camera cuts between shots, one zoom per shot)
+            self.assertGreaterEqual(gap, 0.3, (k, gap))

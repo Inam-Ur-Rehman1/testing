@@ -188,7 +188,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         const burn = x.role === "burnout" && !out ? clamp((f - (fr(x.out ?? r.finish) - 150)) / 120) : 0;
         // the ??? is revealed only once its silhouette fits the column, together with its pill and leader (Codex QA 2026-12-08:
         // it entered clipped at the right edge at 5.52 s)
-        const fade = aboveHud(cam, e.top) * (x.mystery ? line.vis[i] : 1);
+        const fade = aboveHud(cam, e.top) * line.vis[i];
         if (fade <= 0.01) return null;
         return (
           <g key={i} opacity={fade} mask={out && capK > 0 ? "url(#rcCap)" : undefined}>
@@ -255,9 +255,10 @@ export const hudAt = (r: RaceSpec, f: number, cam: CamState) => {
 export const BUBBLE_HOLD = 48, BUBBLE_MIN_HOLD = 22;
 // the HUD planned over the whole race (Codex QA 2026-12-08, re-test of b31abe3), on every 60 fps frame (half tick) with the real
 // (shake-free) camera, memoized per race:
-// - `vis`: the ??? body, pill and leader: shown only while its WHOLE drawn silhouette is inside x 100–880 (no tolerance), all
-//   three fading together over 6 ticks into and out of every such stretch (it leaked 7–18 px past x 880 at 5.75–5.77 s, and
-//   on its way out at 0.87 / 3.35 s). Every other racer: `fit` as is.
+// - `vis`: every climber's body, pill and leader: shown only while its WHOLE drawn silhouette is inside x 100–880 (no
+//   tolerance), all three fading together over 6 ticks into and out of every such stretch (the ??? leaked 7–18 px past x 880
+//   at 5.75–5.77 s and on its way out at 0.87 / 3.35 s; Codex QA of PR #37: INTENSITY was cut by the left screen edge at
+//   4.0 s in the push to QUICK FIX). The racer a push-in is on is kept inside by the camera, so its fall stays on screen.
 // - `pill`: each pill's opacity (Zone B fade × out-fade × vis). A pill that fades never comes back until it has held steady
 //   for 0.2 s and then fades back in over 0.2 s (every dip in the last 24 frames in which the racer was visible caps it), so a supporting counter gives one uninterrupted fade out instead of a
 //   faint 3-frame return (QUICK FIX at 9.15–9.22 s).
@@ -275,9 +276,9 @@ export const hudLine = (r: RaceSpec) => {
     safe.push(r.racers.map((_, i) => { const [l, rr] = silX(r, i, f); return (l - cam.x) * cam.z + 540 >= 100 && (rr - cam.x) * cam.z + 540 <= 880; }));
   }
   const vis = fit.map((row) => [...row]);
-  r.racers.forEach((x, i) => {
-    if (!x.mystery) return;
-    // the ??? is drawn only on frames where ALL of its silhouette is inside x 100–880, fading over 6 ticks toward every frame
+  r.racers.forEach((_, i) => {
+    // every climber (the ??? since Codex QA 2026-12-08; every supporting climber since the re-test of PR #37: INTENSITY was
+    // cut by the left screen edge at 4.0 s in the push to QUICK FIX) is drawn only on frames where ALL of its silhouette is inside x 100–880, fading over 6 ticks toward every frame
     // where it is not — in before a reveal, out ahead of an exit — so no part of it ever shows past the column
     let last = -Infinity;
     const dist = safe.map((row, n) => (row[i] ? n - last : ((last = n), 0)));
@@ -287,17 +288,16 @@ export const hudLine = (r: RaceSpec) => {
       vis[n][i] = clamp(Math.min(dist[n], next - n) / REVEAL_FADE);
     }
   });
-  // every dip in the window caps the pill: hold 0.2 s, then fade back in over 0.2 s. The ??? counts only the frames in which
-  // its body could be seen, so its pill fades in WITH the body at the reveal; everyone else counts being off the column too.
+  // every dip in the window caps the pill: hold 0.2 s, then fade back in over 0.2 s. Only the frames in which the body could
+  // be seen count, so a pill fades in and out WITH its body at the column edge.
   const back = (n: number, q: number) => clamp((n - q - HUD_HOLD / 2) / (HUD_HOLD / 2));
   const pill = raw.map((row, n) => row.map((_, i) => {
-    const mys = !!r.racers[i].mystery;
     let m = 1;
     for (let q = Math.max(0, n - HUD_HOLD); q <= n; q++) {
-      if (mys && vis[q][i] <= 0 && q !== n) continue;
-      m = Math.min(m, Math.max(mys ? raw[q][i] : raw[q][i] * vis[q][i], back(n, q)));
+      if (vis[q][i] <= 0 && q !== n) continue;
+      m = Math.min(m, Math.max(raw[q][i], back(n, q)));
     }
-    return mys ? m * vis[n][i] : m;
+    return m * vis[n][i];
   }));
   const out = { pill, vis };
   lines.set(r, out);

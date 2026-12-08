@@ -1,8 +1,8 @@
 import React from "react";
 import { rand } from "../../components/Draw";
 import { joints, type Limb, type Pose } from "../viral/rig";
-import { pillGone, Bubble, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, SPEED_CYCLE, TICK, chaosKind, chaosOf, clamp, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Ore, type RaceRacer, type RaceSpec } from "./spec";
+import { pillGone, Bubble, BUBBLE_SPOTS, type BubbleSpot, bubbleFree, pillBox, type CamState, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
+import { ACCENTS, SPEED_CYCLE, TICK, cameraAt, chaosKind, chaosOf, clamp, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Ore, type RaceRacer, type RaceSpec } from "./spec";
 import { lanes, mute, PILL, PILL_H, pillWidth } from "./zones";
 import { shoulderOf, solvePose, type P2 } from "./ik";
 import type { LayoutKit, Sfx } from "./kit";
@@ -134,6 +134,49 @@ const followY = (r: RaceSpec, f: number) =>
     const s = state(r, i, f);
     return { top: s.top - PILL.above - PILL_H, bottom: s.Fy + 12 };
   }), { top: ORE_Y - 70, bottom: ORE_Y + 70 }]);
+// the pill HUD at tick f under camera cam: each miner's pill top (stacked) and the box of every pill that is drawn (grown for
+// its pop) — what a speech bubble must keep clear of
+export const mineHud = (r: RaceSpec, f: number, cam: CamState) => {
+  const pills = r.racers.map((_, i) => pillIn(r, i, f)), lift = pillLifts((tt) => r.racers.map((_, i) => pillIn(r, i, tt)), f, cam);
+  const top = r.racers.map((_, i) => pills[i].headTop - PILL.above - PILL_H - lift[i]);
+  const boxes = r.racers.map((x, i) => (1 - pillGone(x.out, r.finish, f / TICK) > 0.01 ? pillBox(cam, pills[i].x, pills[i].headTop, lift[i], pills[i].w) : null));
+  return { pills, lift, top, boxes, shown: boxes.filter((b): b is NonNullable<typeof b> => !!b) };
+};
+// the scene x of miner i's drawn pill edge on a beside bubble's side
+export const mineBesideOf = (h: ReturnType<typeof mineHud>, i: number, side: 1 | -1) => {
+  const b = h.boxes[i];
+  return b ? (side > 0 ? b.x + b.w : b.x) : h.pills[i].x;
+};
+// the ONE spot and the ONE continuous hold of bubble k of miner i (Codex QA of PR #37: HYPE's 60 % pill covered the white TOO
+// SLOW bubble at 3.80 s, mine-fear-hype-patience-20261208-20), the same plan as the rope: every 60 fps frame of its life (pop,
+// hold, fade) is checked with the real (shake-free) camera, and the first of BUBBLE_SPOTS (above the pill, beside it, below)
+// that keeps >= 20 px from every drawn pill on all of them wins. If none does, the spot clear for the longest unbroken run from
+// the start, its hold cut so the fade ends before the conflict (>= 22 ticks, else the bubble is left out).
+export const MINE_BUBBLE_HOLD = 48, MINE_BUBBLE_MIN_HOLD = 22, MINE_BUBBLE_GAP = 20;
+const minePlans = new WeakMap<RaceSpec, Map<string, (BubbleSpot & { hold: number }) | null>>();
+export const mineBubblePlan = (r: RaceSpec, i: number, k: number) => {
+  let m = minePlans.get(r);
+  if (!m) minePlans.set(r, (m = new Map()));
+  const key = `${i}:${k}`;
+  if (m.has(key)) return m.get(key)!;
+  const bb = r.racers[i].bubbles![k], t0 = fr(bb.at), cands = BUBBLE_SPOTS(xOf(i) > 520 ? -1 : 1), run = cands.map(() => -1);
+  const end = t0 + MINE_BUBBLE_HOLD + 8;
+  for (let tt = t0; tt <= end + 1e-9; tt += 0.5) {
+    const c = cameraAt(r, tt, (q, ff) => posOf(r, q, ff), (ff) => wideOf(r, ff), WORLD), cam: CamState = { ...c, sx: 0, sy: 0 };
+    const h = mineHud(r, tt, cam), hx = state(r, i, tt).j.head[0];
+    cands.forEach((sp, q) => {
+      if (run[q] < 0 && !bubbleFree(cam, hx, h.top[i] - 4 + sp.dy, bb.text, sp.side, h.shown, MINE_BUBBLE_GAP, sp.beside ? mineBesideOf(h, i, sp.side) : undefined)) run[q] = tt - t0;
+    });
+    if (run[0] >= 0 && run.every((v) => v >= 0)) break;
+  }
+  const all = run.findIndex((v) => v < 0), best = run.indexOf(Math.max(...run));
+  const hold = all >= 0 ? MINE_BUBBLE_HOLD : Math.floor(run[best] - 8 - 0.5);
+  const got = all >= 0 ? { ...cands[all], hold } : hold >= MINE_BUBBLE_MIN_HOLD ? { ...cands[best], hold } : null;
+  m.set(key, got);
+  return got;
+};
+const posOf = (r: RaceSpec, i: number, f: number) => { const j = state(r, i, f).j; return { x: xOf(i), y: (j.hip[1] + j.sh[1]) / 2 - 40 }; };
+const wideOf = (r: RaceSpec, f: number) => glide((t) => ({ x: 540, y: followY(r, t) }), f);
 const liveAt = (r: RaceSpec, f: number) => {
   if (f >= fr(r.finish)) return `${r.racers[winnerIndex(r)].name} WINS`;
   return `${r.racers[leaderAt(r, "mine", (i, t) => depth(r, i, t), f, 0.005)].name} LEADS`;
@@ -196,7 +239,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const w = winnerIndex(r), fin = fr(r.finish), fo = focusAt(r, f), ore = oreOf(r), oc = ORE_RGB[ore];
   const st = r.racers.map((_, i) => state(r, i, f)), Wj = st[w].j;
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
-  const pills = r.racers.map((_, i) => pillIn(r, i, f)), lift = pillLifts((tt) => r.racers.map((_, i) => pillIn(r, i, tt)), f, cam);
+  const hud = mineHud(r, f, cam), { pills, lift } = hud;
   const broke = f >= fin ? easeOut((f - fin) / 6) : 0, pulse = 0.85 + 0.15 * Math.sin(f / 6);
   return (
     <svg viewBox={`0 0 ${WORLD.w} ${WORLD.h}`} width={WORLD.w} height={WORLD.h} style={{ position: "absolute", left: 0, top: 0 }}>
@@ -273,7 +316,11 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
             {out && x.role !== "breaker" && <Smoke x={X - 10} y={s.Fy - 8} at={fr(x.out!) + 10} seed={i + 7} scale={1.1} />}
             {out && x.role !== "breaker" && <Impact x={s.j.hip[0]} y={s.Fy - 30} at={fr(x.out!) + (x.role === "surge" ? 8 : 12)} size={x.role === "surge" ? 1.4 : 0.8} />}
             {x.slip !== undefined && <Impact x={X + 40} y={s.Fy - 160} at={fr(x.slip)} size={0.9} />}
-            {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={s.j.head[0] + (X > 520 ? -16 : 16)} y={s.j.head[1] - 30} text={bb.text} at={fr(bb.at)} side={X > 520 ? -1 : 1} />)}
+            {(x.bubbles ?? []).map((bb, k) => {
+              // one spot and one continuous hold, clear of every pill (mineBubblePlan): never under a counter, never moved per frame
+              const sp = mineBubblePlan(r, i, k);
+              return sp ? <Bubble key={k} x={s.j.head[0]} y={hud.top[i] - 4 + sp.dy} text={bb.text} at={fr(bb.at)} hold={sp.hold} side={sp.side} beside={sp.beside ? mineBesideOf(hud, i, sp.side) : undefined} /> : null;
+            })}
           </g>
         );
       })}
@@ -298,8 +345,8 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
 
 export const mine: LayoutKit = {
   Scene,
-  pos: (r, i, f) => { const j = state(r, i, f).j; return { x: xOf(i), y: (j.hip[1] + j.sh[1]) / 2 - 40 }; },
-  wide: (r, f) => glide((t) => ({ x: 540, y: followY(r, t) }), f),
+  pos: posOf,
+  wide: wideOf,
   world: () => WORLD,
   live: liveAt, // "RUSH LEADS" → "WILLPOWER LEADS" → "PATIENCE WINS"
   milestone: liveAt,
