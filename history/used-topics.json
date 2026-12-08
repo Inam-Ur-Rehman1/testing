@@ -752,6 +752,26 @@
       "date": "2026-12-08",
       "slot": "20261208-12",
       "source": "daily"
+    },
+    {
+      "key": "mountain-climb-race:???+HYPE+LAZINESS+LUCK",
+      "format": "race",
+      "layout": "mountain-climb-race",
+      "racers": [
+        "LAZINESS",
+        "LUCK",
+        "???",
+        "HYPE"
+      ],
+      "winner": "???",
+      "spotlight_palette": "crimson",
+      "music": "race-track-7.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "mountain-laziness-luck-hype-20261208-16",
+      "date": "2026-12-08",
+      "slot": "20261208-16",
+      "source": "daily"
     }
   ]
 }
