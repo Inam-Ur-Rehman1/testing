@@ -694,6 +694,26 @@
       "date": "2026-12-08",
       "slot": "20261208-00",
       "source": "daily"
+    },
+    {
+      "key": "rising-flood-chamber:ADRENALINE+HABIT+OBSESSION+OVERDRIVE|closing-walls-hatch-sunset",
+      "format": "race",
+      "layout": "rising-flood-chamber",
+      "racers": [
+        "OBSESSION",
+        "ADRENALINE",
+        "OVERDRIVE",
+        "HABIT"
+      ],
+      "winner": "HABIT",
+      "music": "race-track-5.mp3",
+      "spotlight_palette": "silver-blue",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "flood-obsession-adrenaline-overdrive-20261208-04",
+      "date": "2026-12-08",
+      "slot": "20261208-04",
+      "source": "daily"
     }
   ]
 }
