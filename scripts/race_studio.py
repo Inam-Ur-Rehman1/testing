@@ -848,6 +848,10 @@ def check(video, used, safety, mode="fresh"):
 STORIES = ("underdog-comeback", "rising-flood-chamber")
 STORY_SHORT = {"underdog-comeback": "underdog", "rising-flood-chamber": "flood"}
 STORY_GAP = 3  # a story only when none is in the last 3 videos
+# HELD (Gemini Studio decision in the daily brief, Dec 8 2026: "Not Selected on Day 1" 17.74 % stayed, "The Walls Keep
+# Closing"): both stories are PAUSED: never picked by the rotation, still renderable with --layout. Lift a hold only when
+# the brief logs it lifted.
+STORIES_PAUSED = ("underdog-comeback", "rising-flood-chamber")
 STORY_SECONDS = 19.3  # story.ts STORY_SECONDS
 STORY_TRACKS = ("race-track-5.mp3", "race-track-6.mp3")  # story.ts StoryOptions.music
 SETTINGS = {"observatory": ("observatory", "beacon"), "radio-station": ("radio station", "signal"), "greenhouse": ("greenhouse", "pump")}
@@ -871,11 +875,12 @@ def _pool(*kinds):
 
 
 def stories_due(races):
-    """The stories that may take the next slot, least-recently-used first: none if a story is in the last STORY_GAP videos."""
+    """The stories that may take the next slot, least-recently-used first: none if a story is in the last STORY_GAP videos.
+    A held story (STORIES_PAUSED) is never due."""
     if any(h.get("layout") in STORIES for h in races[-STORY_GAP:]):
         return []
     last = lambda s: max((i for i, h in enumerate(races) if h.get("layout") == s), default=-1)
-    return sorted(STORIES, key=lambda s: (last(s), STORIES.index(s)))
+    return sorted((s for s in STORIES if s not in STORIES_PAUSED), key=lambda s: (last(s), STORIES.index(s)))
 
 
 def build_story(story, slot, races, tracks, rnd, used_keys, recent):

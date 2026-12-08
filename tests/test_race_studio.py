@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1265,9 +1266,28 @@ class VThreeUpgradeTests(unittest.TestCase):
 class StoryRotationTests(unittest.TestCase):
     """Codex's story scenes (PR #27 + #29 variants) rotate with a fresh cast + variant every time, spaced by STORY_GAP."""
 
-    def test_variants_rotate_and_never_repeat(self):
+    def _agd(self):
         spec = importlib.util.spec_from_file_location("agd", ROOT / "scripts" / "auto-generate-daily.py")
         agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(agd)
+        return agd
+
+    def test_held_stories_never_take_a_slot(self):
+        # Gemini Studio decision (daily brief, Dec 8 2026): underdog-comeback + rising-flood-chamber are HELD
+        self.assertEqual(set(rs.STORIES_PAUSED), {"underdog-comeback", "rising-flood-chamber"})
+        self.assertEqual(rs.stories_due([]), [])
+        agd, hist = self._agd(), []
+        for k in range(36):
+            v, res, e = agd.race_video(hist, f"209901{k // 6 + 1:02d}-{k % 6 * 4:02d}")
+            self.assertTrue(agd.passed(res))
+            self.assertNotIn(e["layout"], rs.STORIES_PAUSED, e["slot"])
+            hist.append(e)
+        v, res, e = agd.race_video([], "20990101-00", ["underdog-comeback"])  # still renderable on request (--layout)
+        self.assertEqual(e["layout"], "underdog-comeback")
+
+    def test_variants_rotate_and_never_repeat(self):
+        agd = self._agd()
+        held = mock.patch.object(rs, "STORIES_PAUSED", ())  # the rotation logic itself, as if no story were held
+        held.start(); self.addCleanup(held.stop)
         hist, seen = [], []
         for k in range(36):
             v, res, e = agd.race_video(hist, f"209901{k // 6 + 1:02d}-{k % 6 * 4:02d}")
