@@ -734,6 +734,24 @@
       "date": "2026-12-08",
       "slot": "20261208-08",
       "source": "daily"
+    },
+    {
+      "key": "smart-vs-hard:BRAINS+FORCE|rollers-400kg",
+      "format": "race",
+      "layout": "smart-vs-hard",
+      "racers": [
+        "FORCE",
+        "BRAINS"
+      ],
+      "winner": "BRAINS",
+      "spotlight_palette": "cool-cyan",
+      "music": "race-track-6.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "smart-force-brains-20261208-12",
+      "date": "2026-12-08",
+      "slot": "20261208-12",
+      "source": "daily"
     }
   ]
 }
