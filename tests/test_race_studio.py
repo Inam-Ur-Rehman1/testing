@@ -480,7 +480,11 @@ class AttentionResetTests(unittest.TestCase):
             for st in r["resets"]:
                 c = camera(r, [st["at"] + 0.9], pos, wide=(540, 850))[0]
                 self.assertGreater(c["z"], 1.18 if layout in rs.MOVING else 1.25, (layout, st))
-                self.assertLess(abs(c["x"] - max(540 / c["z"], min(1080 - 540 / c["z"], pos[st["focus"]][0]))), 2)
+                if layout in rs.MOVING:  # the camera may slide so no racer is half-cropped; the focus stays fully framed
+                    sx = 540 + (pos[st["focus"]][0] - c["x"]) * c["z"]
+                    self.assertTrue(0 <= sx - 70 * c["z"] and sx + 70 * c["z"] <= 1080, (layout, st, c))  # focus body in frame
+                else:
+                    self.assertLess(abs(c["x"] - max(540 / c["z"], min(1080 - 540 / c["z"], pos[st["focus"]][0]))), 2)
 
     def test_one_neon_focus_per_beat(self):
         for layout in rs.LAYOUTS:
@@ -616,7 +620,13 @@ class CreativeDirectorTests(unittest.TestCase):
             cams = camera(r, [t for t, _ in outs] + [r["finish"] + 0.4, r["seconds"] - 0.05], pos, wide=(540, 850))
             for (t, i), c in zip(outs, cams):
                 self.assertTrue((1.25 if layout == rs.LEVER else 1.30) <= c["z"] <= 1.36, (layout, t, c))
-                self.assertLess(abs(c["x"] - max(540 / c["z"], min(1080 - 540 / c["z"], pos[i][0]))), 2)
+                # the failing racer is framed (fully inside x 100–880); no racer is half-cropped at the frame edge (Codex QA 2026-12-08)
+                sx = lambda X: 540 + (X - c["x"]) * c["z"]
+                h = 100 * c["z"]
+                self.assertTrue(100 - 1 <= sx(pos[i][0]) - h and sx(pos[i][0]) + h <= 880 + 1, (layout, t, c))
+                for q in range(n):
+                    a, b = sx(pos[q][0]) - h, sx(pos[q][0]) + h
+                    self.assertTrue((a >= 11 and b <= 1069) or b <= 1 or a >= 1079, (layout, t, q, a, b))
             self.assertLess(cams[-2]["z"], 1.3)
             self.assertLess(cams[-1]["z"], 1.15)
         # the follow shot: the camera tracks a moving wide target (here a target that climbs 300 px)

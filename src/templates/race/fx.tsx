@@ -316,6 +316,18 @@ export const bubbleBox = (x: number, y: number, text: string, side: 1 | -1): Box
   const w = textWidth(text, BUBBLE.size, 0.5) + 36;
   return { x: x + side * 30 - (side < 0 ? w : 0), y: y - BUBBLE.h - 24, w, h: BUBBLE.h };
 };
+// the bubble anchor y raised (scene px) until its box clears every given box it overlaps in x by `gap` (Codex QA 2026-12-08:
+// a TOO SLOW bubble sat under a neighbour's stacked name pill)
+export const clearBubbleY = (x: number, y: number, text: string, side: 1 | -1, boxes: Box[], gap = 14) => {
+  const b = bubbleBox(x, y, text, side);
+  let bottom = b.y + b.h;
+  for (let guard = 0; guard < 6; guard++) {
+    const hit = boxes.find((k) => k.x < b.x + b.w + gap && k.x + k.w > b.x - gap && k.y < bottom + gap && k.y + k.h > bottom - b.h - gap);
+    if (!hit) break;
+    bottom = hit.y - gap;
+  }
+  return y + (bottom - (b.y + b.h));
+};
 export const bubbleOn = (f: number, at: number, hold = 48) => f >= at && f <= at + hold + 8;
 export const Bubble: React.FC<{ x: number; y: number; text: string; at: number; hold?: number; side?: 1 | -1 }> = ({ x, y, text, at, hold = 48, side = 1 }) => {
   const f = useTick();

@@ -146,6 +146,23 @@ export const cameraKeys = (r: RaceSpec): Key[] => {
 // pan anywhere that keeps the full screen inside the world.
 export type World = { w: number; h: number };
 export const STAGE: World = { w: 1080, h: 1920 };
+const EDGE = 12; // px a racer keeps from the frame edge when it is in shot
+export const BODY_HALF = 100; // half a stickman's width incl. a swung limb (scene px)
+// moving-race push-in framing (Codex QA 2026-12-08): the camera x at zoom z that keeps the target racer(s) fully inside the
+// x 100–880 column and the winner (xs) either fully inside the frame (EDGE margin) or fully off it — never half a
+// silhouette at the frame edge. null when no such x exists at this zoom.
+const frameNoCrop = (x0: number, z: number, tgt: number[], xs: number[], world: World): number | null => {
+  const sx = (X: number, cx: number) => 540 + (X - cx) * z, h = BODY_HALF * z;
+  const ok = (cx: number) => tgt.every((X) => sx(X, cx) - h >= 100 && sx(X, cx) + h <= 880) && cx >= 540 / z - 0.01 && cx <= world.w - 540 / z + 0.01;
+  const clean = (cx: number) => xs.every((X) => { const c = sx(X, cx); return (c - h >= EDGE && c + h <= 1080 - EDGE) || c + h <= 0 || c - h >= 1080; });
+  let x = clamp(x0, 540 / z, world.w - 540 / z);
+  if (tgt.length) { const lo = Math.max(...tgt) + BODY_HALF - 340 / z, hi = Math.min(...tgt) - BODY_HALF + 440 / z; if (lo <= hi) x = clamp(x, lo, hi); }
+  if (ok(x) && clean(x)) return x;
+  // candidate slides: each racer's edges brought just inside or just outside the frame
+  const cands = xs.flatMap((X) => { const c = sx(X, x); return [c - h - EDGE, c + h - (1080 - EDGE), c + h, c - h - 1080].map((d) => x + d / z); })
+    .filter((cx) => ok(cx) && clean(cx)).sort((p, q) => Math.abs(p - x0) - Math.abs(q - x0));
+  return cands.length ? cands[0] : tgt.length ? null : x;
+};
 export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => Focus, wide: (f: number) => Focus, world: World = STAGE): Cam => {
   const keys = cameraKeys(r);
   const at = (k: Key) => (k.target === "wide" ? { ...wide(f), z: k.z } : { ...pos(k.target, f), z: k.z });
@@ -155,9 +172,26 @@ export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => 
   const A = at(a), B = at(b);
   const breathe = a.target === "wide" && b.target === "wide" ? 1 + 0.018 * Math.sin(f / 70) : 1;
   const z = lerp(A.z, B.z, u) * breathe;
-  const x = clamp(lerp(A.x, B.x, u), 540 / z, world.w - 540 / z);
-  const y = clamp(lerp(A.y, B.y, u), STAGE_MID / z, world.h - (1920 - STAGE_MID) / z);
-  return { x, y, z };
+  let x = clamp(lerp(A.x, B.x, u), 540 / z, world.w - 540 / z);
+  // moving races (Codex QA 2026-12-08): a push-in never CROPS the winner (the ??? the viewer tracks) at the frame edge. The
+  // camera slides so the racer the shot is on stays fully inside x 100–880 and the winner is fully in frame or fully out;
+  // only when a slide can't do it does the zoom ease out a little (≤ 0.12).
+  let zz = z;
+  if (isMoving(r) && z > camStyle(r).wideZ + 0.01 && r.racers.length > 1) {
+    const main = u < 0.5 && a.target !== "wide" ? a : b.target !== "wide" ? b : a; // the shot the move is heading into
+    const tgt = main.target !== "wide" ? [pos(main.target as number, f).x] : [];
+    const xs = [pos(winnerIndex(r), f).x]; // the ??? / winner the viewer is tracking is never cut at the frame edge
+    const x0 = lerp(A.x, B.x, u);
+    // try the full zoom first, then ease out at most 0.12 in small steps (never below the wide shot) until the winner is
+    // clear of the edge; if even that can't work, keep the full push-in as authored
+    const floor = Math.max(camStyle(r).wideZ, z - 0.12);
+    for (let zc = z; zc >= floor - 1e-9; zc -= 0.02) {
+      const got = frameNoCrop(x0, zc, tgt, xs, world);
+      if (got !== null) { zz = zc; x = got; break; }
+    }
+  }
+  const y = clamp(lerp(A.y, B.y, u), STAGE_MID / zz, world.h - (1920 - STAGE_MID) / zz);
+  return { x, y, z: zz };
 };
 // v3 follow camera (z = 1): the camera y that keeps every box (scene y top → bottom, pill included) inside Zone B (screen y
 // 430–1280) when the pack fits, else the one that keeps the HIGHEST box clear of the header (the strict rule)

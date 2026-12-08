@@ -1,6 +1,6 @@
 import React from "react";
 import { joints, type Pose } from "../viral/rig";
-import { pillGone, Bubble, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, Streaks, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
+import { pillGone, Bubble, clearBubbleY, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, Streaks, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
 import { ACCENTS, SPEED_CYCLE, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
 import { lanes, mute, PILL, PILL_H, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
@@ -159,7 +159,11 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
             {out && <Impact x={xOf(r, i)} y={GROUND - 20} at={fr(x.out!) + 14} size={chaosKind(r, x) === "speed" ? 1.5 : 1} />}
             {out && <Smoke x={xOf(r, i) + 24} y={GROUND - 10} at={fr(x.out!) + 14} seed={i + 7} scale={1.3} />}
             {x.slip !== undefined && <Impact x={j.aF.h[0]} y={j.aF.h[1]} at={fr(x.slip)} size={0.8} />}
-            {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={j.head[0]} y={pills[i].headTop - PILL.above - PILL_H - lift[i] - 4} text={bb.text} at={fr(bb.at)} side={xOf(r, i) > 520 ? -1 : 1} />)}
+            {(x.bubbles ?? []).map((bb, k) => {
+              const side = xOf(r, i) > 520 ? -1 : 1;
+              const others = pills.map((p, q) => ({ x: p.x - p.w / 2, y: p.headTop - PILL.above - PILL_H - lift[q], w: p.w, h: PILL_H })).filter((_, q) => q !== i);
+              return <Bubble key={k} x={j.head[0]} y={clearBubbleY(j.head[0], pills[i].headTop - PILL.above - PILL_H - lift[i] - 4, bb.text, side, others)} text={bb.text} at={fr(bb.at)} side={side} />;
+            })}
           </g>
         );
       })}
