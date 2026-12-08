@@ -253,6 +253,27 @@ HOOKS = {
     MINE: "{Q} quits one hit before the {ore} while {W} keeps swinging.",
     HATERS: "{A}, {B} and {C} throw bricks at {W}, who catches every one and builds stairs.",
 }
+# Experiment A (Gemini [SCRIPT APPROVED FOR CLAUDE CODE], daily brief Dec 8 2026): the next build-with-haters videos run these
+# three title / script variants, in order, on the UNCHANGED v3 layout (19.3 s, the v3 beats, cameras): a clean single-variable
+# test of the "X vs Y vs Z: Who Builds Highest?" hook. Each runs once (its cast key) and only if it passes every gate —
+# otherwise that slot gets the usual random cast. Cast = 3 haters (fall order: sits down 4.2 s, walks off 9.0 s, goes quiet
+# 16.6 s) + the builder (knocked two steps down 13.4 s, wins 18.3 s); one jeer per hater.
+HATERS_PACK = [
+    {"key": "haters-focus", "title": "Ego vs Envy vs Focus: Who Builds Highest?", "bet": "WHO BUILDS HIGHEST?",
+     "cast": ["EGO", "ENVY", "DOUBT", "FOCUS"], "callouts": ["EGO SITS DOWN", "ENVY WALKS OFF", "LOST TWO STEPS", "DOUBT GOES QUIET"],
+     "bubbles": [(0.6, "THAT WON'T HOLD"), (2.3, "STILL TOO LOW"), (10.6, "TRY WITHOUT US")],
+     "end_prompt": "WHO DID YOU PICK?", "pin": "Did you expect Focus to use the next brick that way?"},
+    {"key": "haters-routine", "title": "Pride vs Regret vs Routine: Who Builds Highest?", "bet": "WHO BUILDS HIGHEST?",
+     "cast": ["PRIDE", "EXCUSES", "REGRET", "ROUTINE"], "callouts": ["PRIDE SITS DOWN", "EXCUSES WALKS OFF", "LOST TWO STEPS", "REGRET GOES QUIET"],
+     "bubbles": [(0.6, "THAT LOOKS SMALL"), (2.3, "WHY KEEP BUILDING?"), (10.6, "STILL NOT THERE")],
+     # the script's "WHICH MINDSET ARE YOU?" is too wide for the one-line prompt at >= 60 px (the safe-zone gate), so the
+     # layout's own approved "WHICH ONE ARE YOU?"
+     "end_prompt": "WHICH ONE ARE YOU?", "pin": "Would you have kept building after losing those two steps?"},
+    {"key": "haters-patience", "title": "Anger vs Comfort vs Patience: Who Builds Highest?", "bet": "WHO BUILDS HIGHEST?",
+     "cast": ["ANGER", "COMFORT", "DISTRACTION", "PATIENCE"], "callouts": ["ANGER SITS DOWN", "COMFORT WALKS OFF", "LOST TWO STEPS", "DISTRACTION GOES QUIET"],
+     "bubbles": [(0.6, "YOU'RE STILL HERE"), (2.3, "LEAVE THAT THERE"), (10.6, "LOOK OVER HERE")],
+     "end_prompt": "WHO DID YOU PICK?", "pin": "Which moment changed your pick from Anger to Patience?"},
+]
 CTAS = ["Who did you pick?", "Who did you bet on?", "Which one are you?", "Did you guess the winner?"]
 PINS = ["Who did you pick before the end?", "Which one did you bet on?", "Who did you think would win?",
         "Which one are you right now?", "Did you guess right? Who did you pick?"]
@@ -534,6 +555,17 @@ def build_race(layout, rnd, recent_winners, used_casts, recent_variants=()):
             ore = fresh(list(ORES), str)
             spec = {"finish": fin, "ore": ore}
             names = {"S": sg, "Q": q, "B": b, "W": w, "ORE": ORES[ore]}
+        elif layout == HATERS and attempt < len(HATERS_PACK):  # Experiment A: the approved script pack first, in order
+            pk = HATERS_PACK[attempt]
+            a_, b_, c_, w = pk["cast"]
+            t1, t2, t3, over, fin = BEAT[0], BEAT[1], BEAT[2], BEAT[3], FINISH  # the scripted beats, exactly
+            A = {"name": a_, "role": "hater", "out": t1, "callout": pk["callouts"][0], "bubbles": [{"at": pk["bubbles"][0][0], "text": pk["bubbles"][0][1]}]}
+            Bh = {"name": b_, "role": "hater", "out": t2, "callout": pk["callouts"][1], "bubbles": [{"at": pk["bubbles"][1][0], "text": pk["bubbles"][1][1]}]}
+            C = {"name": c_, "role": "hater", "out": over, "callout": pk["callouts"][3], "bubbles": [{"at": pk["bubbles"][2][0], "text": pk["bubbles"][2][1]}]}
+            W = {"name": w, "role": "builder", "winner": True, "slip": t3, "callout": pk["callouts"][2]}
+            racers = [A, Bh, C, W]
+            spec = {"finish": fin, "script": pk["key"]}
+            names = {"A": a_, "B": b_, "C": c_, "W": w, "PACK": pk}
         elif layout == HATERS:  # 3 haters throw bricks; the builder catches each one and lays it as the next stair
             pool = [n for n in TRAITS["loser"] if n not in ("PANIC", "NERVES")]
             if len(pool) < 3:  # a tiny library (tests): borrow from every trait list
@@ -579,6 +611,8 @@ def build_race(layout, rnd, recent_winners, used_casts, recent_variants=()):
         headers = [h.replace("{ORE}", ORES.get(spec.get("ore", "diamond"), "DIAMONDS")) for h in headers]
         spec.update({"layout": layout, "racers": racers, "header": rnd.choice(headers),
                      "end_prompt": rnd.choice(PROMPTS[layout if layout in PROMPTS else "other"])})
+        if names.get("PACK"):  # Experiment A: the approved bet and prompt
+            spec.update({"header": names["PACK"]["bet"], "end_prompt": names["PACK"]["end_prompt"]})
         if layout in UNDERDOG:
             spec["twist"] = "underdog"
         if layout in STAMPS:
@@ -685,6 +719,9 @@ def plan_resets(r, lead, fixed=()):
 
 
 def seo(layout, names, rnd):
+    if names.get("PACK"):  # Experiment A: the approved title + pinned comment (the hook sentence and CTA as usual)
+        pk, fmt = names["PACK"], {k: title_case(v) for k, v in names.items() if isinstance(v, str)}
+        return pk["title"], HOOKS[layout].format(**fmt), rnd.choice(CTAS), pk["pin"]
     fmt = {k: (title_case(v) if isinstance(v, str) else v) for k, v in names.items()}
     fmt["haz"] = str(names.get("HAZ", "wave")).lower()
     fmt["ore"] = str(names.get("ORE", "diamonds")).lower()
