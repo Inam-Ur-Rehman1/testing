@@ -4,6 +4,7 @@ Run: python3 -m unittest discover -s tests -v
 import datetime as dt
 import importlib.util
 import json
+import random
 import math
 import os
 import re
@@ -1290,6 +1291,42 @@ class ExperimentAPackTests(unittest.TestCase):
             self.assertAlmostEqual(r["seconds"], 19.3)
             self.assertEqual([b for x in r["racers"][:3] for b in [(x["bubbles"][0]["at"], x["bubbles"][0]["text"])]], [tuple(b) for b in pk["bubbles"]])
             self.assertEqual([r["racers"][i]["callout"] for i in (0, 1, 3, 2)], pk["callouts"])
+
+    def test_a_blocked_variant_falls_back_to_a_normal_cast_never_a_later_one(self):
+        # Codex QA of PR #38 (bf14dde): when the next unused variant is blocked, the slot gets a normal cast
+        first, second = rs.HATERS_PACK[0], rs.HATERS_PACK[1]
+        self.assertIs(rs.pack_next([]), first)
+        got = rs.build_race(rs.HATERS, random.Random(7), [first["cast"][3]], set(), (), rs.pack_next([]))  # winner on cooldown
+        spec, names = got[0], got[1]
+        self.assertNotIn("script", spec)
+        self.assertNotIn("PACK", names)
+        self.assertNotEqual([x["name"] for x in spec["racers"]], second["cast"])
+        self.assertIs(rs.pack_next([]), first)  # still next: nothing was consumed
+
+    def test_consumption_is_read_from_full_history_in_every_mode(self):
+        old = [{"format": "race", "key": f"x:{k}"} for k in range(rs.REPEAT_WINDOW + 5)]
+        aired = [{"format": "race", "layout": rs.HATERS, "key": rs.cast_key(rs.HATERS, rs.HATERS_PACK[0]["cast"]), "script": rs.HATERS_PACK[0]["key"]}]
+        self.assertIs(rs.pack_next(aired + old), rs.HATERS_PACK[1])  # aired long ago, outside the rotate window: still used
+        no_tag = [{"format": "race", "key": rs.cast_key(rs.HATERS, p["cast"])} for p in rs.HATERS_PACK[:2]]
+        self.assertIs(rs.pack_next(no_tag), rs.HATERS_PACK[2])  # matched by its exact cast too
+        self.assertIsNone(rs.pack_next(aired + no_tag + [{"script": rs.HATERS_PACK[2]["key"]}]))
+        for mode in rs.VARIETY_MODES:  # reuse ignores every used cast, but never re-picks a pack variant
+            got = rs.build_race(rs.HATERS, random.Random(3), [], rs.variety_casts(aired + old, mode), (), rs.pack_next(aired + no_tag + [{"script": rs.HATERS_PACK[2]["key"]}]))
+            self.assertNotIn("script", got[0], mode)
+
+    def test_live_history_airs_each_variant_once_in_order(self):
+        live = json.loads((ROOT / "history" / "used-topics.json").read_text(encoding="utf-8"))
+        hist = live if isinstance(live, list) else live.get("used", live.get("history", []))
+        spec = importlib.util.spec_from_file_location("agd", ROOT / "scripts" / "auto-generate-daily.py")
+        agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(agd)
+        hist, aired = list(hist), []
+        for k in range(48):
+            v, res, e = agd.race_video(hist, f"209901{k // 6 + 1:02d}-{k % 6 * 4:02d}")
+            self.assertTrue(agd.passed(res), res)
+            if e.get("script"):
+                aired.append(e["script"])
+            hist.append(e)
+        self.assertEqual(aired, [p["key"] for p in rs.HATERS_PACK])
 
 
 class StoryRotationTests(unittest.TestCase):

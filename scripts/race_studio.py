@@ -348,6 +348,15 @@ def recent_variants(races, layout, n=None):
     return [h["key"].split("|")[1] for h in [h for h in races if h.get("layout") == layout and "|" in h.get("key", "")][-n:]]
 
 
+def pack_next(races):
+    """Experiment A: the next approved build-with-haters variant that has not aired, or None. Consumption is read from the FULL
+    history in every variety mode (fresh / rotate / reuse) — by its `script` field, or by its exact cast — so a variant airs
+    once and the pack never skips ahead (Codex QA of PR #38, bf14dde)."""
+    keys = {h.get("key") for h in races}
+    done = {h.get("script") for h in races} | {p["key"] for p in HATERS_PACK if cast_key(HATERS, p["cast"]) in keys}
+    return next((p for p in HATERS_PACK if p["key"] not in done), None)
+
+
 def variety_casts(races, mode):
     """The cast keys a new video must avoid: all of history (fresh), the last REPEAT_WINDOW races (rotate), none (reuse)."""
     if mode == "reuse":
@@ -452,7 +461,7 @@ def _how(x, fin, text="HOW?!"):
     x.setdefault("bubbles", []).append({"at": round(fin + 0.15, 2), "text": text})
 
 
-def build_race(layout, rnd, recent_winners, used_casts, recent_variants=()):
+def build_race(layout, rnd, recent_winners, used_casts, recent_variants=(), pack=None):
     """One cast + beat schedule for `layout`; returns (spec, names dict for titles) or None if no fresh cast was found.
     v3 beats (user, 2026-12-07): a twist inside 0:03–0:05, then ≈ every 4.6 s, the decisive late overtake ≈ 1.7 s before the
     win at ≈ 18.3 s, a 0.4 s celebration, then the stamp + prompt overlay for 0.6 s (≈ 19.3 s in all)."""
@@ -555,8 +564,8 @@ def build_race(layout, rnd, recent_winners, used_casts, recent_variants=()):
             ore = fresh(list(ORES), str)
             spec = {"finish": fin, "ore": ore}
             names = {"S": sg, "Q": q, "B": b, "W": w, "ORE": ORES[ore]}
-        elif layout == HATERS and attempt < len(HATERS_PACK):  # Experiment A: the approved script pack first, in order
-            pk = HATERS_PACK[attempt]
+        elif layout == HATERS and pack is not None and attempt == 0:  # Experiment A: only the NEXT unused variant (pack_next);
+            pk = pack  # blocked (winner cooldown, a used cast) → a normal cast this slot, never a later variant
             a_, b_, c_, w = pk["cast"]
             t1, t2, t3, over, fin = BEAT[0], BEAT[1], BEAT[2], BEAT[3], FINISH  # the scripted beats, exactly
             A = {"name": a_, "role": "hater", "out": t1, "callout": pk["callouts"][0], "bubbles": [{"at": pk["bubbles"][0][0], "text": pk["bubbles"][0][1]}]}
