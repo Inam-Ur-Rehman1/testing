@@ -1,6 +1,6 @@
 import React from "react";
 import { joints, type Pose } from "../viral/rig";
-import { pillGone, Bubble, BUBBLE_SPOTS, type BubbleSpot, bubbleFree, pillBox, colFit, pillDropY, type CamState, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, Streaks, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
+import { pillGone, Bubble, BUBBLE_SPOTS, type BubbleSpot, bubbleFree, pillBox, colFit, pillDropY, pillShift, zoneFade, type CamState, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, Streaks, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
 import { ACCENTS, STAGE_MID, SPEED_CYCLE, cameraAt, jointXs, jointYs, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
 import { lanes, mute, PILL, PILL_H, ZONE, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
@@ -128,7 +128,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
   const won = f >= fin ? smooth((f - fin) / 6) : 0;
   // each climber's whole actor HUD (pill, leader, bubble) shows only while its drawn silhouette fits the column (see hudAt)
-  const hud = hudAt(r, f, cam), { pills, lift } = hud;
+  const hud = hudAt(r, f, cam), { pills, lift } = hud, line = hudLineAt(r, f);
   // the fail callout's band (Zone C) is masked off a fallen climber while a callout is up: a body the camera swings down
   // through y 1300-1520 as it opens out never shows behind the caption (Codex QA 2026-12-08, re-test of 42d814b, 5.57 s)
   const capK = calloutK(r, f), capY = (Y: number) => cam.y + (Y - STAGE_MID - cam.sy) / cam.z;
@@ -184,7 +184,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         const burn = x.role === "burnout" && !out ? clamp((f - (fr(x.out ?? r.finish) - 150)) / 120) : 0;
         // the ??? is revealed only once its silhouette fits the column, together with its pill and leader (Codex QA 2026-12-08:
         // it entered clipped at the right edge at 5.52 s)
-        const fade = aboveHud(cam, e.top) * (x.mystery ? hud.fit[i] : 1);
+        const fade = aboveHud(cam, e.top) * (x.mystery ? line.vis[i] : 1);
         if (fade <= 0.01) return null;
         return (
           <g key={i} opacity={fade} mask={out && capK > 0 ? "url(#rcCap)" : undefined}>
@@ -212,7 +212,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       {/* the name pills ride 75 px above the highest point, on top of everything in the scene */}
       {r.racers.map((x, i) => (
         <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} name={x.name} value={`${pctAt(r, i, f)}%`}
-          color={x.color} focus={accentOf(i)} out={ex[i].s.after >= 0} gone={pillGone(x.out, r.finish, t)} fit={hud.fit[i]} tip={pills[i].tip} popAge={ex[i].s.after >= 0 ? undefined : popAgeOf((tt) => Math.floor(pctAt(r, i, tt) / 25), f)} />
+          color={x.color} focus={accentOf(i)} out={ex[i].s.after >= 0} gone={pillGone(x.out, r.finish, t)} vis={line.pill[i]} tip={pills[i].tip} popAge={ex[i].s.after >= 0 ? undefined : popAgeOf((tt) => Math.floor(pctAt(r, i, tt) / 25), f)} />
       ))}
     </svg>
   );
@@ -249,6 +249,57 @@ export const hudAt = (r: RaceSpec, f: number, cam: CamState) => {
 // wins. If none is, the spot clear for the longest unbroken run from the start, with the hold cut so the fade ends inside it
 // (>= 22 ticks of hold, else the bubble is left out). The bubble is then drawn on every frame of that hold, no per-frame check.
 export const BUBBLE_HOLD = 48, BUBBLE_MIN_HOLD = 22;
+// the HUD planned over the whole race (Codex QA 2026-12-08, re-test of b31abe3), on every 60 fps frame (half tick) with the real
+// (shake-free) camera, memoized per race:
+// - `vis`: the ??? body, pill and leader. Once fully out (fit 0) it stays hidden until its WHOLE drawn silhouette is inside
+//   x 100–880 (no tolerance), then all three fade in together over 6 ticks from that first safe frame (it leaked 7–18 px past
+//   x 880 at 5.75–5.77 s). Every other racer: `fit` as is.
+// - `pill`: each pill's opacity (Zone B fade × out-fade × vis). A pill that fades never comes back until it has held steady
+//   for 0.2 s and then fades back in over 0.2 s (every dip in the last 24 frames in which the racer was visible caps it), so a supporting counter gives one uninterrupted fade out instead of a
+//   faint 3-frame return (QUICK FIX at 9.15–9.22 s).
+export const HUD_HOLD = 24, REVEAL_FADE = 12;
+const lines = new WeakMap<RaceSpec, { pill: number[][]; vis: number[][] }>();
+export const hudLine = (r: RaceSpec) => {
+  const got = lines.get(r);
+  if (got) return got;
+  const N = Math.ceil(r.seconds * TICK * 2) + 2, raw: number[][] = [], fit: number[][] = [], safe: boolean[][] = [];
+  for (let n = 0; n <= N; n++) {
+    const f = n / 2, c = cameraAt(r, f, (q, ff) => bodyOf(r, q, ff), (ff) => rope.wide(r, ff), WORLD), cam: CamState = { ...c, sx: 0, sy: 0 };
+    const h = hudAt(r, f, cam);
+    raw.push(r.racers.map((x, i) => { const p = h.pills[i]; return zoneFade(cam, { x: p.x - p.w / 2 + pillShift(cam, p.x, p.w), y: h.top[i], w: p.w, h: PILL_H }) * (1 - pillGone(x.out, r.finish, f / TICK)); }));
+    fit.push(h.fit);
+    safe.push(r.racers.map((_, i) => { const [l, rr] = silX(r, i, f); return (l - cam.x) * cam.z + 540 >= 100 && (rr - cam.x) * cam.z + 540 <= 880; }));
+  }
+  const vis = fit.map((row) => [...row]);
+  r.racers.forEach((x, i) => {
+    if (!x.mystery) return;
+    let shown = fit[0][i] >= 0.99, from = -REVEAL_FADE;
+    for (let n = 0; n <= N; n++) {
+      if (shown && fit[n][i] <= 0) shown = false;
+      else if (!shown && safe[n][i]) { shown = true; from = n; }
+      vis[n][i] = shown ? Math.min(fit[n][i], clamp((n - from) / REVEAL_FADE)) : 0;
+    }
+  });
+  // every dip in the window caps the pill: hold 0.2 s, then fade back in over 0.2 s. The ??? counts only the frames in which
+  // its body could be seen, so its pill fades in WITH the body at the reveal; everyone else counts being off the column too.
+  const back = (n: number, q: number) => clamp((n - q - HUD_HOLD / 2) / (HUD_HOLD / 2));
+  const pill = raw.map((row, n) => row.map((_, i) => {
+    const mys = !!r.racers[i].mystery;
+    let m = 1;
+    for (let q = Math.max(0, n - HUD_HOLD); q <= n; q++) {
+      if (mys && vis[q][i] <= 0 && q !== n) continue;
+      m = Math.min(m, Math.max(mys ? raw[q][i] : raw[q][i] * vis[q][i], back(n, q)));
+    }
+    return mys ? m * vis[n][i] : m;
+  }));
+  const out = { pill, vis };
+  lines.set(r, out);
+  return out;
+};
+export const hudLineAt = (r: RaceSpec, f: number) => {
+  const L = hudLine(r), n = Math.max(0, Math.min(L.pill.length - 1, Math.round(f * 2)));
+  return { pill: L.pill[n], vis: L.vis[n] };
+};
 const plans = new WeakMap<RaceSpec, Map<string, (BubbleSpot & { hold: number }) | null>>();
 // the scene x of climber i's drawn pill edge on a beside bubble's side (the pill as drawn, grown for its pop)
 export const besideOf = (h: ReturnType<typeof hudAt>, i: number, side: 1 | -1) => {

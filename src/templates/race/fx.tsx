@@ -636,7 +636,7 @@ export const pillBox = (cam: CamState, x: number, headTop: number, lift: number,
   return { x: cx - gw / 2, y: y + PILL_H / 2 - gh / 2, w: gw, h: gh };
 };
 export const HeadPill: React.FC<{ x: number; headTop: number; feetY: number; lift?: number; name: string; value?: string; color: string;
-  focus?: Accent | null; out?: boolean; popAge?: number; gone?: number; body?: [number, number]; fit?: number; tip?: number }> = ({ x, headTop, feetY, lift = 0, name, value = "", color, focus = null, out = false, popAge, gone = 0, body, fit, tip }) => {
+  focus?: Accent | null; out?: boolean; popAge?: number; gone?: number; body?: [number, number]; fit?: number; tip?: number; vis?: number }> = ({ x, headTop, feetY, lift = 0, name, value = "", color, focus = null, out = false, popAge, gone = 0, body, fit, tip, vis }) => {
   const cam = useCam();
   const w = pillWidth(name, value, measure), h = PILL_H;
   const y = headTop - PILL.above - h - lift, below = false;
@@ -646,7 +646,8 @@ export const HeadPill: React.FC<{ x: number; headTop: number; feetY: number; lif
   // together as the body re-enters — measured on the real drawn body (`body` = scene l / r incl. limbs) before the column
   // clamp, so a clamped pill can never point at a racer that is off screen (re-test of 8d86821, 0.80 s)
   const inFrame = fit ?? bodyInFrame(cam, body ?? [x - BODY_HALF, x + BODY_HALF]);
-  const k = zoneFade(cam, { x: x - w / 2 + dx, y, w, h }) * (1 - gone) * inFrame;
+  // `vis`: a layout that plans its pills over time (Rope's hudLine) passes the final opacity, which replaces this frame's own
+  const k = vis ?? zoneFade(cam, { x: x - w / 2 + dx, y, w, h }) * (1 - gone) * inFrame;
   if (k <= 0.01) return null;
   const cx = x + dx, sc = out ? 1 : popScale(popAge, 0.22);
   const ring = focus ? ACCENTS[focus] : out ? OFF_WHITE_RGB : mute(color);

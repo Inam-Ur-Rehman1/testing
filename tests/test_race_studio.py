@@ -1302,7 +1302,8 @@ def run_bundled(source):
 class RopeHudContinuityTests(unittest.TestCase):
     """Codex QA of PR #35 at 42d814b (2026-12-08), same fixture: TOO SLOW vanished on single 60 fps frames (0.65 / 0.73 / 0.82 /
     1.42–1.58 s, QUICK FIX's at 3.40 s), SPEED's pill blinked at 1.42–1.60 s, the ??? entered clipped with its counter at
-    5.52–5.87 s, and SPEED's resting leg showed behind SPEED FALLS at 5.57–5.65 s."""
+    5.52–5.87 s, and SPEED's resting leg showed behind SPEED FALLS at 5.57–5.65 s. Re-test of b31abe3: the ??? still leaked
+    7–18 px past x 880 at 5.75–5.77 s, and QUICK FIX's pill came back faint for 3 frames at 9.17–9.20 s."""
 
     @classmethod
     def setUpClass(cls):
@@ -1310,20 +1311,19 @@ class RopeHudContinuityTests(unittest.TestCase):
         assert video["id"] == "rope-speed-quick-fix-adrenaline-20990102-04", video["id"]
         cls.race = video["race"]
         rope, spec_ts, fx = (ROOT / RACE_DIR / "Rope.tsx").as_posix(), (ROOT / RACE_DIR / "spec.ts").as_posix(), (ROOT / RACE_DIR / "fx.tsx").as_posix()
-        zones = (ROOT / RACE_DIR / "zones.ts").as_posix()
         cls.res = run_bundled(f"""
-import {{ rope, ropeShape, hudAt, bubblePlan, besideOf, calloutK }} from "{rope}";
+import {{ rope, ropeShape, hudAt, hudLine, bubblePlan, besideOf, calloutK }} from "{rope}";
 import {{ cameraAt, fr }} from "{spec_ts}";
-import {{ bubbleAt, zoneFade, pillShift }} from "{fx}";
-import {{ PILL_H }} from "{zones}";
+import {{ bubbleAt }} from "{fx}";
 const r = {json.dumps(video["race"])};
 const W = rope.world!(r), frames: any[] = [];
 const plans = r.racers.map((x: any, i: number) => (x.bubbles ?? []).map((_: any, k: number) => bubblePlan(r, i, k)));
+const L = hudLine(r);
 for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{
   const f = n / 2, c = cameraAt(r, f, (i, t) => rope.pos(r, i, t), (t) => rope.wide(r, t), W), cam = {{ ...c, sx: 0, sy: 0 }};
   const h = hudAt(r, f, cam), S = (x: number) => (x - cam.x) * cam.z + 540, SY = (y: number) => (y - cam.y) * cam.z + 850;
   const racers = r.racers.map((x: any, i: number) => {{
-    const p = h.pills[i], pill = h.k[i] * zoneFade(cam, {{ x: p.x - p.w / 2 + pillShift(cam, p.x, p.w), y: h.top[i], w: p.w, h: PILL_H }});
+    const p = h.pills[i], nn = Math.min(n, L.pill.length - 1), pill = L.pill[nn][i], vis = L.vis[nn][i];  // exactly what renders
     const sh = ropeShape(r, i, f), xs: number[] = [sh.head.c[0] - sh.head.r, sh.head.c[0] + sh.head.r], ys: number[] = [sh.head.c[1] + sh.head.r];
     for (const [a, b, w] of sh.segs) xs.push(a[0] - w, b[0] - w, a[0] + w, b[0] + w), ys.push(a[1] + w, b[1] + w);
     // every bubble drawn on this frame (its plan's continuous hold): the screen gap to the nearest other drawn pill
@@ -1335,7 +1335,7 @@ for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{
       for (const o of h.shown) gap = Math.min(gap, Math.max(o.x - (B.x + B.w), B.x - (o.x + o.w), o.y - (B.y + B.h), B.y - (o.y + o.h)) * cam.z);
       return [k, gap];
     }}).filter(Boolean);
-    return {{ pill, fit: h.fit[i], sl: S(Math.min(...xs)), sr: S(Math.max(...xs)), sb: SY(Math.max(...ys)), bub }};
+    return {{ pill, vis, fit: h.fit[i], sl: S(Math.min(...xs)), sr: S(Math.max(...xs)), sb: SY(Math.max(...ys)), bub }};
   }});
   frames.push({{ t: n / 60, cap: calloutK(r, f), racers }});
 }}
@@ -1367,9 +1367,14 @@ console.log(JSON.stringify({{ plans, frames }}));
         for i, x in enumerate(self.race["racers"]):
             s = [f["racers"][i]["pill"] for f in frames]
             for n in range(1, len(s) - 1):
-                if s[n] < s[n - 1] - 0.05:  # a drop that comes back within 0.4 s is a blink
-                    back = [m for m in range(n + 1, min(len(s), n + 24)) if s[m] > s[n] + 0.05 and s[m] >= s[n - 1] - 0.05]
-                    self.assertFalse(back, (x["name"], frames[n]["t"], s[n - 1], s[n]))
+                self.assertLessEqual(s[n] - s[n - 1], 0.2, (x["name"], frames[n]["t"]))  # never pops back in on one frame
+                if s[n] < s[n - 1] - 0.02:  # once a pill starts to fade it does not come back, even faintly, within 0.4 s
+                    back = [m for m in range(n + 1, min(len(s), n + 24)) if s[m] > s[n] + 0.02]
+                    self.assertFalse(back, (x["name"], frames[n]["t"], s[n - 1], s[n], [frames[m]["t"] for m in back[:3]]))
+        # QUICK FIX at 9.10–10.40 (the second fall): one uninterrupted fade out, no ghost return
+        qf = [f["racers"][1]["pill"] for f in frames if 9.10 <= f["t"] <= 10.40]
+        top = qf.index(min(qf))
+        self.assertTrue(all(a >= b for a, b in zip(qf, qf[1:top + 1])), qf[:top + 1])
         for f in frames:
             if 1.0 <= f["t"] <= 1.7:  # the opening tease push-in on SPEED: its pill stays fully on
                 self.assertEqual(f["racers"][0]["pill"], 1, f["t"])
@@ -1381,8 +1386,10 @@ console.log(JSON.stringify({{ plans, frames }}));
                 if q["pill"] > 0.01:
                     self.assertTrue(q["sl"] >= 100 - 28 and q["sr"] <= 880 + 28, (f["t"], i, q))
             q = f["racers"][mystery]
-            if 5.30 <= f["t"] <= 5.90 and (q["sr"] > 880 + 28 or q["sl"] < 100 - 28):
-                self.assertEqual(q["fit"], 0, (f["t"], q))  # ??? body, pill and leader hidden together until it fits
+            if 5.30 <= f["t"] <= 5.90:
+                if q["vis"] > 0.001:  # the reveal: no drawn part of the ??? past x 880 (or before x 100)
+                    self.assertTrue(q["sl"] >= 100 and q["sr"] <= 880, (f["t"], q))
+                self.assertAlmostEqual(q["pill"], q["vis"], places=6, msg=f["t"])  # body, pill and leader fade in together
         # frame 0: every racer and counter on screen
         self.assertTrue(all(q["pill"] == 1 and q["fit"] == 1 for q in self.res["frames"][0]["racers"]))
 
@@ -1469,8 +1476,8 @@ console.log(JSON.stringify({{ cams, gaps }}));
         self.assertIn("const sp = bubblePlan(r, i, k);", rope)  # one spot + one continuous hold per bubble, no per-frame check
         self.assertNotIn("!bubbleFree(cam, j.head[0]", rope)
         self.assertIn("pillBox(cam, pills[i].x, pills[i].headTop, lift[i], pills[i].w)", rope)  # after the column clamp
-        self.assertIn("fit={hud.fit[i]} tip={pills[i].tip}", rope)  # pill + leader show only while the silhouette fits the column
-        self.assertIn("const fade = aboveHud(cam, e.top) * (x.mystery ? hud.fit[i] : 1);", rope)  # so does the ??? itself
+        self.assertIn("vis={line.pill[i]} tip={pills[i].tip}", rope)  # pill + leader: planned over time (hudLine), column fit included
+        self.assertIn("const fade = aboveHud(cam, e.top) * (x.mystery ? line.vis[i] : 1);", rope)  # the ??? itself: the same reveal
         self.assertIn("const inFrame = fit ?? bodyInFrame(cam, body ?? [x - BODY_HALF, x + BODY_HALF]);", fx)
         res = run_bundled(f"""
 import {{ BUBBLE_SPOTS, bubbleFree, pillBox, bodyInFrame, colFit }} from "{(ROOT / RACE_DIR / 'fx.tsx').as_posix()}";
