@@ -726,6 +726,11 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
             self.cache(root, ["race-track-1.mp3", "race-track-3.mp3"], sfx=["eleven-impact"])
             self.assertEqual(rs.cached_tracks(root), ["race-track-1.mp3", "race-track-3.mp3"])
             self.assertEqual(rs.cached_sfx(root), {"impact": "eleven-impact"})
+            (root / "public" / "sfx" / "eleven-crash.mp3").write_bytes(b"x")
+            m = json.loads((root / "public" / "audio" / "race-tracks.json").read_text())
+            m["sfx"].append({"file": "eleven-crash.mp3", "licence": "commercial:starter"})
+            (root / "public" / "audio" / "race-tracks.json").write_text(json.dumps(m))
+            self.assertEqual(rs.cached_sfx(root), {"impact": "eleven-impact", "swap": ["crash"]})  # ElevenLabs twin of a synth SFX
         with tempfile.TemporaryDirectory() as d:
             self.cache(Path(d), ["race-track-1.mp3"], licence="free")
             self.assertEqual(rs.cached_tracks(Path(d)), [])  # a track without a commercial licence is never used

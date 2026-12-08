@@ -44,7 +44,7 @@ export type RaceSpec = {
   weather?: Weather; // base weather
   resets?: RaceReset[]; // attention resets between the beats (the generator keeps a reset at least every 4 s)
   music?: { seed?: number; track?: string }; // track = a cached ElevenLabs file in public/audio (race-track-N.mp3); none → procedural synth
-  sfx_pack?: { impact?: string; whoosh?: string }; // cached ElevenLabs SFX in public/sfx, layered on the impacts / push-ins when present
+  sfx_pack?: { impact?: string; whoosh?: string; swap?: string[] }; // cached ElevenLabs SFX in public/sfx, layered on the impacts / push-ins when present
   hazard?: Hazard; // escape-chase only; default "fire"
   twist?: "underdog"; // the winner starts last while the others flash "TOO SLOW", then overtakes
   task?: Task; // smart-vs-hard: grindstone vs dull axe / the stone carved into a wheel / a plank bridge / log rollers

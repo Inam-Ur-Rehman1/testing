@@ -337,7 +337,8 @@ def race_music(path_json="scripts.json"):
         if track:
             print(f"⚠ {v['id']}: {track} is missing — procedural synth fallback")
             m.pop("track"); v["audio"] = f"race/{v['id']}.mp3"; changed = True
-        for name in list(race.get("sfx_pack", {}).values()):
+        pack = race.get("sfx_pack", {})
+        for name in [v for k, v in pack.items() if k != "swap"] + [f"eleven-{n}" for n in pack.get("swap", [])]:
             if not os.path.exists(os.path.join(ROOT, "public", "sfx", f"{name}.mp3")):
                 race.pop("sfx_pack", None); changed = True
                 break

@@ -103,6 +103,60 @@
   ],
   "sfx": [
     {
+      "file": "eleven-air-whoosh.mp3",
+      "source": "elevenlabs:sound-effects",
+      "model": "eleven_text_to_sound_v2",
+      "seconds": 0.6,
+      "prompt": "Quick air whoosh swish, a short fast swoosh passing close by, no voice, no music",
+      "licence": "commercial:starter",
+      "generated": "2026-12-08"
+    },
+    {
+      "file": "eleven-chime.mp3",
+      "source": "elevenlabs:sound-effects",
+      "model": "eleven_text_to_sound_v2",
+      "seconds": 2.5,
+      "prompt": "Bright victory chime, a shimmering golden bell sparkle that rings and fades, triumphant, no voice, no music",
+      "licence": "commercial:starter",
+      "generated": "2026-12-08"
+    },
+    {
+      "file": "eleven-clank.mp3",
+      "source": "elevenlabs:sound-effects",
+      "model": "eleven_text_to_sound_v2",
+      "seconds": 1.2,
+      "prompt": "Heavy steel tool clanking hard on metal and stone, a sharp metallic ring with a short decay, no voice, no music",
+      "licence": "commercial:starter",
+      "generated": "2026-12-08"
+    },
+    {
+      "file": "eleven-crash.mp3",
+      "source": "elevenlabs:sound-effects",
+      "model": "eleven_text_to_sound_v2",
+      "seconds": 1.0,
+      "prompt": "Body falling hard onto a wooden floor, a heavy thud with a short rattle of debris, no voice, no music",
+      "licence": "commercial:starter",
+      "generated": "2026-12-08"
+    },
+    {
+      "file": "eleven-day100-drop.mp3",
+      "source": "elevenlabs:sound-effects",
+      "model": "eleven_text_to_sound_v2",
+      "seconds": 3.0,
+      "prompt": "Massive trailer bass drop braam, a deep distorted hit with a long rumbling tail, no voice, no music",
+      "licence": "commercial:starter",
+      "generated": "2026-12-08"
+    },
+    {
+      "file": "eleven-deep-hit.mp3",
+      "source": "elevenlabs:sound-effects",
+      "model": "eleven_text_to_sound_v2",
+      "seconds": 1.2,
+      "prompt": "Deep cinematic bass hit, a single huge sub boom with a punchy transient and a short dark tail, no voice, no music",
+      "licence": "commercial:starter",
+      "generated": "2026-12-08"
+    },
+    {
       "file": "eleven-impact.mp3",
       "source": "elevenlabs:sound-effects",
       "model": "eleven_text_to_sound_v2",
@@ -110,6 +164,69 @@
       "prompt": "Heavy cinematic impact hit with a deep sub boom and a short metallic crash tail, punchy, no voice",
       "licence": "commercial:starter",
       "generated": "2026-12-04"
+    },
+    {
+      "file": "eleven-rep.mp3",
+      "source": "elevenlabs:sound-effects",
+      "model": "eleven_text_to_sound_v2",
+      "seconds": 0.5,
+      "prompt": "A single short metallic barbell plate tick, quick dry click, no voice, no music",
+      "licence": "commercial:starter",
+      "generated": "2026-12-08"
+    },
+    {
+      "file": "eleven-scribble.mp3",
+      "source": "elevenlabs:sound-effects",
+      "model": "eleven_text_to_sound_v2",
+      "seconds": 0.6,
+      "prompt": "Short scraping of stone on a grindstone, a rough quick grinding scrape, no voice, no music",
+      "licence": "commercial:starter",
+      "generated": "2026-12-08"
+    },
+    {
+      "file": "eleven-soft-pop.mp3",
+      "source": "elevenlabs:sound-effects",
+      "model": "eleven_text_to_sound_v2",
+      "seconds": 0.5,
+      "prompt": "A single soft satisfying pop, short and clean, like a brick snapping into place, no voice, no music",
+      "licence": "commercial:starter",
+      "generated": "2026-12-08"
+    },
+    {
+      "file": "eleven-sub-drop.mp3",
+      "source": "elevenlabs:sound-effects",
+      "model": "eleven_text_to_sound_v2",
+      "seconds": 1.8,
+      "prompt": "Cinematic sub bass drop, a deep descending boom that falls in pitch and fades, no voice, no music",
+      "licence": "commercial:starter",
+      "generated": "2026-12-08"
+    },
+    {
+      "file": "eleven-tap.mp3",
+      "source": "elevenlabs:sound-effects",
+      "model": "eleven_text_to_sound_v2",
+      "seconds": 0.5,
+      "prompt": "A single quick footstep on a hard floor, short dry tap, no voice, no music",
+      "licence": "commercial:starter",
+      "generated": "2026-12-08"
+    },
+    {
+      "file": "eleven-thunder.mp3",
+      "source": "elevenlabs:sound-effects",
+      "model": "eleven_text_to_sound_v2",
+      "seconds": 3.0,
+      "prompt": "Distant rolling thunder rumble in a storm, deep and ominous, fading out, no voice, no music",
+      "licence": "commercial:starter",
+      "generated": "2026-12-08"
+    },
+    {
+      "file": "eleven-tick.mp3",
+      "source": "elevenlabs:sound-effects",
+      "model": "eleven_text_to_sound_v2",
+      "seconds": 0.5,
+      "prompt": "A single sharp hammer tap on a steel chisel against stone, short click, no voice, no music",
+      "licence": "commercial:starter",
+      "generated": "2026-12-08"
     },
     {
       "file": "eleven-whoosh.mp3",
