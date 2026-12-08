@@ -883,7 +883,7 @@ def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pac
         track = race_studio.pick_track(races, tracks, phonk if layout in race_studio.PHONK_LAYOUTS else ())  # v3: every active layout prefers the slowed-phonk pool
         recent = [] if mode == "reuse" else [h.get("winner") for h in races[-race_studio.WINNER_WINDOW:]]
         got = race_studio.build_race(layout, rnd, recent, race_studio.variety_casts(races, mode), race_studio.recent_variants(races, layout),
-                                     race_studio.pack_next(races))
+                                     race_studio.pack_next(races, [h.get("winner") for h in races[-race_studio.WINNER_WINDOW:]]))
         if not got:
             continue
         spec, names, key, winner = got

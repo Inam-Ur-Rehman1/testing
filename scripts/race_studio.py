@@ -348,13 +348,16 @@ def recent_variants(races, layout, n=None):
     return [h["key"].split("|")[1] for h in [h for h in races if h.get("layout") == layout and "|" in h.get("key", "")][-n:]]
 
 
-def pack_next(races):
+def pack_next(races, recent_winners=()):
     """Experiment A: the next approved build-with-haters variant that has not aired, or None. Consumption is read from the FULL
     history in every variety mode (fresh / rotate / reuse) — by its `script` field, or by its exact cast — so a variant airs
     once and the pack never skips ahead (Codex QA of PR #38, bf14dde)."""
     keys = {h.get("key") for h in races}
     done = {h.get("script") for h in races} | {p["key"] for p in HATERS_PACK if cast_key(HATERS, p["cast"]) in keys}
-    return next((p for p in HATERS_PACK if p["key"] not in done), None)
+    pk = next((p for p in HATERS_PACK if p["key"] not in done), None)
+    # the scripted winner keeps its cooldown in EVERY variety mode — even reuse, which clears the generic recent-winner list
+    # (Codex QA of 08370b2): blocked → None, so the slot gets a normal cast and this variant stays next
+    return None if pk and pk["cast"][3] in recent_winners else pk
 
 
 def variety_casts(races, mode):

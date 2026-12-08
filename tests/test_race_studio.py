@@ -5,6 +5,7 @@ import datetime as dt
 import importlib.util
 import json
 import random
+from unittest import mock
 import math
 import os
 import re
@@ -1313,6 +1314,20 @@ class ExperimentAPackTests(unittest.TestCase):
         for mode in rs.VARIETY_MODES:  # reuse ignores every used cast, but never re-picks a pack variant
             got = rs.build_race(rs.HATERS, random.Random(3), [], rs.variety_casts(aired + old, mode), (), rs.pack_next(aired + no_tag + [{"script": rs.HATERS_PACK[2]["key"]}]))
             self.assertNotIn("script", got[0], mode)
+
+    def test_the_scripted_winner_keeps_its_cooldown_even_in_reuse(self):
+        # Codex QA of 08370b2: forced through the generator's reuse path with haters-focus pending and FOCUS in the last 7
+        spec = importlib.util.spec_from_file_location("agd", ROOT / "scripts" / "auto-generate-daily.py")
+        agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(agd)
+        first = rs.HATERS_PACK[0]
+        hist = [{"format": "race", "layout": "rope-climb-race", "key": f"rope-climb-race:x{k}", "winner": first["cast"][3] if k == 5 else f"W{k}"} for k in range(6)]
+        with mock.patch.object(rs, "VARIETY_MODES", ("reuse",)):
+            v, res, e = agd.race_video(hist, "20990101-00", [rs.HATERS])
+        self.assertEqual(e["layout"], rs.HATERS)
+        self.assertNotIn("script", e)
+        self.assertNotEqual(e["winner"], first["cast"][3])
+        self.assertIsNone(rs.pack_next(hist, [first["cast"][3]]))
+        self.assertIs(rs.pack_next(hist + [e]), first)  # Focus stays next
 
     def test_live_history_airs_each_variant_once_in_order(self):
         live = json.loads((ROOT / "history" / "used-topics.json").read_text(encoding="utf-8"))
