@@ -691,7 +691,8 @@ export const Scoreboard: React.FC<{ bet: string; hub: { label: string; value: st
       </div>
       <div style={{ ...abs(L.hub), borderRadius: 18, background: "rgba(255,255,255,0.08)", border: `2px solid ${rgba(OFF_WHITE_RGB, 0.5)}` }}>
         <div style={{ position: "absolute", left: 0, right: 0, top: 12, textAlign: "center", fontFamily: sans, fontWeight: 800, fontSize: 20, letterSpacing: "0.12em", color: OFF_WHITE }}>{hub.label}</div>
-        <div style={value(hub.value, "#FFFFFF", hub.popAge)}>{hub.value}</div>
+        {/* the hub value always keeps 12 px inside its own tile, popped or not (Codex QA, Dec 9: a long leader name touched the edges) */}
+        <div style={{ ...value(hub.value, "#FFFFFF", hub.popAge), fontSize: Math.min(BOARD.value, (BOARD.value * (L.hub.w - 24)) / (measure(hub.value, BOARD.value) * popScale(hub.popAge, 0.3))) }}>{hub.value}</div>
       </div>
       {cells.map((c, i) => {
         const b = L.cells[i], ring = c.focus ? ACCENTS[c.focus] : c.out ? OFF_WHITE_RGB : c.color;

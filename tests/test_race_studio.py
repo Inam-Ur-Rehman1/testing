@@ -1952,7 +1952,7 @@ class PuckTargetPinTests(unittest.TestCase):
         cls.fx = json.loads((ROOT / pins["20261209-20"]["fixture"]).read_text())
         D = (ROOT / RACE_DIR).as_posix()
         cls.res = run_bundled(f"""
-import {{ shotsOf, puckAt, scoreAt, TABLE, PR }} from "{D}/Puck.tsx";
+import {{ shotsOf, puckAt, scoreAt, leaderAt, puck, TABLE, PR }} from "{D}/Puck.tsx";
 const LANE = [{{ l: 116, r: 355 }}, {{ l: 380, r: 619 }}, {{ l: 644, r: 875 }}];
 const r: any = {json.dumps(cls.fx["race"])};
 const bad: any[] = [];
@@ -1965,7 +1965,8 @@ for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{
 }}
 const sc = (t: number) => [0, 1, 2].map((k) => scoreAt(k, t)).join("-");
 const moving0 = [0, 1, 2].map((k) => {{ const s = shotsOf(k)[0]; return Math.hypot(puckAt(s, 0)[0] - puckAt(s, 0.1)[0], puckAt(s, 0)[1] - puckAt(s, 0.1)[1]); }});
-console.log(JSON.stringify({{ bad: bad.slice(0, 5), n: bad.length, s3: sc(3), s10: sc(10), s17: sc(17), s19: sc(19.3), moving0 }}));
+const hub = [0, 1.5, 1.7, 7.7, 16.7].map((t) => puck.board!(r, t * 30).hub.value);
+console.log(JSON.stringify({{ hub, tie: leaderAt(0), bad: bad.slice(0, 5), n: bad.length, s3: sc(3), s10: sc(10), s17: sc(17), s19: sc(19.3), moving0 }}));
 """)
 
     def test_pucks_stay_in_their_lane(self):
@@ -1974,6 +1975,10 @@ console.log(JSON.stringify({{ bad: bad.slice(0, 5), n: bad.length, s3: sc(3), s1
     def test_score_beats_and_winner(self):
         self.assertEqual((self.res["s3"], self.res["s10"], self.res["s17"], self.res["s19"]), ("3-1-1", "3-4-2", "3-4-5", "3-4-5"))
         self.assertEqual([x["name"] for x in self.fx["race"]["racers"] if x.get("winner")], ["TOUCH"])
+
+    def test_hud_never_names_a_leader_on_a_tie(self):
+        self.assertEqual(self.res["tie"], -1)
+        self.assertEqual(self.res["hub"], ["TIED", "TIED", "POWER", "ANGLE", "TOUCH"])
 
     def test_frame0_motion_and_fixed_camera(self):
         self.assertTrue(all(m > 5 for m in self.res["moving0"]), self.res["moving0"])

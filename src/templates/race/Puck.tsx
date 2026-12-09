@@ -12,8 +12,8 @@ import type { LayoutKit, Sfx } from "./kit";
 // every puck, path, target, counter and shooter is on screen from frame 0, and the first three pucks are already sliding.
 const LANE = [{ l: 116, r: 355 }, { l: 380, r: 619 }, { l: 644, r: 875 }];
 const cx = (k: number) => (LANE[k].l + LANE[k].r) / 2;
-export const TABLE = { top: 450, bottom: 1100 }, TY = 570, R_OUT = 70, R_IN = 28, PR = 20, LAUNCH = 1060;
-const G = 1330, SCALE = 0.62;
+export const TABLE = { top: 450, bottom: 1060 }, TY = 570, R_OUT = 70, R_IN = 28, PR = 20, LAUNCH = 1020;
+const G = 1295, SCALE = 0.62; // feet clear of the end stamp (top ~y 1320) by ≥ 16 px
 
 type Shot = { t0: number; t1: number; pts: [number, number][]; pts_: number };
 // per lane (POWER, ANGLE, TOUCH): launch time, stop time, the path (scene px) and the points it scores
@@ -26,8 +26,8 @@ const SHOTS = (k: number): Shot[] => {
   ];
   if (k === 1) return [
     { t0: -0.5, t1: 1.8, pts: [[c, LAUNCH], [c + 24, TY + 46]], pts_: 1 },
-    { t0: 5.5, t1: 7.6, pts: [[c - 40, LAUNCH], [L.r - PR - 8, 860], [c, TY]], pts_: 3 },
-    { t0: 11.4, t1: 12.6, pts: [[c - 40, LAUNCH], [L.r - PR - 8, 860], [L.l + PR + 10, TABLE.top + PR + 30]], pts_: 0 },
+    { t0: 5.5, t1: 7.6, pts: [[c - 40, LAUNCH], [L.r - PR - 2, 840], [c, TY]], pts_: 3 },
+    { t0: 11.4, t1: 12.6, pts: [[c - 40, LAUNCH], [L.r - PR - 2, 840], [L.l + PR + 10, TABLE.top + PR + 30]], pts_: 0 },
   ];
   return [
     { t0: -0.4, t1: 2.0, pts: [[c, LAUNCH], [c - 26, TY + 44]], pts_: 1 },
@@ -49,7 +49,8 @@ export const puckAt = (s: Shot, t: number): [number, number] => {
   return s.pts[s.pts.length - 1];
 };
 export const scoreAt = (k: number, t: number) => SHOTS(k).reduce((a, s) => a + (t >= s.t1 ? s.pts_ : 0), 0);
-const leaderAt = (r: RaceSpec, t: number) => { const sc = r.racers.map((_, k) => scoreAt(k, t)), m = Math.max(...sc); return sc.indexOf(m); };
+// the leader, or -1 while the top score is tied (the HUD then says TIED, never one name)
+export const leaderAt = (t: number, n = 3) => { const sc = Array.from({ length: n }, (_, k) => scoreAt(k, t)), m = Math.max(...sc); return sc.filter((v) => v === m).length > 1 ? -1 : sc.indexOf(m); };
 
 // the shooter at the foot of its lane: idle breathing, a forward push for 0.35 s at each launch, arms up when TOUCH wins
 const shooter = (r: RaceSpec, k: number, t: number): Pose => {
@@ -65,7 +66,6 @@ const Target: React.FC<{ k: number; lit: number; focus: string | null }> = ({ k,
     <g>
       <circle cx={c} cy={TY} r={R_OUT} fill="#39415a" stroke={focus ?? "#e6e8f0"} strokeWidth={focus ? 5 : 3} />
       <circle cx={c} cy={TY} r={R_IN} fill="#d9433f" stroke="#f4f4f6" strokeWidth={3} style={{ filter: lit ? `drop-shadow(0 0 ${18 * lit}px ${rgba(ACCENTS.gold, 0.95)})` : undefined }} />
-      <text x={c + R_OUT - 4} y={TY - R_OUT + 4} fontFamily="Inter" fontWeight={800} fontSize={18} fill="#f4f4f6" opacity={0.75}>1</text>
       <text x={c} y={TY + 7} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={20} fill="#ffffff">3</text>
     </g>
   );
@@ -90,6 +90,11 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
             <line x1={L.l + 10} y1={LAUNCH + 26} x2={L.r - 10} y2={LAUNCH + 26} stroke="#f4f4f6" strokeOpacity={0.35} strokeWidth={3} strokeDasharray="10 8" />
           </g>
         ))}
+        {/* the scoring key, clear of every puck: CENTER 3 · RING 1 */}
+        <g fontFamily="Inter" fontWeight={800} fontSize={26} fill="#f4f4f6">
+          <circle cx={360} cy={398} r={11} fill="#d9433f" stroke="#f4f4f6" strokeWidth={2} /><text x={380} y={407}>CENTER 3</text>
+          <circle cx={570} cy={398} r={11} fill="#39415a" stroke="#e6e8f0" strokeWidth={3} /><text x={590} y={407}>RING 1</text>
+        </g>
         {LANE.map((_, k) => {
           const hit = SHOTS(k).filter((s) => s.pts_ === 3).map((s) => (t >= s.t1 ? clamp(1 - (t - s.t1) / 1.2) : 0));
           return <Target key={k} k={k} lit={Math.max(0, ...hit)} focus={accentOf(k)} />;
@@ -140,7 +145,7 @@ export const puck: LayoutKit = {
   board: (r, f) => {
     const t = f / TICK, fo = focusAt(r, f), w = winnerIndex(r);
     return {
-      hub: { label: "LEADS", value: r.racers[leaderAt(r, t)].name, popAge: popAgeOf((tt) => String(leaderAt(r, tt / TICK)), f) },
+      hub: (() => { const L = leaderAt(t, r.racers.length); return { label: L < 0 ? "SCORE" : "LEADS", value: L < 0 ? "TIED" : r.racers[L].name }; })(), // no pop: the name keeps to its own tile
       cells: r.racers.map((x, i) => ({ name: x.name, value: String(scoreAt(i, t)), color: x.color, focus: fo.i === i ? fo.accent : null,
         out: false, win: i === w && t >= r.finish, popAge: popAgeOf((tt) => String(scoreAt(i, tt / TICK)), f) })),
     };
