@@ -892,6 +892,8 @@ def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pac
         title, hook, cta, pin = race_studio.seo(layout, names, rnd)
         cast = [x["name"] for x in spec["racers"] if x["name"] != "???"][:3]
         vid = f"{race_studio.SHORT[layout]}-{race_studio.slug('-'.join(cast))}-{slot}"
+        if vid in race_studio.CUT_CAM_IDS and layout == "rope-climb-race":
+            spec["cam"] = "cut"  # the named fixed-cut rope candidate only
         video = {"id": vid, "template": "race", "format": "race", "voice": "none", "palette": palette, "audio": track or f"race/{vid}.mp3", "slot": slot,
                  "title": spec["header"], "race": spec, "seo_title": title, "hook": hook, "cta": cta, "pinned_comment": pin,
                  "scenes": [], "caption": hook, "hashtags": race_studio.RACE_HASHTAGS.split()}

@@ -126,6 +126,9 @@ def pick_track(races, available, prefer=()):
     return sorted(cands, key=lambda t: (last(t), available.index(t)))[0]
 
 
+# the no-zoom cut camera (owner direction, Dec 8 2026; Codex FIX on PR #41, Dec 9): bound ONLY to these named rope videos,
+# never to any other video. Wed 5:00 PM PKT's rope (slot 20261209-12) is the one candidate.
+CUT_CAM_IDS = ("rope-intensity-rush-quick-fix-20261209-12",)
 WINNER_WINDOW = 7  # the "7-video cooldown": a winner trait doesn't headline again within the last 7 videos
 TWIST_GAP = 6.0  # seconds: the longest stretch without a plot twist
 # 9:16 eye-tracking rules (user, 2026-12-03): a pattern reset (camera push-in / pan, impact, time jump, weather shift) at least
