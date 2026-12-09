@@ -791,6 +791,26 @@
       "date": "2026-12-08",
       "slot": "20261208-20",
       "source": "daily"
+    },
+    {
+      "key": "the-mine:DISCIPLINE+DISTRACTION+PANIC+TALENT|diamond",
+      "format": "race",
+      "layout": "the-mine",
+      "racers": [
+        "TALENT",
+        "DISTRACTION",
+        "PANIC",
+        "DISCIPLINE"
+      ],
+      "winner": "DISCIPLINE",
+      "spotlight_palette": "silver-blue",
+      "music": "race-track-8.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "mine-talent-distraction-panic-20261209-00",
+      "date": "2026-12-09",
+      "slot": "20261209-00",
+      "source": "daily"
     }
   ]
 }
