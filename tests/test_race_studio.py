@@ -1171,6 +1171,29 @@ class SmartVsHardTests(unittest.TestCase):
         self.assertNotIn("sail", scene.lower())  # v3: the sail variant is gone (unrealistic for 600 KG indoors)
 
 
+class HeaderSwitchTests(unittest.TestCase):
+    """Codex QA of PR #37 / #39 (Dec 9 2026): at ~18.78 s the old winner line and the new question were both readable in the
+    header band. The header now fades out completely over the 4 ticks BEFORE the prompt pops in; the prompt keeps its time."""
+
+    def test_the_header_is_gone_when_the_prompt_appears(self):
+        studio, fx = read(f"{RACE_DIR}/RaceStudio.tsx"), read(f"{RACE_DIR}/fx.tsx")
+        self.assertIn("const hide = clamp((f - (promptAt - HEADER_OUT)) / HEADER_OUT);", studio)
+        self.assertEqual(studio.count("hide={hide}"), 2)  # the header and the scoreboard
+        self.assertNotIn("hide={clamp((f - promptAt) / 4)}", studio)
+        self.assertIn("<EndPrompt text={r.end_prompt} at={promptAt} />", studio)
+        self.assertIn("if (f < at) return null;", fx[fx.index("export const EndPrompt"):])  # nothing of the prompt before promptAt
+        res = run_bundled(f"""
+import {{ HEADER_OUT }} from "{(ROOT / RACE_DIR / 'RaceStudio.tsx').as_posix()}";
+import {{ clamp }} from "{(ROOT / RACE_DIR / 'spec.ts').as_posix()}";
+const promptAt = 561, hide = (f: number) => clamp((f - (promptAt - HEADER_OUT)) / HEADER_OUT);
+console.log(JSON.stringify({{ before: hide(promptAt - HEADER_OUT), mid: hide(promptAt - HEADER_OUT / 2), at: hide(promptAt), out: HEADER_OUT }}));
+""")
+        self.assertEqual(res["before"], 0)
+        self.assertEqual(res["mid"], 0.5)
+        self.assertEqual(res["at"], 1)  # fully faded on the prompt's first tick
+        self.assertLessEqual(res["out"], 6)  # a quick fade, not a long dip
+
+
 class VThreeUpgradeTests(unittest.TestCase):
     """v3 upgrade (user, 2026-12-07): rotation, the-mine + build-with-haters, the 4 smart-vs-hard scenarios, the late win,
     the 0.4 s celebration + 0.6 s overlay, question titles, the slowed-phonk pool on every active layout."""
