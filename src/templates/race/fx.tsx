@@ -636,12 +636,13 @@ export const pillBox = (cam: CamState, x: number, headTop: number, lift: number,
   return { x: cx - gw / 2, y: y + PILL_H / 2 - gh / 2, w: gw, h: gh };
 };
 export const HeadPill: React.FC<{ x: number; headTop: number; feetY: number; lift?: number; name: string; value?: string; color: string;
-  focus?: Accent | null; out?: boolean; popAge?: number; gone?: number; body?: [number, number]; fit?: number; tip?: number; vis?: number }> = ({ x, headTop, feetY, lift = 0, name, value = "", color, focus = null, out = false, popAge, gone = 0, body, fit, tip, vis }) => {
+  focus?: Accent | null; out?: boolean; popAge?: number; gone?: number; body?: [number, number]; fit?: number; tip?: number; vis?: number; shift?: number; leader?: boolean }> = ({ x, headTop, feetY, lift = 0, name, value = "", color, focus = null, out = false, popAge, gone = 0, body, fit, tip, vis, shift = 0, leader = true }) => {
   const cam = useCam();
   const w = pillWidth(name, value, measure), h = PILL_H;
   const y = headTop - PILL.above - h - lift, below = false;
   void feetY;
-  const dx = pillShift(cam, x, w);
+  // `shift`: a layout's own sideways track for this pill (scene px, after the column clamp; smart-vs-hard, Codex QA Dec 9)
+  const dx = pillShift(cam, x, w) + shift;
   // a racer the camera has left fully off frame takes its pill + leader line with it (Codex QA 2026-12-08); both fade back
   // together as the body re-enters — measured on the real drawn body (`body` = scene l / r incl. limbs) before the column
   // clamp, so a clamped pill can never point at a racer that is off screen (re-test of 8d86821, 0.80 s)
@@ -658,8 +659,8 @@ export const HeadPill: React.FC<{ x: number; headTop: number; feetY: number; lif
     <g opacity={k * (out ? 0.7 : 1)} transform={sc !== 1 ? `translate(${cx} ${y + h / 2}) scale(${sc}) translate(${-cx} ${-(y + h / 2)})` : undefined}
       style={focus ? { filter: `drop-shadow(0 0 10px ${rgba(ACCENTS[focus], 0.75)})` } : undefined}>
       {/* v3: a thin leader line from the dark pill down to 6 px above the racer's highest point (never across the body) */}
-      <line x1={P(cx)} y1={P(edgeY)} x2={P(x)} y2={P(tipY - 4)} stroke={`rgb(${ring})`} strokeWidth={3} strokeLinecap="round" opacity={0.85} />
-      <circle cx={P(x)} cy={P(tipY - 4)} r={4} fill={`rgb(${ring})`} opacity={0.9} />
+      {leader && <line x1={P(cx)} y1={P(edgeY)} x2={P(x)} y2={P(tipY - 4)} stroke={`rgb(${ring})`} strokeWidth={3} strokeLinecap="round" opacity={0.85} />}
+      {leader && <circle cx={P(x)} cy={P(tipY - 4)} r={4} fill={`rgb(${ring})`} opacity={0.9} />}
       <rect x={P(cx - w / 2)} y={P(y)} width={P(w)} height={P(h)} rx={h / 2} fill="rgba(6,8,12,0.94)" />
       <rect x={P(cx - w / 2)} y={P(y)} width={P(w)} height={P(h)} rx={h / 2} fill={focus ? rgba(ACCENTS[focus], 0.2) : out ? "rgba(255,255,255,0.04)" : rgba(color, 0.16)}
         stroke={rgba(ring, out ? 0.45 : 1)} strokeWidth={focus ? 3 : 2.5} />
