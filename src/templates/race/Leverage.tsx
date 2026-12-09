@@ -1,8 +1,8 @@
 import React from "react";
 import { joints, standY, type Limb, type Pose } from "../viral/rig";
-import { Bubble, GoldenSpot, aboveHud, HeadPill, Impact, Racer, Smoke, WinBurst, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, STAGE_MID, TICK, beats, clamp, comeback, easeOut, focusAt, fr, lerp, rgba, slipK, smooth, winnerIndex, type RaceSpec, type Task } from "./spec";
-import { OFF_WHITE, pillWidth } from "./zones";
+import { Bubble, GoldenSpot, aboveHud, HeadPill, Impact, Racer, Smoke, WinBurst, measure, pillDropY, pillLifts, pillShift, popAgeOf, toScreen, useCam, useTick, type CamState } from "./fx";
+import { ACCENTS, STAGE_MID, TICK, beats, jointXs, jointYs, clamp, comeback, easeOut, focusAt, fr, lerp, rgba, slipK, smooth, winnerIndex, type RaceSpec, type Task } from "./spec";
+import { COL, OFF_WHITE, PAD, PILL, PILL_H, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
 // smart-vs-hard v3 (user, 2026-12-07: "break repetition & fix physics") — four visually distinct, physically believable
@@ -298,6 +298,69 @@ const pillIn = (r: RaceSpec, i: number, t: number) => {
   const prio = focusAt(r, t * TICK).i === i ? 3 : 2;
   return { x: j.head[0], headTop: top, feetY: s.G + 4, w: pillWidth(x.name, valueOf(r, i, t), measure), prio };
 };
+// the smart-vs-hard HUD at tick f with the real camera, pure so tests read what renders (Codex local QA of #40, Dec 9):
+// - every pill rides a head anchor dropped just enough to stay inside Zone B (pillDropY), so a racer still in frame keeps a
+//   readable counter below the header while the camera pushes in on the other one (SMART WORK at 8.85–9.58 s); a dropped
+//   pill steps beside its own body too, its leader on the body
+// - a pill that would cross the OTHER stickman's drawn body takes its own track beside that body — left of it, or right when
+//   the left side has no room inside the column — with its leader line still on its own racer (HARD WORK over SMART WORK's
+//   legs / torso at 13.4 / 15 / 16 s)
+// - a speech bubble opens on the side away from the other racer (HOW?! covered the winner's torso at 18.5–19.2 s)
+const BODY_PAD = 14; // drawn stroke + rim glow around the joints (scene px)
+export const bodyBox = (r: RaceSpec, i: number, t: number) => {
+  const j = joints(act(r, i, t).pose), xs = jointXs(j), ys = jointYs(j), hr = 22 * j.s;
+  return { l: Math.min(...xs, j.head[0] - hr) - BODY_PAD, r: Math.max(...xs, j.head[0] + hr) + BODY_PAD, t: Math.min(...ys, j.head[1] - hr) - BODY_PAD, b: Math.max(...ys) + BODY_PAD };
+};
+// the drawn x span of stickman i between scene y0 and y1 (its limbs, torso and head, stroke + rim included), or null when no
+// part of it is in that band — what a pill at that height must keep clear of
+export const bodySpan = (r: RaceSpec, i: number, t: number, y0: number, y1: number, pad = BODY_PAD): [number, number] | null => {
+  const j = joints(act(r, i, t).pose), hr = 22 * j.s;
+  const segs: number[][][] = [[j.sh, j.hip], [j.sh, j.aF.e], [j.aF.e, j.aF.h], [j.sh, j.aB.e], [j.aB.e, j.aB.h], [j.hip, j.lF.k], [j.lF.k, j.lF.ft], [j.hip, j.lB.k], [j.lB.k, j.lB.ft]];
+  let l = Infinity, rr = -Infinity;
+  for (const [a, b] of segs) {
+    const lo = Math.min(a[1], b[1]) - pad, hi = Math.max(a[1], b[1]) + pad;
+    if (hi < y0 || lo > y1) continue;
+    const dy = b[1] - a[1], u0 = dy === 0 ? 0 : clamp((y0 - pad - a[1]) / dy), u1 = dy === 0 ? 1 : clamp((y1 + pad - a[1]) / dy);
+    for (const u of [u0, u1]) { const x = a[0] + (b[0] - a[0]) * u; l = Math.min(l, x - pad); rr = Math.max(rr, x + pad); }
+  }
+  if (j.head[1] + hr + pad >= y0 && j.head[1] - hr - pad <= y1) { l = Math.min(l, j.head[0] - hr - pad); rr = Math.max(rr, j.head[0] + hr + pad); }
+  return l <= rr ? [l, rr] : null;
+};
+export const lvHud = (r: RaceSpec, f: number, cam: CamState) => {
+  const t = f / TICK;
+  const pillsAt = (tt: number) => r.racers.map((_, i) => {
+    const p = pillIn(r, i, tt / TICK);
+    return { ...p, tip: p.headTop, headTop: p.headTop + pillDropY(cam, p.headTop, 400) };
+  });
+  const pills = pillsAt(f), lift = pillLifts(pillsAt, f, cam), bodies = r.racers.map((_, i) => bodyBox(r, i, t)), gap = PAD / cam.z;
+  const shift = pills.map((p, i) => {
+    const y = p.headTop - PILL.above - PILL_H - lift[i], cx = p.x + pillShift(cam, p.x, p.w);
+    const inCol = (c: number) => toScreen(cam, c - p.w / 2, 0).x >= COL.left && toScreen(cam, c + p.w / 2, 0).x <= COL.right;
+    let c = cx;
+    // its own body counts too once the pill has been dropped onto it (SMART WORK's torso at 8.85–9.58 s in the push-in)
+    const spans = r.racers.map((_, m) => (m === i && p.headTop === p.tip ? null : bodySpan(r, m, t, y - gap, y + PILL_H + gap)));
+    for (let pass = 0; pass < 2; pass++) {
+      const other = spans.find((sp) => sp && c - p.w / 2 < sp[1] + gap && sp[0] - gap < c + p.w / 2);
+      if (!other) break;
+      const left = other[0] - gap - p.w / 2, right = other[1] + gap + p.w / 2;
+      if (inCol(left)) c = left;
+      else if (inCol(right)) c = right;
+      else {
+        // no side has full room: the column edge on the side that leaves the least overlap (the 20 px gap gives way first)
+        const lo = cam.x + (COL.left + 1 - 540) / cam.z + p.w / 2, hi = cam.x + (COL.right - 1 - 540) / cam.z - p.w / 2;
+        c = other[1] + gap - (hi - p.w / 2) < lo + p.w / 2 - (other[0] - gap) ? hi : lo;
+        break;
+      }
+    }
+    return c - cx;
+  });
+  const bubbles = r.racers.map((_, i) => {
+    const j = joints(act(r, i, t).pose), o = r.racers.findIndex((_, m) => m !== i);
+    const side: 1 | -1 = o >= 0 && joints(act(r, o, t).pose).head[0] > j.head[0] ? -1 : 1;
+    return { x: j.head[0] + side * 20, y: j.head[1] - 6, side };
+  });
+  return { pills, lift, shift, bodies, bubbles };
+};
 const liveAt = (r: RaceSpec, f: number) => {
   const t = f / TICK, h = hardOf(r), w = winnerIndex(r);
   if (t >= r.finish) return `${r.racers[w].name} WINS`;
@@ -552,7 +615,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const fo = focusAt(r, f), w = winnerIndex(r), fin = fr(r.finish);
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
   const acts = r.racers.map((_, i) => act(r, i, t));
-  const pills = r.racers.map((_, i) => pillIn(r, i, t)), lift = pillLifts((tt) => r.racers.map((_, i) => pillIn(r, i, tt / TICK)), f, cam);
+  const { pills, lift, shift, bubbles } = lvHud(r, f, { ...cam, sx: 0, sy: 0 });
   const won = t >= r.finish ? smooth((t - r.finish) / 0.4) : 0, snap = fr(toolAt(r));
   const Lane = task === "rollers" ? RollersLane : task === "wheel" ? WheelLane : AxeLane;
   const sj = joints(acts[w].pose);
@@ -588,9 +651,9 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       {/* the finish burst, centred on the winning stickman */}
       <WinBurst x={sj.hip[0]} y={sj.sh[1] + 10} at={fin} />
       {/* speech bubbles on top of the burst ("LAZY?" early, "HOW?!" at the finish) */}
-      {r.racers.map((x, i) => { const j = joints(acts[i].pose); return (x.bubbles ?? []).map((bb, k) => <Bubble key={`b${i}${k}`} x={j.head[0] + 20} y={j.head[1] - 6} text={bb.text} at={fr(bb.at)} side={1} />); })}
+      {r.racers.map((x, i) => (x.bubbles ?? []).map((bb, k) => <Bubble key={`b${i}${k}`} x={bubbles[i].x} y={bubbles[i].y} text={bb.text} at={fr(bb.at)} side={bubbles[i].side} />))}
       {r.racers.map((x, i) => (
-        <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} name={x.name} value={valueOf(r, i, t)}
+        <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} shift={shift[i]} name={x.name} value={valueOf(r, i, t)}
           color={x.color} focus={accentOf(i)} popAge={popAgeOf((tt) => (task === "axe" ? valueOf(r, i, tt / TICK) : Math.floor(progress(r, i, tt / TICK) * 10)), f)} />
       ))}
     </svg>
