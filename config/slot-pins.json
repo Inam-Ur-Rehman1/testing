@@ -7,5 +7,9 @@
   "20261209-16": {
     "fixture": "config/fixtures/timing-gates-react-reset-plan-20261209-16.json",
     "why": "owner 2026-12-09: Timing Gates at 9 PM PKT (Gemini + Codex directive in the brief doc)"
+  },
+  "20261209-20": {
+    "fixture": "config/fixtures/puck-power-angle-touch-20261209-20.json",
+    "why": "owner 2026-12-09: the new-idea video (Puck Target Challenge) in the slot after 9 PM PKT"
   }
 }
