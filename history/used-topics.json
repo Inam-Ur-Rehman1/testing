@@ -811,6 +811,26 @@
       "date": "2026-12-09",
       "slot": "20261209-00",
       "source": "daily"
+    },
+    {
+      "key": "build-with-haters:ANGER+DOUBT+REGRET+RESILIENCE",
+      "format": "race",
+      "layout": "build-with-haters",
+      "racers": [
+        "DOUBT",
+        "REGRET",
+        "ANGER",
+        "RESILIENCE"
+      ],
+      "winner": "RESILIENCE",
+      "spotlight_palette": "warm-amber",
+      "music": "race-track-6.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "haters-doubt-regret-anger-20261209-04",
+      "date": "2026-12-09",
+      "slot": "20261209-04",
+      "source": "daily"
     }
   ]
 }
