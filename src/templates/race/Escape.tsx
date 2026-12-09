@@ -21,6 +21,7 @@ import type { LayoutKit, Sfx } from "./kit";
 const V = 230, SCALE = 0.8, LOWER = GROUND, M = 40; // px per second · runner scale · the floor · px per metre
 export const UPPER = 889; // the catwalk deck: a standing runner + 20 px above the floor runner's head
 const WAVE = -385; // the wave's front, relative to the camera
+const CAUGHT_AT = WAVE + 120, CAUGHT_HOLD = 0.35; // where the caught runner freezes · how long its silhouette reads at the hit
 const onDeck = (x: RaceRacer) => !x.winner;
 const laneOf = (x: RaceRacer, i: number) => { void i; return onDeck(x) ? UPPER : LOWER; };
 // the camera's height for a push-in on each deck (×1.1 at most): a bubble over the catwalk names and the floor runner's feet
@@ -43,7 +44,9 @@ const offRaw = (r: RaceSpec, x: RaceRacer, t: number): number => {
   const out = x.out ?? Infinity, fin = r.finish;
   switch (x.role) {
     case "caught": // the back of the catwalk: panics and falls back into the wave
-      return t < out ? lerp(-250, waveOff(out), smooth(t / out)) : waveOff(t) - 40 - 140 * (t - out);
+      // stays a readable ~120 px ahead of the wave front up to its freeze, then is dragged in over 0.6 s (Codex QA Dec 9:
+      // the old path reached the front before the fail, so the caught beat showed only an impact ring)
+      return t < out ? lerp(-250, CAUGHT_AT, smooth(t / out)) : lerp(CAUGHT_AT, waveOff(t) - 40, smooth((t - out) / 0.6)) - 140 * Math.max(0, t - out - 0.6);
     case "burnout": { // mid-catwalk: overdrives, then drops to its knees where it stands (the chase moves on without it)
       const run = (u: number) => -5 + 20 * easeOut(u / (0.6 * out)) - 10 * smooth((u - 0.6 * out) / (0.4 * out));
       return t < out ? run(t) : run(out) - V * (t - out);
@@ -67,7 +70,7 @@ export const engulfAt = (r: RaceSpec, i: number) => {
   if (!e) {
     e = r.racers.map((x) => {
       if (x.out === undefined) return undefined;
-      if (x.role === "caught") return x.out;
+      if (x.role === "caught") return x.out + CAUGHT_HOLD;
       for (let t = x.out; t < r.seconds + 4; t += 1 / TICK) if (offRaw(r, x, t) <= waveOff(t) + 10) return Math.round(t * 100) / 100;
       return undefined;
     });
@@ -137,7 +140,7 @@ const run = (r: RaceSpec, i: number, f: number): Run => {
     return { pose, X, lane, down: 0, gone, out: false, safe: false, spin };
   }
   if (x.role === "caught") { // swallowed: arms up, dragged back into the smoke
-    return { pose: { x: X, y: stand - 10, scale: SCALE, torso: -18, head: -20, armF: [170, 10], armB: [-160, -14], legF: [30, 40], legB: [-40, 30] }, X, lane, down: 0, gone: Math.max(gone, clamp(after / 0.7)), out: true, safe: false };
+    return { pose: { x: X, y: stand - 10, scale: SCALE, torso: -18, head: -20, armF: [170, 10], armB: [-160, -14], legF: [30, 40], legB: [-40, 30] }, X, lane, down: 0, gone: Math.max(gone, clamp((after - CAUGHT_HOLD) / 0.6)), out: true, safe: false };
   }
   // the burnout runs out of fuel: stride stops, it sinks to its knees, shoulders slumped, head down — compact, so it never
   // reaches the runner ahead on the catwalk (Codex QA Dec 9: the old forward dive crossed the rival)
@@ -384,13 +387,13 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         const e = engulfAt(r, i);
         return e !== undefined ? <Impact key={`w${i}`} x={front + 30} y={runs[i].lane - 160} at={fr(e)} size={0.8} /> : null;
       })}
+      {/* the celebration burst, centred on the winner — drawn UNDER the name pills, so no ray crosses HABIT SAFE (Codex QA Dec 9) */}
+      {(() => { const j = joints(runs[w].pose); return <WinBurst x={(j.sh[0] + j.hip[0]) / 2} y={(j.sh[1] + j.hip[1]) / 2} at={fin} />; })()}
       {r.racers.map((x, i) => (
         <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} below={pills[i].below} belowGap={BELOW} fit={nameFit(r, i, f, cam)} shift={-pillShift(cam, pills[i].x, pills[i].w)} name={x.name} value={metres(r, i, t)}
           color={x.color} focus={accentOf(i)} out={runs[i].out} gone={Math.max(runs[i].gone, engulfAt(r, i) !== undefined && t >= engulfAt(r, i)! ? 1 : pillGone(x.out, r.finish, t))}
           popAge={runs[i].out ? undefined : popAgeOf((tt) => metres(r, i, tt / TICK), f)} />
       ))}
-      {/* the celebration burst, centred on the winner */}
-      {(() => { const j = joints(runs[w].pose); return <WinBurst x={(j.sh[0] + j.hip[0]) / 2} y={(j.sh[1] + j.hip[1]) / 2} at={fin} />; })()}
     </svg>
   );
 };
@@ -399,7 +402,16 @@ const exitWorld = (r: RaceSpec) => ({ w: Math.ceil(exitX(r) + 900), h: 1920 });
 export const escape: LayoutKit = {
   Scene,
   // a push-in holds its deck's own height (CAM_Y), so both decks stay inside Zone B and the close-up never bobs with the stride
-  pos: (r, i, f) => { const s = run(r, i, f), j = joints(s.pose); return { x: j.hip[0], y: CAM_Y[s.lane] }; },
+  pos: (r, i, f) => {
+    const s = run(r, i, f), j = joints(s.pose);
+    // the caught runner's close-up frames it AND the live leader on its deck, so the leader never ends up cut at the frame edge
+    // (Codex QA Dec 9: RUSH was clipped at x 1080 during 3.93–4.5 s)
+    if (r.racers[i].role === "caught") {
+      const lead = Math.max(...r.racers.map((y, k) => (k === i || laneOf(y, k) !== s.lane || (y.out !== undefined && f / TICK >= y.out) ? -Infinity : joints(run(r, k, f).pose).hip[0])));
+      if (Number.isFinite(lead)) return { x: (j.hip[0] + lead) / 2, y: CAM_Y[s.lane] };
+    }
+    return { x: j.hip[0], y: CAM_Y[s.lane] };
+  },
   // the camera rides with the chase (and leads toward the EXIT over the last 3 s)
   wide: (r, f) => glide((tt) => ({ x: base(r, tt / TICK) + VIEW_DX + leadOf(r, tt / TICK), y: STAGE_MID }), f, 12, 4),
   world: exitWorld,

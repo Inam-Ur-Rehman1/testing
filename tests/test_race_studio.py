@@ -483,7 +483,10 @@ class AttentionResetTests(unittest.TestCase):
             pos = [[tag_xs(layout, len(r["racers"]))[i], 900] for i in range(len(r["racers"]))]
             for st in r["resets"]:
                 c = camera(r, [st["at"] + 0.9], pos, wide=(540, 850))[0]
-                self.assertGreater(c["z"], 1.18 if layout in rs.MOVING else 1.25, (layout, st))
+                if layout == "escape-chase":  # PR #44: a light lean-in (CAM_STYLE tease) keeps both decks + every catwalk name in shot
+                    self.assertGreater(c["z"], 1.02, (layout, st)); self.assertLessEqual(c["z"], 1.1 + 1e-6, (layout, st))
+                else:
+                    self.assertGreater(c["z"], 1.18 if layout in rs.MOVING else 1.25, (layout, st))
                 if layout in rs.MOVING:  # the camera may slide so no racer is half-cropped; the focus stays fully framed
                     sx = 540 + (pos[st["focus"]][0] - c["x"]) * c["z"]
                     self.assertTrue(0 <= sx - 70 * c["z"] and sx + 70 * c["z"] <= 1080, (layout, st, c))  # focus body in frame
@@ -611,6 +614,9 @@ class CreativeDirectorTests(unittest.TestCase):
     def test_moving_races_follow_and_push_in_130_to_135_on_each_fail(self):
         style = node("spec.ts", "return m.CAM_STYLE;")
         for layout in rs.MOVING:
+            if layout == "escape-chase":  # PR #44 (escape only): two decks; the push-in is capped at maxZ 1.1 so both stay in Zone B
+                self.assertEqual((style[layout]["close"], style[layout]["maxZ"]), (1.1, 1.1)); self.assertLessEqual(style[layout]["win"], style[layout]["close"])
+                continue
             lo = 1.25 if layout == rs.LEVER else 1.30  # smart-vs-hard: 2 stacked lanes, a gentler push keeps both loads in frame
             self.assertTrue(lo <= style[layout]["close"] <= 1.35, (layout, style[layout]))
             self.assertLess(style[layout]["win"], style[layout]["close"])  # pulls back for the winner
@@ -623,7 +629,8 @@ class CreativeDirectorTests(unittest.TestCase):
             outs = sorted((x["out"], i) for i, x in enumerate(r["racers"]) if "out" in x)
             cams = camera(r, [t for t, _ in outs] + [r["finish"] + 0.4, r["seconds"] - 0.05], pos, wide=(540, 850))
             for (t, i), c in zip(outs, cams):
-                self.assertTrue((1.25 if layout == rs.LEVER else 1.30) - 0.121 <= c["z"] <= 1.36 + 0.40, (layout, t, c))
+                lo = 1.0 if layout == "escape-chase" else (1.25 if layout == rs.LEVER else 1.30) - 0.121
+                self.assertTrue(lo <= c["z"] <= (1.1 + 1e-6 if layout == "escape-chase" else 1.36 + 0.40), (layout, t, c))
                 # the failing racer is framed (fully inside x 100–880); no racer is half-cropped at the frame edge (Codex QA 2026-12-08)
                 sx = lambda X: 540 + (X - c["x"]) * c["z"]
                 h = 100 * c["z"]
