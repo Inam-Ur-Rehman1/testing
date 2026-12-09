@@ -1011,7 +1011,7 @@ class EndlessVarietyTests(unittest.TestCase):
     def test_head_pills_stack_after_the_column_clamp(self):
         # a pill pushed in from the frame edge (HeadPill's column clamp) is stacked where it is drawn, so it never covers a neighbour
         fx = read(f"{RACE_DIR}/fx.tsx")
-        self.assertIn("const dx = pillShift(cam, x, w);", fx)
+        self.assertIn("const dx = pillShift(cam, x, w) + shift;", fx)
         self.assertIn("p.x + pillShift(cam, p.x, p.w)", fx)
         for f in ("Rope.tsx", "Mountain.tsx", "Escape.tsx"):
             self.assertRegex(read(f"{RACE_DIR}/{f}"), r"pillLifts\(.+, f, (useCam\(\)|cam)\)", f)
@@ -1155,6 +1155,69 @@ console.log(JSON.stringify({json.dumps(cls.races)}.map((r: any) => {{
         for rows in self.res:
             for t, x, z, live in rows:
                 self.assertGreater(live, 0, t)
+
+
+class SmartHudClearanceTests(unittest.TestCase):
+    """Codex local QA of #40 on smart-hard-work-smart-work-20261209-08 (Dec 9): SMART WORK lost its counter at 8.85–9.58 s,
+    HARD WORK's pill crossed SMART WORK's legs / torso at 13.4 / 15 / 16 s, and HOW?! covered the winner at 18.5–19.2 s.
+    Every 60 fps frame of one sample per scenario: a racer in frame keeps a readable pill, no pill crosses the other
+    stickman's drawn body, pills stay >= 20 px apart and inside x 100–880, and no bubble covers the other racer."""
+
+    @classmethod
+    def setUpClass(cls):
+        seen = {}
+        for k in range(40):
+            v = sample("smart-vs-hard", k)[0]
+            seen.setdefault(v["race"]["task"], v["race"])
+            if len(seen) == 4:
+                break
+        cls.races = list(seen.values())
+        D = (ROOT / RACE_DIR).as_posix()
+        cls.res = run_bundled(f"""
+import {{ leverage, lvHud, bodySpan }} from "{D}/Leverage.tsx";
+import {{ cameraAt }} from "{D}/spec.ts";
+import {{ toScreen, zoneFade, bodyInFrame, pillShift, bubbleAt, bubbleOn }} from "{D}/fx.tsx";
+import {{ PILL, PILL_H }} from "{D}/zones.ts";
+console.log(JSON.stringify({json.dumps(cls.races)}.map((r: any) => {{
+  const bad: any[] = [];
+  for (let n = 0; n < Math.ceil(r.seconds * 60); n++) {{
+    const f = n / 2, c = cameraAt(r, f, (i, t) => leverage.pos(r, i, t), (t) => leverage.wide(r, t)), cam = {{ ...c, sx: 0, sy: 0 }}, h = lvHud(r, f, cam);
+    const boxes = h.pills.map((p: any, i: number) => {{
+      const dx = pillShift(cam, p.x, p.w) + h.shift[i], y = p.headTop - PILL.above - PILL_H - h.lift[i];
+      const k = zoneFade(cam, {{ x: p.x - p.w / 2 + dx, y, w: p.w, h: PILL_H }}) * bodyInFrame(cam, [p.x - 80, p.x + 80]);
+      const a = toScreen(cam, p.x + dx - p.w / 2, y), b = toScreen(cam, p.x + dx + p.w / 2, y + PILL_H);
+      const bd = h.bodies[i], inFrame = toScreen(cam, bd.r, 0).x > 100 && toScreen(cam, bd.l, 0).x < 880;
+      if (inFrame && k < 0.98) bad.push([n / 60, "unreadable", i]);
+      if (k > 0.02 && (a.x < 100 || b.x > 880)) bad.push([n / 60, "column", i]);
+      r.racers.forEach((_: any, m: number) => {{ const sp = m === i && p.headTop === p.tip ? null : bodySpan(r, m, f / 30, y, y + PILL_H, 8);
+        if (k > 0.02 && sp && p.x + dx - p.w / 2 < sp[1] && sp[0] < p.x + dx + p.w / 2) bad.push([n / 60, "pill-body", i]); }});
+      return [k, a.x, a.y, b.x, b.y];
+    }});
+    h.pills.forEach((p: any, i: number) => {{
+      if (!h.leader[i]) return;  // Codex QA of #40 @ 3ad3d01: a drawn leader never crosses the other racer (4.0 / 15.0 s)
+      const y = p.headTop - PILL.above - PILL_H - h.lift[i], cx = p.x + pillShift(cam, p.x, p.w) + h.shift[i];
+      for (let k = 0; k <= 24; k++) {{ const u = k / 24, yy = y + PILL_H + (p.headTop - 10 - y - PILL_H) * u, xx = cx + (p.x - cx) * u, sp = bodySpan(r, 1 - i, f / 30, yy - 1, yy + 1, 6);
+        if (sp && xx > sp[0] && xx < sp[1]) {{ bad.push([n / 60, "leader", i]); break; }} }}
+    }});
+    for (let yy = 300; yy < 1400; yy += 6) {{ const a = bodySpan(r, 0, f / 30, yy, yy + 6, 6), b = bodySpan(r, 1, f / 30, yy, yy + 6, 6);
+      if (a && b && a[0] < b[1] && b[0] < a[1]) {{ bad.push([n / 60, "contact"]); break; }} }}  // 14.0 s at the bridge lip
+    if (boxes[0][0] > 0.02 && boxes[1][0] > 0.02 && boxes[0][1] < boxes[1][3] + 20 && boxes[1][1] < boxes[0][3] + 20 && boxes[0][2] < boxes[1][4] + 20 && boxes[1][2] < boxes[0][4] + 20) bad.push([n / 60, "pill-pill"]);
+    r.racers.forEach((x: any, i: number) => (x.bubbles ?? []).filter((bb: any) => bubbleOn(f, bb.at * 30, 56)).forEach((bb: any) => {{
+      const q = bubbleAt(cam, h.bubbles[i].x, h.bubbles[i].y, bb.text, h.bubbles[i].side), o = h.bodies[1 - i];
+      const a = toScreen(cam, q.x, q.y), b = toScreen(cam, q.x + q.w, q.y + q.h), oa = toScreen(cam, o.l, o.t), ob = toScreen(cam, o.r, o.b);
+      if (a.x < ob.x && oa.x < b.x && a.y < ob.y && oa.y < b.y) bad.push([n / 60, "bubble-body", i]);
+    }}));
+  }}
+  return bad;
+}})));
+""")
+
+    def test_four_scenarios_sampled(self):
+        self.assertEqual(len(self.races), 4)
+
+    def test_counters_readable_and_clear_of_bodies_and_bubbles(self):
+        for race, bad in zip(self.races, self.res):
+            self.assertEqual(bad, [], race["task"])
 
 if __name__ == "__main__":
     unittest.main()
