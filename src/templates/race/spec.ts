@@ -95,13 +95,19 @@ export const CLOSE = 1.85, WIN_CLOSE = 1.55, TEASE_Z = 1.35, STAGE_MID = 850;
 // Creative Director (user, 2026-12-04): on moving races the wide shot FOLLOWS the race (the layout's `wide` target tracks the
 // pack, at a slight zoom), each fail gets a 1.30–1.35× push-in (+ a 3–5 px impact shake), then the camera pulls back to
 // follow the winner; stationary challenges keep the deep ×1.85 close-up.
-export type CamStyle = { close: number; win: number; wideZ: number };
+// `maxZ`: the tightest zoom any key or framing may use (escape's two decks: both lanes, the catwalk names and a bubble over
+// them stay inside Zone B up to ×1.1)
+// `tease`: the tightest zoom of an attention-reset push-in (escape: a light ×1.05 lean-in that keeps the whole catwalk in shot)
+// `fixed`: one fixed-scale wide shot for the whole video — it pans with the race, never zooms and never cuts (owner, Dec 9:
+// "no animated zoom in Testing", "fixed wide first"; escape-chase, PR #44)
+export type CamStyle = { close: number; win: number; wideZ: number; maxZ?: number; tease?: number; fixed?: boolean };
 export const CAM_STYLE: Record<RaceLayout, CamStyle> = {
   "barbell-elimination": { close: CLOSE, win: WIN_CLOSE, wideZ: 1 },
   "pullup-bar-endurance": { close: CLOSE, win: WIN_CLOSE, wideZ: 1 },
   "rope-climb-race": { close: 1.32, win: 1.2, wideZ: 1 },
   "mountain-climb-race": { close: 1.32, win: 1.2, wideZ: 1 },
-  "escape-chase": { close: 1.32, win: 1.2, wideZ: 1 },
+  // two decks (Codex QA Dec 9, 9 PM fixture): a gentler push-in keeps the catwalk and the floor lane inside Zone B
+  "escape-chase": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true },
   "smart-vs-hard": { close: 1.25, win: 1.15, wideZ: 1 },
   "the-mine": { close: 1.32, win: 1.2, wideZ: 1 },
   "build-with-haters": { close: 1.32, win: 1.2, wideZ: 1 },
@@ -130,7 +136,7 @@ export const cameraKeys = (r: RaceSpec): Key[] => {
     keys.push({ f: t + KEY.wide, target: "wide", z: W });
   });
   for (const s of r.resets ?? []) {
-    const t = fr(s.at), z = s.z ?? TEASE_Z, held = t + KEY.resetIn + KEY.resetHold;
+    const t = fr(s.at), z = Math.min(s.z ?? TEASE_Z, st.tease ?? st.maxZ ?? Infinity), held = t + KEY.resetIn + KEY.resetHold;
     keys.push({ f: t, target: "wide", z: W }, { f: t + KEY.resetIn, target: s.focus, z }, { f: held, target: s.focus, z }, { f: held + KEY.resetOut, target: "wide", z: W });
   }
   const w = winnerIndex(r);
@@ -195,6 +201,7 @@ export const guardPose = (l: number, r: number, x: number, z: number, world: Wor
   return { x: lo <= hi ? clamp(x, lo, hi) : (lo + hi) / 2, z: zc };
 };
 export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => Focus, wide: (f: number) => Focus, world: World = STAGE): Cam => {
+  if (camStyle(r).fixed) { const w = wide(f), z = camStyle(r).wideZ; return { x: clamp(w.x, 540 / z, world.w - 540 / z), y: w.y, z }; }
   const keys = cameraKeys(r);
   // moving races (Codex QA + owner "close-up hides ???", 2026-12-08): each push-in KEY is framed once, at its own tick, so
   // the racer it is on sits fully inside x 100–880 and the winner is fully inside that column too or fully off the frame;
@@ -214,7 +221,8 @@ export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => 
       const rest = r.racers.map((_, i) => i).filter((i) => i !== wi && i !== k.target && (r.racers[i].out === undefined || fr(r.racers[i].out!) > t1))
         .map((i): [number, number] => { const x = pos(i, t).x; return [x - REST_HALF, x + REST_HALF]; });
       const floor = Math.max(camStyle(r).wideZ, k.z - 0.12), tries = [k.z];
-      for (let d = 0.02; d <= 0.401; d += 0.02) { tries.push(k.z + d); if (k.z - d >= floor - 1e-9) tries.push(k.z - d); }
+      const zMax = camStyle(r).maxZ ?? Infinity;
+      for (let d = 0.02; d <= 0.401; d += 0.02) { if (k.z + d <= zMax + 1e-9) tries.push(k.z + d); if (k.z - d >= floor - 1e-9) tries.push(k.z - d); }
       // strictest first: the shot's racer + ??? + the others; then without the others; then the shot's racer alone
       let got: { x: number; z: number } | null = null;
       for (const [ws, rs] of [[W, rest], [W, []], [[], []]] as [[number, number][], [number, number][]][]) {

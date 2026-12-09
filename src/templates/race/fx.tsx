@@ -31,7 +31,7 @@ export const popAgeOf = (key: (t: number) => number | string, f: number, span = 
   }
   return undefined;
 };
-const popScale = (age: number | undefined, amount: number) => (age === undefined || age > 24 ? 1 : 1 + amount * (1 - pop(age)));
+export const popScale = (age: number | undefined, amount: number) => (age === undefined || age > 24 ? 1 : 1 + amount * (1 - pop(age)));
 
 // the camera (screen = (scene − cam) × z + (540, 850) + shake): in-scene labels use it to stay inside Zone B
 export type CamState = Cam & { sx: number; sy: number };
@@ -636,11 +636,12 @@ export const pillBox = (cam: CamState, x: number, headTop: number, lift: number,
   return { x: cx - gw / 2, y: y + PILL_H / 2 - gh / 2, w: gw, h: gh };
 };
 export const HeadPill: React.FC<{ x: number; headTop: number; feetY: number; lift?: number; name: string; value?: string; color: string;
-  focus?: Accent | null; out?: boolean; popAge?: number; gone?: number; body?: [number, number]; fit?: number; tip?: number; vis?: number; shift?: number; leader?: boolean }> = ({ x, headTop, feetY, lift = 0, name, value = "", color, focus = null, out = false, popAge, gone = 0, body, fit, tip, vis, shift = 0, leader = true }) => {
+  focus?: Accent | null; out?: boolean; popAge?: number; gone?: number; body?: [number, number]; fit?: number; tip?: number; vis?: number; shift?: number; leader?: boolean;
+  below?: boolean; belowGap?: number }> = ({ x, headTop, feetY, lift = 0, name, value = "", color, focus = null, out = false, popAge, gone = 0, body, fit, tip, vis, shift = 0, leader = true, below = false, belowGap = 6 }) => {
   const cam = useCam();
   const w = pillWidth(name, value, measure), h = PILL_H;
-  const y = headTop - PILL.above - h - lift, below = false;
-  void feetY;
+  // `below`: the pill sits `belowGap` px under the feet instead (escape's floor runner, right under the catwalk), its pin at the feet
+  const y = below ? feetY + belowGap : headTop - PILL.above - h - lift;
   // `shift`: a layout's own sideways track for this pill (scene px, after the column clamp; smart-vs-hard, Codex QA Dec 9)
   const dx = pillShift(cam, x, w) + shift;
   // a racer the camera has left fully off frame takes its pill + leader line with it (Codex QA 2026-12-08); both fade back
