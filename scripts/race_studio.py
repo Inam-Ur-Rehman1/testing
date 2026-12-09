@@ -20,8 +20,11 @@ SHORT = {"pullup-bar-endurance": "pullup", "rope-climb-race": "rope", "barbell-e
 MINE, HATERS = "the-mine", "build-with-haters"
 # v3 (user, 2026-12-07): the barbell and the pull-up bar are PAUSED (kept renderable with --layout, never picked by the
 # rotation unless nothing else can be cast); the rotation = these six, least-recently-used, never the same twice in a row
-ACTIVE = ("smart-vs-hard", "rope-climb-race", "mountain-climb-race", "escape-chase", MINE, HATERS)
-PAUSED = ("pullup-bar-endurance", "barbell-elimination")
+# escape-chase is PAUSED (Gemini path decision, daily brief Dec 9 2026, 10:53 AM PKT: use an already-approved clean layout if the
+# Escape overlap at 9.0 / 13.8 / 18.8 s is not fixed): its runners reach −109…+150 px from the hip on one floor line, so no spacing
+# keeps four of them disjoint. It returns once the separate Escape layout fix passes QA (still renderable with --layout)
+ACTIVE = ("smart-vs-hard", "rope-climb-race", "mountain-climb-race", MINE, HATERS)
+PAUSED = ("pullup-bar-endurance", "barbell-elimination", "escape-chase")
 # Creative Director (user, 2026-12-04): moving races (labels above the heads, the camera follows, ×1.30–1.35 fail push-ins)
 # vs stationary challenges (the Zone A scoreboard); 18–26 s; the final prompt holds ≤ 1.0 s and cuts straight back to frame 0
 MOVING = ("rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard", MINE, HATERS)
