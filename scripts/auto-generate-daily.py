@@ -964,12 +964,32 @@ def print_race(video, rep, entry, tag="slot"):
     print("upload sidecar:", json.dumps(video["upload_meta"], ensure_ascii=False))
 
 
+SLOT_PINS = ROOT / "config" / "slot-pins.json"
+
+
+def slot_pin(slot):
+    """Owner one-off (config/slot-pins.json, {"<slot>": {"slot": "<planned slot>", "music": "<track>"}}): this slot publishes the exact, already QA-passed
+    video planned for another slot (same spec and file name); the history entry records the slot it actually ran in."""
+    try:
+        return json.loads(SLOT_PINS.read_text(encoding="utf-8")).get(slot)
+    except (OSError, ValueError):
+        return None
+
+
 def cmd_race(hist, slot, dry=False, layout=None):
-    got = race_video(hist["used"], slot, [layout] if layout else None)
+    pin = None if layout else slot_pin(slot)
+    got = race_video(hist["used"], pin["slot"] if pin else slot, [layout] if layout else None)
     if not got:
         print(f"✗ no race video passes every rule for slot {slot}")
         return 1
     video, res, entry = got
+    if pin:
+        print(f"slot {slot}: owner pin → the QA-passed video planned for slot {pin['slot']}")
+        if pin.get("music"):  # the exact track the QA-passed copy was reviewed with
+            video["audio"] = pin["music"]
+            video["race"]["music"]["track"] = pin["music"]
+            entry = {**entry, "music": pin["music"]}
+        entry = {**entry, "slot": slot, "pinned_from": pin["slot"]}
     rep = race_report(video, res, entry)
     print_race(video, rep, entry)
     if dry:

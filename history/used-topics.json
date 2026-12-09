@@ -849,15 +849,6 @@
       "date": "2026-12-09",
       "slot": "20261209-08",
       "source": "daily"
-    },
-    {
-      "key": "skipped-by-owner-20261209-12",
-      "slot": "20261209-12",
-      "source": "daily",
-      "video_id": "skipped-by-owner-20261209-12",
-      "date": "2026-12-09",
-      "skipped": true,
-      "note": "owner: skip 5:00 PM PKT video (Dec 9)"
     }
   ]
 }
