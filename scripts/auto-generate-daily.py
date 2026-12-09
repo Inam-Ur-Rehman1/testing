@@ -976,8 +976,36 @@ def slot_pin(slot):
         return None
 
 
+def fixture_video(pin, slot):
+    """An owner-pinned, QA-passed fixture (config/fixtures/<id>.json): published as-is, re-checked for safety and metadata."""
+    video = json.loads((ROOT / pin["fixture"]).read_text(encoding="utf-8"))
+    text = " ".join([video["race"]["header"], video["race"]["end_prompt"], video["race"].get("stamp", "")] +
+                    [r.get("callout", "") for r in video["race"]["racers"]] + [str(v) for v in video["upload_meta"].values()])
+    res = {k: [] for k in RACE_RULES}
+    res["advertiser_friendly"] = safety_failures(text)
+    res["honest_metadata"] = upload_meta.validate_race(video["upload_meta"])
+    racers = video["race"]["racers"]
+    entry = {"key": f"{video['race']['layout']}:{'|'.join(r['name'] for r in racers)}", "format": "race", "layout": video["race"]["layout"],
+             "racers": [r["name"] for r in racers], "winner": next(r["name"] for r in racers if r.get("winner")),
+             "spotlight_palette": video["palette"], "music": video["audio"], "extra": 0, "variety": "fixture", "video_id": video["id"],
+             "date": race_studio.slot_date(slot), "slot": slot, "source": "daily", "pinned_fixture": pin["fixture"]}
+    return video, res, entry
+
+
 def cmd_race(hist, slot, dry=False, layout=None):
     pin = None if layout else slot_pin(slot)
+    if pin and pin.get("fixture"):
+        video, res, entry = fixture_video(pin, slot)
+        print(f"slot {slot}: owner pin → QA-passed fixture {pin['fixture']}")
+        print("note: a pinned fixture is re-checked here for safety wording + metadata only; structure, originality and safe-zone fit are covered by manual QA and TimingGatesGeometryTests")
+        rep = race_report(video, res, entry)
+        print_race(video, rep, entry)
+        if dry:
+            return 0 if rep["status"] == "passed" else 1
+        write_race(video, rep)
+        hist["used"].append(entry)
+        HIST.write_text(json.dumps(hist, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        return 0
     got = race_video(hist["used"], pin["slot"] if pin else slot, [layout] if layout else None)
     if not got:
         print(f"✗ no race video passes every rule for slot {slot}")

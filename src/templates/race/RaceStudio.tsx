@@ -14,6 +14,7 @@ import { escape } from "./Escape";
 import { leverage } from "./Leverage";
 import { mine } from "./Mine";
 import { haters } from "./Haters";
+import { gates } from "./Gates";
 
 export const KITS: Record<RaceLayout, LayoutKit> = {
   "barbell-elimination": barbell,
@@ -24,6 +25,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "smart-vs-hard": leverage,
   "the-mine": mine,
   "build-with-haters": haters,
+  "timing-gates": gates,
 };
 
 // Sound: the per-video synth track (scripts/generate-audio-assets.py --race, exactly as long as the video) hits at 0.00 s — a

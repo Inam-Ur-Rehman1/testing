@@ -1,0 +1,95 @@
+{
+  "id": "timing-gates-react-reset-plan-20261209-16",
+  "template": "race",
+  "format": "race",
+  "voice": "none",
+  "palette": "cool-cyan",
+  "audio": "race-track-5.mp3",
+  "slot": "20261209-16",
+  "title": "WHO GETS THROUGH?",
+  "race": {
+    "layout": "timing-gates",
+    "seconds": 19.3,
+    "header": "WHO GETS THROUGH?",
+    "finish": 18.3,
+    "overtake": 16.6,
+    "prompt_at": 18.7,
+    "end_prompt": "WHO TIMED IT?",
+    "stamp": "TIMING WINS.",
+    "resets": [],
+    "racers": [
+      {
+        "name": "REACT",
+        "role": "surge",
+        "out": 4.2,
+        "callout": "GATE CLOSES",
+        "color": "255, 140, 66"
+      },
+      {
+        "name": "RESET",
+        "role": "quitter",
+        "out": 9.0,
+        "callout": "WRONG TURN",
+        "color": "182, 160, 255"
+      },
+      {
+        "name": "PLAN",
+        "role": "comeback",
+        "winner": true,
+        "slip": 13.4,
+        "callout": "HOLDS STEADY",
+        "color": "110, 200, 255"
+      }
+    ],
+    "music": {
+      "seed": 916,
+      "track": "race-track-5.mp3"
+    },
+    "sfx_pack": {
+      "impact": "eleven-impact",
+      "whoosh": "eleven-whoosh",
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "day100-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "rep",
+        "soft-pop",
+        "scribble"
+      ]
+    }
+  },
+  "seo_title": "React vs Reset vs Plan: Who Gets Through?",
+  "hook": "React goes on the first green light, Reset walks away, and Plan waits for the real one.",
+  "cta": "Who timed it?",
+  "pinned_comment": "Would you go on the first signal or wait?",
+  "scenes": [],
+  "caption": "React goes on the first green light, Reset walks away, and Plan waits for the real one.",
+  "hashtags": [
+    "#shorts",
+    "#motivation",
+    "#discipline",
+    "#mindset",
+    "#stickman"
+  ],
+  "upload_meta": {
+    "title": "React vs Reset vs Plan: Who Gets Through? #shorts",
+    "description": "React goes on the first green light, Reset walks away, and Plan waits for the real one.\nWho timed it? #shorts #motivation #discipline #mindset #stickman",
+    "tags": [
+      "shorts",
+      "motivation",
+      "discipline",
+      "mindset",
+      "stickman"
+    ],
+    "pinned_comment": "Would you go on the first signal or wait?"
+  },
+  "description": "React goes on the first green light, Reset walks away, and Plan waits for the real one.\nWho timed it? #shorts #motivation #discipline #mindset #stickman"
+}
