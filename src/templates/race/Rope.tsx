@@ -1,7 +1,7 @@
 import React from "react";
 import { joints, type Pose } from "../viral/rig";
 import { pillGone, Bubble, BUBBLE_SPOTS, type BubbleSpot, bubbleFree, pillBox, colFit, pillDropY, pillShift, zoneFade, type CamState, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, Streaks, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, STAGE_MID, SPEED_CYCLE, cameraAt, jointXs, jointYs, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { ACCENTS, STAGE_MID, SPEED_CYCLE, cameraAt, cutFrames, jointXs, jointYs, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
 import { lanes, mute, PILL, PILL_H, ZONE, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -108,7 +108,9 @@ const extent = (r: RaceSpec, i: number, f: number) => {
 };
 const pillIn = (r: RaceSpec, i: number, f: number) => {
   const x = r.racers[i], e = extent(r, i, f);
-  const prio = focusAt(r, f).i === i ? 3 : e.s.after >= 0 ? 0 : 2;
+  // the cut camera (named preview only; Codex FIX on PR #41, 9.30–9.40 s): a fallen climber's fading pill never pushes a live
+  // climber's counter up into the header — it gives way instead
+  const prio = r.cam === "cut" && e.s.after >= 0 ? 0 : focusAt(r, f).i === i ? 3 : e.s.after >= 0 ? 0 : 2;
   return { x: e.j.head[0], headTop: e.top, feetY: e.bottom, w: pillWidth(x.name, `${pctAt(r, i, f)}%`, measure), prio };
 };
 // the camera follows the pack up the ropes: every climber still on a rope (pill included) inside Zone B when they fit, else
@@ -188,7 +190,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         const burn = x.role === "burnout" && !out ? clamp((f - (fr(x.out ?? r.finish) - 150)) / 120) : 0;
         // the ??? is revealed only once its silhouette fits the column, together with its pill and leader (Codex QA 2026-12-08:
         // it entered clipped at the right edge at 5.52 s)
-        const fade = aboveHud(cam, e.top) * (x.mystery ? line.vis[i] : 1);
+        const fade = aboveHud(cam, e.top) * line.vis[i];
         if (fade <= 0.01) return null;
         return (
           <g key={i} opacity={fade} mask={out && capK > 0 ? "url(#rcCap)" : undefined}>
@@ -255,14 +257,21 @@ export const hudAt = (r: RaceSpec, f: number, cam: CamState) => {
 export const BUBBLE_HOLD = 48, BUBBLE_MIN_HOLD = 22;
 // the HUD planned over the whole race (Codex QA 2026-12-08, re-test of b31abe3), on every 60 fps frame (half tick) with the real
 // (shake-free) camera, memoized per race:
-// - `vis`: the ??? body, pill and leader: shown only while its WHOLE drawn silhouette is inside x 100–880 (no tolerance), all
-//   three fading together over 6 ticks into and out of every such stretch (it leaked 7–18 px past x 880 at 5.75–5.77 s, and
-//   on its way out at 0.87 / 3.35 s). Every other racer: `fit` as is.
+// - `vis`: every climber's body, pill and leader: shown only while its WHOLE drawn silhouette is inside x 100–880 (no
+//   tolerance), all three fading together over 6 ticks into and out of every such stretch (the ??? leaked 7–18 px past x 880
+//   at 5.75–5.77 s and on its way out at 0.87 / 3.35 s; Codex QA of PR #37: INTENSITY was cut by the left screen edge at
+//   4.0 s in the push to QUICK FIX). The racer a push-in is on is kept inside by the camera, so its fall stays on screen.
 // - `pill`: each pill's opacity (Zone B fade × out-fade × vis). A pill that fades never comes back until it has held steady
 //   for 0.2 s and then fades back in over 0.2 s (every dip in the last 24 frames in which the racer was visible caps it), so a supporting counter gives one uninterrupted fade out instead of a
 //   faint 3-frame return (QUICK FIX at 9.15–9.22 s).
 export const HUD_HOLD = 24, REVEAL_FADE = 12;
 const lines = new WeakMap<RaceSpec, { pill: number[][]; vis: number[][] }>();
+// whether a drawn stickman (its limb segments of half-width w, and its head) comes within `pad` of a scene box
+const touches = (sh: ReturnType<typeof ropeShape>, b: { l: number; r: number; t: number; b: number }, pad: number) => {
+  const near = (x: number, y: number, e: number) => x >= b.l - e && x <= b.r + e && y >= b.t - e && y <= b.b + e;
+  if (near(sh.head.c[0], sh.head.c[1], sh.head.r + pad)) return true;
+  return sh.segs.some(([a, c, w]) => { for (let k = 0; k <= 8; k++) { const u = k / 8; if (near(a[0] + (c[0] - a[0]) * u, a[1] + (c[1] - a[1]) * u, w + pad)) return true; } return false; });
+};
 export const hudLine = (r: RaceSpec) => {
   const got = lines.get(r);
   if (got) return got;
@@ -275,29 +284,46 @@ export const hudLine = (r: RaceSpec) => {
     safe.push(r.racers.map((_, i) => { const [l, rr] = silX(r, i, f); return (l - cam.x) * cam.z + 540 >= 100 && (rr - cam.x) * cam.z + 540 <= 880; }));
   }
   const vis = fit.map((row) => [...row]);
-  r.racers.forEach((x, i) => {
-    if (!x.mystery) return;
-    // the ??? is drawn only on frames where ALL of its silhouette is inside x 100–880, fading over 6 ticks toward every frame
+  // the cut camera (named preview only; Codex QA of #42 at 4.450–4.500 s): a fallen climber's fading pill is gone before its
+  // box would touch a live climber's drawn body (+ glow): it fades over the 6 ticks before the first such frame and stays out
+  if (r.cam === "cut") r.racers.forEach((x, i) => {
+    if (x.out === undefined) return;
+    for (let n = Math.ceil(fr(x.out) * 2); n <= N; n++) {
+      const f = n / 2, c = cameraAt(r, f, (q, ff) => bodyOf(r, q, ff), (ff) => rope.wide(r, ff), WORLD), cam: CamState = { ...c, sx: 0, sy: 0 };
+      const h = hudAt(r, f, cam), p = h.pills[i], px = p.x + pillShift(cam, p.x, p.w);
+      const box = { l: px - p.w / 2, r: px + p.w / 2, t: h.top[i], b: h.top[i] + PILL_H };
+      const hit = r.racers.some((y, m) => m !== i && (y.out === undefined || f < fr(y.out)) && touches(ropeShape(r, m, f), box, 12));
+      if (!hit) continue;
+      for (let q = Math.max(0, n - REVEAL_FADE); q <= Math.min(N, fr(r.finish) * 2); q++) raw[q][i] *= q >= n ? 0 : (n - q) / REVEAL_FADE;
+      break;
+    }
+  });
+  // the cut camera (named preview only): a climber already inside the column on both sides of a cut is simply there in the
+  // new shot — no fade-in after the cut and no fade-out before it
+  const cuts = cutFrames(r, (q, ff) => bodyOf(r, q, ff), (ff) => rope.wide(r, ff), WORLD);
+  r.racers.forEach((_, i) => {
+    // every climber (the ??? since Codex QA 2026-12-08; every supporting climber since the re-test of PR #37: INTENSITY was
+    // cut by the left screen edge at 4.0 s in the push to QUICK FIX) is drawn only on frames where ALL of its silhouette is inside x 100–880, fading over 6 ticks toward every frame
     // where it is not — in before a reveal, out ahead of an exit — so no part of it ever shows past the column
     let last = -Infinity;
-    const dist = safe.map((row, n) => (row[i] ? n - last : ((last = n), 0)));
+    const dist = safe.map((row, n) => { if (cuts.has(n)) last = -Infinity; return row[i] ? n - last : ((last = n), 0); });
     let next = Infinity;
     for (let n = N; n >= 0; n--) {
+      if (cuts.has(n + 1)) next = Infinity;
       if (!safe[n][i]) next = n;
       vis[n][i] = clamp(Math.min(dist[n], next - n) / REVEAL_FADE);
     }
   });
-  // every dip in the window caps the pill: hold 0.2 s, then fade back in over 0.2 s. The ??? counts only the frames in which
-  // its body could be seen, so its pill fades in WITH the body at the reveal; everyone else counts being off the column too.
+  // every dip in the window caps the pill: hold 0.2 s, then fade back in over 0.2 s. Only the frames in which the body could
+  // be seen count, so a pill fades in and out WITH its body at the column edge.
   const back = (n: number, q: number) => clamp((n - q - HUD_HOLD / 2) / (HUD_HOLD / 2));
   const pill = raw.map((row, n) => row.map((_, i) => {
-    const mys = !!r.racers[i].mystery;
     let m = 1;
     for (let q = Math.max(0, n - HUD_HOLD); q <= n; q++) {
-      if (mys && vis[q][i] <= 0 && q !== n) continue;
-      m = Math.min(m, Math.max(mys ? raw[q][i] : raw[q][i] * vis[q][i], back(n, q)));
+      if (vis[q][i] <= 0 && q !== n) continue;
+      m = Math.min(m, Math.max(raw[q][i], back(n, q)));
     }
-    return mys ? m * vis[n][i] : m;
+    return m * vis[n][i];
   }));
   const out = { pill, vis };
   lines.set(r, out);
@@ -348,8 +374,8 @@ export const calloutK = (r: RaceSpec, f: number) => Math.max(0, ...r.racers.map(
 const bodyOf = (r: RaceSpec, i: number, f: number) => {
   const s = state(r, i, f), j = joints(s.pose), xs = jointXs(j), ys = jointYs(j), [px, py] = pivotOf(s.pose);
   const a = (s.spin * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a);
-  const rx = xs.map((x, k) => px + (x - px) * c - (ys[k] - py) * sn);
-  return { x: xOf(r, i), y: (j.hip[1] + j.sh[1]) / 2 - 40, l: Math.min(...rx) - 36, r: Math.max(...rx) + 36 };
+  const rx = xs.map((x, k) => px + (x - px) * c - (ys[k] - py) * sn), ry = xs.map((x, k) => py + (x - px) * sn + (ys[k] - py) * c);
+  return { x: xOf(r, i), y: (j.hip[1] + j.sh[1]) / 2 - 40, l: Math.min(...rx) - 36, r: Math.max(...rx) + 36, b: Math.max(...ry) + 20, t: Math.min(...ry) - 30, pt: extent(r, i, f).top - PILL.above - PILL_H };
 };
 // the drawn silhouette of climber i at tick f in scene space (Codex QA 2026-12-08: silhouettes, not lane centres): the limb /
 // torso segments and the head, rotated by the tumble exactly as `Racer` draws them, with the stroke half-width incl. the

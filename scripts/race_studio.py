@@ -22,6 +22,10 @@ MINE, HATERS = "the-mine", "build-with-haters"
 # rotation unless nothing else can be cast); the rotation = these six, least-recently-used, never the same twice in a row
 ACTIVE = ("smart-vs-hard", "rope-climb-race", "mountain-climb-race", "escape-chase", MINE, HATERS)
 PAUSED = ("pullup-bar-endurance", "barbell-elimination")
+# a layout held for named slots only. escape-chase (Gemini, daily brief Dec 9 2026, 11:37 AM PKT: the pause is confined strictly
+# to the affected slot until the Escape overlap fix earns Codex QA): unheld, the rotation would put it on Wed 5:00 PM PKT
+# (20261209-12). In a held slot the layout drops to the fallback group, like a paused one; every other slot is unchanged
+SLOT_HOLDS = {"escape-chase": ("20261209-12",)}
 # Creative Director (user, 2026-12-04): moving races (labels above the heads, the camera follows, ×1.30–1.35 fail push-ins)
 # vs stationary challenges (the Zone A scoreboard); 18–26 s; the final prompt holds ≤ 1.0 s and cuts straight back to frame 0
 MOVING = ("rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard", MINE, HATERS)
@@ -96,7 +100,7 @@ def cached_sfx(root=ROOT):
     return {**pack, "swap": swap} if swap else pack
 
 
-def layout_order(races):
+def layout_order(races, slot=None):
     """Layouts to try for the next slot, best first (v3, user 2026-12-07): only the six ACTIVE layouts, never the previous
     layout; smart-vs-hard as soon as it is not in the last LEVER_GAP videos (the spacing alternates 4 / 5 → ≈ 22 %), otherwise
     the least-recently-used active layout. The paused barbell / pull-up come last, only as a fallback if nothing else can be cast."""
@@ -105,7 +109,7 @@ def layout_order(races):
     lev = [i for i, h in enumerate(races) if h.get("layout") == LEVER]
     gap = LEVER_GAP + 1 if len(lev) >= 2 and lev[-1] - lev[-2] == LEVER_GAP + 1 else LEVER_GAP
     lever_ok = LEVER not in [h.get("layout") for h in races[-gap:]]
-    allowed = lambda l: l in ACTIVE and (l != LEVER or lever_ok)
+    allowed = lambda l: l in ACTIVE and (l != LEVER or lever_ok) and slot not in SLOT_HOLDS.get(l, ())
     rank = lambda l: 0 if l == LEVER else 1
     cands = [l for l in LAYOUTS if l != prev]
     return sorted(cands, key=lambda l: (not allowed(l), rank(l), last(l), LAYOUTS.index(l)))
@@ -123,6 +127,9 @@ def pick_track(races, available, prefer=()):
     return sorted(cands, key=lambda t: (last(t), available.index(t)))[0]
 
 
+# the no-zoom cut camera (owner direction, Dec 8 2026; Codex FIX on PR #41, Dec 9): bound ONLY to these named rope videos,
+# never to any other video. Wed 5:00 PM PKT's rope (slot 20261209-12) is the one candidate.
+CUT_CAM_IDS = ("rope-intensity-rush-quick-fix-20261209-12",)
 WINNER_WINDOW = 7  # the "7-video cooldown": a winner trait doesn't headline again within the last 7 videos
 TWIST_GAP = 6.0  # seconds: the longest stretch without a plot twist
 # 9:16 eye-tracking rules (user, 2026-12-03): a pattern reset (camera push-in / pan, impact, time jump, weather shift) at least
@@ -848,6 +855,10 @@ def check(video, used, safety, mode="fresh"):
 STORIES = ("underdog-comeback", "rising-flood-chamber")
 STORY_SHORT = {"underdog-comeback": "underdog", "rising-flood-chamber": "flood"}
 STORY_GAP = 3  # a story only when none is in the last 3 videos
+# HELD (Gemini Studio decision in the daily brief, Dec 8 2026: "Not Selected on Day 1" 17.74 % stayed, "The Walls Keep
+# Closing"): both stories are PAUSED: never picked by the rotation, still renderable with --layout. Lift a hold only when
+# the brief logs it lifted.
+STORIES_PAUSED = ("underdog-comeback", "rising-flood-chamber")
 STORY_SECONDS = 19.3  # story.ts STORY_SECONDS
 STORY_TRACKS = ("race-track-5.mp3", "race-track-6.mp3")  # story.ts StoryOptions.music
 SETTINGS = {"observatory": ("observatory", "beacon"), "radio-station": ("radio station", "signal"), "greenhouse": ("greenhouse", "pump")}
@@ -871,11 +882,12 @@ def _pool(*kinds):
 
 
 def stories_due(races):
-    """The stories that may take the next slot, least-recently-used first: none if a story is in the last STORY_GAP videos."""
+    """The stories that may take the next slot, least-recently-used first: none if a story is in the last STORY_GAP videos.
+    A held story (STORIES_PAUSED) is never due."""
     if any(h.get("layout") in STORIES for h in races[-STORY_GAP:]):
         return []
     last = lambda s: max((i for i, h in enumerate(races) if h.get("layout") == s), default=-1)
-    return sorted(STORIES, key=lambda s: (last(s), STORIES.index(s)))
+    return sorted((s for s in STORIES if s not in STORIES_PAUSED), key=lambda s: (last(s), STORIES.index(s)))
 
 
 def build_story(story, slot, races, tracks, rnd, used_keys, recent):

@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -881,18 +882,18 @@ class MotionPriorityTests(unittest.TestCase):
                 self.assertLessEqual(full[k:k + 6].count("barbell-elimination"), 1 if k >= len(start) else 2, full[k:k + 6])
             for k in range(len(seq) - 3):
                 self.assertLessEqual(sum(l not in rs.MOVING for l in seq[k:k + 4]), 1)  # one stationary challenge per 4 at most
-            self.assertTrue({"rope-climb-race", "mountain-climb-race", "escape-chase"} <= set(seq[:4]) | set(seq[4:8]))
+            self.assertTrue({l for l in ("rope-climb-race", "mountain-climb-race", "escape-chase") if l in rs.ACTIVE} <= set(seq[:4]) | set(seq[4:8]))
 
     def test_quota_breakers_are_only_a_fallback(self):
         order = rs.layout_order([{"layout": "barbell-elimination"}])
         self.assertNotEqual(order[0], "barbell-elimination")
         self.assertNotIn("barbell-elimination", order)  # never back-to-back, not even as a fallback
-        self.assertEqual(set(order[:6]), set(rs.ACTIVE))  # v3: the six active layouts first, the paused ones only as a fallback
-        self.assertEqual(order[-1], "pullup-bar-endurance")
+        self.assertEqual(set(order[:len(rs.ACTIVE)]), set(rs.ACTIVE))  # v3: the active layouts first, the paused ones only as a fallback
+        self.assertIn(order[-1], rs.PAUSED)  # a paused layout is the last resort
 
     def test_daily_pick_uses_the_priority_order(self):
         src = read("scripts/auto-generate-daily.py")
-        self.assertIn("race_studio.layout_order(races)", src)
+        self.assertIn("race_studio.layout_order(races, slot)", src)
         self.assertEqual((rs.STATIONARY_GAP, rs.BARBELL_GAP), (3, 5))
 
     def test_barbell_frame_0_is_a_moving_bar_drop(self):
@@ -1083,6 +1084,79 @@ class ChaosContrastTests(unittest.TestCase):
         self.assertEqual(set(rs.LEVER_TASKS), {"axe", "wheel", "bridge", "rollers"})  # no new wheel / box variations
 
 
+class RopeCutPreviewTests(unittest.TestCase):
+    """Owner direction (Dec 8 2026) + Codex QA of PR #37 at 97487b3: the no-zoom cut camera is bound to the named rope preview
+    only (`race.cam = "cut"`, never set by the generator), and a fall shot cuts away while the faller is still drawn, so no
+    frame holds empty ropes (5.650 / 10.550 s on rope-intensity-rush-quick-fix-20261209-12)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.races = []
+        for k in range(3):
+            r = dict(sample("rope-climb-race", k)[0]["race"])
+            assert "cam" not in r
+            r["cam"] = "cut"
+            cls.races.append(r)
+        rope, spec_ts = (ROOT / RACE_DIR / "Rope.tsx").as_posix(), (ROOT / RACE_DIR / "spec.ts").as_posix()
+        cls.res = run_bundled(f"""
+import {{ rope, hudLine, ropeShape }} from "{rope}";
+import {{ cameraAt }} from "{spec_ts}";
+console.log(JSON.stringify({json.dumps(cls.races)}.map((r: any) => {{
+  const L = hudLine(r), out = [];
+  for (let n = 0; n < L.vis.length; n++) {{
+    const f = n / 2, c = cameraAt(r, f, (i, t) => rope.pos(r, i, t), (t) => rope.wide(r, t), rope.world!(r));
+    const live = r.racers.map((_: any, i: number) => {{ const sh = ropeShape(r, i, f); let l = sh.head.c[0] - sh.head.r, rr = sh.head.c[0] + sh.head.r;
+      for (const [a, b, w] of sh.segs) {{ l = Math.min(l, a[0] - w, b[0] - w); rr = Math.max(rr, a[0] + w, b[0] + w); }}
+      const sl = (l - c.x) * c.z + 540, sr = (rr - c.x) * c.z + 540;
+      return L.vis[n][i] > 0.5 && sl >= 100 && sr <= 880 && (r.racers[i].out === undefined || f <= r.racers[i].out * 30 + 15); }});
+    out.push([n / 60, c.x, c.z, live.filter(Boolean).length]);
+  }}
+  return out;
+}})));
+""")
+
+    def test_the_generator_sets_the_cut_camera_only_on_the_named_candidate(self):
+        # Codex FIX on PR #41 (Dec 9): the fixed-cut preview is bound to the named 5 PM rope candidate only
+        self.assertEqual(rs.CUT_CAM_IDS, ("rope-intensity-rush-quick-fix-20261209-12",))
+        for layout in ("rope-climb-race", "mountain-climb-race", "smart-vs-hard"):
+            self.assertNotIn("cam", sample(layout)[0]["race"])
+        src = read("scripts/auto-generate-daily.py")
+        self.assertIn('if vid in race_studio.CUT_CAM_IDS and layout == "rope-climb-race":', src)
+        self.assertEqual(src.count('spec["cam"] = "cut"'), 1)
+
+    def test_cut_handoff_keeps_a_live_counter_readable(self):
+        # Codex FIX on PR #41 (4.567 / 9.30–9.40 s on the 5 PM rope): a fallen climber's pill gives way to live counters, and a
+        # fall shot hands off while a survivor's counter pill (not just its body) is below the header band
+        rope, spec_ts = read(f"{RACE_DIR}/Rope.tsx"), read(f"{RACE_DIR}/spec.ts")
+        self.assertIn('const prio = r.cam === "cut" && e.s.after >= 0 ? 0 :', rope)
+        self.assertIn("pt: extent(r, i, f).top - PILL.above - PILL_H", rope)
+        self.assertIn("const top = q.pt ?? q.t;", spec_ts)
+        # Codex QA of #42 (4.450–4.500 s): a fallen climber's fading pill is gone before it touches a live climber's body
+        self.assertIn("touches(ropeShape(r, m, f), box, 12)", rope)
+        for rows in self.res:
+            self.assertTrue(all(live > 0 for _, _, _, live in rows))
+
+    def test_cut_preview_feet_clear_the_caption_and_falls_cut_to_a_survivor(self):
+        spec_ts = read(f"{RACE_DIR}/spec.ts")
+        self.assertIn("q.b - (1270 - STAGE_MID) / z", spec_ts)  # feet above the caption band (screen y <= 1270)
+        self.assertIn("(x.out === undefined || fr(x.out) > tt) && inCol(i, c.x, c.z, tt, c.y)", spec_ts)  # survivor in view
+        self.assertIn("if (cut - sh.from < 9 && shots.length > 1) shots.pop();", spec_ts)  # cuts stay >= 0.3 s apart
+
+    def test_cuts_only_between_shots(self):
+        for rows in self.res:
+            cuts = [b[0] for a, b in zip(rows, rows[1:]) if b[2] != a[2]]
+            for a, b in zip(rows, rows[1:]):
+                if b[2] == a[2]:
+                    self.assertLess(abs((540 - b[1]) * b[2] - (540 - a[1]) * a[2]), 30, b[0])  # no jump inside a shot
+            self.assertTrue(4 <= len(cuts) <= 24, cuts)
+            self.assertTrue(all(q - p >= 0.3 for p, q in zip(cuts, cuts[1:])), cuts)
+
+    def test_every_frame_shows_a_live_climber(self):
+        for rows in self.res:
+            for t, x, z, live in rows:
+                self.assertGreater(live, 0, t)
+
+
 class SmartHudClearanceTests(unittest.TestCase):
     """Codex local QA of #40 on smart-hard-work-smart-work-20261209-08 (Dec 9): SMART WORK lost its counter at 8.85–9.58 s,
     HARD WORK's pill crossed SMART WORK's legs / torso at 13.4 / 15 / 16 s, and HOW?! covered the winner at 18.5–19.2 s.
@@ -1271,6 +1345,17 @@ class VThreeUpgradeTests(unittest.TestCase):
     def test_rotation_pauses_barbell_and_pullup(self):
         self.assertEqual(set(rs.ACTIVE), {"smart-vs-hard", "rope-climb-race", "mountain-climb-race", "escape-chase", "the-mine", "build-with-haters"})
         self.assertEqual(set(rs.PAUSED), {"barbell-elimination", "pullup-bar-endurance"})
+
+    def test_escape_is_held_only_in_its_affected_slot(self):
+        # Gemini (Dec 9 2026, 11:37 AM PKT): the escape-chase pause is confined strictly to the affected slot
+        self.assertEqual(rs.SLOT_HOLDS, {"escape-chase": ("20261209-12",)})
+        races = [{"layout": l} for l in ("rope-climb-race", "mountain-climb-race", "the-mine", "smart-vs-hard", "build-with-haters")]
+        self.assertEqual(rs.layout_order(races)[0], "escape-chase")  # unheld it would be next
+        self.assertEqual(rs.layout_order(races, "20261209-16")[0], "escape-chase")  # any other slot: unchanged
+        held = rs.layout_order(races, "20261209-12")
+        self.assertNotEqual(held[0], "escape-chase")
+        self.assertIn(held.index("escape-chase"), range(len(held) - 3, len(held)))  # with the paused fallbacks
+        self.assertIn("race_studio.layout_order(races, slot)", read("scripts/auto-generate-daily.py"))
         sim = self._sim(60)
         lays = [h["layout"] for h in sim]
         self.assertEqual(set(lays) - set(rs.STORIES), set(rs.ACTIVE))  # never a paused layout while an active one can be cast
@@ -1350,9 +1435,28 @@ class VThreeUpgradeTests(unittest.TestCase):
 class StoryRotationTests(unittest.TestCase):
     """Codex's story scenes (PR #27 + #29 variants) rotate with a fresh cast + variant every time, spaced by STORY_GAP."""
 
-    def test_variants_rotate_and_never_repeat(self):
+    def _agd(self):
         spec = importlib.util.spec_from_file_location("agd", ROOT / "scripts" / "auto-generate-daily.py")
         agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(agd)
+        return agd
+
+    def test_held_stories_never_take_a_slot(self):
+        # Gemini Studio decision (daily brief, Dec 8 2026): underdog-comeback + rising-flood-chamber are HELD
+        self.assertEqual(set(rs.STORIES_PAUSED), {"underdog-comeback", "rising-flood-chamber"})
+        self.assertEqual(rs.stories_due([]), [])
+        agd, hist = self._agd(), []
+        for k in range(36):
+            v, res, e = agd.race_video(hist, f"209901{k // 6 + 1:02d}-{k % 6 * 4:02d}")
+            self.assertTrue(agd.passed(res))
+            self.assertNotIn(e["layout"], rs.STORIES_PAUSED, e["slot"])
+            hist.append(e)
+        v, res, e = agd.race_video([], "20990101-00", ["underdog-comeback"])  # still renderable on request (--layout)
+        self.assertEqual(e["layout"], "underdog-comeback")
+
+    def test_variants_rotate_and_never_repeat(self):
+        agd = self._agd()
+        held = mock.patch.object(rs, "STORIES_PAUSED", ())  # the rotation logic itself, as if no story were held
+        held.start(); self.addCleanup(held.stop)
         hist, seen = [], []
         for k in range(36):
             v, res, e = agd.race_video(hist, f"209901{k // 6 + 1:02d}-{k % 6 * 4:02d}")
@@ -1495,6 +1599,22 @@ console.log(JSON.stringify({{ plans, frames }}));
                     if not self.race["racers"][i].get("out") or f["t"] < self.race["racers"][i]["out"]:
                         self.assertTrue(r["sl"] >= 108 and r["sr"] <= 872, (f["t"], i, r["sl"], r["sr"]))
 
+    def test_no_climber_is_drawn_past_the_safe_column(self):
+        # Codex QA of PR #37 (rope-intensity-rush-quick-fix-20261209-12): INTENSITY's supporting silhouette was cut by the left
+        # screen edge at 4.0 s in the push to QUICK FIX. Every climber, not just the ???, is now drawn (body, pill and leader)
+        # only while its whole silhouette is inside x 100–880, and the racer a push-in is on stays fully drawn through its fall.
+        for f in self.res["frames"]:
+            for i, q in enumerate(f["racers"]):
+                if q["vis"] > 0.001:
+                    self.assertTrue(q["sl"] >= 100 and q["sr"] <= 880, (f["t"], i, q["sl"], q["sr"], q["vis"]))
+        for i, x in enumerate(self.race["racers"]):
+            at = x.get("out", x.get("slip"))
+            if at is None:
+                continue
+            for f in self.res["frames"]:
+                if at - 0.3 <= f["t"] <= at + 0.5:  # the fall itself, on screen in full
+                    self.assertEqual(f["racers"][i]["vis"], 1, (x["name"], f["t"]))
+
     def test_the_callout_band_is_masked_off_a_fallen_racer_until_the_caption_clears(self):
         rope = read(f"{RACE_DIR}/Rope.tsx")
         self.assertIn('mask={out && capK > 0 ? "url(#rcCap)" : undefined}', rope)
@@ -1550,6 +1670,8 @@ console.log(JSON.stringify({{ cams, gaps }}));
 
     def test_the_camera_never_jumps_between_60_fps_frames(self):
         # 0.80 / 2.80 / 3.27 / 5.03 / 5.08 / 5.87 s jumped ~130–410 px (a fixed scene point) and up to 0.52 zoom in one frame
+        # a normal rope race keeps the eased camera (the cut camera is bound to the named candidate only)
+        self.assertNotIn("cam", self.race)
         cams = self.res["cams"]
         for a, b in zip(cams, cams[1:]):
             sa, sb = 540 + (540 - a["x"]) * a["z"], 540 + (540 - b["x"]) * b["z"]
@@ -1579,7 +1701,7 @@ console.log(JSON.stringify({{ cams, gaps }}));
         self.assertNotIn("!bubbleFree(cam, j.head[0]", rope)
         self.assertIn("pillBox(cam, pills[i].x, pills[i].headTop, lift[i], pills[i].w)", rope)  # after the column clamp
         self.assertIn("vis={line.pill[i]} tip={pills[i].tip}", rope)  # pill + leader: planned over time (hudLine), column fit included
-        self.assertIn("const fade = aboveHud(cam, e.top) * (x.mystery ? line.vis[i] : 1);", rope)  # the ??? itself: the same reveal
+        self.assertIn("const fade = aboveHud(cam, e.top) * line.vis[i];", rope)  # every climber itself: the same strict column fade
         self.assertIn("const inFrame = fit ?? bodyInFrame(cam, body ?? [x - BODY_HALF, x + BODY_HALF]);", fx)
         res = run_bundled(f"""
 import {{ BUBBLE_SPOTS, bubbleFree, pillBox, bodyInFrame, colFit }} from "{(ROOT / RACE_DIR / 'fx.tsx').as_posix()}";

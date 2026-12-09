@@ -856,7 +856,7 @@ def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pac
     styles = race_studio.track_styles()
     phonk = [t for t in tracks if styles.get(t) == race_studio.LEVER_STYLE]
     prev = races[-1]["layout"] if races else None
-    order = layout_order or race_studio.layout_order(races)
+    order = layout_order or race_studio.layout_order(races, slot)
     palette = lru(PALETTES, hist_used, "spotlight_palette", exclude=[h.get("spotlight_palette") for h in hist_used[-PALETTE_WINDOW:]])[0]
     # standalone stories (Codex's fixed one-shot scenes): one takes the slot when it is due, before the race rotation
     stories = [l for l in order if l in race_studio.STORIES] if layout_order else race_studio.stories_due(races)
@@ -892,6 +892,8 @@ def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pac
         title, hook, cta, pin = race_studio.seo(layout, names, rnd)
         cast = [x["name"] for x in spec["racers"] if x["name"] != "???"][:3]
         vid = f"{race_studio.SHORT[layout]}-{race_studio.slug('-'.join(cast))}-{slot}"
+        if vid in race_studio.CUT_CAM_IDS and layout == "rope-climb-race":
+            spec["cam"] = "cut"  # the named fixed-cut rope candidate only
         video = {"id": vid, "template": "race", "format": "race", "voice": "none", "palette": palette, "audio": track or f"race/{vid}.mp3", "slot": slot,
                  "title": spec["header"], "race": spec, "seo_title": title, "hook": hook, "cta": cta, "pinned_comment": pin,
                  "scenes": [], "caption": hook, "hashtags": race_studio.RACE_HASHTAGS.split()}
