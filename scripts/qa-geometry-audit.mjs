@@ -117,7 +117,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const checkManifest = (file, tree, mustList) => {
   if (!file) return null;
   const raw = fs.readFileSync(path.resolve(file)), out = { file: path.resolve(file), sha256: sha256(raw), commit: null, tree: null, files: 0, verified: false, problems: [] };
-  let m; try { m = JSON.parse(raw); } catch { out.problems.push("not JSON (sha256sum lists are no longer accepted: use --write-manifest)"); return out; }
+  let m; try { m = JSON.parse(raw); } catch { out.problems.push("not JSON (sha256sum lists are no longer accepted: use --write-manifest)"); out.problemCount = 1; return out; }
   if (m.format !== "coachflow-git-snapshot/1") out.problems.push(`unknown format ${m.format}`);
   if (!HEX40.test(m.commit ?? "")) out.problems.push("commit is not a full 40-hex SHA");
   const obj = Buffer.from(m.commitObject ?? "", "base64");
