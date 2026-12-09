@@ -18,13 +18,19 @@
 // The bundle is served on 127.0.0.1 only, from the bundle directory only (GET / HEAD; anything outside it is 403).
 // report.json records the audit script SHA, the target commit SHA (+ dirty flag), the fixture path + sha256, slot, the
 // scene and music seeds (labelled separately), and the runtime (node, playwright, chromium, start / end, seconds).
-// Provenance: a real Git checkout (clean) or a verified snapshot manifest — `--manifest <file>` (target) and
-// `--audit-manifest <file>` (audit tree), each in `sha256sum` format with paths relative to that tree, e.g.
-// `(cd <tree> && git ls-files -z | xargs -0 sha256sum) > manifest.txt`. Every listed file is hashed and compared; any
-// mismatch or missing file is BLOCKED. `--expect-target <commit>` / `--expect-audit <commit>` cross-check the Git SHAs.
-// `--gate` = gate use: unverified provenance (no clean Git checkout and no verified manifest) is BLOCKED; without
-// --gate the report says `provenance.gateEligible: false` instead. Without --out (or before the fixture is known)
-// report.json goes to output/qa-audit/<fixture id>/ — or output/qa-audit/_error/ for an early error.
+// Provenance (gate eligibility needs BOTH the audit tree and the target verified to a full 40-hex Git commit SHA):
+//   · a clean Git checkout whose top level IS the supplied root (--root for the target; the script's own repo for the
+//     audit) — verified SHA = HEAD; or
+//   · a Git snapshot manifest (`--manifest <file>` target, `--audit-manifest <file>` audit), made from a clean checkout with
+//     `node scripts/qa-geometry-audit.mjs --write-manifest <out.json> --root <checkout>`. It carries the raw Git commit
+//     object + every tracked path / mode / sha256. The tool checks sha1(commit object) = the declared full SHA, then
+//     rebuilds the Git tree hash from the files ON DISK (blob hashes, modes, nesting) and requires it to equal the commit's
+//     tree — so the snapshot is complete and byte-identical to that commit, not just a matching checksum list. Any
+//     mismatch, missing / extra-listed / unsafe path, unsupported mode or incomplete list = BLOCKED.
+//   `--expect-target <sha>` / `--expect-audit <sha>` = the declared SHAs; recorded next to the verified SHAs, and a
+//   mismatch is BLOCKED. `--gate`: anything unverified is BLOCKED; without --gate the report says gateEligible: false.
+// Without --out (or before the fixture is known) report.json goes to output/qa-audit/<fixture id>/ — or
+// output/qa-audit/_error/ for an early error.
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -61,6 +67,42 @@ process.on("unhandledRejection", (e) => { const m = String(e?.stack ?? e), first
 process.on("uncaughtException", (e) => die("ERROR", `uncaught exception: ${e?.stack ?? e}`));
 const halt = (overall, reason) => { OUT ??= path.resolve("output/qa-audit/_error"); die(overall, reason); return new Promise(() => {}); }; // stops here
 
+const sha256 = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
+const git = (dir, ...a) => { try { return execFileSync("git", ["-C", dir, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; } };
+const SELF_FILE = fs.realpathSync(new URL(import.meta.url).pathname), SELF = path.dirname(SELF_FILE), AUDIT_TREE = path.resolve(SELF, "..");
+const real = (d) => { try { return fs.realpathSync(d); } catch { return path.resolve(d); } };
+const HEX40 = /^[0-9a-f]{40}$/;
+// ---- Git object hashing (sha1 "type len\0body"), to tie a file snapshot to a commit without its .git ----------------------
+const gitObj = (type, body) => crypto.createHash("sha1").update(Buffer.concat([Buffer.from(`${type} ${body.length}\0`), body])).digest();
+const blobOf = (abs, mode) => gitObj("blob", mode === "120000" ? Buffer.from(fs.readlinkSync(abs)) : fs.readFileSync(abs));
+const treeOf = (root, files) => {
+  const top = { dirs: new Map(), files: [] };
+  for (const f of files) { const parts = f.path.split("/"); let n = top;
+    for (const d of parts.slice(0, -1)) { if (!n.dirs.has(d)) n.dirs.set(d, { dirs: new Map(), files: [] }); n = n.dirs.get(d); }
+    n.files.push({ name: parts.at(-1), mode: f.mode, abs: path.join(root, f.path) }); }
+  const hash = (n) => { const es = [...n.files.map((f) => ({ name: f.name, key: f.name, mode: f.mode, sha: blobOf(f.abs, f.mode) })),
+    ...[...n.dirs].map(([d, c]) => ({ name: d, key: `${d}/`, mode: "40000", sha: hash(c) }))];
+    es.sort((x, y) => Buffer.compare(Buffer.from(x.key), Buffer.from(y.key)));
+    return gitObj("tree", Buffer.concat(es.flatMap((e) => [Buffer.from(`${e.mode} ${e.name}\0`), e.sha]))); };
+  return hash(top).toString("hex");
+};
+const gitCheckout = (dir) => { const top = git(dir, "rev-parse", "--show-toplevel");
+  if (!top) return { top: null, sha: null, dirty: null };
+  return { top: real(top), sha: git(dir, "rev-parse", "HEAD"), dirty: !!git(dir, "status", "--porcelain", "--untracked-files=no") }; };
+// --write-manifest: a Git snapshot manifest of a clean checkout's HEAD (run where .git exists; ship it with the file copy)
+if (arg("--write-manifest")) {
+  const dir = real(arg("--root", ".")), g = gitCheckout(dir);
+  if (g.top !== dir) await halt("ERROR", `--write-manifest needs --root to be a Git top level (got ${g.top ?? "no Git checkout"})`);
+  if (g.dirty) await halt("ERROR", "--write-manifest needs a clean checkout (tracked changes present)");
+  const commitObject = execFileSync("git", ["-C", dir, "cat-file", "commit", g.sha]);
+  const files = execFileSync("git", ["-C", dir, "ls-files", "-s", "-z"]).toString("utf8").split("\0").filter(Boolean).map((l) => {
+    const [head, p] = l.split("\t"), [mode] = head.split(" "); const abs = path.join(dir, p);
+    return { path: p, mode, sha256: mode === "120000" ? sha256(Buffer.from(fs.readlinkSync(abs))) : sha256(fs.readFileSync(abs)) }; });
+  const m = { format: "coachflow-git-snapshot/1", commit: g.sha, commitObject: commitObject.toString("base64"), files };
+  fs.writeFileSync(path.resolve(arg("--write-manifest")), JSON.stringify(m, null, 1));
+  console.log(JSON.stringify({ wrote: path.resolve(arg("--write-manifest")), commit: g.sha, files: files.length }));
+  process.exit(0);
+}
 const ROOT = path.resolve(arg("--root", "."));
 if (!arg("--fixture")) await halt("ERROR", "--fixture is required");
 const FIXTURE = path.resolve(ROOT, arg("--fixture"));
@@ -71,42 +113,60 @@ OUT ??= path.resolve(`output/qa-audit/${video.id}`);
 fs.mkdirSync(OUT, { recursive: true });
 
 // ---- provenance + exit handling: report.json is written before every exit, and unexpected errors are never swallowed ---
-const sha256 = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
-const git = (dir, ...a) => { try { return execFileSync("git", ["-C", dir, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; } };
-const SELF_FILE = new URL(import.meta.url).pathname, SELF = path.dirname(SELF_FILE), AUDIT_TREE = path.resolve(SELF, "..");
-const gitInfo = (dir, only) => { const top = git(dir, "rev-parse", "--show-toplevel");
-  return top ? { sha: git(dir, "rev-parse", "HEAD"), dirty: !!git(dir, "status", "--porcelain", "--untracked-files=no", ...(only ? ["--", only] : [])) } : { sha: null, dirty: null }; };
-// verify a sha256sum-format manifest against the files under `tree`; returns null when no manifest was given
-const checkManifest = (file, tree, mustList = []) => {
+// verify a Git snapshot manifest against the files under `tree`; null when none was given
+const checkManifest = (file, tree, mustList) => {
   if (!file) return null;
-  const text = fs.readFileSync(path.resolve(file), "utf8"), bad = [], listed = new Set();
-  const lines = text.split("\n").filter((l) => l.trim());
-  for (const l of lines) { const m = l.match(/^([0-9a-f]{64}) [ *](.+)$/); if (!m) { bad.push(`unparsable line: ${l.slice(0, 80)}`); continue; }
-    const rel = m[2], abs = path.resolve(tree, rel); listed.add(path.normalize(rel));
-    if (!abs.startsWith(tree + path.sep)) { bad.push(`outside the tree: ${rel}`); continue; }
-    try { if (sha256(fs.readFileSync(abs)) !== m[1]) bad.push(`hash mismatch: ${rel}`); } catch { bad.push(`missing: ${rel}`); } }
-  mustList.filter((x) => !listed.has(path.normalize(x))).forEach((x) => bad.push(`not listed: ${x}`));
-  return { file: path.resolve(file), sha256: sha256(text), files: lines.length, verified: bad.length === 0, problems: bad.slice(0, 20), problemCount: bad.length };
+  const raw = fs.readFileSync(path.resolve(file)), out = { file: path.resolve(file), sha256: sha256(raw), commit: null, tree: null, files: 0, verified: false, problems: [] };
+  let m; try { m = JSON.parse(raw); } catch { out.problems.push("not JSON (sha256sum lists are no longer accepted: use --write-manifest)"); return out; }
+  if (m.format !== "coachflow-git-snapshot/1") out.problems.push(`unknown format ${m.format}`);
+  if (!HEX40.test(m.commit ?? "")) out.problems.push("commit is not a full 40-hex SHA");
+  const obj = Buffer.from(m.commitObject ?? "", "base64");
+  if (gitObj("commit", obj).toString("hex") !== m.commit) out.problems.push("sha1(commit object) ≠ declared commit");
+  const treeSha = (obj.toString("utf8").match(/^tree ([0-9a-f]{40})$/m) ?? [])[1];
+  if (!treeSha) out.problems.push("commit object has no tree line");
+  out.commit = m.commit ?? null; out.tree = treeSha ?? null;
+  const files = Array.isArray(m.files) ? m.files : []; out.files = files.length;
+  const seen = new Set();
+  for (const f of files) {
+    const p = f.path ?? "";
+    if (!p || p.startsWith("/") || p.split("/").some((x) => x === ".." || x === "." || x === "") || seen.has(p)) { out.problems.push(`unsafe or duplicate path: ${p}`); continue; }
+    seen.add(p);
+    if (!["100644", "100755", "120000"].includes(f.mode)) { out.problems.push(`unsupported mode ${f.mode}: ${p}`); continue; }
+    const abs = path.join(tree, p);
+    let st; try { st = fs.lstatSync(abs); } catch { out.problems.push(`missing: ${p}`); continue; }
+    if ((f.mode === "120000") !== st.isSymbolicLink()) { out.problems.push(`type mismatch: ${p}`); continue; }
+    const h = f.mode === "120000" ? sha256(Buffer.from(fs.readlinkSync(abs))) : sha256(fs.readFileSync(abs));
+    if (h !== f.sha256) out.problems.push(`sha256 mismatch: ${p}`);
+  }
+  mustList.filter((x) => !seen.has(x)).forEach((x) => out.problems.push(`required file not in the commit: ${x}`));
+  if (!out.problems.length) { const rebuilt = treeOf(tree, files); out.rebuiltTree = rebuilt;
+    if (rebuilt !== treeSha) out.problems.push(`rebuilt Git tree ${rebuilt} ≠ commit tree ${treeSha} (incomplete or altered snapshot)`); }
+  out.verified = out.problems.length === 0; out.problemCount = out.problems.length; out.problems = out.problems.slice(0, 20);
+  return out;
 };
 const auditRel = path.relative(AUDIT_TREE, SELF_FILE), fixtureRel = path.relative(ROOT, FIXTURE);
-const auditGit = gitInfo(SELF, path.basename(SELF_FILE)), targetGit = gitInfo(ROOT);
 let auditMan, targetMan;
-try { auditMan = checkManifest(arg("--audit-manifest"), AUDIT_TREE, [auditRel]); targetMan = checkManifest(arg("--manifest"), ROOT, [fixtureRel, "src/templates/race/Puck.tsx"]); }
+try { auditMan = checkManifest(arg("--audit-manifest"), AUDIT_TREE, [auditRel]); targetMan = checkManifest(arg("--manifest"), real(ROOT), [fixtureRel, "src/templates/race/Puck.tsx"]); }
 catch (e) { await halt("ERROR", `cannot read manifest: ${e.message}`); }
-const expectA = arg("--expect-audit"), expectT = arg("--expect-target");
-const verifiedBy = (g, man, expect) => {
-  const why = [];
-  if (expect && g.sha && !g.sha.startsWith(expect)) why.push(`git HEAD ${g.sha} ≠ expected ${expect}`);
-  if (expect && !g.sha && !man) why.push(`expected commit ${expect} but no Git checkout and no manifest`);
-  if (man && !man.verified) why.push(`manifest failed (${man.problemCount}): ${man.problems.slice(0, 3).join("; ")}`);
-  const ok = !why.length && ((g.sha && g.dirty === false) || (man && man.verified));
-  return { verified: !!ok, by: man?.verified ? (g.sha && g.dirty === false ? "git+manifest" : "manifest") : g.sha && g.dirty === false ? "git" : null, problems: why };
+const provOf = (root, man, declared) => {
+  const g = gitCheckout(root), problems = [];
+  const gitOk = g.top === real(root) && g.dirty === false && HEX40.test(g.sha ?? "");
+  if (g.top && g.top !== real(root)) problems.push(`Git top level ${g.top} is not the supplied root ${real(root)}`);
+  if (man && !man.verified) problems.push(`manifest failed (${man.problemCount}): ${man.problems.slice(0, 3).join("; ")}`);
+  if (gitOk && man?.verified && man.commit !== g.sha) problems.push(`manifest commit ${man.commit} ≠ checkout HEAD ${g.sha}`);
+  const verifiedSha = problems.length ? null : man?.verified ? man.commit : gitOk ? g.sha : null;
+  if (declared && verifiedSha && !verifiedSha.startsWith(declared.toLowerCase())) problems.push(`verified ${verifiedSha} ≠ declared ${declared}`);
+  if (declared && !verifiedSha && !problems.length) problems.push(`declared ${declared} but nothing verified it (no clean Git top level, no manifest)`);
+  const ok = !problems.length && !!verifiedSha;
+  return { root: real(root), gitTop: g.top, gitHead: g.sha, dirty: g.dirty, declaredSha: declared ?? null, verifiedSha: ok ? verifiedSha : null,
+    verifiedBy: !ok ? null : man?.verified && gitOk ? "git+manifest" : man?.verified ? "manifest" : "git", manifest: man, problems, verified: ok };
 };
-const pa = verifiedBy(auditGit, auditMan, expectA), pt = verifiedBy(targetGit, targetMan, expectT);
+const pa = provOf(AUDIT_TREE, auditMan, arg("--expect-audit")), pt = provOf(ROOT, targetMan, arg("--expect-target"));
 meta = {
-  audit: { script: auditRel, sha256: sha256(fs.readFileSync(SELF_FILE)), sha: auditGit.sha, dirty: auditGit.dirty, manifest: auditMan, ...pa },
-  target: { root: ROOT, sha: targetGit.sha, dirty: targetGit.dirty, expected: expectT ?? null, manifest: targetMan, ...pt },
-  provenance: { verified: pa.verified && pt.verified, gateEligible: pa.verified && pt.verified, gateMode: process.argv.includes("--gate") },
+  audit: { script: auditRel, scriptSha256: sha256(fs.readFileSync(SELF_FILE)), ...pa },
+  target: { ...pt },
+  provenance: { verified: pa.verified && pt.verified, gateEligible: pa.verified && pt.verified && HEX40.test(pa.verifiedSha ?? "") && HEX40.test(pt.verifiedSha ?? ""),
+    gateMode: process.argv.includes("--gate"), auditSha: pa.verifiedSha, targetSha: pt.verifiedSha },
   fixture: { path: fixtureRel, sha256: sha256(fixtureText), id: video.id, layout: r?.layout,
     slot: video.slot ?? (video.id?.match(/(\d{8}-\d{2})$/) ?? [])[1] ?? null,
     seeds: { scene: r?.seed ?? video.seed ?? null, music: r?.music?.seed ?? null }, musicTrack: r?.music?.track ?? null },
@@ -114,7 +174,7 @@ meta = {
 };
 if (pa.problems.length || pt.problems.length) await halt("BLOCKED", `provenance check failed: ${[...pa.problems, ...pt.problems].join(" | ")}`);
 if (!meta.provenance.verified) {
-  if (meta.provenance.gateMode) await halt("BLOCKED", "--gate: provenance unverified (no clean Git checkout and no verified manifest for the audit script and the target)");
+  if (meta.provenance.gateMode) await halt("BLOCKED", "--gate: provenance unverified (needs a clean Git top-level checkout or a verified Git snapshot manifest for BOTH the audit tree and the target)");
   console.error("warning: provenance unverified — this report is not gate-eligible (provenance.gateEligible: false)");
 }
 if (r?.layout !== "puck-target") await halt("BLOCKED", `pilot assertions are puck-target only; fixture layout is ${r?.layout}`);
@@ -298,5 +358,5 @@ const missing = Object.entries(WINDOWS).flatMap(([c, ws]) => { const want = ws.f
 if (missing.length) checks.sampling = { verdict: "BLOCKED", frames: 0, failing: missing };
 const overall = Object.values(checks).some((c) => c.verdict === "BLOCKED") ? "BLOCKED" : Object.values(checks).some((c) => c.verdict === "FAIL") ? "FAIL" : "PASS";
 const code = finish(overall, { video: video.id, fps, checks, results });
-console.log(JSON.stringify({ overall, exitCode: code, audit: meta.audit.sha ?? meta.audit.sha256, target: meta.target.sha, provenance: meta.provenance, checks: Object.fromEntries(Object.entries(checks).map(([k, v]) => [k, `${v.verdict} (${v.frames} frames, ${v.failing.length} not passing)`])), out: OUT }, null, 1));
+console.log(JSON.stringify({ overall, exitCode: code, audit: meta.audit.verifiedSha, target: meta.target.verifiedSha, provenance: meta.provenance, checks: Object.fromEntries(Object.entries(checks).map(([k, v]) => [k, `${v.verdict} (${v.frames} frames, ${v.failing.length} not passing)`])), out: OUT }, null, 1));
 process.exit(code);
