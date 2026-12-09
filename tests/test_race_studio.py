@@ -1939,3 +1939,42 @@ console.log(JSON.stringify({{ bad: bad.slice(0, 8), n: bad.length, hub0: hub[0],
                 agd.fixture_video({"fixture": "output/_bad-fixture.json"}, "20261209-16")
         finally:
             p.unlink()
+
+
+class PuckTargetPinTests(unittest.TestCase):
+    """Owner, Dec 9: the Puck Target Challenge fixture pinned to 1 AM PKT (20261209-20). Every 60 fps frame: each puck stays
+    inside its own lane on the table; the scores follow the script (3–1–1 by 3 s, 3–4–2 at 10 s, 3–4–5 from 16.6 s); TOUCH
+    alone wins; all three pucks move at frame 0; the camera is fixed."""
+
+    @classmethod
+    def setUpClass(cls):
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        cls.fx = json.loads((ROOT / pins["20261209-20"]["fixture"]).read_text())
+        D = (ROOT / RACE_DIR).as_posix()
+        cls.res = run_bundled(f"""
+import {{ shotsOf, puckAt, scoreAt, TABLE, PR }} from "{D}/Puck.tsx";
+const LANE = [{{ l: 116, r: 355 }}, {{ l: 380, r: 619 }}, {{ l: 644, r: 875 }}];
+const r: any = {json.dumps(cls.fx["race"])};
+const bad: any[] = [];
+for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{
+  const t = n / 60;
+  for (let k = 0; k < 3; k++) for (const s of shotsOf(k)) {{
+    const [x, y] = puckAt(s, Math.max(t, s.t0));
+    if (x - PR < LANE[k].l || x + PR > LANE[k].r || y - PR < TABLE.top || y + PR > TABLE.bottom) bad.push([t, k, Math.round(x), Math.round(y)]);
+  }}
+}}
+const sc = (t: number) => [0, 1, 2].map((k) => scoreAt(k, t)).join("-");
+const moving0 = [0, 1, 2].map((k) => {{ const s = shotsOf(k)[0]; return Math.hypot(puckAt(s, 0)[0] - puckAt(s, 0.1)[0], puckAt(s, 0)[1] - puckAt(s, 0.1)[1]); }});
+console.log(JSON.stringify({{ bad: bad.slice(0, 5), n: bad.length, s3: sc(3), s10: sc(10), s17: sc(17), s19: sc(19.3), moving0 }}));
+""")
+
+    def test_pucks_stay_in_their_lane(self):
+        self.assertEqual(self.res["n"], 0, self.res["bad"])
+
+    def test_score_beats_and_winner(self):
+        self.assertEqual((self.res["s3"], self.res["s10"], self.res["s17"], self.res["s19"]), ("3-1-1", "3-4-2", "3-4-5", "3-4-5"))
+        self.assertEqual([x["name"] for x in self.fx["race"]["racers"] if x.get("winner")], ["TOUCH"])
+
+    def test_frame0_motion_and_fixed_camera(self):
+        self.assertTrue(all(m > 5 for m in self.res["moving0"]), self.res["moving0"])
+        self.assertIn('"puck-target": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true }', (ROOT / "src/templates/race/spec.ts").read_text())
