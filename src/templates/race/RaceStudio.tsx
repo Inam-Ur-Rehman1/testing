@@ -81,6 +81,7 @@ const Sfx: React.FC<{ name: string; at: number; volume: number; total: number; f
   ) : null;
 };
 
+export const HEADER_OUT = 4; // ticks
 export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
@@ -94,6 +95,10 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const tx = 540 - cam.x * cam.z + sh.x, ty = STAGE_MID - cam.y * cam.z + sh.y;
   const wx = kit.weather?.(r, f);
   const promptAt = fr(r.prompt_at);
+  // the bet / live line (or scoreboard) fades out over the HEADER_OUT ticks BEFORE the prompt and is gone when it pops in, so
+  // the header band never shows two readable lines at once (Codex QA of PR #37 / #39, Dec 9 2026: the old winner line and the
+  // new question overlapped at ~18.78 s). The prompt's own timing is unchanged
+  const hide = clamp((f - (promptAt - HEADER_OUT)) / HEADER_OUT);
   const livePop = kit.milestone ? popAgeOf((t) => kit.milestone!(r, t), f) : undefined;
   const busy = clamp((cam.z - camStyle(r).wideZ) / (camStyle(r).close - camStyle(r).wideZ)); // 0 in the wide shot → 1 in a full close-up
   const board = kit.board?.(r, f);
@@ -115,8 +120,8 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
         <AbsoluteFill style={{ background: `linear-gradient(to bottom, rgba(0,0,0,${P2(0.5 + 0.2 * busy)}) 0px, rgba(0,0,0,${P2(0.46 + 0.2 * busy)}) ${HUD.bottom}px, rgba(0,0,0,0) ${ZONE.B.top}px, rgba(0,0,0,0) ${ZONE.B.bottom}px, rgba(0,0,0,${P2(0.38 + 0.12 * busy)}) ${ZONE.C.top + 60}px, rgba(0,0,0,${P2(0.42 + 0.12 * busy)}) 1920px)` }} />
       </AbsoluteFill>
       {/* HUD — Zone A: the live counter + bet, on screen at frame 0, giving way to the debate prompt at the end (no brand card) */}
-      {board ? <Scoreboard bet={r.header} hub={board.hub} cells={board.cells} hide={clamp((f - promptAt) / 4)} />
-        : <Header live={kit.live?.(r, f)} bet={r.header} hide={clamp((f - promptAt) / 4)} livePop={livePop} />}
+      {board ? <Scoreboard bet={r.header} hub={board.hub} cells={board.cells} hide={hide} />
+        : <Header live={kit.live?.(r, f)} bet={r.header} hide={hide} livePop={livePop} />}
       {/* Zone C: the fail callouts and the DAYS LATER cards */}
       {r.racers.map((x, i) => { const at = x.out ?? x.slip; return at !== undefined && x.callout ? <Callout key={i} text={x.callout} at={fr(at) + 2} /> : null; })}
       {(r.events ?? []).map((e, i) => <JumpCard key={i} text={e.card} at={fr(e.at)} />)}

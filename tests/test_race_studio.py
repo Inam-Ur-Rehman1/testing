@@ -882,14 +882,14 @@ class MotionPriorityTests(unittest.TestCase):
                 self.assertLessEqual(full[k:k + 6].count("barbell-elimination"), 1 if k >= len(start) else 2, full[k:k + 6])
             for k in range(len(seq) - 3):
                 self.assertLessEqual(sum(l not in rs.MOVING for l in seq[k:k + 4]), 1)  # one stationary challenge per 4 at most
-            self.assertTrue({"rope-climb-race", "mountain-climb-race", "escape-chase"} <= set(seq[:4]) | set(seq[4:8]))
+            self.assertTrue({l for l in ("rope-climb-race", "mountain-climb-race", "escape-chase") if l in rs.ACTIVE} <= set(seq[:4]) | set(seq[4:8]))
 
     def test_quota_breakers_are_only_a_fallback(self):
         order = rs.layout_order([{"layout": "barbell-elimination"}])
         self.assertNotEqual(order[0], "barbell-elimination")
         self.assertNotIn("barbell-elimination", order)  # never back-to-back, not even as a fallback
-        self.assertEqual(set(order[:6]), set(rs.ACTIVE))  # v3: the six active layouts first, the paused ones only as a fallback
-        self.assertEqual(order[-1], "pullup-bar-endurance")
+        self.assertEqual(set(order[:len(rs.ACTIVE)]), set(rs.ACTIVE))  # v3: the active layouts first, the paused ones only as a fallback
+        self.assertIn(order[-1], rs.PAUSED)  # a paused layout is the last resort
 
     def test_daily_pick_uses_the_priority_order(self):
         src = read("scripts/auto-generate-daily.py")
@@ -1172,6 +1172,29 @@ class SmartVsHardTests(unittest.TestCase):
         self.assertNotIn("sail", scene.lower())  # v3: the sail variant is gone (unrealistic for 600 KG indoors)
 
 
+class HeaderSwitchTests(unittest.TestCase):
+    """Codex QA of PR #37 / #39 (Dec 9 2026): at ~18.78 s the old winner line and the new question were both readable in the
+    header band. The header now fades out completely over the 4 ticks BEFORE the prompt pops in; the prompt keeps its time."""
+
+    def test_the_header_is_gone_when_the_prompt_appears(self):
+        studio, fx = read(f"{RACE_DIR}/RaceStudio.tsx"), read(f"{RACE_DIR}/fx.tsx")
+        self.assertIn("const hide = clamp((f - (promptAt - HEADER_OUT)) / HEADER_OUT);", studio)
+        self.assertEqual(studio.count("hide={hide}"), 2)  # the header and the scoreboard
+        self.assertNotIn("hide={clamp((f - promptAt) / 4)}", studio)
+        self.assertIn("<EndPrompt text={r.end_prompt} at={promptAt} />", studio)
+        self.assertIn("if (f < at) return null;", fx[fx.index("export const EndPrompt"):])  # nothing of the prompt before promptAt
+        res = run_bundled(f"""
+import {{ HEADER_OUT }} from "{(ROOT / RACE_DIR / 'RaceStudio.tsx').as_posix()}";
+import {{ clamp }} from "{(ROOT / RACE_DIR / 'spec.ts').as_posix()}";
+const promptAt = 561, hide = (f: number) => clamp((f - (promptAt - HEADER_OUT)) / HEADER_OUT);
+console.log(JSON.stringify({{ before: hide(promptAt - HEADER_OUT), mid: hide(promptAt - HEADER_OUT / 2), at: hide(promptAt), out: HEADER_OUT }}));
+""")
+        self.assertEqual(res["before"], 0)
+        self.assertEqual(res["mid"], 0.5)
+        self.assertEqual(res["at"], 1)  # fully faded on the prompt's first tick
+        self.assertLessEqual(res["out"], 6)  # a quick fade, not a long dip
+
+
 class VThreeUpgradeTests(unittest.TestCase):
     """v3 upgrade (user, 2026-12-07): rotation, the-mine + build-with-haters, the 4 smart-vs-hard scenarios, the late win,
     the 0.4 s celebration + 0.6 s overlay, question titles, the slowed-phonk pool on every active layout."""
@@ -1185,8 +1208,9 @@ class VThreeUpgradeTests(unittest.TestCase):
         return sim
 
     def test_rotation_pauses_barbell_and_pullup(self):
-        self.assertEqual(set(rs.ACTIVE), {"smart-vs-hard", "rope-climb-race", "mountain-climb-race", "escape-chase", "the-mine", "build-with-haters"})
-        self.assertEqual(set(rs.PAUSED), {"barbell-elimination", "pullup-bar-endurance"})
+        # escape-chase paused (Gemini path decision, Dec 9 2026) until its separate layout fix passes QA
+        self.assertEqual(set(rs.ACTIVE), {"smart-vs-hard", "rope-climb-race", "mountain-climb-race", "the-mine", "build-with-haters"})
+        self.assertEqual(set(rs.PAUSED), {"barbell-elimination", "pullup-bar-endurance", "escape-chase"})
         sim = self._sim(60)
         lays = [h["layout"] for h in sim]
         self.assertEqual(set(lays) - set(rs.STORIES), set(rs.ACTIVE))  # never a paused layout while an active one can be cast
