@@ -20,11 +20,12 @@ SHORT = {"pullup-bar-endurance": "pullup", "rope-climb-race": "rope", "barbell-e
 MINE, HATERS = "the-mine", "build-with-haters"
 # v3 (user, 2026-12-07): the barbell and the pull-up bar are PAUSED (kept renderable with --layout, never picked by the
 # rotation unless nothing else can be cast); the rotation = these six, least-recently-used, never the same twice in a row
-# escape-chase is PAUSED (Gemini path decision, daily brief Dec 9 2026, 10:53 AM PKT: use an already-approved clean layout if the
-# Escape overlap at 9.0 / 13.8 / 18.8 s is not fixed): its runners reach −109…+150 px from the hip on one floor line, so no spacing
-# keeps four of them disjoint. It returns once the separate Escape layout fix passes QA (still renderable with --layout)
-ACTIVE = ("smart-vs-hard", "rope-climb-race", "mountain-climb-race", MINE, HATERS)
-PAUSED = ("pullup-bar-endurance", "barbell-elimination", "escape-chase")
+ACTIVE = ("smart-vs-hard", "rope-climb-race", "mountain-climb-race", "escape-chase", MINE, HATERS)
+PAUSED = ("pullup-bar-endurance", "barbell-elimination")
+# a layout held for named slots only. escape-chase (Gemini, daily brief Dec 9 2026, 11:37 AM PKT: the pause is confined strictly
+# to the affected slot until the Escape overlap fix earns Codex QA): unheld, the rotation would put it on Wed 5:00 PM PKT
+# (20261209-12). In a held slot the layout drops to the fallback group, like a paused one; every other slot is unchanged
+SLOT_HOLDS = {"escape-chase": ("20261209-12",)}
 # Creative Director (user, 2026-12-04): moving races (labels above the heads, the camera follows, ×1.30–1.35 fail push-ins)
 # vs stationary challenges (the Zone A scoreboard); 18–26 s; the final prompt holds ≤ 1.0 s and cuts straight back to frame 0
 MOVING = ("rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard", MINE, HATERS)
@@ -99,7 +100,7 @@ def cached_sfx(root=ROOT):
     return {**pack, "swap": swap} if swap else pack
 
 
-def layout_order(races):
+def layout_order(races, slot=None):
     """Layouts to try for the next slot, best first (v3, user 2026-12-07): only the six ACTIVE layouts, never the previous
     layout; smart-vs-hard as soon as it is not in the last LEVER_GAP videos (the spacing alternates 4 / 5 → ≈ 22 %), otherwise
     the least-recently-used active layout. The paused barbell / pull-up come last, only as a fallback if nothing else can be cast."""
@@ -108,7 +109,7 @@ def layout_order(races):
     lev = [i for i, h in enumerate(races) if h.get("layout") == LEVER]
     gap = LEVER_GAP + 1 if len(lev) >= 2 and lev[-1] - lev[-2] == LEVER_GAP + 1 else LEVER_GAP
     lever_ok = LEVER not in [h.get("layout") for h in races[-gap:]]
-    allowed = lambda l: l in ACTIVE and (l != LEVER or lever_ok)
+    allowed = lambda l: l in ACTIVE and (l != LEVER or lever_ok) and slot not in SLOT_HOLDS.get(l, ())
     rank = lambda l: 0 if l == LEVER else 1
     cands = [l for l in LAYOUTS if l != prev]
     return sorted(cands, key=lambda l: (not allowed(l), rank(l), last(l), LAYOUTS.index(l)))

@@ -893,7 +893,7 @@ class MotionPriorityTests(unittest.TestCase):
 
     def test_daily_pick_uses_the_priority_order(self):
         src = read("scripts/auto-generate-daily.py")
-        self.assertIn("race_studio.layout_order(races)", src)
+        self.assertIn("race_studio.layout_order(races, slot)", src)
         self.assertEqual((rs.STATIONARY_GAP, rs.BARBELL_GAP), (3, 5))
 
     def test_barbell_frame_0_is_a_moving_bar_drop(self):
@@ -1280,9 +1280,19 @@ class VThreeUpgradeTests(unittest.TestCase):
         return sim
 
     def test_rotation_pauses_barbell_and_pullup(self):
-        # escape-chase paused (Gemini path decision, Dec 9 2026) until its separate layout fix passes QA
-        self.assertEqual(set(rs.ACTIVE), {"smart-vs-hard", "rope-climb-race", "mountain-climb-race", "the-mine", "build-with-haters"})
-        self.assertEqual(set(rs.PAUSED), {"barbell-elimination", "pullup-bar-endurance", "escape-chase"})
+        self.assertEqual(set(rs.ACTIVE), {"smart-vs-hard", "rope-climb-race", "mountain-climb-race", "escape-chase", "the-mine", "build-with-haters"})
+        self.assertEqual(set(rs.PAUSED), {"barbell-elimination", "pullup-bar-endurance"})
+
+    def test_escape_is_held_only_in_its_affected_slot(self):
+        # Gemini (Dec 9 2026, 11:37 AM PKT): the escape-chase pause is confined strictly to the affected slot
+        self.assertEqual(rs.SLOT_HOLDS, {"escape-chase": ("20261209-12",)})
+        races = [{"layout": l} for l in ("rope-climb-race", "mountain-climb-race", "the-mine", "smart-vs-hard", "build-with-haters")]
+        self.assertEqual(rs.layout_order(races)[0], "escape-chase")  # unheld it would be next
+        self.assertEqual(rs.layout_order(races, "20261209-16")[0], "escape-chase")  # any other slot: unchanged
+        held = rs.layout_order(races, "20261209-12")
+        self.assertNotEqual(held[0], "escape-chase")
+        self.assertIn(held.index("escape-chase"), range(len(held) - 3, len(held)))  # with the paused fallbacks
+        self.assertIn("race_studio.layout_order(races, slot)", read("scripts/auto-generate-daily.py"))
         sim = self._sim(60)
         lays = [h["layout"] for h in sim]
         self.assertEqual(set(lays) - set(rs.STORIES), set(rs.ACTIVE))  # never a paused layout while an active one can be cast
