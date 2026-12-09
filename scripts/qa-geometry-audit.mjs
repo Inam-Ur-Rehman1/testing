@@ -8,31 +8,81 @@
 // Missing or ambiguous selectors are BLOCKED, never PASS. Evidence (report.json + annotated PNGs) stays local, in --out.
 //
 // Usage: node scripts/qa-geometry-audit.mjs --root <checkout> --fixture <fixture.json> [--out output/qa-audit/<tag>]
-// Pilot checks (puck-target): tie 0–1.583 s · leader transitions 7.55–7.85 s and 16.55–16.85 s · winner banner 18.783–19.283 s.
+// Pilot checks (puck-target ONLY; other layouts need their own approved assertions): tie 0–1.583 s · leader transitions
+// 7.55–7.85 s and 16.55–16.85 s · winner banner 18.783–19.283 s.
+// Exit codes (report.json is always written first): 0 PASS · 1 FAIL · 3 BLOCKED (missing / hidden element, missing window
+// sample, wrong layout, short composition) · 2 ERROR (any unexpected runtime error — never swallowed).
+// Setup (reproducible): `npm ci` in --root (Remotion 4.0.548 + esbuild from its lockfile) and Playwright PLAYWRIGHT_PIN with
+// its own Chromium build: in the cloud image both are pre-installed (/opt/pw-browsers/chromium-1243); elsewhere
+// `npm i --no-save playwright@1.63.0 && npx playwright install chromium`. `--chromium <path>` overrides the browser binary.
+// The bundle is served on 127.0.0.1 only, from the bundle directory only (GET / HEAD; anything outside it is 403).
+// report.json records the audit script SHA, the target commit SHA (+ dirty flag), the fixture path + sha256, slot / seed,
+// and the runtime (node, playwright, chromium, start / end, seconds).
+import { execFileSync } from "node:child_process";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
+const PLAYWRIGHT_PIN = "1.63.0";
+const EXIT = { PASS: 0, FAIL: 1, ERROR: 2, BLOCKED: 3 };
+const started = new Date();
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+let OUT = arg("--out") ? path.resolve(arg("--out")) : null, meta = { runtime: {} }, browser, server;
+const ignored = [];
+const finish = (overall, extra = {}) => {
+  const ended = new Date();
+  Object.assign(meta.runtime, { ended: ended.toISOString(), seconds: +((ended - started) / 1000).toFixed(1) });
+  if (OUT) { fs.mkdirSync(OUT, { recursive: true });
+    fs.writeFileSync(path.join(OUT, "report.json"), JSON.stringify({ overall, exitCode: EXIT[overall], ...meta, ignoredRejections: ignored, ...extra }, null, 2)); }
+  return EXIT[overall];
+};
+const die = (overall, reason) => {
+  console.error(`qa-geometry-audit: ${overall}: ${reason}`);
+  const code = finish(overall, { reason: String(reason) });
+  Promise.resolve(browser?.close()).catch(() => {}).finally(() => { server?.close(); process.exit(code); });
+};
+// The bundle also asks Node to load its web fonts, which can't be fetched here: only those rejections are tolerated
+// (recorded in report.json); anything else — including a bad --root / --fixture — is an ERROR (exit 2), never FAIL.
+const FONT_NOISE = /font|FontFace|\.woff2?|\.ttf|fetch failed|Failed to fetch/i;
+process.on("unhandledRejection", (e) => { const m = String(e?.stack ?? e); if (FONT_NOISE.test(m)) { ignored.push(m.split("\n")[0]); return; } die("ERROR", `unhandled rejection: ${m}`); });
+process.on("uncaughtException", (e) => die("ERROR", `uncaught exception: ${e?.stack ?? e}`));
+const halt = (overall, reason) => { die(overall, reason); return new Promise(() => {}); }; // await halt(...) stops the script here
+
 const ROOT = path.resolve(arg("--root", "."));
+if (!arg("--fixture")) await halt("ERROR", "--fixture is required");
 const FIXTURE = path.resolve(ROOT, arg("--fixture"));
-const video = JSON.parse(fs.readFileSync(FIXTURE, "utf8"));
+let fixtureText, video;
+try { fixtureText = fs.readFileSync(FIXTURE, "utf8"); video = JSON.parse(fixtureText); } catch (e) { await halt("ERROR", `cannot read fixture ${FIXTURE}: ${e.message}`); }
 const r = video.race;
-const OUT = path.resolve(arg("--out", `output/qa-audit/${video.id}`));
+OUT ??= path.resolve(`output/qa-audit/${video.id}`);
 fs.mkdirSync(OUT, { recursive: true });
+
+// ---- provenance + exit handling: report.json is written before every exit, and unexpected errors are never swallowed ---
+const git = (dir, ...a) => { try { return execFileSync("git", ["-C", dir, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; } };
+const SELF = path.dirname(new URL(import.meta.url).pathname);
+meta = {
+  audit: { script: "scripts/qa-geometry-audit.mjs", sha: git(SELF, "rev-parse", "HEAD"), dirty: !!git(SELF, "status", "--porcelain", "--", "qa-geometry-audit.mjs") },
+  target: { root: ROOT, sha: git(ROOT, "rev-parse", "HEAD"), dirty: !!git(ROOT, "status", "--porcelain", "--untracked-files=no") },
+  fixture: { path: path.relative(ROOT, FIXTURE), sha256: crypto.createHash("sha256").update(fixtureText).digest("hex"), id: video.id, layout: r?.layout,
+    slot: video.slot ?? (video.id?.match(/(\d{8}-\d{2})$/) ?? [])[1] ?? null, seed: r?.seed ?? video.seed ?? null },
+  runtime: { node: process.version, playwright: null, playwrightPin: PLAYWRIGHT_PIN, chromium: null, started: started.toISOString() },
+};
+if (r?.layout !== "puck-target") await halt("BLOCKED", `pilot assertions are puck-target only; fixture layout is ${r?.layout}`);
 
 const { bundle } = require(path.join(ROOT, "node_modules/@remotion/bundler"));
 const { selectComposition } = require(path.join(ROOT, "node_modules/@remotion/renderer"));
 const { chromium } = require("playwright");
+meta.runtime.playwright = require("playwright/package.json").version;
+if (meta.runtime.playwright !== PLAYWRIGHT_PIN) console.error(`warning: playwright ${meta.runtime.playwright}, pinned ${PLAYWRIGHT_PIN} (recorded in report.json)`);
 
 // ---- expected state, from the fixture's own layout code at --root (bundled with esbuild, like the unit tests) -----------
 const esbuild = require(path.join(ROOT, "node_modules/esbuild"));
 const exp = path.join(OUT, "_expected.cjs");
 esbuild.buildSync({ stdin: { contents: `export { scoreAt } from "./src/templates/race/Puck.tsx";`, resolveDir: ROOT, loader: "ts" },
   outfile: exp, bundle: true, platform: "node", format: "cjs", jsx: "automatic", logLevel: "error" });
-process.on("unhandledRejection", () => {}); // the bundle also loads web fonts, which Node can't fetch
 const { scoreAt } = require(exp);
 const N = r.racers.length;
 const expectAt = (t) => { const sc = r.racers.map((_, k) => scoreAt(k, t)), m = Math.max(...sc), top = sc.filter((v) => v === m).length;
@@ -40,15 +90,22 @@ const expectAt = (t) => { const sc = r.racers.map((_, k) => scoreAt(k, t)), m = 
 
 // ---- the real bundle, served locally ------------------------------------------------------------------------------------
 const serveDir = await bundle({ entryPoint: path.join(ROOT, "src/index.ts") });
-const server = http.createServer((q, s) => {
-  const p = path.join(serveDir, decodeURIComponent(q.url.split("?")[0]) === "/" ? "index.html" : decodeURIComponent(q.url.split("?")[0]));
-  fs.readFile(p, (e, b) => { if (e) { s.writeHead(404); s.end(); return; }
-    s.writeHead(200, { "content-type": p.endsWith(".html") ? "text/html" : p.endsWith(".js") ? "text/javascript" : p.endsWith(".css") ? "text/css" : "application/octet-stream" }); s.end(b); });
-}).listen(0);
+const BASE = fs.realpathSync(serveDir);
+server = http.createServer((q, s) => {
+  if (q.method !== "GET" && q.method !== "HEAD") { s.writeHead(405); s.end(); return; }
+  let rel; try { rel = decodeURIComponent(new URL(q.url, "http://127.0.0.1").pathname); } catch { s.writeHead(400); s.end(); return; }
+  const p = path.resolve(BASE, "." + (rel === "/" ? "/index.html" : rel));
+  if (p !== BASE && !p.startsWith(BASE + path.sep)) { s.writeHead(403); s.end(); return; } // confined to the bundle directory
+  fs.realpath(p, (e0, real) => { if (e0 || !(real === BASE || real.startsWith(BASE + path.sep))) { s.writeHead(e0 ? 404 : 403); s.end(); return; }
+    fs.readFile(real, (e, b) => { if (e) { s.writeHead(404); s.end(); return; }
+      s.writeHead(200, { "content-type": p.endsWith(".html") ? "text/html" : p.endsWith(".js") ? "text/javascript" : p.endsWith(".css") ? "text/css" : "application/octet-stream" }); s.end(q.method === "HEAD" ? undefined : b); }); });
+});
+await new Promise((ok, ko) => { server.once("error", ko); server.listen(0, "127.0.0.1", ok); }); // loopback only, never all interfaces
 const url = `http://127.0.0.1:${server.address().port}/index.html`;
 const comp = await selectComposition({ serveUrl: serveDir, id: "preview", inputProps: { video } });
 
-const browser = await chromium.launch();
+browser = await chromium.launch(arg("--chromium") ? { executablePath: arg("--chromium") } : {});
+meta.runtime.chromium = browser.version();
 const page = await browser.newPage({ viewport: { width: comp.width, height: comp.height }, deviceScaleFactor: 1 });
 const props = JSON.stringify({ video });
 await page.addInitScript(([p]) => { window.remotion_inputProps = p; window.remotion_initialFrame = 0; window.remotion_attempt = 0; window.remotion_audioEnabled = false;
@@ -72,16 +129,21 @@ const probeBoard = () => page.evaluate(({ names }) => {
   const textRect = (el) => { const g = document.createRange(); g.selectNodeContents(el); const rs = [...g.getClientRects()].filter((q) => q.width > 0);
     return rs.length ? { x0: Math.min(...rs.map((q) => q.left)), y0: Math.min(...rs.map((q) => q.top)), x1: Math.max(...rs.map((q) => q.right)), y1: Math.max(...rs.map((q) => q.bottom)) } : null; };
   const own = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim();
+  // painted = rendered (no display:none / visibility:hidden / opacity 0 on it or an ancestor) with a non-empty box
+  const shown = (el) => !!el && el.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true }) && el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0;
   const all = [...document.querySelectorAll("div")];
   const label = all.filter((d) => ["LEADS", "SCORE"].includes(own(d)) && d.parentElement && d.parentElement.children.length === 2);
   if (label.length !== 1) return { blocked: `hub label selector matched ${label.length} elements` };
   const tile = label[0].parentElement, valueEl = [...tile.children].find((c) => c !== label[0]);
+  if (!shown(tile) || !shown(label[0]) || !shown(valueEl)) return { blocked: "hub tile, label or value is not painted (hidden, transparent or zero-size)" };
   const bw = parseFloat(getComputedStyle(tile).borderLeftWidth) || 0, T = R(tile.getBoundingClientRect());
   const cells = names.map((n) => {
     const hits = all.filter((d) => own(d) === n && d.getBoundingClientRect().top < 420 && !tile.contains(d)); // not the hub's own leader name
     if (hits.length !== 1) return { name: n, blocked: `cell name selector matched ${hits.length}` };
+    if (!shown(hits[0])) return { name: n, blocked: `cell name ${n} is not painted` };
     let c = hits[0]; while (c && !(parseFloat(getComputedStyle(c).borderLeftWidth) > 0)) c = c.parentElement;
     const val = c ? [...c.querySelectorAll("div")].find((d) => d !== hits[0] && own(d) !== "" && own(d) !== n) : null;
+    if (val && !shown(val)) return { name: n, blocked: `cell value for ${n} is not painted` };
     return { name: n, tile: c ? R(c.getBoundingClientRect()) : null, value: val ? own(val) : null };
   });
   return { label: own(label[0]), value: own(valueEl), glyph: textRect(valueEl), tile: T, inner: { x0: T.x0 + bw, y0: T.y0 + bw, x1: T.x1 - bw, y1: T.y1 - bw }, cells };
@@ -94,6 +156,7 @@ const probeStamp = (hide) => page.evaluate(({ words, hide }) => {
   if (roots.size !== 1) return { blocked: `stamp root selector matched ${roots.size}` };
   const root = [...roots][0], box = [...root.children].find((c) => parseFloat(getComputedStyle(c).borderTopWidth) > 0);
   if (!box) return { blocked: "stamp banner box not found" };
+  if (!hide && !(box.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && box.getBoundingClientRect().width > 0)) return { blocked: "stamp banner is not painted" };
   if (hide) { root.dataset.qaHidden = "1"; root.style.visibility = "hidden"; return { hidden: true }; }
   const pts = [["0", "0"], ["100%", "0"], ["100%", "100%"], ["0", "100%"]].map(([l, t]) => {
     const p = document.createElement("div"); p.style.cssText = `position:absolute;left:${l};top:${t};width:0;height:0;margin:0;border:0;padding:0`;
@@ -156,7 +219,12 @@ const boardCheck = async (check, f, { leaderOnly = false } = {}) => {
 
 for (const f of frames(0, 1.583)) await boardCheck("tie-hud", f, { leaderOnly: false });
 for (const f of [...frames(7.55, 7.85), ...frames(16.55, 16.85)]) await boardCheck("leader-transition", f);
-for (const f of frames(18.783, Math.min(19.283, (comp.durationInFrames - 1) / fps))) {
+// every window must be sampled in full: a composition too short for a window is BLOCKED, never silently trimmed
+const WINDOWS = { "tie-hud": [[0, 1.583]], "leader-transition": [[7.55, 7.85], [16.55, 16.85]], "winner-banner": [[18.783, 19.283]] };
+const lastFrame = comp.durationInFrames - 1;
+const short = Object.entries(WINDOWS).flatMap(([c, ws]) => ws.filter(([, b]) => Math.round(b * fps) > lastFrame).map(([a, b]) => `${c} ${a}–${b} s`));
+if (short.length) await halt("BLOCKED", `composition ends at frame ${lastFrame} (${(lastFrame / fps).toFixed(3)} s); unsampled window(s): ${short.join(", ")}`);
+for (const f of frames(18.783, 19.283)) {
   await seek(f);
   const s = await probeStamp(false);
   if (s.blocked) { push("winner-banner", f, "BLOCKED", { reason: s.blocked }); continue; }
@@ -172,11 +240,16 @@ for (const f of frames(18.783, Math.min(19.283, (comp.durationInFrames - 1) / fp
     await annotate(`winner-banner-${f}.png`, [{ poly: s.poly, c: "#ef4444" }, { x0: feet.x0, x1: feet.x1, y0: feet.y - 2, y1: feet.y, c: "#22d3ee" }]);
   }
 }
-await browser.close(); server.close(); fs.rmSync(exp, { force: true });
+await browser.close(); browser = null; server.close(); fs.rmSync(exp, { force: true });
 
 const verdict = (c) => { const xs = results.filter((x) => x.check === c); return xs.some((x) => x.status === "BLOCKED") ? "BLOCKED" : xs.some((x) => x.status === "FAIL") ? "FAIL" : "PASS"; };
 const checks = Object.fromEntries(["tie-hud", "leader-transition", "winner-banner"].map((c) => [c, { verdict: verdict(c), frames: results.filter((x) => x.check === c).length,
   failing: results.filter((x) => x.check === c && x.status !== "PASS").map((x) => x.frame) }]));
+// a missing window sample (a frame the window should cover with no result) is BLOCKED
+const missing = Object.entries(WINDOWS).flatMap(([c, ws]) => { const want = ws.flatMap(([a, b]) => frames(a, b)), got = new Set(results.filter((x) => x.check === c).map((x) => x.frame));
+  return want.filter((f) => !got.has(f)).map((f) => `${c}@${f}`); });
+if (missing.length) checks.sampling = { verdict: "BLOCKED", frames: 0, failing: missing };
 const overall = Object.values(checks).some((c) => c.verdict === "BLOCKED") ? "BLOCKED" : Object.values(checks).some((c) => c.verdict === "FAIL") ? "FAIL" : "PASS";
-fs.writeFileSync(path.join(OUT, "report.json"), JSON.stringify({ video: video.id, root: ROOT, fps, overall, checks, results }, null, 2));
-console.log(JSON.stringify({ overall, checks: Object.fromEntries(Object.entries(checks).map(([k, v]) => [k, `${v.verdict} (${v.frames} frames, ${v.failing.length} not passing)`])), out: OUT }, null, 1));
+const code = finish(overall, { video: video.id, fps, checks, results });
+console.log(JSON.stringify({ overall, exitCode: code, audit: meta.audit.sha, target: meta.target.sha, checks: Object.fromEntries(Object.entries(checks).map(([k, v]) => [k, `${v.verdict} (${v.frames} frames, ${v.failing.length} not passing)`])), out: OUT }, null, 1));
+process.exit(code);
