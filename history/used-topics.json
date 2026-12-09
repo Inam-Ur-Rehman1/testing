@@ -890,6 +890,26 @@
       "slot": "20261209-16",
       "source": "daily",
       "pinned_fixture": "config/fixtures/timing-gates-react-reset-plan-20261209-16.json"
+    },
+    {
+      "key": "puck-target:POWER|ANGLE|TOUCH",
+      "format": "race",
+      "layout": "puck-target",
+      "racers": [
+        "POWER",
+        "ANGLE",
+        "TOUCH"
+      ],
+      "winner": "TOUCH",
+      "spotlight_palette": "emerald",
+      "music": "race-track-6.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "puck-power-angle-touch-20261209-20",
+      "date": "2026-12-09",
+      "slot": "20261209-20",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/puck-power-angle-touch-20261209-20.json"
     }
   ]
 }
