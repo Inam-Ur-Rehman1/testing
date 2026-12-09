@@ -1983,3 +1983,71 @@ console.log(JSON.stringify({{ hub, tie: leaderAt(0), bad: bad.slice(0, 5), n: ba
     def test_frame0_motion_and_fixed_camera(self):
         self.assertTrue(all(m > 5 for m in self.res["moving0"]), self.res["moving0"])
         self.assertIn('"puck-target": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true }', (ROOT / "src/templates/race/spec.ts").read_text())
+
+
+class StoneRollTests(unittest.TestCase):
+    """Owner 1-to-1 reference rule (Dec 9): Overthinker vs Doer, Gemini-locked beats, Codex script. Two stacked lanes, one
+    fixed wide shot. Every 60 fps frame: both stickmen stay inside their own lane and the x 100–880 column; the DOER's block
+    only moves forward, wears from square to round by DAY 100 and stays in the column; the OVERTHINKER's identical block never
+    moves, even with both hands on it; the marker hand stays on the stroke being drawn; the DAY counter only shows 1 / 32 /
+    74 / 100 on the locked beats; motion from frame 0; no callout, stamp or extra racer."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fx = json.loads((ROOT / "config/fixtures/stone-doer-overthinker.json").read_text())
+        D = (ROOT / RACE_DIR).as_posix()
+        cls.res = run_bundled(f"""
+import {{ _stoneTest as T, STROKES, strokePoint }} from "{D}/Stone.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig.tsx').as_posix()}";
+const r: any = {json.dumps(cls.fx["race"])};
+const bad: any[] = [], days = new Set<number>();
+let back = 0, prevX = -1, maxGap = 0;
+const pts = (p: any) => {{ const j = joints(p), s = j.s; return {{ j, all: [j.hip, j.sh, [j.head[0], j.head[1] - 24 * s], j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft] }}; }};
+for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{
+  const t = n / 60; days.add(T.dayAt(t));
+  for (const [who, pose, L] of [["DOER", T.doerPose(t), T.LANE.top], ["OVERTHINKER", T.otPose(t), T.LANE.bot]] as any) {{
+    const {{ all }} = pts(pose);
+    for (const q of all) if (q[0] < 100 || q[0] > 880 || q[1] < L.y0 + 60 || q[1] > L.G + 3) {{ bad.push([t.toFixed(3), who, q.map(Math.round)]); break; }}
+  }}
+  const x = T.stoneX(t);
+  if (x - T.HALF < 100 || x + T.HALF > 880) bad.push([t, "stone", x]);
+  if (prevX >= 0 && x < prevX - 0.01) back++;
+  prevX = x;
+  if (t < 12.95) {{ const h = joints(T.otPose(t)).aF.h, m = T.markerAt(t); maxGap = Math.max(maxGap, Math.hypot(h[0] - m[0], h[1] - m[1])); }}
+}}
+const handsGap = [14.4, 15.0, 16.0].map((t) => {{ const j = joints(T.otPose(t)); return Math.max(Math.abs(j.aF.h[0] - (T.OT_STONE + T.HALF)), Math.abs(j.aB.h[0] - (T.OT_STONE + T.HALF))); }});
+const strokesOut = STROKES.flatMap((s: any) => s.pts).filter((p: any) => p[0] < T.BOARD.l + 6 || p[0] > T.BOARD.r - 6 || p[1] < T.BOARD.t + 6 || p[1] > T.BOARD.b - 6).length;
+console.log(JSON.stringify({{ bad: bad.slice(0, 6), n: bad.length, back, days: [...days].sort((a, b) => a - b), d: [0, 4.3, 10.6, 16.7, 19.3].map(T.dayAt),
+  round0: T.roundOf(0), round100: T.roundOf(16.6), maxGap, handsGap, strokesOut, move0: Math.abs(T.stoneX(0.1) - T.stoneX(0)),
+  mark0: Math.hypot(T.markerAt(0.1)[0] - T.markerAt(0)[0], T.markerAt(0.1)[1] - T.markerAt(0)[1]), lastStroke: STROKES[STROKES.length - 1].t1 }}));
+""")
+
+    def test_everyone_stays_in_lane_and_column(self):
+        self.assertEqual(self.res["n"], 0, self.res["bad"])
+
+    def test_doer_block_only_moves_forward_and_wears_round(self):
+        self.assertEqual(self.res["back"], 0)
+        self.assertEqual((self.res["round0"], self.res["round100"]), (0, 1))
+
+    def test_overthinker_hands_on_the_unmoved_block(self):
+        self.assertTrue(all(g <= 8 for g in self.res["handsGap"]), self.res["handsGap"])
+
+    def test_marker_hand_on_the_stroke_and_board_full_before_dayl74_turn(self):
+        self.assertLessEqual(self.res["maxGap"], 6)
+        self.assertEqual(self.res["strokesOut"], 0)
+        self.assertLessEqual(self.res["lastStroke"], 13.0)
+
+    def test_day_counter_only_on_the_four_locked_beats(self):
+        self.assertEqual(self.res["days"], [1, 32, 74, 100])
+        self.assertEqual(self.res["d"], [1, 32, 74, 100, 100])
+
+    def test_frame0_motion_fixed_camera_and_strict_cast(self):
+        self.assertGreater(self.res["move0"], 0.5)
+        self.assertGreater(self.res["mark0"], 2)
+        self.assertIn('"stone-roll": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true }', (ROOT / "src/templates/race/spec.ts").read_text())
+        r = self.fx["race"]
+        self.assertEqual([x["name"] for x in r["racers"]], ["DOER", "OVERTHINKER"])
+        self.assertEqual([x["name"] for x in r["racers"] if x.get("winner")], ["DOER"])
+        self.assertNotIn("stamp", r)
+        self.assertFalse(any(k in x for x in r["racers"] for k in ("callout", "slip", "out")))
+        self.assertEqual((r["end_prompt"], r["prompt_at"], r["seconds"]), ("WHICH ONE ARE YOU?", 18.7, 19.3))
