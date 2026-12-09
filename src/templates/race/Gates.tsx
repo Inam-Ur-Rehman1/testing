@@ -11,13 +11,13 @@ import type { LayoutKit, Sfx } from "./kit";
 // a fake flash by holding on one foot (HOLDS STEADY, ~13.4 s) and walks through first when the gate truly opens (~16.6 s).
 // One fixed wide shot for the whole video (owner, Dec 9: no zoom at all): every racer, gate, light and the Zone A scoreboard
 // are on screen from frame 0, and the gates already flicker at 0.00 s.
-const SCALE = 0.92, G = 1120; // racer scale · the floor (feet)
+const SCALE = 0.84, G = 1120; // racer scale · the floor (feet)
 const LANE = [{ l: 116, r: 355 }, { l: 380, r: 619 }, { l: 644, r: 875 }];
 const cx = (k: number) => (LANE[k].l + LANE[k].r) / 2;
 const GATE_W = 52, GATE_H = 430;
-const gateX = (k: number) => cx(k) + 34; // the gate stands right of the lane's middle; the racer waits to its left
-const startX = (k: number) => cx(k) - 46;
-const throughX = (k: number) => cx(k) + 88; // just past the gate (inside the lane)
+const gateX = (k: number) => LANE[k].r - 44; // the gate stands right of the lane's middle; the racer waits to its left
+const startX = (k: number) => cx(k) - 30;
+const throughX = (k: number) => gateX(k); // under the raised gate // just past the gate (inside the lane)
 const laneOf = (r: RaceSpec, i: number) => i; // racer i runs in lane i (REACT left · RESET middle · PLAN right)
 
 // how far gate k is open (0 shut … 1 open), by role: the eager racer's gate creeps up and slams; the waiting racer's gate
@@ -29,14 +29,14 @@ const gateOpen = (r: RaceSpec, i: number, t: number) => {
     const fake = x.slip ?? 13.4, go = r.overtake ?? 16.6;
     return Math.max(0.12 * bump(t, 2.0, 2.2, 2.4, 2.6), 0.4 * bump(t, fake - 0.35, fake - 0.15, fake + 0.05, fake + 0.15), smooth((t - (go - 0.15)) / 0.35));
   }
-  if (x.role === "surge") { const out = x.out ?? 4.2; return 0.55 * smooth((t - 0.3) / (out - 0.6)) * (1 - smooth((t - out) / 0.08)); }
+  if (x.role === "surge") { const out = x.out ?? 4.2; return Math.max(0.1, 0.55 * smooth((t - 0.3) / (out - 0.6))) * (1 - smooth((t - out) / 0.08)); } // its light is green from frame 0 (the first flicker it jumps on)
   return Math.max(0.12 * bump(t, 0.2, 0.4, 0.6, 0.8), 0.18 * bump(t, 5.6, 5.8, 6.0, 6.2), 0.3 * smooth((t - ((x.out ?? 9) + 1.2)) / 0.4)); // opens just after they quit
 };
 const lightOn = (r: RaceSpec, i: number, t: number) => gateOpen(r, i, t) > 0.08;
 
 type St = { pose: Pose; out: boolean; after: number; gone: number };
 const stand = SCALE ? standY(G, SCALE) : 0;
-const racer = (r: RaceSpec, i: number, f: number): St => {
+const racerRaw = (r: RaceSpec, i: number, f: number): St => {
   const x = r.racers[i], t = f / TICK, k = laneOf(r, i), X0 = startX(k);
   const breathe = Math.sin(t * 2.6) * 3;
   if (x.winner) {
@@ -49,29 +49,45 @@ const racer = (r: RaceSpec, i: number, f: number): St => {
       const u = clamp((t - go) / (fin - go)), X = lerp(X0, throughX(k), smooth(u)), w = walk(u * 9, 1.1);
       return { pose: { x: X, y: stand - Math.abs(Math.sin(u * 9)) * 5, scale: SCALE, torso: 8, head: -4, ...w }, out: false, after: -1, gone: 0 };
     }
-    const hold = bump(t, fake - 0.3, fake, fake + 0.5, fake + 0.9); // the fake flash: up on one foot, arms out — and stays put
-    return { pose: { x: X0 + 6 * hold, y: stand + breathe * 0.4 - 10 * hold, scale: SCALE, torso: lerp(14, 4, hold), head: lerp(-14, -6, hold) + 4 * Math.sin(t * 1.3),
-      armF: [lerp(24, 92, hold), lerp(70, 10, hold)], armB: [lerp(-10, -88, hold), lerp(60, -10, hold)], legF: [lerp(10, 70, hold), lerp(4, 100, hold)], legB: [-6, 0] }, out: false, after: -1, gone: 0 };
+    const hold = bump(t, fake - 0.3, fake, fake + 0.5, fake + 0.9), ready = bump(t, -0.01, 0.0, 0.25, 0.6); // frame 0: a ready step / lean toward the gate // the fake flash: up on one foot, arms out — and stays put
+    return { pose: { x: X0 + 6 * hold, y: stand + breathe * 0.4 - 10 * hold, scale: SCALE, torso: lerp(10, 4, hold) + 8 * ready, head: lerp(-14, -6, hold) + 4 * Math.sin(t * 1.3),
+      armF: [lerp(24, 70, hold), lerp(70, 50, hold)], armB: [lerp(-10, -40, hold), lerp(60, 80, hold)], legF: [lerp(10, 55, hold) + 10 * ready, lerp(4, 95, hold) + 20 * ready], legB: [-6 - 4 * ready, 0] }, out: false, after: -1, gone: 0 };
   }
   const out = x.out !== undefined && t >= x.out, after = out ? t - x.out! : -1;
   if (x.role === "surge") { // REACT: lunges at the gate from frame 0, pushes as it creeps up, recoils when it slams
     if (!out) {
       const push = smooth(t / 0.35), creep = gateOpen(r, i, t), jab = Math.sin(t * 9) * 6;
-      return { pose: { x: X0 + 26 * push + 20 * creep, y: stand + 8, scale: SCALE, torso: 30 + jab * 0.4, head: -24, armF: [100 + jab, 20], armB: [80 - jab, 30], legF: [34, 10], legB: [-30, 26] }, out: false, after: -1, gone: 0 };
+      return { pose: { x: X0 + 26 * push + 20 * creep, y: stand + 8, scale: SCALE, torso: 10 + jab * 0.3 + 4 * (1 - push), head: -24, armF: [56 + jab, 84], armB: [48 - jab, 88], legF: [14, 8], legB: [-8, 18] }, out: false, after: -1, gone: 0 };
     }
     const k2 = smooth(after / 0.35); // knocked back onto the floor, sitting, head down
-    const p: Pose = { x: X0 + 46 - 40 * k2, y: lerp(stand + 8, G - 52 * SCALE, k2), scale: SCALE, torso: lerp(30, -10, k2), head: lerp(-24, 26, k2), armF: [lerp(100, 30, k2), lerp(20, 60, k2)], armB: [lerp(80, -40, k2), 40], legF: [lerp(34, 80, k2), lerp(10, 90, k2)], legB: [lerp(-30, 70, k2), lerp(26, 96, k2)] };
+    const p: Pose = { x: X0 + 30 - 40 * k2, y: lerp(stand + 8, G - 52 * SCALE, k2), scale: SCALE, torso: lerp(4, -10, k2), head: lerp(-24, 26, k2), armF: [lerp(40, 30, k2), lerp(100, 60, k2)], armB: [lerp(30, -20, k2), 70], legF: [lerp(14, 70, k2), lerp(8, 110, k2)], legB: [lerp(-8, 60, k2), lerp(18, 112, k2)] };
     return { pose: p, out: true, after, gone: 0 };
   }
   // RESET: feet planted, shifting weight and glancing at the light; then turns round and walks away just before its gate opens
   if (!out) {
-    const sway = Math.sin(t * 1.7) * 6, glance = Math.sin(t * 0.9) * 10;
-    return { pose: { x: X0 + sway * 0.5, y: stand + breathe * 0.5, scale: SCALE, torso: 4 + sway * 0.3, head: -6 + glance, armF: [-14, 40], armB: [-20, 44], legF: [8, 0], legB: [-10, 0] }, out: false, after: -1, gone: 0 };
+    const sway = Math.sin(t * 1.7) * 6, glance = Math.sin(t * 0.9) * 10, plant = bump(t, -0.01, 0.0, 0.3, 0.6); // frame 0: shifts its weight back and plants
+    return { pose: { x: X0 + sway * 0.5 - 12 * plant, y: stand + breathe * 0.5 + 10 * plant, scale: SCALE, torso: 4 + sway * 0.3 - 12 * plant, head: -6 + glance, armF: [-14 + 30 * plant, 40], armB: [-20 - 20 * plant, 44], legF: [8 + 14 * plant, 10 * plant], legB: [-10 - 10 * plant, 22 * plant] }, out: false, after: -1, gone: 0 };
   }
-  const turn = smooth(after / 0.35), u = Math.max(0, after - 0.3), ph = u * 8;
+  const turn = smooth(after / 0.35), u = clamp(after - 0.3, 0, 0.8), walking = after - 0.3 < 0.8, ph = u * 8; // a few steps away, then it stands with its back to the gate
   const w = walk(ph, 1);
-  return { pose: { x: X0 - Math.min(58, 70 * u), y: stand - Math.abs(Math.sin(ph)) * 4, scale: SCALE, torso: 10 * turn, head: 12 * turn, facing: turn > 0.5 ? -1 : 1, ...(u > 0 ? w : {}) }, out: true, after, gone: 0 };
+  return { pose: { x: X0 - Math.min(58, 70 * u), y: stand - Math.abs(Math.sin(ph)) * 4, scale: SCALE, torso: 10 * turn, head: 12 * turn, facing: turn > 0.5 ? -1 : 1, ...(u > 0 && walking ? w : {}) }, out: true, after, gone: 0 };
 };
+
+// every drawn body (limb capsules + head) stays inside its own lane, and on the near side of its gate until it walks through
+export const bodyBox = (p: Pose) => {
+  const j = joints(p), L = 12 * j.s, H = 26.5 * j.s;
+  const xs = [j.sh, j.hip, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft].map((q) => q[0]);
+  return { l: Math.min(...xs, j.head[0] - H + L) - L, r: Math.max(...xs, j.head[0] + H - L) + L };
+};
+export const gateBarL = (k: number) => gateX(k) - GATE_W / 2 - 10;
+export const racer = (r: RaceSpec, i: number, f: number): St => {
+  const s = racerRaw(r, i, f), k = laneOf(r, i), t = f / TICK, x = r.racers[i];
+  const through = !!x.winner && t >= (r.overtake ?? 16.6);
+  const lo = LANE[k].l + 4, hi = through ? LANE[k].r - 4 : gateBarL(k) - 2, b = bodyBox(s.pose);
+  const dx = b.l < lo ? lo - b.l : b.r > hi ? Math.max(hi - b.r, lo - b.l) : 0;
+  return dx ? { ...s, pose: { ...s.pose, x: s.pose.x + dx } } : s;
+};
+export const LANES = LANE;
 
 const statusOf = (r: RaceSpec, i: number, t: number) => {
   const x = r.racers[i];
@@ -139,7 +155,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         );
       })}
       {r.racers.map((x, i) => (x.out !== undefined && x.role === "surge" ? <Impact key={`i${i}`} x={gateX(laneOf(r, i)) - 20} y={G - 210} at={fr(x.out)} size={0.8} /> : null))}
-      {(() => { const j = joints(st[w].pose); return <WinBurst x={(j.sh[0] + j.hip[0]) / 2} y={(j.sh[1] + j.hip[1]) / 2} at={fin} />; })()}
+      {(() => { const j = joints(st[w].pose); return <WinBurst x={(j.sh[0] + j.hip[0]) / 2} y={(j.sh[1] + j.hip[1]) / 2} at={fin} size={0.5} />; })()}
     </svg>
   );
 };
@@ -149,10 +165,10 @@ export const gates: LayoutKit = {
   pos: (r, i, f) => { const j = joints(racer(r, i, f).pose); return { x: j.hip[0], y: STAGE_MID }; },
   wide: () => ({ x: 540, y: STAGE_MID }), // one fixed wide shot (CAM_STYLE fixed): the camera never moves
   board: (r, f) => {
-    const t = f / TICK, open = r.racers.some((_, i) => lightOn(r, i, t) && !(r.racers[i].out !== undefined && t >= r.racers[i].out!));
-    const fo = focusAt(r, f), w = winnerIndex(r);
+    const fo = focusAt(r, f), w = winnerIndex(r), t = f / TICK, lane = (ff: number) => focusAt(r, ff).i ?? w; // the hub reports the focal lane's own light
+    const open = lightOn(r, lane(f), t);
     return {
-      hub: { label: "SIGNAL", value: open ? "GREEN" : "RED", popAge: popAgeOf((tt) => String(r.racers.some((_, i) => lightOn(r, i, tt / TICK))), f) },
+      hub: { label: "SIGNAL", value: open ? "GREEN" : "RED", popAge: popAgeOf((tt) => String(lightOn(r, lane(tt), tt / TICK)), f) },
       cells: r.racers.map((x, i) => ({ name: x.name, value: statusOf(r, i, t), color: x.color, focus: fo.i === i ? fo.accent : null,
         out: x.out !== undefined && t >= x.out, win: i === w && t >= r.finish, popAge: popAgeOf((tt) => statusOf(r, i, tt / TICK), f) })),
     };

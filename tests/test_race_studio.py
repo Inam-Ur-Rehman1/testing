@@ -1891,3 +1891,51 @@ class TimingGatesPinTests(unittest.TestCase):
         self.assertTrue(18 <= v["race"]["seconds"] <= 22)
         spec = (root / "src/templates/race/spec.ts").read_text()
         self.assertIn('"timing-gates": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true }', spec)
+
+
+class TimingGatesGeometryTests(unittest.TestCase):
+    """Codex QA of PR #47 (c788519): every 60 fps frame of the pinned fixture keeps each body inside its lane (x 116–875)
+    and on the near side of its gate until the winner walks through; the hub reports the focal lane's own light; frame 0
+    moves all three racers. Plus a negative case: a malformed fixture (no winner) is refused by the pin loader."""
+
+    @classmethod
+    def setUpClass(cls):
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        cls.fx = json.loads((ROOT / pins["20261209-16"]["fixture"]).read_text())
+        D = (ROOT / RACE_DIR).as_posix()
+        cls.res = run_bundled(f"""
+import {{ gates, racer, bodyBox, gateBarL, LANES }} from "{D}/Gates.tsx";
+import {{ focusAt, winnerIndex }} from "{D}/spec.ts";
+const r: any = {json.dumps(cls.fx["race"])};
+const bad: any[] = [], hub: any[] = [];
+for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{
+  const f = n / 2, t = f / 30;
+  r.racers.forEach((x: any, i: number) => {{
+    const b = bodyBox(racer(r, i, f).pose), through = x.winner && t >= r.overtake;
+    const hi = through ? LANES[i].r : gateBarL(i);
+    if (b.l < LANES[i].l - 0.5 || b.r > hi + 0.5) bad.push([n / 60, i, Math.round(b.l), Math.round(b.r)]);
+  }});
+  hub.push([gates.board!(r, f).hub.value, focusAt(r, f).i]);
+}}
+const d0 = r.racers.map((_: any, i: number) => {{ const a = racer(r, i, 0).pose, b = racer(r, i, 15).pose; return Math.abs((a.torso ?? 0) - (b.torso ?? 0)) + Math.abs(a.x - b.x); }});
+console.log(JSON.stringify({{ bad: bad.slice(0, 8), n: bad.length, hub0: hub[0], hub, d0 }}));
+""")
+
+    def test_bodies_stay_in_lane_and_behind_the_gate(self):
+        self.assertEqual(self.res["n"], 0, self.res["bad"])
+
+    def test_frame0_hub_matches_focal_lane_and_everyone_moves(self):
+        self.assertEqual(self.res["hub0"][0], "GREEN")  # REACT (focus at frame 0) jumps on its own green light
+        self.assertTrue(all(d > 4 for d in self.res["d0"]), self.res["d0"])
+
+    def test_malformed_fixture_refused(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("agd", ROOT / "scripts/auto-generate-daily.py")
+        agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(agd)
+        bad = json.loads(json.dumps(self.fx)); [x.pop("winner", None) for x in bad["race"]["racers"]]
+        p = ROOT / "output" / "_bad-fixture.json"; p.parent.mkdir(exist_ok=True); p.write_text(json.dumps(bad))
+        try:
+            with self.assertRaises(Exception):
+                agd.fixture_video({"fixture": "output/_bad-fixture.json"}, "20261209-16")
+        finally:
+            p.unlink()

@@ -997,6 +997,7 @@ def cmd_race(hist, slot, dry=False, layout=None):
     if pin and pin.get("fixture"):
         video, res, entry = fixture_video(pin, slot)
         print(f"slot {slot}: owner pin → QA-passed fixture {pin['fixture']}")
+        print("note: a pinned fixture is re-checked here for safety wording + metadata only; structure, originality and safe-zone fit are covered by manual QA and TimingGatesGeometryTests")
         rep = race_report(video, res, entry)
         print_race(video, rep, entry)
         if dry:
