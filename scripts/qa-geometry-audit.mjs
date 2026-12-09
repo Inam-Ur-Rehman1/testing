@@ -16,8 +16,15 @@
 // its own Chromium build: in the cloud image both are pre-installed (/opt/pw-browsers/chromium-1243); elsewhere
 // `npm i --no-save playwright@1.63.0 && npx playwright install chromium`. `--chromium <path>` overrides the browser binary.
 // The bundle is served on 127.0.0.1 only, from the bundle directory only (GET / HEAD; anything outside it is 403).
-// report.json records the audit script SHA, the target commit SHA (+ dirty flag), the fixture path + sha256, slot / seed,
-// and the runtime (node, playwright, chromium, start / end, seconds).
+// report.json records the audit script SHA, the target commit SHA (+ dirty flag), the fixture path + sha256, slot, the
+// scene and music seeds (labelled separately), and the runtime (node, playwright, chromium, start / end, seconds).
+// Provenance: a real Git checkout (clean) or a verified snapshot manifest — `--manifest <file>` (target) and
+// `--audit-manifest <file>` (audit tree), each in `sha256sum` format with paths relative to that tree, e.g.
+// `(cd <tree> && git ls-files -z | xargs -0 sha256sum) > manifest.txt`. Every listed file is hashed and compared; any
+// mismatch or missing file is BLOCKED. `--expect-target <commit>` / `--expect-audit <commit>` cross-check the Git SHAs.
+// `--gate` = gate use: unverified provenance (no clean Git checkout and no verified manifest) is BLOCKED; without
+// --gate the report says `provenance.gateEligible: false` instead. Without --out (or before the fixture is known)
+// report.json goes to output/qa-audit/<fixture id>/ — or output/qa-audit/_error/ for an early error.
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -46,10 +53,13 @@ const die = (overall, reason) => {
 };
 // The bundle also asks Node to load its web fonts, which can't be fetched here: only those rejections are tolerated
 // (recorded in report.json); anything else — including a bad --root / --fixture — is an ERROR (exit 2), never FAIL.
-const FONT_NOISE = /font|FontFace|\.woff2?|\.ttf|fetch failed|Failed to fetch/i;
-process.on("unhandledRejection", (e) => { const m = String(e?.stack ?? e); if (FONT_NOISE.test(m)) { ignored.push(m.split("\n")[0]); return; } die("ERROR", `unhandled rejection: ${m}`); });
+// Only this exact message for a concrete bundled font URL is tolerated (Node's fetch can't resolve the bundle's relative
+// /fonts/<file>.woff2 URLs); generic "fetch failed" or any other font-ish text is an ERROR.
+const FONT_NOISE = /^TypeError: Failed to parse URL from \/fonts\/[\w.-]+\.(woff2?|ttf|otf)$/;
+process.on("unhandledRejection", (e) => { const m = String(e?.stack ?? e), first = m.split("\n")[0].trim();
+  if (FONT_NOISE.test(first)) { ignored.push(first); return; } die("ERROR", `unhandled rejection: ${m}`); });
 process.on("uncaughtException", (e) => die("ERROR", `uncaught exception: ${e?.stack ?? e}`));
-const halt = (overall, reason) => { die(overall, reason); return new Promise(() => {}); }; // await halt(...) stops the script here
+const halt = (overall, reason) => { OUT ??= path.resolve("output/qa-audit/_error"); die(overall, reason); return new Promise(() => {}); }; // stops here
 
 const ROOT = path.resolve(arg("--root", "."));
 if (!arg("--fixture")) await halt("ERROR", "--fixture is required");
@@ -61,15 +71,52 @@ OUT ??= path.resolve(`output/qa-audit/${video.id}`);
 fs.mkdirSync(OUT, { recursive: true });
 
 // ---- provenance + exit handling: report.json is written before every exit, and unexpected errors are never swallowed ---
+const sha256 = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
 const git = (dir, ...a) => { try { return execFileSync("git", ["-C", dir, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; } };
-const SELF = path.dirname(new URL(import.meta.url).pathname);
+const SELF_FILE = new URL(import.meta.url).pathname, SELF = path.dirname(SELF_FILE), AUDIT_TREE = path.resolve(SELF, "..");
+const gitInfo = (dir, only) => { const top = git(dir, "rev-parse", "--show-toplevel");
+  return top ? { sha: git(dir, "rev-parse", "HEAD"), dirty: !!git(dir, "status", "--porcelain", "--untracked-files=no", ...(only ? ["--", only] : [])) } : { sha: null, dirty: null }; };
+// verify a sha256sum-format manifest against the files under `tree`; returns null when no manifest was given
+const checkManifest = (file, tree, mustList = []) => {
+  if (!file) return null;
+  const text = fs.readFileSync(path.resolve(file), "utf8"), bad = [], listed = new Set();
+  const lines = text.split("\n").filter((l) => l.trim());
+  for (const l of lines) { const m = l.match(/^([0-9a-f]{64}) [ *](.+)$/); if (!m) { bad.push(`unparsable line: ${l.slice(0, 80)}`); continue; }
+    const rel = m[2], abs = path.resolve(tree, rel); listed.add(path.normalize(rel));
+    if (!abs.startsWith(tree + path.sep)) { bad.push(`outside the tree: ${rel}`); continue; }
+    try { if (sha256(fs.readFileSync(abs)) !== m[1]) bad.push(`hash mismatch: ${rel}`); } catch { bad.push(`missing: ${rel}`); } }
+  mustList.filter((x) => !listed.has(path.normalize(x))).forEach((x) => bad.push(`not listed: ${x}`));
+  return { file: path.resolve(file), sha256: sha256(text), files: lines.length, verified: bad.length === 0, problems: bad.slice(0, 20), problemCount: bad.length };
+};
+const auditRel = path.relative(AUDIT_TREE, SELF_FILE), fixtureRel = path.relative(ROOT, FIXTURE);
+const auditGit = gitInfo(SELF, path.basename(SELF_FILE)), targetGit = gitInfo(ROOT);
+let auditMan, targetMan;
+try { auditMan = checkManifest(arg("--audit-manifest"), AUDIT_TREE, [auditRel]); targetMan = checkManifest(arg("--manifest"), ROOT, [fixtureRel, "src/templates/race/Puck.tsx"]); }
+catch (e) { await halt("ERROR", `cannot read manifest: ${e.message}`); }
+const expectA = arg("--expect-audit"), expectT = arg("--expect-target");
+const verifiedBy = (g, man, expect) => {
+  const why = [];
+  if (expect && g.sha && !g.sha.startsWith(expect)) why.push(`git HEAD ${g.sha} ≠ expected ${expect}`);
+  if (expect && !g.sha && !man) why.push(`expected commit ${expect} but no Git checkout and no manifest`);
+  if (man && !man.verified) why.push(`manifest failed (${man.problemCount}): ${man.problems.slice(0, 3).join("; ")}`);
+  const ok = !why.length && ((g.sha && g.dirty === false) || (man && man.verified));
+  return { verified: !!ok, by: man?.verified ? (g.sha && g.dirty === false ? "git+manifest" : "manifest") : g.sha && g.dirty === false ? "git" : null, problems: why };
+};
+const pa = verifiedBy(auditGit, auditMan, expectA), pt = verifiedBy(targetGit, targetMan, expectT);
 meta = {
-  audit: { script: "scripts/qa-geometry-audit.mjs", sha: git(SELF, "rev-parse", "HEAD"), dirty: !!git(SELF, "status", "--porcelain", "--", "qa-geometry-audit.mjs") },
-  target: { root: ROOT, sha: git(ROOT, "rev-parse", "HEAD"), dirty: !!git(ROOT, "status", "--porcelain", "--untracked-files=no") },
-  fixture: { path: path.relative(ROOT, FIXTURE), sha256: crypto.createHash("sha256").update(fixtureText).digest("hex"), id: video.id, layout: r?.layout,
-    slot: video.slot ?? (video.id?.match(/(\d{8}-\d{2})$/) ?? [])[1] ?? null, seed: r?.seed ?? video.seed ?? null },
+  audit: { script: auditRel, sha256: sha256(fs.readFileSync(SELF_FILE)), sha: auditGit.sha, dirty: auditGit.dirty, manifest: auditMan, ...pa },
+  target: { root: ROOT, sha: targetGit.sha, dirty: targetGit.dirty, expected: expectT ?? null, manifest: targetMan, ...pt },
+  provenance: { verified: pa.verified && pt.verified, gateEligible: pa.verified && pt.verified, gateMode: process.argv.includes("--gate") },
+  fixture: { path: fixtureRel, sha256: sha256(fixtureText), id: video.id, layout: r?.layout,
+    slot: video.slot ?? (video.id?.match(/(\d{8}-\d{2})$/) ?? [])[1] ?? null,
+    seeds: { scene: r?.seed ?? video.seed ?? null, music: r?.music?.seed ?? null }, musicTrack: r?.music?.track ?? null },
   runtime: { node: process.version, playwright: null, playwrightPin: PLAYWRIGHT_PIN, chromium: null, started: started.toISOString() },
 };
+if (pa.problems.length || pt.problems.length) await halt("BLOCKED", `provenance check failed: ${[...pa.problems, ...pt.problems].join(" | ")}`);
+if (!meta.provenance.verified) {
+  if (meta.provenance.gateMode) await halt("BLOCKED", "--gate: provenance unverified (no clean Git checkout and no verified manifest for the audit script and the target)");
+  console.error("warning: provenance unverified — this report is not gate-eligible (provenance.gateEligible: false)");
+}
 if (r?.layout !== "puck-target") await halt("BLOCKED", `pilot assertions are puck-target only; fixture layout is ${r?.layout}`);
 
 const { bundle } = require(path.join(ROOT, "node_modules/@remotion/bundler"));
@@ -251,5 +298,5 @@ const missing = Object.entries(WINDOWS).flatMap(([c, ws]) => { const want = ws.f
 if (missing.length) checks.sampling = { verdict: "BLOCKED", frames: 0, failing: missing };
 const overall = Object.values(checks).some((c) => c.verdict === "BLOCKED") ? "BLOCKED" : Object.values(checks).some((c) => c.verdict === "FAIL") ? "FAIL" : "PASS";
 const code = finish(overall, { video: video.id, fps, checks, results });
-console.log(JSON.stringify({ overall, exitCode: code, audit: meta.audit.sha, target: meta.target.sha, checks: Object.fromEntries(Object.entries(checks).map(([k, v]) => [k, `${v.verdict} (${v.frames} frames, ${v.failing.length} not passing)`])), out: OUT }, null, 1));
+console.log(JSON.stringify({ overall, exitCode: code, audit: meta.audit.sha ?? meta.audit.sha256, target: meta.target.sha, provenance: meta.provenance, checks: Object.fromEntries(Object.entries(checks).map(([k, v]) => [k, `${v.verdict} (${v.frames} frames, ${v.failing.length} not passing)`])), out: OUT }, null, 1));
 process.exit(code);
