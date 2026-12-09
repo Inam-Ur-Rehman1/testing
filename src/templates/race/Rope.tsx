@@ -266,6 +266,12 @@ export const BUBBLE_HOLD = 48, BUBBLE_MIN_HOLD = 22;
 //   faint 3-frame return (QUICK FIX at 9.15–9.22 s).
 export const HUD_HOLD = 24, REVEAL_FADE = 12;
 const lines = new WeakMap<RaceSpec, { pill: number[][]; vis: number[][] }>();
+// whether a drawn stickman (its limb segments of half-width w, and its head) comes within `pad` of a scene box
+const touches = (sh: ReturnType<typeof ropeShape>, b: { l: number; r: number; t: number; b: number }, pad: number) => {
+  const near = (x: number, y: number, e: number) => x >= b.l - e && x <= b.r + e && y >= b.t - e && y <= b.b + e;
+  if (near(sh.head.c[0], sh.head.c[1], sh.head.r + pad)) return true;
+  return sh.segs.some(([a, c, w]) => { for (let k = 0; k <= 8; k++) { const u = k / 8; if (near(a[0] + (c[0] - a[0]) * u, a[1] + (c[1] - a[1]) * u, w + pad)) return true; } return false; });
+};
 export const hudLine = (r: RaceSpec) => {
   const got = lines.get(r);
   if (got) return got;
@@ -278,6 +284,20 @@ export const hudLine = (r: RaceSpec) => {
     safe.push(r.racers.map((_, i) => { const [l, rr] = silX(r, i, f); return (l - cam.x) * cam.z + 540 >= 100 && (rr - cam.x) * cam.z + 540 <= 880; }));
   }
   const vis = fit.map((row) => [...row]);
+  // the cut camera (named preview only; Codex QA of #42 at 4.450–4.500 s): a fallen climber's fading pill is gone before its
+  // box would touch a live climber's drawn body (+ glow): it fades over the 6 ticks before the first such frame and stays out
+  if (r.cam === "cut") r.racers.forEach((x, i) => {
+    if (x.out === undefined) return;
+    for (let n = Math.ceil(fr(x.out) * 2); n <= N; n++) {
+      const f = n / 2, c = cameraAt(r, f, (q, ff) => bodyOf(r, q, ff), (ff) => rope.wide(r, ff), WORLD), cam: CamState = { ...c, sx: 0, sy: 0 };
+      const h = hudAt(r, f, cam), p = h.pills[i], px = p.x + pillShift(cam, p.x, p.w);
+      const box = { l: px - p.w / 2, r: px + p.w / 2, t: h.top[i], b: h.top[i] + PILL_H };
+      const hit = r.racers.some((y, m) => m !== i && (y.out === undefined || f < fr(y.out)) && touches(ropeShape(r, m, f), box, 12));
+      if (!hit) continue;
+      for (let q = Math.max(0, n - REVEAL_FADE); q <= Math.min(N, fr(r.finish) * 2); q++) raw[q][i] *= q >= n ? 0 : (n - q) / REVEAL_FADE;
+      break;
+    }
+  });
   // the cut camera (named preview only): a climber already inside the column on both sides of a cut is simply there in the
   // new shot — no fade-in after the cut and no fade-out before it
   const cuts = cutFrames(r, (q, ff) => bodyOf(r, q, ff), (ff) => rope.wide(r, ff), WORLD);

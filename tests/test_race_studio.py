@@ -1131,6 +1131,8 @@ console.log(JSON.stringify({json.dumps(cls.races)}.map((r: any) => {{
         self.assertIn('const prio = r.cam === "cut" && e.s.after >= 0 ? 0 :', rope)
         self.assertIn("pt: extent(r, i, f).top - PILL.above - PILL_H", rope)
         self.assertIn("const top = q.pt ?? q.t;", spec_ts)
+        # Codex QA of #42 (4.450–4.500 s): a fallen climber's fading pill is gone before it touches a live climber's body
+        self.assertIn("touches(ropeShape(r, m, f), box, 12)", rope)
         for rows in self.res:
             self.assertTrue(all(live > 0 for _, _, _, live in rows))
 
