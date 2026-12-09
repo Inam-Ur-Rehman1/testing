@@ -1878,3 +1878,16 @@ console.log(JSON.stringify({json.dumps(races)}.map((r) => {{
         for k, (shift, dz) in enumerate(worst):
             self.assertLess(shift, 30, (k, shift))
             self.assertLess(dz, 0.03, (k, dz))
+
+
+class TimingGatesPinTests(unittest.TestCase):
+    def test_fixture_pin_passes_and_camera_fixed(self):
+        import json, pathlib
+        root = pathlib.Path(__file__).resolve().parents[1]
+        pins = json.loads((root / "config/slot-pins.json").read_text())
+        v = json.loads((root / pins["20261209-16"]["fixture"]).read_text())
+        self.assertEqual(v["race"]["layout"], "timing-gates")
+        self.assertEqual(sum(1 for r in v["race"]["racers"] if r.get("winner")), 1)
+        self.assertTrue(18 <= v["race"]["seconds"] <= 22)
+        spec = (root / "src/templates/race/spec.ts").read_text()
+        self.assertIn('"timing-gates": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true }', spec)

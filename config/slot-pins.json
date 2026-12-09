@@ -1,3 +1,11 @@
 {
-  "20261209-12": { "slot": "20261209-16", "music": "race-track-8.mp3", "why": "owner Dec 9: skip the 5 PM Rope, post the QA-passed 9 PM Escape (PR #44) at 5 PM; 9 PM = normal rotation" }
+  "20261209-12": {
+    "slot": "20261209-16",
+    "music": "race-track-8.mp3",
+    "why": "owner Dec 9: skip the 5 PM Rope, post the QA-passed 9 PM Escape (PR #44) at 5 PM; 9 PM = normal rotation"
+  },
+  "20261209-16": {
+    "fixture": "config/fixtures/timing-gates-react-reset-plan-20261209-16.json",
+    "why": "owner 2026-12-09: Timing Gates at 9 PM PKT (Gemini + Codex directive in the brief doc)"
+  }
 }
