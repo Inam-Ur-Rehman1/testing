@@ -27,7 +27,7 @@ const laneOf = (x: RaceRacer, i: number) => { void i; return onDeck(x) ? UPPER :
 // the camera's height for a push-in on each deck (×1.1 at most): a bubble over the catwalk names and the floor runner's feet
 // both stay inside Zone B on a catwalk shot; the floor name and every catwalk body stay inside it on a floor shot
 const CAM_Y: Record<number, number> = { [UPPER]: 800, [LOWER]: 880 };
-const VIEW_DX = 50; // the camera sits 50 px right of the chase's base, so the pack is centred on the column (x 490 on screen)
+const VIEW_DX = 60; // the camera sits 60 px right of the chase's base, so the pack is centred on the column (x 490 on screen)
 const base = (r: RaceSpec, t: number) => 540 + V * clamp(t, 0, r.finish);
 const waveOff = (t: number) => WAVE + 16 * Math.sin(t * 2.2);
 const exitX = (r: RaceSpec) => base(r, r.finish) + 230 + 40;
@@ -38,7 +38,7 @@ const leadOf = (r: RaceSpec, t: number) => 150 * smooth((t - (r.finish - 3.2)) /
 const tripK = (x: RaceRacer, t: number) => (x.slip === undefined || t < x.slip ? 0 : smooth((t - x.slip) / 0.5));
 // after the underdog passes it (the overtake) it fades back ~140 px, so the two never meet at the door (Codex QA Dec 9)
 const rivalOff = (x: RaceRacer, t: number, over = 99) =>
-  265 - 10 * Math.sin(t * 1.3) - 170 * tripK(x, t) + 30 * clamp((t - (x.slip ?? 99) - 0.6) / 4) - 140 * smooth((t - over) / 1.7);
+  250 - 10 * Math.sin(t * 1.3) - 170 * tripK(x, t) + 30 * clamp((t - (x.slip ?? 99) - 0.6) / 4) - 140 * smooth((t - over) / 1.7);
 // offset (px, relative to the camera's base) of runner i at time t (seconds) — before any engulf
 const offRaw = (r: RaceSpec, x: RaceRacer, t: number): number => {
   const out = x.out ?? Infinity, fin = r.finish;

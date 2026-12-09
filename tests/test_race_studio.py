@@ -483,8 +483,9 @@ class AttentionResetTests(unittest.TestCase):
             pos = [[tag_xs(layout, len(r["racers"]))[i], 900] for i in range(len(r["racers"]))]
             for st in r["resets"]:
                 c = camera(r, [st["at"] + 0.9], pos, wide=(540, 850))[0]
-                if layout == "escape-chase":  # PR #44: a light lean-in (CAM_STYLE tease) keeps both decks + every catwalk name in shot
-                    self.assertGreater(c["z"], 1.02, (layout, st)); self.assertLessEqual(c["z"], 1.1 + 1e-6, (layout, st))
+                if layout == "escape-chase":  # PR #44 (owner, Dec 9): one fixed wide shot — no push-in on a reset
+                    self.assertEqual(c["z"], 1, (layout, st))
+                    continue
                 else:
                     self.assertGreater(c["z"], 1.18 if layout in rs.MOVING else 1.25, (layout, st))
                 if layout in rs.MOVING:  # the camera may slide so no racer is half-cropped; the focus stays fully framed
@@ -614,8 +615,8 @@ class CreativeDirectorTests(unittest.TestCase):
     def test_moving_races_follow_and_push_in_130_to_135_on_each_fail(self):
         style = node("spec.ts", "return m.CAM_STYLE;")
         for layout in rs.MOVING:
-            if layout == "escape-chase":  # PR #44 (escape only): two decks; the push-in is capped at maxZ 1.1 so both stay in Zone B
-                self.assertEqual((style[layout]["close"], style[layout]["maxZ"]), (1.1, 1.1)); self.assertLessEqual(style[layout]["win"], style[layout]["close"])
+            if layout == "escape-chase":  # PR #44 (owner, Dec 9: no animated zoom, fixed wide first): one fixed 1× shot
+                self.assertTrue(style[layout]["fixed"]); self.assertEqual((style[layout]["close"], style[layout]["win"], style[layout]["wideZ"]), (1, 1, 1))
                 continue
             lo = 1.25 if layout == rs.LEVER else 1.30  # smart-vs-hard: 2 stacked lanes, a gentler push keeps both loads in frame
             self.assertTrue(lo <= style[layout]["close"] <= 1.35, (layout, style[layout]))
@@ -629,8 +630,10 @@ class CreativeDirectorTests(unittest.TestCase):
             outs = sorted((x["out"], i) for i, x in enumerate(r["racers"]) if "out" in x)
             cams = camera(r, [t for t, _ in outs] + [r["finish"] + 0.4, r["seconds"] - 0.05], pos, wide=(540, 850))
             for (t, i), c in zip(outs, cams):
-                lo = 1.0 if layout == "escape-chase" else (1.25 if layout == rs.LEVER else 1.30) - 0.121
-                self.assertTrue(lo <= c["z"] <= (1.1 + 1e-6 if layout == "escape-chase" else 1.36 + 0.40), (layout, t, c))
+                if layout == "escape-chase":
+                    self.assertEqual(c["z"], 1, (layout, t, c))
+                    continue
+                self.assertTrue((1.25 if layout == rs.LEVER else 1.30) - 0.121 <= c["z"] <= 1.36 + 0.40, (layout, t, c))
                 # the failing racer is framed (fully inside x 100–880); no racer is half-cropped at the frame edge (Codex QA 2026-12-08)
                 sx = lambda X: 540 + (X - c["x"]) * c["z"]
                 h = 100 * c["z"]
@@ -1289,7 +1292,14 @@ console.log(JSON.stringify({json.dumps(cls.races)}.map((r: any) => {{
       let top = Infinity, bot = -Infinity;
       for (const [p, q, w] of cc.caps) {{ top = Math.min(top, p[1] - w, q[1] - w); bot = Math.max(bot, p[1] + w, q[1] + w); }}
       if (toScreen(cam, 0, top).y < 430 || toScreen(cam, 0, bot).y > 1290) bad.push([n / 60, "zone-b", i]);
+      // fixed wide shot (owner, Dec 9): every racer still in the race keeps its whole body inside the x 100–880 column
+      if (r.racers[i].out === undefined || t < r.racers[i].out) {{
+        let l = Infinity, rr = -Infinity;
+        for (const [p, q, w] of cc.caps) {{ l = Math.min(l, p[0] - w, q[0] - w); rr = Math.max(rr, p[0] + w, q[0] + w); }}
+        if (toScreen(cam, l, 0).x < 99 || toScreen(cam, rr, 0).x > 881) bad.push([n / 60, "x-column", i, Math.round(toScreen(cam, l, 0).x), Math.round(toScreen(cam, rr, 0).x)]);
+      }}
     }});
+    if (Math.abs(cam.z - 1) > 1e-9) bad.push([n / 60, "zoom", cam.z]);  // one fixed scale: no animated zoom, no push-in
     const ps = r.racers.map((_: any, i: number) => G.pillIn(r, i, t));
     const lift = pillLifts((tt: number) => r.racers.map((_: any, i: number) => G.stackIn(r, i, tt / 30, cam)), f).map((v: number, i: number) => (ps[i].below ? 0 : v));
     const shown = ps.map((p: any, i: number) => {{
@@ -1304,6 +1314,14 @@ console.log(JSON.stringify({json.dumps(cls.races)}.map((r: any) => {{
         if (m < (q === i ? 0 : 6)) bad.push([n / 60, "pill-body", i, q, Math.round(m)]);
       }});
       shown.forEach((o: any, q: number) => {{ if (o && q > i && gap(b, o) < 19.5) bad.push([n / 60, "pill-pill", i, q]); }});
+    }});
+    // every racer still in the race shows its readable counter, fully inside x 100–880 (Codex QA on 5217d44)
+    r.racers.forEach((x: any, i: number) => {{
+      if (!(x.out === undefined || t < x.out) || (x.winner && t >= r.finish)) return;
+      const b = shown[i];
+      if (!b) {{ bad.push([n / 60, "counter-hidden", i]); return; }}
+      const L = toScreen(cam, b.x, 0).x, R = toScreen(cam, b.x + b.w, 0).x;
+      if (L < 99 || R > 881) bad.push([n / 60, "counter-x", i, Math.round(L), Math.round(R)]);
     }});
     r.racers.forEach((x: any, i: number) => (x.bubbles ?? []).forEach((bu: any, k: number) => {{
       const g = plans[i][k], at = fr(bu.at);
