@@ -352,8 +352,8 @@ export const calloutK = (r: RaceSpec, f: number) => Math.max(0, ...r.racers.map(
 const bodyOf = (r: RaceSpec, i: number, f: number) => {
   const s = state(r, i, f), j = joints(s.pose), xs = jointXs(j), ys = jointYs(j), [px, py] = pivotOf(s.pose);
   const a = (s.spin * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a);
-  const rx = xs.map((x, k) => px + (x - px) * c - (ys[k] - py) * sn);
-  return { x: xOf(r, i), y: (j.hip[1] + j.sh[1]) / 2 - 40, l: Math.min(...rx) - 36, r: Math.max(...rx) + 36 };
+  const rx = xs.map((x, k) => px + (x - px) * c - (ys[k] - py) * sn), ry = xs.map((x, k) => py + (x - px) * sn + (ys[k] - py) * c);
+  return { x: xOf(r, i), y: (j.hip[1] + j.sh[1]) / 2 - 40, l: Math.min(...rx) - 36, r: Math.max(...rx) + 36, b: Math.max(...ry) + 20, t: Math.min(...ry) - 30 };
 };
 // the drawn silhouette of climber i at tick f in scene space (Codex QA 2026-12-08: silhouettes, not lane centres): the limb /
 // torso segments and the head, rotated by the tumble exactly as `Racer` draws them, with the stroke half-width incl. the

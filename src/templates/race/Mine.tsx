@@ -22,6 +22,8 @@ export const ORE_RGB: Record<Ore, string> = { diamond: "190, 236, 255", gold: "2
 // it should, the calm winner keeps ONE even 1.6 swings a second from frame 0 to the breakthrough
 const RATE: Record<string, number> = { surge: 2.3 * SPEED_CYCLE, breaker: 2.0, quitter: 1.65 };
 const xOf = (i: number) => XS[Math.min(i, 3)];
+// the right-edge lane is drawn mirrored (see the scene); its camera reach is mirrored round its lane centre the same way
+const MIRROR = (i: number) => Math.min(i, 3) === 3;
 const oreOf = (r: RaceSpec): Ore => r.ore ?? "diamond";
 const floorAt = (d: number) => lerp(D0, D1, d);
 const mixL = (a: Limb | undefined, b: Limb | undefined, k: number): Limb => [lerp(a?.[0] ?? 0, b?.[0] ?? 0, k), lerp(a?.[1] ?? 0, b?.[1] ?? 0, k)];
@@ -175,7 +177,17 @@ export const mineBubblePlan = (r: RaceSpec, i: number, k: number) => {
   m.set(key, got);
   return got;
 };
-const posOf = (r: RaceSpec, i: number, f: number) => { const j = state(r, i, f).j; return { x: xOf(i), y: (j.hip[1] + j.sh[1]) / 2 - 40 }; };
+// the miner's real reach for the camera guard (Codex QA of PR #37: PRIDE's pick crossed the right safe edge at 9.2 s and
+// FEAR's fall the left at 17.2 s): every joint and the held pick (butt, head tips), + a 30 px rim (a flung pick is a prop)
+const posOf = (r: RaceSpec, i: number, f: number) => {
+  const s = state(r, i, f), j = s.j, xs: number[] = [j.head[0] - 26, j.head[0] + 26, j.hip[0], j.sh[0], j.aF.e[0], j.aF.h[0], j.aB.e[0], j.aB.h[0], j.lF.k[0], j.lF.ft[0], j.lB.k[0], j.lB.ft[0]];
+  if (s.pick) {
+    const { g, dir } = s.pick, E = add(g, dir, HL), n: P2 = [-dir[1], dir[0]];
+    xs.push(add(g, dir, -16)[0], E[0] + dir[0] * 22, add(add(E, n, 60), dir, -18)[0], add(add(E, n, -60), dir, -18)[0]);
+  }
+  const X = xOf(i), l = Math.min(...xs) - 30, rr = Math.max(...xs) + 30;
+  return { x: X, y: (j.hip[1] + j.sh[1]) / 2 - 40, l: MIRROR(i) ? 2 * X - rr : l, r: MIRROR(i) ? 2 * X - l : rr };
+};
 const wideOf = (r: RaceSpec, f: number) => glide((t) => ({ x: 540, y: followY(r, t) }), f);
 const liveAt = (r: RaceSpec, f: number) => {
   if (f >= fr(r.finish)) return `${r.racers[winnerIndex(r)].name} WINS`;
@@ -296,6 +308,9 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         const strike = s.pick && s.pick.head !== false ? add(s.pick.g, s.pick.dir, HL) : null;
         return (
           <g key={i} opacity={fade}>
+            {/* the right-edge miner is drawn mirrored (it faces and swings toward the centre), so its 2× pick never reaches past
+                the scene edge, where no camera can keep it inside x 100–880 (Codex QA of PR #37, PRIDE at 9.2 s) */}
+            <g transform={MIRROR(i) ? `translate(${2 * X} 0) scale(-1 1)` : undefined}>
             <Embers x={s.j.sh[0]} y={s.j.sh[1] + 50} k={burn} seed={i + 1} />
             {s.loose && <g transform={`translate(${P(s.loose.at[0])} ${P(s.loose.at[1])}) rotate(${P(s.loose.rot)})`}>
               <PickAxe p={{ g: [-HL * 0.62, 0], dir: [1, 0], head: s.loose.head && !s.loose.handle ? true : s.loose.handle && x.role !== "breaker" }} opacity={0.95} />
@@ -316,6 +331,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
             {out && x.role !== "breaker" && <Smoke x={X - 10} y={s.Fy - 8} at={fr(x.out!) + 10} seed={i + 7} scale={1.1} />}
             {out && x.role !== "breaker" && <Impact x={s.j.hip[0]} y={s.Fy - 30} at={fr(x.out!) + (x.role === "surge" ? 8 : 12)} size={x.role === "surge" ? 1.4 : 0.8} />}
             {x.slip !== undefined && <Impact x={X + 40} y={s.Fy - 160} at={fr(x.slip)} size={0.9} />}
+            </g>
             {(x.bubbles ?? []).map((bb, k) => {
               // one spot and one continuous hold, clear of every pill (mineBubblePlan): never under a counter, never moved per frame
               const sp = mineBubblePlan(r, i, k);

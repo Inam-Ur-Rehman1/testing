@@ -1610,6 +1610,24 @@ console.log(JSON.stringify({json.dumps(races)}.map((r) => {{
             self.assertLess(dz, 0.03, (k, dz))
 
 
+class PrThirtySevenRetestTests(unittest.TestCase):
+    """Codex retest of PR #37 at 3aefc66: Mine's right-edge miner is drawn mirrored (its 2x pick swings toward the centre, so
+    it never reaches past the scene edge) with its camera reach mirrored the same way; the rope cut preview's shots keep
+    every visible climber's feet above the caption band and cut on the first frame after a fall with no survivor in view."""
+
+    def test_mine_right_edge_miner_is_mirrored_with_its_reach(self):
+        mine = read(f"{RACE_DIR}/Mine.tsx")
+        self.assertIn("const MIRROR = (i: number) => Math.min(i, 3) === 3;", mine)
+        self.assertIn("transform={MIRROR(i) ? `translate(${2 * X} 0) scale(-1 1)` : undefined}", mine)
+        self.assertIn("l: MIRROR(i) ? 2 * X - rr : l, r: MIRROR(i) ? 2 * X - l : rr", mine)
+
+    def test_cut_preview_feet_clear_the_caption_and_falls_cut_to_a_survivor(self):
+        spec = read(f"{RACE_DIR}/spec.ts")
+        self.assertIn("q.b - (1270 - STAGE_MID) / z", spec)  # feet above the caption band (screen y <= 1270)
+        self.assertIn("(x.out === undefined || fr(x.out) > tt) && inCol(i, c.x, c.z, tt, c.y)", spec)  # survivor in view
+        self.assertIn("if (cut - sh.from < 9 && shots.length > 1) shots.pop();", spec)  # cuts stay >= 0.3 s apart
+
+
 class RopeCutPreviewTests(unittest.TestCase):
     """Owner direction (Dec 8 2026) + Codex QA of PR #37 at 97487b3: the no-zoom cut camera is bound to the named rope preview
     only (`race.cam = "cut"`, never set by the generator), and a fall shot cuts away while the faller is still drawn, so no
