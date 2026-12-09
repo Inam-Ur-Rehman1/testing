@@ -1119,6 +1119,14 @@ console.log(JSON.stringify({json.dumps(cls.races)}.map((r: any) => {{
         if (k > 0.02 && sp && p.x + dx - p.w / 2 < sp[1] && sp[0] < p.x + dx + p.w / 2) bad.push([n / 60, "pill-body", i]); }});
       return [k, a.x, a.y, b.x, b.y];
     }});
+    h.pills.forEach((p: any, i: number) => {{
+      if (!h.leader[i]) return;  // Codex QA of #40 @ 3ad3d01: a drawn leader never crosses the other racer (4.0 / 15.0 s)
+      const y = p.headTop - PILL.above - PILL_H - h.lift[i], cx = p.x + pillShift(cam, p.x, p.w) + h.shift[i];
+      for (let k = 0; k <= 24; k++) {{ const u = k / 24, yy = y + PILL_H + (p.headTop - 10 - y - PILL_H) * u, xx = cx + (p.x - cx) * u, sp = bodySpan(r, 1 - i, f / 30, yy - 1, yy + 1, 6);
+        if (sp && xx > sp[0] && xx < sp[1]) {{ bad.push([n / 60, "leader", i]); break; }} }}
+    }});
+    for (let yy = 300; yy < 1400; yy += 6) {{ const a = bodySpan(r, 0, f / 30, yy, yy + 6, 6), b = bodySpan(r, 1, f / 30, yy, yy + 6, 6);
+      if (a && b && a[0] < b[1] && b[0] < a[1]) {{ bad.push([n / 60, "contact"]); break; }} }}  // 14.0 s at the bridge lip
     if (boxes[0][0] > 0.02 && boxes[1][0] > 0.02 && boxes[0][1] < boxes[1][3] + 20 && boxes[1][1] < boxes[0][3] + 20 && boxes[0][2] < boxes[1][4] + 20 && boxes[1][2] < boxes[0][4] + 20) bad.push([n / 60, "pill-pill"]);
     r.racers.forEach((x: any, i: number) => (x.bubbles ?? []).filter((bb: any) => bubbleOn(f, bb.at * 30, 56)).forEach((bb: any) => {{
       const q = bubbleAt(cam, h.bubbles[i].x, h.bubbles[i].y, bb.text, h.bubbles[i].side), o = h.bodies[1 - i];

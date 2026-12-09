@@ -196,7 +196,13 @@ const act = (r: RaceSpec, i: number, t: number): Act => {
         if (slip > 0.01) return { pose: { ...base, torso: lerp(8, 48, slip), head: lerp(-4, -30, slip), armF: [lerp(20, 120, slip), 20], armB: [lerp(-20, 90, slip), 30], y: base.y + 34 * slip }, G: FLOOR };
         return { pose: base, G: FLOOR };
       }
-      if (s < c) return { pose: climb(GAP1, FLOOR - 152 - (s - b), 1), G: FLOOR };
+      if (s < c) {
+        // Codex QA of #40 @ 3ad3d01 (14.0 s): while SMART's feet pass over the far lip, HARD's hands and head stay under the deck
+        // (they wait a beat below it), so the two never touch at the bridge lip
+        const hipY = FLOOR - 152 - (s - b), sx = t >= T ? lerp(S_START, S_END, smartP(r, t)) : S_START;
+        const k = clamp(1 - (Math.abs(sx - (GAP1 - 30)) - 90) / 60);
+        return { pose: climb(GAP1, lerp(hipY, Math.max(hipY, CLIFF + 210), k), 1), G: FLOOR };
+      }
       const hx = lerp(GAP1 - 52, 700, clamp((s - c) / ROUTE[3]));
       return { pose: walker(hx, CLIFF, t >= fin + 0.15 ? 0 : ph, 1, undefined, t >= fin + 0.15 ? 0 : 1), G: CLIFF };
     }
@@ -282,7 +288,8 @@ const act = (r: RaceSpec, i: number, t: number): Act => {
     if (q < BR.grab2) return { pose: crouch(250, CLIFF, -1, [PIVOT - PLANK + 8, CLIFF - 24 - 40 * seg(q, BR.back, BR.grab2)]), G: CLIFF };
     if (q < BR.tip2) return raising(1, Math.min(a2, 92));
     const tie = Math.sin(t * 10) * 10; // lashing the planks' near end with the rope
-    return { pose: kneel(S_START - 20, CLIFF, 1, [[PIVOT + 4, CLIFF - 40 + tie], [PIVOT - 6, CLIFF - 30 - tie]], 34), G: CLIFF };
+    // kneeling a step back from the lip, so the front knee / foot stays clear of HARD's hands on the edge (Codex QA of #40 @ 3ad3d01)
+    return { pose: kneel(S_START - 36, CLIFF, 1, [[PIVOT + 4, CLIFF - 40 + tie], [PIVOT - 6, CLIFF - 30 - tie]], 34), G: CLIFF };
   }
   const hx = lerp(S_START, S_END, smartP(r, t)), Gd = deckY(hx, wobOf(r, t));
   if (won > 0) return { pose: pump(hx, CLIFF, won), G: CLIFF };
@@ -354,12 +361,22 @@ export const lvHud = (r: RaceSpec, f: number, cam: CamState) => {
     }
     return c - cx;
   });
+  // the leader line (pill edge -> 10 px above its racer's anchor) is drawn only where it crosses no other racer's drawn body;
+  // where it would (HARD's relocated pill over SMART's legs at 4.0 / 15.0 s) the pill keeps its colour ring and no pointer
+  const leader = pills.map((p, i) => {
+    const y = p.headTop - PILL.above - PILL_H - lift[i], cx = p.x + pillShift(cam, p.x, p.w) + shift[i];
+    const a = [cx, y + PILL_H], b = [p.x, p.headTop - 10];
+    return !r.racers.some((_, m) => m !== i && [...Array(13).keys()].some((k) => {
+      const u = k / 12, yy = a[1] + (b[1] - a[1]) * u, xx = a[0] + (b[0] - a[0]) * u, sp = bodySpan(r, m, t, yy - 2, yy + 2, 10);
+      return !!sp && xx > sp[0] && xx < sp[1];
+    }));
+  });
   const bubbles = r.racers.map((_, i) => {
     const j = joints(act(r, i, t).pose), o = r.racers.findIndex((_, m) => m !== i);
     const side: 1 | -1 = o >= 0 && joints(act(r, o, t).pose).head[0] > j.head[0] ? -1 : 1;
     return { x: j.head[0] + side * 20, y: j.head[1] - 6, side };
   });
-  return { pills, lift, shift, bodies, bubbles };
+  return { pills, lift, shift, leader, bodies, bubbles };
 };
 const liveAt = (r: RaceSpec, f: number) => {
   const t = f / TICK, h = hardOf(r), w = winnerIndex(r);
@@ -615,7 +632,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const fo = focusAt(r, f), w = winnerIndex(r), fin = fr(r.finish);
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
   const acts = r.racers.map((_, i) => act(r, i, t));
-  const { pills, lift, shift, bubbles } = lvHud(r, f, { ...cam, sx: 0, sy: 0 });
+  const { pills, lift, shift, leader, bubbles } = lvHud(r, f, { ...cam, sx: 0, sy: 0 });
   const won = t >= r.finish ? smooth((t - r.finish) / 0.4) : 0, snap = fr(toolAt(r));
   const Lane = task === "rollers" ? RollersLane : task === "wheel" ? WheelLane : AxeLane;
   const sj = joints(acts[w].pose);
@@ -653,7 +670,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       {/* speech bubbles on top of the burst ("LAZY?" early, "HOW?!" at the finish) */}
       {r.racers.map((x, i) => (x.bubbles ?? []).map((bb, k) => <Bubble key={`b${i}${k}`} x={bubbles[i].x} y={bubbles[i].y} text={bb.text} at={fr(bb.at)} side={bubbles[i].side} />))}
       {r.racers.map((x, i) => (
-        <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} shift={shift[i]} name={x.name} value={valueOf(r, i, t)}
+        <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} shift={shift[i]} leader={leader[i]} name={x.name} value={valueOf(r, i, t)}
           color={x.color} focus={accentOf(i)} popAge={popAgeOf((tt) => (task === "axe" ? valueOf(r, i, tt / TICK) : Math.floor(progress(r, i, tt / TICK) * 10)), f)} />
       ))}
     </svg>
