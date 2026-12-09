@@ -1,8 +1,8 @@
 import React from "react";
 import { joints, standY, walk, type Pose } from "../viral/rig";
-import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, WinBurst, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, SPEED_CYCLE, STAGE_MID, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, focusAt, fr, glide, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Hazard, type RaceRacer, type RaceSpec } from "./spec";
-import { GROUND, OFF_WHITE, PILL, PILL_H, mute, pillWidth } from "./zones";
+import { pillGone, Bubble, BUBBLE_SPOTS, type BubbleSpot, bubbleFree, colFit, pillShift, popScale, type CamState, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, WinBurst, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
+import { ACCENTS, SPEED_CYCLE, STAGE_MID, TICK, cameraAt, jointXs, jointYs, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, focusAt, fr, glide, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Hazard, type RaceRacer, type RaceSpec } from "./spec";
+import { GROUND, OFF_WHITE, PILL, PILL_H, mute, pillWidth, type Box } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
 // escape-chase (user, 2026-12-04: the "Who Escapes?" survival chase — mechanics only, original art): four colour-coded runners
@@ -12,11 +12,20 @@ import type { LayoutKit, Sfx } from "./kit";
 // the underdog, last at frame 0 while the others flash "TOO SLOW", overtakes everyone and makes the EXIT gate.
 // Every runner's position = the chase's base (the camera) + their own offset, so the whole pack always stays in the x 120–920
 // column at the wide shot; name pills ("FEAR 7 M": metres ahead of the wave) ride above the heads.
-// v3 (user, 2026-12-07): runners 1.08× (+35 % on 0.8) all on the tunnel floor — two decks can't hold bigger runners and their
-// pills below the header — centred on the x 100–880 column; the rival leader trips (~13.4 s), gets up, and is passed late (~16.6 s)
-const V = 230, SCALE = 1.08, LOWER = GROUND, M = 40; // px per second · runner scale · the floor · px per metre
+// v3 (user, 2026-12-07): centred on the x 100–880 column; the rival leader trips (~13.4 s), gets up, and is passed late (~16.6 s)
+// Two decks (Codex QA Dec 9, 9 PM fixture: the burnout, the trip and the finish stacked bodies on the one floor): the three
+// runners who fall, stop or trip race along an upper catwalk; the underdog runs alone on the tunnel floor below, so it
+// passes every one of them in its own lane and no two silhouettes ever touch. Four runners only fit the x 100–880 column
+// side by side at 0.8× (the v2 size), so both decks use it. Catwalk names ride above the heads; the floor name sits under
+// the feet (the catwalk is right above the underdog's head).
+const V = 230, SCALE = 0.8, LOWER = GROUND, M = 40; // px per second · runner scale · the floor · px per metre
+export const UPPER = 889; // the catwalk deck: a standing runner + 20 px above the floor runner's head
 const WAVE = -385; // the wave's front, relative to the camera
-const laneOf = (x: RaceRacer, i: number) => { void x; void i; return LOWER; };
+const onDeck = (x: RaceRacer) => !x.winner;
+const laneOf = (x: RaceRacer, i: number) => { void i; return onDeck(x) ? UPPER : LOWER; };
+// the camera's height for a push-in on each deck (×1.1 at most): a bubble over the catwalk names and the floor runner's feet
+// both stay inside Zone B on a catwalk shot; the floor name and every catwalk body stay inside it on a floor shot
+const CAM_Y: Record<number, number> = { [UPPER]: 800, [LOWER]: 880 };
 const VIEW_DX = 50; // the camera sits 50 px right of the chase's base, so the pack is centred on the column (x 490 on screen)
 const base = (r: RaceSpec, t: number) => 540 + V * clamp(t, 0, r.finish);
 const waveOff = (t: number) => WAVE + 16 * Math.sin(t * 2.2);
@@ -26,26 +35,28 @@ const leadOf = (r: RaceSpec, t: number) => 150 * smooth((t - (r.finish - 3.2)) /
 
 // the rival leader: out front from frame 0, trips at its slip (loses ~170 px), scrambles up and keeps running — second out
 const tripK = (x: RaceRacer, t: number) => (x.slip === undefined || t < x.slip ? 0 : smooth((t - x.slip) / 0.5));
-const rivalOff = (x: RaceRacer, t: number) => 290 - 14 * Math.sin(t * 1.3) - 170 * tripK(x, t) + 30 * clamp((t - (x.slip ?? 99) - 0.6) / 4);
+// after the underdog passes it (the overtake) it fades back ~140 px, so the two never meet at the door (Codex QA Dec 9)
+const rivalOff = (x: RaceRacer, t: number, over = 99) =>
+  265 - 10 * Math.sin(t * 1.3) - 170 * tripK(x, t) + 30 * clamp((t - (x.slip ?? 99) - 0.6) / 4) - 140 * smooth((t - over) / 1.7);
 // offset (px, relative to the camera's base) of runner i at time t (seconds) — before any engulf
 const offRaw = (r: RaceSpec, x: RaceRacer, t: number): number => {
   const out = x.out ?? Infinity, fin = r.finish;
   switch (x.role) {
-    case "caught": // panics and falls back into the wave
-      return t < out ? lerp(-90, waveOff(out), smooth(t / out)) : waveOff(t) - 40 - 140 * (t - out);
-    case "burnout": { // overdrives out front, then collapses where it stands (the chase moves on without it)
-      const run = (u: number) => 120 + 90 * easeOut(u / (0.6 * out)) - 40 * smooth((u - 0.6 * out) / (0.4 * out));
+    case "caught": // the back of the catwalk: panics and falls back into the wave
+      return t < out ? lerp(-250, waveOff(out), smooth(t / out)) : waveOff(t) - 40 - 140 * (t - out);
+    case "burnout": { // mid-catwalk: overdrives, then drops to its knees where it stands (the chase moves on without it)
+      const run = (u: number) => -5 + 20 * easeOut(u / (0.6 * out)) - 10 * smooth((u - 0.6 * out) / (0.4 * out));
       return t < out ? run(t) : run(out) - V * (t - out);
     }
     case "surge": { // the fake-out leader: out front from frame 0 ("TOO SLOW"), trips, lies where it fell
-      const run = (u: number) => 290 - 14 * Math.sin(u * 1.3);
+      const run = (u: number) => 265 - 10 * Math.sin(u * 1.3);
       return t < out ? run(t) : run(out) + 30 * easeOut((t - out) / 0.4) - V * (Math.min(t, fin) - out);
     }
-    case "rival": return rivalOff(x, t);
+    case "rival": return rivalOff(x, t, r.overtake ?? fin - 1.7);
     default: { // the underdog: last at frame 0, meets the rival exactly at the overtake, through the gate at the finish
       const rv = r.racers.find((y) => y.role === "rival"), over = r.overtake ?? fin - 1.7;
-      if (!rv) return -250 + 480 * Math.pow(clamp(t / fin), 1.5);
-      return comeback(t, -250, over, rivalOff(rv, over), fin, 230, 1.25); // a near-even, calm pace
+      if (!rv) return -280 + 510 * Math.pow(clamp(t / fin), 1.5);
+      return comeback(t, -280, over, rivalOff(rv, over), fin, 230, 1.25); // a near-even, calm pace
     }
   }
 };
@@ -74,7 +85,20 @@ const stridePhase = (r: RaceSpec, i: number, t: number) => {
   if (k === "speed") { const w = x.slip ?? x.out ?? 99; return (X + (SPEED_CYCLE - 1) * worldX(r, i, Math.min(t, w))) / 34; }
   return X / 34;
 };
-type Run = { pose: Pose; X: number; lane: number; down: number; gone: number; out: boolean; safe: boolean; spin?: number };
+type Run = { pose: Pose; X: number; lane: number; down: number; gone: number; out: boolean; safe: boolean; spin?: number; pivot?: [number, number] };
+// the pose moved up or down so its lowest joint (knee / foot / hand, + the limb stroke) rests on the deck
+const onFloor = (p: Pose, lane: number): Pose => {
+  const j = joints(p), low = Math.max(j.lF.k[1], j.lF.ft[1], j.lB.k[1], j.lB.ft[1], j.aF.h[1], j.aB.h[1]) + 12 * j.s;
+  return { ...p, y: p.y + lane - low };
+};
+// a tumble on the catwalk: the body turns round its middle (hip–shoulder), lifted just enough that no limb dips under the deck
+const tumble = (p: Pose, spin: number, lane: number): { pose: Pose; pivot: [number, number] } => {
+  const j = joints(p), pv: [number, number] = [(j.hip[0] + j.sh[0]) / 2, (j.hip[1] + j.sh[1]) / 2], a = (spin * Math.PI) / 180;
+  const xs = jointXs(j), ys = jointYs(j);
+  const low = Math.max(...ys.map((y, k) => pv[1] + (xs[k] - pv[0]) * Math.sin(a) + (y - pv[1]) * Math.cos(a))) + 26.5 * j.s;
+  const up = Math.max(0, low - lane);
+  return { pose: { ...p, y: p.y - up }, pivot: [pv[0], pv[1] - up] };
+};
 const run = (r: RaceSpec, i: number, f: number): Run => {
   const x = r.racers[i], t = f / TICK, lane = laneOf(x, i), X = worldX(r, i, t);
   const out = x.out !== undefined && t >= x.out, after = out ? t - x.out! : -1, eng = engulfAt(r, i);
@@ -109,13 +133,22 @@ const run = (r: RaceSpec, i: number, f: number): Run => {
     }
     // the hyper-speed rival's trip is a full forward roll (head over heels) before it scrambles up
     const spin = chaosKind(r, x) === "speed" && x.slip !== undefined && t >= x.slip && t < x.slip + 0.9 ? 360 * smooth((t - x.slip) / 0.9) : 0;
+    if (spin) { const g = tumble(pose, spin, lane); return { pose: g.pose, X, lane, down: 0, gone, out: false, safe: false, spin, pivot: g.pivot }; }
     return { pose, X, lane, down: 0, gone, out: false, safe: false, spin };
   }
   if (x.role === "caught") { // swallowed: arms up, dragged back into the smoke
     return { pose: { x: X, y: stand - 10, scale: SCALE, torso: -18, head: -20, armF: [170, 10], armB: [-160, -14], legF: [30, 40], legB: [-40, 30] }, X, lane, down: 0, gone: Math.max(gone, clamp(after / 0.7)), out: true, safe: false };
   }
-  // burnout collapses forward / the surger trips and dives: flat on the deck
-  const k = smooth(after / (x.role === "surge" ? 0.33 : 0.45));
+  // the burnout runs out of fuel: stride stops, it sinks to its knees, shoulders slumped, head down — compact, so it never
+  // reaches the runner ahead on the catwalk (Codex QA Dec 9: the old forward dive crossed the rival)
+  if (x.role === "burnout") {
+    const k = smooth(after / 0.45);
+    const p: Pose = { x: X, y: stand, scale: SCALE, torso: lerp(24, 34, k), head: lerp(-10, 30, k),
+      armF: [lerp(40, 14, k), lerp(70, 12, k)], armB: [lerp(-30, 6, k), lerp(70, 10, k)], legF: [lerp(30, 62, k), lerp(20, 96, k)], legB: [lerp(-30, 2, k), lerp(20, 104, k)] };
+    return { pose: onFloor(p, lane), X, lane, down: k, gone, out: true, safe: false };
+  }
+  // the surger trips and dives: flat on the deck
+  const k = smooth(after / 0.33);
   const pose: Pose = { x: X, y: lerp(stand, lane - 26, k), scale: SCALE, torso: lerp(20, 86, k), head: lerp(-10, 8, k),
     armF: [lerp(40, 150, k), lerp(70, 10, k)], armB: [lerp(-30, 120, k), lerp(70, 10, k)], legF: [lerp(30, 96, k), lerp(20, 8, k)], legB: [lerp(-30, 82, k), lerp(20, 6, k)] };
   return { pose, X, lane, down: k, gone, out: true, safe: false };
@@ -129,9 +162,75 @@ const metres = (r: RaceSpec, i: number, t: number) => {
 };
 const pillIn = (r: RaceSpec, i: number, t: number) => {
   const x = r.racers[i], s = run(r, i, t * TICK), j = joints(s.pose), R = 22 * j.s;
-  const top = Math.min(j.head[1] - R * (propOf(x.name) === "crown" ? 2 : 1.05), j.aF.h[1] - 8, j.aB.h[1] - 8);
+  let top = Math.min(j.head[1] - R * (propOf(x.name) === "crown" ? 2 : 1.05), j.aF.h[1] - 8, j.aB.h[1] - 8);
+  // mid-tumble the body is drawn turned round its pivot: the name clears the highest turned point (+ head radius / stroke)
+  if (s.spin && s.pivot) {
+    const a = (s.spin * Math.PI) / 180, [px, py] = s.pivot, xs = jointXs(j), ys = jointYs(j);
+    top = Math.min(top, ...ys.map((y, k) => py + (xs[k] - px) * Math.sin(a) + (y - py) * Math.cos(a) - 26.5 * j.s - 8));
+  }
   const prio = focusAt(r, t * TICK).i === i ? 3 : s.out ? 0 : 2;
-  return { x: j.head[0], headTop: top, feetY: s.lane + 4, w: pillWidth(x.name, metres(r, i, t), measure), prio };
+  return { x: j.head[0], headTop: top, feetY: s.lane + 4, w: pillWidth(x.name, metres(r, i, t), measure), prio, below: !onDeck(x) };
+};
+// a name shows only while its runner's whole silhouette sits inside the x 100–880 column (colFit: a 16 px fade), so a name is
+// never dragged in from the frame edge onto a neighbour's (Codex QA Dec 9: the catwalk names sit 20+ px apart side by side)
+const nameFit = (r: RaceSpec, i: number, f: number, cam: CamState) => { const b = bodyBox(run(r, i, f)); return colFit(cam, b.x, b.x + b.w); };
+// the stacking input: only the catwalk names that are drawn stack — the floor name sits under the feet, far below them
+const stackIn = (r: RaceSpec, i: number, t: number, cam?: CamState) => {
+  const p = pillIn(r, i, t);
+  return p.below || (cam && nameFit(r, i, t * TICK, cam) < 0.01) ? { ...p, headTop: 1e5 } : p;
+};
+const pillHidden = (r: RaceSpec, i: number, t: number) => {
+  const x = r.racers[i], e = engulfAt(r, i);
+  return Math.max(run(r, i, t * TICK).gone, e !== undefined && t >= e ? 1 : pillGone(x.out, r.finish, t));
+};
+// a runner's drawn silhouette box (scene px): every joint ± the limb stroke, the head ± its radius
+const bodyBox = (s: Run): Box => {
+  const j = joints(s.pose), xs = jointXs(j), ys = jointYs(j), w = 14 * j.s, R = 26.5 * j.s;
+  const l = Math.min(...xs, j.head[0] - R) - w, r = Math.max(...xs, j.head[0] + R) + w, t = Math.min(...ys, j.head[1] - R) - w, b = Math.max(...ys) + w;
+  return { x: l, y: t, w: r - l, h: b - t };
+};
+// a name's milestone pop this tick (HeadPill: up to +22 % as its metres tick over; none once out)
+const popOf = (r: RaceSpec, i: number, f: number) => (run(r, i, f).out ? 1 : popScale(popAgeOf((tt) => metres(r, i, tt / TICK), f), 0.22));
+// where a name pill is drawn (scene px, after the stacking lift), grown by its pop (`g`, default the most). Escape names never
+// slide in from the frame edge (no column clamp): a name stays over its runner and fades as it leaves the column (zoneFade +
+// nameFit), so it can never be dragged onto the next catwalk name (Codex QA Dec 9)
+const pillDrawn = (cam: CamState, p: ReturnType<typeof pillIn>, lift: number, g = 1.22): Box => {
+  void cam;
+  const y = p.below ? p.feetY + BELOW : p.headTop - PILL.above - PILL_H - lift, cx = p.x, gw = p.w * g, gh = PILL_H * g;
+  return { x: cx - gw / 2, y: y + PILL_H / 2 - gh / 2, w: gw, h: gh };
+};
+// a bubble's anchor: just over the speaker's name (catwalk) or head (floor)
+const BELOW = 12; // the floor name: 12 px under the feet (clear of a striding foot)
+const bubbleY = (p: ReturnType<typeof pillIn>, lift: number) => (p.below ? p.headTop : p.headTop - PILL.above - PILL_H - lift) - 4;
+// Each speech bubble gets ONE spot and ONE hold (Codex QA Dec 9: HOW?! clipped the winner's pill): the first of BUBBLE_SPOTS
+// whose drawn box keeps 14 screen px from every shown name pill AND every body, on every tick of its life with the real
+// camera; when no spot is clear for the whole life, the spot clear the longest (≥ 24 ticks) with the hold cut short; else none.
+const BUBBLE_HOLD = 48, BUBBLE_MIN = 24;
+const plans = new WeakMap<RaceSpec, Map<string, (BubbleSpot & { hold: number }) | null>>();
+export const escBubblePlan = (r: RaceSpec, i: number, k: number) => {
+  let m = plans.get(r);
+  if (!m) plans.set(r, (m = new Map()));
+  const key = `${i}:${k}`;
+  if (m.has(key)) return m.get(key)!;
+  const bb = r.racers[i].bubbles![k], t0 = fr(bb.at), end = t0 + BUBBLE_HOLD + 8;
+  const camAt = (f: number): CamState => ({ ...cameraAt(r, f, (q, ff) => escape.pos(r, q, ff), (ff) => escape.wide(r, ff), exitWorld(r)), sx: 0, sy: 0 });
+  const c0 = camAt(t0), cands = BUBBLE_SPOTS(joints(run(r, i, t0).pose).head[0] - c0.x > 0 ? -1 : 1), clear = cands.map(() => -1);
+  for (let f = t0; f <= end + 1e-9; f += 1) {
+    const cam = camAt(f), t = f / TICK, ps = r.racers.map((_, q) => pillIn(r, q, t)), lift = pillLifts((tt) => r.racers.map((_, q) => stackIn(r, q, tt / TICK, cam)), f);
+    const boxes: Box[] = [
+      ...ps.flatMap((p, q) => (pillHidden(r, q, t) < 0.95 && nameFit(r, q, f, cam) > 0.01 ? [pillDrawn(cam, p, p.below ? 0 : lift[q], popOf(r, q, f))] : [])),
+      ...r.racers.flatMap((_, q) => { const s = run(r, q, f); return s.gone < 0.95 ? [bodyBox(s)] : []; }),
+    ];
+    const p = ps[i], hx = joints(run(r, i, f).pose).head[0], pb = pillDrawn(cam, p, p.below ? 0 : lift[i]);
+    cands.forEach((s, q) => {
+      if (clear[q] < 0 && !bubbleFree(cam, hx, bubbleY(p, p.below ? 0 : lift[i]) + s.dy, bb.text, s.side, boxes, 14, s.beside ? (s.side > 0 ? pb.x + pb.w : pb.x) : undefined)) clear[q] = f - t0;
+    });
+    if (clear.every((v) => v >= 0)) break;
+  }
+  const all = clear.findIndex((v) => v < 0), best = clear.indexOf(Math.max(...clear));
+  const got = all >= 0 ? { ...cands[all], hold: BUBBLE_HOLD } : clear[best] - 8 >= BUBBLE_MIN ? { ...cands[best], hold: clear[best] - 8 } : null;
+  m.set(key, got);
+  return got;
 };
 const liveAt = (r: RaceSpec, f: number) => {
   const t = f / TICK;
@@ -203,7 +302,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const fo = focusAt(r, f), w = winnerIndex(r), fin = fr(r.finish), EX = exitX(r);
   const accentOf = (i: number) => (fo.i === i ? fo.accent : null);
   const runs = r.racers.map((_, i) => run(r, i, f));
-  const pills = r.racers.map((_, i) => pillIn(r, i, t)), lift = pillLifts((tt) => r.racers.map((_, i) => pillIn(r, i, tt / TICK)), f, cam);
+  const pills = r.racers.map((_, i) => pillIn(r, i, t)), lift = pillLifts((tt) => r.racers.map((_, i) => stackIn(r, i, tt / TICK, cam)), f).map((v, i) => (pills[i].below ? 0 : v));
   const front = base(r, t) + waveOff(t);
   const x0 = cam.x - 700, x1 = cam.x + 700; // draw the repeating tunnel only around the camera
   const every = (step: number, off = 0) => { const a: number[] = []; for (let x = Math.floor((x0 - off) / step) * step + off; x < x1; x += step) a.push(x); return a; };
@@ -225,18 +324,22 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       <rect x={x0} y={440} width={x1 - x0} height={16} fill="#4b505b" /><rect x={x0} y={466} width={x1 - x0} height={10} fill="#3c414b" />
       {every(240, 120).map((x) => <rect key={`b${x}`} x={x - 8} y={432} width={16} height={50} rx={3} fill="#5a5f6a" />)}
       {every(480, 60).map((x) => { const on = Math.sin(f / 5 + x) > 0; return <g key={`l${x}`}><rect x={x - 16} y={500} width={32} height={18} rx={5} fill="#3a3326" /><ellipse cx={x} cy={520} rx={26} ry={9} fill={on ? "rgba(255,176,40,0.85)" : "rgba(255,176,40,0.25)"} /><polygon points={`${x - 14},524 ${x + 14},524 ${x + 90},780 ${x - 90},780`} fill={`rgba(255,176,40,${on ? 0.06 : 0.02})`} /></g>; })}
-      {/* a mid-height service rail (v3: the runners all race on the floor) */}
-      <rect x={x0} y={760} width={x1 - x0} height={12} fill="#3a3f4a" />
-      {every(240, 60).map((x) => <rect key={`r${x}`} x={x - 5} y={760} width={10} height={GROUND - 760} fill="#2a2e37" />)}
+      {/* the catwalk (two decks, Codex QA Dec 9): a hand rail behind its runners, a steel grating deck on posts over the floor lane */}
+      <rect x={x0} y={UPPER - 100} width={x1 - x0} height={6} fill="#3a3f4a" />
+      {every(120, 30).map((x) => <rect key={`h${x}`} x={x - 3} y={UPPER - 100} width={6} height={100} fill="#30353f" />)}
+      {every(480, 60).map((x) => <rect key={`r${x}`} x={x - 6} y={UPPER + 16} width={12} height={GROUND - UPPER - 16} fill="#2a2e37" />)}
+      <rect x={x0} y={UPPER} width={x1 - x0} height={12} fill="#4f5560" />
+      <rect x={x0} y={UPPER + 12} width={x1 - x0} height={4} fill="#22252c" />
+      {every(40).map((x) => <line key={`d${x}`} x1={x} y1={UPPER + 2} x2={x} y2={UPPER + 10} stroke="#3a3f49" strokeWidth={3} />)}
       <rect x={x0} y={GROUND} width={x1 - x0} height={1920 - GROUND} fill="url(#esFloor)" />
       <line x1={x0} y1={GROUND} x2={x1} y2={GROUND} stroke="#62666f" strokeWidth={3} />
       {every(160).map((x) => <line key={`g${x}`} x1={x} y1={GROUND + 6} x2={x - 40} y2={GROUND + 40} stroke="#2c2f36" strokeWidth={5} />)}
-      {/* EXIT markers stencilled on the floor just under the runners' feet — no runner or label can ever cover them; they fade out in a push-in so the magnified floor never meets a callout */}
+      {/* EXIT markers stencilled on the floor, 21 px under the floor runner's name — no runner or label can ever cover them; they fade out in a push-in so the magnified floor never meets a callout */}
       {every(720, 360).filter((x) => x < EX - 300).map((x) => (
         <g key={`x${x}`} opacity={1 - clamp((cam.z - 1.04) / 0.12)}>
-          <rect x={x - 92} y={GROUND + 16} width={184} height={50} rx={10} fill="#10131a" stroke="rgba(244,244,246,0.55)" strokeWidth={3} />
-          <text x={x - 10} y={GROUND + 51} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={26} fill={OFF_WHITE}>{`EXIT ${Math.round((EX - x) / M)}M`}</text>
-          <path d={`M ${x + 58} ${GROUND + 30} l 18 11 l -18 11 Z`} fill={OFF_WHITE} />
+          <rect x={x - 78} y={GROUND + 70} width={156} height={34} rx={9} fill="#10131a" stroke="rgba(244,244,246,0.55)" strokeWidth={3} />
+          <text x={x - 10} y={GROUND + 94} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={20} fill={OFF_WHITE}>{`EXIT ${Math.round((EX - x) / M)}M`}</text>
+          <path d={`M ${x + 46} ${GROUND + 79} l 14 8 l -14 8 Z`} fill={OFF_WHITE} />
         </g>
       ))}
       {/* the EXIT gate at the end of the tunnel: cold light spilling toward the runners, gold once the winner is through */}
@@ -260,12 +363,18 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
             {!s.out && !s.safe && chaosOf(r, i, f).speed === 0 && <SpeedLines x={j.hip[0] - 50} y={j.sh[1]} color={mute(x.color)} f={f} seed={i} />}
             <Racer pose={s.pose} color={x.color} focus={accentOf(i)} groundY={s.lane} glow={s.out ? (fo.i === i ? 0.6 : 0) : s.safe ? 1.7 : 0.9} dim={down ? lerp(1, 0.6, s.down) : 1}
               strain={strainOf(r, i, f)} prop={propFor(r, x)} rage={rageOf(r, i, f)} lost={s.out ? f - fr(x.out!) : -1}
-              chaos={{ ...chaosOf(r, i, f), trail: [1, 0], dizzy: dizzyOf(r, i, f, 12), spin: s.spin }}
+              chaos={{ ...chaosOf(r, i, f), trail: [1, 0], dizzy: dizzyOf(r, i, f, 12), spin: s.spin, pivot: s.pivot }}
               hand={chaosKind(r, x) === "rage" && !s.out ? (h) => <Torch x={h[0]} y={h[1]} f={f} /> : undefined} />
-            {s.out && chaosKind(r, x) === "rage" && (() => { const h = joints(run(r, i, fr(x.out!) - 1).pose).aF.h; return <><Shatter x={h[0]} y={h[1]} at={fr(x.out!)} kind="glass" scale={1.4} /><Impact x={h[0] + 20} y={s.lane - 10} at={fr(x.out!) + 6} size={1.1} /></>; })()}
-            {s.out && <Impact x={j.hip[0]} y={j.hip[1]} at={fr(x.out!)} size={0.8} />}
+            {s.out && chaosKind(r, x) === "rage" && (() => { const h = joints(run(r, i, fr(x.out!) - 1).pose).aF.h; return <><Shatter x={h[0]} y={h[1]} at={fr(x.out!)} kind="glass" scale={1.4} /><Impact x={h[0] + 20} y={h[1]} at={fr(x.out!) + 6} size={0.7} /></>; })()}
+            {/* catwalk impacts stay above the deck (≤ 0.7×: the burst's reach ends before the floor runner's head) */}
+            {s.out && <Impact x={j.hip[0]} y={j.hip[1]} at={fr(x.out!)} size={0.7} />}
             {down && <Smoke x={j.hip[0]} y={s.lane - 6} at={fr(x.out!) + 8} seed={i + 4} scale={0.9} />}
-            {(x.bubbles ?? []).map((bb, k) => <Bubble key={k} x={j.head[0]} y={pills[i].headTop - PILL.above - PILL_H - lift[i] - 4} text={bb.text} at={fr(bb.at)} side={j.head[0] - cam.x > 0 ? -1 : 1} />)}
+            {(x.bubbles ?? []).map((bb, k) => {
+              const g = escBubblePlan(r, i, k);
+              if (!g) return null;
+              const pb = pillDrawn(cam, pills[i], lift[i]);
+              return <Bubble key={k} x={j.head[0]} y={bubbleY(pills[i], lift[i]) + g.dy} text={bb.text} at={fr(bb.at)} hold={g.hold} side={g.side} beside={g.beside ? (g.side > 0 ? pb.x + pb.w : pb.x) : undefined} />;
+            })}
           </g>
         );
       })}
@@ -273,10 +382,10 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       <Wave front={front} f={f} hazard={r.hazard} />
       {r.racers.map((x, i) => {
         const e = engulfAt(r, i);
-        return e !== undefined ? <Impact key={`w${i}`} x={front + 30} y={runs[i].lane - 120} at={fr(e)} size={1.1} /> : null;
+        return e !== undefined ? <Impact key={`w${i}`} x={front + 30} y={runs[i].lane - 160} at={fr(e)} size={0.8} /> : null;
       })}
       {r.racers.map((x, i) => (
-        <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} name={x.name} value={metres(r, i, t)}
+        <HeadPill key={`p${i}`} x={pills[i].x} headTop={pills[i].headTop} feetY={pills[i].feetY} lift={lift[i]} below={pills[i].below} belowGap={BELOW} fit={nameFit(r, i, f, cam)} shift={-pillShift(cam, pills[i].x, pills[i].w)} name={x.name} value={metres(r, i, t)}
           color={x.color} focus={accentOf(i)} out={runs[i].out} gone={Math.max(runs[i].gone, engulfAt(r, i) !== undefined && t >= engulfAt(r, i)! ? 1 : pillGone(x.out, r.finish, t))}
           popAge={runs[i].out ? undefined : popAgeOf((tt) => metres(r, i, tt / TICK), f)} />
       ))}
@@ -289,7 +398,8 @@ const exitWorld = (r: RaceSpec) => ({ w: Math.ceil(exitX(r) + 900), h: 1920 });
 
 export const escape: LayoutKit = {
   Scene,
-  pos: (r, i, f) => { const j = joints(run(r, i, f).pose); return { x: j.hip[0], y: (j.hip[1] + j.sh[1]) / 2 }; },
+  // a push-in holds its deck's own height (CAM_Y), so both decks stay inside Zone B and the close-up never bobs with the stride
+  pos: (r, i, f) => { const s = run(r, i, f), j = joints(s.pose); return { x: j.hip[0], y: CAM_Y[s.lane] }; },
   // the camera rides with the chase (and leads toward the EXIT over the last 3 s)
   wide: (r, f) => glide((tt) => ({ x: base(r, tt / TICK) + VIEW_DX + leadOf(r, tt / TICK), y: STAGE_MID }), f, 12, 4),
   world: exitWorld,
@@ -323,3 +433,6 @@ export const escape: LayoutKit = {
     return out;
   },
 };
+
+// geometry the tests and probes check (body contact, names, bubbles) — the same functions the Scene draws with
+export const escapeGeo = { run, pillIn, stackIn, pillHidden, pillDrawn, popOf, bubbleY, bodyBox, nameFit, exitWorld };

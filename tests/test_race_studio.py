@@ -1013,8 +1013,13 @@ class EndlessVarietyTests(unittest.TestCase):
         fx = read(f"{RACE_DIR}/fx.tsx")
         self.assertIn("const dx = pillShift(cam, x, w) + shift;", fx)
         self.assertIn("p.x + pillShift(cam, p.x, p.w)", fx)
-        for f in ("Rope.tsx", "Mountain.tsx", "Escape.tsx"):
+        for f in ("Rope.tsx", "Mountain.tsx"):
             self.assertRegex(read(f"{RACE_DIR}/{f}"), r"pillLifts\(.+, f, (useCam\(\)|cam)\)", f)
+        # escape (two decks, Codex QA Dec 9): a name never slides in from the edge (the clamp is cancelled), so it is stacked
+        # where it is drawn — over its runner — and fades as its runner leaves the column (EscapeDeckTests)
+        esc = read(f"{RACE_DIR}/Escape.tsx")
+        self.assertIn("shift={-pillShift(cam, pills[i].x, pills[i].w)}", esc)
+        self.assertRegex(esc, r"pillLifts\(.+stackIn\(r, i, tt / TICK, cam\)\), f\)")
 
     def test_variants_do_not_repeat_back_to_back(self):
         sim = self._simulate(60)
@@ -1218,6 +1223,110 @@ console.log(JSON.stringify({json.dumps(cls.races)}.map((r: any) => {{
     def test_counters_readable_and_clear_of_bodies_and_bubbles(self):
         for race, bad in zip(self.races, self.res):
             self.assertEqual(bad, [], race["task"])
+
+class EscapeDeckTests(unittest.TestCase):
+    """Codex local QA of the 9 PM PKT projection escape-habit-nerves-adrenaline-20261209-16 (Dec 9): at 8.817–9.283 s the
+    burnout crossed RUSH, at 13.833–14.033 s the tripping RUSH crossed HABIT's leg, and at 18.517–19.05 s the finish stacked
+    the bodies and HOW?! clipped HABIT's pill. Two decks: the three runners who fall, stop or trip are on the catwalk, the
+    underdog alone on the floor. Every 60 fps frame of that exact fixture + one sample: no two drawn bodies touch, every
+    body stays inside Zone B on screen, shown names keep 20 px apart and off every other body, and every drawn bubble keeps
+    clear of every shown name and every body."""
+
+    FIXTURE = json.loads(r'''{"finish": 18.2, "overtake": 16.5, "hazard": "sand", "layout": "escape-chase", "racers": [{"name": "HABIT", "role": "comeback", "winner": true, "color": "110, 200, 255"}, {"name": "NERVES", "role": "caught", "out": 4.1, "callout": "NERVES FREEZES", "color": "182, 206, 255"}, {"name": "ADRENALINE", "role": "burnout", "out": 8.9, "callout": "OUT OF FUEL", "bubbles": [{"at": 2.3, "text": "TOO SLOW"}], "color": "255, 80, 124"}, {"name": "RUSH", "role": "rival", "slip": 13.5, "callout": "RUSH TRIPS", "bubbles": [{"at": 0.4, "text": "TOO SLOW"}, {"at": 18.35, "text": "HOW?!"}], "color": "160, 255, 90"}], "header": "WHO ESCAPES?", "end_prompt": "WHICH ONE ARE YOU?", "twist": "underdog", "stamp": "NEVER STOP.", "prompt_at": 18.6, "seconds": 19.2, "resets": [{"at": 0.8, "focus": 3, "z": 1.22}], "music": {"seed": 1243208157, "track": "race-track-8.mp3"}, "sfx_pack": {"impact": "eleven-impact", "whoosh": "eleven-whoosh", "swap": ["deep-hit", "crash", "clank", "sub-drop", "day100-drop", "air-whoosh", "whoosh", "chime", "thunder", "tap", "tick", "rep", "soft-pop", "scribble"]}}''')
+
+    @classmethod
+    def setUpClass(cls):
+        cls.races = [cls.FIXTURE, sample("escape-chase", 0)[0]["race"]]
+        D = (ROOT / RACE_DIR).as_posix()
+        rig = (ROOT / "src" / "templates" / "viral" / "rig.tsx").as_posix()
+        cls.res = run_bundled(f"""
+import {{ escape, escapeGeo as G, escBubblePlan, UPPER }} from "{D}/Escape.tsx";
+import {{ joints }} from "{rig}";
+import {{ bubbleAt, pillLifts, zoneFade, toScreen }} from "{D}/fx.tsx";
+import {{ cameraAt, fr }} from "{D}/spec.ts";
+const caps = (r: any, i: number, f: number) => {{
+  const s = G.run(r, i, f), j: any = joints(s.pose), a = ((s.spin ?? 0) * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a), [px, py] = s.pivot ?? j.hip;
+  const R = (q: number[]) => [px + (q[0] - px) * c - (q[1] - py) * sn, py + (q[0] - px) * sn + (q[1] - py) * c];
+  const L = 12 * j.s, W = 14 * j.s;
+  const segs: [number[], number[], number][] = [[j.sh, j.hip, W], [j.sh, j.aF.e, L], [j.aF.e, j.aF.h, L], [j.sh, j.aB.e, L], [j.aB.e, j.aB.h, L],
+    [j.hip, j.lF.k, L], [j.lF.k, j.lF.ft, L], [j.hip, j.lB.k, L], [j.lB.k, j.lB.ft, L], [j.head, j.head, 26.5 * j.s]];
+  return {{ gone: s.gone, lane: s.lane, caps: segs.map(([p, q, w]) => [R(p), R(q), w] as [number[], number[], number]) }};
+}};
+const segd = (p: number[], q: number[], a: number[], b: number[]) => {{
+  let m = Infinity;
+  for (let k = 0; k <= 12; k++) {{ const t = k / 12, x = p[0] + (q[0] - p[0]) * t, y = p[1] + (q[1] - p[1]) * t, dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1;
+    const u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / L)); m = Math.min(m, Math.hypot(x - a[0] - u * dx, y - a[1] - u * dy)); }}
+  return m;
+}};
+const boxd = (p: number[], q: number[], w: number, b: any) => {{
+  let m = Infinity;
+  for (let k = 0; k <= 12; k++) {{ const t = k / 12, x = p[0] + (q[0] - p[0]) * t, y = p[1] + (q[1] - p[1]) * t;
+    m = Math.min(m, Math.hypot(Math.max(b.x - x, 0, x - (b.x + b.w)), Math.max(b.y - y, 0, y - (b.y + b.h)))); }}
+  return m - w;
+}};
+const gap = (a: any, b: any) => Math.max(a.x - (b.x + b.w), b.x - (a.x + a.w), a.y - (b.y + b.h), b.y - (a.y + a.h));
+console.log(JSON.stringify({json.dumps(cls.races)}.map((r: any) => {{
+  const bad: any[] = [], plans = r.racers.map((x: any, i: number) => (x.bubbles ?? []).map((_: any, k: number) => escBubblePlan(r, i, k)));
+  const lanes = r.racers.map((_: any, i: number) => G.run(r, i, 0).lane);
+  for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{
+    const f = n / 2, t = f / 30, cam: any = {{ ...cameraAt(r, f, (q: number, ff: number) => escape.pos(r, q, ff), (ff: number) => escape.wide(r, ff), G.exitWorld(r)), sx: 0, sy: 0 }};
+    const C = r.racers.map((_: any, i: number) => caps(r, i, f)), live = (i: number) => C[i].gone < 0.5;
+    for (let i = 0; i < C.length; i++) for (let q = i + 1; q < C.length; q++) {{
+      if (!live(i) || !live(q)) continue;
+      let m = Infinity;
+      for (const [p, pp, w] of C[i].caps) for (const [a, b, v] of C[q].caps) m = Math.min(m, Math.min(segd(p, pp, a, b), segd(a, b, p, pp)) - w - v);
+      if (m < 2) bad.push([n / 60, "body-body", i, q, Math.round(m)]);
+    }}
+    C.forEach((cc: any, i: number) => {{
+      if (!live(i)) return;
+      let top = Infinity, bot = -Infinity;
+      for (const [p, q, w] of cc.caps) {{ top = Math.min(top, p[1] - w, q[1] - w); bot = Math.max(bot, p[1] + w, q[1] + w); }}
+      if (toScreen(cam, 0, top).y < 430 || toScreen(cam, 0, bot).y > 1290) bad.push([n / 60, "zone-b", i]);
+    }});
+    const ps = r.racers.map((_: any, i: number) => G.pillIn(r, i, t));
+    const lift = pillLifts((tt: number) => r.racers.map((_: any, i: number) => G.stackIn(r, i, tt / 30, cam)), f).map((v: number, i: number) => (ps[i].below ? 0 : v));
+    const shown = ps.map((p: any, i: number) => {{
+      const b = G.pillDrawn(cam, p, lift[i], 1);
+      return G.pillHidden(r, i, t) < 0.95 && zoneFade(cam, b) * G.nameFit(r, i, f, cam) > 0.05 ? b : null;
+    }});
+    shown.forEach((b: any, i: number) => {{
+      if (!b) return;
+      C.forEach((cc: any, q: number) => {{
+        if (!live(q)) return;
+        let m = Infinity; for (const [p, pp, w] of cc.caps) m = Math.min(m, boxd(p, pp, w, b));
+        if (m < (q === i ? 0 : 6)) bad.push([n / 60, "pill-body", i, q, Math.round(m)]);
+      }});
+      shown.forEach((o: any, q: number) => {{ if (o && q > i && gap(b, o) < 19.5) bad.push([n / 60, "pill-pill", i, q]); }});
+    }});
+    r.racers.forEach((x: any, i: number) => (x.bubbles ?? []).forEach((bu: any, k: number) => {{
+      const g = plans[i][k], at = fr(bu.at);
+      if (!g || f < at || f > at + g.hold + 7) return;
+      const hx = joints(G.run(r, i, f).pose).head[0], pb = G.pillDrawn(cam, ps[i], lift[i]);
+      const b = bubbleAt(cam, hx, G.bubbleY(ps[i], lift[i]) + g.dy, bu.text, g.side, g.beside ? (g.side > 0 ? pb.x + pb.w : pb.x) : undefined);
+      shown.forEach((o: any, q: number) => {{ if (o && gap(b, G.pillDrawn(cam, ps[q], lift[q], G.popOf(r, q, f))) * cam.z < 12) bad.push([n / 60, "bubble-pill", i, q]); }});
+      C.forEach((cc: any, q: number) => {{ if (!live(q)) return; let m = Infinity; for (const [p, pp, w] of cc.caps) m = Math.min(m, boxd(p, pp, w, b)); if (m < 6) bad.push([n / 60, "bubble-body", i, q]); }});
+    }}));
+  }}
+  return {{ bad, plans, lanes, upper: UPPER }};
+}})));
+""")
+
+    def test_no_two_bodies_touch_and_every_label_is_clear(self):
+        for r, res in zip(self.races, self.res):
+            self.assertEqual(res["bad"][:12], [], r["racers"][0]["name"])
+
+    def test_the_winner_runs_alone_on_the_floor(self):
+        for r, res in zip(self.races, self.res):
+            for x, lane in zip(r["racers"], res["lanes"]):
+                self.assertEqual(lane == res["upper"], not x.get("winner"), x["name"])
+
+    def test_every_bubble_of_the_9pm_fixture_is_shown_in_full(self):
+        plans = [p for row in self.res[0]["plans"] for p in row]
+        self.assertEqual(len(plans), 3)
+        for p in plans:
+            self.assertIsNotNone(p)
+            self.assertEqual(p["hold"], 48)
+
 
 if __name__ == "__main__":
     unittest.main()
