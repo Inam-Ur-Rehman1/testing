@@ -535,6 +535,24 @@ The legacy *templates* `metaphor`, `split-comparison`, `three-signs-list`, `unse
 (`episode_badge`, `cliffhanger_cta`) remain only so the archived examples in `examples/` still render.
 
 
+## Reference adaptation — 1-to-1 (owner, MANDATORY, 2026-12-09) — every slot built from a reference
+Whenever a reference video is provided, adapt it 1-to-1. Do NOT reinvent the concept, change the core story or add characters,
+lanes or mechanics.
+1. **Exact concept and story:** the reference's plot, character count (2 characters → 2 lanes, never forced to 3), visual
+   metaphors, beat order and ending payoff.
+2. **Zero creative twists:** no new objects, extra competitors or alternate endings unless the owner explicitly asks for a variation.
+3. **Only the technical execution changes:** 1080×1920, constant 60 fps, exactly 19.3 s, one 1× fixed wide shot (no zoom, no
+   cuts), no spoken voiceover, approved ElevenLabs music + SFX only (existing plan credits may be used; no spoken voice, paid
+   top-ups or plan upgrades), current HUD / safe-zone rules (HUD y 220–360, action y ≥ 430, key content x 100–880). Pacing may
+   compress time but never drops or reorders a beat.
+4. **Handoff:** Gemini locks the reference's exact beats and psychological message · Codex writes the script strictly on those
+   beats (no new ideas) · Claude storyboards (chat only) and codes the same visual sequence inside the safe zones.
+- Still never copied (copyright / YouTube reused-content): the creator's character art, exact on-screen wording, title, voice
+  or music — those are redrawn and rewritten in our own style. Structure, count, story and payoff are kept 1-to-1.
+- **BLOCKED / fallback:** if the reference can't be verified, or can't fit 19.3 s without changing its beats, the build is
+  marked BLOCKED, the slot keeps its existing fallback (normal auto-rotation) and nothing is improvised.
+- Slots without a reference keep normal auto-rotation; this rule applies to every slot built from a reference, from now on.
+
 ## Two-Builder Boundary
 
 - **Daily brief first:** Before every future task, read the latest brief and active queue in [CoachFlow Daily Brief & Viral Log](https://docs.google.com/document/d/1rhfjC-bjmEg5LJzuvYAsvNUypUsuKtpTuxXk_FgM9Zw/edit). If Google Drive cannot be accessed directly, ask the owner to paste the latest brief before editing any code. Treat benchmark metrics as supplied research unless independently verified.
