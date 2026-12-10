@@ -2,7 +2,7 @@ import React from "react";
 import { rand } from "../../components/Draw";
 import { joints, type Limb, type Pose } from "../viral/rig";
 import { pillGone, Bubble, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, SPEED_CYCLE, TICK, chaosKind, chaosOf, clamp, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Ore, type RaceRacer, type RaceSpec } from "./spec";
+import { ACCENTS, SPEED_CYCLE, TICK, chaosKind, chaosOf, clamp, dizzyOf, easeOut, fitFollow, followFade, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type Ore, type RaceRacer, type RaceSpec } from "./spec";
 import { lanes, mute, PILL, PILL_H, pillWidth } from "./zones";
 import { shoulderOf, solvePose, type P2 } from "./ik";
 import type { LayoutKit, Sfx } from "./kit";
@@ -130,10 +130,10 @@ const pillIn = (r: RaceSpec, i: number, f: number) => {
 // the camera follows the diggers down: every miner still digging (pill included) and the ore inside Zone B when they fit,
 // else the highest pill clear of the header
 const followY = (r: RaceSpec, f: number) =>
-  fitFollow([...r.racers.map((_, i) => i).filter((i) => !(r.racers[i].out !== undefined && f >= fr(r.racers[i].out!))).map((i) => {
-    const s = state(r, i, f);
+  followFade(r, f, (gone, at) => fitFollow([...r.racers.map((_, i) => i).filter((i) => !gone(i)).map((i) => {
+    const s = state(r, i, at(i));
     return { top: s.top - PILL.above - PILL_H, bottom: s.Fy + 12 };
-  }), { top: ORE_Y - 70, bottom: ORE_Y + 70 }]);
+  }), { top: ORE_Y - 70, bottom: ORE_Y + 70 }]));
 const liveAt = (r: RaceSpec, f: number) => {
   if (f >= fr(r.finish)) return `${r.racers[winnerIndex(r)].name} WINS`;
   return `${r.racers[leaderAt(r, "mine", (i, t) => depth(r, i, t), f, 0.005)].name} LEADS`;
@@ -299,7 +299,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
 export const mine: LayoutKit = {
   Scene,
   pos: (r, i, f) => { const j = state(r, i, f).j; return { x: xOf(i), y: (j.hip[1] + j.sh[1]) / 2 - 40 }; },
-  wide: (r, f) => glide((t) => ({ x: 540, y: followY(r, t) }), f),
+  wide: (r, f) => glide((t) => ({ x: 540, y: followY(r, t) }), f, 24, 2), // dense: the swing bob never aliases into the fixed shot
   world: () => WORLD,
   live: liveAt, // "RUSH LEADS" → "WILLPOWER LEADS" → "PATIENCE WINS"
   milestone: liveAt,

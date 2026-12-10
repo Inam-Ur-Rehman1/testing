@@ -223,7 +223,7 @@ export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => 
       });
       x = clamp(x + (dr - dl) / z, 540 / z, world.w - 540 / z);
     }
-    return { x, y: clamp(w.y, STAGE_MID / z, world.h - (1920 - STAGE_MID) / z), z };
+    return { x, y: w.y, z };
   }
   const keys = cameraKeys(r);
   // moving races (Codex QA + owner "close-up hides ???", 2026-12-08): each push-in KEY is framed once, at its own tick, so
@@ -408,6 +408,20 @@ export const fitFollow = (boxes: { top: number; bottom: number }[]) => {
   if (!boxes.length) return STAGE_MID;
   const hi = Math.min(...boxes.map((b) => b.top)) + (STAGE_MID - 430), lo = Math.max(...boxes.map((b) => b.bottom)) - (1280 - STAGE_MID);
   return lo <= hi ? (lo + hi) / 2 : hi;
+};
+// a racer that drops out leaves the follow target over FOLLOW_FADE ticks instead of vanishing in one tick (Codex QA of PR #55,
+// Dec 10: under the fixed 1× shot the mountain camera jumped ~45 px in one frame at the first fail). `fy(gone, at)` builds the
+// target from every racer with !gone(i), each evaluated at tick at(i); a racer that just left is held at its out tick and
+// blended away with a smoothstep
+export const FOLLOW_FADE = 36;
+export const followFade = (r: RaceSpec, f: number, fy: (gone: (i: number) => boolean, at: (i: number) => number) => number) => {
+  const outT = (i: number) => (r.racers[i].out === undefined ? Infinity : fr(r.racers[i].out!));
+  const now = fy((i) => f >= outT(i), () => f);
+  const recent = r.racers.map((_, i) => i).filter((i) => f >= outT(i) && f < outT(i) + FOLLOW_FADE);
+  if (!recent.length) return now;
+  const k = Math.min(...recent.map((i) => smooth((f - outT(i)) / FOLLOW_FADE)));
+  const held = fy((i) => f >= outT(i) && !recent.includes(i), (i) => (recent.includes(i) ? outT(i) : f));
+  return held + (now - held) * k;
 };
 // a follow target eased over neighbouring ticks (± half, every `step`), so the tracking camera glides when a racer drops out
 export const glide = (fn: (t: number) => Focus, f: number, half = 24, step = 6): Focus => {

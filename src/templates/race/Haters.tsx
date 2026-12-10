@@ -2,7 +2,7 @@ import React from "react";
 import { rand } from "../../components/Draw";
 import { joints, type Pose } from "../viral/rig";
 import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Smoke, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, TICK, clamp, fitFollow, focusAt, fr, glide, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceSpec } from "./spec";
+import { ACCENTS, TICK, clamp, fitFollow, followFade, focusAt, fr, glide, lerp, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceSpec } from "./spec";
 import { mute, PILL, PILL_H, pillWidth } from "./zones";
 import { shoulderOf, solvePose, type P2 } from "./ik";
 import type { LayoutKit, Sfx } from "./kit";
@@ -152,10 +152,10 @@ const pillIn = (r: RaceSpec, i: number, f: number) => {
   return { x: e.j.head[0], headTop, feetY: e.s.feet, w: pillWidth(r.racers[i].name, valueOf(r, i, f), measure), prio };
 };
 const followY = (r: RaceSpec, f: number) =>
-  fitFollow(r.racers.map((_, i) => i).filter((i) => i === winnerIndex(r) || !(r.racers[i].out !== undefined && f >= fr(r.racers[i].out!))).map((i) => {
-    const p = pillIn(r, i, f);
+  followFade(r, f, (gone, at) => fitFollow(r.racers.map((_, i) => i).filter((i) => i === winnerIndex(r) || !gone(i)).map((i) => {
+    const p = pillIn(r, i, i === winnerIndex(r) ? f : at(i));
     return { top: p.headTop - PILL.above - PILL_H, bottom: p.feetY + 10 };
-  }));
+  })));
 const liveAt = (r: RaceSpec, f: number) => (f >= fr(r.finish) ? `${r.racers[winnerIndex(r)].name} WINS` : `STEP ${Math.min(N, builtAt(r, f / TICK))} OF ${N}`);
 
 const P = (v: number) => Math.round(v * 10) / 10;

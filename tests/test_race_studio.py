@@ -166,6 +166,40 @@ class ZeroZoomGuardTests(unittest.TestCase):
                 self.assertEqual(zs, {1}, (layout, k))
 
 
+class FixedCameraContinuityTests(unittest.TestCase):
+    """Codex QA FAIL of PR #55 (Dec 10, 2:12 PM PKT): under the fixed 1× shot the mountain camera jumped ~45 px in one frame at
+    the first fail, and the HUD / Zone C scrim vanished ((1−1)/(1−1) = NaN in rgba)."""
+
+    def test_the_real_camera_moves_at_most_12_px_between_60_fps_frames(self):
+        races = [T_race for layout in rs.LAYOUTS for T_race in (sample(layout, k)[0]["race"] for k in range(3))]
+        res = run_bundled(f"""
+import {{ KITS }} from "{(ROOT / RACE_DIR / 'RaceStudio.tsx').as_posix()}";
+import {{ cameraAt }} from "{(ROOT / RACE_DIR / 'spec.ts').as_posix()}";
+const R: any[] = {json.dumps(races)}; const out: any[] = [];
+for (const r of R) {{ const kit: any = (KITS as any)[r.layout]; let prev: any = null, mx = 0, at = 0;
+  for (let k = 0; k <= Math.round(r.seconds * 60); k++) {{
+    const c = cameraAt(r, k / 2, (i: number, t: number) => kit.pos(r, i, t), (t: number) => kit.wide(r, t), kit.world?.(r));
+    if (prev) {{ const d = Math.max(Math.abs(c.x - prev.x), Math.abs(c.y - prev.y)); if (d > mx) {{ mx = d; at = k / 60; }} }}
+    prev = c; }}
+  out.push([r.layout, mx, at]); }}
+console.log(JSON.stringify(out));
+""")
+        for layout, mx, at in res:
+            self.assertLessEqual(mx, 12, (layout, mx, at))
+
+    def test_a_dropped_racer_fades_out_of_the_follow_target(self):
+        spec = read(f"{RACE_DIR}/spec.ts")
+        self.assertIn("export const followFade = ", spec)
+        for f in ("Rope.tsx", "Mountain.tsx", "Mine.tsx", "Haters.tsx"):
+            self.assertIn("followFade(r, ", read(f"{RACE_DIR}/{f}"), f)
+
+    def test_the_scrim_is_finite_on_fixed_layouts_and_kept_off_only_where_it_was(self):
+        studio = read(f"{RACE_DIR}/RaceStudio.tsx")
+        self.assertIn("const busy = span > 1e-6 ? clamp((cam.z - camStyle(r).wideZ) / span) : 0;", studio)
+        self.assertIn('new Set(["escape-chase", "timing-gates", "puck-target", "stone-roll", "stair-climb"])', studio)
+        self.assertIn("{scrim && <AbsoluteFill", studio)
+
+
 class NoPlaceholderTitleTests(unittest.TestCase):
     def test_no_question_mark_placeholder_in_any_title(self):
         """Owner live bug report via Gemini (Dec 10, 1:55 PM PKT): auto-rotation titles carry concrete stakes, never "???"."""

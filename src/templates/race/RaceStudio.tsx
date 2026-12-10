@@ -117,6 +117,10 @@ const Sfx: React.FC<{ name: string; at: number; volume: number; total: number; f
 };
 
 export const HEADER_OUT = 4; // ticks
+// layouts that were already one fixed 1× shot before PR #55 rendered with no HUD scrim (the NaN gradient was dropped), and
+// those scenes were QA-passed / delivered that way — the 9 PM escape, timing gates, puck target, the 5 PM stone-roll pin and
+// the stair climb keep exactly that look; every other layout gets its intended scrim back
+export const NO_SCRIM: ReadonlySet<string> = new Set(["escape-chase", "timing-gates", "puck-target", "stone-roll", "stair-climb"]);
 export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
@@ -136,7 +140,11 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
   // new question overlapped at ~18.78 s). The prompt's own timing is unchanged
   const hide = clamp((f - (promptAt - HEADER_OUT)) / HEADER_OUT);
   const livePop = kit.milestone ? popAgeOf((t) => kit.milestone!(r, t), f) : undefined;
-  const busy = clamp((cam.z - camStyle(r).wideZ) / (camStyle(r).close - camStyle(r).wideZ)); // 0 in the wide shot → 1 in a full close-up
+  // 0 in the wide shot → 1 in a full close-up; a fixed 1× layout has no zoom range, so busy is a finite 0 (Codex QA of PR #55,
+  // Dec 10: (1−1)/(1−1) = NaN made rgba(…,NaN) and the browser dropped the whole scrim)
+  const span = camStyle(r).close - camStyle(r).wideZ;
+  const busy = span > 1e-6 ? clamp((cam.z - camStyle(r).wideZ) / span) : 0;
+  const scrim = !NO_SCRIM.has(r.layout);
   const board = kit.board?.(r, f);
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
@@ -153,7 +161,7 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
         <AbsoluteFill style={{ background: `radial-gradient(ellipse 62% 30% at 48% 44%, rgba(${tint},0.11) 0%, rgba(${tint},0) 100%)`, mixBlendMode: "screen" }} />
         {/* a soft scrim behind the HUD (y 220–360) and the Zone C captions so the text stays high-contrast over any scene; it
             fades to clear by y 430 (the action) and deepens a little with the zoom — the background still shows through */}
-        <AbsoluteFill style={{ background: `linear-gradient(to bottom, rgba(0,0,0,${P2(0.5 + 0.2 * busy)}) 0px, rgba(0,0,0,${P2(0.46 + 0.2 * busy)}) ${HUD.bottom}px, rgba(0,0,0,0) ${ZONE.B.top}px, rgba(0,0,0,0) ${ZONE.B.bottom}px, rgba(0,0,0,${P2(0.38 + 0.12 * busy)}) ${ZONE.C.top + 60}px, rgba(0,0,0,${P2(0.42 + 0.12 * busy)}) 1920px)` }} />
+        {scrim && <AbsoluteFill style={{ background: `linear-gradient(to bottom, rgba(0,0,0,${P2(0.5 + 0.2 * busy)}) 0px, rgba(0,0,0,${P2(0.46 + 0.2 * busy)}) ${HUD.bottom}px, rgba(0,0,0,0) ${ZONE.B.top}px, rgba(0,0,0,0) ${ZONE.B.bottom}px, rgba(0,0,0,${P2(0.38 + 0.12 * busy)}) ${ZONE.C.top + 60}px, rgba(0,0,0,${P2(0.42 + 0.12 * busy)}) 1920px)` }} />}
       </AbsoluteFill>
       {/* HUD — Zone A: the live counter + bet, on screen at frame 0, giving way to the debate prompt at the end (no brand card) */}
       {board ? <Scoreboard bet={r.header} hub={board.hub} cells={board.cells} hide={hide} />
