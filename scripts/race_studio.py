@@ -6,6 +6,7 @@ The daily workflow runs every 4 hours (cron "0 */4 * * *") and makes ONE video p
 cast drawn from the trait libraries below (a cast is never repeated; the winner trait doesn't come back within the last
 7 videos — the barbell's mystery ??? is exempt), jittered beats, a rotated palette and its own synth track.
 """
+import math
 import json
 import random
 import re
@@ -48,17 +49,29 @@ SECONDS = (18.0, 22.0)
 REF_TOL = 3.0
 
 
+def _duration(x):
+    """A finite, positive number of seconds (bools excluded), else None."""
+    return float(x) if isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) and x > 0 else None
+
+
 def runtime_failures(video):
     """The runtime rule for a pinned fixture: reference-matched (±REF_TOL s) when it names its reference, else SECONDS."""
-    r, ref = video.get("race") or video, video.get("reference")
-    sec = r.get("seconds", 0)
-    if ref:
-        if not (isinstance(ref, dict) and ref.get("id") and isinstance(ref.get("seconds"), (int, float)) and ref["seconds"] > 0):
-            return ["reference must be {\"id\": <YouTube id>, \"seconds\": <reference runtime>}"]
-        if abs(sec - ref["seconds"]) > REF_TOL + 1e-9:
-            return [f"runtime {sec} s is not within ±{REF_TOL:.0f} s of the reference's {ref['seconds']} s"]
+    r = video.get("race") or video
+    sec = _duration(r.get("seconds"))
+    if sec is None:
+        return [f"runtime {r.get('seconds')!r} is not a finite positive number of seconds"]
+    if "reference" in video:
+        ref = video["reference"]
+        rid = ref.get("id") if isinstance(ref, dict) else None
+        src = _duration(ref.get("seconds")) if isinstance(ref, dict) else None
+        if not (isinstance(rid, str) and rid.strip() and src is not None):
+            return ["reference must be {\"id\": <YouTube id string>, \"seconds\": <finite positive reference runtime>}"]
+        if abs(sec - src) > REF_TOL + 1e-9:
+            return [f"runtime {sec} s is not within ±{REF_TOL:.0f} s of the reference's {src} s"]
         return []
     return [] if SECONDS[0] <= sec <= SECONDS[1] else [f"runtime {sec} s outside {SECONDS[0]:.0f}–{SECONDS[1]:.0f} s"]
+
+
 # v3 beats (user, 2026-12-07; 48 h data: viewers stay through the race and swipe at 0:17–0:20 once the winner is clear) — a
 # twist inside 0:03–0:05, the next ≈ 4.6 s apart, the decisive late overtake ≈ 1.7 s before the win, the win itself ~1.5 s
 # later than before (18.3 s), then a 0.4 s celebration pose and the 2–3 word stamp + prompt overlay for 0.6 s → ≈ 19.3 s,
