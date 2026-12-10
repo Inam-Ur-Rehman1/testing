@@ -2614,3 +2614,29 @@ console.log(JSON.stringify({{ L, R, off, dmin, sfx, gain: [mixGain(r), mixGain({
 
     def test_voiced_mix_headroom(self):
         self.assertEqual(self.res["gain"], [0.5, 1])
+
+
+class DisciplineCloseUpFaceTests(unittest.TestCase):
+    """Codex QA FAIL of PR #58 at ffaff61 (from the exported ba6ef4c MP4, f1233 = 20.55 s): DOUBT's forearm crossed DISCIPLINE's
+    face (~20.30–22.35 s) and the DISCIPLINE pill covered DOUBT's left eye (~20.08–22.65 s). Checked on every 60 fps frame of the
+    whole close-up window 19.75–22.7 s, approach to release."""
+
+    def test_no_arm_across_his_face_and_pill_clear_of_eyes(self):
+        res = run_bundled(f"""
+import {{ _stairsTest as T }} from "{(ROOT / RACE_DIR / 'Stairs.tsx').as_posix()}";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig.tsx').as_posix()}";
+const segd = (p: number[], a: number[], b: number[]) => {{ const dx = b[0]-a[0], dy = b[1]-a[1], u = Math.max(0, Math.min(1, ((p[0]-a[0])*dx + (p[1]-a[1])*dy)/(dx*dx+dy*dy))); return Math.hypot(p[0]-a[0]-u*dx, p[1]-a[1]-u*dy); }};
+const r: any = {{ racers: [{{ name: "DISCIPLINE", winner: true }}, {{ name: "DISTRACTION" }}] }};
+let arm = 9999, eye = 9999, face = 9999;
+for (let f = Math.round(19.75 * 60); f <= Math.round(22.7 * 60); f++) {{ const s = f / 60, h = joints(T.heroPose(s)), hr = 29 * h.s;
+  for (const k of [0, 1] as const) {{ const a: any = T.shadowArm(s, k); if (a) arm = Math.min(arm, segd(h.head, a.sh, a.el) - hr - 7.5, segd(h.head, a.el, a.h) - hr - 7.5); }}
+  const L = T.pills(r, s), w = T.pillW("DISCIPLINE"), b = [L.hero.x - w / 2, L.hero.y - 40, L.hero.x + w / 2, L.hero.y - 2];
+  const gap = (x: number, y: number) => Math.hypot(Math.max(b[0] - x, 0, x - b[2]), Math.max(b[1] - y, 0, y - b[3]));
+  for (const k of [0, 1] as const) {{ const sd = T.shadowAt(s, k); if (sd.alpha < 0.05 || sd.h < 40) continue; const ww = 110 * sd.h / 300;
+    for (const ex of [sd.x - ww * 0.12, sd.x + ww * 0.12]) eye = Math.min(eye, gap(ex, sd.G - sd.h * 0.74)); }}
+  face = Math.min(face, gap(h.head[0], h.head[1]) - hr); }}
+console.log(JSON.stringify({{ arm, eye, face }}));
+""")
+        self.assertGreater(res["arm"], 8)    # both arms (stroke included) stay clear of his head disc
+        self.assertGreater(res["eye"], 20)   # his pill never reaches FEAR's or DOUBT's eyes
+        self.assertGreater(res["face"], 8)   # nor his own face

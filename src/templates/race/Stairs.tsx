@@ -360,14 +360,19 @@ export const shadowAt = (s: number, k: 0 | 1) => {
 };
 // FEAR / DOUBT arms (Codex QA of PR #58: wisps touched him but nothing gripped): the hand target is ON his body — FEAR on his back
 // between the shoulder blades, DOUBT on top of his front shoulder — reached 20.0 → 20.5, held, released 22.2 → 22.7
+export const DOUBT_ELBOW = [-62, -64] as const; // DOUBT's elbow sits in front of and below his face (scene px from the head centre: −x = toward DOUBT, −y = down)
 export const gripOf = (s: number) => smooth((s - GRIP.on) / GRIP.in) * (1 - smooth((s - GRIP.off) / GRIP.out));
 export const shadowArm = (s: number, k: 0 | 1) => {
   const g = gripOf(s), sd = shadowAt(s, k); if (g <= 0.01 || sd.alpha <= 0.05) return null;
   const j = joints(heroPose(s)), w = 110 * (sd.h / 300);
-  const sh = [sd.x + (k ? -0.32 : 0.32) * w, sd.G - sd.h * 0.66];
-  const tgt = k ? [lerp(j.sh[0], j.aF.e[0], 0.15), lerp(j.sh[1], j.aF.e[1], 0.15) - 4] : [lerp(j.hip[0], j.sh[0], 0.78), lerp(j.hip[1], j.sh[1], 0.78)];
-  const h = [lerp(sh[0], tgt[0], g), lerp(sh[1], tgt[1], g)];
-  const el = [(sh[0] + h[0]) / 2, Math.min(sh[1], h[1]) - 30 - 20 * k];
+  const sh = [sd.x + (k ? -0.36 : 0.32) * w, sd.G - sd.h * (k ? 0.2 : 0.66)]; // DOUBT's arm leaves its body under its DOUBT label
+  const tgt = k ? [lerp(j.sh[0], j.aF.e[0], 0.4), lerp(j.sh[1], j.aF.e[1], 0.4)] : [lerp(j.hip[0], j.sh[0], 0.78), lerp(j.hip[1], j.sh[1], 0.78)];
+  // DOUBT's hand swings in low (a curve through a point under his chin) so it never sweeps across his face on the way in or out
+  const via = [tgt[0] + 48, tgt[1] + 34], qa = [lerp(sh[0], via[0], g), lerp(sh[1], via[1], g)], qb = [lerp(via[0], tgt[0], g), lerp(via[1], tgt[1], g)];
+  const h = k ? [lerp(qa[0], qb[0], g), lerp(qa[1], qb[1], g)] : [lerp(sh[0], tgt[0], g), lerp(sh[1], tgt[1], g)];
+  // DOUBT reaches in at chest height, below his face, and clamps his front upper arm at the shoulder (Codex QA of ffaff61: its
+  // forearm crossed his face at 20.3–22.35 s); FEAR's arm stays low behind his back
+  const ov = smooth(g / 0.35), el = k ? [lerp((sh[0] + h[0]) / 2, j.head[0] - DOUBT_ELBOW[0], ov), lerp(Math.max(sh[1], h[1]) + 20, j.head[1] - DOUBT_ELBOW[1], ov)] : [(sh[0] + h[0]) / 2, Math.min(sh[1], h[1]) - 30];
   return { sh, el, h, tgt, g, alpha: sd.alpha };
 };
 const Shadow: React.FC<{ s: number; k: 0 | 1 }> = ({ s, k }) => {
@@ -396,10 +401,13 @@ const Pill: React.FC<{ text: string; col: string; x: number; y: number; alpha?: 
 export const pillW = (text: string) => 30 + text.length * 16;
 // Codex QA (Dec 10): in the clash DISTRACTION leans into him, so his pill slides left off DISTRACTION's head and neck
 export const CLASH_PILL = 120;
+// through the Fear/Doubt close-up his pill slides left so it never covers DOUBT's eyes (Codex QA of ffaff61)
+export const SQUEEZE_PILL = 80;
+export const squeezePill = (s: number) => smooth((s - 19.45) / 0.3) * (1 - smooth((s - 22.75) / 0.4));
 export const clashPill = (s: number) => smooth((s - (B.clash - 0.6)) / 0.5) * (1 - smooth((s - (B.fall + 0.4)) / 0.6));
 export const pills = (r: RaceSpec, s: number) => {
   const hi = r.racers.findIndex((x) => x.winner), fo = 1 - hi, hero = heroPose(s), foil = foilPose(s), fall = foilFall(s);
-  const h = { x: clamp(hero.x + 20 - CLASH_PILL * clashPill(s), 100 + pillW(r.racers[hi].name) / 2, 880 - pillW(r.racers[hi].name) / 2), y: Math.max(470, headTop(hero) - 10) };
+  const h = { x: clamp(hero.x + 20 - CLASH_PILL * clashPill(s) - SQUEEZE_PILL * squeezePill(s), 100 + pillW(r.racers[hi].name) / 2, 880 - pillW(r.racers[hi].name) / 2), y: Math.max(470, headTop(hero) - 10) };
   const fx = clamp(foil.x + fall.dx, 100 + pillW(r.racers[fo].name) / 2, 880 - pillW(r.racers[fo].name) / 2);
   let fy = Math.max(470, headTop(foil) - 10);
   if (Math.abs(fx - h.x) < (pillW(r.racers[hi].name) + pillW(r.racers[fo].name)) / 2 + 20 && Math.abs(fy - h.y) < 38 + 20) fy = Math.min(fy, h.y - 38 - 20);
