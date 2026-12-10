@@ -325,11 +325,12 @@ STAMPS = {
     HATERS: ["BUILD WITH IT.", "USE THE BRICKS.", "KEEP BUILDING."],
 }
 TITLES = {  # curiosity / bet titles (Title Case names), under 65 characters with " #shorts"
-    "barbell-elimination": ["{A} vs {B} vs {C} vs ???", "Who Holds {TO} KG the Longest?", "{A}, {B} or {C}: Who Drops It First?"],
+    "barbell-elimination": ["{A} vs {B} vs {C}: Who Holds It Longest?", "Who Holds {TO} KG the Longest?", "{A}, {B} or {C}: Who Drops It First?"],
     "pullup-bar-endurance": ["{Q} vs {B} vs {W}: Who Lets Go First?", "{Q} vs {W}: Day 1 to Day 365", "Who Is Still Hanging on Day 365?"],
-    # v3 (user, 2026-12-07): question hooks only — "The Summit Race" is retired; rope / mountain carry the "vs ???" mystery
-    "rope-climb-race": ["{S1} vs {R} vs ???: Who Reaches the Top?", "{S1} vs {B} vs {R} vs ???", "Who Reaches the Top First?"],
-    "mountain-climb-race": ["{F} vs {T} vs ???: Who Reaches the Top?", "{F} vs {S} vs {T} vs ???", "Who Reaches the Summit First?"],
+    # v3 (user, 2026-12-07): question hooks only — "The Summit Race" is retired. Owner via Gemini (Dec 10): no "???"
+    # placeholder in any title — concrete stakes only (the ??? silhouette stays in the video itself)
+    "rope-climb-race": ["{S1} vs {R}: Who Reaches the Top?", "{S1} vs {B} vs {R}: Who Climbs Fastest?", "Who Reaches the Top First?"],
+    "mountain-climb-race": ["{F} vs {T}: Who Reaches the Summit?", "{F} vs {S} vs {T}: Who Summits First?", "Who Reaches the Summit First?"],
     "escape-chase": ["{S} vs {B} vs {W}: Who Escapes?", "{S} vs {W}: Who Makes It Out?", "Who Outruns the {HAZ}?"],
     "smart-vs-hard": ["{H} vs {S}: Who Moves It First?", "{H} vs {S}: Who Moves {LOAD} KG First?", "Work Smart or Work Hard?"],
     MINE: ["{Q} vs {W}: Who Breaks Through?", "{S} vs {Q} vs {W}: Who Breaks Through?", "Who Finds the {ORE} First?"],
