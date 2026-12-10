@@ -2211,16 +2211,26 @@ class SlotHoldTests(unittest.TestCase):
         self.assertEqual(self.gate("20991231-20", True), "go=false")
         self.assertEqual(self.gate("20991231-16", False), "go=true")  # other slots unaffected
 
-    def test_picker_refuses_a_held_slot(self):
-        hist = {"used": []}
-        self.assertEqual(self.agd.cmd_race(hist, "20991231-20", dry=False), 1)
-        self.assertEqual(self.written, [])
-        self.assertEqual(hist["used"], [])
-        self.assertFalse(self.agd.HIST.exists())
+    def test_picker_refuses_a_held_slot_with_or_without_a_layout(self):
+        for layout in (None, "the-mine", "smart-vs-hard"):
+            for dry in (True, False):
+                hist = {"used": []}
+                self.assertEqual(self.agd.cmd_race(hist, "20991231-20", dry=dry, layout=layout), 1, (layout, dry))
+                self.assertEqual(self.written, [])
+                self.assertEqual(hist["used"], [])
+                self.assertFalse(self.agd.HIST.exists())
 
-    def test_the_1am_dec_11_slot_is_held_on_main(self):
-        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
-        self.assertTrue(pins["20261210-20"]["hold"])
+    def test_releasing_the_hold_restores_the_slot(self):
+        pins = self.tmp / "pins.json"
+        pins.write_text(json.dumps({}))  # hold removed → normal gate + picker
+        self.assertEqual(self.gate("20991231-20", False), "go=true")
+        self.assertEqual(self.agd.cmd_race({"used": []}, "20991231-20", dry=True), 0)
+        fx = json.loads((ROOT / "config/fixtures/stone-doer-overthinker.json").read_text())
+        p = self.tmp / "fx.json"; p.write_text(json.dumps(fx))
+        pins.write_text(json.dumps({"20991231-20": {"fixture": str(p)}}))  # hold replaced by a fixture pin
+        self.assertEqual(self.gate("20991231-20", False), "go=true")
+        self.assertEqual(self.agd.cmd_race({"used": []}, "20991231-20", dry=False), 0)
+        self.assertEqual(self.written, [fx["id"]])
 
 
 class ReferenceDurationTests(unittest.TestCase):

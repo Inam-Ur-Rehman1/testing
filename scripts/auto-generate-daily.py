@@ -1005,10 +1005,10 @@ def held(pin):
 
 
 def cmd_race(hist, slot, dry=False, layout=None):
-    pin = None if layout else slot_pin(slot)
-    if held(pin):
-        print(f"✗ HELD: slot {slot} is on owner hold ({pin.get('why', 'no reason given')}) — no video is made for it")
+    if held(slot_pin(slot)):  # checked before any --layout override, so no layout can bypass a hold (Codex QA, PR #60)
+        print(f"✗ HELD: slot {slot} is on owner hold ({slot_pin(slot).get('why', 'no reason given')}) — no video is made for it")
         return 1
+    pin = None if layout else slot_pin(slot)
     if pin and pin.get("fixture"):
         video, res, entry = fixture_video(pin, slot)
         print(f"slot {slot}: owner pin → QA-passed fixture {pin['fixture']}")
