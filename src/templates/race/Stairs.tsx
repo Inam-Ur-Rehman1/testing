@@ -124,6 +124,10 @@ export const orbTuck = (s: number) => smooth((s - (B.clash - 0.75)) / 0.4);
 // the two figures who drag him back (8.0 → 11.5), on the steps below him; at 11.5 they lose their grip and tumble down
 // (Codex QA, Dec 10: every joint and outline stays inside x 100–880, so they stand right behind him, not at the frame edge)
 export const GRAB_MIN_X = 160;
+// a restrained violet rim in DISTRACTION's family (its own is 168, 85, 247 at full glow), one tint per figure so they read apart,
+// and pale lilac forearms / hands on the grips
+export const GRAB_RIM = ["139, 112, 214", "112, 118, 230"] as const;
+export const GRAB_HAND = ["221, 214, 254", "199, 210, 254"] as const;
 export const GRAB_FADE = 0.8; // seconds after B.free until they are gone
 export const grabTargets = (s: number, k: 0 | 1) => {
   const j = joints(heroPose(Math.min(s, B.free)));
@@ -469,7 +473,11 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       {/* the two figures who drag him back */}
       {s >= B.pull && ([0, 1] as const).map((k) => { const g = grabberPose(s, k); return (
         g.alpha > 0.005 && <g key={k} opacity={g.alpha} transform={`translate(0 ${g.dy}) rotate(${g.rot} ${g.pose.x} ${g.pose.y})`}>
-          <Racer pose={g.pose} color="120, 124, 140" glow={0.4} mystery />
+          <g style={{ filter: `drop-shadow(0 0 7px rgba(${GRAB_RIM[k]},0.85))` }}><Racer pose={g.pose} color={GRAB_RIM[k]} glow={0.9} mystery /></g>
+          {/* Inaam via Codex (Dec 10): the pulling figures must read — brighter forearms and hands on the two separate grips */}
+          {(() => { const j = joints(g.pose); return [j.aF, j.aB].map((a, q) => <g key={q}>
+            <line x1={a.e[0]} y1={a.e[1]} x2={a.h[0]} y2={a.h[1]} stroke={`rgb(${GRAB_HAND[k]})`} strokeWidth={6} strokeLinecap="round" />
+            <circle cx={a.h[0]} cy={a.h[1]} r={7.5} fill={`rgb(${GRAB_HAND[k]})`} stroke="#0b0d16" strokeWidth={1.5} /></g>); })()}
         </g>); })}
 
       {/* DISCIPLINE */}
