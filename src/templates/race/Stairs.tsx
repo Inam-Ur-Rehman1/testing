@@ -51,6 +51,7 @@ export const heroFeet = (p: number) => {
   const b = [lerp(b0[0], b1[0], k), lerp(b0[1], b1[1], k) - Math.sin(k * Math.PI) * 22];
   return n % 2 === 0 ? [a, b] : [b, a];
 };
+export const SPOKEN_SFX = 0.3; // non-contact cues under a spoken line
 export const CLASH_REACH = 0.35; // s from B.clash until his palms are on its torso (the hit frame)
 export const GRIP = { on: 20.0, in: 0.5, off: 22.2, out: 0.5 } as const; // FEAR / DOUBT hands on him
 export const squeezeOf = (s: number) => smooth((s - (GRIP.on + 0.3)) / 0.5) * (1 - smooth((s - GRIP.off) / 0.6));
@@ -113,8 +114,12 @@ export const foilFall = (s: number) => {
 export const orbAt = (s: number) => {
   const p = foilPose(s), sh = [p.x - Math.sin(((p.torso ?? 0) * Math.PI) / 180) * 112 * S, p.y - Math.cos(((p.torso ?? 0) * Math.PI) / 180) * 112 * S];
   const reach = Math.max(...CONJURE.map((c) => (s >= c - 0.25 && s < c + 0.9 ? Math.sin(clamp((s - c + 0.25) / 1.15) * Math.PI) : 0)));
-  return [lerp(sh[0] - 30, sh[0] - 88, reach), lerp(sh[1] + 70, sh[1] + 10, reach)];
+  const held = [lerp(sh[0] - 30, sh[0] - 88, reach), lerp(sh[1] + 70, sh[1] + 10, reach)];
+  // Codex QA of PR #58 (8e88520): the orb crossed his face at the clash — it is tucked to DISTRACTION's far hip first
+  const tuck = orbTuck(s), back = [p.x + 34, p.y - 10];
+  return [lerp(held[0], back[0], tuck), lerp(held[1], back[1], tuck)];
 };
+export const orbTuck = (s: number) => smooth((s - (B.clash - 0.75)) / 0.4);
 
 // the two figures who drag him back (8.0 → 11.5), on the steps below him; at 11.5 they lose their grip and tumble down
 // (Codex QA, Dec 10: every joint and outline stays inside x 100–880, so they stand right behind him, not at the frame edge)
@@ -396,9 +401,9 @@ export const pills = (r: RaceSpec, s: number) => {
 };
 const headTop = (p: Pose) => p.y - (112 + 41 + 29) * (p.scale ?? 1) - 6;
 
-// the Fear/Doubt push-in frames him with FEAR and DOUBT; DISTRACTION's pill (top right, outside x 100–880 at that scale) fades
-// out for it and comes back as the shot returns wide
-export const squeezeZoom = (r: RaceSpec, t: number) => { const c = t < 25 ? cameraKeyAt(r, t) : null; return c ? clamp((c.z - 1) / 0.12) : 0; };
+// during the Fear/Doubt push-in DISTRACTION stays in shot inside x 100–880 (Codex QA of 8e88520), but its wide pill would cross
+// x 880 at that scale, so the label fades out for the push-in and comes back as the shot returns wide
+export const squeezeZoom = (r: RaceSpec, t: number) => { const c = t < 25 ? cameraKeyAt(r, t) : null; return c ? clamp((c.z - 1) / 0.08) : 0; };
 const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const f = useTick(), t = f / TICK, s = t * (SRC / r.seconds);
   const hi = r.racers.findIndex((x) => x.winner), fo = 1 - hi;
@@ -510,6 +515,9 @@ export const stairs: LayoutKit = {
   wide: () => ({ x: 540, y: STAGE_MID }), // one fixed wide shot (CAM_STYLE fixed)
   impacts: () => [], // no shake: one calm fixed shot
   sfx: (r) => {
+    // Codex QA of PR #58 (8e88520): the phone conjure pop sat on "take" — any cue inside a spoken line ±0.1 s plays at 30 %,
+    // on its visual frame (the contact cues — clank, TV, grab, break-free, hit, fall — never fall inside a line)
+    const spoken = (at: number) => (r.voiceover ?? []).some((l) => at / TICK >= l.at - 0.1 && at / TICK <= l.at + l.dur + 0.1);
     const k = r.seconds / SRC, at = (src: number) => fr(src * k), out: Sfx[] = [];
     // a footstep every time a foot lands on a new step
     for (let n = 0, prev = Math.floor(heroP(0) * 2); n <= Math.round(SRC * 60); n++) {
@@ -521,7 +529,7 @@ export const stairs: LayoutKit = {
       { name: "thunder", at: at(B.close), volume: 0.35 }, { name: "chime", at: at(B.slot + 1.2), volume: 0.4 }, { name: "clank", at: at(B.bottles + 0.2), volume: 0.3 },
       { name: "tick", at: at(B.bed + 0.4), volume: 0.35 }, { name: "tick", at: at(B.bed + 0.9), volume: 0.35 }, { name: "deep-hit", at: at(B.clash + 0.35), volume: 0.55 },
       { name: "air-whoosh", at: at(B.fall), volume: 0.45 }, { name: "day100-drop", at: at(B.alone), volume: 0.5 });
-    return out.filter((x) => x.at >= 0);
+    return out.filter((x) => x.at >= 0).map((x) => (spoken(x.at) ? { ...x, volume: x.volume * SPOKEN_SFX } : x));
   },
 };
-export const _stairsTest = { grabTargets, shadowArm, gripOf, squeezeOf, foilTorso, CLASH_REACH, GRIP, TV_TOUCH, TV_FALL, tvFall: (s: number) => tvFall(s), clearedAt, BACK, tileAt, TILE_Y, headTop: (p: Pose) => headTop(p), CLASH_PILL, pills, pillW, heroP, heroPose, heroFeet, foilPose, foilFall, grabberPose, shadowAt, stepX, stepTop, surfaceY, ST, LANDING, B, SRC, PROPS, S };
+export const _stairsTest = { orbAt, orbTuck, grabTargets, shadowArm, gripOf, squeezeOf, foilTorso, CLASH_REACH, GRIP, TV_TOUCH, TV_FALL, tvFall: (s: number) => tvFall(s), clearedAt, BACK, tileAt, TILE_Y, headTop: (p: Pose) => headTop(p), CLASH_PILL, pills, pillW, heroP, heroPose, heroFeet, foilPose, foilFall, grabberPose, shadowAt, stepX, stepTop, surfaceY, ST, LANDING, B, SRC, PROPS, S };
