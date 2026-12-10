@@ -2168,7 +2168,7 @@ class ReferenceDurationTests(unittest.TestCase):
 
     def test_music_loop_must_end_before_the_tracks_silence(self):
         """Codex QA on PR #53: a long video may only loop a track at or before its measured usable end."""
-        f = lambda sec, track="race-track-8.mp3", **m: rs.music_loop_failures({"race": {"seconds": sec, "music": {"track": track, **m}}})
+        f = lambda sec, track="race-track-8.mp3", **m: rs.music_loop_failures({"audio": track, "race": {"seconds": sec, "music": {"track": track, **m}}})
         self.assertEqual(f(19.3), [])  # one pass: ordinary videos are unchanged
         self.assertEqual(f(19.3, "race-track-1.mp3"), [])
         self.assertTrue(f(36.9))  # race-track-8 is silent from 28.75 s, so the default 30 s loop would drop out
@@ -2187,11 +2187,16 @@ class ReferenceDurationTests(unittest.TestCase):
         g = lambda audio, track, sec=36.9, **m: rs.music_loop_failures({"audio": audio, "race": {"seconds": sec, "music": {"track": track, **m}}})
         self.assertTrue(g("race-track-8.mp3", "race-track-1.mp3"))  # declares 1, plays 8
         self.assertEqual(g("race-track-1.mp3", "race-track-1.mp3"), [])
-        self.assertTrue(rs.music_loop_failures({"audio": "race-track-8.mp3", "race": {"seconds": 36.9, "music": {}}}))  # audio alone counts
+        # Codex re-QA (12:57 PM) A: a cached track named in only one of the two fields is refused (at any length)
+        for sec in (19.3, 36.9):
+            self.assertTrue(rs.music_loop_failures({"audio": "race-track-8.mp3", "race": {"seconds": sec, "music": {"loop_s": 28.75}}}))
+            self.assertTrue(rs.music_loop_failures({"race": {"seconds": sec, "music": {"track": "race-track-8.mp3", "loop_s": 28.75}}}))
+        self.assertEqual(rs.music_loop_failures({"race": {"seconds": 19.3, "music": {"seed": 7}}}), [])  # procedural, no audio field
         self.assertEqual(rs.music_loop_failures({"audio": "race/x.mp3", "race": {"seconds": 36.9, "music": {"seed": 1}}}), [])
-        for bad in (1.001, 1.0, 0.5, 1.008):
-            self.assertTrue(f(36.9, "race-track-1.mp3", loop_s=bad), bad)  # rounds to a 0-frame step at 60 fps
-        self.assertEqual(f(36.9, "race-track-1.mp3", loop_s=1.017), [])  # 61 − 60 = 1 frame step: valid
+        # B: each step must be at least the 1 s cross-fade (at most two passes overlap): loop_s ≥ 2 s at 60 fps
+        for bad in (1.001, 1.0, 0.5, 1.008, 1.017, 1.99):
+            self.assertTrue(f(36.9, "race-track-1.mp3", loop_s=bad), bad)
+        self.assertEqual(f(36.9, "race-track-1.mp3", loop_s=2.0), [])
         self.assertTrue(f(36.9, "race-track-9.mp3"))  # an unmeasured track can't play a long video
         self.assertEqual(f(19.3, "race-track-9.mp3"), [])  # …but an ordinary one-pass video is as before
         for slot, pin in json.loads((ROOT / "config/slot-pins.json").read_text()).items():
@@ -2240,12 +2245,52 @@ class ReferenceDurationTests(unittest.TestCase):
             if usable < 29.0:
                 self.assertLess(mix_floor(a, rs.TRACK_S), rs.USABLE_DB, track)  # what the fixed 30 s loop did
 
+    def test_music_plan_resolves_one_file(self):
+        """Codex re-QA A (bundled probe of what RaceStudio renders): audio-only, track-only and both name the same cached file
+        and loop it; the procedural synth plays race/<id>.mp3 once; generate-audio-assets.normalize_music fills the missing
+        field so preparation sees the same pair."""
+        base = {"id": "probe", "template": "race"}
+        cases = {
+            "both": {**base, "audio": "race-track-8.mp3", "race": {"seconds": 36.9, "music": {"track": "race-track-8.mp3", "loop_s": 28.75}}},
+            "audio": {**base, "audio": "race-track-8.mp3", "race": {"seconds": 36.9, "music": {"loop_s": 28.75}}},
+            "track": {**base, "race": {"seconds": 36.9, "music": {"track": "race-track-8.mp3", "loop_s": 28.75}}},
+            "synth": {**base, "audio": "race/probe.mp3", "race": {"seconds": 36.9, "music": {"seed": 4}}},
+            "synth0": {**base, "race": {"seconds": 36.9, "music": {"seed": 4}}},
+        }
+        res = run_bundled(f"""
+import {{ musicPlan }} from "{(ROOT / RACE_DIR).as_posix()}/RaceStudio.tsx";
+const cases: any = {json.dumps(cases)}, out: any = {{}};
+for (const k of Object.keys(cases)) {{ const p = musicPlan(cases[k], Math.round(36.9 * 60), 60); out[k] = [p.file, p.segments.length, p.segments[1]?.from ?? null]; }}
+console.log(JSON.stringify(out));
+""")
+        for k in ("both", "audio", "track"):
+            self.assertEqual(res[k], ["race-track-8.mp3", 2, round(28.75 * 60) - 60], k)
+        self.assertEqual(res["synth"], ["race/probe.mp3", 1, None])
+        self.assertEqual(res["synth0"], ["race/probe.mp3", 1, None])
+        spec = importlib.util.spec_from_file_location("gaa", ROOT / "scripts/generate-audio-assets.py")
+        gaa = importlib.util.module_from_spec(spec); spec.loader.exec_module(gaa)
+        for k, v in cases.items():
+            v = json.loads(json.dumps(v)); gaa.normalize_music(v)
+            if k in ("both", "audio", "track"):
+                self.assertEqual((v["audio"], v["race"]["music"]["track"]), ("race-track-8.mp3", "race-track-8.mp3"), k)
+                self.assertEqual(rs.music_loop_failures(v), [], k)
+            else:
+                self.assertNotIn("track", v["race"]["music"], k)  # the procedural path is untouched
+                self.assertEqual(v.get("audio"), cases[k].get("audio"), k)
+
     def test_music_loops_with_a_crossfade(self):
         res = run_bundled(f"""
 import {{ musicSegments, segmentGain }} from "{(ROOT / RACE_DIR).as_posix()}/RaceStudio.tsx";
 const fps = 60, out: any = {{}};
-const guard = [1.0, 1.001, 0.5, NaN].map((l) => musicSegments(Math.round(36.9 * fps), fps, l).length);
+const guard = [1.0, 1.001, 0.5, NaN, 1.017, 1.99].map((l) => musicSegments(Math.round(36.9 * fps), fps, l).length);
 out.guard = guard;
+// never more than two clips overlap, for any loop length (Codex re-QA B)
+let overlap = 0;
+for (const l of [2, 2.5, 5, 10, 28.75, 29.45, 30]) {{
+  const sg = musicSegments(Math.round(62 * fps), fps, l);
+  for (let f = 0; f < Math.round(62 * fps); f++) overlap = Math.max(overlap, sg.filter((s) => f >= s.from && f < s.from + s.dur).length);
+}}
+out.overlap = overlap;
 for (const sec of [19.3, 30, 36.9, 62]) {{
   const total = Math.round(sec * fps), seg = musicSegments(total, fps);
   let gap = 0, power = 0;
@@ -2258,7 +2303,8 @@ for (const sec of [19.3, 30, 36.9, 62]) {{
 }}
 console.log(JSON.stringify(out));
 """)
-        self.assertEqual(res.pop("guard"), [1, 1, 1, 1])  # renderer guard: a loop ≤ the cross-fade never loops (no infinite loop)
+        self.assertEqual(res.pop("guard"), [1] * 6)  # renderer guard: a step shorter than the cross-fade never loops
+        self.assertEqual(res.pop("overlap"), 2)
         self.assertEqual((res["19.3"]["n"], res["30"]["n"]), (1, 1))
         self.assertEqual(res["36.9"]["n"], 2)
         for sec, x in res.items():

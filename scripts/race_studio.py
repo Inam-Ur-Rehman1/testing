@@ -125,6 +125,13 @@ def track_usable_s(track, root=ROOT):
     return _duration(known.get(track, {}).get("usable_s"))
 
 
+CACHED_TRACK = re.compile(r"race-track-\d+\.mp3")  # RaceStudio.tsx CACHED_TRACK: only these loop
+
+
+def is_cached_track(name):
+    return isinstance(name, str) and bool(CACHED_TRACK.fullmatch(name))
+
+
 LOOP_FPS = 60  # the race videos' frame rate: musicSegments steps by round(loop·fps) − round(xfade·fps) frames
 
 
@@ -137,13 +144,16 @@ def music_loop_failures(video, root=ROOT):
     track, audio = music.get("track"), video.get("audio")
     if track and audio and audio != track:
         return [f"audio {audio!r} and race.music.track {track!r} disagree — the renderer plays `audio`"]
-    asset = track or (audio if audio in MUSIC_TRACKS else None)
+    if bool(track) != bool(audio) and is_cached_track(track or audio):
+        return [f"a cached track needs both `audio` and race.music.track set to {track or audio!r} (only one is set)"]
+    asset = track if is_cached_track(track) else None
     sec = _duration(r.get("seconds"))
     if not asset or sec is None:
         return []  # the per-video procedural synth is made exactly as long as the video
     loop = _duration(music.get("loop_s", TRACK_S))
-    if loop is None or round(loop * LOOP_FPS) - round(TRACK_XFADE_S * LOOP_FPS) < 1:
-        return [f"music loop_s {music.get('loop_s')!r} must be a finite number longer than the {TRACK_XFADE_S:g} s cross-fade (≥ 1 frame step)"]
+    x = round(TRACK_XFADE_S * LOOP_FPS)
+    if loop is None or round(loop * LOOP_FPS) - x < x:
+        return [f"music loop_s {music.get('loop_s')!r} must be a finite number ≥ {2 * TRACK_XFADE_S:g} s (each step ≥ the cross-fade, so at most two passes overlap)"]
     usable = track_usable_s(asset, root)
     if usable is None:
         return [] if sec <= SECONDS[1] else [f"{asset} has no measured usable_s in race-tracks.json — refused for a {sec} s video"]
