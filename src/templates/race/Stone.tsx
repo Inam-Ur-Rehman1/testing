@@ -212,10 +212,54 @@ const Block: React.FC<{ cx: number; G: number; round: number; tilt?: number; spi
     <g transform={`translate(0 ${dy}) rotate(${tilt} ${cx + HALF} ${G}) rotate(${spin} ${cx} ${cy})`}>
       <defs>
         <radialGradient id={id} cx="0.38" cy="0.32" r="0.8"><stop offset="0" stopColor="#a3a6b4" /><stop offset="0.7" stopColor="#767987" /><stop offset="1" stopColor="#5c5f6c" /></radialGradient>
+        {/* polish (owner via Gemini, Dec 10 2:44 PM): the lamp overhead lights the top face, the floor side sits in shade */}
+        <linearGradient id={`${id}L`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity={0.18} /><stop offset="0.45" stopColor="#ffffff" stopOpacity={0} /><stop offset="0.8" stopColor="#000000" stopOpacity={0.12} /><stop offset="1" stopColor="#000000" stopOpacity={0.34} /></linearGradient>
       </defs>
       <rect x={cx - HALF} y={cy - HALF} width={HALF * 2} height={HALF * 2} rx={rx} ry={rx} fill={`url(#${id})`} stroke="#c9ccd6" strokeWidth={4} />
+      <rect x={cx - HALF + 2} y={cy - HALF + 2} width={HALF * 2 - 4} height={HALF * 2 - 4} rx={Math.max(0, rx - 2)} ry={Math.max(0, rx - 2)} fill={`url(#${id}L)`} />
+      {/* an inner bevel: a lit top-left edge and a shaded bottom-right edge give the block real volume */}
+      <rect x={cx - HALF + 9} y={cy - HALF + 9} width={HALF * 2 - 18} height={HALF * 2 - 18} rx={Math.max(0, rx - 9)} ry={Math.max(0, rx - 9)} fill="none" stroke="#d7dae3" strokeOpacity={0.22} strokeWidth={3} />
+      {/* hairline cracks and pits in the rock */}
+      <path d={`M ${cx + 46} ${cy - 58} l -10 14 l 6 12 l -9 10 M ${cx - 52} ${cy + 30} l 12 6 l 4 14`} fill="none" stroke="#3f424d" strokeOpacity={0.7} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+      {[[-18, -48, 3.5], [40, 6, 3], [-44, -6, 2.5], [8, 52, 3], [22, -24, 2.5]].map(([x, y, rr], i) => <circle key={i} cx={cx + x} cy={cy + y} r={rr} fill="#4a4d59" fillOpacity={0.75} />)}
       {/* fixed grain marks, so a roll reads as a roll */}
       <path d={`M ${cx - 34} ${cy - 22} l 26 18 M ${cx + 14} ${cy + 26} l 22 -10 M ${cx - 10} ${cy + 40} l -16 8 M ${cx + 30} ${cy - 40} l -8 16`} stroke="#4f525e" strokeWidth={4} strokeLinecap="round" />
+    </g>
+  );
+};
+
+// ---- polish (owner order via Gemini, Dec 10 2:44 PM PKT): depth, light and contact — drawing only, no beat or pose changes
+// a soft contact shadow on the floor (darker and tighter the closer the body is to the floor)
+const Shadow: React.FC<{ x: number; G: number; w: number; k?: number }> = ({ x, G, w, k = 1 }) => (
+  <ellipse cx={x} cy={G + 3} rx={w / 2} ry={7 + w * 0.03} fill="url(#stShadow)" opacity={0.85 * k} />
+);
+const footShadow = (pose: Pose, G: number) => {
+  const j = joints(pose), xs = [j.lF.ft[0], j.lB.ft[0]], lo = Math.min(...xs), hi = Math.max(...xs);
+  const lift = Math.min(...[j.lF.ft[1], j.lB.ft[1]].map((y) => G - y));
+  return { x: (lo + hi) / 2, w: hi - lo + 46, k: clamp(1 - lift / 60) };
+};
+// a hanging work lamp over each lane: the shade, a cone of light and a warm pool on the floor
+const Lamp: React.FC<{ x: number; top: number; G: number }> = ({ x, top, G }) => (
+  <g>
+    <polygon points={`${x - 26},${top + 34} ${x + 26},${top + 34} ${x + 250},${G} ${x - 250},${G}`} fill="url(#stCone)" />
+    <ellipse cx={x} cy={G + 6} rx={260} ry={22} fill="url(#stPool)" />
+    <line x1={x} y1={top} x2={x} y2={top + 16} stroke="#3a4160" strokeWidth={3} />
+    <path d={`M ${x - 28} ${top + 36} L ${x - 14} ${top + 16} L ${x + 14} ${top + 16} L ${x + 28} ${top + 36} Z`} fill="#2a3048" stroke="#4d5677" strokeWidth={2} />
+    <ellipse cx={x} cy={top + 36} rx={20} ry={4} fill="#ffe6b0" opacity={0.9} />
+  </g>
+);
+// the room: back-wall panels above the floor line, a skirting board, and floor boards receding toward a vanishing point
+const Room: React.FC<{ L: { y0: number; y1: number; G: number } }> = ({ L }) => {
+  const vx = 540, vy = L.G - 260;
+  return (
+    <g>
+      {[230, 360, 490, 620, 750].map((x) => <line key={x} x1={x} y1={L.y0 + 8} x2={x} y2={L.G - 14} stroke="#252b44" strokeWidth={3} />)}
+      <rect x={104} y={L.G - 14} width={772} height={11} fill="#1d2238" />
+      <rect x={104} y={L.G + 3} width={772} height={L.y1 - L.G - 6} fill="url(#stFloor)" />
+      {[-560, -340, -150, 30, 210, 400, 620].map((dx) => {
+        const x1 = vx + dx * 1.0, y2 = L.y1 - 4, x2 = vx + dx * ((y2 - vy) / (L.G - vy));
+        return <line key={dx} x1={x1} y1={L.G + 3} x2={clamp(x2, 104, 876)} y2={x2 < 104 || x2 > 876 ? L.G + 3 + ((clamp(x2, 104, 876) - x1) / (x2 - x1)) * (y2 - L.G - 3) : y2} stroke="#262c46" strokeWidth={2} />;
+      })}
     </g>
   );
 };
@@ -238,13 +282,22 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       <defs>
         <linearGradient id="stBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0e1120" /><stop offset="1" stopColor="#1a1830" /></linearGradient>
         <linearGradient id="stLane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#161a2c" /><stop offset="1" stopColor="#20253a" /></linearGradient>
+        <linearGradient id="stFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b1f36" /><stop offset="1" stopColor="#0f1224" /></linearGradient>
+        <linearGradient id="stCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe2a8" stopOpacity={0.16} /><stop offset="1" stopColor="#ffe2a8" stopOpacity={0.03} /></linearGradient>
+        <radialGradient id="stPool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffe2a8" stopOpacity={0.2} /><stop offset="1" stopColor="#ffe2a8" stopOpacity={0} /></radialGradient>
+        <radialGradient id="stShadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#000000" stopOpacity={0.75} /><stop offset="0.6" stopColor="#000000" stopOpacity={0.35} /><stop offset="1" stopColor="#000000" stopOpacity={0} /></radialGradient>
+        <radialGradient id="stVig" cx="0.5" cy="0.5" r="0.62"><stop offset="0.62" stopColor="#000000" stopOpacity={0} /><stop offset="1" stopColor="#000000" stopOpacity={0.45} /></radialGradient>
+        {[T, B].map((L, k) => <clipPath key={k} id={`stClip${k}`}><rect x={102} y={L.y0 + 2} width={776} height={L.y1 - L.y0 - 4} rx={16} /></clipPath>)}
       </defs>
       <rect x={0} y={0} width={1080} height={1920} fill="url(#stBg)" />
       {[T, B].map((L, k) => (
         <g key={k}>
           <rect x={100} y={L.y0} width={780} height={L.y1 - L.y0} rx={18} fill="url(#stLane)" stroke="#2c3350" strokeWidth={3} />
+          <g clipPath={`url(#stClip${k})`}>
+            <Room L={L} />
+            <Lamp x={k ? 470 : 560} top={L.y0 + 2} G={L.G} />
+          </g>
           <line x1={104} y1={L.G} x2={876} y2={L.G} stroke="#5d6585" strokeWidth={5} />
-          <rect x={104} y={L.G + 3} width={772} height={L.y1 - L.G - 6} fill="#12152a" opacity={0.7} />
         </g>
       ))}
       {label(r.racers[doer].name, r.racers[doer].color, 122, T.y0 + 18)}
@@ -256,26 +309,44 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         const a = clamp((t - c.t) / 0.4), x = lerp(c.x, c.to, a), y = lerp(T.G - HALF * 0.5, T.G - c.s * 0.45, a) - Math.sin(a * Math.PI) * 26;
         return <polygon key={i} points={`${x - c.s},${y + c.s * 0.45} ${x},${y - c.s * 0.6} ${x + c.s * 0.8},${y + c.s * 0.45}`} fill="#8b8e9b" stroke="#c9ccd6" strokeWidth={1.5} transform={`rotate(${c.r * (1 - a) * 0.3} ${x} ${y})`} />;
       })}
+      {(() => { const X = stoneXf(t), lift = T.G - Math.max(...stoneOutline(t).map((p) => p[1])); return <Shadow x={X.cx} G={T.G} w={HALF * 2.1} k={clamp(1 - lift / 40)} />; })()}
+      <g clipPath="url(#stClip0)">{(() => { const s0 = footShadow(doerPose(t), T.G); return <Shadow x={s0.x} G={T.G} w={s0.w} k={s0.k} />; })()}</g>
+      {/* weight transfer: every drive kicks a small dust puff off the back foot (pushes only, the square-stone phase); clipped to the lane */}
+      <g clipPath="url(#stClip0)">{(() => { const { n, q, on } = pushOf(t); if (!on || t > 16.2 || q > 0.75) return null;
+        const bx = doerGrips(n * PUSH - PHASE + PUSH * 0.4)[0][0] - 132 - 62 - 6;
+        return [0, 1, 2].map((k) => { const a = clamp(q / 0.75), rr = 6 + a * (10 + k * 4);
+          return <circle key={k} cx={bx - 10 - k * 14 - a * (12 + k * 10)} cy={T.G - 4 - a * (8 + k * 6)} r={rr} fill="#9aa0b8" opacity={0.32 * (1 - a)} />; }); })()}</g>
       {(() => { const X = stoneXf(t); return <Block id="stA" cx={sx} G={T.G} round={roundOf(t)} tilt={X.tilt} spin={X.spin} dy={X.dy} />; })()}
       {/* rolling: two soft motion marks behind the round stone */}
       {rollOf(t) > 0.95 && t > BEATS.d100 && [0, 1].map((k) => <line key={k} x1={sx - HALF - 20 - k * 16} y1={T.G - 46 - k * 30} x2={sx - HALF - 4 - k * 16} y2={T.G - 46 - k * 30} stroke="#9aa0b8" strokeOpacity={0.55} strokeWidth={4} strokeLinecap="round" />)}
       <Racer pose={doerPose(t)} color={r.racers[doer].color} glow={0.9} groundY={T.G} />
 
       {/* bottom lane: the identical block (never moves) and the whiteboard */}
+      <Shadow x={OT_STONE} G={B.G} w={HALF * 2.1} />
       <Block id="stB" cx={OT_STONE} G={B.G} round={0} />
       <g>
         <line x1={BOARD.l + 26} y1={BOARD.b} x2={BOARD.l + 12} y2={B.G} stroke="#8a90a8" strokeWidth={6} />
         <line x1={BOARD.r - 26} y1={BOARD.b} x2={BOARD.r - 12} y2={B.G} stroke="#8a90a8" strokeWidth={6} />
+        <Shadow x={(BOARD.l + BOARD.r) / 2} G={B.G} w={BOARD.r - BOARD.l - 20} k={0.6} />
+        {[BOARD.l + 12, BOARD.r - 12].map((x) => <g key={x}><line x1={x - 22} y1={B.G - 8} x2={x + 22} y2={B.G - 8} stroke="#8a90a8" strokeWidth={5} strokeLinecap="round" />
+          <circle cx={x - 18} cy={B.G - 4} r={4} fill="#2a3048" stroke="#8a90a8" strokeWidth={2} /><circle cx={x + 18} cy={B.G - 4} r={4} fill="#2a3048" stroke="#8a90a8" strokeWidth={2} /></g>)}
+        <rect x={BOARD.l + 8} y={BOARD.t + 10} width={BOARD.r - BOARD.l} height={BOARD.b - BOARD.t} rx={6} fill="#000000" opacity={0.28} />
         <rect x={BOARD.l} y={BOARD.t} width={BOARD.r - BOARD.l} height={BOARD.b - BOARD.t} rx={6} fill="#eceef3" stroke="#8a90a8" strokeWidth={5} />
+        <rect x={BOARD.l + 4} y={BOARD.t + 4} width={BOARD.r - BOARD.l - 8} height={26} fill="#ffffff" opacity={0.35} />
+        <rect x={BOARD.l + 20} y={BOARD.b + 2} width={BOARD.r - BOARD.l - 40} height={9} rx={3} fill="#6f7690" />
+        <rect x={BOARD.r - 98} y={BOARD.b - 12} width={40} height={14} rx={3} fill="#3a3f55" /><rect x={BOARD.r - 98} y={BOARD.b - 4} width={40} height={6} rx={2} fill="#c9b48a" />
+        <rect x={BOARD.r - 150} y={BOARD.b - 5} width={30} height={7} rx={3} fill="#d9433f" />
         {STROKES.map((s, i) => {
           if (t < s.t0) return null;
           const u = clamp((t - s.t0) / (s.t1 - s.t0)), len = plen(s.pts);
           return <polyline key={i} points={s.pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={s.red ? "#d9433f" : "#23408e"} strokeWidth={s.w ?? 4} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${len} ${len}`} strokeDashoffset={len * (1 - u)} />;
         })}
       </g>
+      {(() => { const s0 = footShadow(otPose(t), B.G); return <Shadow x={s0.x} G={B.G} w={s0.w} k={s0.k} />; })()}
       <Racer pose={otPose(t)} color={r.racers[ot].color} glow={0.9} groundY={B.G} strain={otStrain(t)} />
       {/* the same marker stays in his front hand the whole video (on the stroke tip while he draws, then carried) */}
       {(() => { const m = markerHand(t); return <rect x={m[0] - 4} y={m[1] - 2} width={8} height={24} rx={3} fill="#23408e" stroke="#0b0d16" strokeWidth={1.5} transform={`rotate(28 ${m[0]} ${m[1]})`} />; })()}
+      <rect x={0} y={0} width={1080} height={1920} fill="url(#stVig)" pointerEvents="none" />
     </svg>
   );
 };
