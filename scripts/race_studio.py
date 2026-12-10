@@ -109,6 +109,41 @@ def cached_tracks(root=ROOT):
     return [t for t in MUSIC_TRACKS if (root / "public" / "audio" / t).exists() and str(known.get(t, {}).get("licence", "")).startswith("commercial:")]
 
 
+# Usable length of each cached track (Codex QA on PR #53, Dec 10): "usable_s" in the manifest = the end of the last 50 ms
+# window of the decoded mono audio whose RMS is above USABLE_DB (e.g. race-track-8 decodes to 29.05 s and is silent from
+# 28.75 s; ReferenceDurationTests re-measures every track with ffmpeg). A video longer than one pass loops the track at race.music.loop_s (default TRACK_S): the
+# outgoing pass fades out over the TRACK_XFADE_S before loop_s, so loop_s must not pass the track's usable end.
+TRACK_S, TRACK_XFADE_S, USABLE_DB = 30.0, 1.0, -50
+
+
+def track_usable_s(track, root=ROOT):
+    """The measured usable end of a cached track (seconds), or None when the manifest has no measurement."""
+    try:
+        known = {x["file"]: x for x in json.loads((root / "public" / "audio" / "race-tracks.json").read_text(encoding="utf-8")).get("tracks", [])}
+    except (OSError, ValueError):
+        return None
+    return _duration(known.get(track, {}).get("usable_s"))
+
+
+def music_loop_failures(video, root=ROOT):
+    """A video longer than one pass of its cached track must loop it before the track's usable end (no dropout at the seam)."""
+    r = video.get("race") or video
+    track, sec = (r.get("music") or {}).get("track"), _duration(r.get("seconds"))
+    loop = _duration((r.get("music") or {}).get("loop_s", TRACK_S))
+    if not track or sec is None:
+        return []
+    if loop is None or loop <= TRACK_XFADE_S:
+        return [f"music loop_s {(r.get('music') or {}).get('loop_s')!r} is not a usable loop length"]
+    if sec <= loop:
+        return []  # one pass, cut at the video's end (unchanged for ordinary 18–22 s videos)
+    usable = track_usable_s(track, root)
+    if usable is None:
+        return [f"{track} has no measured usable_s in race-tracks.json — it can't loop under a {sec} s video"]
+    if loop > usable + 1e-9:
+        return [f"{track} goes silent at {usable} s but would loop at {loop} s — set race.music.loop_s ≤ {usable}"]
+    return []
+
+
 def track_styles(root=ROOT):
     """{file: style} from the manifest (only tracks that declare one, e.g. "slowed-phonk")."""
     try:

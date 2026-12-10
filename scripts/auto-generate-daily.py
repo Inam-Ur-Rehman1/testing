@@ -984,7 +984,7 @@ def fixture_video(pin, slot):
     res = {k: [] for k in RACE_RULES}
     res["advertiser_friendly"] = safety_failures(text)
     res["honest_metadata"] = upload_meta.validate_race(video["upload_meta"])
-    res["structure"] = race_studio.runtime_failures(video)
+    res["structure"] = race_studio.runtime_failures(video) + race_studio.music_loop_failures(video)
     racers = video["race"]["racers"]
     entry = {"key": f"{video['race']['layout']}:{'|'.join(r['name'] for r in racers)}", "format": "race", "layout": video["race"]["layout"],
              "racers": [r["name"] for r in racers], "winner": next(r["name"] for r in racers if r.get("winner")),
@@ -1001,12 +1001,19 @@ def cmd_race(hist, slot, dry=False, layout=None):
         print("note: a pinned fixture is re-checked here for safety wording + metadata only; structure, originality and safe-zone fit are covered by manual QA and TimingGatesGeometryTests")
         rep = race_report(video, res, entry)
         print_race(video, rep, entry)
-        if dry:
-            return 0 if rep["status"] == "passed" else 1
-        write_race(video, rep)
-        hist["used"].append(entry)
-        HIST.write_text(json.dumps(hist, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        return 0
+        if rep["status"] == "passed":
+            if dry:
+                return 0
+            write_race(video, rep)
+            hist["used"].append(entry)
+            HIST.write_text(json.dumps(hist, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            return 0
+        # BLOCKED (CLAUDE.md "Reference adaptation" fallback): a pin that fails its checks is never written, rendered or
+        # recorded; the slot keeps its normal auto-rotation video. A dry run still exits 1 so the broken pin is visible.
+        print(f"✗ BLOCKED: pinned fixture {pin['fixture']} fails its checks — slot {slot} falls back to normal auto-rotation")
+        blocked, pin = True, None
+    else:
+        blocked = False
     got = race_video(hist["used"], pin["slot"] if pin else slot, [layout] if layout else None)
     if not got:
         print(f"✗ no race video passes every rule for slot {slot}")
@@ -1022,7 +1029,7 @@ def cmd_race(hist, slot, dry=False, layout=None):
     rep = race_report(video, res, entry)
     print_race(video, rep, entry)
     if dry:
-        return 0
+        return 1 if blocked else 0
     write_race(video, rep)
     hist["used"].append(entry)
     HIST.parent.mkdir(parents=True, exist_ok=True)
