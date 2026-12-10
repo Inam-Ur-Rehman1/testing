@@ -2370,7 +2370,7 @@ const bad: any[] = [], noFoot: any[] = [], back: any[] = [], pill: any[] = [];
 const pts = (p: any) => {{ const j = joints(p), s = j.s; return [j.hip, j.sh, [j.head[0], j.head[1] - 24 * s], j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft]; }};
 let prev = -1;
 for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{
-  const t = n / 60, s = t * T.SRC / r.seconds;
+  const t = n / 60, s = T.sceneTime(r, t);
   const who: any[] = [["DISCIPLINE", T.heroPose(s)]]; if (s < T.B.fall) who.push(["DISTRACTION", T.foilPose(s)]);
   for (const [w, p] of who) for (const q of pts(p)) if (q[0] < 100 || q[0] > 880 || q[1] < 430) {{ bad.push([t.toFixed(3), w, q.map(Math.round)]); break; }}
   if (s >= T.B.fall) {{ const F = T.foilFall(s), P = T.foilPose(s), a = F.rot * Math.PI / 180, c = [P.x, P.y + 60];
@@ -2380,10 +2380,10 @@ for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{
   const L = T.pills(r, s), names = r.racers.map((x: any) => x.name), hi = r.racers.findIndex((x: any) => x.winner);
   if (s < T.B.fall && Math.abs(L.hero.x - L.foil.x) < (T.pillW(names[hi]) + T.pillW(names[1 - hi])) / 2 + 20 && Math.abs(L.hero.y - L.foil.y) < 58) pill.push(t.toFixed(3));
 }}
-const at = (b: number) => b * r.seconds / T.SRC;
+const at = (b: number) => T.videoTime(r, b);
 const ahead = (["tv", "phone", "food", "slot", "bottles", "bed"] as const).map((k) => {{ const b = (T.B as any)[k]; return [k, Math.floor(T.heroP(b)) + 2, (T.PROPS as any)[k]]; }});
 console.log(JSON.stringify({{ bad: bad.slice(0, 6), n: bad.length, noFoot: noFoot.slice(0, 5), back: back.slice(0, 5), pill: pill.slice(0, 5), ahead,
-  order: Object.values(T.B), move0: Math.max(...[0, 1].map((i) => {{ const a = T.heroFeet(T.heroP(0))[i], b = T.heroFeet(T.heroP(0.1 * T.SRC / r.seconds))[i]; return Math.hypot(a[0] - b[0], a[1] - b[1]); }})), landing: T.heroFeet(T.heroP(T.B.alone + 0.2)).map((q: any) => q[1]), L: T.LANDING }}));
+  order: Object.values(T.B), move0: Math.max(...[0, 1].map((i) => {{ const a = T.heroFeet(T.heroP(0))[i], b = T.heroFeet(T.heroP(T.sceneTime(r, 0.1)))[i]; return Math.hypot(a[0] - b[0], a[1] - b[1]); }})), landing: T.heroFeet(T.heroP(T.B.alone + 0.2)).map((q: any) => q[1]), L: T.LANDING }}));
 """)
 
     def test_bodies_in_column_and_below_hud(self):
@@ -2421,14 +2421,14 @@ const hj = J(T.heroPose(T.B.tvHit)).j;
 out.touch = Math.min(...[hj.aF.h, hj.aB.h].map((h: any) => Math.hypot(h[0] - T.TV_TOUCH[0], h[1] - T.TV_TOUCH[1])));
 out.tvBefore = [T.tvFall(T.B.tvHit - 0.01).rot, T.tvFall(T.B.tvHit + 0.2).rot];
 out.crash = stairs.sfx(r).filter((x: any) => x.name === "crash").map((x: any) => x.at);
-out.land = Math.round((T.B.tvHit + T.TV_FALL) * 30 * r.seconds / T.SRC);
+out.land = Math.round(T.videoTime(r, T.B.tvHit + T.TV_FALL) * 30);
 out.cleared = (["phone", "food", "slot", "bottles", "bed"] as const).map((k) => {{ const i = (T.PROPS as any)[k]; let s = 0; while (T.heroP(s) < i - 1) s += 1 / 120; return [k, +T.clearedAt(k, s).toFixed(3)]; }});
 out.doorBeforeTv = T.clearedAt("door", T.B.tv);
 const rect = (cx: number, cy: number, w: number) => [cx - w / 2, cy - 40, cx + w / 2, cy - 2];
 const gap = (R: number[], x: number, y: number) => Math.hypot(Math.max(R[0] - x, 0, x - R[2]), Math.max(R[1] - y, 0, y - R[3]));
 const hi = r.racers.findIndex((x: any) => x.winner), wH = T.pillW(r.racers[hi].name);
 for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{
-  const t = n / 60, s = t * T.SRC / r.seconds, L = T.pills(r, s), R = rect(L.hero.x, L.hero.y, wH);
+  const t = n / 60, s = T.sceneTime(r, t), L = T.pills(r, s), R = rect(L.hero.x, L.hero.y, wH);
   if (s >= T.B.pull) for (const k of [0, 1] as const) {{ const g = T.grabberPose(s, k); if (g.alpha <= 0.02) continue;
     const a = g.rot * Math.PI / 180, c = [g.pose.x, g.pose.y];
     for (const q of J(g.pose).pts) {{ const x = c[0] + (q[0] - c[0]) * Math.cos(a) - (q[1] - c[1]) * Math.sin(a); if (x < 100 + 4 || x > 880 - 4) {{ out.grab.push([t.toFixed(3), k, Math.round(x)]); break; }} }} }}
@@ -2459,7 +2459,7 @@ console.log(JSON.stringify(out));
         r = self.fx["race"]
         self.assertEqual([x["name"] for x in r["racers"]], ["DISCIPLINE", "DISTRACTION"])
         self.assertEqual([x["name"] for x in r["racers"] if x.get("winner")], ["DISCIPLINE"])
-        self.assertEqual((r["layout"], r["seconds"], r["end_prompt"]), ("stair-climb", 36.9, "KEEP CLIMBING?"))
+        self.assertEqual((r["layout"], r["seconds"], r["end_prompt"]), ("stair-climb", 36.2, "KEEP CLIMBING?"))  # owner pacing note: 0.7 s trimmed
         self.assertLessEqual(r["seconds"] - r["prompt_at"], 1.0)
         self.assertEqual(self.fx["reference"], {"id": "i5G0qYx9_kY", "seconds": 36.9})
         # race-track-6 goes silent at 29.0 s: the second pass cross-fades in before that (28.0 → 29.0 s), never in its tail
@@ -2467,7 +2467,7 @@ console.log(JSON.stringify(out));
         self.assertEqual(rs.music_loop_failures(self.fx), [])
         plan = run_bundled(f"""
 import {{ musicPlan }} from "{(ROOT / RACE_DIR).as_posix()}/RaceStudio.tsx";
-const p = musicPlan({json.dumps(self.fx)}, Math.round(36.9 * 60), 60);
+const p = musicPlan({json.dumps(self.fx)}, Math.round(36.2 * 60), 60);
 console.log(JSON.stringify([p.file, p.segments.map((s) => s.from)]));
 """)
         self.assertEqual(plan, ["race-track-6.mp3", [0, round(29.0 * 60) - 60]])  # loops at loop_s 29.0, before its 29.45 s usable end
@@ -2497,7 +2497,7 @@ class VoiceoverMixTests(unittest.TestCase):
     def test_protected_beats_clear(self):
         for l in self.vo:
             a, b = l["at"], l["at"] + l["dur"]
-            for lo, hi in ((20.0, 22.0), (33.0, 35.6), (35.95, 36.9)):
+            for lo, hi in ((19.3, 21.3), (32.3, 34.9), (35.25, 36.2)):  # squeeze, clash → finish, end prompt (video s, after the 0.7 s trim)
                 self.assertTrue(b + 0.4 <= lo or a >= hi, (l["text"], lo, hi))
             self.assertTrue(b <= 3.0 or a >= 3.0)  # the door-shut clank at 3.0 s is not covered
 
@@ -2542,7 +2542,7 @@ for (let f = Math.round(20.5 * 60); f <= Math.round(22.2 * 60); f++) {{ const s 
   for (const k of [0, 1] as const) {{ const a: any = T.shadowArm(s, k); sq.push(a ? Math.min(segd(a.h, h.hip, h.sh), segd(a.h, h.sh, h.aF.e)) : 999); }} }}
 for (let f = 2001; f < Math.round(34.5 * 60); f++) {{ const s = f / 60, h = joints(T.heroPose(s)), o = joints(T.foilPose(s));
   clash.push(segd(h.aF.h, o.hip, o.sh), segd(h.aB.h, o.hip, o.sh)); }}
-for (let f = 0; f <= Math.round(36.9 * 60); f++) {{ const c = cameraKeyAt(fx, f / 60); z.push(c ? c.z : 1); }}
+for (let f = 0; f <= Math.round(36.2 * 60); f++) {{ const c = cameraKeyAt(fx, f / 60); z.push(c ? c.z : 1); }}
 const tor = [20.0, 21.0, 22.9].map((s) => T.heroPose(s).torso);
 console.log(JSON.stringify({{ grab: Math.max(...grab), sq: Math.max(...sq), clash: Math.max(...clash), z, tor }}));
 """)
@@ -2561,8 +2561,8 @@ console.log(JSON.stringify({{ grab: Math.max(...grab), sq: Math.max(...sq), clas
     def test_source_matched_push_ins(self):
         z = self.res["z"]
         at = lambda s: z[round(s * 60)]
-        self.assertEqual(at(19.7), 1); self.assertAlmostEqual(at(20.5), 1.85); self.assertEqual(at(21.85), 1)
-        self.assertEqual(at(32.6), 1); self.assertAlmostEqual(at(33.35), 1.5); self.assertAlmostEqual(at(33.875), 1.6, places=3); self.assertEqual(at(34.6), 1)
+        self.assertEqual(at(19.0), 1); self.assertAlmostEqual(at(19.8), 1.85); self.assertEqual(at(21.15), 1)
+        self.assertEqual(at(31.9), 1); self.assertAlmostEqual(at(32.65), 1.5); self.assertAlmostEqual(at(33.175), 1.6, places=3); self.assertEqual(at(33.9), 1)
         self.assertLessEqual(max(abs(a - b) for a, b in zip(z, z[1:])), 0.055)  # eased, no jumps
         fx = json.loads((ROOT / "config/fixtures/stairs-discipline-distraction.json").read_text())
         self.assertEqual(rs.camera_key_failures(fx), [])
@@ -2583,7 +2583,7 @@ import {{ cameraKeyAt }} from "{(ROOT / RACE_DIR / 'spec.ts').as_posix()}";
 import {{ mixGain }} from "{(ROOT / RACE_DIR / 'RaceStudio.tsx').as_posix()}";
 const r: any = {json.dumps(json.loads((ROOT / "config/fixtures/stairs-discipline-distraction.json").read_text())["race"])};
 let L = 9999, R = -9999, dmin = 9999, off = 9999;
-for (let f = Math.round(19.75 * 60); f <= Math.round(21.8 * 60); f++) {{ const s = f / 60, c = cameraKeyAt(r, s) ?? {{ x: 540, y: 850, z: 1 }};
+for (let f = Math.round(19.75 * 60); f <= Math.round(21.8 * 60); f++) {{ const s = f / 60, c = cameraKeyAt(r, T.videoTime(r, s)) ?? {{ x: 540, y: 850, z: 1 }};
   const X = (x: number) => 540 + (x - c.x) * c.z, j = joints(T.foilPose(s)), h = joints(T.heroPose(s));
   if (s >= 20.2 && s <= 21.0) for (const p of [j.head, j.sh, j.hip, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft, T.orbAt(s)]) off = Math.min(off, X(p[0] - 32));
   for (const p of [h.head, h.sh, h.hip, h.aF.h, h.aB.h, h.lF.ft, h.lB.ft]) {{ L = Math.min(L, X(p[0] - 12)); R = Math.max(R, X(p[0] + 12)); }}
@@ -2606,7 +2606,7 @@ console.log(JSON.stringify({{ L, R, off, dmin, sfx, gain: [mixGain(r), mixGain({
     def test_cues_under_speech_softened_contact_cues_kept(self):
         vo = json.loads((ROOT / "config/fixtures/stairs-discipline-distraction.json").read_text())["race"]["voiceover"]
         inside = lambda t: any(l["at"] - 0.1 <= t <= l["at"] + l["dur"] + 0.1 for l in vo)
-        pop = [x for x in self.res["sfx"] if x[0] == "soft-pop" and abs(x[1] - 13.0) < 0.05][0]
+        pop = [x for x in self.res["sfx"] if x[0] == "soft-pop" and abs(x[1] - 12.3) < 0.05][0]  # the 13.0 s scene pop plays at 12.3 s after the trim
         self.assertAlmostEqual(pop[2], 0.4 * 0.3)
         for name, t, v in self.res["sfx"]:
             if name in ("clank", "crash", "deep-hit", "air-whoosh", "whoosh") and not inside(t):
@@ -2640,3 +2640,44 @@ console.log(JSON.stringify({{ arm, eye, face }}));
         self.assertGreater(res["arm"], 8)    # both arms (stroke included) stay clear of his head disc
         self.assertGreater(res["eye"], 20)   # his pill never reaches FEAR's or DOUBT's eyes
         self.assertGreater(res["face"], 8)   # nor his own face
+
+
+class DisciplineTrimAndFoilFadeTests(unittest.TestCase):
+    """Owner pacing note (Dec 10): ~0.5–1.0 s faster, only the quiet climb after the TV lands; Codex QA FAIL of 7159132: the
+    offstage orb flashed clipped at the right edge on the Fear/Doubt push-in's entry (f1201–1207) and return (f1269–1280)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fx = json.loads((ROOT / "config/fixtures/stairs-discipline-distraction.json").read_text())
+        cls.res = run_bundled(f"""
+import {{ _stairsTest as T, foilVis }} from "{(ROOT / RACE_DIR / 'Stairs.tsx').as_posix()}";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig.tsx').as_posix()}";
+import {{ cameraKeyAt }} from "{(ROOT / RACE_DIR / 'spec.ts').as_posix()}";
+const r: any = {json.dumps(json.loads((ROOT / "config/fixtures/stairs-discipline-distraction.json").read_text())["race"])};
+let clipped = 0, worst = 0, speed = 0, back = 0;
+for (let f = 0; f <= Math.round(r.seconds * 60); f++) {{ const t = f / 60, s = T.sceneTime(r, t);
+  if (f > 0) speed = Math.max(speed, (s - T.sceneTime(r, (f - 1) / 60)) * 60);
+  back = Math.max(back, Math.abs(T.videoTime(r, s) - t));
+  const c = t < 25 ? cameraKeyAt(r, t) : null; if (!c) continue;
+  const v = foilVis(r, t, s), j = joints(T.foilPose(s)), o = T.orbAt(s);
+  const right = 540 + (Math.max(j.head[0] + 29, j.sh[0], j.hip[0], j.aF.h[0], j.aB.h[0], o[0] + 15) + 18 - c.x) * c.z;
+  if (v > 0.01) worst = Math.max(worst, right);
+  if (v > 0.01 && right > 1040) clipped++; }}
+console.log(JSON.stringify({{ clipped, worst, speed, back, s0: T.sceneTime(r, 5.8), s1: T.sceneTime(r, 7.2), land: T.videoTime(r, T.B.tvHit + T.TV_FALL), grab: T.videoTime(r, T.B.pull), hit: T.videoTime(r, T.B.clash + 0.35) }}));
+""")
+
+    def test_foil_never_shows_clipped(self):
+        self.assertEqual(self.res["clipped"], 0)
+        self.assertLessEqual(self.res["worst"], 935)  # any visible part of the fading foil stays ≥ 145 px inside the frame
+
+    def test_trim_is_local_and_eased(self):
+        r = self.fx["race"]
+        self.assertEqual(r["trim"], [5.8, 7.9, 0.7])
+        self.assertAlmostEqual(r["seconds"], 36.2)
+        self.assertTrue(abs(r["seconds"] - self.fx["reference"]["seconds"]) <= rs.REF_TOL)
+        self.assertAlmostEqual(self.res["s0"], 5.8); self.assertAlmostEqual(self.res["s1"], 7.9)
+        self.assertLess(self.res["speed"], 1.8)       # the quiet climb runs at most ~1.75× at its middle, 1× at both ends
+        self.assertLess(self.res["back"], 1e-6)        # video ↔ scene time round-trips exactly
+        self.assertAlmostEqual(self.res["land"], 5.7)  # opening, door and TV untouched
+        self.assertAlmostEqual(self.res["grab"], 7.3)  # the first grab and everything after play 0.7 s earlier
+        self.assertAlmostEqual(self.res["hit"], 32.65)

@@ -16,6 +16,26 @@ import type { LayoutKit, Sfx } from "./kit";
 // Every beat is authored in SOURCE seconds (SRC = the reference's 36.9 s) and played on src = t · SRC / race.seconds, so the
 // same order and spacing hold at any runtime. Everything conjured stays where it ends up (the trail of what he passed).
 export const SRC = 36.9;
+// Owner pacing note (Dec 10, 9 PM Discipline): race.trim = [from, to, cut] tightens one quiet stretch of the climb — scene seconds
+// from → to play in (to − from − cut) video seconds with an eased speed-up (1× at both ends, so no visible jump), and every later
+// beat plays `cut` s earlier. Without a trim the old uniform map (src = t · SRC / race.seconds) is used.
+export const sceneTime = (r: { seconds: number; trim?: [number, number, number] }, t: number) => {
+  if (!r.trim) return t * (SRC / r.seconds);
+  const [a, b, cut] = r.trim, D = b - cut - a;
+  if (t <= a) return t;
+  if (t >= a + D) return t + cut;
+  const u = (t - a) / D;
+  return a + D * u + cut * u * u * (3 - 2 * u);
+};
+export const videoTime = (r: { seconds: number; trim?: [number, number, number] }, src: number) => {
+  if (!r.trim) return src * (r.seconds / SRC);
+  const [a, b, cut] = r.trim;
+  if (src <= a) return src;
+  if (src >= b) return src - cut;
+  let lo = a, hi = b - cut;
+  for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (sceneTime(r, m) < src) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+};
 export const B = {
   door: 0.5, doorShut: 3.0, tv: 4.0, tvHit: 5.0, pull: 8.0, free: 11.5, phone: 13.0, food: 15.0, fear: 18.0, close: 20.0,
   slot: 23.5, bottles: 27.0, bed: 29.5, clash: 33.0, fall: 34.5, alone: 36.0,
@@ -418,8 +438,17 @@ const headTop = (p: Pose) => p.y - (112 + 41 + 29) * (p.scale ?? 1) - 6;
 // during the Fear/Doubt push-in DISTRACTION stays in shot inside x 100–880 (Codex QA of 8e88520), but its wide pill would cross
 // x 880 at that scale, so the label fades out for the push-in and comes back as the shot returns wide
 export const squeezeZoom = (r: RaceSpec, t: number) => { const c = t < 25 ? cameraKeyAt(r, t) : null; return c ? clamp((c.z - 1) / 0.08) : 0; };
+// Codex QA of 7159132: during the Fear/Doubt push-in DISTRACTION + its orb must never show clipped at the right edge — the
+// whole figure (body, orb, glow) fades as ONE unit while its on-screen right edge moves from x 880 to 930, i.e. fully gone
+// while still ≥ 150 px inside the frame, and returns the same way on the pull-back. Only the squeeze push-in (t < 25 s)
+export const foilVis = (r: RaceSpec, t: number, s: number) => {
+  const c = t < 25 ? cameraKeyAt(r, t) : null; if (!c) return 1;
+  const j = joints(foilPose(s)), o = orbAt(s);
+  const right = Math.max(j.head[0] + 29, j.sh[0], j.hip[0], j.aF.h[0], j.aB.h[0], j.aF.e[0], j.aB.e[0], j.lF.ft[0], j.lB.ft[0], o[0] + 15) + 18; // + glow
+  return 1 - clamp((540 + (right - c.x) * c.z - 880) / 50);
+};
 const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
-  const f = useTick(), t = f / TICK, s = t * (SRC / r.seconds);
+  const f = useTick(), t = f / TICK, s = sceneTime(r, t);
   const hi = r.racers.findIndex((x) => x.winner), fo = 1 - hi;
   const hero = heroPose(s), foil = foilPose(s), fall = foilFall(s), orb = orbAt(s);
   const light = 0.55 + 0.45 * smooth((s - B.fall) / 1.4); // the landing light grows once he is alone
@@ -477,7 +506,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       {/* contact shadows: every body on the step under it */}
       {s >= B.pull && ([0, 1] as const).map((k) => { const g = grabberPose(s, k); return g.alpha > 0.05 && g.dy < 4 ? bodyShadow(g.pose, `gs${k}`, g.alpha) : null; })}
       {bodyShadow(hero, "hs")}
-      {fall.fade > 0.99 && fall.dy <= 0 && bodyShadow(foil, "fs")}
+      {fall.fade > 0.99 && fall.dy <= 0 && bodyShadow(foil, "fs", foilVis(r, t, s))}
       {/* the two figures who drag him back */}
       {s >= B.pull && ([0, 1] as const).map((k) => { const g = grabberPose(s, k); return (
         g.alpha > 0.005 && <g key={k} opacity={g.alpha} transform={`translate(0 ${g.dy}) rotate(${g.rot} ${g.pose.x} ${g.pose.y})`}>
@@ -513,7 +542,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       {s > B.fall && s < B.fall + 0.8 && [0, 1, 2].map((k) => { const u = (s - B.fall) / 0.8; return <circle key={`fd${k}`} cx={LANDING.x0 + 30 + k * 22 + u * 20} cy={LANDING.y - 6 - u * (14 + k * 6)} r={6 + u * 14} fill="#c4b5fd" opacity={0.4 * (1 - u)} />; })}
       {/* DISTRACTION + the orb (falls off the staircase into the dark at 34.5) */}
       {fall.fade > 0.01 && (
-        <g clipPath="url(#scAbove)"><g opacity={fall.fade} transform={`translate(${fall.dx} ${fall.dy}) rotate(${fall.rot} ${foil.x} ${foil.y + 60})`}>
+        <g clipPath="url(#scAbove)"><g opacity={fall.fade * foilVis(r, t, s)} transform={`translate(${fall.dx} ${fall.dy}) rotate(${fall.rot} ${foil.x} ${foil.y + 60})`}>
           <Racer pose={foil} color={PURPLE} glow={1.1} mystery />
           <circle cx={orb[0]} cy={orb[1]} r={15} fill={`rgb(${PURPLE})`} style={{ filter: `drop-shadow(0 0 16px rgba(${PURPLE},0.95))` }} />
         </g></g>
@@ -521,7 +550,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       <rect x={0} y={0} width={1080} height={1920} fill="url(#scVig)" pointerEvents="none" />
       {(() => { const L = pills(r, s); return (<>
         <Pill text={r.racers[hi].name} col={r.racers[hi].color} x={L.hero.x} y={L.hero.y} />
-        <Pill text={r.racers[fo].name} col={PURPLE} x={L.foil.x} y={L.foil.y} alpha={(s < B.fall ? 1 : 1 - clamp((s - B.fall) / 0.4)) * (1 - squeezeZoom(r, t))} />
+        <Pill text={r.racers[fo].name} col={PURPLE} x={L.foil.x} y={L.foil.y} alpha={(s < B.fall ? 1 : 1 - clamp((s - B.fall) / 0.4)) * (1 - squeezeZoom(r, t)) * foilVis(r, t, s)} />
       </>); })()}
     </svg>
   );
@@ -536,7 +565,7 @@ export const stairs: LayoutKit = {
     // Codex QA of PR #58 (8e88520): the phone conjure pop sat on "take" — any cue inside a spoken line ±0.1 s plays at 30 %,
     // on its visual frame (the contact cues — clank, TV, grab, break-free, hit, fall — never fall inside a line)
     const spoken = (at: number) => (r.voiceover ?? []).some((l) => at / TICK >= l.at - 0.1 && at / TICK <= l.at + l.dur + 0.1);
-    const k = r.seconds / SRC, at = (src: number) => fr(src * k), out: Sfx[] = [];
+    const at = (src: number) => fr(videoTime(r, src)), out: Sfx[] = [];
     // a footstep every time a foot lands on a new step
     for (let n = 0, prev = Math.floor(heroP(0) * 2); n <= Math.round(SRC * 60); n++) {
       const s = n / 60, h = Math.floor(heroP(s) * 2 + 0.5); if (h !== prev && s > 0.05) out.push({ name: "tap", at: at(s), volume: 0.35 }); prev = h;
@@ -550,4 +579,4 @@ export const stairs: LayoutKit = {
     return out.filter((x) => x.at >= 0).map((x) => (spoken(x.at) ? { ...x, volume: x.volume * SPOKEN_SFX } : x));
   },
 };
-export const _stairsTest = { orbAt, orbTuck, grabTargets, shadowArm, gripOf, squeezeOf, foilTorso, CLASH_REACH, GRIP, TV_TOUCH, TV_FALL, tvFall: (s: number) => tvFall(s), clearedAt, BACK, tileAt, TILE_Y, headTop: (p: Pose) => headTop(p), CLASH_PILL, pills, pillW, heroP, heroPose, heroFeet, foilPose, foilFall, grabberPose, shadowAt, stepX, stepTop, surfaceY, ST, LANDING, B, SRC, PROPS, S };
+export const _stairsTest = { sceneTime, videoTime, orbAt, orbTuck, grabTargets, shadowArm, gripOf, squeezeOf, foilTorso, CLASH_REACH, GRIP, TV_TOUCH, TV_FALL, tvFall: (s: number) => tvFall(s), clearedAt, BACK, tileAt, TILE_Y, headTop: (p: Pose) => headTop(p), CLASH_PILL, pills, pillW, heroP, heroPose, heroFeet, foilPose, foilFall, grabberPose, shadowAt, stepX, stepTop, surfaceY, ST, LANDING, B, SRC, PROPS, S };
