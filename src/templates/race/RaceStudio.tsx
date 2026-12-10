@@ -55,8 +55,23 @@ export const jumpGate = (frame: number, jumps: number[], fps: number) => {
   }
   return 1;
 };
-export const musicVolume = (r: { music?: { track?: string }; events?: { at: number }[] }, frame: number, total: number, fps: number) =>
-  (r.music?.track ? MUSIC_TRACK : MUSIC) * jumpGate(frame, (r.events ?? []).map((e) => fr(e.at)), fps) * musicFade(frame, total, fps);
+// Spoken voiceover (owner, Dec 10 2026): the music ducks to DUCK (≈ -10.5 dB) under every line — down over DUCK_ATTACK_S before the
+// first word, back up over DUCK_RELEASE_S after the last — so the narration stays clear on a phone speaker; SFX are not ducked.
+export const DUCK = 0.3, DUCK_ATTACK_S = 0.15, DUCK_RELEASE_S = 0.4, VO_VOLUME = 1;
+// Codex QA of PR #58 (8e88520): the raw voiced mix summed past 0 dBFS (clipped) on the opening hit; a voiced video mixes every
+// layer 6 dB lower (VO_HEADROOM) and the -14 LUFS master brings the level back, so no decoded peak clips. Unvoiced videos: 1
+export const VO_HEADROOM = 0.5;
+export const mixGain = (r: { voiceover?: unknown[] }) => (r.voiceover?.length ? VO_HEADROOM : 1);
+export const duckGain = (frame: number, lines: { at: number; dur: number }[], fps: number) => {
+  let g = 1;
+  for (const l of lines) {
+    const a = l.at * fps, b = (l.at + l.dur) * fps;
+    g = Math.min(g, interpolate(frame, [a - DUCK_ATTACK_S * fps, a, b, b + DUCK_RELEASE_S * fps], [1, DUCK, DUCK, 1], { ...CLAMP_X, easing: Easing.inOut(Easing.sin) }));
+  }
+  return g;
+};
+export const musicVolume = (r: { music?: { track?: string }; events?: { at: number }[]; voiceover?: { at: number; dur: number }[] }, frame: number, total: number, fps: number) =>
+  (r.music?.track ? MUSIC_TRACK : MUSIC) * jumpGate(frame, (r.events ?? []).map((e) => fr(e.at)), fps) * musicFade(frame, total, fps) * duckGain(frame, r.voiceover ?? [], fps);
 export const OPEN_HIT = { name: "deep-hit", at: 0, volume: 0.9 } as const;
 // Reference-matched runtimes (owner rule, Dec 10 2026: a reference-led video runs within ±2–3 s of its reference, e.g. ~36.9 s):
 // the cached ElevenLabs tracks are 30 s, so a longer video plays the same track again from its start, cross-faded over
@@ -177,10 +192,15 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
       <Grain />
       {plan.segments.map((sg, k, all) => (
         <Sequence key={`m${k}`} from={sg.from} durationInFrames={sg.dur} layout="none">
-          <Audio src={staticFile(`audio/${plan.file}`)} volume={(t) => (MUSIC_FADE_IN > 0 ? interpolate(sg.from + t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * musicVolume(r, sg.from + t, durationInFrames, fps) * segmentGain(k, all.length, t, sg.dur, fps)} />
+          <Audio src={staticFile(`audio/${plan.file}`)} volume={(t) => (MUSIC_FADE_IN > 0 ? interpolate(sg.from + t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * musicVolume(r, sg.from + t, durationInFrames, fps) * segmentGain(k, all.length, t, sg.dur, fps) * mixGain(r)} />
         </Sequence>
       ))}
-      {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={sfxFile(s.name, r.sfx_pack?.swap)} at={s.at} volume={s.volume} total={durationInFrames} fps={fps} />)}
+      {(r.voiceover ?? []).map((l, i) => (
+        <Sequence key={`vo${i}`} from={Math.round(l.at * fps)} durationInFrames={Math.ceil((l.dur + 0.1) * fps)} layout="none">
+          <Audio src={staticFile(`voiceovers/${l.file}`)} volume={VO_VOLUME * mixGain(r)} />
+        </Sequence>
+      ))}
+      {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={sfxFile(s.name, r.sfx_pack?.swap)} at={s.at} volume={s.volume * mixGain(r)} total={durationInFrames} fps={fps} />)}
     </AbsoluteFill>
   );
 };

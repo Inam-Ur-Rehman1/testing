@@ -12,11 +12,11 @@
   },
   "race": {
     "layout": "stair-climb",
-    "seconds": 36.9,
+    "seconds": 36.2,
     "header": "WHO MAKES IT UP?",
-    "finish": 35.6,
-    "overtake": 34.5,
-    "prompt_at": 35.95,
+    "finish": 34.9,
+    "overtake": 33.8,
+    "prompt_at": 35.25,
     "end_prompt": "KEEP CLIMBING?",
     "resets": [],
     "racers": [
@@ -56,7 +56,91 @@
         "soft-pop",
         "scribble"
       ]
-    }
+    },
+    "voiceover": [
+      {
+        "file": "stairs-discipline-distraction-s1.mp3",
+        "at": 0.6,
+        "dur": 2.4,
+        "text": "Distraction always has an offer.",
+        "voice": "kqVT88a5QfII1HNAEPTJ",
+        "model": "eleven_v4",
+        "licence": "commercial:starter"
+      },
+      {
+        "file": "stairs-discipline-distraction-s2.mp3",
+        "at": 11.4,
+        "dur": 1.52,
+        "text": "You don't have to take it.",
+        "voice": "kqVT88a5QfII1HNAEPTJ",
+        "model": "eleven_v4",
+        "licence": "commercial:starter"
+      },
+      {
+        "file": "stairs-discipline-distraction-s3.mp3",
+        "at": 30.1,
+        "dur": 1.76,
+        "text": "Just take the next step.",
+        "voice": "kqVT88a5QfII1HNAEPTJ",
+        "model": "eleven_v4",
+        "licence": "commercial:starter"
+      }
+    ],
+    "camera_keys": [
+      [
+        19.05,
+        1,
+        540,
+        850
+      ],
+      [
+        19.5,
+        1.85,
+        450,
+        1045
+      ],
+      [
+        20.3,
+        1.85,
+        450,
+        1045
+      ],
+      [
+        21.1,
+        1,
+        540,
+        850
+      ],
+      [
+        31.925,
+        1,
+        540,
+        850
+      ],
+      [
+        32.65,
+        1.5,
+        700,
+        860
+      ],
+      [
+        33.175,
+        1.6,
+        715,
+        856
+      ],
+      [
+        33.85,
+        1,
+        540,
+        850
+      ]
+    ],
+    "trim": [
+      5.8,
+      7.9,
+      0.7
+    ]
   },
   "seo_title": "Who Makes It Up the Stairs?",
   "pinned_comment": "Which obstacle stops you most on your own stairs?",

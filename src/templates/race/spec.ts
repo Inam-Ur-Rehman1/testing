@@ -44,6 +44,9 @@ export type RaceSpec = {
   weather?: Weather; // base weather
   resets?: RaceReset[]; // attention resets between the beats (the generator keeps a reset at least every 4 s)
   music?: { seed?: number; track?: string; loop_s?: number }; // loop_s: where the cached track's music ends (its silent tail is skipped when a > 30 s video plays it twice); track = a cached ElevenLabs file in public/audio (race-track-N.mp3); none → procedural synth
+  trim?: [number, number, number]; // reference-led pins only: tighten one low-action stretch — scene seconds [from, to] play `cut` s faster (eased), everything after moves earlier (owner, Dec 10 2026)
+  camera_keys?: [number, number, number, number][]; // reference-led pins only (owner via Gemini/Codex, Dec 10 2026): source-verified push-ins as [t s, z, scene x, scene y] keys, eased; z 1 at (540, 850) = the wide shot. Auto-rotation never has them (1× fixed)
+  voiceover?: { file: string; at: number; dur: number }[]; // spoken lines (owner, Dec 10 2026: VO on reference-led builds): public/voiceovers/<file>, at / dur in seconds; the music ducks under each (duckGain in RaceStudio.tsx)
   sfx_pack?: { impact?: string; whoosh?: string; swap?: string[] }; // cached ElevenLabs SFX in public/sfx, layered on the impacts / push-ins when present
   hazard?: Hazard; // escape-chase only; default "fire"
   twist?: "underdog"; // the winner starts last while the others flash "TOO SLOW", then overtakes
@@ -208,6 +211,18 @@ export const guardPose = (l: number, r: number, x: number, z: number, world: Wor
   const lo = Math.max(540 / zc, r - 340 / zc), hi = Math.min(world.w - 540 / zc, l + 440 / zc);
   return { x: lo <= hi ? clamp(x, lo, hi) : (lo + hi) / 2, z: zc };
 };
+// a reference-led pin's source-verified push-ins (camera_keys): eased between keys, the whole screen kept inside the 1080×1920
+// scene (no black edges); null outside the keyed windows, where the fixed 1× wide shot holds
+export const cameraKeyAt = (r: { camera_keys?: [number, number, number, number][] }, t: number): Cam | null => {
+  const K = r.camera_keys ?? [];
+  for (let i = 1; i < K.length; i++) {
+    const a = K[i - 1], b = K[i];
+    if (t < a[0] || t > b[0] || (a[1] === 1 && b[1] === 1)) continue;
+    const u = b[0] > a[0] ? smooth((t - a[0]) / (b[0] - a[0])) : 1, z = a[1] + (b[1] - a[1]) * u;
+    return { x: clamp(a[2] + (b[2] - a[2]) * u, 540 / z, 1080 - 540 / z), y: clamp(a[3] + (b[3] - a[3]) * u, STAGE_MID / z, 1920 - (1920 - STAGE_MID) / z), z };
+  }
+  return null;
+};
 export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => Focus, wide: (f: number) => Focus, world: World = STAGE): Cam => {
   if (camStyle(r).fixed) {
     // one fixed-scale shot: it follows the race's wide target and, on moving races, slides (never zooms) just enough that every
@@ -225,6 +240,8 @@ export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => 
       });
       x = clamp(x + (dr - dl) / z, 540 / z, world.w - 540 / z);
     }
+    const k = cameraKeyAt(r, f / TICK);
+    if (k) return k;
     return { x, y: w.y, z };
   }
   const keys = cameraKeys(r);
