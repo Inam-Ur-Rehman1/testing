@@ -1983,3 +1983,101 @@ console.log(JSON.stringify({{ hub, tie: leaderAt(0), bad: bad.slice(0, 5), n: ba
     def test_frame0_motion_and_fixed_camera(self):
         self.assertTrue(all(m > 5 for m in self.res["moving0"]), self.res["moving0"])
         self.assertIn('"puck-target": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true }', (ROOT / "src/templates/race/spec.ts").read_text())
+
+
+class StoneRollTests(unittest.TestCase):
+    """Owner 1-to-1 reference rule (Dec 9): Overthinker vs Doer, Gemini-locked beats, Codex script. Two stacked lanes, one
+    fixed wide shot. Every 60 fps frame: both stickmen stay inside their own lane and the x 100–880 column; the DOER's block
+    only moves forward, wears from square to round by DAY 100 and stays in the column; the OVERTHINKER's identical block never
+    moves, even with both hands on it; the marker hand stays on the stroke being drawn; the DAY counter only shows 1 / 32 /
+    74 / 100 on the locked beats; motion from frame 0; no callout, stamp or extra racer."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fx = json.loads((ROOT / "config/fixtures/stone-doer-overthinker.json").read_text())
+        D = (ROOT / RACE_DIR).as_posix()
+        cls.res = run_bundled(f"""
+import {{ _stoneTest as T, STROKES, strokePoint }} from "{D}/Stone.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig.tsx').as_posix()}";
+const r: any = {json.dumps(cls.fx["race"])};
+const bad: any[] = [], days = new Set<number>();
+let back = 0, prevX = -1, maxGap = 0;
+const pts = (p: any) => {{ const j = joints(p), s = j.s; return {{ j, all: [j.hip, j.sh, [j.head[0], j.head[1] - 24 * s], j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft] }}; }};
+for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{
+  const t = n / 60; days.add(T.dayAt(t));
+  for (const [who, pose, L] of [["DOER", T.doerPose(t), T.LANE.top], ["OVERTHINKER", T.otPose(t), T.LANE.bot]] as any) {{
+    const {{ all }} = pts(pose);
+    for (const q of all) if (q[0] < 100 || q[0] > 880 || q[1] < L.y0 + 60 || q[1] > L.G + 3) {{ bad.push([t.toFixed(3), who, q.map(Math.round)]); break; }}
+  }}
+  const x = T.stoneX(t);
+  if (x - T.HALF < 100 || x + T.HALF > 880) bad.push([t, "stone", x]);
+  if (prevX >= 0 && x < prevX - 0.01) back++;
+  prevX = x;
+  if (t < 12.95) {{ const h = joints(T.otPose(t)).aF.h, m = T.markerAt(t); maxGap = Math.max(maxGap, Math.hypot(h[0] - m[0], h[1] - m[1])); }}
+}}
+// Codex QA PR #51: the DOER block's lowest painted point sits on the floor line on every frame and its trailing edge rises
+// on a forward tip; both solved palms reach their contacts on the painted back face during every loaded push frame
+const segd = (p: number[], a: number[], b: number[]) => {{ const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1;
+  const u = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)); return Math.hypot(p[0] - a[0] - u * dx, p[1] - a[1] - u * dy); }};
+let floorErr = 0, palmGap = 0, palmOff = 0, rearMin = 1e9, markGap = 0;
+for (let n = 0; n <= Math.round(16.2 * 60); n++) {{
+  const t = n / 60, o = T.stoneOutline(t), G = T.LANE.top.G, X = T.stoneXf(t);
+  floorErr = Math.max(floorErr, Math.abs(Math.max(...o.map((p: any) => p[1])) - G));
+  if (X.tilt > 2) rearMin = Math.min(rearMin, G - Math.max(...o.filter((p: any) => p[0] < X.cx - 40).map((p: any) => p[1])));
+  const j = joints(T.doerPose(t)), g = T.doerGrips(t);
+  palmGap = Math.max(palmGap, Math.hypot(j.aF.h[0] - g[0][0], j.aF.h[1] - g[0][1]), Math.hypot(j.aB.h[0] - g[1][0], j.aB.h[1] - g[1][1]));
+  for (const q of g) {{ let d = 1e9; for (let i = 0; i < o.length; i++) d = Math.min(d, segd(q, o[i], o[(i + 1) % o.length])); palmOff = Math.max(palmOff, d); }}
+}}
+for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{ const t = n / 60, h = joints(T.otPose(t)).aF.h, m = T.markerHand(t); markGap = Math.max(markGap, Math.hypot(h[0] - m[0], h[1] - m[1])); }}
+const lean = [0, 1].map((i) => joints(T.otPose(T.OT.letGo - 0.01))[i ? "aB" : "aF"].h);
+const planted = (t: number) => {{ const j = joints(T.otPose(t)); return [j.aF.h, j.aB.h].every((h: any, i: number) => Math.hypot(h[0] - lean[i][0], h[1] - lean[i][1]) <= 6); }};
+const thud = T.sfxList.find((x: any) => x.name === "deep-hit").at / 30;
+const handsGap = [14.4, 15.0, 16.0].map((t) => {{ const j = joints(T.otPose(t)); return Math.max(Math.abs(j.aF.h[0] - (T.OT_STONE + T.HALF)), Math.abs(j.aB.h[0] - (T.OT_STONE + T.HALF))); }});
+const strokesOut = STROKES.flatMap((s: any) => s.pts).filter((p: any) => p[0] < T.BOARD.l + 6 || p[0] > T.BOARD.r - 6 || p[1] < T.BOARD.t + 6 || p[1] > T.BOARD.b - 6).length;
+console.log(JSON.stringify({{ bad: bad.slice(0, 6), n: bad.length, back, days: [...days].sort((a, b) => a - b), d: [0, 4.3, 10.6, 16.7, 19.3].map(T.dayAt),
+  round0: T.roundOf(0), round100: T.roundOf(16.6), maxGap, handsGap, strokesOut, move0: Math.abs(T.stoneX(0.1) - T.stoneX(0)),
+  mark0: Math.hypot(T.markerAt(0.1)[0] - T.markerAt(0)[0], T.markerAt(0.1)[1] - T.markerAt(0)[1]), lastStroke: STROKES[STROKES.length - 1].t1,
+  floorErr, rearMin, palmGap, palmOff, markGap, thud, plantedAtThud: planted(thud), plantedBefore: planted(thud - 1 / 30) }}));
+""")
+
+    def test_everyone_stays_in_lane_and_column(self):
+        self.assertEqual(self.res["n"], 0, self.res["bad"])
+
+    def test_doer_block_only_moves_forward_and_wears_round(self):
+        self.assertEqual(self.res["back"], 0)
+        self.assertEqual((self.res["round0"], self.res["round100"]), (0, 1))
+
+    def test_overthinker_hands_on_the_unmoved_block(self):
+        self.assertTrue(all(g <= 8 for g in self.res["handsGap"]), self.res["handsGap"])
+
+    def test_marker_hand_on_the_stroke_and_board_full_before_dayl74_turn(self):
+        self.assertLessEqual(self.res["maxGap"], 6)
+        self.assertEqual(self.res["strokesOut"], 0)
+        self.assertLessEqual(self.res["lastStroke"], 13.0)
+
+    def test_doer_block_on_the_floor_and_palms_on_the_block(self):
+        # Codex QA PR #51 (575bb5f): the block sank ~25 px under y900 and the palms sat ~43 px off their contacts
+        self.assertLess(self.res["floorErr"], 0.5)
+        self.assertGreater(self.res["rearMin"], 3)  # a forward tip lifts the trailing edge
+        self.assertLess(self.res["palmGap"], 1)
+        self.assertLessEqual(self.res["palmOff"], 8)  # within a palm's radius of the painted surface
+
+    def test_marker_stays_in_hand_and_thud_on_planted_hands(self):
+        self.assertLess(self.res["markGap"], 1)
+        self.assertTrue(self.res["plantedAtThud"])
+        self.assertFalse(self.res["plantedBefore"])
+
+    def test_day_counter_only_on_the_four_locked_beats(self):
+        self.assertEqual(self.res["days"], [1, 32, 74, 100])
+        self.assertEqual(self.res["d"], [1, 32, 74, 100, 100])
+
+    def test_frame0_motion_fixed_camera_and_strict_cast(self):
+        self.assertGreater(self.res["move0"], 0.5)
+        self.assertGreater(self.res["mark0"], 2)
+        self.assertIn('"stone-roll": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true }', (ROOT / "src/templates/race/spec.ts").read_text())
+        r = self.fx["race"]
+        self.assertEqual([x["name"] for x in r["racers"]], ["DOER", "OVERTHINKER"])
+        self.assertEqual([x["name"] for x in r["racers"] if x.get("winner")], ["DOER"])
+        self.assertNotIn("stamp", r)
+        self.assertFalse(any(k in x for x in r["racers"] for k in ("callout", "slip", "out")))
+        self.assertEqual((r["end_prompt"], r["prompt_at"], r["seconds"]), ("WHICH ONE ARE YOU?", 18.7, 19.3))

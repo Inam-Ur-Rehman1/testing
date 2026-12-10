@@ -1,0 +1,79 @@
+{
+  "id": "stone-doer-overthinker",
+  "template": "race",
+  "format": "race",
+  "voice": "none",
+  "palette": "silver-blue",
+  "audio": "race-track-5.mp3",
+  "title": "WHO MOVES THE STONE?",
+  "race": {
+    "layout": "stone-roll",
+    "seconds": 19.3,
+    "header": "WHO MOVES THE STONE?",
+    "finish": 18.3,
+    "overtake": 16.6,
+    "prompt_at": 18.7,
+    "end_prompt": "WHICH ONE ARE YOU?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "DOER",
+        "role": "steady",
+        "winner": true,
+        "color": "250, 204, 21"
+      },
+      {
+        "name": "OVERTHINKER",
+        "role": "quitter",
+        "color": "56, 189, 248"
+      }
+    ],
+    "music": {
+      "seed": 2210,
+      "track": "race-track-5.mp3"
+    },
+    "sfx_pack": {
+      "impact": "eleven-impact",
+      "whoosh": "eleven-whoosh",
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "day100-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "rep",
+        "soft-pop",
+        "scribble"
+      ]
+    }
+  },
+  "seo_title": "Who Moves the Stone in 100 Days?",
+  "pinned_comment": "Doer or Overthinker: which one are you right now?",
+  "scenes": [],
+  "hashtags": [
+    "#shorts",
+    "#motivation",
+    "#discipline",
+    "#mindset",
+    "#stickman"
+  ],
+  "upload_meta": {
+    "title": "Who Moves the Stone in 100 Days? #shorts",
+    "description": "One pushes the same stone every day. One keeps planning it on a whiteboard.\nWhich one are you? #shorts #motivation #discipline #mindset #stickman",
+    "tags": [
+      "shorts",
+      "motivation",
+      "discipline",
+      "mindset",
+      "stickman"
+    ],
+    "pinned_comment": "Doer or Overthinker: which one are you right now?"
+  },
+  "description": "One pushes the same stone every day. One keeps planning it on a whiteboard.\nWhich one are you? #shorts #motivation #discipline #mindset #stickman"
+}
