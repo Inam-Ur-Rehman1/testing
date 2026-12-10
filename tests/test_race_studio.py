@@ -2367,6 +2367,56 @@ console.log(JSON.stringify({{ bad: bad.slice(0, 6), n: bad.length, noFoot: noFoo
         self.assertEqual(self.res["pill"], [])
         self.assertGreater(self.res["move0"], 4)  # the swinging foot is mid-step at frame 0
 
+    def test_codex_scene_fixes(self):
+        """Codex QA FAIL on PR #54 (Dec 10, 1:40 PM): (1) the TV falls only from a visible hand contact and the crash plays on
+        its landing; every passed prop is on the back plane before his foot lands on its step; (2) the grabbers stay inside
+        x 100–880 while visible and are gone after the release; (3) the phone tiles never touch the DISCIPLINE pill, FEAR and
+        DOUBT never cover his head, and in the clash his pill keeps clear of DISTRACTION's head and neck."""
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ _stairsTest as T, stairs }} from "{D}/Stairs.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig.tsx').as_posix()}";
+const r: any = {json.dumps(self.fx["race"])};
+const out: any = {{ grab: [], tiles: [], shadow: [], clash: [] }};
+const J = (p: any) => {{ const j = joints(p); return {{ j, pts: [j.hip, j.sh, j.head, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft] }}; }};
+const hj = J(T.heroPose(T.B.tvHit)).j;
+out.touch = Math.min(...[hj.aF.h, hj.aB.h].map((h: any) => Math.hypot(h[0] - T.TV_TOUCH[0], h[1] - T.TV_TOUCH[1])));
+out.tvBefore = [T.tvFall(T.B.tvHit - 0.01).rot, T.tvFall(T.B.tvHit + 0.2).rot];
+out.crash = stairs.sfx(r).filter((x: any) => x.name === "crash").map((x: any) => x.at);
+out.land = Math.round((T.B.tvHit + T.TV_FALL) * 30 * r.seconds / T.SRC);
+out.cleared = (["phone", "food", "slot", "bottles", "bed"] as const).map((k) => {{ const i = (T.PROPS as any)[k]; let s = 0; while (T.heroP(s) < i - 1) s += 1 / 120; return [k, +T.clearedAt(k, s).toFixed(3)]; }});
+out.doorBeforeTv = T.clearedAt("door", T.B.tv);
+const rect = (cx: number, cy: number, w: number) => [cx - w / 2, cy - 40, cx + w / 2, cy - 2];
+const gap = (R: number[], x: number, y: number) => Math.hypot(Math.max(R[0] - x, 0, x - R[2]), Math.max(R[1] - y, 0, y - R[3]));
+const hi = r.racers.findIndex((x: any) => x.winner), wH = T.pillW(r.racers[hi].name);
+for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{
+  const t = n / 60, s = t * T.SRC / r.seconds, L = T.pills(r, s), R = rect(L.hero.x, L.hero.y, wH);
+  if (s >= T.B.pull) for (const k of [0, 1] as const) {{ const g = T.grabberPose(s, k); if (g.alpha <= 0.02) continue;
+    const a = g.rot * Math.PI / 180, c = [g.pose.x, g.pose.y];
+    for (const q of J(g.pose).pts) {{ const x = c[0] + (q[0] - c[0]) * Math.cos(a) - (q[1] - c[1]) * Math.sin(a); if (x < 100 + 4 || x > 880 - 4) {{ out.grab.push([t.toFixed(3), k, Math.round(x)]); break; }} }} }}
+  if (s >= T.B.phone && s < T.B.phone + 1.6) for (let k = 0; k < 5; k++) {{ const [x, y] = T.tileAt(s, k); const d = Math.min(...[[-13, -13], [13, -13], [-13, 13], [13, 13]].map(([dx, dy]) => gap(R, x + dx, y + dy))); if (d < 10) {{ out.tiles.push([t.toFixed(3), k, Math.round(d)]); break; }} }}
+  if (s >= T.B.fear && s < 24.5) {{ const h = J(T.heroPose(s)).j, hr = 29 * h.s;
+    for (const k of [0, 1] as const) {{ const sh = T.shadowAt(s, k); if (sh.alpha < 0.05 || sh.h < 40) continue;
+      const w = 110 * sh.h / 300, a = sh.lean * Math.PI / 180, fy = sh.G - sh.h * 0.74, fx = sh.x + (fy - sh.G) * Math.sin(-a);
+      if (Math.abs(h.head[0] - fx) < w / 2 + hr + 10 && Math.abs(h.head[1] - fy) < sh.h * 0.3 + hr) out.shadow.push([t.toFixed(3), k, Math.round(h.head[0] - fx)]); }} }}
+  if (s >= T.B.clash - 0.5 && s < T.B.fall) {{ const f = J(T.foilPose(s)).j, fr2 = 29 * f.s;
+    const d = Math.min(gap(R, f.head[0], f.head[1]) - fr2, gap(R, f.sh[0], f.sh[1]), gap(R, (f.sh[0] + f.head[0]) / 2, (f.sh[1] + f.head[1]) / 2));
+    if (d < 12) out.clash.push([t.toFixed(3), Math.round(d)]); }}
+}}
+console.log(JSON.stringify(out));
+""")
+        self.assertLess(res["touch"], 6)  # his hand is on the TV at the swat
+        self.assertEqual(res["tvBefore"][0], 0)
+        self.assertNotEqual(res["tvBefore"][1], 0)
+        self.assertEqual(res["crash"], [res["land"]])  # the crash is on the landing, not an independent delay
+        for k, c in res["cleared"]:
+            self.assertGreaterEqual(c, 0.75, k)  # on the back plane by the time his foot comes down on its step
+        self.assertGreaterEqual(res["doorBeforeTv"], 0.99)
+        self.assertEqual(res["grab"], [])
+        self.assertEqual(res["tiles"], [])
+        self.assertEqual(res["shadow"], [])
+        self.assertEqual(res["clash"], [])
+
     def test_fixture_strict_cast_and_reference_runtime(self):
         r = self.fx["race"]
         self.assertEqual([x["name"] for x in r["racers"]], ["DISCIPLINE", "DISTRACTION"])

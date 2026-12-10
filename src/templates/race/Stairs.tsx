@@ -57,15 +57,19 @@ export const heroPose = (s: number): Pose => {
   const pull = clamp((s - B.pull) / 0.5) * (1 - clamp((s - B.free) / 0.4)); // dragged back: leans hard into the climb
   const clash = clamp((s - B.clash) / 0.4) * (1 - clamp((s - B.fall) / 0.5)); // both hands on DISTRACTION
   const hip = [mid[0] + 6 + 14 * pull + 10 * clash, mid[1] - HIP_H * S * 0.9 + 8 * pull];
-  const torso = 10 + 24 * pull + 18 * clash, ph = p * Math.PI;
+  const touchLean = smooth((s - (B.tvHit - 0.45)) / 0.45) * (1 - smooth((s - (B.tvHit + 0.15)) / 0.35));
+  const torso = 10 + 24 * pull + 18 * clash + 12 * touchLean, ph = p * Math.PI;
   const sh = [hip[0] + Math.sin(((torso) * Math.PI) / 180) * 112 * S, hip[1] - Math.cos((torso * Math.PI) / 180) * 112 * S];
   const swing: number[][] = [[sh[0] + 22 * Math.sin(ph) + 8, sh[1] + 78], [sh[0] - 22 * Math.sin(ph) - 4, sh[1] + 80]];
   const back = [sh[0] - 86, sh[1] + 36]; // the arm the figures hold, stretched back down the stairs
   const push = [[sh[0] + 76, sh[1] + 6], [sh[0] + 72, sh[1] + 30]];
-  const hands = swing.map((h, i) => {
+  const hands: number[][] = swing.map((h, i) => {
     const w = i === 1 ? back : h, q = [lerp(h[0], w[0], pull), lerp(h[1], w[1], pull)];
     return [lerp(q[0], push[i][0], clash), lerp(q[1], push[i][1], clash)];
   });
+  // he swats the TV off its step: the front hand reaches its top-left corner by B.tvHit (contact), then swings on
+  const touch = smooth((s - (B.tvHit - 0.45)) / 0.45) * (1 - smooth((s - (B.tvHit + 0.15)) / 0.35));
+  if (touch > 0) hands[0] = [lerp(hands[0][0], TV_TOUCH[0], touch), lerp(hands[0][1], TV_TOUCH[1], touch)];
   const lookDoor = s > 0.4 && s < 3.4 ? Math.sin(clamp((s - 0.4) / 3.0) * Math.PI) : 0; // a glance at the doorway, then eyes up
   const fearDown = clamp((s - B.close) / 0.5) * (1 - clamp((s - 22.4) / 0.8)); // head down through FEAR and DOUBT
   return solvePose(S, hip, torso, hands, [fA, fB], 1, -6 + 26 * fearDown - 30 * lookDoor);
@@ -100,14 +104,18 @@ export const orbAt = (s: number) => {
 };
 
 // the two figures who drag him back (8.0 → 11.5), on the steps below him; at 11.5 they lose their grip and tumble down
-export const grabberPose = (s: number, k: 0 | 1): { pose: Pose; on: number; rot: number; dy: number } => {
+// (Codex QA, Dec 10: every joint and outline stays inside x 100–880, so they stand right behind him, not at the frame edge)
+export const GRAB_MIN_X = 160;
+export const GRAB_FADE = 0.8; // seconds after B.free until they are gone
+export const grabberPose = (s: number, k: 0 | 1): { pose: Pose; on: number; rot: number; dy: number; alpha: number } => {
   const on = clamp((s - B.pull) / 0.4);
   const hero = heroPose(Math.min(s, B.free));
-  const p = heroP(Math.min(s, B.free)), st = Math.floor(p) - 1 - k, G = stepTop(st), x = stepX(st) + ST.W * 0.5 - k * 14;
-  const hip = [x, G - HIP_H * S * 0.88], hand = [hero.x - 40 - 30 * k, hero.y - 40 + 14 * k];
-  const pose = solvePose(S * 0.94, hip, 22, [hand, [hand[0] - 10, hand[1] + 12]], [[x - 18, G], [x + 16, G]], 1, -4);
-  const u = s - B.free;
-  return { pose, on, rot: u > 0 ? -Math.min(80, u * 220) : 0, dy: u > 0 ? Math.min(stepTop(st - 2) - G + 20, 700 * u * u) : 0 };
+  const x1 = Math.max(GRAB_MIN_X, hero.x - 150), x = k ? x1 : Math.max(x1 + 62, hero.x - 86);
+  const G = (q: number) => surfaceY(q);
+  const hip = [x, Math.max(G(x - 18), G(x + 16)) - HIP_H * S * 0.88], hand = [hero.x - 40 - 30 * k, hero.y - 40 + 14 * k];
+  const pose = solvePose(S * 0.94, hip, 22, [hand, [hand[0] - 10, hand[1] + 12]], [[x - 18, G(x - 18)], [x + 16, G(x + 16)]], 1, -4);
+  const u = Math.max(0, s - B.free), k2 = smooth(u / GRAB_FADE);
+  return { pose, on, rot: -16 * k2, dy: ST.H * k2, alpha: on * (1 - k2) };
 };
 
 // ---- the props (scene px) ----------------------------------------------------------------------------------------------
@@ -126,6 +134,22 @@ export const PS = 1.25; // prop scale (props are drawn at 1 and scaled about the
 const appear = (s: number, at: number) => PS * smooth((s - at) / 0.35); // conjured props scale up from the step
 
 export const PROPS = { door: 3, tv: 3, phone: 4, food: 5, slot: 6, bottles: 7, bed: 8 } as const; // the step each sits on
+// Codex QA (Dec 10): he never walks "through" an obstacle. Once it is passed — the door when it shuts, the TV when he swats
+// it, every other prop as his swinging foot comes down on its step — it shrinks onto a back plane (×0.7, toward the back of
+// the tread, dimmed), drawn behind him, so his planted feet read cleanly in front of it. Nothing is removed: the trail stays.
+export const clearedAt = (k: keyof typeof PROPS, s: number) => {
+  if (k === "door") return smooth((s - (B.doorShut + 0.4)) / 0.4);
+  if (k === "tv") return smooth((s - B.tvHit) / 0.5);
+  const i = PROPS[k];
+  return smooth((heroP(s) - (i - 1.2)) / 0.25); // the swinging foot comes down on step i at p = i − 1
+};
+export const BACK = { scale: 0.7, dx: 0.24 * ST.W, alpha: 0.42 } as const;
+const Back: React.FC<{ k: keyof typeof PROPS; s: number; children: React.ReactNode }> = ({ k, s, children }) => {
+  const c = clearedAt(k, s), i = PROPS[k], ax = stepX(i + 1), G = stepTop(i), sc = 1 - (1 - BACK.scale) * c;
+  return <g opacity={1 - (1 - BACK.alpha) * c} transform={`translate(${ax} ${G}) scale(${sc}) translate(${-ax} ${-G})`}>{children}</g>;
+};
+// the TV's top-left corner on its step: where his hand lands at B.tvHit
+export const TV_TOUCH = [stepX(3) + 20 + 30 - 30 * 1.25 + 4, stepTop(3) - 52 * 1.25 + 12] as const;
 
 const Door: React.FC<{ s: number }> = ({ s }) => {
   const i = PROPS.door, x = stepX(i) + 8, G = stepTop(i) - 0, a = appear(s, B.door), shut = smooth((s - B.doorShut) / 0.35);
@@ -142,7 +166,8 @@ const Door: React.FC<{ s: number }> = ({ s }) => {
   );
 };
 // the TV + controller: placed on the step ahead at 4.0; at 5.0 he walks into it and it topples back down the stairs, cracked
-const tvFall = (s: number) => { const u = clamp((s - B.tvHit) / 0.7); return { u, rot: -100 * smooth(u), dx: -2 * ST.W * smooth(u), dy: 2 * ST.H * smooth(u) - Math.sin(u * Math.PI) * 26 }; };
+export const TV_FALL = 0.7; // s from the swat (B.tvHit) to the TV landing two steps down — the crash plays on the landing
+const tvFall = (s: number) => { const u = clamp((s - B.tvHit) / TV_FALL); return { u, rot: -100 * smooth(u), dx: -2 * ST.W * smooth(u), dy: 2 * ST.H * smooth(u) - Math.sin(u * Math.PI) * 26 }; };
 const TV: React.FC<{ s: number }> = ({ s }) => {
   const i = PROPS.tv, a = appear(s, B.tv); if (a <= 0) return null;
   const x = stepX(i) + 20, G = stepTop(i), f = tvFall(s);
@@ -163,26 +188,31 @@ const TV: React.FC<{ s: number }> = ({ s }) => {
     </g>
   );
 };
+export const TILE_Y = 112; // the swarm's centre above his hip: tile tops stay ≥ 20 px under the DISCIPLINE pill
+export const tileAt = (s: number, k: number) => {
+  const i = PROPS.phone, pass = clamp((s - (B.phone + 1.6)) / 0.8), ang = s * 2.2 + (k / 5) * Math.PI * 2, h = heroPose(Math.min(s, B.phone + 1.6));
+  const fx = h.x + 40 + Math.cos(ang) * 70, fy = h.y - TILE_Y + Math.sin(ang) * 30;
+  const rest = [stepX(i - 1 + (k % 3)) + 14 + k * 9, stepTop(i - 1 + (k % 3)) - 9];
+  return [lerp(fx, rest[0], smooth(pass)), lerp(fy, rest[1], smooth(pass)) - Math.sin(pass * Math.PI) * 30];
+};
 const Phone: React.FC<{ s: number }> = ({ s }) => {
   const i = PROPS.phone, a = appear(s, B.phone); if (a <= 0) return null;
   const x = stepX(i) + 16, G = stepTop(i), pass = clamp((s - (B.phone + 1.6)) / 0.8);
-  const tiles = ["#ef4444", "#22c55e", "#3b82f6", "#f59e0b", "#ec4899"];
   return (
     <g>
       <g transform={`translate(${x + 18} ${G}) scale(${a}) translate(${-x - 18} ${-G})`}>
         <rect x={x} y={G - 70} width={38} height={70} rx={7} fill="#111827" stroke="#9ca3af" strokeWidth={3} />
         <rect x={x + 4} y={G - 62} width={30} height={52} rx={3} fill={pass > 0.9 ? "#1f2937" : "#93c5fd"} />
       </g>
-      {/* the app tiles swarm around his head, then drop and lie on the steps */}
-      {tiles.map((c, k) => {
-        const ang = s * 2.2 + (k / tiles.length) * Math.PI * 2, h = heroPose(Math.min(s, B.phone + 1.6));
-        const fx = h.x + 30 + Math.cos(ang) * 70, fy = h.y - 190 + Math.sin(ang) * 40;
-        const rest = [stepX(i - 1 + (k % 3)) + 14 + k * 9, stepTop(i - 1 + (k % 3)) - 9];
-        const px = lerp(fx, rest[0], smooth(pass)), py = lerp(fy, rest[1], smooth(pass)) - Math.sin(pass * Math.PI) * 30;
-        return <rect key={k} x={px - 9} y={py - 9} width={18} height={18} rx={5} fill={c} opacity={a} stroke="#0b0d16" strokeWidth={1.5} transform={`rotate(${pass * (k % 2 ? 80 : -60)} ${px} ${py})`} />;
-      })}
     </g>
   );
+};
+// the app tiles swarm around his head, then drop and lie on the steps (drawn on the front plane, not with the cleared phone)
+const TILE_COLS = ["#ef4444", "#22c55e", "#3b82f6", "#f59e0b", "#ec4899"];
+const Tiles: React.FC<{ s: number }> = ({ s }) => {
+  const a = appear(s, B.phone); if (a <= 0) return null;
+  const pass = clamp((s - (B.phone + 1.6)) / 0.8);
+  return <g>{TILE_COLS.map((c, k) => { const [px, py] = tileAt(s, k); return <rect key={k} x={px - 9} y={py - 9} width={18} height={18} rx={5} fill={c} opacity={a / PS} stroke="#0b0d16" strokeWidth={1.5} transform={`rotate(${pass * (k % 2 ? 80 : -60)} ${px} ${py})`} />; })}</g>;
 };
 const Food: React.FC<{ s: number }> = ({ s }) => {
   const i = PROPS.food, a = appear(s, B.food); if (a <= 0) return null;
@@ -210,15 +240,20 @@ const Slot: React.FC<{ s: number }> = ({ s }) => {
         <line x1={x + 62} y1={G - 70} x2={x + 72} y2={G - 96} stroke="#e5e7eb" strokeWidth={4} /><circle cx={x + 72} cy={G - 98} r={6} fill="#facc15" />
         <rect x={x + 14} y={G - 30} width={32} height={8} rx={3} fill="#450a0a" />
       </g>
-      {/* the coins it pours out stay scattered on the steps */}
+    </g>
+  );
+};
+// the coins it pours out stay scattered on the steps (front plane, not shrunk with the cleared machine)
+const Coins: React.FC<{ s: number }> = ({ s }) => {
+  const i = PROPS.slot, x = stepX(i) + 6, G = stepTop(i);
+  return <g>
       {Array.from({ length: 9 }, (_, k) => {
         const t0 = B.slot + 1.2 + k * 0.09, u = clamp((s - t0) / 0.6); if (s < t0) return null;
         const st = i - (k % 3 === 0 ? 1 : 0), ex = stepX(st) + 10 + ((k * 23) % 52), ey = stepTop(st) - 5;
         const sx = x + 30, sy = G - 26, cx = lerp(sx, ex, u), cy = lerp(sy, ey, u) - Math.sin(u * Math.PI) * 40;
         return <ellipse key={k} cx={cx} cy={cy} rx={7} ry={u >= 1 ? 3.5 : 7} fill="#facc15" stroke="#a16207" strokeWidth={1.5} />;
       })}
-    </g>
-  );
+  </g>;
 };
 const Bottles: React.FC<{ s: number }> = ({ s }) => {
   const i = PROPS.bottles, a = appear(s, B.bottles); if (a <= 0) return null;
@@ -246,12 +281,15 @@ const Bed: React.FC<{ s: number }> = ({ s }) => {
     </g>
   );
 };
-// FEAR and DOUBT: two tall shadows rise from the stairs either side of him at 18.0, lean in close at 20.0, then sink back
-// into the steps as he keeps climbing (dim shapes stay behind on the steps)
+// FEAR and DOUBT: two tall shadows rise from the stairs either side of him at 18.0, lean in at 20.0, then sink back into the
+// steps as he keeps climbing (dim shapes stay behind on the steps). Codex QA (Dec 10): both stand clear of him — FEAR below
+// and behind, DOUBT above and ahead — drawn behind him, so neither face nor word ever covers his face or body
+export const SHADOW_GAP = [-165, 178] as const; // base x offset from his hip (FEAR, DOUBT); the lean brings them 24 px closer
 export const shadowAt = (s: number, k: 0 | 1) => {
   const rise = smooth((s - B.fear - k * 0.15) / 0.6), lean = smooth((s - B.close) / 0.5) * (1 - smooth((s - 22.6) / 0.8));
-  const sink = smooth((s - 22.6) / 1.2), st = k ? 6 : 3, x = stepX(st) + 36 + (k ? -1 : 1) * 30 * lean, G = stepTop(st);
-  return { x, G, h: 300 * rise * (1 - 0.82 * sink), lean: (k ? -1 : 1) * 12 * lean, alpha: rise * (1 - 0.6 * sink) };
+  const sink = smooth((s - 22.6) / 1.2), hero = heroPose(clamp(s, B.fear, 22.6));
+  const x = clamp(hero.x + SHADOW_GAP[k] + (k ? -1 : 1) * 24 * lean, 160, 820), G = surfaceY(x);
+  return { x, G, h: 300 * rise * (1 - 0.82 * sink), lean: (k ? -1 : 1) * 6 * lean, alpha: rise * (1 - 0.6 * sink) };
 };
 const Shadow: React.FC<{ s: number; k: 0 | 1 }> = ({ s, k }) => {
   const { x, G, h, lean, alpha } = shadowAt(s, k); if (alpha <= 0.01) return null;
@@ -277,9 +315,12 @@ const Pill: React.FC<{ text: string; col: string; x: number; y: number; alpha?: 
 };
 // the two name pills (DISCIPLINE's never moves; DISTRACTION's lifts ≥ 20 px clear of it when they would touch)
 export const pillW = (text: string) => 30 + text.length * 16;
+// Codex QA (Dec 10): in the clash DISTRACTION leans into him, so his pill slides left off DISTRACTION's head and neck
+export const CLASH_PILL = 120;
+export const clashPill = (s: number) => smooth((s - (B.clash - 0.6)) / 0.5) * (1 - smooth((s - (B.fall + 0.4)) / 0.6));
 export const pills = (r: RaceSpec, s: number) => {
   const hi = r.racers.findIndex((x) => x.winner), fo = 1 - hi, hero = heroPose(s), foil = foilPose(s), fall = foilFall(s);
-  const h = { x: clamp(hero.x + 20, 100 + pillW(r.racers[hi].name) / 2, 880 - pillW(r.racers[hi].name) / 2), y: Math.max(470, headTop(hero) - 10) };
+  const h = { x: clamp(hero.x + 20 - CLASH_PILL * clashPill(s), 100 + pillW(r.racers[hi].name) / 2, 880 - pillW(r.racers[hi].name) / 2), y: Math.max(470, headTop(hero) - 10) };
   const fx = clamp(foil.x + fall.dx, 100 + pillW(r.racers[fo].name) / 2, 880 - pillW(r.racers[fo].name) / 2);
   let fy = Math.max(470, headTop(foil) - 10);
   if (Math.abs(fx - h.x) < (pillW(r.racers[hi].name) + pillW(r.racers[fo].name)) / 2 + 20 && Math.abs(fy - h.y) < 38 + 20) fy = Math.min(fy, h.y - 38 - 20);
@@ -314,21 +355,24 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       <rect x={LANDING.x0 + 4} y={LANDING.y + 8} width={1080 - LANDING.x0} height={1920} fill="#05040a" opacity={0.55} />
 
       {/* the conjured obstacles, in the reference's order; they stay where they end up */}
-      <Door s={s} />
+      <Back k="door" s={s}><Door s={s} /></Back>
       <Shadow s={s} k={0} />
-      <TV s={s} />
-      <Phone s={s} />
-      <Food s={s} />
-      <Slot s={s} />
-      <Bottles s={s} />
-      <Bed s={s} />
+      <Shadow s={s} k={1} />
+      <Back k="tv" s={s}><TV s={s} /></Back>
+      <Back k="phone" s={s}><Phone s={s} /></Back>
+      <Tiles s={s} />
+      <Back k="food" s={s}><Food s={s} /></Back>
+      <Back k="slot" s={s}><Slot s={s} /></Back>
+      <Coins s={s} />
+      <Back k="bottles" s={s}><Bottles s={s} /></Back>
+      <Back k="bed" s={s}><Bed s={s} /></Back>
       {CONJURE.map((c, k) => { const at = ({ [B.door]: [stepX(PROPS.door) + 46, stepTop(PROPS.door) - 80], [B.tv]: [stepX(PROPS.tv) + 50, stepTop(PROPS.tv) - 30], [B.pull]: [hero.x - 60, hero.y], [B.phone]: [stepX(PROPS.phone) + 34, stepTop(PROPS.phone) - 36],
         [B.food]: [stepX(PROPS.food) + 40, stepTop(PROPS.food) - 20], [B.fear]: [hero.x, hero.y - 120], [B.slot]: [stepX(PROPS.slot) + 36, stepTop(PROPS.slot) - 50], [B.bottles]: [stepX(PROPS.bottles) + 36, stepTop(PROPS.bottles) - 40],
         [B.bed]: [stepX(PROPS.bed) + 36, stepTop(PROPS.bed) - 30] } as Record<number, number[]>)[c]; return spark(s, c, at[0], at[1], `sp${k}`); })}
 
       {/* the two figures who drag him back */}
       {s >= B.pull && ([0, 1] as const).map((k) => { const g = grabberPose(s, k); return (
-        <g key={k} opacity={g.on * (s > B.free + 0.9 ? 0.55 : 1)} transform={`translate(0 ${g.dy}) rotate(${g.rot} ${g.pose.x} ${g.pose.y})`}>
+        g.alpha > 0.005 && <g key={k} opacity={g.alpha} transform={`translate(0 ${g.dy}) rotate(${g.rot} ${g.pose.x} ${g.pose.y})`}>
           <Racer pose={g.pose} color="120, 124, 140" glow={0.4} mystery />
         </g>); })}
 
@@ -337,7 +381,6 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       {/* his backpack */}
       {(() => { const a = (((hero.torso ?? 0) - 90) * Math.PI) / 180, bx = hero.x - Math.cos(a) * 0 - 18 * Math.cos(((hero.torso ?? 0) * Math.PI) / 180), by = hero.y - 64 * S - 10;
         return <rect x={bx - 16} y={by - 34} width={26} height={44} rx={8} fill="#475569" stroke="#cbd5e1" strokeWidth={2.5} transform={`rotate(${hero.torso ?? 0} ${bx} ${by})`} />; })()}
-      <Shadow s={s} k={1} />
 
       {/* DISTRACTION + the orb (falls off the staircase into the dark at 34.5) */}
       {fall.fade > 0.01 && (
@@ -366,7 +409,7 @@ export const stairs: LayoutKit = {
       const s = n / 60, h = Math.floor(heroP(s) * 2 + 0.5); if (h !== prev && s > 0.05) out.push({ name: "tap", at: at(s), volume: 0.35 }); prev = h;
     }
     CONJURE.forEach((c) => out.push({ name: "soft-pop", at: at(c), volume: 0.4 }));
-    out.push({ name: "clank", at: at(B.doorShut), volume: 0.35 }, { name: "crash", at: at(B.tvHit + 0.45), volume: 0.5 }, { name: "whoosh", at: at(B.pull), volume: 0.4 },
+    out.push({ name: "clank", at: at(B.doorShut), volume: 0.35 }, { name: "tap", at: at(B.tvHit), volume: 0.45 }, { name: "crash", at: at(B.tvHit + TV_FALL), volume: 0.5 }, { name: "whoosh", at: at(B.pull), volume: 0.4 },
       { name: "deep-hit", at: at(B.free), volume: 0.5 }, { name: "tick", at: at(B.phone + 0.3), volume: 0.3 }, { name: "sub-drop", at: at(B.fear), volume: 0.45 },
       { name: "thunder", at: at(B.close), volume: 0.35 }, { name: "chime", at: at(B.slot + 1.2), volume: 0.4 }, { name: "clank", at: at(B.bottles + 0.2), volume: 0.3 },
       { name: "tick", at: at(B.bed + 0.4), volume: 0.35 }, { name: "tick", at: at(B.bed + 0.9), volume: 0.35 }, { name: "deep-hit", at: at(B.clash + 0.35), volume: 0.55 },
@@ -374,4 +417,4 @@ export const stairs: LayoutKit = {
     return out.filter((x) => x.at >= 0);
   },
 };
-export const _stairsTest = { pills, pillW, heroP, heroPose, heroFeet, foilPose, foilFall, grabberPose, shadowAt, stepX, stepTop, surfaceY, ST, LANDING, B, SRC, PROPS, S };
+export const _stairsTest = { TV_TOUCH, TV_FALL, tvFall: (s: number) => tvFall(s), clearedAt, BACK, tileAt, TILE_Y, headTop: (p: Pose) => headTop(p), CLASH_PILL, pills, pillW, heroP, heroPose, heroFeet, foilPose, foilFall, grabberPose, shadowAt, stepX, stepTop, surfaceY, ST, LANDING, B, SRC, PROPS, S };
