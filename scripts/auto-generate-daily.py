@@ -997,7 +997,17 @@ def fixture_video(pin, slot):
     return video, res, entry
 
 
+def held(pin):
+    """Owner hold ({"<slot>": {"hold": true, "why": ...}} in config/slot-pins.json): the slot gets NO video. The 11:43 PM PKT
+    Dec 10 policy lock forbids an unvoiced legacy auto-rotation video when no compliant build is ready, so a held slot is
+    skipped by the workflow's check job (a successful run, no render, nothing delivered) and refused by the picker."""
+    return bool(pin and pin.get("hold"))
+
+
 def cmd_race(hist, slot, dry=False, layout=None):
+    if held(slot_pin(slot)):  # checked before any --layout override, so no layout can bypass a hold (Codex QA, PR #60)
+        print(f"✗ HELD: slot {slot} is on owner hold ({slot_pin(slot).get('why', 'no reason given')}) — no video is made for it")
+        return 1
     pin = None if layout else slot_pin(slot)
     if pin and pin.get("fixture"):
         video, res, entry = fixture_video(pin, slot)
@@ -1068,8 +1078,10 @@ def cmd_made_slot(hist, slot):
     """Workflow gate: go=false when this 4-hour slot already has its video (unless FORCE=true) — 6 videos a day."""
     done = [h for h in hist["used"] if h.get("slot") == slot and h.get("source", "daily") == "daily"]
     force = os.getenv("FORCE", "").strip().lower() == "true"
-    go = force or not done
-    msg = (f"Slot {slot} already has its video ({done[-1]['video_id']}) — nothing to do." if done and not force
+    hold = held(slot_pin(slot))
+    go = not hold and (force or not done)
+    msg = (f"Slot {slot} is on owner hold ({slot_pin(slot).get('why', '')}) — no video for this slot." if hold
+           else f"Slot {slot} already has its video ({done[-1]['video_id']}) — nothing to do." if done and not force
            else f"Slot {slot} has a video, but 'force' is on — making another one." if done else f"No video for slot {slot} yet — making it.")
     print(msg)
     if os.getenv("GITHUB_OUTPUT"):

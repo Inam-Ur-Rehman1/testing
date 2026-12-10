@@ -19,5 +19,9 @@
   "20261210-16": {
     "fixture": "config/fixtures/stairs-discipline-distraction.json",
     "why": "Gemini Dec 10 2:16 PM PKT [MERGE APPROVED FOR CLAUDE CODE: PR #54]: Discipline Doesn't Negotiate (Codex QA PASSED 94e03f5) at 9 PM PKT, single slot only"
+  },
+  "20261210-20": {
+    "hold": true,
+    "why": "owner policy lock Dec 10 11:43 PM PKT: every slot from 1:00 AM PKT Dec 11 needs a distinct story + unique ElevenLabs VO; no compliant build is QA-passed for 1 AM, so the slot is held (no legacy auto-rotation video)"
   }
 }

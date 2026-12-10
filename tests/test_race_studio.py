@@ -2183,6 +2183,56 @@ class PinnedFixtureGateTests(unittest.TestCase):
         self.assertTrue(self.hist["used"][-1]["pinned_fixture"])
 
 
+class SlotHoldTests(unittest.TestCase):
+    """Owner policy lock, Dec 10 11:43 PM PKT: a slot with no compliant (distinct story + voiced) build is held — the
+    workflow's check job says go=false (no render, nothing delivered, a successful run so nothing retries), even with
+    force, and the picker refuses it without writing scripts.json or history."""
+
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location("agd_hold", ROOT / "scripts/auto-generate-daily.py")
+        self.agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(self.agd)
+        self.tmp = Path(tempfile.mkdtemp())
+        pins = self.tmp / "pins.json"
+        pins.write_text(json.dumps({"20991231-20": {"hold": True, "why": "test"}}))
+        self.agd.SLOT_PINS = pins
+        self.agd.HIST = self.tmp / "used-topics.json"
+        self.written = []
+        self.agd.write_race = lambda video, rep: self.written.append(video["id"])
+
+    def gate(self, slot, force):
+        out = self.tmp / "out.txt"; out.write_text("")
+        env = {"GITHUB_OUTPUT": str(out), "FORCE": "true" if force else "false"}
+        with mock.patch.dict(os.environ, env):
+            self.assertEqual(self.agd.cmd_made_slot({"used": []}, slot), 0)
+        return out.read_text().strip()
+
+    def test_held_slot_is_skipped_even_with_force(self):
+        self.assertEqual(self.gate("20991231-20", False), "go=false")
+        self.assertEqual(self.gate("20991231-20", True), "go=false")
+        self.assertEqual(self.gate("20991231-16", False), "go=true")  # other slots unaffected
+
+    def test_picker_refuses_a_held_slot_with_or_without_a_layout(self):
+        for layout in (None, "the-mine", "smart-vs-hard"):
+            for dry in (True, False):
+                hist = {"used": []}
+                self.assertEqual(self.agd.cmd_race(hist, "20991231-20", dry=dry, layout=layout), 1, (layout, dry))
+                self.assertEqual(self.written, [])
+                self.assertEqual(hist["used"], [])
+                self.assertFalse(self.agd.HIST.exists())
+
+    def test_releasing_the_hold_restores_the_slot(self):
+        pins = self.tmp / "pins.json"
+        pins.write_text(json.dumps({}))  # hold removed → normal gate + picker
+        self.assertEqual(self.gate("20991231-20", False), "go=true")
+        self.assertEqual(self.agd.cmd_race({"used": []}, "20991231-20", dry=True), 0)
+        fx = json.loads((ROOT / "config/fixtures/stone-doer-overthinker.json").read_text())
+        p = self.tmp / "fx.json"; p.write_text(json.dumps(fx))
+        pins.write_text(json.dumps({"20991231-20": {"fixture": str(p)}}))  # hold replaced by a fixture pin
+        self.assertEqual(self.gate("20991231-20", False), "go=true")
+        self.assertEqual(self.agd.cmd_race({"used": []}, "20991231-20", dry=False), 0)
+        self.assertEqual(self.written, [fx["id"]])
+
+
 class ReferenceDurationTests(unittest.TestCase):
     """Owner rule, Dec 10 2026 (relayed + approved by Gemini): a reference-led fixture runs within ±3 s of its reference's own
     runtime; fixtures without a reference keep 18–22 s; the 30 s cached tracks cross-fade into a second pass for a longer
