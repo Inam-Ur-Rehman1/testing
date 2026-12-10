@@ -910,6 +910,24 @@
       "slot": "20261209-20",
       "source": "daily",
       "pinned_fixture": "config/fixtures/puck-power-angle-touch-20261209-20.json"
+    },
+    {
+      "key": "smart-vs-hard:FORCE+LEVERAGE|wheel-600kg",
+      "format": "race",
+      "layout": "smart-vs-hard",
+      "racers": [
+        "FORCE",
+        "LEVERAGE"
+      ],
+      "winner": "LEVERAGE",
+      "spotlight_palette": "silver-blue",
+      "music": "race-track-7.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "smart-force-leverage-20261210-00",
+      "date": "2026-12-10",
+      "slot": "20261210-00",
+      "source": "daily"
     }
   ]
 }
