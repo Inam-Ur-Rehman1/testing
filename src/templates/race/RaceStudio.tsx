@@ -56,12 +56,41 @@ export const jumpGate = (frame: number, jumps: number[], fps: number) => {
 export const musicVolume = (r: { music?: { track?: string }; events?: { at: number }[] }, frame: number, total: number, fps: number) =>
   (r.music?.track ? MUSIC_TRACK : MUSIC) * jumpGate(frame, (r.events ?? []).map((e) => fr(e.at)), fps) * musicFade(frame, total, fps);
 export const OPEN_HIT = { name: "deep-hit", at: 0, volume: 0.9 } as const;
+// Reference-matched runtimes (owner rule, Dec 10 2026: a reference-led video runs within ±2–3 s of its reference, e.g. ~36.9 s):
+// the cached ElevenLabs tracks are 30 s, so a longer video plays the same track again from its start, cross-faded over
+// TRACK_XFADE_S, until the end (no silence, no extra generation). A video up to 30 s gets exactly one pass, as before.
+// The tracks' own tails differ (some fade or go silent before 30 s), so a long fixture names race.music.loop_s = where its
+// track's music ends (measured), and the cross-fade sits before that point.
+export const TRACK_S = 30, TRACK_XFADE_S = 1;
+export const musicSegments = (total: number, fps: number, trackS = TRACK_S, xfade = TRACK_XFADE_S) => {
+  const len = Math.round(trackS * fps), step = len - Math.round(xfade * fps), out: { from: number; dur: number }[] = [];
+  // guard (Codex re-QA, Dec 10): at most two passes ever overlap, so each step must be at least the cross-fade; a shorter
+  // (or NaN) loop plays one pass instead of stacking clips
+  if (total <= len || !(step >= Math.round(xfade * fps))) return [{ from: 0, dur: total }];
+  for (let from = 0; from < total; from += step) out.push({ from, dur: Math.min(len, total - from) });
+  return out;
+};
+// the cross-fade gain of segment k at its own frame t: the next pass fades in while this one fades out (equal power)
+export const segmentGain = (k: number, n: number, t: number, dur: number, fps: number, xfade = TRACK_XFADE_S) => {
+  const x = Math.round(xfade * fps);
+  const inG = k === 0 ? 1 : Math.sin((Math.PI / 2) * Math.min(1, t / x));
+  const outG = k === n - 1 ? 1 : Math.cos((Math.PI / 2) * Math.max(0, Math.min(1, (t - (dur - x)) / x)));
+  return inG * outG;
+};
 
 const P2 = (v: number) => v.toFixed(3);
 // volume over the final 0.5 s, in video frames (60 fps race videos → the last 30 frames)
 export const endFade = (frame: number, total: number, fps: number) =>
   interpolate(frame, [total - 1 - END_FADE_S * fps, total - 1], [1, 0], { ...CLAMP, easing: Easing.inOut(Easing.sin) });
-export const musicFile = (video: VideoSpec) => video.audio ?? `race/${video.id}.mp3`;
+export const musicFile = (video: VideoSpec) => video.audio ?? video.race?.music?.track ?? `race/${video.id}.mp3`;
+// one rule for which file plays and whether it loops (Codex re-QA, Dec 10; mirrors race_studio.music_loop_failures and
+// generate-audio-assets.py normalize_music): `audio` wins, else race.music.track; only a cached race-track-N.mp3 loops —
+// the per-video procedural synth is already exactly as long as the video
+export const CACHED_TRACK = /^race-track-\d+\.mp3$/;
+export const musicPlan = (video: VideoSpec, total: number, fps: number) => {
+  const file = musicFile(video);
+  return { file, segments: CACHED_TRACK.test(file) ? musicSegments(total, fps, video.race?.music?.loop_s ?? TRACK_S) : [{ from: 0, dur: total }] };
+};
 
 // cached ElevenLabs SFX (only when the generator found them): an impact layered on every shake frame (each fail / landing /
 // time jump), a whoosh into every attention push-in and every fail close-up
@@ -91,6 +120,7 @@ export const HEADER_OUT = 4; // ticks
 export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
+  const plan = musicPlan(video, durationInFrames, fps);
   const f = (frame * TICK) / fps; // the race clock in ticks of 1/30 s: continuous, so 60 fps samples every motion twice as often
   const r = raceOf(video);
   const kit = KITS[r.layout];
@@ -135,7 +165,11 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
       {/* v3: the winner's 0.4 s celebration, then the 2–3 word punchline stamp over the final 0.6 s, looping straight to frame 0 */}
       {r.stamp && <Stamp text={r.stamp} at={promptAt} />}
       <Grain />
-      <Audio src={staticFile(`audio/${musicFile(video)}`)} volume={(t) => (MUSIC_FADE_IN > 0 ? interpolate(t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * musicVolume(r, t, durationInFrames, fps)} />
+      {plan.segments.map((sg, k, all) => (
+        <Sequence key={`m${k}`} from={sg.from} durationInFrames={sg.dur} layout="none">
+          <Audio src={staticFile(`audio/${plan.file}`)} volume={(t) => (MUSIC_FADE_IN > 0 ? interpolate(sg.from + t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * musicVolume(r, sg.from + t, durationInFrames, fps) * segmentGain(k, all.length, t, sg.dur, fps)} />
+        </Sequence>
+      ))}
       {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={sfxFile(s.name, r.sfx_pack?.swap)} at={s.at} volume={s.volume} total={durationInFrames} fps={fps} />)}
     </AbsoluteFill>
   );

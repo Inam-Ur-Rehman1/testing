@@ -338,6 +338,23 @@ def prune_sfx(race, root=None):
     return True
 
 
+def normalize_music(v):
+    """One rule with RaceStudio.musicPlan / race_studio.music_loop_failures (Codex re-QA, Dec 10): a cached race-track-N.mp3
+    named in only one of `audio` / race.music.track is copied into the other, so preparation and the renderer agree on the
+    file. A procedural video (no track, audio race/<id>.mp3 or none) is left alone. Returns True when it changed v."""
+    import re
+    m = v["race"].setdefault("music", {})
+    track, audio = m.get("track"), v.get("audio")
+    cached = lambda x: isinstance(x, str) and re.fullmatch(r"race-track-\d+\.mp3", x)
+    if track and not audio and cached(track):
+        v["audio"] = track
+        return True
+    if audio and not track and cached(audio):
+        m["track"] = audio
+        return True
+    return False
+
+
 def race_music(path_json="scripts.json"):
     """Music for each race video in scripts.json. A video that rotates onto a cached ElevenLabs track (public/audio/
     race-track-N.mp3, made on demand by scripts/generate-elevenlabs-music.py) needs nothing — no API call here, ever. If
@@ -352,7 +369,8 @@ def race_music(path_json="scripts.json"):
         if v.get("template") != "race" or not race:
             continue
         changed |= prune_sfx(race)  # before the cached-music return: both paths drop only the missing SFX (QA, PR #33)
-        m = race.get("music", {})
+        m = race.setdefault("music", {})
+        changed |= normalize_music(v)
         track = m.get("track")
         if track and os.path.exists(os.path.join(ROOT, "public", "audio", track)):
             print(f"{v['id']}: cached ElevenLabs track {track} (0 credits)")

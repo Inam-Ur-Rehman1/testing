@@ -6,6 +6,7 @@ The daily workflow runs every 4 hours (cron "0 */4 * * *") and makes ONE video p
 cast drawn from the trait libraries below (a cast is never repeated; the winner trait doesn't come back within the last
 7 videos — the barbell's mystery ??? is exempt), jittered beats, a rotated palette and its own synth track.
 """
+import math
 import json
 import random
 import re
@@ -42,6 +43,35 @@ LEVER_GAP = 3
 STATIONARY_GAP = 3
 BARBELL_GAP = 5
 SECONDS = (18.0, 22.0)
+# Reference-matched runtime (owner rule, Dec 10 2026, relayed + approved by Gemini in the brief doc): a video built 1-to-1 from a
+# reference runs within ±REF_TOL s of the reference's own runtime (a 36.9 s reference → 33.9–39.9 s) instead of the 18–22 s
+# window. Only for owner-pinned fixtures that carry {"reference": {"id": <YouTube id>, "seconds": <reference runtime>}}.
+REF_TOL = 3.0
+
+
+def _duration(x):
+    """A finite, positive number of seconds (bools excluded), else None."""
+    return float(x) if isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) and x > 0 else None
+
+
+def runtime_failures(video):
+    """The runtime rule for a pinned fixture: reference-matched (±REF_TOL s) when it names its reference, else SECONDS."""
+    r = video.get("race") or video
+    sec = _duration(r.get("seconds"))
+    if sec is None:
+        return [f"runtime {r.get('seconds')!r} is not a finite positive number of seconds"]
+    if "reference" in video:
+        ref = video["reference"]
+        rid = ref.get("id") if isinstance(ref, dict) else None
+        src = _duration(ref.get("seconds")) if isinstance(ref, dict) else None
+        if not (isinstance(rid, str) and rid.strip() and src is not None):
+            return ["reference must be {\"id\": <YouTube id string>, \"seconds\": <finite positive reference runtime>}"]
+        if abs(sec - src) > REF_TOL + 1e-9:
+            return [f"runtime {sec} s is not within ±{REF_TOL:.0f} s of the reference's {src} s"]
+        return []
+    return [] if SECONDS[0] <= sec <= SECONDS[1] else [f"runtime {sec} s outside {SECONDS[0]:.0f}–{SECONDS[1]:.0f} s"]
+
+
 # v3 beats (user, 2026-12-07; 48 h data: viewers stay through the race and swipe at 0:17–0:20 once the winner is clear) — a
 # twist inside 0:03–0:05, the next ≈ 4.6 s apart, the decisive late overtake ≈ 1.7 s before the win, the win itself ~1.5 s
 # later than before (18.3 s), then a 0.4 s celebration pose and the 2–3 word stamp + prompt overlay for 0.6 s → ≈ 19.3 s,
@@ -77,6 +107,61 @@ def cached_tracks(root=ROOT):
     except (OSError, ValueError):
         return []
     return [t for t in MUSIC_TRACKS if (root / "public" / "audio" / t).exists() and str(known.get(t, {}).get("licence", "")).startswith("commercial:")]
+
+
+# Usable length of each cached track (Codex QA on PR #53, Dec 10): "usable_s" in the manifest = the end of the last 50 ms
+# window of the decoded mono audio whose RMS is above USABLE_DB (e.g. race-track-8 decodes to 29.05 s and is silent from
+# 28.75 s; ReferenceDurationTests re-measures every track with ffmpeg). A video longer than one pass loops the track at race.music.loop_s (default TRACK_S): the
+# outgoing pass fades out over the TRACK_XFADE_S before loop_s, so loop_s must not pass the track's usable end.
+TRACK_S, TRACK_XFADE_S, USABLE_DB = 30.0, 1.0, -50
+
+
+def track_usable_s(track, root=ROOT):
+    """The measured usable end of a cached track (seconds), or None when the manifest has no measurement."""
+    try:
+        known = {x["file"]: x for x in json.loads((root / "public" / "audio" / "race-tracks.json").read_text(encoding="utf-8")).get("tracks", [])}
+    except (OSError, ValueError):
+        return None
+    return _duration(known.get(track, {}).get("usable_s"))
+
+
+CACHED_TRACK = re.compile(r"race-track-\d+\.mp3")  # RaceStudio.tsx CACHED_TRACK: only these loop
+
+
+def is_cached_track(name):
+    return isinstance(name, str) and bool(CACHED_TRACK.fullmatch(name))
+
+
+LOOP_FPS = 60  # the race videos' frame rate: musicSegments steps by round(loop·fps) − round(xfade·fps) frames
+
+
+def music_loop_failures(video, root=ROOT):
+    """Codex QA on PR #53: the cached track a video actually plays (top-level `audio`, which RaceStudio's musicFile loads,
+    and race.music.track must agree) has to cover the whole video — one pass ends by the track's measured usable end, and a
+    longer video loops it at race.music.loop_s ≤ usable end, with a cross-fade step of at least one frame."""
+    r = video.get("race") or video
+    music = r.get("music") or {}
+    track, audio = music.get("track"), video.get("audio")
+    if track and audio and audio != track:
+        return [f"audio {audio!r} and race.music.track {track!r} disagree — the renderer plays `audio`"]
+    if bool(track) != bool(audio) and is_cached_track(track or audio):
+        return [f"a cached track needs both `audio` and race.music.track set to {track or audio!r} (only one is set)"]
+    asset = track if is_cached_track(track) else None
+    sec = _duration(r.get("seconds"))
+    if not asset or sec is None:
+        return []  # the per-video procedural synth is made exactly as long as the video
+    loop = _duration(music.get("loop_s", TRACK_S))
+    x = round(TRACK_XFADE_S * LOOP_FPS)
+    if loop is None or round(loop * LOOP_FPS) - x < x:
+        return [f"music loop_s {music.get('loop_s')!r} must be a finite number ≥ {2 * TRACK_XFADE_S:g} s (each step ≥ the cross-fade, so at most two passes overlap)"]
+    usable = track_usable_s(asset, root)
+    if usable is None:
+        return [] if sec <= SECONDS[1] else [f"{asset} has no measured usable_s in race-tracks.json — refused for a {sec} s video"]
+    if sec <= loop:
+        return [] if sec <= usable + 1e-9 else [f"{asset} goes silent at {usable} s, before the {sec} s video ends — set race.music.loop_s ≤ {usable}"]
+    if loop > usable + 1e-9:
+        return [f"{asset} goes silent at {usable} s but would loop at {loop} s — set race.music.loop_s ≤ {usable}"]
+    return []
 
 
 def track_styles(root=ROOT):

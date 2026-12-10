@@ -10,7 +10,8 @@
       "loudness_lufs": -11.1,
       "prompt": "Driving dark phonk instrumental for a high-stakes race, 128 BPM, minor key. Starts instantly at full energy on the first beat with a punchy kick and distorted 808 bass, a tense cowbell lead and a gritty arpeggio. A riser builds from 7 to 11 seconds, then a hard beat drop at 11 seconds with heavier bass. Tight, loud, clean mix that stays intense to the end. Instrumental only: no vocals, no voice, no spoken words, no choir, no lyrics.",
       "licence": "commercial:starter",
-      "generated": "2026-12-04"
+      "generated": "2026-12-04",
+      "usable_s": 30.0
     },
     {
       "file": "race-track-2.mp3",
@@ -22,7 +23,8 @@
       "loudness_lufs": -10.2,
       "prompt": "High-tension retro synthwave race instrumental, 124 BPM, four-on-the-floor kick from the very first beat, side-chained saw bass, pulsing 16th-note arpeggio and gated snares. Snare-roll build-up from 8 to 12 seconds, then a big beat drop at 12 seconds with a brighter lead synth. Driving, motivational, cinematic. Instrumental only: no vocals, no voice, no spoken words, no choir, no lyrics.",
       "licence": "commercial:starter",
-      "generated": "2026-12-04"
+      "generated": "2026-12-04",
+      "usable_s": 29.75
     },
     {
       "file": "race-track-3.mp3",
@@ -34,7 +36,8 @@
       "loudness_lufs": -10.0,
       "prompt": "Aggressive drift phonk instrumental, 140 BPM, heavy sliding 808s and a fast hi-hat groove from second zero, dark detuned bell melody, tense and relentless. Short filtered build from 9 to 12 seconds, then a slamming drop at 12 seconds. Punchy, competitive, high energy throughout. Instrumental only: no vocals, no voice, no spoken words, no choir, no lyrics.",
       "licence": "commercial:starter",
-      "generated": "2026-12-04"
+      "generated": "2026-12-04",
+      "usable_s": 29.5
     },
     {
       "file": "race-track-4.mp3",
@@ -46,7 +49,8 @@
       "loudness_lufs": -10.1,
       "prompt": "Epic hybrid electronic motivational instrumental, 130 BPM: big synth bass, pounding drums and staccato string-synth stabs from the first beat, rising tension like a final sprint. Clean build-up with a riser from 8 to 12 seconds, then a powerful beat drop at 12 seconds with a soaring lead. Triumphant but tense. Instrumental only: no vocals, no voice, no spoken words, no choir, no lyrics.",
       "licence": "commercial:starter",
-      "generated": "2026-12-04"
+      "generated": "2026-12-04",
+      "usable_s": 30.0
     },
     {
       "file": "race-track-5.mp3",
@@ -59,7 +63,8 @@
       "loudness_lufs": -10.1,
       "prompt": "Heavy super-slowed Brazilian phonk instrumental, dark funk groove at 88 BPM, hypnotic and confident. Starts instantly on the first beat with a deep distorted 808 sub-bass, a slow swung cowbell pattern and a crunchy half-time kick and clap. Dark detuned bell melody, wide reverb, slowed-down tape feel. A short filtered build from 8 to 11 seconds, then the full sub-bass groove drops back in at 11 seconds. Smooth, heavy, cool and relentless to the end. Instrumental only: no vocals, no voice, no spoken words, no choir, no lyrics.",
       "licence": "commercial:starter",
-      "generated": "2026-12-04"
+      "generated": "2026-12-04",
+      "usable_s": 28.35
     },
     {
       "file": "race-track-6.mp3",
@@ -72,7 +77,8 @@
       "loudness_lufs": -10.4,
       "prompt": "Dark slowed funk phonk instrumental, 86 BPM, massive deep sub-bass and punchy distorted 808 slides from second zero, a lazy swung hi-hat and cowbell groove, eerie slowed vocal-free synth pad and a minor-key bell hook. Laid-back but powerful, like effortless control. Brief breakdown from 9 to 11 seconds, then a heavy bass drop at 11 seconds. Clean, loud, hypnotic mix. Instrumental only: no vocals, no voice, no spoken words, no choir, no lyrics.",
       "licence": "commercial:starter",
-      "generated": "2026-12-04"
+      "generated": "2026-12-04",
+      "usable_s": 29.45
     },
     {
       "file": "race-track-7.mp3",
@@ -85,7 +91,8 @@
       "loudness_lufs": -10.1,
       "prompt": "Super-slowed dark Brazilian funk phonk instrumental at 82 BPM, moody tension from the first beat. Heavy rumbling 808 sub-bass with long pitch slides, a slow syncopated tamborzao kick pattern, crisp half-time snare, a haunting slowed minor-key synth lead and dark reverb. Tension builds from 8 to 11 seconds, then a heavy sub-bass drop at 11 seconds, menacing and steady to the end. Instrumental only: no vocals, no voice, no spoken words, no choir, no lyrics.",
       "licence": "commercial:starter",
-      "generated": "2026-12-07"
+      "generated": "2026-12-07",
+      "usable_s": 29.3
     },
     {
       "file": "race-track-8.mp3",
@@ -98,7 +105,8 @@
       "loudness_lufs": -10.6,
       "prompt": "Slow heavy Brazilian phonk / dark funk instrumental at 86 BPM, starts instantly with a distorted deep 808 bassline and a dragging swung cowbell, slowed-tape texture, dark atmospheric pad and a tense plucked minor melody. A filtered breakdown from 9 to 11 seconds, then the full groove slams back at 11 seconds with massive sub-bass. Hypnotic, confident, clean loud mix. Instrumental only: no vocals, no voice, no spoken words, no choir, no lyrics.",
       "licence": "commercial:starter",
-      "generated": "2026-12-07"
+      "generated": "2026-12-07",
+      "usable_s": 28.75
     }
   ],
   "sfx": [
