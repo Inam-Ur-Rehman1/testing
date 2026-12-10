@@ -863,7 +863,7 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
     def test_the_mix_fades_and_gaps_the_cached_track(self):
         studio = read(f"{RACE_DIR}/RaceStudio.tsx")
         self.assertIn("MUSIC_FADE_S = 0.5, JUMP_GAP_S = 0.3", studio)
-        self.assertIn("musicVolume(r, t, durationInFrames, fps)", studio)
+        self.assertIn("musicVolume(r, sg.from + t, durationInFrames, fps)", studio)
         self.assertIn("packSfx(r,", studio)
         self.assertIn("alimiter=limit=0.63", read("scripts/render-all.mjs"))  # AAC peaks stay ≤ -1 dBFS
         script = read("scripts/generate-elevenlabs-music.py")
@@ -2093,3 +2093,45 @@ class StoneRollPinTests(unittest.TestCase):
         self.assertEqual([k for k, v in pins.items() if v.get("fixture", "").endswith("stone-doer-overthinker.json")], ["20261210-12"])
         v = json.loads((ROOT / pins["20261210-12"]["fixture"]).read_text())
         self.assertEqual((v["race"]["layout"], v["race"]["seconds"]), ("stone-roll", 19.3))
+
+
+class ReferenceDurationTests(unittest.TestCase):
+    """Owner rule, Dec 10 2026 (relayed + approved by Gemini): a reference-led fixture runs within ±3 s of its reference's own
+    runtime; fixtures without a reference keep 18–22 s; the 30 s cached tracks cross-fade into a second pass for a longer
+    video, so the music never stops early, and a ≤ 30 s video still plays exactly one pass."""
+
+    def test_runtime_rule(self):
+        f = rs.runtime_failures
+        self.assertEqual(f({"race": {"seconds": 36.9}, "reference": {"id": "i5G0qYx9_kY", "seconds": 36.9}}), [])
+        self.assertEqual(f({"race": {"seconds": 34.0}, "reference": {"id": "i5G0qYx9_kY", "seconds": 36.9}}), [])
+        self.assertTrue(f({"race": {"seconds": 33.5}, "reference": {"id": "i5G0qYx9_kY", "seconds": 36.9}}))
+        self.assertTrue(f({"race": {"seconds": 19.3}, "reference": {"id": "i5G0qYx9_kY", "seconds": 36.9}}))
+        self.assertTrue(f({"race": {"seconds": 36.9}, "reference": {"seconds": 36.9}}))  # must name the source
+        self.assertEqual(f({"race": {"seconds": 19.3}}), [])
+        self.assertTrue(f({"race": {"seconds": 36.9}}))
+        for slot, pin in json.loads((ROOT / "config/slot-pins.json").read_text()).items():
+            if pin.get("fixture"):
+                self.assertEqual(f(json.loads((ROOT / pin["fixture"]).read_text())), [], slot)
+
+    def test_music_loops_with_a_crossfade(self):
+        res = run_bundled(f"""
+import {{ musicSegments, segmentGain }} from "{(ROOT / RACE_DIR).as_posix()}/RaceStudio.tsx";
+const fps = 60, out: any = {{}};
+for (const sec of [19.3, 30, 36.9, 62]) {{
+  const total = Math.round(sec * fps), seg = musicSegments(total, fps);
+  let gap = 0, power = 0;
+  for (let f = 0; f < total; f++) {{
+    let p = 0, live = 0;
+    seg.forEach((s, k) => {{ if (f >= s.from && f < s.from + s.dur) {{ live++; p += segmentGain(k, seg.length, f - s.from, s.dur, fps) ** 2; }} }});
+    if (!live) gap++; power = Math.max(power, Math.abs(p - 1));
+  }}
+  out[sec] = {{ n: seg.length, gap, power, end: seg[seg.length - 1].from + seg[seg.length - 1].dur - total, longest: Math.max(...seg.map((s) => s.dur)) }};
+}}
+console.log(JSON.stringify(out));
+""")
+        self.assertEqual((res["19.3"]["n"], res["30"]["n"]), (1, 1))
+        self.assertEqual(res["36.9"]["n"], 2)
+        for sec, x in res.items():
+            self.assertEqual((x["gap"], x["end"]), (0, 0), sec)
+            self.assertLess(x["power"], 1e-9, sec)  # equal-power cross-fade: no dip, no bump
+            self.assertLessEqual(x["longest"], 30 * 60, sec)

@@ -42,6 +42,23 @@ LEVER_GAP = 3
 STATIONARY_GAP = 3
 BARBELL_GAP = 5
 SECONDS = (18.0, 22.0)
+# Reference-matched runtime (owner rule, Dec 10 2026, relayed + approved by Gemini in the brief doc): a video built 1-to-1 from a
+# reference runs within ±REF_TOL s of the reference's own runtime (a 36.9 s reference → 33.9–39.9 s) instead of the 18–22 s
+# window. Only for owner-pinned fixtures that carry {"reference": {"id": <YouTube id>, "seconds": <reference runtime>}}.
+REF_TOL = 3.0
+
+
+def runtime_failures(video):
+    """The runtime rule for a pinned fixture: reference-matched (±REF_TOL s) when it names its reference, else SECONDS."""
+    r, ref = video.get("race") or video, video.get("reference")
+    sec = r.get("seconds", 0)
+    if ref:
+        if not (isinstance(ref, dict) and ref.get("id") and isinstance(ref.get("seconds"), (int, float)) and ref["seconds"] > 0):
+            return ["reference must be {\"id\": <YouTube id>, \"seconds\": <reference runtime>}"]
+        if abs(sec - ref["seconds"]) > REF_TOL + 1e-9:
+            return [f"runtime {sec} s is not within ±{REF_TOL:.0f} s of the reference's {ref['seconds']} s"]
+        return []
+    return [] if SECONDS[0] <= sec <= SECONDS[1] else [f"runtime {sec} s outside {SECONDS[0]:.0f}–{SECONDS[1]:.0f} s"]
 # v3 beats (user, 2026-12-07; 48 h data: viewers stay through the race and swipe at 0:17–0:20 once the winner is clear) — a
 # twist inside 0:03–0:05, the next ≈ 4.6 s apart, the decisive late overtake ≈ 1.7 s before the win, the win itself ~1.5 s
 # later than before (18.3 s), then a 0.4 s celebration pose and the 2–3 word stamp + prompt overlay for 0.6 s → ≈ 19.3 s,

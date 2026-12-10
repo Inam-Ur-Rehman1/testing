@@ -56,6 +56,23 @@ export const jumpGate = (frame: number, jumps: number[], fps: number) => {
 export const musicVolume = (r: { music?: { track?: string }; events?: { at: number }[] }, frame: number, total: number, fps: number) =>
   (r.music?.track ? MUSIC_TRACK : MUSIC) * jumpGate(frame, (r.events ?? []).map((e) => fr(e.at)), fps) * musicFade(frame, total, fps);
 export const OPEN_HIT = { name: "deep-hit", at: 0, volume: 0.9 } as const;
+// Reference-matched runtimes (owner rule, Dec 10 2026: a reference-led video runs within ±2–3 s of its reference, e.g. ~36.9 s):
+// the cached ElevenLabs tracks are 30 s, so a longer video plays the same track again from its start, cross-faded over
+// TRACK_XFADE_S, until the end (no silence, no extra generation). A video up to 30 s gets exactly one pass, as before.
+export const TRACK_S = 30, TRACK_XFADE_S = 1;
+export const musicSegments = (total: number, fps: number, trackS = TRACK_S, xfade = TRACK_XFADE_S) => {
+  const len = Math.round(trackS * fps), step = len - Math.round(xfade * fps), out: { from: number; dur: number }[] = [];
+  if (total <= len) return [{ from: 0, dur: total }];
+  for (let from = 0; from < total; from += step) out.push({ from, dur: Math.min(len, total - from) });
+  return out;
+};
+// the cross-fade gain of segment k at its own frame t: the next pass fades in while this one fades out (equal power)
+export const segmentGain = (k: number, n: number, t: number, dur: number, fps: number, xfade = TRACK_XFADE_S) => {
+  const x = Math.round(xfade * fps);
+  const inG = k === 0 ? 1 : Math.sin((Math.PI / 2) * Math.min(1, t / x));
+  const outG = k === n - 1 ? 1 : Math.cos((Math.PI / 2) * Math.max(0, Math.min(1, (t - (dur - x)) / x)));
+  return inG * outG;
+};
 
 const P2 = (v: number) => v.toFixed(3);
 // volume over the final 0.5 s, in video frames (60 fps race videos → the last 30 frames)
@@ -135,7 +152,11 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
       {/* v3: the winner's 0.4 s celebration, then the 2–3 word punchline stamp over the final 0.6 s, looping straight to frame 0 */}
       {r.stamp && <Stamp text={r.stamp} at={promptAt} />}
       <Grain />
-      <Audio src={staticFile(`audio/${musicFile(video)}`)} volume={(t) => (MUSIC_FADE_IN > 0 ? interpolate(t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * musicVolume(r, t, durationInFrames, fps)} />
+      {(r.music?.track ? musicSegments(durationInFrames, fps) : [{ from: 0, dur: durationInFrames }]).map((sg, k, all) => (
+        <Sequence key={`m${k}`} from={sg.from} durationInFrames={sg.dur} layout="none">
+          <Audio src={staticFile(`audio/${musicFile(video)}`)} volume={(t) => (MUSIC_FADE_IN > 0 ? interpolate(sg.from + t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * musicVolume(r, sg.from + t, durationInFrames, fps) * segmentGain(k, all.length, t, sg.dur, fps)} />
+        </Sequence>
+      ))}
       {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={sfxFile(s.name, r.sfx_pack?.swap)} at={s.at} volume={s.volume} total={durationInFrames} fps={fps} />)}
     </AbsoluteFill>
   );

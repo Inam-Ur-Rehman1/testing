@@ -984,6 +984,7 @@ def fixture_video(pin, slot):
     res = {k: [] for k in RACE_RULES}
     res["advertiser_friendly"] = safety_failures(text)
     res["honest_metadata"] = upload_meta.validate_race(video["upload_meta"])
+    res["structure"] = race_studio.runtime_failures(video)
     racers = video["race"]["racers"]
     entry = {"key": f"{video['race']['layout']}:{'|'.join(r['name'] for r in racers)}", "format": "race", "layout": video["race"]["layout"],
              "racers": [r["name"] for r in racers], "winner": next(r["name"] for r in racers if r.get("winner")),
