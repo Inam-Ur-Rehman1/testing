@@ -2081,3 +2081,15 @@ console.log(JSON.stringify({{ bad: bad.slice(0, 6), n: bad.length, back, days: [
         self.assertNotIn("stamp", r)
         self.assertFalse(any(k in x for x in r["racers"] for k in ("callout", "slip", "out")))
         self.assertEqual((r["end_prompt"], r["prompt_at"], r["seconds"]), ("WHICH ONE ARE YOU?", 18.7, 19.3))
+
+
+class StoneRollPinTests(unittest.TestCase):
+    """Gemini, Dec 10 11:00 AM PKT: the QA-passed Overthinker vs Doer fixture (PR #51, e433ddc) pinned to 5 PM PKT
+    (20261210-12) only; the neighbouring slots stay on auto-rotation."""
+
+    def test_pinned_to_one_slot_with_the_qa_passed_fixture(self):
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        self.assertEqual(pins["20261210-12"]["fixture"], "config/fixtures/stone-doer-overthinker.json")
+        self.assertEqual([k for k, v in pins.items() if v.get("fixture", "").endswith("stone-doer-overthinker.json")], ["20261210-12"])
+        v = json.loads((ROOT / pins["20261210-12"]["fixture"]).read_text())
+        self.assertEqual((v["race"]["layout"], v["race"]["seconds"]), ("stone-roll", 19.3))
