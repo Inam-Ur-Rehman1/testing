@@ -2376,7 +2376,13 @@ console.log(JSON.stringify({{ bad: bad.slice(0, 6), n: bad.length, noFoot: noFoo
         self.assertEqual(self.fx["reference"], {"id": "i5G0qYx9_kY", "seconds": 36.9})
         # race-track-6 goes silent at 29.0 s: the second pass cross-fades in before that (28.0 → 29.0 s), never in its tail
         self.assertEqual((r["music"]["track"], r["music"]["loop_s"]), ("race-track-6.mp3", 29.0))
-        self.assertIn("musicSegments(durationInFrames, fps, r.music.loop_s ?? TRACK_S)", (ROOT / "src/templates/race/RaceStudio.tsx").read_text())
+        self.assertEqual(rs.music_loop_failures(self.fx), [])
+        plan = run_bundled(f"""
+import {{ musicPlan }} from "{(ROOT / RACE_DIR).as_posix()}/RaceStudio.tsx";
+const p = musicPlan({json.dumps(self.fx)}, Math.round(36.9 * 60), 60);
+console.log(JSON.stringify([p.file, p.segments.map((s) => s.from)]));
+""")
+        self.assertEqual(plan, ["race-track-6.mp3", [0, round(29.0 * 60) - 60]])  # loops at loop_s 29.0, before its 29.45 s usable end
         self.assertEqual(rs.runtime_failures(self.fx), [])
         self.assertEqual(self.fx["upload_meta"]["title"], "Who Makes It Up the Stairs? #shorts")
         self.assertIn('"stair-climb": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true }', (ROOT / "src/templates/race/spec.ts").read_text())
