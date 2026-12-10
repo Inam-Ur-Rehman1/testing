@@ -79,7 +79,7 @@ def voiceover_failures(video):
     return out
 
 
-CAM_KEY_MAX_Z = 1.4  # source-verified push-ins on reference-led pins only (Codex measured ≈ 1.25–1.3× on i5G0qYx9_kY)
+CAM_KEY_MAX_Z = 1.9  # push-ins on reference-led pins only, at the source-verified beats; the owner asked for a visibly closer framing than the source scale (Dec 10)
 
 
 def camera_key_failures(video):

@@ -345,9 +345,11 @@ const Bed: React.FC<{ s: number }> = ({ s }) => {
 // FEAR and DOUBT: two tall shadows rise from the stairs either side of him at 18.0, lean in at 20.0, then sink back into the
 // steps as he keeps climbing (dim shapes stay behind on the steps). Codex QA (Dec 10): both stand clear of him — FEAR below
 // and behind, DOUBT above and ahead — drawn behind him, so neither face nor word ever covers his face or body
-export const SHADOW_GAP = [-165, 178] as const; // base x offset from his hip (FEAR, DOUBT); the lean brings them 24 px closer
+// they close in as the camera pushes in (SQUEEZE_LEAD s before B.close), so the push-in holds on the finished squeeze (Codex QA of 8e88520)
+export const SQUEEZE_LEAD = 0.3;
+export const SHADOW_GAP = [-150, 172] as const; // base x offset from his hip (FEAR, DOUBT); the lean brings them 24 px closer. Dec 10 (owner: a visibly closer push-in): FEAR 15 px and DOUBT 6 px closer, so both fit the 1.85× shot with DISTRACTION staged offstage
 export const shadowAt = (s: number, k: 0 | 1) => {
-  const rise = smooth((s - B.fear - k * 0.15) / 0.6), lean = smooth((s - B.close) / 0.5) * (1 - smooth((s - 22.6) / 0.8));
+  const rise = smooth((s - B.fear - k * 0.15) / 0.6), lean = smooth((s - (B.close - SQUEEZE_LEAD)) / 0.5) * (1 - smooth((s - 22.6) / 0.8));
   const sink = smooth((s - 22.6) / 1.2), hero = heroPose(clamp(s, B.fear, 22.6));
   const x = clamp(hero.x + SHADOW_GAP[k] + (k ? -1 : 1) * 24 * lean, 160, 820), G = surfaceY(x);
   return { x, G, h: 300 * rise * (1 - 0.82 * sink), lean: (k ? -1 : 1) * 6 * lean, alpha: rise * (1 - 0.6 * sink) };

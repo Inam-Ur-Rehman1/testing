@@ -2561,9 +2561,9 @@ console.log(JSON.stringify({{ grab: Math.max(...grab), sq: Math.max(...sq), clas
     def test_source_matched_push_ins(self):
         z = self.res["z"]
         at = lambda s: z[round(s * 60)]
-        self.assertEqual(at(19.7), 1); self.assertAlmostEqual(at(20.5), 1.16); self.assertEqual(at(21.85), 1)
-        self.assertEqual(at(32.6), 1); self.assertAlmostEqual(at(33.35), 1.2); self.assertAlmostEqual(at(33.875), 1.26, places=3); self.assertEqual(at(34.6), 1)
-        self.assertLessEqual(max(abs(a - b) for a, b in zip(z, z[1:])), 0.02)  # eased, no jumps
+        self.assertEqual(at(19.7), 1); self.assertAlmostEqual(at(20.5), 1.85); self.assertEqual(at(21.85), 1)
+        self.assertEqual(at(32.6), 1); self.assertAlmostEqual(at(33.35), 1.5); self.assertAlmostEqual(at(33.875), 1.6, places=3); self.assertEqual(at(34.6), 1)
+        self.assertLessEqual(max(abs(a - b) for a, b in zip(z, z[1:])), 0.055)  # eased, no jumps
         fx = json.loads((ROOT / "config/fixtures/stairs-discipline-distraction.json").read_text())
         self.assertEqual(rs.camera_key_failures(fx), [])
         no_ref = {k: v for k, v in fx.items() if k != "reference"}
@@ -2582,19 +2582,23 @@ import {{ joints }} from "{(ROOT / 'src/templates/viral/rig.tsx').as_posix()}";
 import {{ cameraKeyAt }} from "{(ROOT / RACE_DIR / 'spec.ts').as_posix()}";
 import {{ mixGain }} from "{(ROOT / RACE_DIR / 'RaceStudio.tsx').as_posix()}";
 const r: any = {json.dumps(json.loads((ROOT / "config/fixtures/stairs-discipline-distraction.json").read_text())["race"])};
-let L = 9999, R = -9999, dmin = 9999;
+let L = 9999, R = -9999, dmin = 9999, off = 9999;
 for (let f = Math.round(19.75 * 60); f <= Math.round(21.8 * 60); f++) {{ const s = f / 60, c = cameraKeyAt(r, s) ?? {{ x: 540, y: 850, z: 1 }};
-  const X = (x: number) => 540 + (x - c.x) * c.z, j = joints(T.foilPose(s));
-  for (const p of [j.head, j.sh, j.hip, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft, T.orbAt(s)]) R = Math.max(R, X(p[0] + 14));
-  for (const k of [0, 1] as const) {{ const sd = T.shadowAt(s, k), w = 110 * (sd.h / 300); if (sd.alpha > 0.3) {{ L = Math.min(L, X(sd.x - w / 2 - 6)); R = Math.max(R, X(sd.x + w / 2 + 6)); }} }} }}
+  const X = (x: number) => 540 + (x - c.x) * c.z, j = joints(T.foilPose(s)), h = joints(T.heroPose(s));
+  if (s >= 20.2 && s <= 21.0) for (const p of [j.head, j.sh, j.hip, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft, T.orbAt(s)]) off = Math.min(off, X(p[0] - 32));
+  for (const p of [h.head, h.sh, h.hip, h.aF.h, h.aB.h, h.lF.ft, h.lB.ft]) {{ L = Math.min(L, X(p[0] - 12)); R = Math.max(R, X(p[0] + 12)); }}
+  for (const k of [0, 1] as const) {{ const sd = T.shadowAt(s, k), w = 110 * (sd.h / 300); if (sd.alpha > 0.3) {{ L = Math.min(L, X(sd.x - w / 2 - 8)); R = Math.max(R, X(sd.x + w / 2 + 8)); }} }} }}
 for (let f = Math.round(32.0 * 60); f <= Math.round(34.6 * 60); f++) {{ const s = f / 60, h = joints(T.heroPose(s)), o = T.orbAt(s); dmin = Math.min(dmin, Math.hypot(o[0] - h.head[0], o[1] - h.head[1])); }}
 const sfx = (stairs as any).sfx(r).map((x: any) => [x.name, x.at / 30, x.volume]);
-console.log(JSON.stringify({{ L, R, dmin, sfx, gain: [mixGain(r), mixGain({{}})] }}));
+console.log(JSON.stringify({{ L, R, off, dmin, sfx, gain: [mixGain(r), mixGain({{}})] }}));
 """)
 
-    def test_foil_in_column_during_push_in(self):
+    def test_push_in_stages_the_foil_offstage(self):
+        # owner via Codex (Dec 10): a visibly closer Fear/Doubt push-in; the hero, FEAR and DOUBT stay inside x 100–880 on every
+        # frame 19.75–21.8 s, and DISTRACTION + its orb (with their glow) are fully off the right edge through the 20.2–21.0 hold
         self.assertGreaterEqual(self.res["L"], 100)
         self.assertLessEqual(self.res["R"], 880)
+        self.assertGreaterEqual(self.res["off"], 1080)
 
     def test_orb_clear_of_face(self):
         self.assertGreater(self.res["dmin"], 60)  # head ≈ 27 px + orb 15 px + glow
