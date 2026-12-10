@@ -2135,3 +2135,72 @@ console.log(JSON.stringify(out));
             self.assertEqual((x["gap"], x["end"]), (0, 0), sec)
             self.assertLess(x["power"], 1e-9, sec)  # equal-power cross-fade: no dip, no bump
             self.assertLessEqual(x["longest"], 30 * 60, sec)
+
+
+class StairClimbTests(unittest.TestCase):
+    """Gemini [SCRIPT APPROVED FOR CLAUDE CODE: DISCIPLINE DOESN'T NEGOTIATE], Dec 10 (Codex's source-measured map): one
+    staircase, one fixed wide shot, DISCIPLINE vs DISTRACTION only, the obstacles in the exact source order, 36.9 s
+    (reference-matched). Every 60 fps frame: both bodies inside x 100–880 and below the HUD (y ≥ 430) until DISTRACTION
+    falls; DISCIPLINE always has a planted foot on a step top; he only climbs (except the 8.0–10.5 s drag back); each
+    obstacle appears on the step ahead of his front foot; the two name pills never touch; motion from frame 0."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fx = json.loads((ROOT / "config/fixtures/stairs-discipline-distraction.json").read_text())
+        D = (ROOT / RACE_DIR).as_posix()
+        cls.res = run_bundled(f"""
+import {{ _stairsTest as T }} from "{D}/Stairs.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig.tsx').as_posix()}";
+const r: any = {json.dumps(cls.fx["race"])};
+const bad: any[] = [], noFoot: any[] = [], back: any[] = [], pill: any[] = [];
+const pts = (p: any) => {{ const j = joints(p), s = j.s; return [j.hip, j.sh, [j.head[0], j.head[1] - 24 * s], j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft]; }};
+let prev = -1;
+for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{
+  const t = n / 60, s = t * T.SRC / r.seconds;
+  const who: any[] = [["DISCIPLINE", T.heroPose(s)]]; if (s < T.B.fall) who.push(["DISTRACTION", T.foilPose(s)]);
+  for (const [w, p] of who) for (const q of pts(p)) if (q[0] < 100 || q[0] > 880 || q[1] < 430) {{ bad.push([t.toFixed(3), w, q.map(Math.round)]); break; }}
+  if (s >= T.B.fall) {{ const F = T.foilFall(s), P = T.foilPose(s), a = F.rot * Math.PI / 180, c = [P.x, P.y + 60];
+    if (F.fade > 0.05) for (const q of pts(P)) {{ const x = c[0] + (q[0] - c[0]) * Math.cos(a) - (q[1] - c[1]) * Math.sin(a) + F.dx; if (x < 100 || x > 880) {{ bad.push([t.toFixed(3), "DISTRACTION falling", Math.round(x)]); break; }} }} }}
+  const f = T.heroFeet(T.heroP(s)); if (!f.some((q: any) => Math.abs(q[1] - T.stepTop(Math.floor((q[0] - T.ST.X0) / T.ST.W))) < 0.5)) noFoot.push(t.toFixed(3));
+  const p = T.heroP(s); if (prev >= 0 && p < prev - 1e-9 && !(s > T.B.pull && s <= 10.5)) back.push(t.toFixed(3)); prev = p;
+  const L = T.pills(r, s), names = r.racers.map((x: any) => x.name), hi = r.racers.findIndex((x: any) => x.winner);
+  if (s < T.B.fall && Math.abs(L.hero.x - L.foil.x) < (T.pillW(names[hi]) + T.pillW(names[1 - hi])) / 2 + 20 && Math.abs(L.hero.y - L.foil.y) < 58) pill.push(t.toFixed(3));
+}}
+const at = (b: number) => b * r.seconds / T.SRC;
+const ahead = (["tv", "phone", "food", "slot", "bottles", "bed"] as const).map((k) => {{ const b = (T.B as any)[k]; return [k, Math.floor(T.heroP(b)) + 2, (T.PROPS as any)[k]]; }});
+console.log(JSON.stringify({{ bad: bad.slice(0, 6), n: bad.length, noFoot: noFoot.slice(0, 5), back: back.slice(0, 5), pill: pill.slice(0, 5), ahead,
+  order: Object.values(T.B), move0: Math.max(...[0, 1].map((i) => {{ const a = T.heroFeet(T.heroP(0))[i], b = T.heroFeet(T.heroP(0.1 * T.SRC / r.seconds))[i]; return Math.hypot(a[0] - b[0], a[1] - b[1]); }})), landing: T.heroFeet(T.heroP(T.B.alone + 0.2)).map((q: any) => q[1]), L: T.LANDING }}));
+""")
+
+    def test_bodies_in_column_and_below_hud(self):
+        self.assertEqual(self.res["n"], 0, self.res["bad"])
+
+    def test_a_planted_foot_on_a_step_and_he_only_climbs(self):
+        self.assertEqual(self.res["noFoot"], [])
+        self.assertEqual(self.res["back"], [])
+        self.assertTrue(all(y == self.res["L"]["y"] or y < 2000 for y in self.res["landing"]))
+
+    def test_obstacles_in_source_order_one_step_ahead(self):
+        order = self.res["order"]
+        self.assertEqual(order, sorted(order))
+        self.assertEqual(order, [0.5, 3.0, 4.0, 5.0, 8.0, 11.5, 13.0, 15.0, 18.0, 20.0, 23.5, 27.0, 29.5, 33.0, 34.5, 36.0])
+        for k, want, got in self.res["ahead"]:
+            self.assertEqual(want, got, k)
+
+    def test_pills_clear_and_frame0_motion(self):
+        self.assertEqual(self.res["pill"], [])
+        self.assertGreater(self.res["move0"], 4)  # the swinging foot is mid-step at frame 0
+
+    def test_fixture_strict_cast_and_reference_runtime(self):
+        r = self.fx["race"]
+        self.assertEqual([x["name"] for x in r["racers"]], ["DISCIPLINE", "DISTRACTION"])
+        self.assertEqual([x["name"] for x in r["racers"] if x.get("winner")], ["DISCIPLINE"])
+        self.assertEqual((r["layout"], r["seconds"], r["end_prompt"]), ("stair-climb", 36.9, "KEEP CLIMBING?"))
+        self.assertLessEqual(r["seconds"] - r["prompt_at"], 1.0)
+        self.assertEqual(self.fx["reference"], {"id": "i5G0qYx9_kY", "seconds": 36.9})
+        # race-track-6 goes silent at 29.0 s: the second pass cross-fades in before that (28.0 → 29.0 s), never in its tail
+        self.assertEqual((r["music"]["track"], r["music"]["loop_s"]), ("race-track-6.mp3", 29.0))
+        self.assertIn("musicSegments(durationInFrames, fps, r.music.loop_s ?? TRACK_S)", (ROOT / "src/templates/race/RaceStudio.tsx").read_text())
+        self.assertEqual(rs.runtime_failures(self.fx), [])
+        self.assertEqual(self.fx["upload_meta"]["title"], "Who Makes It Up the Stairs? #shorts")
+        self.assertIn('"stair-climb": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true }', (ROOT / "src/templates/race/spec.ts").read_text())

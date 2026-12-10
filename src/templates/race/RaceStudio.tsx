@@ -17,6 +17,7 @@ import { haters } from "./Haters";
 import { gates } from "./Gates";
 import { puck } from "./Puck";
 import { stone } from "./Stone";
+import { stairs } from "./Stairs";
 
 export const KITS: Record<RaceLayout, LayoutKit> = {
   "barbell-elimination": barbell,
@@ -30,6 +31,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "timing-gates": gates,
   "puck-target": puck,
   "stone-roll": stone,
+  "stair-climb": stairs,
 };
 
 // Sound: the per-video synth track (scripts/generate-audio-assets.py --race, exactly as long as the video) hits at 0.00 s — a
@@ -59,6 +61,8 @@ export const OPEN_HIT = { name: "deep-hit", at: 0, volume: 0.9 } as const;
 // Reference-matched runtimes (owner rule, Dec 10 2026: a reference-led video runs within ±2–3 s of its reference, e.g. ~36.9 s):
 // the cached ElevenLabs tracks are 30 s, so a longer video plays the same track again from its start, cross-faded over
 // TRACK_XFADE_S, until the end (no silence, no extra generation). A video up to 30 s gets exactly one pass, as before.
+// The tracks' own tails differ (some fade or go silent before 30 s), so a long fixture names race.music.loop_s = where its
+// track's music ends (measured), and the cross-fade sits before that point.
 export const TRACK_S = 30, TRACK_XFADE_S = 1;
 export const musicSegments = (total: number, fps: number, trackS = TRACK_S, xfade = TRACK_XFADE_S) => {
   const len = Math.round(trackS * fps), step = len - Math.round(xfade * fps), out: { from: number; dur: number }[] = [];
@@ -152,7 +156,7 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
       {/* v3: the winner's 0.4 s celebration, then the 2–3 word punchline stamp over the final 0.6 s, looping straight to frame 0 */}
       {r.stamp && <Stamp text={r.stamp} at={promptAt} />}
       <Grain />
-      {(r.music?.track ? musicSegments(durationInFrames, fps) : [{ from: 0, dur: durationInFrames }]).map((sg, k, all) => (
+      {(r.music?.track ? musicSegments(durationInFrames, fps, r.music.loop_s ?? TRACK_S) : [{ from: 0, dur: durationInFrames }]).map((sg, k, all) => (
         <Sequence key={`m${k}`} from={sg.from} durationInFrames={sg.dur} layout="none">
           <Audio src={staticFile(`audio/${musicFile(video)}`)} volume={(t) => (MUSIC_FADE_IN > 0 ? interpolate(sg.from + t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * musicVolume(r, sg.from + t, durationInFrames, fps) * segmentGain(k, all.length, t, sg.dur, fps)} />
         </Sequence>
