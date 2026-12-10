@@ -66,7 +66,9 @@ export const OPEN_HIT = { name: "deep-hit", at: 0, volume: 0.9 } as const;
 export const TRACK_S = 30, TRACK_XFADE_S = 1;
 export const musicSegments = (total: number, fps: number, trackS = TRACK_S, xfade = TRACK_XFADE_S) => {
   const len = Math.round(trackS * fps), step = len - Math.round(xfade * fps), out: { from: number; dur: number }[] = [];
-  if (total <= len || !(step >= 1)) return [{ from: 0, dur: total }]; // guard: a loop no longer than the cross-fade (or NaN) never loops
+  // guard (Codex re-QA, Dec 10): at most two passes ever overlap, so each step must be at least the cross-fade; a shorter
+  // (or NaN) loop plays one pass instead of stacking clips
+  if (total <= len || !(step >= Math.round(xfade * fps))) return [{ from: 0, dur: total }];
   for (let from = 0; from < total; from += step) out.push({ from, dur: Math.min(len, total - from) });
   return out;
 };
@@ -82,7 +84,15 @@ const P2 = (v: number) => v.toFixed(3);
 // volume over the final 0.5 s, in video frames (60 fps race videos → the last 30 frames)
 export const endFade = (frame: number, total: number, fps: number) =>
   interpolate(frame, [total - 1 - END_FADE_S * fps, total - 1], [1, 0], { ...CLAMP, easing: Easing.inOut(Easing.sin) });
-export const musicFile = (video: VideoSpec) => video.audio ?? `race/${video.id}.mp3`;
+export const musicFile = (video: VideoSpec) => video.audio ?? video.race?.music?.track ?? `race/${video.id}.mp3`;
+// one rule for which file plays and whether it loops (Codex re-QA, Dec 10; mirrors race_studio.cached_music and
+// generate-audio-assets.py normalize_music): `audio` wins, else race.music.track; only a cached race-track-N.mp3 loops —
+// the per-video procedural synth is already exactly as long as the video
+export const CACHED_TRACK = /^race-track-\d+\.mp3$/;
+export const musicPlan = (video: VideoSpec, total: number, fps: number) => {
+  const file = musicFile(video);
+  return { file, segments: CACHED_TRACK.test(file) ? musicSegments(total, fps, video.race?.music?.loop_s ?? TRACK_S) : [{ from: 0, dur: total }] };
+};
 
 // cached ElevenLabs SFX (only when the generator found them): an impact layered on every shake frame (each fail / landing /
 // time jump), a whoosh into every attention push-in and every fail close-up
@@ -112,6 +122,7 @@ export const HEADER_OUT = 4; // ticks
 export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
+  const plan = musicPlan(video, durationInFrames, fps);
   const f = (frame * TICK) / fps; // the race clock in ticks of 1/30 s: continuous, so 60 fps samples every motion twice as often
   const r = raceOf(video);
   const kit = KITS[r.layout];
@@ -156,9 +167,9 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
       {/* v3: the winner's 0.4 s celebration, then the 2–3 word punchline stamp over the final 0.6 s, looping straight to frame 0 */}
       {r.stamp && <Stamp text={r.stamp} at={promptAt} />}
       <Grain />
-      {(r.music?.track ? musicSegments(durationInFrames, fps, r.music.loop_s ?? TRACK_S) : [{ from: 0, dur: durationInFrames }]).map((sg, k, all) => (
+      {plan.segments.map((sg, k, all) => (
         <Sequence key={`m${k}`} from={sg.from} durationInFrames={sg.dur} layout="none">
-          <Audio src={staticFile(`audio/${musicFile(video)}`)} volume={(t) => (MUSIC_FADE_IN > 0 ? interpolate(sg.from + t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * musicVolume(r, sg.from + t, durationInFrames, fps) * segmentGain(k, all.length, t, sg.dur, fps)} />
+          <Audio src={staticFile(`audio/${plan.file}`)} volume={(t) => (MUSIC_FADE_IN > 0 ? interpolate(sg.from + t, [0, MUSIC_FADE_IN], [0, 1], CLAMP) : 1) * musicVolume(r, sg.from + t, durationInFrames, fps) * segmentGain(k, all.length, t, sg.dur, fps)} />
         </Sequence>
       ))}
       {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={sfxFile(s.name, r.sfx_pack?.swap)} at={s.at} volume={s.volume} total={durationInFrames} fps={fps} />)}
