@@ -11,5 +11,9 @@
   "20261209-20": {
     "fixture": "config/fixtures/puck-power-angle-touch-20261209-20.json",
     "why": "owner 2026-12-09: the new-idea video (Puck Target Challenge) in the slot after 9 PM PKT"
+  },
+  "20261210-12": {
+    "fixture": "config/fixtures/stone-doer-overthinker.json",
+    "why": "Gemini Dec 10 11:00 AM PKT [MERGE APPROVED FOR CLAUDE CODE: PR #51]: Overthinker vs Doer (Codex QA PASSED e433ddc) at 5 PM PKT, single slot only"
   }
 }
