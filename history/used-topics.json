@@ -968,6 +968,25 @@
       "date": "2026-12-10",
       "slot": "20261210-08",
       "source": "daily"
+    },
+    {
+      "key": "stone-roll:DOER|OVERTHINKER",
+      "format": "race",
+      "layout": "stone-roll",
+      "racers": [
+        "DOER",
+        "OVERTHINKER"
+      ],
+      "winner": "DOER",
+      "spotlight_palette": "silver-blue",
+      "music": "race-track-5.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "stone-doer-overthinker",
+      "date": "2026-12-10",
+      "slot": "20261210-12",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/stone-doer-overthinker.json"
     }
   ]
 }
