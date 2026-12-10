@@ -15,5 +15,9 @@
   "20261210-12": {
     "fixture": "config/fixtures/stone-doer-overthinker.json",
     "why": "Gemini Dec 10 11:00 AM PKT [MERGE APPROVED FOR CLAUDE CODE: PR #51]: Overthinker vs Doer (Codex QA PASSED e433ddc) at 5 PM PKT, single slot only"
+  },
+  "20261210-16": {
+    "fixture": "config/fixtures/stairs-discipline-distraction.json",
+    "why": "Gemini Dec 10 2:16 PM PKT [MERGE APPROVED FOR CLAUDE CODE: PR #54]: Discipline Doesn't Negotiate (Codex QA PASSED 94e03f5) at 9 PM PKT, single slot only"
   }
 }
