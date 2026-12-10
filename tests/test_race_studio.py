@@ -2180,6 +2180,20 @@ class ReferenceDurationTests(unittest.TestCase):
         self.assertTrue(f(36.9, "race-track-9.mp3"))  # not measured → refused for a long render
         self.assertTrue(f(36.9, loop_s=float("nan")))
         self.assertEqual(rs.music_loop_failures({"race": {"seconds": 36.9, "music": {"seed": 1}}}), [])  # procedural synth
+        # Codex re-QA (12:52 PM): one pass must also end by the usable end; `audio` and the track must agree; step ≥ 1 frame
+        self.assertTrue(f(29.5))  # one pass of track 8, silent from 28.75 s
+        self.assertEqual(f(28.7), [])
+        self.assertEqual(f(29.5, "race-track-1.mp3"), [])
+        g = lambda audio, track, sec=36.9, **m: rs.music_loop_failures({"audio": audio, "race": {"seconds": sec, "music": {"track": track, **m}}})
+        self.assertTrue(g("race-track-8.mp3", "race-track-1.mp3"))  # declares 1, plays 8
+        self.assertEqual(g("race-track-1.mp3", "race-track-1.mp3"), [])
+        self.assertTrue(rs.music_loop_failures({"audio": "race-track-8.mp3", "race": {"seconds": 36.9, "music": {}}}))  # audio alone counts
+        self.assertEqual(rs.music_loop_failures({"audio": "race/x.mp3", "race": {"seconds": 36.9, "music": {"seed": 1}}}), [])
+        for bad in (1.001, 1.0, 0.5, 1.008):
+            self.assertTrue(f(36.9, "race-track-1.mp3", loop_s=bad), bad)  # rounds to a 0-frame step at 60 fps
+        self.assertEqual(f(36.9, "race-track-1.mp3", loop_s=1.017), [])  # 61 − 60 = 1 frame step: valid
+        self.assertTrue(f(36.9, "race-track-9.mp3"))  # an unmeasured track can't play a long video
+        self.assertEqual(f(19.3, "race-track-9.mp3"), [])  # …but an ordinary one-pass video is as before
         for slot, pin in json.loads((ROOT / "config/slot-pins.json").read_text()).items():
             if pin.get("fixture"):
                 self.assertEqual(rs.music_loop_failures(json.loads((ROOT / pin["fixture"]).read_text())), [], slot)
@@ -2230,6 +2244,8 @@ class ReferenceDurationTests(unittest.TestCase):
         res = run_bundled(f"""
 import {{ musicSegments, segmentGain }} from "{(ROOT / RACE_DIR).as_posix()}/RaceStudio.tsx";
 const fps = 60, out: any = {{}};
+const guard = [1.0, 1.001, 0.5, NaN].map((l) => musicSegments(Math.round(36.9 * fps), fps, l).length);
+out.guard = guard;
 for (const sec of [19.3, 30, 36.9, 62]) {{
   const total = Math.round(sec * fps), seg = musicSegments(total, fps);
   let gap = 0, power = 0;
@@ -2242,6 +2258,7 @@ for (const sec of [19.3, 30, 36.9, 62]) {{
 }}
 console.log(JSON.stringify(out));
 """)
+        self.assertEqual(res.pop("guard"), [1, 1, 1, 1])  # renderer guard: a loop ≤ the cross-fade never loops (no infinite loop)
         self.assertEqual((res["19.3"]["n"], res["30"]["n"]), (1, 1))
         self.assertEqual(res["36.9"]["n"], 2)
         for sec, x in res.items():

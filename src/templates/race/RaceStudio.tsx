@@ -64,7 +64,7 @@ export const OPEN_HIT = { name: "deep-hit", at: 0, volume: 0.9 } as const;
 export const TRACK_S = 30, TRACK_XFADE_S = 1;
 export const musicSegments = (total: number, fps: number, trackS = TRACK_S, xfade = TRACK_XFADE_S) => {
   const len = Math.round(trackS * fps), step = len - Math.round(xfade * fps), out: { from: number; dur: number }[] = [];
-  if (total <= len) return [{ from: 0, dur: total }];
+  if (total <= len || !(step >= 1)) return [{ from: 0, dur: total }]; // guard: a loop no longer than the cross-fade (or NaN) never loops
   for (let from = 0; from < total; from += step) out.push({ from, dur: Math.min(len, total - from) });
   return out;
 };
