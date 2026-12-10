@@ -946,15 +946,19 @@ def write_race(video, rep):
     sidecar = upload_meta.write(video, ROOT / "output")
     LICENCE.parent.mkdir(parents=True, exist_ok=True)
     music = video["race"].get("music", {}).get("track") if "race" in video else video["story"]["music"]
-    LICENCE.write_text("# Race videos have no voiceover. Music: " + (f"{music}, an ElevenLabs Music track generated on a paid plan "
+    vo = (video.get("race") or {}).get("voiceover") or []
+    vo_lic = vo[0]["licence"] if vo and all(l.get("licence", "").startswith("commercial:") and l["licence"] == vo[0]["licence"] for l in vo) else None
+    if vo and not vo_lic:
+        sys.exit("✗ voiceover lines without one commercial ElevenLabs licence record — not rendered")
+    LICENCE.write_text(("# Spoken voiceover: ElevenLabs narration on a paid plan (race.voiceover, committed clips). " if vo else "# Race videos have no voiceover. ") + "Music: " + (f"{music}, an ElevenLabs Music track generated on a paid plan "
                        "(public/audio/race-tracks.json; online commercial use, no attribution)" if music else
                        "synthesized in this repo (scripts/generate-audio-assets.py)") + "; SFX synthesized here or ElevenLabs paid-plan SFX.\n"
                        "# The Drive delivery uploads only lines that say commercial:<…>.\n"
-                       f"{video['id']} commercial:no-voice\n", encoding="utf-8")
+                       f"{video['id']} {vo_lic or 'commercial:no-voice'}\n", encoding="utf-8")
     if os.getenv("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
             fh.write("voiced=false\n")
-    print(f"upload metadata → {sidecar.relative_to(ROOT)} · licence line → output/voice-licence.txt (commercial:no-voice)")
+    print(f"upload metadata → {sidecar.relative_to(ROOT)} · licence line → output/voice-licence.txt ({vo_lic or 'commercial:no-voice'})")
 
 
 def print_race(video, rep, entry, tag="slot"):
@@ -984,7 +988,7 @@ def fixture_video(pin, slot):
     res = {k: [] for k in RACE_RULES}
     res["advertiser_friendly"] = safety_failures(text)
     res["honest_metadata"] = upload_meta.validate_race(video["upload_meta"])
-    res["structure"] = race_studio.runtime_failures(video) + race_studio.music_loop_failures(video)
+    res["structure"] = race_studio.runtime_failures(video) + race_studio.music_loop_failures(video) + race_studio.voiceover_failures(video) + race_studio.camera_key_failures(video)
     racers = video["race"]["racers"]
     entry = {"key": f"{video['race']['layout']}:{'|'.join(r['name'] for r in racers)}", "format": "race", "layout": video["race"]["layout"],
              "racers": [r["name"] for r in racers], "winner": next(r["name"] for r in racers if r.get("winner")),

@@ -56,7 +56,86 @@
         "soft-pop",
         "scribble"
       ]
-    }
+    },
+    "voiceover": [
+      {
+        "file": "stairs-discipline-distraction-s1.mp3",
+        "at": 0.6,
+        "dur": 2.4,
+        "text": "Distraction always has an offer.",
+        "voice": "kqVT88a5QfII1HNAEPTJ",
+        "model": "eleven_v4",
+        "licence": "commercial:starter"
+      },
+      {
+        "file": "stairs-discipline-distraction-s2.mp3",
+        "at": 12.1,
+        "dur": 1.52,
+        "text": "You don't have to take it.",
+        "voice": "kqVT88a5QfII1HNAEPTJ",
+        "model": "eleven_v4",
+        "licence": "commercial:starter"
+      },
+      {
+        "file": "stairs-discipline-distraction-s3.mp3",
+        "at": 30.8,
+        "dur": 1.76,
+        "text": "Just take the next step.",
+        "voice": "kqVT88a5QfII1HNAEPTJ",
+        "model": "eleven_v4",
+        "licence": "commercial:starter"
+      }
+    ],
+    "camera_keys": [
+      [
+        19.75,
+        1,
+        540,
+        850
+      ],
+      [
+        20.2,
+        1.28,
+        464,
+        1056
+      ],
+      [
+        21.0,
+        1.28,
+        464,
+        1056
+      ],
+      [
+        21.8,
+        1,
+        540,
+        850
+      ],
+      [
+        32.625,
+        1,
+        540,
+        850
+      ],
+      [
+        33.35,
+        1.2,
+        630,
+        868
+      ],
+      [
+        33.875,
+        1.26,
+        651,
+        860
+      ],
+      [
+        34.55,
+        1,
+        540,
+        850
+      ]
+    ]
   },
   "seo_title": "Who Makes It Up the Stairs?",
   "pinned_comment": "Which obstacle stops you most on your own stairs?",

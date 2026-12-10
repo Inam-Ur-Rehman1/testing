@@ -2,7 +2,7 @@ import React from "react";
 import { HIP_H, joints, type Pose } from "../viral/rig";
 import { Racer, useTick } from "./fx";
 import { solvePose } from "./ik";
-import { STAGE_MID, TICK, clamp, fr, lerp, smooth, type RaceSpec } from "./spec";
+import { STAGE_MID, TICK, cameraKeyAt, clamp, fr, lerp, smooth, type RaceSpec } from "./spec";
 import type { LayoutKit, Sfx } from "./kit";
 
 // stair-climb (owner 1-to-1 reference rule; Gemini [SCRIPT APPROVED FOR CLAUDE CODE: DISCIPLINE DOESN'T NEGOTIATE], Dec 10
@@ -51,18 +51,31 @@ export const heroFeet = (p: number) => {
   const b = [lerp(b0[0], b1[0], k), lerp(b0[1], b1[1], k) - Math.sin(k * Math.PI) * 22];
   return n % 2 === 0 ? [a, b] : [b, a];
 };
+export const CLASH_REACH = 0.35; // s from B.clash until his palms are on its torso (the hit frame)
+export const GRIP = { on: 20.0, in: 0.5, off: 22.2, out: 0.5 } as const; // FEAR / DOUBT hands on him
+export const squeezeOf = (s: number) => smooth((s - (GRIP.on + 0.3)) / 0.5) * (1 - smooth((s - GRIP.off) / 0.6));
+// a point on DISTRACTION's torso centreline, u = 0 at its hip → 1 at its shoulder (its own pose never depends on his)
+export const foilTorso = (s: number, u: number) => {
+  const p = foilPose(s), j = joints(p);
+  return [lerp(j.hip[0], j.sh[0], u), lerp(j.hip[1], j.sh[1], u)];
+};
+const palmTargets = (s: number) => [foilTorso(s, 0.62), foilTorso(s, 0.3)];
 export const heroPose = (s: number): Pose => {
   const p = heroP(s), [fA, fB] = heroFeet(p);
   const mid = [(fA[0] + fB[0]) / 2, (Math.max(fA[1], fB[1]) + Math.min(fA[1], fB[1])) / 2];
   const pull = clamp((s - B.pull) / 0.5) * (1 - clamp((s - B.free) / 0.4)); // dragged back: leans hard into the climb
-  const clash = clamp((s - B.clash) / 0.4) * (1 - clamp((s - B.fall) / 0.5)); // both hands on DISTRACTION
-  const hip = [mid[0] + 6 + 14 * pull + 10 * clash, mid[1] - HIP_H * S * 0.9 + 8 * pull];
+  // both palms reach DISTRACTION's torso exactly on the hit frame (B.clash + 0.35 = 33.35 s, the deep hit), hold through the push,
+  // let go as it falls (Codex QA of PR #58: the palms were 22 / 42 px off its torso)
+  const clash = smooth((s - B.clash) / CLASH_REACH) * (1 - clamp((s - B.fall) / 0.5));
+  // FEAR and DOUBT grip him (20.0 → 22.2): his weight shifts back and down against the planted foot, then he pushes through
+  const sq = squeezeOf(s);
+  const hip = [mid[0] + 6 + 14 * pull + 10 * clash - 14 * sq, mid[1] - HIP_H * S * 0.9 + 8 * pull + 12 * sq];
   const touchLean = smooth((s - (B.tvHit - 0.45)) / 0.45) * (1 - smooth((s - (B.tvHit + 0.15)) / 0.35));
-  const torso = 10 + 24 * pull + 18 * clash + 12 * touchLean, ph = p * Math.PI;
+  const torso = 10 + 24 * pull + 18 * clash + 12 * touchLean - 16 * sq, ph = p * Math.PI;
   const sh = [hip[0] + Math.sin(((torso) * Math.PI) / 180) * 112 * S, hip[1] - Math.cos((torso * Math.PI) / 180) * 112 * S];
   const swing: number[][] = [[sh[0] + 22 * Math.sin(ph) + 8, sh[1] + 78], [sh[0] - 22 * Math.sin(ph) - 4, sh[1] + 80]];
   const back = [sh[0] - 86, sh[1] + 36]; // the arm the figures hold, stretched back down the stairs
-  const push = [[sh[0] + 76, sh[1] + 6], [sh[0] + 72, sh[1] + 30]];
+  const push = clash > 0 ? palmTargets(s) : [[sh[0] + 76, sh[1] + 6], [sh[0] + 72, sh[1] + 30]];
   const hands: number[][] = swing.map((h, i) => {
     const w = i === 1 ? back : h, q = [lerp(h[0], w[0], pull), lerp(h[1], w[1], pull)];
     return [lerp(q[0], push[i][0], clash), lerp(q[1], push[i][1], clash)];
@@ -85,8 +98,8 @@ export const foilBase = (s: number) => {
 };
 export const foilPose = (s: number): Pose => {
   const { x, G } = foilBase(s), reach = Math.max(...CONJURE.map((c) => (s >= c - 0.25 && s < c + 0.9 ? Math.sin(clamp((s - c + 0.25) / 1.15) * Math.PI) : 0)));
-  const clash = clamp((s - B.clash) / 0.4);
-  const hip = [x + 8 * clash, G - HIP_H * S * 0.96], torso = 6 + 14 * reach - 16 * clash;
+  const clash = clamp((s - B.clash) / 0.4), react = smooth((s - (B.clash + CLASH_REACH)) / 0.3); // knocked back only after the hit
+  const hip = [x + 8 * react, G - HIP_H * S * 0.96], torso = 6 + 14 * reach - 16 * react;
   const sh = [hip[0] - Math.sin((torso * Math.PI) / 180) * 112 * S, hip[1] - Math.cos((torso * Math.PI) / 180) * 112 * S];
   const orb = [lerp(sh[0] - 30, sh[0] - 88, reach), lerp(sh[1] + 70, sh[1] + 10, reach)];
   const hands = [[lerp(orb[0], sh[0] - 70, clash), lerp(orb[1], sh[1] + 20, clash)], [lerp(sh[0] + 14, sh[0] - 64, clash), lerp(sh[1] + 82, sh[1] + 40, clash)]];
@@ -107,13 +120,21 @@ export const orbAt = (s: number) => {
 // (Codex QA, Dec 10: every joint and outline stays inside x 100–880, so they stand right behind him, not at the frame edge)
 export const GRAB_MIN_X = 160;
 export const GRAB_FADE = 0.8; // seconds after B.free until they are gone
+export const grabTargets = (s: number, k: 0 | 1) => {
+  const j = joints(heroPose(Math.min(s, B.free)));
+  if (k) return [j.aB.h, [lerp(j.aB.e[0], j.aB.h[0], 0.5), lerp(j.aB.e[1], j.aB.h[1], 0.5)]];
+  return [[lerp(j.hip[0], j.sh[0], 0.45), lerp(j.hip[1], j.sh[1], 0.45)], [lerp(j.hip[0], j.sh[0], 0.25), lerp(j.hip[1], j.sh[1], 0.25)]];
+};
 export const grabberPose = (s: number, k: 0 | 1): { pose: Pose; on: number; rot: number; dy: number; alpha: number } => {
   const on = clamp((s - B.pull) / 0.4);
   const hero = heroPose(Math.min(s, B.free));
   const x1 = Math.max(GRAB_MIN_X, hero.x - 150), x = k ? x1 : Math.max(x1 + 62, hero.x - 86);
   const G = (q: number) => surfaceY(q);
-  const hip = [x, Math.max(G(x - 18), G(x + 16)) - HIP_H * S * 0.88], hand = [hero.x - 40 - 30 * k, hero.y - 40 + 14 * k];
-  const pose = solvePose(S * 0.94, hip, 22, [hand, [hand[0] - 10, hand[1] + 12]], [[x - 18, G(x - 18)], [x + 16, G(x + 16)]], 1, -4);
+  const hip = [x, Math.max(G(x - 18), G(x + 16)) - HIP_H * S * 0.88];
+  // Codex QA of PR #58: real hand targets on him, not a ring — the far figure clamps both hands on his stretched-back wrist and
+  // forearm, the near one grabs the small of his back; they reach in 8.0 → 8.4 and hold until the 11.5 s release
+  const hands = grabTargets(s, k), sh0 = [hip[0] + 30, hip[1] - 100], reach = smooth(on);
+  const pose = solvePose(S * 0.94, hip, 22, hands.map((h, i) => [lerp(sh0[0] + 20 - 8 * i, h[0], reach), lerp(sh0[1] + 90, h[1], reach)]), [[x - 18, G(x - 18)], [x + 16, G(x + 16)]], 1, -4);
   const u = Math.max(0, s - B.free), k2 = smooth(u / GRAB_FADE);
   return { pose, on, rot: -16 * k2, dy: ST.H * k2, alpha: on * (1 - k2) };
 };
@@ -326,6 +347,18 @@ export const shadowAt = (s: number, k: 0 | 1) => {
   const x = clamp(hero.x + SHADOW_GAP[k] + (k ? -1 : 1) * 24 * lean, 160, 820), G = surfaceY(x);
   return { x, G, h: 300 * rise * (1 - 0.82 * sink), lean: (k ? -1 : 1) * 6 * lean, alpha: rise * (1 - 0.6 * sink) };
 };
+// FEAR / DOUBT arms (Codex QA of PR #58: wisps touched him but nothing gripped): the hand target is ON his body — FEAR on his back
+// between the shoulder blades, DOUBT on top of his front shoulder — reached 20.0 → 20.5, held, released 22.2 → 22.7
+export const gripOf = (s: number) => smooth((s - GRIP.on) / GRIP.in) * (1 - smooth((s - GRIP.off) / GRIP.out));
+export const shadowArm = (s: number, k: 0 | 1) => {
+  const g = gripOf(s), sd = shadowAt(s, k); if (g <= 0.01 || sd.alpha <= 0.05) return null;
+  const j = joints(heroPose(s)), w = 110 * (sd.h / 300);
+  const sh = [sd.x + (k ? -0.32 : 0.32) * w, sd.G - sd.h * 0.66];
+  const tgt = k ? [lerp(j.sh[0], j.aF.e[0], 0.15), lerp(j.sh[1], j.aF.e[1], 0.15) - 4] : [lerp(j.hip[0], j.sh[0], 0.78), lerp(j.hip[1], j.sh[1], 0.78)];
+  const h = [lerp(sh[0], tgt[0], g), lerp(sh[1], tgt[1], g)];
+  const el = [(sh[0] + h[0]) / 2, Math.min(sh[1], h[1]) - 30 - 20 * k];
+  return { sh, el, h, tgt, g, alpha: sd.alpha };
+};
 const Shadow: React.FC<{ s: number; k: 0 | 1 }> = ({ s, k }) => {
   const { x, G, h, lean, alpha } = shadowAt(s, k); if (alpha <= 0.01) return null;
   const w = 110 * (h / 300);
@@ -363,6 +396,9 @@ export const pills = (r: RaceSpec, s: number) => {
 };
 const headTop = (p: Pose) => p.y - (112 + 41 + 29) * (p.scale ?? 1) - 6;
 
+// the Fear/Doubt push-in frames him with FEAR and DOUBT; DISTRACTION's pill (top right, outside x 100–880 at that scale) fades
+// out for it and comes back as the shot returns wide
+export const squeezeZoom = (r: RaceSpec, t: number) => { const c = t < 25 ? cameraKeyAt(r, t) : null; return c ? clamp((c.z - 1) / 0.12) : 0; };
 const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const f = useTick(), t = f / TICK, s = t * (SRC / r.seconds);
   const hi = r.racers.findIndex((x) => x.winner), fo = 1 - hi;
@@ -436,16 +472,19 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         return <rect x={bx - 16} y={by - 34} width={26} height={44} rx={8} fill="#475569" stroke="#cbd5e1" strokeWidth={2.5} transform={`rotate(${hero.torso ?? 0} ${bx} ${by})`} />; })()}
 
       {/* the pull: each figure's hands visibly clamp onto him (a grip ring on the contact) and his planted foot scuffs dust */}
-      {s >= B.pull && s < B.free + 0.1 && ([0, 1] as const).map((k) => { const g = grabberPose(s, k); if (g.on < 0.95) return null;
-        const j = joints(g.pose), h = j.aF.h; return <g key={`gr${k}`} opacity={g.alpha}><circle cx={h[0]} cy={h[1]} r={11} fill="none" stroke="#e2e8f0" strokeWidth={3} /><circle cx={h[0]} cy={h[1]} r={4} fill="#e2e8f0" /></g>; })}
       {s > B.pull + 0.4 && s < B.free && (() => { const j = joints(hero), ft = j.lB.ft[1] > j.lF.ft[1] ? j.lB.ft : j.lF.ft, u = ((s - B.pull) * 2.2) % 1;
         return [0, 1].map((k) => <circle key={`pd${k}`} cx={ft[0] + 10 + k * 12 + u * 16} cy={ft[1] - 4 - u * 10} r={5 + u * 9} fill="#a5adc8" opacity={0.35 * (1 - u)} />); })()}
-      {contactBurst(s, B.pull + 0.4, hero.x - 40, hero.y - 40, "cbPull")}
-      {contactBurst(s, B.free, hero.x - 40, hero.y - 40, "cbFree", "253,230,138")}
-      {/* the squeeze: FEAR and DOUBT reach in with a purple wisp that touches his shoulders */}
-      {(() => { const lean = smooth((s - B.close) / 0.5) * (1 - smooth((s - 22.6) / 0.8)); if (lean <= 0.02) return null; const j = joints(hero);
-        return ([0, 1] as const).map((k) => { const sh = shadowAt(s, k), tip = k ? [j.sh[0] + 14, j.sh[1] - 4] : [j.sh[0] - 20, j.sh[1] + 6], from = [sh.x + (k ? -40 : 40) * (sh.h / 300), sh.G - sh.h * 0.6];
-          return <path key={`w${k}`} d={`M ${from[0]} ${from[1]} Q ${(from[0] + tip[0]) / 2} ${Math.min(from[1], tip[1]) - 40} ${lerp(from[0], tip[0], lean)} ${lerp(from[1], tip[1], lean)}`} stroke={`rgba(${PURPLE},0.85)`} strokeWidth={6} fill="none" strokeLinecap="round" opacity={lean} style={{ filter: `drop-shadow(0 0 8px rgba(${PURPLE},0.9))` }} />; }); })()}
+      {(() => { const g = grabTargets(B.pull + 0.4, 1)[0], h = grabTargets(B.free, 1)[0]; return <>{contactBurst(s, B.pull + 0.4, g[0], g[1], "cbPull")}{contactBurst(s, B.free, h[0], h[1], "cbFree", "253,230,138")}</>; })()}
+      {/* the squeeze: FEAR (behind him) grips his back and DOUBT (above) grips his shoulder with real arms — two segments with
+          an elbow and a clawed hand that sits exactly on him; his weight shifts back against the planted foot, then they let go */}
+      {([0, 1] as const).map((k) => { const a = shadowArm(s, k); if (!a) return null;
+        return <g key={`fa${k}`} opacity={a.alpha} style={{ filter: `drop-shadow(0 0 8px rgba(${PURPLE},0.9))` }}>
+          <path d={`M ${a.sh[0]} ${a.sh[1]} L ${a.el[0]} ${a.el[1]} L ${a.h[0]} ${a.h[1]}`} stroke="#0a0812" strokeWidth={15} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={`M ${a.sh[0]} ${a.sh[1]} L ${a.el[0]} ${a.el[1]} L ${a.h[0]} ${a.h[1]}`} stroke={`rgba(${PURPLE},0.9)`} strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          {[-1, 0, 1].map((q) => { const ang = Math.atan2(a.h[1] - a.el[1], a.h[0] - a.el[0]) + q * 0.6; return <line key={q} x1={a.h[0]} y1={a.h[1]} x2={a.h[0] + Math.cos(ang) * 13} y2={a.h[1] + Math.sin(ang) * 13} stroke="#0a0812" strokeWidth={6} strokeLinecap="round" />; })}
+          <circle cx={a.h[0]} cy={a.h[1]} r={8} fill="#0a0812" stroke={`rgba(${PURPLE},0.95)`} strokeWidth={2.5} />
+        </g>; })}
+      {(() => { const t = shadowArm(GRIP.on + GRIP.in, 0); return t ? contactBurst(s, GRIP.on + GRIP.in, t.h[0], t.h[1], "cbGrip", PURPLE) : null; })()}
       {/* the clash: his palms land on DISTRACTION's chest (burst on the deep-hit frame); the fall kicks dust off the landing edge */}
       {(() => { const j = joints(hero); return contactBurst(s, B.clash + 0.35, (j.aF.h[0] + j.aB.h[0]) / 2, (j.aF.h[1] + j.aB.h[1]) / 2, "cbClash", "233,213,255"); })()}
       {s > B.fall && s < B.fall + 0.8 && [0, 1, 2].map((k) => { const u = (s - B.fall) / 0.8; return <circle key={`fd${k}`} cx={LANDING.x0 + 30 + k * 22 + u * 20} cy={LANDING.y - 6 - u * (14 + k * 6)} r={6 + u * 14} fill="#c4b5fd" opacity={0.4 * (1 - u)} />; })}
@@ -459,7 +498,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       <rect x={0} y={0} width={1080} height={1920} fill="url(#scVig)" pointerEvents="none" />
       {(() => { const L = pills(r, s); return (<>
         <Pill text={r.racers[hi].name} col={r.racers[hi].color} x={L.hero.x} y={L.hero.y} />
-        <Pill text={r.racers[fo].name} col={PURPLE} x={L.foil.x} y={L.foil.y} alpha={s < B.fall ? 1 : 1 - clamp((s - B.fall) / 0.4)} />
+        <Pill text={r.racers[fo].name} col={PURPLE} x={L.foil.x} y={L.foil.y} alpha={(s < B.fall ? 1 : 1 - clamp((s - B.fall) / 0.4)) * (1 - squeezeZoom(r, t))} />
       </>); })()}
     </svg>
   );
@@ -485,4 +524,4 @@ export const stairs: LayoutKit = {
     return out.filter((x) => x.at >= 0);
   },
 };
-export const _stairsTest = { TV_TOUCH, TV_FALL, tvFall: (s: number) => tvFall(s), clearedAt, BACK, tileAt, TILE_Y, headTop: (p: Pose) => headTop(p), CLASH_PILL, pills, pillW, heroP, heroPose, heroFeet, foilPose, foilFall, grabberPose, shadowAt, stepX, stepTop, surfaceY, ST, LANDING, B, SRC, PROPS, S };
+export const _stairsTest = { grabTargets, shadowArm, gripOf, squeezeOf, foilTorso, CLASH_REACH, GRIP, TV_TOUCH, TV_FALL, tvFall: (s: number) => tvFall(s), clearedAt, BACK, tileAt, TILE_Y, headTop: (p: Pose) => headTop(p), CLASH_PILL, pills, pillW, heroP, heroPose, heroFeet, foilPose, foilFall, grabberPose, shadowAt, stepX, stepTop, surfaceY, ST, LANDING, B, SRC, PROPS, S };

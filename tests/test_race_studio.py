@@ -2474,3 +2474,97 @@ console.log(JSON.stringify([p.file, p.segments.map((s) => s.from)]));
         self.assertEqual(rs.runtime_failures(self.fx), [])
         self.assertEqual(self.fx["upload_meta"]["title"], "Who Makes It Up the Stairs? #shorts")
         self.assertIn('"stair-climb": FIXED_WIDE', (ROOT / "src/templates/race/spec.ts").read_text())
+
+
+class VoiceoverMixTests(unittest.TestCase):
+    """Owner, Dec 10 2026: spoken ElevenLabs lines on the 9 PM Discipline candidate; the music ducks under speech, the
+    20–22 s Fear/Doubt squeeze and the 33–35 s clash stay clear, and every committed clip carries a commercial licence."""
+
+    def setUp(self):
+        self.fx = json.loads((ROOT / "config/fixtures/stairs-discipline-distraction.json").read_text())
+        self.vo = self.fx["race"]["voiceover"]
+
+    def test_lines_and_clips(self):
+        self.assertEqual([l["text"] for l in self.vo], ["Distraction always has an offer.", "You don't have to take it.", "Just take the next step."])
+        self.assertEqual(rs.voiceover_failures(self.fx), [])
+        for l in self.vo:
+            self.assertTrue(l["licence"].startswith("commercial:"))
+            self.assertEqual(l["voice"], "kqVT88a5QfII1HNAEPTJ")
+            from mutagen.mp3 import MP3
+            dur = MP3(str(ROOT / "public/voiceovers" / l["file"])).info.length
+            self.assertLess(abs(dur - l["dur"]), 0.06, l["file"])
+
+    def test_protected_beats_clear(self):
+        for l in self.vo:
+            a, b = l["at"], l["at"] + l["dur"]
+            for lo, hi in ((20.0, 22.0), (33.0, 35.6), (35.95, 36.9)):
+                self.assertTrue(b + 0.4 <= lo or a >= hi, (l["text"], lo, hi))
+            self.assertTrue(b <= 3.0 or a >= 3.0)  # the door-shut clank at 3.0 s is not covered
+
+    def test_failures_caught(self):
+        bad = json.loads(json.dumps(self.fx))
+        bad["race"]["voiceover"][1]["at"] = 2.5
+        self.assertTrue(rs.voiceover_failures(bad))
+        bad = json.loads(json.dumps(self.fx))
+        bad["race"]["voiceover"][0]["licence"] = "free"
+        self.assertTrue(rs.voiceover_failures(bad))
+        bad = json.loads(json.dumps(self.fx))
+        bad["race"]["voiceover"][0]["file"] = "missing.mp3"
+        self.assertTrue(rs.voiceover_failures(bad))
+
+    def test_duck_and_licence_wiring(self):
+        src = (ROOT / "src/templates/race/RaceStudio.tsx").read_text()
+        self.assertIn("duckGain(frame, r.voiceover ?? [], fps)", src)
+        self.assertIn("export const DUCK = 0.3", src)
+        self.assertIn("staticFile(`voiceovers/${l.file}`)", src)
+        gen = (ROOT / "scripts/auto-generate-daily.py").read_text()
+        self.assertIn("race_studio.voiceover_failures(video)", gen)
+        self.assertIn("vo_lic or 'commercial:no-voice'", gen)
+
+
+class DisciplineContactCameraTests(unittest.TestCase):
+    """Codex QA FAIL of PR #58 (fecb9d4, Dec 10): grabber palms 48–51 px off him, no Fear/Doubt grip, clash palms 22 / 42 px off
+    DISTRACTION's torso, and no source-matched push-ins (i5G0qYx9_kY, measured by Codex / Gemini)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.res = run_bundled(f"""
+import {{ _stairsTest as T }} from "{(ROOT / RACE_DIR / 'Stairs.tsx').as_posix()}";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig.tsx').as_posix()}";
+import {{ cameraKeyAt }} from "{(ROOT / RACE_DIR / 'spec.ts').as_posix()}";
+const segd = (p: number[], a: number[], b: number[]) => {{ const dx = b[0]-a[0], dy = b[1]-a[1], u = Math.max(0, Math.min(1, ((p[0]-a[0])*dx + (p[1]-a[1])*dy)/(dx*dx+dy*dy))); return Math.hypot(p[0]-a[0]-u*dx, p[1]-a[1]-u*dy); }};
+const fx: any = {json.dumps(json.loads((ROOT / "config/fixtures/stairs-discipline-distraction.json").read_text())["race"])};
+const grab: number[] = [], sq: number[] = [], clash: number[] = [], z: number[] = [];
+for (let f = Math.round(8.4 * 60); f < Math.round(11.5 * 60); f++) {{ const s = f / 60, h = joints(T.heroPose(s));
+  const body = [[h.hip, h.sh], [h.aB.e, h.aB.h], [h.sh, h.aB.e]];
+  for (const k of [0, 1] as const) {{ const g = joints(T.grabberPose(s, k).pose); for (const p of [g.aF.h, g.aB.h]) grab.push(Math.min(...body.map(([a, b]) => segd(p, a, b)))); }} }}
+for (let f = Math.round(20.5 * 60); f <= Math.round(22.2 * 60); f++) {{ const s = f / 60, h = joints(T.heroPose(s));
+  for (const k of [0, 1] as const) {{ const a: any = T.shadowArm(s, k); sq.push(a ? Math.min(segd(a.h, h.hip, h.sh), segd(a.h, h.sh, h.aF.e)) : 999); }} }}
+for (let f = 2001; f < Math.round(34.5 * 60); f++) {{ const s = f / 60, h = joints(T.heroPose(s)), o = joints(T.foilPose(s));
+  clash.push(segd(h.aF.h, o.hip, o.sh), segd(h.aB.h, o.hip, o.sh)); }}
+for (let f = 0; f <= Math.round(36.9 * 60); f++) {{ const c = cameraKeyAt(fx, f / 60); z.push(c ? c.z : 1); }}
+const tor = [20.0, 21.0, 22.9].map((s) => T.heroPose(s).torso);
+console.log(JSON.stringify({{ grab: Math.max(...grab), sq: Math.max(...sq), clash: Math.max(...clash), z, tor }}));
+""")
+
+    def test_hands_on_body(self):
+        self.assertLess(self.res["grab"], 3)   # 8.4–11.5 s: both grabbers' palms on his wrist / forearm / back
+        self.assertLess(self.res["sq"], 4)     # 20.5–22.2 s: FEAR / DOUBT hands on his back / shoulder
+        self.assertLess(self.res["clash"], 1)  # 33.35 s (f2001) → 34.5 s: both palms on DISTRACTION's torso
+
+    def test_weight_shift_and_release(self):
+        t0, t1, t2 = self.res["tor"]
+        self.assertEqual(t0, 10)
+        self.assertLess(t1, 0)          # pulled back against the planted foot
+        self.assertAlmostEqual(t2, 10)  # released, climbing again
+
+    def test_source_matched_push_ins(self):
+        z = self.res["z"]
+        at = lambda s: z[round(s * 60)]
+        self.assertEqual(at(19.7), 1); self.assertAlmostEqual(at(20.5), 1.28); self.assertEqual(at(21.85), 1)
+        self.assertEqual(at(32.6), 1); self.assertAlmostEqual(at(33.35), 1.2); self.assertAlmostEqual(at(33.875), 1.26, places=3); self.assertEqual(at(34.6), 1)
+        self.assertLessEqual(max(abs(a - b) for a, b in zip(z, z[1:])), 0.02)  # eased, no jumps
+        fx = json.loads((ROOT / "config/fixtures/stairs-discipline-distraction.json").read_text())
+        self.assertEqual(rs.camera_key_failures(fx), [])
+        no_ref = {k: v for k, v in fx.items() if k != "reference"}
+        self.assertTrue(rs.camera_key_failures(no_ref))

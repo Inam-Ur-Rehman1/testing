@@ -54,6 +54,56 @@ def _duration(x):
     return float(x) if isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) and x > 0 else None
 
 
+VO_DIR = Path(__file__).resolve().parent.parent / "public" / "voiceovers"
+VO_GAP = 0.3  # s of clear air between two spoken lines
+
+
+def voiceover_failures(video):
+    """Spoken lines (race.voiceover, owner Dec 10 2026): each committed clip exists, carries a commercial ElevenLabs licence,
+    lies inside the runtime, and never overlaps another line."""
+    r = video.get("race") or video
+    vo, out, end = r.get("voiceover") or [], [], None
+    sec = _duration(r.get("seconds")) or 0
+    for i, l in enumerate(sorted(vo, key=lambda x: x.get("at", 0))):
+        f, at, dur = l.get("file", ""), (_duration(l.get("at")) if l.get("at") else 0.0), _duration(l.get("dur"))
+        if not (f and (VO_DIR / f).is_file()):
+            out.append(f"voiceover line {i + 1}: clip public/voiceovers/{f} is missing")
+        if not str(l.get("licence", "")).startswith("commercial:") or l.get("licence") == "commercial:free":
+            out.append(f"voiceover line {i + 1}: no commercial ElevenLabs licence record")
+        if dur is None or at is None or at + dur > sec - 0.5:
+            out.append(f"voiceover line {i + 1}: {at}–{(at or 0) + (dur or 0)} s does not end 0.5 s before the {sec} s runtime")
+        elif end is not None and at < end + VO_GAP:
+            out.append(f"voiceover line {i + 1} starts {at} s, < {VO_GAP} s after the previous line ends ({end} s)")
+        else:
+            end = at + dur
+    return out
+
+
+CAM_KEY_MAX_Z = 1.4  # source-verified push-ins on reference-led pins only (Codex measured ≈ 1.25–1.3× on i5G0qYx9_kY)
+
+
+def camera_key_failures(video):
+    """race.camera_keys ([t, z, x, y], owner via Gemini/Codex Dec 10 2026): only on a pin that names its reference; times rise
+    inside the runtime, 1 ≤ z ≤ CAM_KEY_MAX_Z, and every push-in starts and ends on the 1× wide shot (z 1 at x 540, y 850)."""
+    r = video.get("race") or video
+    keys = r.get("camera_keys")
+    if not keys:
+        return []
+    if "reference" not in video:
+        return ["camera_keys are only allowed on a reference-led pin (auto-rotation stays fixed 1×)"]
+    out, sec = [], _duration(r.get("seconds")) or 0
+    if any(not (isinstance(k, list) and len(k) == 4) for k in keys):
+        return ["camera_keys must be [t, z, x, y] lists"]
+    if [k[0] for k in keys] != sorted(k[0] for k in keys) or keys[0][0] < 0 or keys[-1][0] > sec:
+        out.append("camera_keys times must rise inside the runtime")
+    if any(not (1 <= k[1] <= CAM_KEY_MAX_Z) for k in keys):
+        out.append(f"camera_keys zoom outside 1–{CAM_KEY_MAX_Z}")
+    for k in (keys[0], keys[-1]):
+        if k[1:] != [1, 540, 850]:
+            out.append("camera_keys must start and end on the wide shot [t, 1, 540, 850]")
+    return out
+
+
 def runtime_failures(video):
     """The runtime rule for a pinned fixture: reference-matched (±REF_TOL s) when it names its reference, else SECONDS."""
     r = video.get("race") or video
