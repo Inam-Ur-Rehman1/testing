@@ -2109,6 +2109,15 @@ class ReferenceDurationTests(unittest.TestCase):
         self.assertTrue(f({"race": {"seconds": 36.9}, "reference": {"seconds": 36.9}}))  # must name the source
         self.assertEqual(f({"race": {"seconds": 19.3}}), [])
         self.assertTrue(f({"race": {"seconds": 36.9}}))
+        # malformed reference metadata and non-finite runtimes never pass (Codex review, Dec 10)
+        for ref in ({"id": 123, "seconds": 36.9}, {"id": "", "seconds": 36.9}, {"id": "  ", "seconds": 36.9},
+                    {"id": True, "seconds": 36.9}, {"id": "x", "seconds": True}, {"id": "x", "seconds": "36.9"},
+                    {"id": "x", "seconds": float("nan")}, {"id": "x", "seconds": float("inf")}, {"id": "x", "seconds": 0},
+                    {"id": "x", "seconds": -36.9}, {}, None, "i5G0qYx9_kY", ["x", 36.9]):
+            self.assertTrue(f({"race": {"seconds": 36.9}, "reference": ref}), ref)
+        for sec in (float("nan"), float("inf"), -36.9, 0, True, None, "36.9"):
+            self.assertTrue(f({"race": {"seconds": sec}, "reference": {"id": "i5G0qYx9_kY", "seconds": 36.9}}), sec)
+            self.assertTrue(f({"race": {"seconds": sec}}), sec)
         for slot, pin in json.loads((ROOT / "config/slot-pins.json").read_text()).items():
             if pin.get("fixture"):
                 self.assertEqual(f(json.loads((ROOT / pin["fixture"]).read_text())), [], slot)
