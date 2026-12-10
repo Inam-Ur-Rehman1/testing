@@ -1,5 +1,5 @@
 import React from "react";
-import { HIP_H, type Pose } from "../viral/rig";
+import { HIP_H, joints, type Pose } from "../viral/rig";
 import { Racer, useTick } from "./fx";
 import { solvePose } from "./ik";
 import { STAGE_MID, TICK, clamp, fr, lerp, smooth, type RaceSpec } from "./spec";
@@ -118,6 +118,27 @@ export const grabberPose = (s: number, k: 0 | 1): { pose: Pose; on: number; rot:
   return { pose, on, rot: -16 * k2, dy: ST.H * k2, alpha: on * (1 - k2) };
 };
 
+// ---- realism polish (owner via Gemini, Dec 10 3:02 PM PKT): depth, light, contact — drawing only, beats / poses unchanged
+export const DEPTH = { dx: 22, dy: 16 } as const; // each tread's top face recedes up-right (2.5D)
+const CShadow: React.FC<{ x: number; G: number; w: number; k?: number }> = ({ x, G, w, k = 1 }) =>
+  k <= 0.01 ? null : <ellipse cx={x} cy={G - 3} rx={w / 2} ry={5 + w * 0.04} fill="url(#scShadow)" opacity={0.9 * k} />;
+// a body's contact shadow on the step under it (fades as the lowest foot lifts)
+const bodyShadow = (p: Pose, key: string, alpha = 1) => {
+  const j = joints(p), xs = [j.lF.ft[0], j.lB.ft[0]], cx = (Math.min(...xs) + Math.max(...xs)) / 2, G = surfaceY(cx);
+  const lift = Math.min(...[j.lF.ft, j.lB.ft].map((q) => surfaceY(q[0]) - q[1]));
+  return <CShadow key={key} x={cx} G={G} w={Math.abs(xs[0] - xs[1]) + 50} k={alpha * clamp(1 - lift / 50)} />;
+};
+// a contact burst: a quick white ring + 6 sparks where two bodies meet (on the contact frame, gone in 0.35 s)
+const contactBurst = (s: number, at: number, x: number, y: number, key: string, col = "255,255,255") => {
+  const u = (s - at) / 0.35; if (u < 0 || u > 1) return null;
+  return (
+    <g key={key} opacity={1 - u}>
+      <circle cx={x} cy={y} r={8 + 30 * u} fill="none" stroke={`rgb(${col})`} strokeWidth={4 * (1 - u) + 1} />
+      {[0, 1, 2, 3, 4, 5].map((i) => { const a = (i / 6) * Math.PI * 2 + 0.3; return <line key={i} x1={x + Math.cos(a) * (6 + 16 * u)} y1={y + Math.sin(a) * (6 + 16 * u)} x2={x + Math.cos(a) * (14 + 30 * u)} y2={y + Math.sin(a) * (14 + 30 * u)} stroke={`rgb(${col})`} strokeWidth={3} strokeLinecap="round" />; })}
+    </g>
+  );
+};
+
 // ---- the props (scene px) ----------------------------------------------------------------------------------------------
 const PURPLE = "168, 85, 247";
 const spark = (s: number, at: number, x: number, y: number, key: string) => {
@@ -157,7 +178,10 @@ const Door: React.FC<{ s: number }> = ({ s }) => {
   const w = 76, h = 150, hue = (s * 140) % 360;
   return (
     <g transform={`translate(${x + w / 2} ${G}) scale(${a}) translate(${-x - w / 2} ${-G})`}>
-      <rect x={x - 8} y={G - h - 8} width={w + 16} height={h + 8} rx={6} fill="#1b1430" stroke="#6b5a9a" strokeWidth={4} />
+      {/* the doorway lights the steps in front of it (reads at frame 0–1 without a word) */}
+      <ellipse cx={x + w / 2 - 30} cy={G - 2} rx={120} ry={16} fill={`hsl(${hue} 90% 62%)`} opacity={0.35 * (1 - shut)} />
+      <polygon points={`${x},${G} ${x + w},${G} ${x - 40},${G + 4} ${x - 130},${G + 4}`} fill={`hsl(${hue} 90% 70%)`} opacity={0.22 * (1 - shut)} />
+      <rect x={x - 8} y={G - h - 8} width={w + 16} height={h + 8} rx={6} fill="#1b1430" stroke="#6b5a9a" strokeWidth={4} style={{ filter: (1 - shut) > 0.05 ? `drop-shadow(0 0 ${18 * (1 - shut)}px hsl(${hue} 90% 60%))` : undefined }} />
       <rect x={x} y={G - h} width={w} height={h} fill={`hsl(${hue} 85% 58%)`} opacity={0.85 * (1 - shut)} />
       {(1 - shut) > 0.02 && [0, 1, 2, 3].map((k) => <circle key={k} cx={x + 14 + ((k * 23 + s * 90) % (w - 20))} cy={G - h + 26 + k * 30} r={7} fill={`hsl(${(hue + k * 80) % 360} 95% 70%)`} opacity={1 - shut} />)}
       <rect x={x} y={G - h} width={w * shut} height={h} fill="#2a2140" stroke="#6b5a9a" strokeWidth={3} />
@@ -176,10 +200,15 @@ const TV: React.FC<{ s: number }> = ({ s }) => {
       <g transform={`translate(${f.dx} ${f.dy}) rotate(${f.rot} ${x} ${G}) translate(${x + 30} ${G}) scale(${a}) translate(${-x - 30} ${-G})`}>
         <rect x={x} y={G - 52} width={64} height={46} rx={5} fill="#0f172a" stroke="#94a3b8" strokeWidth={4} />
         <rect x={x + 6} y={G - 46} width={52} height={34} fill={f.u > 0.3 ? "#1e293b" : "#2563eb"} />
+        {f.u <= 0.3 && <polygon points={`${x + 8},${G - 44} ${x + 30},${G - 44} ${x + 12},${G - 18} ${x + 8},${G - 18}`} fill="#ffffff" opacity={0.18} />}
+        <line x1={x + 14} y1={G - 6} x2={x + 8} y2={G} stroke="#64748b" strokeWidth={3} /><line x1={x + 50} y1={G - 6} x2={x + 56} y2={G} stroke="#64748b" strokeWidth={3} />
         {f.u <= 0.3 && <polygon points={`${x + 26},${G - 38} ${x + 26},${G - 20} ${x + 40},${G - 29}`} fill="#fff" />}
         {f.u > 0.3 && <path d={`M ${x + 14} ${G - 44} l 14 12 l -6 8 l 16 10 M ${x + 40} ${G - 46} l -8 14`} stroke="#cbd5e1" strokeWidth={2.5} fill="none" />}
         <rect x={x + 26} y={G - 6} width={12} height={6} fill="#475569" />
       </g>
+      {/* screen shards: thrown where it lands (5.7 s) and left on the step */}
+      {f.u >= 1 && [0, 1, 2, 3, 4].map((k) => { const sx = x + f.dx + 10 + k * 13, sy = G + f.dy - 3, w2 = 5 + (k % 3) * 2;
+        return <polygon key={k} points={`${sx},${sy} ${sx + w2},${sy - 4} ${sx + w2 + 3},${sy}`} fill="#93c5fd" opacity={0.75} />; })}
       {/* the controller stays on the step */}
       <g transform={`translate(${x + 58} ${G}) scale(${a}) translate(${-x - 58} ${-G})`}>
         <rect x={x + 44} y={G - 12} width={30} height={12} rx={6} fill="#334155" stroke="#94a3b8" strokeWidth={2} />
@@ -235,6 +264,9 @@ const Slot: React.FC<{ s: number }> = ({ s }) => {
     <g>
       <g transform={`translate(${x + 30} ${G}) scale(${a}) translate(${-x - 30} ${-G})`}>
         <rect x={x} y={G - 100} width={60} height={100} rx={8} fill="#b91c1c" stroke="#fca5a5" strokeWidth={3} />
+        <rect x={x + 4} y={G - 112} width={52} height={14} rx={7} fill="#7f1d1d" stroke="#fca5a5" strokeWidth={2} />
+        {[0, 1, 2, 3, 4].map((k) => <circle key={k} cx={x + 10 + k * 10} cy={G - 105} r={3} fill={(Math.floor(s * 8) + k) % 2 ? "#fde047" : "#fff7ed"} />)}
+        <rect x={x + 8} y={G - 14} width={44} height={10} rx={3} fill="#7f1d1d" stroke="#fca5a5" strokeWidth={1.5} />
         <rect x={x + 6} y={G - 86} width={48} height={26} rx={3} fill="#fef3c7" />
         {[0, 1, 2].map((k) => <text key={k} x={x + 14 + k * 16} y={G - 66} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={18} fill="#b91c1c">{sym(k)}</text>)}
         <line x1={x + 62} y1={G - 70} x2={x + 72} y2={G - 96} stroke="#e5e7eb" strokeWidth={4} /><circle cx={x + 72} cy={G - 98} r={6} fill="#facc15" />
@@ -262,6 +294,7 @@ const Bottles: React.FC<{ s: number }> = ({ s }) => {
     <g transform={`translate(${x + 30} ${G}) scale(${a}) translate(${-x - 30} ${-G})`}>
       <rect x={x} y={G - 34} width={60} height={6} fill="#78350f" /><rect x={x + 6} y={G - 28} width={5} height={28} fill="#78350f" /><rect x={x + 49} y={G - 28} width={5} height={28} fill="#78350f" />
       {[0, 1, 2].map((k) => <path key={k} d={`M ${x + 10 + k * 16} ${G - 34} v -26 q 0 -6 4 -8 v -10 h 6 v 10 q 4 2 4 8 v 26 z`} fill={["#15803d", "#a16207", "#1e40af"][k]} opacity={0.9} stroke="#0b0d16" strokeWidth={1.5} />)}
+      {[0, 1, 2].map((k) => <g key={`l${k}`}><rect x={x + 11 + k * 16} y={G - 54} width={12} height={10} fill="#f5f5f4" opacity={0.85} /><line x1={x + 13 + k * 16} y1={G - 62} x2={x + 13 + k * 16} y2={G - 38} stroke="#ffffff" strokeOpacity={0.4} strokeWidth={2} /></g>)}
     </g>
   );
 };
@@ -272,7 +305,9 @@ const Bed: React.FC<{ s: number }> = ({ s }) => {
     <g transform={`translate(${x + 34} ${G}) scale(${a}) translate(${-x - 34} ${-G})`}>
       <rect x={x} y={G - 30} width={68} height={18} rx={4} fill="#e2e8f0" /><rect x={x} y={G - 36} width={22} height={10} rx={4} fill="#f8fafc" />
       <rect x={x + 18} y={G - 34} width={50} height={8} rx={3} fill="#6366f1" />
-      <rect x={x - 4} y={G - 46} width={6} height={46} fill="#475569" /><rect x={x + 66} y={G - 30} width={6} height={30} fill="#475569" />
+      <rect x={x - 6} y={G - 52} width={10} height={52} rx={3} fill="#64748b" stroke="#94a3b8" strokeWidth={1.5} /><rect x={x + 64} y={G - 34} width={9} height={34} rx={3} fill="#64748b" stroke="#94a3b8" strokeWidth={1.5} />
+      <rect x={x} y={G - 12} width={68} height={6} fill="#334155" />
+      <path d={`M ${x + 30} ${G - 34} q 8 6 0 10 M ${x + 48} ${G - 34} q 8 6 0 10`} stroke="#4338ca" strokeWidth={2} fill="none" />
       <g transform={`translate(${ring} 0)`}>
         <circle cx={x + 34} cy={G - 58} r={12} fill="#f8fafc" stroke="#ef4444" strokeWidth={3} />
         <line x1={x + 34} y1={G - 58} x2={x + 34} y2={G - 66} stroke="#0f172a" strokeWidth={2.5} /><line x1={x + 34} y1={G - 58} x2={x + 40} y2={G - 58} stroke="#0f172a" strokeWidth={2.5} />
@@ -342,6 +377,10 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         {/* DISTRACTION drops behind the landing's edge into the dark (clipped at the landing line) */}
         <clipPath id="scAbove"><rect x={0} y={0} width={1080} height={LANDING.y + 3} /></clipPath>
         <linearGradient id="scStep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3a3f5c" /><stop offset="1" stopColor="#1d2036" /></linearGradient>
+        <linearGradient id="scTread" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#4a5075" /><stop offset="1" stopColor="#2c3150" /></linearGradient>
+        <linearGradient id="scRiser" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000000" stopOpacity={0.05} /><stop offset="1" stopColor="#000000" stopOpacity={0.32} /></linearGradient>
+        <radialGradient id="scShadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#000000" stopOpacity={0.8} /><stop offset="0.6" stopColor="#000000" stopOpacity={0.35} /><stop offset="1" stopColor="#000000" stopOpacity={0} /></radialGradient>
+        <radialGradient id="scVig" cx="0.55" cy="0.5" r="0.65"><stop offset="0.6" stopColor="#000000" stopOpacity={0} /><stop offset="1" stopColor="#000000" stopOpacity={0.5} /></radialGradient>
       </defs>
       <rect x={0} y={0} width={1080} height={1920} fill="url(#scBg)" />
       {/* the light at the top of the stairs */}
@@ -349,7 +388,17 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       <polygon points={`${LANDING.x0 + 10},${LANDING.y} ${LANDING.x0 + 120},${LANDING.y} ${LANDING.x0 + 150},430 ${LANDING.x0 - 20},430`} fill="#fff7d6" opacity={0.1 + 0.18 * light} />
       {/* the staircase: one continuous flight, bottom-left to the landing at top-right */}
       <path d={`M 0 1920 L 0 ${stepTop(0)} ${steps.map((i) => `L ${stepX(i)} ${stepTop(i)} L ${stepX(i + 1)} ${stepTop(i)} L ${stepX(i + 1)} ${stepTop(i + 1)}`).join(" ")} L 1080 ${LANDING.y} L 1080 1920 Z`} fill="url(#scStep)" />
+      {/* 2.5D: every tread shows its top face receding up-right, every riser is shaded toward its foot, a back wall + rail */}
+      {(() => { const R = 110, x0 = stepX(0) + DEPTH.dx, y0 = stepTop(0) - DEPTH.dy - R, x1 = LANDING.x0 + DEPTH.dx, y1 = LANDING.y - DEPTH.dy - R;
+        const railY = (x: number) => y0 + ((x - x0) * (y1 - y0)) / (x1 - x0);
+        return <g opacity={0.8}><line x1={x0} y1={y0} x2={x1} y2={y1} stroke="#3a4064" strokeWidth={6} strokeLinecap="round" />
+          {steps.filter((i) => i % 2 === 1).map((i) => { const px = stepX(i) + ST.W / 2 + DEPTH.dx; return <line key={`p${i}`} x1={px} y1={stepTop(i) - DEPTH.dy} x2={px} y2={railY(px)} stroke="#2e3354" strokeWidth={4} />; })}</g>; })()}
+      {steps.map((i) => <polygon key={`t${i}`} points={`${stepX(i)},${stepTop(i)} ${stepX(i + 1)},${stepTop(i)} ${stepX(i + 1) + DEPTH.dx},${stepTop(i) - DEPTH.dy} ${stepX(i) + DEPTH.dx},${stepTop(i) - DEPTH.dy}`} fill="url(#scTread)" />)}
+      {steps.map((i) => <rect key={`r${i}`} x={stepX(i + 1)} y={stepTop(i + 1)} width={ST.W} height={ST.H} fill="url(#scRiser)" />)}
+      <polygon points={`${LANDING.x0},${LANDING.y} 1080,${LANDING.y} 1080,${LANDING.y - DEPTH.dy} ${LANDING.x0 + DEPTH.dx},${LANDING.y - DEPTH.dy}`} fill="#3a3550" />
       {steps.map((i) => <line key={i} x1={stepX(i)} y1={stepTop(i)} x2={stepX(i + 1)} y2={stepTop(i)} stroke="#8a90b8" strokeWidth={4} />)}
+      {/* the warm pool the landing light throws down the top steps */}
+      <ellipse cx={LANDING.x0 + 40} cy={LANDING.y - 4} rx={200 * light} ry={18} fill="#fde68a" opacity={0.18 + 0.25 * light} />
       <line x1={LANDING.x0} y1={LANDING.y} x2={1080} y2={LANDING.y} stroke="#fde68a" strokeOpacity={0.5 + 0.5 * light} strokeWidth={5} />
       {/* the dark drop under the landing that DISTRACTION falls into */}
       <rect x={LANDING.x0 + 4} y={LANDING.y + 8} width={1080 - LANDING.x0} height={1920} fill="#05040a" opacity={0.55} />
@@ -370,6 +419,10 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         [B.food]: [stepX(PROPS.food) + 40, stepTop(PROPS.food) - 20], [B.fear]: [hero.x, hero.y - 120], [B.slot]: [stepX(PROPS.slot) + 36, stepTop(PROPS.slot) - 50], [B.bottles]: [stepX(PROPS.bottles) + 36, stepTop(PROPS.bottles) - 40],
         [B.bed]: [stepX(PROPS.bed) + 36, stepTop(PROPS.bed) - 30] } as Record<number, number[]>)[c]; return spark(s, c, at[0], at[1], `sp${k}`); })}
 
+      {/* contact shadows: every body on the step under it */}
+      {s >= B.pull && ([0, 1] as const).map((k) => { const g = grabberPose(s, k); return g.alpha > 0.05 && g.dy < 4 ? bodyShadow(g.pose, `gs${k}`, g.alpha) : null; })}
+      {bodyShadow(hero, "hs")}
+      {fall.fade > 0.99 && fall.dy <= 0 && bodyShadow(foil, "fs")}
       {/* the two figures who drag him back */}
       {s >= B.pull && ([0, 1] as const).map((k) => { const g = grabberPose(s, k); return (
         g.alpha > 0.005 && <g key={k} opacity={g.alpha} transform={`translate(0 ${g.dy}) rotate(${g.rot} ${g.pose.x} ${g.pose.y})`}>
@@ -382,6 +435,20 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
       {(() => { const a = (((hero.torso ?? 0) - 90) * Math.PI) / 180, bx = hero.x - Math.cos(a) * 0 - 18 * Math.cos(((hero.torso ?? 0) * Math.PI) / 180), by = hero.y - 64 * S - 10;
         return <rect x={bx - 16} y={by - 34} width={26} height={44} rx={8} fill="#475569" stroke="#cbd5e1" strokeWidth={2.5} transform={`rotate(${hero.torso ?? 0} ${bx} ${by})`} />; })()}
 
+      {/* the pull: each figure's hands visibly clamp onto him (a grip ring on the contact) and his planted foot scuffs dust */}
+      {s >= B.pull && s < B.free + 0.1 && ([0, 1] as const).map((k) => { const g = grabberPose(s, k); if (g.on < 0.95) return null;
+        const j = joints(g.pose), h = j.aF.h; return <g key={`gr${k}`} opacity={g.alpha}><circle cx={h[0]} cy={h[1]} r={11} fill="none" stroke="#e2e8f0" strokeWidth={3} /><circle cx={h[0]} cy={h[1]} r={4} fill="#e2e8f0" /></g>; })}
+      {s > B.pull + 0.4 && s < B.free && (() => { const j = joints(hero), ft = j.lB.ft[1] > j.lF.ft[1] ? j.lB.ft : j.lF.ft, u = ((s - B.pull) * 2.2) % 1;
+        return [0, 1].map((k) => <circle key={`pd${k}`} cx={ft[0] + 10 + k * 12 + u * 16} cy={ft[1] - 4 - u * 10} r={5 + u * 9} fill="#a5adc8" opacity={0.35 * (1 - u)} />); })()}
+      {contactBurst(s, B.pull + 0.4, hero.x - 40, hero.y - 40, "cbPull")}
+      {contactBurst(s, B.free, hero.x - 40, hero.y - 40, "cbFree", "253,230,138")}
+      {/* the squeeze: FEAR and DOUBT reach in with a purple wisp that touches his shoulders */}
+      {(() => { const lean = smooth((s - B.close) / 0.5) * (1 - smooth((s - 22.6) / 0.8)); if (lean <= 0.02) return null; const j = joints(hero);
+        return ([0, 1] as const).map((k) => { const sh = shadowAt(s, k), tip = k ? [j.sh[0] + 14, j.sh[1] - 4] : [j.sh[0] - 20, j.sh[1] + 6], from = [sh.x + (k ? -40 : 40) * (sh.h / 300), sh.G - sh.h * 0.6];
+          return <path key={`w${k}`} d={`M ${from[0]} ${from[1]} Q ${(from[0] + tip[0]) / 2} ${Math.min(from[1], tip[1]) - 40} ${lerp(from[0], tip[0], lean)} ${lerp(from[1], tip[1], lean)}`} stroke={`rgba(${PURPLE},0.85)`} strokeWidth={6} fill="none" strokeLinecap="round" opacity={lean} style={{ filter: `drop-shadow(0 0 8px rgba(${PURPLE},0.9))` }} />; }); })()}
+      {/* the clash: his palms land on DISTRACTION's chest (burst on the deep-hit frame); the fall kicks dust off the landing edge */}
+      {(() => { const j = joints(hero); return contactBurst(s, B.clash + 0.35, (j.aF.h[0] + j.aB.h[0]) / 2, (j.aF.h[1] + j.aB.h[1]) / 2, "cbClash", "233,213,255"); })()}
+      {s > B.fall && s < B.fall + 0.8 && [0, 1, 2].map((k) => { const u = (s - B.fall) / 0.8; return <circle key={`fd${k}`} cx={LANDING.x0 + 30 + k * 22 + u * 20} cy={LANDING.y - 6 - u * (14 + k * 6)} r={6 + u * 14} fill="#c4b5fd" opacity={0.4 * (1 - u)} />; })}
       {/* DISTRACTION + the orb (falls off the staircase into the dark at 34.5) */}
       {fall.fade > 0.01 && (
         <g clipPath="url(#scAbove)"><g opacity={fall.fade} transform={`translate(${fall.dx} ${fall.dy}) rotate(${fall.rot} ${foil.x} ${foil.y + 60})`}>
@@ -389,6 +456,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
           <circle cx={orb[0]} cy={orb[1]} r={15} fill={`rgb(${PURPLE})`} style={{ filter: `drop-shadow(0 0 16px rgba(${PURPLE},0.95))` }} />
         </g></g>
       )}
+      <rect x={0} y={0} width={1080} height={1920} fill="url(#scVig)" pointerEvents="none" />
       {(() => { const L = pills(r, s); return (<>
         <Pill text={r.racers[hi].name} col={r.racers[hi].color} x={L.hero.x} y={L.hero.y} />
         <Pill text={r.racers[fo].name} col={PURPLE} x={L.foil.x} y={L.foil.y} alpha={s < B.fall ? 1 : 1 - clamp((s - B.fall) / 0.4)} />
