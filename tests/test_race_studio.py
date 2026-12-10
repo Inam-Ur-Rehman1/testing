@@ -147,6 +147,25 @@ class CameraTests(unittest.TestCase):
             self.assertEqual({round(c["z"], 6) for c in camera(r, times, pos)}, {1.0}, layout)
 
 
+class ZeroZoomGuardTests(unittest.TestCase):
+    def test_every_template_renders_at_scale_1_on_every_frame(self):
+        """Owner escalation via Gemini (Dec 10, 1:56 PM PKT): zoom must never slip back in. Every layout's real camera is
+        sampled on every 60 fps frame of 3 videos each; the scale is exactly 1.0 (no zoom, no push-in) throughout."""
+        style = node("spec.ts", "return m.CAM_STYLE;")
+        self.assertLessEqual(set(rs.LAYOUTS), set(style))
+        for layout, st in style.items():
+            self.assertTrue(st.get("fixed"), layout)
+            for key in ("close", "win", "wideZ", "maxZ", "tease"):
+                self.assertEqual(st.get(key, 1), 1, (layout, key))
+        for layout in rs.LAYOUTS:
+            for k in range(3):
+                r = sample(layout, k)[0]["race"]
+                n = len(r["racers"])
+                times = [f / 60 for f in range(int(r["seconds"] * 60) + 1)]
+                zs = {round(c["z"], 9) for c in camera(r, times, [[200 + 680 * i / max(1, n - 1), 900] for i in range(n)], wide=(540, 850))}
+                self.assertEqual(zs, {1}, (layout, k))
+
+
 class NoPlaceholderTitleTests(unittest.TestCase):
     def test_no_question_mark_placeholder_in_any_title(self):
         """Owner live bug report via Gemini (Dec 10, 1:55 PM PKT): auto-rotation titles carry concrete stakes, never "???"."""
