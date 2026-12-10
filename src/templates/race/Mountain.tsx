@@ -1,7 +1,7 @@
 import React from "react";
 import { walk, type Pose, joints } from "../viral/rig";
 import { pillGone, Bubble, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, SPEED_CYCLE, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { ACCENTS, SPEED_CYCLE, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, followFade, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
 import { OFF_WHITE, mute, PILL, PILL_H, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -110,10 +110,10 @@ const pillIn = (r: RaceSpec, i: number, t: number) => {
 // the camera follows the pack up the face: every climber still racing (pill included) inside Zone B when they fit, else the
 // leader's pill clear of the header
 const followY = (r: RaceSpec, t: number) =>
-  fitFollow(r.racers.map((_, i) => i).filter((i) => !(r.racers[i].out !== undefined && t >= fr(r.racers[i].out!))).map((i) => {
-    const e = topOf(r, i, t);
+  followFade(r, t, (gone, at) => fitFollow(r.racers.map((_, i) => i).filter((i) => !gone(i)).map((i) => {
+    const e = topOf(r, i, at(i));
     return { top: e.top - PILL.above - PILL_H, bottom: e.bottom };
-  }));
+  })));
 
 // the cloud cap hides the real summit until the false peak, then lightning tears it open
 const capAt = (r: RaceSpec, f: number) => (r.false_peak === undefined ? 0 : 1 - smooth((f - fr(r.false_peak) - 6) / 40));

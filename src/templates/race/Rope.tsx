@@ -1,7 +1,7 @@
 import React from "react";
 import { joints, type Pose } from "../viral/rig";
 import { pillGone, Bubble, BUBBLE_SPOTS, type BubbleSpot, bubbleFree, pillBox, colFit, pillDropY, pillShift, zoneFade, type CamState, Embers, GoldenSpot, HeadPill, Impact, Racer, Shatter, Smoke, Streaks, WinBurst, aboveHud, measure, pillLifts, popAgeOf, useCam, useTick } from "./fx";
-import { ACCENTS, STAGE_MID, SPEED_CYCLE, cameraAt, cutFrames, jointXs, jointYs, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
+import { ACCENTS, STAGE_MID, SPEED_CYCLE, cameraAt, cutFrames, jointXs, jointYs, TICK, chaosKind, chaosOf, clamp, comeback, dizzyOf, easeOut, fitFollow, followFade, focusAt, fr, glide, leaderAt, lerp, propFor, propOf, rageOf, rgba, smooth, strainOf, winnerIndex, type RaceRacer, type RaceSpec } from "./spec";
 import { lanes, mute, PILL, PILL_H, ZONE, pillWidth } from "./zones";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -116,10 +116,10 @@ const pillIn = (r: RaceSpec, i: number, f: number) => {
 // the camera follows the pack up the ropes: every climber still on a rope (pill included) inside Zone B when they fit, else
 // the leader's pill clear of the header
 const followY = (r: RaceSpec, f: number) =>
-  fitFollow(r.racers.map((_, i) => i).filter((i) => !(r.racers[i].out !== undefined && f >= fr(r.racers[i].out!))).map((i) => {
-    const e = extent(r, i, f);
+  followFade(r, f, (gone, at) => fitFollow(r.racers.map((_, i) => i).filter((i) => !gone(i)).map((i) => {
+    const e = extent(r, i, at(i));
     return { top: e.top - PILL.above - PILL_H, bottom: e.bottom };
-  }));
+  })));
 // the live % (how far up the rope the hips are), the leader and the header's live line
 const pctAt = (r: RaceSpec, i: number, f: number) => Math.round(clamp((BOTTOM_HIP - state(r, i, f).pose.y) / (BOTTOM_HIP - TOP_HIP)) * 100);
 const liveAt = (r: RaceSpec, f: number) => {

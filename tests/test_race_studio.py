@@ -133,21 +133,86 @@ class RetentionStudyRuleTests(unittest.TestCase):
 
 
 class CameraTests(unittest.TestCase):
-    def test_camera_zooms_onto_every_fail_and_back_out_for_the_winner(self):
-        video, _, _ = sample("barbell-elimination")
-        r = video["race"]
-        pos = [[250 + 180 * i, 1170] for i in range(4)]
-        outs = sorted((x["out"], i) for i, x in enumerate(r["racers"]) if "out" in x)
-        times = [0.0] + [t for t, _ in outs] + [r["finish"] + 0.15, r["seconds"] - 0.05]
-        cams = camera(r, times, pos)
-        self.assertAlmostEqual(cams[0]["z"], 1.0, places=2)  # frame 0: wide on all competitors
-        for (t, i), c in zip(outs, cams[1:-2]):
-            self.assertGreater(c["z"], 1.7, f"no close-up at the fail {t} s")
-            self.assertLess(abs(c["x"] - max(540 / c["z"], min(1080 - 540 / c["z"], pos[i][0]))), 2)  # on the failing racer
-        w = next(i for i, x in enumerate(r["racers"]) if x.get("winner"))
-        self.assertGreater(cams[-2]["z"], 1.4)  # the finale: close on the winner
-        self.assertLess(abs(cams[-2]["x"] - max(540 / cams[-2]["z"], min(1080 - 540 / cams[-2]["z"], pos[w][0]))), 2)
-        self.assertLess(cams[-1]["z"], 1.05)  # … then back out wide for the debate prompt
+    def test_every_layout_is_one_fixed_wide_shot(self):
+        """Owner live bug report via Gemini (Dec 10, 1:55 PM PKT: a rope auto-rotation Short still zoomed): every layout —
+        auto-rotation included — is one fixed 1× wide shot. It never zooms, at the fails, the resets or the finale."""
+        style = node("spec.ts", "return m.CAM_STYLE;")
+        self.assertEqual(set(style), set(node("spec.ts", "return m.RACE_LAYOUTS;")))
+        for layout, st in style.items():
+            self.assertEqual((st["close"], st["win"], st["wideZ"], st.get("maxZ"), st.get("tease"), st.get("fixed")), (1, 1, 1, 1, 1, True), layout)
+        for layout in rs.LAYOUTS:
+            r = sample(layout)[0]["race"]
+            pos = [[250 + 180 * i, 1170] for i in range(len(r["racers"]))]
+            times = [k / 4 for k in range(int(r["seconds"] * 4) + 1)]
+            self.assertEqual({round(c["z"], 6) for c in camera(r, times, pos)}, {1.0}, layout)
+
+
+class ZeroZoomGuardTests(unittest.TestCase):
+    def test_every_template_renders_at_scale_1_on_every_frame(self):
+        """Owner escalation via Gemini (Dec 10, 1:56 PM PKT): zoom must never slip back in. Every layout's real camera is
+        sampled on every 60 fps frame of 3 videos each; the scale is exactly 1.0 (no zoom, no push-in) throughout."""
+        style = node("spec.ts", "return m.CAM_STYLE;")
+        self.assertLessEqual(set(rs.LAYOUTS), set(style))
+        for layout, st in style.items():
+            self.assertTrue(st.get("fixed"), layout)
+            for key in ("close", "win", "wideZ", "maxZ", "tease"):
+                self.assertEqual(st.get(key, 1), 1, (layout, key))
+        for layout in rs.LAYOUTS:
+            for k in range(3):
+                r = sample(layout, k)[0]["race"]
+                n = len(r["racers"])
+                times = [f / 60 for f in range(int(r["seconds"] * 60) + 1)]
+                zs = {round(c["z"], 9) for c in camera(r, times, [[200 + 680 * i / max(1, n - 1), 900] for i in range(n)], wide=(540, 850))}
+                self.assertEqual(zs, {1}, (layout, k))
+
+
+class FixedCameraContinuityTests(unittest.TestCase):
+    """Codex QA FAIL of PR #55 (Dec 10, 2:12 PM PKT): under the fixed 1× shot the mountain camera jumped ~45 px in one frame at
+    the first fail, and the HUD / Zone C scrim vanished ((1−1)/(1−1) = NaN in rgba)."""
+
+    def test_the_real_camera_moves_at_most_12_px_between_60_fps_frames(self):
+        races = [T_race for layout in rs.LAYOUTS for T_race in (sample(layout, k)[0]["race"] for k in range(3))]
+        res = run_bundled(f"""
+import {{ KITS }} from "{(ROOT / RACE_DIR / 'RaceStudio.tsx').as_posix()}";
+import {{ cameraAt }} from "{(ROOT / RACE_DIR / 'spec.ts').as_posix()}";
+const R: any[] = {json.dumps(races)}; const out: any[] = [];
+for (const r of R) {{ const kit: any = (KITS as any)[r.layout]; let prev: any = null, mx = 0, at = 0;
+  for (let k = 0; k <= Math.round(r.seconds * 60); k++) {{
+    const c = cameraAt(r, k / 2, (i: number, t: number) => kit.pos(r, i, t), (t: number) => kit.wide(r, t), kit.world?.(r));
+    if (prev) {{ const d = Math.max(Math.abs(c.x - prev.x), Math.abs(c.y - prev.y)); if (d > mx) {{ mx = d; at = k / 60; }} }}
+    prev = c; }}
+  out.push([r.layout, mx, at]); }}
+console.log(JSON.stringify(out));
+""")
+        for layout, mx, at in res:
+            self.assertLessEqual(mx, 12, (layout, mx, at))
+
+    def test_a_dropped_racer_fades_out_of_the_follow_target(self):
+        spec = read(f"{RACE_DIR}/spec.ts")
+        self.assertIn("export const followFade = ", spec)
+        for f in ("Rope.tsx", "Mountain.tsx", "Mine.tsx", "Haters.tsx"):
+            self.assertIn("followFade(r, ", read(f"{RACE_DIR}/{f}"), f)
+
+    def test_the_scrim_is_finite_on_fixed_layouts_and_kept_off_only_where_it_was(self):
+        studio = read(f"{RACE_DIR}/RaceStudio.tsx")
+        self.assertIn("const busy = span > 1e-6 ? clamp((cam.z - camStyle(r).wideZ) / span) : 0;", studio)
+        self.assertIn('new Set(["escape-chase", "timing-gates", "puck-target", "stone-roll", "stair-climb"])', studio)
+        self.assertIn("{scrim && <AbsoluteFill", studio)
+
+
+class NoPlaceholderTitleTests(unittest.TestCase):
+    def test_no_question_mark_placeholder_in_any_title(self):
+        """Owner live bug report via Gemini (Dec 10, 1:55 PM PKT): auto-rotation titles carry concrete stakes, never "???"."""
+        for layout, titles in rs.TITLES.items():
+            for title in titles:
+                self.assertNotIn("???", title, layout)
+        used = []
+        for k in range(36):
+            v, res, e = gen.race_video(used, f"20990301-{(k % 6) * 4:02d}" if k < 6 else f"209903{k // 6 + 1:02d}-{(k % 6) * 4:02d}")
+            self.assertNotIn("???", v["upload_meta"]["title"], v["id"])
+            used.append(e)
+        self.assertTrue(upload_meta.validate_race({"title": "Ego vs ???: Who Wins? #shorts", "description": "a\nWho did you pick? #shorts #motivation #discipline #mindset #stickman",
+                                                   "tags": ["shorts", "motivation", "discipline", "mindset", "stickman"], "pinned_comment": "Who did you pick before the end?"}))
 
 
 class RotationAndSlotTests(unittest.TestCase):
@@ -478,22 +543,14 @@ class AttentionResetTests(unittest.TestCase):
         res = rs.check(flat, [], gen.safety_failures)
         self.assertTrue(any("attention reset" in m for m in res["structure"]), res["structure"])
 
-    def test_the_camera_pushes_in_on_each_reset(self):
+    def test_the_camera_never_pushes_in_on_a_reset(self):
+        # owner, Dec 10: every layout is one fixed 1× wide shot — a reset no longer pushes in
         for layout in rs.LAYOUTS:
             r = sample(layout, 1)[0]["race"]
             pos = [[tag_xs(layout, len(r["racers"]))[i], 900] for i in range(len(r["racers"]))]
             for st in r["resets"]:
                 c = camera(r, [st["at"] + 0.9], pos, wide=(540, 850))[0]
-                if layout == "escape-chase":  # PR #44 (owner, Dec 9): one fixed wide shot — no push-in on a reset
-                    self.assertEqual(c["z"], 1, (layout, st))
-                    continue
-                else:
-                    self.assertGreater(c["z"], 1.18 if layout in rs.MOVING else 1.25, (layout, st))
-                if layout in rs.MOVING:  # the camera may slide so no racer is half-cropped; the focus stays fully framed
-                    sx = 540 + (pos[st["focus"]][0] - c["x"]) * c["z"]
-                    self.assertTrue(0 <= sx - 70 * c["z"] and sx + 70 * c["z"] <= 1080, (layout, st, c))  # focus body in frame
-                else:
-                    self.assertLess(abs(c["x"] - max(540 / c["z"], min(1080 - 540 / c["z"], pos[st["focus"]][0]))), 2)
+                self.assertEqual(c["z"], 1, (layout, st))
 
     def test_one_neon_focus_per_beat(self):
         for layout in rs.LAYOUTS:
@@ -613,38 +670,20 @@ class CreativeDirectorTests(unittest.TestCase):
         self.assertIn("{board ? <Scoreboard", studio)
         self.assertIn("rowTop: 262, rowBottom: 358", read(f"{RACE_DIR}/zones.ts"))
 
-    def test_moving_races_follow_and_push_in_130_to_135_on_each_fail(self):
+    def test_moving_races_follow_with_one_fixed_1x_shot(self):
+        # owner, Dec 10 (PR #44's escape rule now on every layout): one fixed 1× shot, no push-in on a fail or the win
         style = node("spec.ts", "return m.CAM_STYLE;")
-        for layout in rs.MOVING:
-            if layout == "escape-chase":  # PR #44 (owner, Dec 9: no animated zoom, fixed wide first): one fixed 1× shot
-                self.assertTrue(style[layout]["fixed"]); self.assertEqual((style[layout]["close"], style[layout]["win"], style[layout]["wideZ"]), (1, 1, 1))
-                continue
-            lo = 1.25 if layout == rs.LEVER else 1.30  # smart-vs-hard: 2 stacked lanes, a gentler push keeps both loads in frame
-            self.assertTrue(lo <= style[layout]["close"] <= 1.35, (layout, style[layout]))
-            self.assertLess(style[layout]["win"], style[layout]["close"])  # pulls back for the winner
-        for layout in ("barbell-elimination", "pullup-bar-endurance"):
-            self.assertEqual(style[layout]["close"], 1.85)
+        for layout in rs.LAYOUTS:
+            self.assertTrue(style[layout]["fixed"], layout)
+            self.assertEqual((style[layout]["close"], style[layout]["win"], style[layout]["wideZ"]), (1, 1, 1), layout)
         for layout in rs.MOVING:
             r = sample(layout, 3)[0]["race"]
-            n = len(r["racers"])
-            pos = [[300 + 100 * i, 900] for i in range(n)]
+            pos = [[300 + 100 * i, 900] for i in range(len(r["racers"]))]
             outs = sorted((x["out"], i) for i, x in enumerate(r["racers"]) if "out" in x)
             cams = camera(r, [t for t, _ in outs] + [r["finish"] + 0.4, r["seconds"] - 0.05], pos, wide=(540, 850))
             for (t, i), c in zip(outs, cams):
-                if layout == "escape-chase":
-                    self.assertEqual(c["z"], 1, (layout, t, c))
-                    continue
-                self.assertTrue((1.25 if layout == rs.LEVER else 1.30) - 0.121 <= c["z"] <= 1.36 + 0.40, (layout, t, c))
-                # the failing racer is framed (fully inside x 100–880); no racer is half-cropped at the frame edge (Codex QA 2026-12-08)
-                sx = lambda X: 540 + (X - c["x"]) * c["z"]
-                h = 100 * c["z"]
-                self.assertTrue(100 - 1 <= sx(pos[i][0]) - h and sx(pos[i][0]) + h <= 880 + 1, (layout, t, c))
-                for q in range(n):
-                    a, b = sx(pos[q][0]) - h, sx(pos[q][0]) + h
-                    if q == next(k for k, x in enumerate(r["racers"]) if x.get("winner")):  # ??? in the column or off frame
-                        self.assertTrue((a >= 99 and b <= 881) or b <= 1 or a >= 1079, (layout, t, q, a, b))
-            self.assertLess(cams[-2]["z"], 1.3)
-            self.assertLess(cams[-1]["z"], 1.15)
+                self.assertEqual(c["z"], 1, (layout, t, c))
+            self.assertEqual((cams[-2]["z"], cams[-1]["z"]), (1, 1))
         # the follow shot: the camera tracks a moving wide target (here a target that climbs 300 px)
         r = sample("rope-climb-race", 3)[0]["race"]
         js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(r)};"
@@ -1158,14 +1197,12 @@ console.log(JSON.stringify({json.dumps(cls.races)}.map((r: any) => {{
         self.assertIn("(x.out === undefined || fr(x.out) > tt) && inCol(i, c.x, c.z, tt, c.y)", spec_ts)  # survivor in view
         self.assertIn("if (cut - sh.from < 9 && shots.length > 1) shots.pop();", spec_ts)  # cuts stay >= 0.3 s apart
 
-    def test_cuts_only_between_shots(self):
+    def test_no_cuts_and_no_zoom_under_the_fixed_camera(self):
+        # owner, Dec 10: the fixed 1× wide shot wins over the old cut preview — one shot, no zoom, no jump between frames
         for rows in self.res:
-            cuts = [b[0] for a, b in zip(rows, rows[1:]) if b[2] != a[2]]
+            self.assertEqual({z for _, _, z, _ in rows}, {1})
             for a, b in zip(rows, rows[1:]):
-                if b[2] == a[2]:
-                    self.assertLess(abs((540 - b[1]) * b[2] - (540 - a[1]) * a[2]), 30, b[0])  # no jump inside a shot
-            self.assertTrue(4 <= len(cuts) <= 24, cuts)
-            self.assertTrue(all(q - p >= 0.3 for p, q in zip(cuts, cuts[1:])), cuts)
+                self.assertLess(abs(b[1] - a[1]), 30, b[0])
 
     def test_every_frame_shows_a_live_climber(self):
         for rows in self.res:
@@ -1436,7 +1473,7 @@ class SmartVsHardTests(unittest.TestCase):
     def test_scene_is_registered(self):
         spec, studio, scene = read(f"{RACE_DIR}/spec.ts"), read(f"{RACE_DIR}/RaceStudio.tsx"), read(f"{RACE_DIR}/Leverage.tsx")
         self.assertIn('"smart-vs-hard": leverage', studio)
-        self.assertIn('"smart-vs-hard": { close: 1.25, win: 1.15, wideZ: 1 }', spec)
+        self.assertIn('"smart-vs-hard": FIXED_WIDE', spec)
         for part in ("const LANE = [890, 1310]", "HeadPill", "Impact", "GoldenSpot", "WinBurst", "impacts:", "ROLL", "GRIND", "PLANK", "STONE"):
             self.assertIn(part, scene)
         self.assertNotIn("sail", scene.lower())  # v3: the sail variant is gone (unrealistic for 600 KG indoors)
@@ -1784,7 +1821,9 @@ for (let k = 0; k <= Math.round(r.seconds * 60); k++) {{
   let a = keys[0], b = keys[0];
   for (let q = 0; q < keys.length; q++) if (keys[q].f <= f) {{ a = keys[q]; b = keys[Math.min(keys.length - 1, q + 1)]; }}
   const hold = a.target !== "wide" && a.target === b.target ? a.target : -1;
-  cams.push({{ t: k / 60, x: c.x, z: c.z, hold, P: r.racers.map((_: unknown, i: number) => {{ const p = pos(i, f); return [p.l, p.r]; }}) }});
+  cams.push({{ t: k / 60, x: c.x, z: c.z, hold, P: r.racers.map((_: unknown, i: number) => {{ const p = pos(i, f); return [p.l, p.r]; }}),
+    D: r.racers.map((_: unknown, i: number) => {{ const s = ropeShape(r, i, f); let l = s.head.c[0] - s.head.r, rr = s.head.c[0] + s.head.r;
+      for (const [a, b, w] of s.segs) {{ l = Math.min(l, a[0] - w, b[0] - w); rr = Math.max(rr, a[0] + w, b[0] + w); }} return [l, rr]; }}) }});
 }}
 // the drawn silhouettes of SPEED (lane 0) and QUICK FIX (lane 1): the closest gap between their limb / head capsules
 const seg = (p: number[], q: number[], a: number[], b: number[]) => {{
@@ -1813,17 +1852,16 @@ console.log(JSON.stringify({{ cams, gaps }}));
             self.assertLess(abs(sb - sa), 30, (b["t"], a, b))
             self.assertLess(abs(b["z"] - a["z"]), 0.03, (b["t"], a["z"], b["z"]))
 
-    def test_every_push_in_hold_frames_its_racer_and_keeps_the_winner_in_or_out(self):
-        w = next(i for i, x in enumerate(self.race["racers"]) if x.get("winner"))
-        holds = [c for c in self.res["cams"] if c["hold"] >= 0]
-        self.assertGreater(len(holds), 200)
-        for c in holds:
-            sx = lambda X: 540 + (X - c["x"]) * c["z"]
-            l, r = c["P"][c["hold"]]
-            self.assertTrue(sx(l) >= 99 and sx(r) <= 881, (c["t"], c["hold"], sx(l), sx(r)))  # the shot's racer: all limbs in x 100–880
-            if c["hold"] != w:
-                a, b = sx(c["P"][w][0]), sx(c["P"][w][1])
-                self.assertTrue((a >= 99 and b <= 881) or b <= 1 or a >= 1079, (c["t"], a, b))  # ??? fully in the column or fully off
+    def test_every_frame_keeps_each_live_climber_in_the_column(self):
+        # owner, Dec 10: one fixed 1× wide shot — on every 60 fps frame each climber still racing is drawn (limb / head
+        # capsules, stroke widths included) inside x 100–880
+        self.assertEqual({c["z"] for c in self.res["cams"]}, {1})
+        for c in self.res["cams"]:
+            for i, x in enumerate(self.race["racers"]):
+                if "out" in x and c["t"] > x["out"]:
+                    continue
+                l, r = c["D"][i]
+                self.assertTrue(540 + l - c["x"] >= 100 and 540 + r - c["x"] <= 880, (c["t"], i, l, r))
 
     def test_speeds_tumble_keeps_clear_of_quick_fix(self):
         # the drawn silhouettes (stroke + rim widths), not lane centres, on every 60 fps frame of 4.00–5.40 s
@@ -1891,7 +1929,7 @@ class TimingGatesPinTests(unittest.TestCase):
         self.assertEqual(sum(1 for r in v["race"]["racers"] if r.get("winner")), 1)
         self.assertTrue(18 <= v["race"]["seconds"] <= 22)
         spec = (root / "src/templates/race/spec.ts").read_text()
-        self.assertIn('"timing-gates": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true }', spec)
+        self.assertIn('"timing-gates": FIXED_WIDE', spec)
 
 
 class TimingGatesGeometryTests(unittest.TestCase):
@@ -1983,7 +2021,7 @@ console.log(JSON.stringify({{ hub, tie: leaderAt(0), bad: bad.slice(0, 5), n: ba
 
     def test_frame0_motion_and_fixed_camera(self):
         self.assertTrue(all(m > 5 for m in self.res["moving0"]), self.res["moving0"])
-        self.assertIn('"puck-target": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true }', (ROOT / "src/templates/race/spec.ts").read_text())
+        self.assertIn('"puck-target": FIXED_WIDE', (ROOT / "src/templates/race/spec.ts").read_text())
 
 
 class StoneRollTests(unittest.TestCase):
@@ -2075,7 +2113,7 @@ console.log(JSON.stringify({{ bad: bad.slice(0, 6), n: bad.length, back, days: [
     def test_frame0_motion_fixed_camera_and_strict_cast(self):
         self.assertGreater(self.res["move0"], 0.5)
         self.assertGreater(self.res["mark0"], 2)
-        self.assertIn('"stone-roll": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true }', (ROOT / "src/templates/race/spec.ts").read_text())
+        self.assertIn('"stone-roll": FIXED_WIDE', (ROOT / "src/templates/race/spec.ts").read_text())
         r = self.fx["race"]
         self.assertEqual([x["name"] for x in r["racers"]], ["DOER", "OVERTHINKER"])
         self.assertEqual([x["name"] for x in r["racers"] if x.get("winner")], ["DOER"])
@@ -2435,4 +2473,4 @@ console.log(JSON.stringify([p.file, p.segments.map((s) => s.from)]));
         self.assertEqual(plan, ["race-track-6.mp3", [0, round(29.0 * 60) - 60]])  # loops at loop_s 29.0, before its 29.45 s usable end
         self.assertEqual(rs.runtime_failures(self.fx), [])
         self.assertEqual(self.fx["upload_meta"]["title"], "Who Makes It Up the Stairs? #shorts")
-        self.assertIn('"stair-climb": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true }', (ROOT / "src/templates/race/spec.ts").read_text())
+        self.assertIn('"stair-climb": FIXED_WIDE', (ROOT / "src/templates/race/spec.ts").read_text())

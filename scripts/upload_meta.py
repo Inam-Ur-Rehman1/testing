@@ -73,6 +73,8 @@ def validate_race(meta):
     if not t.endswith(SUFFIX) or len(t) > RACE_TITLE_MAX:
         f.append(f"title must end with ' #shorts' and stay under 65 characters ({len(t)})")
     text = t[: -len(SUFFIX)] if t.endswith(SUFFIX) else t
+    if "???" in text:  # owner via Gemini, Dec 10: concrete stakes, never the ??? placeholder
+        f.append("title: no '???' placeholder")
     if len(text.split()) < 3 or "!" in text or re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", text) or re.search(r"\b[A-Z]{4,}\b", text):
         f.append("title: ≥ 3 words, no '!', no emoji, no ALL-CAPS words")
     lines = meta["description"].split("\n")

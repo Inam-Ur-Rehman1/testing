@@ -101,24 +101,24 @@ export const CLOSE = 1.85, WIN_CLOSE = 1.55, TEASE_Z = 1.35, STAGE_MID = 850;
 // `fixed`: one fixed-scale wide shot for the whole video — it pans with the race, never zooms and never cuts (owner, Dec 9:
 // "no animated zoom in Testing", "fixed wide first"; escape-chase, PR #44)
 export type CamStyle = { close: number; win: number; wideZ: number; maxZ?: number; tease?: number; fixed?: boolean };
+// Owner live bug report via Gemini (Dec 10, 1:55 PM PKT: a rope auto-rotation Short still zoomed): EVERY layout is one
+// fixed 1× wide shot now — it may pan with the race but never zooms and never cuts (the old push-in / close-up scales are
+// gone from auto-rotation too)
+export const FIXED_WIDE: CamStyle = { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true };
 export const CAM_STYLE: Record<RaceLayout, CamStyle> = {
-  "barbell-elimination": { close: CLOSE, win: WIN_CLOSE, wideZ: 1 },
-  "pullup-bar-endurance": { close: CLOSE, win: WIN_CLOSE, wideZ: 1 },
-  "rope-climb-race": { close: 1.32, win: 1.2, wideZ: 1 },
-  "mountain-climb-race": { close: 1.32, win: 1.2, wideZ: 1 },
-  // two decks (Codex QA Dec 9, 9 PM fixture): a gentler push-in keeps the catwalk and the floor lane inside Zone B
-  "escape-chase": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true },
-  "smart-vs-hard": { close: 1.25, win: 1.15, wideZ: 1 },
-  "the-mine": { close: 1.32, win: 1.2, wideZ: 1 },
-  "build-with-haters": { close: 1.32, win: 1.2, wideZ: 1 },
-  // timing gates (owner, Dec 9: no zoom at all): one fixed wide shot, never moves
-  "timing-gates": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true },
-  // puck target (owner, Dec 9): one fixed wide tabletop shot, never moves
-  "puck-target": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true },
-  // stone roll (owner 1-to-1 reference rule, Dec 9): two stacked lanes, one fixed 1× wide shot, never moves
-  "stone-roll": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true },
+  "barbell-elimination": FIXED_WIDE,
+  "pullup-bar-endurance": FIXED_WIDE,
+  "rope-climb-race": FIXED_WIDE,
+  "mountain-climb-race": FIXED_WIDE,
+  "escape-chase": FIXED_WIDE,
+  "smart-vs-hard": FIXED_WIDE,
+  "the-mine": FIXED_WIDE,
+  "build-with-haters": FIXED_WIDE,
+  "timing-gates": FIXED_WIDE,
+  "puck-target": FIXED_WIDE,
+  "stone-roll": FIXED_WIDE,
   // stair climb (owner 1-to-1 reference rule, Gemini-approved Dec 10): one staircase, one fixed 1× wide shot, never moves
-  "stair-climb": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true },
+  "stair-climb": FIXED_WIDE,
 };
 export const camStyle = (r: RaceSpec): CamStyle => CAM_STYLE[r.layout] ?? CAM_STYLE["barbell-elimination"];
 // key offsets in ticks — scripts/race_studio.py (attention_moments) mirrors these numbers
@@ -209,7 +209,24 @@ export const guardPose = (l: number, r: number, x: number, z: number, world: Wor
   return { x: lo <= hi ? clamp(x, lo, hi) : (lo + hi) / 2, z: zc };
 };
 export const cameraAt = (r: RaceSpec, f: number, pos: (i: number, f: number) => Focus, wide: (f: number) => Focus, world: World = STAGE): Cam => {
-  if (camStyle(r).fixed) { const w = wide(f), z = camStyle(r).wideZ; return { x: clamp(w.x, 540 / z, world.w - 540 / z), y: w.y, z }; }
+  if (camStyle(r).fixed) {
+    // one fixed-scale shot: it follows the race's wide target and, on moving races, slides (never zooms) just enough that every
+    // climber still in the race keeps its live pose inside x 100–880 — a fallen racer's pull fades out over 15 ticks, so the
+    // pan stays continuous (owner bug report via Gemini, Dec 10: the rope auto-rotation is fixed 1× now)
+    const w = wide(f), z = camStyle(r).wideZ;
+    let x = clamp(w.x, 540 / z, world.w - 540 / z);
+    if (isMoving(r)) {
+      let dr = 0, dl = 0;
+      r.racers.forEach((q, i) => {
+        const k = q.out === undefined ? 1 : 1 - clamp((f - fr(q.out)) / 15), p = pos(i, f);
+        if (k <= 0 || p.l === undefined || p.r === undefined) return;
+        dr = Math.max(dr, k * Math.max(0, (p.r - x) * z + 540 - 880));
+        dl = Math.max(dl, k * Math.max(0, 100 - ((p.l - x) * z + 540)));
+      });
+      x = clamp(x + (dr - dl) / z, 540 / z, world.w - 540 / z);
+    }
+    return { x, y: w.y, z };
+  }
   const keys = cameraKeys(r);
   // moving races (Codex QA + owner "close-up hides ???", 2026-12-08): each push-in KEY is framed once, at its own tick, so
   // the racer it is on sits fully inside x 100–880 and the winner is fully inside that column too or fully off the frame;
@@ -393,6 +410,20 @@ export const fitFollow = (boxes: { top: number; bottom: number }[]) => {
   if (!boxes.length) return STAGE_MID;
   const hi = Math.min(...boxes.map((b) => b.top)) + (STAGE_MID - 430), lo = Math.max(...boxes.map((b) => b.bottom)) - (1280 - STAGE_MID);
   return lo <= hi ? (lo + hi) / 2 : hi;
+};
+// a racer that drops out leaves the follow target over FOLLOW_FADE ticks instead of vanishing in one tick (Codex QA of PR #55,
+// Dec 10: under the fixed 1× shot the mountain camera jumped ~45 px in one frame at the first fail). `fy(gone, at)` builds the
+// target from every racer with !gone(i), each evaluated at tick at(i); a racer that just left is held at its out tick and
+// blended away with a smoothstep
+export const FOLLOW_FADE = 36;
+export const followFade = (r: RaceSpec, f: number, fy: (gone: (i: number) => boolean, at: (i: number) => number) => number) => {
+  const outT = (i: number) => (r.racers[i].out === undefined ? Infinity : fr(r.racers[i].out!));
+  const now = fy((i) => f >= outT(i), () => f);
+  const recent = r.racers.map((_, i) => i).filter((i) => f >= outT(i) && f < outT(i) + FOLLOW_FADE);
+  if (!recent.length) return now;
+  const k = Math.min(...recent.map((i) => smooth((f - outT(i)) / FOLLOW_FADE)));
+  const held = fy((i) => f >= outT(i) && !recent.includes(i), (i) => (recent.includes(i) ? outT(i) : f));
+  return held + (now - held) * k;
 };
 // a follow target eased over neighbouring ticks (± half, every `step`), so the tracking camera glides when a racer drops out
 export const glide = (fn: (t: number) => Focus, f: number, half = 24, step = 6): Focus => {
