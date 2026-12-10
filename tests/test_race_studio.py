@@ -2157,6 +2157,7 @@ class PinnedFixtureGateTests(unittest.TestCase):
         fx["reference"] = {"id": "i5G0qYx9_kY", "seconds": 36.9}  # a 19.3 s video against a 36.9 s reference
         self.pin(fx)
         n = len(self.hist["used"])
+        before = json.loads(json.dumps(self.hist["used"]))
         self.assertEqual(self.agd.cmd_race(json.loads(json.dumps(self.hist)), "20991231-12", dry=True), 1)
         self.assertEqual(self.written, [])
         self.assertEqual(self.agd.cmd_race(self.hist, "20991231-12", dry=False), 0)
@@ -2166,7 +2167,12 @@ class PinnedFixtureGateTests(unittest.TestCase):
         self.assertEqual(status, "passed")
         self.assertEqual(len(self.hist["used"]), n + 1)
         self.assertNotIn("pinned_fixture", self.hist["used"][-1])
-        self.assertNotIn(fx["id"], self.agd.HIST.read_text())
+        # Compare before vs after, not the whole file: the real history may already hold this fixture from a slot where it
+        # was legitimately pinned (20261210-12). The failed pin must leave every earlier entry untouched and add nothing.
+        saved = json.loads(self.agd.HIST.read_text())["used"]
+        self.assertEqual(saved[:n], before)
+        self.assertEqual(len(saved), n + 1)
+        self.assertNotIn(fx["id"], json.dumps(saved[n:]))
 
     def test_valid_pin_goes_through(self):
         fx = json.loads((ROOT / "config/fixtures/stone-doer-overthinker.json").read_text())
