@@ -928,6 +928,26 @@
       "date": "2026-12-10",
       "slot": "20261210-00",
       "source": "daily"
+    },
+    {
+      "key": "rope-climb-race:???+EGO+FRENZY+RUSH",
+      "format": "race",
+      "layout": "rope-climb-race",
+      "racers": [
+        "???",
+        "RUSH",
+        "EGO",
+        "FRENZY"
+      ],
+      "winner": "???",
+      "spotlight_palette": "warm-amber",
+      "music": "race-track-8.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "rope-rush-ego-frenzy-20261210-04",
+      "date": "2026-12-10",
+      "slot": "20261210-04",
+      "source": "daily"
     }
   ]
 }
