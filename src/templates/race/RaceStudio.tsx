@@ -85,7 +85,7 @@ const P2 = (v: number) => v.toFixed(3);
 export const endFade = (frame: number, total: number, fps: number) =>
   interpolate(frame, [total - 1 - END_FADE_S * fps, total - 1], [1, 0], { ...CLAMP, easing: Easing.inOut(Easing.sin) });
 export const musicFile = (video: VideoSpec) => video.audio ?? video.race?.music?.track ?? `race/${video.id}.mp3`;
-// one rule for which file plays and whether it loops (Codex re-QA, Dec 10; mirrors race_studio.cached_music and
+// one rule for which file plays and whether it loops (Codex re-QA, Dec 10; mirrors race_studio.music_loop_failures and
 // generate-audio-assets.py normalize_music): `audio` wins, else race.music.track; only a cached race-track-N.mp3 loops —
 // the per-video procedural synth is already exactly as long as the video
 export const CACHED_TRACK = /^race-track-\d+\.mp3$/;
