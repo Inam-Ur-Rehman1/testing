@@ -1,5 +1,5 @@
 import React from "react";
-import { standY, type Pose } from "../viral/rig";
+import { joints, standY, type Pose } from "../viral/rig";
 import { Racer, useTick } from "./fx";
 import { solvePose } from "./ik";
 import { STAGE_MID, TICK, clamp, fr, lerp, smooth, type RaceSpec } from "./spec";
@@ -44,13 +44,39 @@ const rollOf = (t: number) => smooth((roundOf(t) - 0.6) / 0.4); // 0 = tips on i
 const tiltOf = (t: number) => { const { q, on } = pushOf(t); return on ? Math.sin(q * Math.PI) * 9 * (1 - rollOf(t)) : 0; };
 const spinOf = (t: number) => ((stoneX(t) - 398) / HALF) * (180 / Math.PI) * rollOf(t);
 
-// a point on the stone (local, from its centre) in scene space
-const onStone = (t: number, lx: number, ly: number) => {
-  const G = LANE.top.G, cx = stoneX(t), cy = G - HALF, tl = tiltOf(t) * (Math.PI / 180);
-  // tilt about the front-bottom corner (cx + HALF, G)
-  const px = cx + lx - (cx + HALF), py = cy + ly - G;
-  return [cx + HALF + px * Math.cos(-tl) - py * Math.sin(-tl), G + px * Math.sin(-tl) + py * Math.cos(-tl)];
+// The block's placement (Codex QA, PR #51): it tips FORWARD about its front-bottom corner (clockwise on screen, so the
+// trailing edge rises — never into the floor), spins about its centre once round, and is then lifted / lowered so its
+// lowest painted point sits exactly on the floor line. One transform for the drawing, the hand contacts and the tests.
+const D2R = Math.PI / 180;
+const rot = (p: number[], c: number[], deg: number) => { const a = deg * D2R, x = p[0] - c[0], y = p[1] - c[1];
+  return [c[0] + x * Math.cos(a) - y * Math.sin(a), c[1] + x * Math.sin(a) + y * Math.cos(a)]; };
+// the rounded-square outline (local, from the centre), clockwise from the top-left arc
+export const outlineLocal = (round: number, n = 10) => {
+  const rx = HALF * round, a = HALF - rx, out: number[][] = [];
+  for (const [sx, sy, a0] of [[-1, -1, 180], [1, -1, 270], [1, 1, 0], [-1, 1, 90]] as const)
+    for (let i = 0; i <= n; i++) { const th = (a0 + (90 * i) / n) * D2R; out.push([sx * a + rx * Math.cos(th), sy * a + rx * Math.sin(th)]); }
+  return out;
 };
+export const stoneXf = (t: number) => {
+  const G = LANE.top.G, cx = stoneX(t), cy = G - HALF, tilt = tiltOf(t), spin = spinOf(t), piv = [cx + HALF, G];
+  const place = (l: number[]) => rot(rot([cx + l[0], cy + l[1]], [cx, cy], spin), piv, tilt);
+  const low = Math.max(...outlineLocal(roundOf(t), 24).map((l) => place(l)[1]));
+  const dy = G - low;
+  const at = (l: number[]) => { const p = place(l); return [p[0], p[1] + dy]; };
+  // a contact on the surface that does NOT turn with the roll (the palms stay on the back of the stone while it rolls)
+  const fixed = (l: number[]) => { const p = rot([cx + l[0], cy + l[1]], piv, tilt); return [p[0], p[1] + dy]; };
+  return { cx, cy, tilt, spin, piv, dy, at, fixed };
+};
+export const stoneOutline = (t: number) => { const X = stoneXf(t); return outlineLocal(roundOf(t), 24).map(X.at); };
+// a point on the block's back face at height ly (local, from the centre), on the painted (rounded) surface
+const backFace = (round: number, ly: number) => { const rx = HALF * round, a = HALF - rx, e = Math.abs(ly) - a;
+  return -HALF + (e > 0 ? rx - Math.sqrt(Math.max(0, rx * rx - e * e)) : 0); };
+const onStone = (t: number, lx: number, ly: number) => stoneXf(t).fixed([lx, ly]);
+// the two palms: high on the back face, both within reach of a lean push; they slide lower as the block wears round, so
+// they stay on the curved back of the stone instead of reaching over it
+export const BACK_GRIP = { square: [-52, -16], round: [-40, -12] } as const;
+export const doerGrips = (t: number) => { const r = roundOf(t), k = smooth((r - 0.6) / 0.4);
+  return [0, 1].map((i) => { const ly = lerp(BACK_GRIP.square[i], BACK_GRIP.round[i], k); return onStone(t, backFace(r, ly) + 2, ly); }); };
 
 // the chips: two per push while the block is still wearing down; each drops from a corner and stays where it lands
 export const chips = (until = 14) => {
@@ -72,21 +98,23 @@ const walkFeet = (hx: number, G: number, facing: 1 | -1, amp = 22): [number[], n
   const ph = (hx / 70) * Math.PI;
   return [[hx + amp * Math.sin(ph) * facing, G - Math.max(0, Math.cos(ph)) * 12], [hx - amp * Math.sin(ph) * facing, G - Math.max(0, -Math.cos(ph)) * 12]];
 };
-const L2 = (u: [number, number] | undefined, v: [number, number] | undefined, k: number): [number, number] => {
-  const a = u ?? [0, 0], b = v ?? [0, 0]; return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)]; };
-const mix = (a: Pose, b: Pose, k: number): Pose => k <= 0 ? a : k >= 1 ? b : ({ ...b, x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), torso: lerp(a.torso ?? 0, b.torso ?? 0, k), head: lerp(a.head ?? 0, b.head ?? 0, k),
-  armF: L2(a.armF, b.armF, k), armB: L2(a.armB, b.armB, k), legF: L2(a.legF, b.legF, k), legB: L2(a.legB, b.legB, k) });
 
 export const doerPose = (t: number): Pose => {
   const G = LANE.top.G, { q, on } = pushOf(t), drive = on ? Math.sin(q * Math.PI) : 0;
   // hands flat on the back face (follows the tilt), hip behind, the back leg driving
-  const hA = onStone(t, -HALF, -12), hB = onStone(t, -HALF, 22), hip = [hA[0] - 126 - 6 * drive, G - 128 + 4 * drive];
-  const push = solvePose(S, hip, 36 + 4 * drive, [hA, hB], [[hip[0] + 18, G], [hip[0] - 58 - 8 * drive, G]], 1, -6);
+  const [hA, hB] = doerGrips(t), low = smooth((roundOf(t) - 0.6) / 0.4) * 12; // a little lower behind the round stone
+  const hip = [hA[0] - 132 - 6 * drive, G - 124 + low + 4 * drive];
+  const k = smooth((t - 16.2) / 0.7);
+  const pushT = { hip, torso: 50 + 4 * drive, hands: [hA, hB], feet: [[hip[0] + 20, G], [hip[0] - 62 - 8 * drive, G]], head: -14 };
+  if (k <= 0) return solvePose(S, pushT.hip, pushT.torso, pushT.hands, pushT.feet, 1, pushT.head);
   // DAY 100: upright, an easy walk behind the round stone
   const wx = Math.min(hA[0] - 130, lerp(stoneX(16.2) - 210, stoneX(19.4) - 230, smooth((t - 16.2) / 3.2)));
   const [fA, fB] = walkFeet(wx, G, 1), ph = (wx / 70) * Math.PI, sy = standY(G, S) - 4 + Math.abs(Math.sin(ph)) * 3;
-  const walk = solvePose(S, [wx, sy], 6, [[wx + 30 * Math.sin(ph) + 10, sy + 78], [wx - 30 * Math.sin(ph) - 6, sy + 80]], [fA, fB], 1, -4);
-  return mix(push, walk, smooth((t - 16.2) / 0.7));
+  const walkT = { hip: [wx, sy], torso: 6, hands: [[wx + 30 * Math.sin(ph) + 10, sy + 78], [wx - 30 * Math.sin(ph) - 6, sy + 80]], feet: [fA, fB], head: -4 };
+  // blend the TARGETS (not the joint angles), so the feet never pass under the floor while he straightens up
+  const P = (a: number[], b: number[]) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+  return solvePose(S, P(pushT.hip, walkT.hip), lerp(pushT.torso, walkT.torso, k), [P(pushT.hands[0], walkT.hands[0]), P(pushT.hands[1], walkT.hands[1])],
+    [P(pushT.feet[0], walkT.feet[0]), P(pushT.feet[1], walkT.feet[1])], 1, lerp(pushT.head, walkT.head, k));
 };
 
 // the board strokes (scene px), drawn in order; each has its own window [t0, t1]
@@ -150,7 +178,9 @@ export const otRig = (t: number): Rig => {
   // turns (faces the block) and walks to it
   const hx = OT_STONE + HALF + 120, wx = lerp(dx, hx, smooth((t - OT.walk0) / (OT.hands - OT.walk0)));
   const [fA, fB] = walkFeet(wx, G, -1), wy = standY(G, S) - 3;
-  const walk: Rig = { hip: [wx, wy], torso: 6, hands: [[wx - 18, wy + 80], [wx + 16, wy + 80]], feet: [fA, fB], facing: -1, head: -4 };
+  const stride: Rig = { hip: [wx, wy], torso: 6, hands: [[wx - 18, wy + 80], [wx + 16, wy + 80]], feet: [fA, fB], facing: -1, head: -4 };
+  // the marker arm comes down over 0.3 s (no pop): the hand carries the marker off the board
+  const walk = blend(draw, stride, smooth((t - OT.walk0) / 0.3));
   // both hands flat on the block: leaning in, straining, the block does not move
   const lh = [OT_STONE + HALF + 100, G - 120];
   const lean: Rig = { hip: lh, torso: 45, hands: [[OT_STONE + HALF, G - HALF - 60], [OT_STONE + HALF, G - HALF - 22]], feet: [[lh[0] - 14, G], [lh[0] + 70, G]], facing: -1, head: -6 };
@@ -162,13 +192,24 @@ export const otRig = (t: number): Rig => {
   return blend(lean, look, smooth((t - OT.letGo) / (OT.still - OT.letGo)));
 };
 export const otPose = (t: number): Pose => pose(otRig(t));
+// the marker: exactly the stroke tip while he draws (the hand sits on it), then wherever his front hand goes
+export const markerHand = (t: number) => (t <= OT.walk0 ? markerAt(t) : joints(otPose(t)).aF.h);
+// the first 60 fps frame with BOTH palms planted on the block face (≤ 6 px from their targets): the hands-on-block thud
+export const OT_CONTACT = (() => {
+  const lean = otRig(OT.letGo - 0.01).hands;
+  for (let n = Math.ceil(OT.hands * 60); n < OT.letGo * 60; n++) {
+    const j = joints(otPose(n / 60)); if ([j.aF.h, j.aB.h].every((h, i) => Math.hypot(h[0] - lean[i][0], h[1] - lean[i][1]) <= 6)) return n / 60;
+  }
+  return OT.hands + 0.35;
+})();
 export const otStrain = (t: number) => (t > OT.hands + 0.3 && t < OT.letGo ? 0.6 : 0);
 
 // ---- drawing ----------------------------------------------------------------------------------------------------------
-const Block: React.FC<{ cx: number; G: number; round: number; tilt?: number; spin?: number; id: string }> = ({ cx, G, round, tilt = 0, spin = 0, id }) => {
+const Block: React.FC<{ cx: number; G: number; round: number; tilt?: number; spin?: number; dy?: number; id: string }> = ({ cx, G, round, tilt = 0, spin = 0, dy = 0, id }) => {
   const rx = HALF * round, cy = G - HALF;
+  // SVG applies the list right to left: spin about the centre, tip forward about the front-bottom corner, settle on the floor
   return (
-    <g transform={`rotate(${-tilt} ${cx + HALF} ${G}) rotate(${spin} ${cx} ${cy})`}>
+    <g transform={`translate(0 ${dy}) rotate(${tilt} ${cx + HALF} ${G}) rotate(${spin} ${cx} ${cy})`}>
       <defs>
         <radialGradient id={id} cx="0.38" cy="0.32" r="0.8"><stop offset="0" stopColor="#a3a6b4" /><stop offset="0.7" stopColor="#767987" /><stop offset="1" stopColor="#5c5f6c" /></radialGradient>
       </defs>
@@ -215,7 +256,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         const a = clamp((t - c.t) / 0.4), x = lerp(c.x, c.to, a), y = lerp(T.G - HALF * 0.5, T.G - c.s * 0.45, a) - Math.sin(a * Math.PI) * 26;
         return <polygon key={i} points={`${x - c.s},${y + c.s * 0.45} ${x},${y - c.s * 0.6} ${x + c.s * 0.8},${y + c.s * 0.45}`} fill="#8b8e9b" stroke="#c9ccd6" strokeWidth={1.5} transform={`rotate(${c.r * (1 - a) * 0.3} ${x} ${y})`} />;
       })}
-      <Block id="stA" cx={sx} G={T.G} round={roundOf(t)} tilt={tiltOf(t)} spin={spinOf(t)} />
+      {(() => { const X = stoneXf(t); return <Block id="stA" cx={sx} G={T.G} round={roundOf(t)} tilt={X.tilt} spin={X.spin} dy={X.dy} />; })()}
       {/* rolling: two soft motion marks behind the round stone */}
       {rollOf(t) > 0.95 && t > BEATS.d100 && [0, 1].map((k) => <line key={k} x1={sx - HALF - 20 - k * 16} y1={T.G - 46 - k * 30} x2={sx - HALF - 4 - k * 16} y2={T.G - 46 - k * 30} stroke="#9aa0b8" strokeOpacity={0.55} strokeWidth={4} strokeLinecap="round" />)}
       <Racer pose={doerPose(t)} color={r.racers[doer].color} glow={0.9} groundY={T.G} />
@@ -231,10 +272,10 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
           const u = clamp((t - s.t0) / (s.t1 - s.t0)), len = plen(s.pts);
           return <polyline key={i} points={s.pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={s.red ? "#d9433f" : "#23408e"} strokeWidth={s.w ?? 4} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${len} ${len}`} strokeDashoffset={len * (1 - u)} />;
         })}
-        {/* the marker in his hand while he draws */}
-        {t < OT.walk0 + 0.2 && (() => { const m = markerAt(Math.min(t, OT.walk0)); return <rect x={m[0] - 4} y={m[1] - 2} width={8} height={24} rx={3} fill="#23408e" transform={`rotate(28 ${m[0]} ${m[1]})`} />; })()}
       </g>
       <Racer pose={otPose(t)} color={r.racers[ot].color} glow={0.9} groundY={B.G} strain={otStrain(t)} />
+      {/* the same marker stays in his front hand the whole video (on the stroke tip while he draws, then carried) */}
+      {(() => { const m = markerHand(t); return <rect x={m[0] - 4} y={m[1] - 2} width={8} height={24} rx={3} fill="#23408e" stroke="#0b0d16" strokeWidth={1.5} transform={`rotate(28 ${m[0]} ${m[1]})`} />; })()}
     </svg>
   );
 };
@@ -255,8 +296,8 @@ export const stone: LayoutKit = {
     }
     STROKES.forEach((s) => s.t0 >= 0 && out.push({ name: "scribble", at: fr(s.t0), volume: 0.28 }));
     out.push({ name: "day100-drop", at: fr(BEATS.d32), volume: 0.45 }, { name: "day100-drop", at: fr(BEATS.d74), volume: 0.45 },
-      { name: "deep-hit", at: fr(OT.hands), volume: 0.45 }, { name: "day100-drop", at: fr(BEATS.d100), volume: 0.5 }, { name: "air-whoosh", at: fr(BEATS.d100) + 6, volume: 0.35 });
+      { name: "deep-hit", at: Math.ceil(OT_CONTACT * TICK - 1e-6), volume: 0.45 }, { name: "day100-drop", at: fr(BEATS.d100), volume: 0.5 }, { name: "air-whoosh", at: fr(BEATS.d100) + 6, volume: 0.35 });
     return out.filter((s) => s.at >= 0);
   },
 };
-export const _stoneTest = { stoneX, roundOf, tiltOf, doerPose, otPose, markerAt, chips, LANE, HALF, BOARD, OT_STONE, BEATS, dayAt, PUSH, PHASE, rollOf };
+export const _stoneTest = { stoneX, roundOf, tiltOf, doerPose, otPose, markerAt, chips, LANE, HALF, BOARD, OT_STONE, BEATS, dayAt, PUSH, PHASE, rollOf, stoneXf, stoneOutline, doerGrips, markerHand, OT_CONTACT, OT, get sfxList() { return stone.sfx({} as RaceSpec); } };

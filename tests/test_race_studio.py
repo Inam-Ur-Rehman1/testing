@@ -2015,11 +2015,29 @@ for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{
   prevX = x;
   if (t < 12.95) {{ const h = joints(T.otPose(t)).aF.h, m = T.markerAt(t); maxGap = Math.max(maxGap, Math.hypot(h[0] - m[0], h[1] - m[1])); }}
 }}
+// Codex QA PR #51: the DOER block's lowest painted point sits on the floor line on every frame and its trailing edge rises
+// on a forward tip; both solved palms reach their contacts on the painted back face during every loaded push frame
+const segd = (p: number[], a: number[], b: number[]) => {{ const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1;
+  const u = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)); return Math.hypot(p[0] - a[0] - u * dx, p[1] - a[1] - u * dy); }};
+let floorErr = 0, palmGap = 0, palmOff = 0, rearMin = 1e9, markGap = 0;
+for (let n = 0; n <= Math.round(16.2 * 60); n++) {{
+  const t = n / 60, o = T.stoneOutline(t), G = T.LANE.top.G, X = T.stoneXf(t);
+  floorErr = Math.max(floorErr, Math.abs(Math.max(...o.map((p: any) => p[1])) - G));
+  if (X.tilt > 2) rearMin = Math.min(rearMin, G - Math.max(...o.filter((p: any) => p[0] < X.cx - 40).map((p: any) => p[1])));
+  const j = joints(T.doerPose(t)), g = T.doerGrips(t);
+  palmGap = Math.max(palmGap, Math.hypot(j.aF.h[0] - g[0][0], j.aF.h[1] - g[0][1]), Math.hypot(j.aB.h[0] - g[1][0], j.aB.h[1] - g[1][1]));
+  for (const q of g) {{ let d = 1e9; for (let i = 0; i < o.length; i++) d = Math.min(d, segd(q, o[i], o[(i + 1) % o.length])); palmOff = Math.max(palmOff, d); }}
+}}
+for (let n = 0; n <= Math.round(r.seconds * 60); n++) {{ const t = n / 60, h = joints(T.otPose(t)).aF.h, m = T.markerHand(t); markGap = Math.max(markGap, Math.hypot(h[0] - m[0], h[1] - m[1])); }}
+const lean = [0, 1].map((i) => joints(T.otPose(T.OT.letGo - 0.01))[i ? "aB" : "aF"].h);
+const planted = (t: number) => {{ const j = joints(T.otPose(t)); return [j.aF.h, j.aB.h].every((h: any, i: number) => Math.hypot(h[0] - lean[i][0], h[1] - lean[i][1]) <= 6); }};
+const thud = T.sfxList.find((x: any) => x.name === "deep-hit").at / 30;
 const handsGap = [14.4, 15.0, 16.0].map((t) => {{ const j = joints(T.otPose(t)); return Math.max(Math.abs(j.aF.h[0] - (T.OT_STONE + T.HALF)), Math.abs(j.aB.h[0] - (T.OT_STONE + T.HALF))); }});
 const strokesOut = STROKES.flatMap((s: any) => s.pts).filter((p: any) => p[0] < T.BOARD.l + 6 || p[0] > T.BOARD.r - 6 || p[1] < T.BOARD.t + 6 || p[1] > T.BOARD.b - 6).length;
 console.log(JSON.stringify({{ bad: bad.slice(0, 6), n: bad.length, back, days: [...days].sort((a, b) => a - b), d: [0, 4.3, 10.6, 16.7, 19.3].map(T.dayAt),
   round0: T.roundOf(0), round100: T.roundOf(16.6), maxGap, handsGap, strokesOut, move0: Math.abs(T.stoneX(0.1) - T.stoneX(0)),
-  mark0: Math.hypot(T.markerAt(0.1)[0] - T.markerAt(0)[0], T.markerAt(0.1)[1] - T.markerAt(0)[1]), lastStroke: STROKES[STROKES.length - 1].t1 }}));
+  mark0: Math.hypot(T.markerAt(0.1)[0] - T.markerAt(0)[0], T.markerAt(0.1)[1] - T.markerAt(0)[1]), lastStroke: STROKES[STROKES.length - 1].t1,
+  floorErr, rearMin, palmGap, palmOff, markGap, thud, plantedAtThud: planted(thud), plantedBefore: planted(thud - 1 / 30) }}));
 """)
 
     def test_everyone_stays_in_lane_and_column(self):
@@ -2036,6 +2054,18 @@ console.log(JSON.stringify({{ bad: bad.slice(0, 6), n: bad.length, back, days: [
         self.assertLessEqual(self.res["maxGap"], 6)
         self.assertEqual(self.res["strokesOut"], 0)
         self.assertLessEqual(self.res["lastStroke"], 13.0)
+
+    def test_doer_block_on_the_floor_and_palms_on_the_block(self):
+        # Codex QA PR #51 (575bb5f): the block sank ~25 px under y900 and the palms sat ~43 px off their contacts
+        self.assertLess(self.res["floorErr"], 0.5)
+        self.assertGreater(self.res["rearMin"], 3)  # a forward tip lifts the trailing edge
+        self.assertLess(self.res["palmGap"], 1)
+        self.assertLessEqual(self.res["palmOff"], 8)  # within a palm's radius of the painted surface
+
+    def test_marker_stays_in_hand_and_thud_on_planted_hands(self):
+        self.assertLess(self.res["markGap"], 1)
+        self.assertTrue(self.res["plantedAtThud"])
+        self.assertFalse(self.res["plantedBefore"])
 
     def test_day_counter_only_on_the_four_locked_beats(self):
         self.assertEqual(self.res["days"], [1, 32, 74, 100])
