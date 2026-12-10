@@ -17,6 +17,7 @@ import { haters } from "./Haters";
 import { gates } from "./Gates";
 import { puck } from "./Puck";
 import { stone } from "./Stone";
+import { stairs } from "./Stairs";
 
 export const KITS: Record<RaceLayout, LayoutKit> = {
   "barbell-elimination": barbell,
@@ -30,6 +31,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "timing-gates": gates,
   "puck-target": puck,
   "stone-roll": stone,
+  "stair-climb": stairs,
 };
 
 // Sound: the per-video synth track (scripts/generate-audio-assets.py --race, exactly as long as the video) hits at 0.00 s — a

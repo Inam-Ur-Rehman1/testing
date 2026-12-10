@@ -1,0 +1,84 @@
+{
+  "id": "stairs-discipline-distraction",
+  "template": "race",
+  "format": "race",
+  "voice": "none",
+  "palette": "warm-amber",
+  "audio": "race-track-6.mp3",
+  "title": "WHO MAKES IT UP?",
+  "reference": {
+    "id": "i5G0qYx9_kY",
+    "seconds": 36.9
+  },
+  "race": {
+    "layout": "stair-climb",
+    "seconds": 36.9,
+    "header": "WHO MAKES IT UP?",
+    "finish": 35.6,
+    "overtake": 34.5,
+    "prompt_at": 35.95,
+    "end_prompt": "KEEP CLIMBING?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "DISCIPLINE",
+        "role": "steady",
+        "winner": true,
+        "color": "244, 244, 246"
+      },
+      {
+        "name": "DISTRACTION",
+        "role": "quitter",
+        "color": "168, 85, 247"
+      }
+    ],
+    "music": {
+      "seed": 3690,
+      "track": "race-track-6.mp3",
+      "loop_s": 29.0
+    },
+    "sfx_pack": {
+      "impact": "eleven-impact",
+      "whoosh": "eleven-whoosh",
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "day100-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "rep",
+        "soft-pop",
+        "scribble"
+      ]
+    }
+  },
+  "seo_title": "Who Makes It Up the Stairs?",
+  "pinned_comment": "Which obstacle stops you most on your own stairs?",
+  "scenes": [],
+  "hashtags": [
+    "#shorts",
+    "#motivation",
+    "#discipline",
+    "#mindset",
+    "#stickman"
+  ],
+  "upload_meta": {
+    "title": "Who Makes It Up the Stairs? #shorts",
+    "description": "Every step up, something new tries to pull you off the stairs.\nWhich one are you? #shorts #motivation #discipline #mindset #stickman",
+    "tags": [
+      "shorts",
+      "motivation",
+      "discipline",
+      "mindset",
+      "stickman"
+    ],
+    "pinned_comment": "Which obstacle stops you most on your own stairs?"
+  },
+  "description": "Every step up, something new tries to pull you off the stairs.\nWhich one are you? #shorts #motivation #discipline #mindset #stickman"
+}
