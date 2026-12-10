@@ -7,6 +7,7 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -2095,6 +2096,49 @@ class StoneRollPinTests(unittest.TestCase):
         self.assertEqual((v["race"]["layout"], v["race"]["seconds"]), ("stone-roll", 19.3))
 
 
+class PinnedFixtureGateTests(unittest.TestCase):
+    """Codex QA on PR #53: a pinned fixture that fails its checks never reaches scripts.json or the history — the slot falls
+    back to normal auto-rotation (CLAUDE.md "BLOCKED / fallback"), and a dry run exits 1. A valid pin still goes through."""
+
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location("agd_gate", ROOT / "scripts/auto-generate-daily.py")
+        self.agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(self.agd)
+        self.tmp = Path(tempfile.mkdtemp())
+        self.hist = json.loads((ROOT / "history/used-topics.json").read_text())
+        self.written = []
+        self.agd.write_race = lambda video, rep: self.written.append((video["id"], rep["status"]))
+        self.agd.HIST = self.tmp / "used-topics.json"
+
+    def pin(self, fixture):
+        p = self.tmp / "fx.json"; p.write_text(json.dumps(fixture))
+        pins = self.tmp / "pins.json"; pins.write_text(json.dumps({"20991231-12": {"fixture": str(p)}}))
+        self.agd.SLOT_PINS = pins
+
+    def test_invalid_pin_is_never_written(self):
+        fx = json.loads((ROOT / "config/fixtures/stone-doer-overthinker.json").read_text())
+        fx["reference"] = {"id": "i5G0qYx9_kY", "seconds": 36.9}  # a 19.3 s video against a 36.9 s reference
+        self.pin(fx)
+        n = len(self.hist["used"])
+        self.assertEqual(self.agd.cmd_race(json.loads(json.dumps(self.hist)), "20991231-12", dry=True), 1)
+        self.assertEqual(self.written, [])
+        self.assertEqual(self.agd.cmd_race(self.hist, "20991231-12", dry=False), 0)
+        self.assertEqual(len(self.written), 1)
+        vid, status = self.written[0]
+        self.assertNotEqual(vid, fx["id"])  # the auto-rotation video, never the failed fixture
+        self.assertEqual(status, "passed")
+        self.assertEqual(len(self.hist["used"]), n + 1)
+        self.assertNotIn("pinned_fixture", self.hist["used"][-1])
+        self.assertNotIn(fx["id"], self.agd.HIST.read_text())
+
+    def test_valid_pin_goes_through(self):
+        fx = json.loads((ROOT / "config/fixtures/stone-doer-overthinker.json").read_text())
+        self.pin(fx)
+        self.assertEqual(self.agd.cmd_race(json.loads(json.dumps(self.hist)), "20991231-12", dry=True), 0)
+        self.assertEqual(self.agd.cmd_race(self.hist, "20991231-12", dry=False), 0)
+        self.assertEqual(self.written, [(fx["id"], "passed")])
+        self.assertTrue(self.hist["used"][-1]["pinned_fixture"])
+
+
 class ReferenceDurationTests(unittest.TestCase):
     """Owner rule, Dec 10 2026 (relayed + approved by Gemini): a reference-led fixture runs within ±3 s of its reference's own
     runtime; fixtures without a reference keep 18–22 s; the 30 s cached tracks cross-fade into a second pass for a longer
@@ -2121,6 +2165,66 @@ class ReferenceDurationTests(unittest.TestCase):
         for slot, pin in json.loads((ROOT / "config/slot-pins.json").read_text()).items():
             if pin.get("fixture"):
                 self.assertEqual(f(json.loads((ROOT / pin["fixture"]).read_text())), [], slot)
+
+    def test_music_loop_must_end_before_the_tracks_silence(self):
+        """Codex QA on PR #53: a long video may only loop a track at or before its measured usable end."""
+        f = lambda sec, track="race-track-8.mp3", **m: rs.music_loop_failures({"race": {"seconds": sec, "music": {"track": track, **m}}})
+        self.assertEqual(f(19.3), [])  # one pass: ordinary videos are unchanged
+        self.assertEqual(f(19.3, "race-track-1.mp3"), [])
+        self.assertTrue(f(36.9))  # race-track-8 is silent from 28.75 s, so the default 30 s loop would drop out
+        self.assertEqual(f(36.9, loop_s=28.75), [])
+        self.assertTrue(f(36.9, loop_s=28.8))
+        self.assertEqual(f(36.9, "race-track-1.mp3"), [])  # plays to 30.0 s
+        self.assertTrue(f(36.9, "race-track-6.mp3"))  # silent from 29.45 s
+        self.assertEqual(f(36.9, "race-track-6.mp3", loop_s=29.0), [])
+        self.assertTrue(f(36.9, "race-track-9.mp3"))  # not measured → refused for a long render
+        self.assertTrue(f(36.9, loop_s=float("nan")))
+        self.assertEqual(rs.music_loop_failures({"race": {"seconds": 36.9, "music": {"seed": 1}}}), [])  # procedural synth
+        for slot, pin in json.loads((ROOT / "config/slot-pins.json").read_text()).items():
+            if pin.get("fixture"):
+                self.assertEqual(rs.music_loop_failures(json.loads((ROOT / pin["fixture"]).read_text())), [], slot)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg to decode the cached tracks")
+    def test_decoded_tracks_have_no_dropout_at_the_seam(self):
+        """Decode every cached track (not a synthetic gain curve): usable_s matches the audio, and a 36.9 s mix that loops at
+        usable_s (the outgoing pass fading out over the second before it, the new pass fading in) never drops below the
+        silence floor around the seam. Looping track 8 at the old fixed 30 s does drop out — the case this guards."""
+        import numpy as np
+        SR, WIN, FPS = 44100, 2205, 60  # 50 ms windows
+        man = {x["file"]: x for x in json.loads((ROOT / "public/audio/race-tracks.json").read_text())["tracks"]}
+
+        def mix_floor(a, loop, total=36.9):
+            n_total, ln, x = round(total * FPS), round(loop * FPS), FPS
+            step, out = ln - x, np.zeros(int(total * SR) + SR)
+            froms = list(range(0, n_total, step))
+            for k, fr0 in enumerate(froms):
+                dur = min(ln, n_total - fr0)
+                t = np.arange(int(dur / FPS * SR)) / SR * FPS  # segment-local frame (fractional)
+                g = np.ones_like(t)
+                if k > 0:
+                    g *= np.sin(np.pi / 2 * np.minimum(1, t / x))
+                if k < len(froms) - 1:
+                    g *= np.cos(np.pi / 2 * np.clip((t - (dur - x)) / x, 0, 1))
+                seg = a[: len(t)]
+                s0 = int(fr0 / FPS * SR)
+                out[s0: s0 + len(seg)] += seg * g[: len(seg)]
+            lo, hi = int((loop - 1.5) * SR), int((loop + 0.5) * SR)
+            w = out[lo:hi][: (hi - lo) // WIN * WIN].reshape(-1, WIN)
+            return 20 * np.log10(np.sqrt((w ** 2).mean(axis=1)).min() + 1e-12)
+
+        for track in rs.cached_tracks():
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / "public/audio" / track), "-ac", "1", "-ar", str(SR),
+                                  "-f", "f32le", "-"], capture_output=True, check=True).stdout
+            a = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+            usable = man[track]["usable_s"]
+            self.assertLessEqual(usable, len(a) / SR + 1e-6, track)
+            w = a[: len(a) // WIN * WIN].reshape(-1, WIN)
+            db = 20 * np.log10(np.sqrt((w ** 2).mean(axis=1)) + 1e-12)
+            loud = np.where(db > rs.USABLE_DB)[0]
+            self.assertAlmostEqual((loud[-1] + 1) * WIN / SR, usable, delta=0.051, msg=track)  # usable_s = the measured end
+            self.assertGreater(mix_floor(a, usable), rs.USABLE_DB + 10, track)  # the seam stays well above silence
+            if usable < 29.0:
+                self.assertLess(mix_floor(a, rs.TRACK_S), rs.USABLE_DB, track)  # what the fixed 30 s loop did
 
     def test_music_loops_with_a_crossfade(self):
         res = run_bundled(f"""
