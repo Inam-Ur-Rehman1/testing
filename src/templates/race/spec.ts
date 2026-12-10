@@ -3,7 +3,7 @@
 import type { VideoSpec } from "../../types";
 
 export const RACE_LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine",
-  "build-with-haters", "timing-gates", "puck-target", "stone-roll"] as const;
+  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb"] as const;
 // moving races: the camera follows the race, labels ride above the heads; stationary challenges: the Zone A scoreboard
 export type RaceLayout = (typeof RACE_LAYOUTS)[number];
 export const MOVING: readonly RaceLayout[] = ["rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine", "build-with-haters"];
@@ -117,6 +117,8 @@ export const CAM_STYLE: Record<RaceLayout, CamStyle> = {
   "puck-target": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true },
   // stone roll (owner 1-to-1 reference rule, Dec 9): two stacked lanes, one fixed 1× wide shot, never moves
   "stone-roll": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true },
+  // stair climb (owner 1-to-1 reference rule, Gemini-approved Dec 10): one staircase, one fixed 1× wide shot, never moves
+  "stair-climb": { close: 1, win: 1, wideZ: 1, maxZ: 1, tease: 1, fixed: true },
 };
 export const camStyle = (r: RaceSpec): CamStyle => CAM_STYLE[r.layout] ?? CAM_STYLE["barbell-elimination"];
 // key offsets in ticks — scripts/race_studio.py (attention_moments) mirrors these numbers
