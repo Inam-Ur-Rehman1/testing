@@ -2954,6 +2954,11 @@ class ShredderTests(unittest.TestCase):
         self.assertEqual(next(r["name"] for r in json.loads(self.FIX.read_text())["race"]["racers"] if r.get("winner")), "OBSESSION")
         self.assertIn("export const RAM1 = 13.5, RAM2 = 18.5;", src)
         self.assertIn("BURST = 36.8, CLEAR = 39.3", src)
+        # Codex re-QA (f06803b): rank tags sit on a fixed anchor clear of the doorway, legible on their first frame, and EXIT
+        # stays on the door
+        self.assertIn("export const RANK_TAG = { x: 695, dy: 30 } as const;", src)
+        self.assertNotIn("RankBadge", src)
+        self.assertIn("const doorDuck", src)
         self.assertIn('"shredder-lanes": FIXED_WIDE', (ROOT / "src/templates/race/spec.ts").read_text())
 
     def test_the_9_pm_pin_points_at_the_voiced_fixture(self):

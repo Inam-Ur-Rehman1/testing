@@ -159,6 +159,8 @@ const mix = (a: Partial<Pose>, b: Partial<Pose>, k: number): Partial<Pose> => {
   return { torso: n(a.torso, b.torso), head: n(a.head, b.head), armF: l(a.armF, b.armF), armB: l(a.armB, b.armB), legF: l(a.legF, b.legF), legB: l(a.legB, b.legB) };
 };
 const DUCK: Partial<Pose> = { torso: 42, head: -26, legF: [44, 74], legB: [-26, 70], armF: [70, 50], armB: [-30, 60] };
+// stooping through the doorway (from just before the crossing until gone), so the head stays under the EXIT sign
+const doorDuck = (t: number, cross: number) => 0.7 * smooth(win(t, cross - 0.7, cross - 0.2));
 const duckK = (t: number, at = CABLE_AT) => smooth(win(t, at - 0.45, at - 0.12)) * (1 - smooth(win(t, at + 0.22, at + 0.55)));
 // leg phase: one cadence per runner (DISCIPLINE: one calm, even tempo); stride follows the world speed so feet don't skate
 const CAD = [2.15, 2.35, 1.85, 2.0];
@@ -233,7 +235,7 @@ const obsession = (t: number): Fig => {
   const g = G(1), x = runX(1, t), ph = phase(1, t);
   let p: Partial<Pose> = run(ph, ampOf(1, t) * 1.05, 24, 1.1);
   if (t < 0.7) p = mix({ ...p, torso: 38, head: 14 }, p, smooth(t / 0.7)); // frame 0: a low forward lean from BEHIND the others (Codex storyboard review: an early surge x376–468 → 488–572 → 552–644 over F0–F30, not a starting lead)
-  p = mix(p, DUCK, duckK(t));
+  p = mix(p, DUCK, duckK(t) + doorDuck(t, CROSS.obs));
   const exit = win(t, GONE_AT.obs - 0.25, GONE_AT.obs); // walks into the light; gone just after the badge
   return { pose: plant({ x, y: 0, scale: S, facing: 1, ...p }, g), speed: 0.55 * (1 - win(t, 22, 24)), dim: 1 - exit, hide: t >= GONE_AT.obs,
     hand: t < 8.5 ? (h) => <Bag x={h[0]} y={h[1]} /> : undefined };
@@ -262,6 +264,7 @@ const discipline = (t: number): Fig => {
   const around = bump(t, 13.0, 14.2); // works round the hanging panel: crouch-step under its edge
   if (around > 0) p = mix(p, { torso: 50, head: -30, legF: [50, 86], legB: [-30, 70], armF: [80, 40], armB: [-20, 50] }, around);
   if (t > VAULT[0] && t < VAULT[1]) return { pose: vaultPose(t, p) };
+  p = mix(p, DUCK, doorDuck(t, CROSS.dis));
   const exit = win(t, GONE_AT.dis - 0.25, GONE_AT.dis); // still visible in the doorway through 27.85
   return { pose: plant({ x, y: 0, scale: S, facing: 1, ...p }, g), dim: 1 - exit, hide: t >= GONE_AT.dis };
 };
@@ -436,7 +439,7 @@ const Cable: React.FC<{ k: number; t: number }> = ({ k, t }) => {
 const Door: React.FC<{ k: number; t: number; rank?: string; at?: number; open?: number }> = ({ k, t, rank, at = 0, open = 0 }) => {
   const g = G(k), x = doorX(k, t), lit = doorLight(t);
   if (lit <= 0.01 || x > 1160) return null;
-  const h = 196, w = 92;
+  const h = 214, w = 92; // tall enough that a runner in the doorway stays under the EXIT text
   const shut = open; // 0 = open slab of light, 1 = closed behind a runner
   const flash = at ? bump(sec(0) + t, at - 0.25, at + 0.35) : 0;
   return (
@@ -444,19 +447,23 @@ const Door: React.FC<{ k: number; t: number; rank?: string; at?: number; open?: 
       <rect x={x - w / 2 - 10} y={g - h - 12} width={w + 20} height={h + 12} rx={6} fill="#1E222B" stroke="#E5E7EB" strokeWidth={4} />
       <rect x={x - w / 2} y={g - h} width={w} height={h} fill="#F8FAFC" opacity={0.92 - 0.5 * shut} style={{ filter: "drop-shadow(0 0 18px rgba(248,250,252,0.85))" }} />
       {shut > 0 && <rect x={x - w / 2} y={g - h} width={w * shut} height={h} fill="#2B303B" stroke="#4B515D" strokeWidth={2} />}
-      {rank && <RankBadge x={x} y={g - h - 30} text={rank} t={t} at={at} />}
       {flash > 0 && <rect x={x - w / 2 - 30} y={g - h - 30} width={w + 60} height={h + 30} fill="#FFFFFF" opacity={0.5 * flash} />}
-      {!(rank && t >= at) && <text x={x} y={g - h - 22} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={20} fill="#E5E7EB" letterSpacing={2}>EXIT</text>}
+      {/* EXIT stays on the door; the rank is a separate fixed tag (RankTag) so it never waits on or overlaps the doorway */}
+      {<text x={x} y={g - h - 22} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={20} fill="#E5E7EB" letterSpacing={2}>EXIT</text>}
     </g>
   );
 };
-const RankBadge: React.FC<{ x: number; y: number; text: string; t: number; at: number }> = ({ x, y, text, t, at }) => {
+// the rank tag: a fixed HUD anchor in the lane's top band (x 695, lane top + 30), clear of the doorway path and the name
+// pill; fully legible on its first frame (scale 0.85, opacity 1) with only a small settle to 1.0
+export const RANK_TAG = { x: 695, dy: 30 } as const;
+const RankTag: React.FC<{ k: number; text: string; t: number; at: number; dim?: number }> = ({ k, text, t, at, dim = 1 }) => {
   if (t < at) return null;
-  const s = Math.min(1, smooth((t - at) / 0.18) * 1.15 - 0.15 * smooth((t - at - 0.18) / 0.15));
+  const u = (t - at) / 0.16;
+  const s = u >= 1 ? 1 : 0.85 + 0.2 * smooth(Math.min(1, u * 1.6)) - 0.05 * smooth(Math.max(0, u * 1.6 - 0.6));
   const gold = text === "1ST";
   return (
-    <g transform={`translate(${x} ${y}) scale(${P1(0.4 + 0.6 * s)})`} opacity={clamp(s * 1.5)}>
-      <rect x={-46} y={-22} width={92} height={44} rx={10} fill="rgba(8,9,12,0.92)" stroke={gold ? "#FACC15" : "#E5E7EB"} strokeWidth={4} style={{ filter: `drop-shadow(0 0 10px ${gold ? "rgba(250,204,21,0.7)" : "rgba(244,244,246,0.5)"})` }} />
+    <g transform={`translate(${RANK_TAG.x} ${LANE_TOP[k] + RANK_TAG.dy}) scale(${P1(Math.min(1.05, s) * 100) / 100})`} opacity={dim}>
+      <rect x={-46} y={-22} width={92} height={44} rx={10} fill="rgba(8,9,12,0.94)" stroke={gold ? "#FACC15" : "#E5E7EB"} strokeWidth={4} style={{ filter: `drop-shadow(0 0 10px ${gold ? "rgba(250,204,21,0.7)" : "rgba(244,244,246,0.5)"})` }} />
       <text x={0} y={11} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={30} fill={gold ? "#FACC15" : "#F4F4F6"}>{text}</text>
     </g>
   );
@@ -534,6 +541,7 @@ const Lane: React.FC<{ k: number; t: number; f: number }> = ({ k, t, f }) => {
       {/* lane frame + name pill stay put (not zoomed) */}
       <rect x={0} y={top} width={1080} height={LANE_H} fill="none" stroke={k === 2 ? "rgba(56,189,248,0.55)" : "rgba(255,255,255,0.10)"} strokeWidth={k === 2 ? 4 : 2} />
       <LanePill k={k} dim={k === 0 ? 1 : 0.6 + 0.4 * dim} />
+      {k > 0 && <RankTag k={k} text={["", "1ST", "2ND", "3RD"][k]} t={t} at={[0, EXIT.obs, EXIT.dis, EXIT.mot][k]} dim={0.6 + 0.4 * dim} />}
     </g>
   );
 };
