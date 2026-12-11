@@ -19,6 +19,7 @@ import { puck } from "./Puck";
 import { stone } from "./Stone";
 import { stairs } from "./Stairs";
 import { results } from "./Results";
+import { shredder } from "./Shredder";
 
 export const KITS: Record<RaceLayout, LayoutKit> = {
   "barbell-elimination": barbell,
@@ -34,6 +35,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "stone-roll": stone,
   "stair-climb": stairs,
   "street-montage": results,
+  "shredder-lanes": shredder,
 };
 
 // Sound: the per-video synth track (scripts/generate-audio-assets.py --race, exactly as long as the video) hits at 0.00 s — a
@@ -141,7 +143,7 @@ export const HEADER_OUT = 4; // ticks
 // layouts that were already one fixed 1× shot before PR #55 rendered with no HUD scrim (the NaN gradient was dropped), and
 // those scenes were QA-passed / delivered that way — the 9 PM escape, timing gates, puck target, the 5 PM stone-roll pin and
 // the stair climb keep exactly that look; every other layout gets its intended scrim back
-export const NO_SCRIM: ReadonlySet<string> = new Set(["escape-chase", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage"]);
+export const NO_SCRIM: ReadonlySet<string> = new Set(["escape-chase", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes"]);
 export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();

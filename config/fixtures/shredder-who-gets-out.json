@@ -1,0 +1,160 @@
+{
+  "id": "shredder-who-gets-out",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "race-track-8.mp3",
+  "title": "WHO GETS OUT?",
+  "reference": {
+    "id": "hFXSsazuXYw",
+    "seconds": 41.8
+  },
+  "race": {
+    "layout": "shredder-lanes",
+    "seconds": 41.8,
+    "header": "FIND THE EXIT",
+    "finish": 28.0,
+    "prompt_at": 39.3,
+    "end_prompt": "WHO STAYED SHARP?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "MADNESS",
+        "role": "burnout",
+        "color": "34, 197, 94"
+      },
+      {
+        "name": "OBSESSION",
+        "role": "surge",
+        "color": "239, 68, 68"
+      },
+      {
+        "name": "DISCIPLINE",
+        "role": "steady",
+        "winner": true,
+        "color": "56, 189, 248"
+      },
+      {
+        "name": "MOTIVATION",
+        "role": "quitter",
+        "color": "250, 204, 21"
+      }
+    ],
+    "music": {
+      "seed": 4180,
+      "track": "race-track-8.mp3",
+      "loop_s": 28.7
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "day100-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "rep",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "file": "shredder-s1.mp3",
+        "at": 0.2,
+        "dur": 2.586,
+        "text": "Four runners. The same pressure.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "shredder-s2.mp3",
+        "at": 7.1,
+        "dur": 2.273,
+        "text": "Then the easy steps ran out.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "shredder-s3.mp3",
+        "at": 13.9,
+        "dur": 1.881,
+        "text": "One tried to hold it back.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "shredder-s4.mp3",
+        "at": 22.7,
+        "dur": 2.273,
+        "text": "The exit was finally in sight.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "shredder-s5.mp3",
+        "at": 27.7,
+        "dur": 2.926,
+        "text": "Two got out. One kept crawling.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "shredder-s6.mp3",
+        "at": 38.8,
+        "dur": 1.802,
+        "text": "One never took the door.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      }
+    ],
+    "open_hit": 0.6
+  },
+  "seo_title": "Who Gets Out Under Pressure?",
+  "pinned_comment": "Which runner are you when the pressure is behind you?",
+  "scenes": [],
+  "hashtags": [
+    "#shorts",
+    "#motivation",
+    "#discipline",
+    "#mindset",
+    "#stickman"
+  ],
+  "upload_meta": {
+    "title": "Who Gets Out Under Pressure? #shorts",
+    "description": "Four runners, one shredder behind them and one exit ahead. Who stays sharp under pressure?\nWho did you pick? #shorts #motivation #discipline #mindset #stickman",
+    "tags": [
+      "shorts",
+      "motivation",
+      "discipline",
+      "mindset",
+      "stickman"
+    ],
+    "pinned_comment": "Which runner are you when the pressure is behind you?"
+  },
+  "description": "Four runners, one shredder behind them and one exit ahead. Who stays sharp under pressure?\nWho did you pick? #shorts #motivation #discipline #mindset #stickman"
+}

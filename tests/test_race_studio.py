@@ -198,7 +198,7 @@ console.log(JSON.stringify(out));
     def test_the_scrim_is_finite_on_fixed_layouts_and_kept_off_only_where_it_was(self):
         studio = read(f"{RACE_DIR}/RaceStudio.tsx")
         self.assertIn("const busy = span > 1e-6 ? clamp((cam.z - camStyle(r).wideZ) / span) : 0;", studio)
-        self.assertIn('new Set(["escape-chase", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage"])', studio)
+        self.assertIn('new Set(["escape-chase", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes"])', studio)
         self.assertIn("{scrim && <AbsoluteFill", studio)
 
 
@@ -2925,3 +2925,36 @@ class ResultsDisciplineTests(unittest.TestCase):
         self.assertIn("export const CUT = 12.5, END = 31.9, FINAL = 30.5;", src)
         self.assertIn("return lerp(440, STOP_X,", src)  # the car's front is already well inside the frame at 0
         self.assertIn("export const GREEN_AT = 9.4;", src)  # red until 9.4 s, green again at the callback
+
+
+class ShredderTests(unittest.TestCase):
+    """The Shredder (hFXSsazuXYw, 41.80 s) — Codex Dec 11 [READY FOR CLAUDE CODE | THE SHREDDER — MEASURED BUILD HANDOFF]."""
+    FIX = ROOT / "config/fixtures/shredder-who-gets-out.json"
+
+    def test_the_fixture_matches_the_reference_runtime_and_passes_its_checks(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["race"]["layout"], v["race"]["seconds"], v["reference"]), ("shredder-lanes", 41.8, {"id": "hFXSsazuXYw", "seconds": 41.8}))
+        self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v), [])
+        self.assertEqual((v["race"]["header"], v["race"]["end_prompt"]), ("FIND THE EXIT", "WHO STAYED SHARP?"))
+
+    def test_six_adam_lines_sit_inside_codex_cue_windows_and_clear_the_last_frame(self):
+        vo = json.loads(self.FIX.read_text())["race"]["voiceover"]
+        windows = [(0.2, 2.8), (7.1, 9.9), (13.9, 16.9), (22.7, 25.2), (27.7, 30.75), (38.8, 41.4)]
+        self.assertEqual([l["voice"] for l in vo], ["pNInz6obpgDQGcFmaJgB"] * 6)
+        self.assertTrue(all(l["licence"] == "commercial:starter" for l in vo))
+        for l, (a, b) in zip(vo, windows):
+            self.assertTrue(a <= l["at"] and l["at"] + l["dur"] <= b, l["text"])
+        self.assertLess(vo[-1]["at"] + vo[-1]["dur"], 2507 / 60)
+
+    def test_lanes_finish_order_and_beats_follow_the_handoff(self):
+        src = (ROOT / "src/templates/race/Shredder.tsx").read_text()
+        self.assertIn('export const NAMES = ["MADNESS", "OBSESSION", "DISCIPLINE", "MOTIVATION"] as const;', src)
+        self.assertIn("export const LANE_TOP = [430, 765, 1100, 1435] as const;", src)
+        self.assertIn("export const EXIT = { obs: 24.8, dis: 25.9, mot: 33.6 } as const;", src)  # red 1st, blue 2nd, yellow 3rd
+        self.assertIn("export const RAM1 = 13.5, RAM2 = 18.5;", src)
+        self.assertIn("BURST = 36.8, CLEAR = 39.3", src)
+        self.assertIn('"shredder-lanes": FIXED_WIDE', (ROOT / "src/templates/race/spec.ts").read_text())
+
+    def test_the_9_pm_pin_points_at_the_voiced_fixture(self):
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        self.assertEqual(pins["20261211-16"]["fixture"], "config/fixtures/shredder-who-gets-out.json")

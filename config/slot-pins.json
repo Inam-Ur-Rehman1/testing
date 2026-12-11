@@ -31,5 +31,9 @@
   "20261211-08": {
     "fixture": "config/fixtures/results-discipline-not-luck.json",
     "why": "Gemini Dec 11 10:16 AM PKT [SCRIPT APPROVED FOR CLAUDE CODE — 1 PM: RESULTS COME FROM DISCIPLINE (3bj8Bg38Orw)]: voiced reference build (Adam VO), single slot only, live only after Codex [QA PASSED]"
+  },
+  "20261211-16": {
+    "fixture": "config/fixtures/shredder-who-gets-out.json",
+    "why": "Codex Dec 11 [READY FOR CLAUDE CODE | THE SHREDDER — MEASURED BUILD HANDOFF] + owner priority relay 3:17 PM PKT (via Gemini): voiced reference build (Adam VO), 9 PM PKT only if the exact build clears Codex QA in time (else re-pinned to 3 AM), single slot only, live only after Codex [QA PASSED]"
   }
 }
