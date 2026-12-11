@@ -65,6 +65,22 @@
       "order": "owner via Gemini Dec 11 10:19 PM / 11:18 PM PKT: new heavy super-slowed phonk pool, replaces race-track-1..8 on new builds"
     },
     {
+      "file": "phonk-heavy-5.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2_5",
+      "seconds": 50.0,
+      "format": "mp3_44100_128",
+      "instrumental": true,
+      "style": "heavy-phonk",
+      "loudness_lufs": -10.2,
+      "prompt": "Heavy super-slowed dark phonk instrumental at 80 BPM with a continuous groove: no breaks, no stops, no silent gaps, no fade-out. Starts instantly on the first beat with a deep distorted 808 sub-bass, a hard punchy kick and a heavy half-time snare, a sparse dark cowbell pattern and a low tense minor-key synth stab. Uncluttered mids leave room for a narrator. Menacing, steady and relentless from the first second to the last. Instrumental only: no vocals, no voice, no spoken words, no choir, no lyrics.",
+      "licence": "commercial:starter",
+      "generated": "2026-12-12",
+      "usable_s": 49.6,
+      "bpm": "80 (prompt); continuous groove, no stop-breaks (min 50 ms window -16.8 dB over 0-46 s)",
+      "order": "owner via Gemini Dec 11 10:19 PM / 11:18 PM PKT: new heavy super-slowed phonk pool, replaces race-track-1..8 on new builds"
+    },
+    {
       "file": "race-track-1.mp3",
       "source": "elevenlabs:music",
       "model": "music_v2_5",

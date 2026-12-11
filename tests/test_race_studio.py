@@ -3088,6 +3088,16 @@ class TrustBoulderTests(unittest.TestCase):
             self.assertTrue(a <= round(l["at"] + pad, 3) and round(l["at"] + l["dur"] - tail, 3) <= b, l["text"])
         self.assertLessEqual(vo[-1]["at"] + vo[-1]["dur"], 17.4 - 0.5)
 
+    def test_music_is_the_new_heavy_phonk_pool_in_one_pass(self):
+        # owner via Gemini, Dec 11 11:18 PM PKT: audio-only follow-up — phonk-heavy-5 replaces race-track-6
+        v = json.loads((ROOT / "config/fixtures/trust-boulder-who-would-you-trust.json").read_text())
+        self.assertEqual((v["audio"], v["race"]["music"]["track"]), ("phonk-heavy-5.mp3", "phonk-heavy-5.mp3"))
+        self.assertTrue(rs.is_cached_track(v["audio"]))
+        self.assertGreaterEqual(v["race"]["music"]["loop_s"], v["race"]["seconds"])  # one pass, no seam
+        self.assertEqual(rs.music_loop_failures(v), [])
+        man = {x["file"]: x for x in json.loads((ROOT / "public/audio/race-tracks.json").read_text())["tracks"]}
+        self.assertEqual((man["phonk-heavy-5.mp3"]["style"], man["phonk-heavy-5.mp3"]["licence"]), ("heavy-phonk", "commercial:starter"))
+
     def test_staging_stays_in_the_column_moves_smoothly_and_ends_on_the_first_step(self):
         D = (ROOT / RACE_DIR).as_posix()
         res = run_bundled(f"""
