@@ -23,7 +23,7 @@ import type { LayoutKit, Sfx } from "./kit";
 // even and deliberate; the pair are muted, slouching, their rims dull and their gestures jerky.
 export const END = 17.4;
 export const DECK = 1120, EDGE_L = 500, LIP = 700, SEAM = 880; // the deck line, the left cliff edge, the far lip, the crack
-export const ROCK = { r: 140, hold: 240, wedge: [687, 1277] as const } as const; // radius, held centre x, wedged centre
+export const ROCK = { r: 140, hold: 245, wedge: [687, 1277] as const } as const; // radius, held centre x, wedged centre
 export const BEAT = { wave: 1.27, roll: 1.4, brace: 2.0, across: 3.0, turn: 3.93, warn: 10.43, crack2: 11.0, give: 13.1, gone: 13.4, clear: 13.93, release: 14.25, wedge: 15.0, settle: 15.5, step: 16.9 } as const;
 export const PROMPT = "WHO WOULD YOU TRUST?", PROMPT_AT = 15.5;
 const HERO = "244, 244, 246", PAIR = ["150, 146, 120", "158, 104, 104"] as const; // hero ivory · muted olive · dull brick
@@ -51,8 +51,8 @@ export const rockAt = (t: number): { x: number; y: number; spin: number; vis: bo
   let x: number, y: number;
   if (t < BEAT.roll) x = -260;
   else if (t < BEAT.brace) { const u = win(t, BEAT.roll, BEAT.brace); x = lerp(-260, ROCK.hold + 14, 1 - (1 - u) * (1 - u)); } // decelerates into the hero's hands
-  else if (t < BEAT.release + 0.15) x = ROCK.hold + 14 - 14 * smooth(win(t, BEAT.brace, BEAT.brace + 0.5)) + 2 * Math.sin(t * 1.7); // pushed back, creeping
-  else x = lerp(ROCK.hold + 2 * Math.sin((BEAT.release + 0.15) * 1.7), wx, Math.pow(win(t, BEAT.release + 0.15, BEAT.wedge - 0.12), 1.6));
+  else if (t < BEAT.release + 0.15) x = ROCK.hold + 14 - 14 * smooth(win(t, BEAT.brace, BEAT.brace + 0.5)) + 1.5 * Math.sin(t * 1.7); // pushed back, creeping
+  else x = lerp(ROCK.hold + 1.5 * Math.sin((BEAT.release + 0.15) * 1.7), wx, Math.pow(win(t, BEAT.release + 0.15, BEAT.wedge - 0.12), 1.6));
   if (t < BEAT.release + 0.15 || x <= EDGE_L) y = groundL(x) - r;
   else { // over the edge: drops along an arc into the wedge, then one weighty settle (down 10, back up)
     const u = win(t, BEAT.release + 0.15, BEAT.wedge - 0.12), drop = lerp(groundL(EDGE_L) - r, wy, smooth(win(x, EDGE_L, wx)));
@@ -64,7 +64,7 @@ export const rockAt = (t: number): { x: number; y: number; spin: number; vis: bo
   return { x, y, spin, vis: t >= BEAT.roll - 0.05 };
 };
 // the two hand contacts under the rock's near (right) edge, at 20° and 42° below horizontal
-const onRock = (t: number, deg: number): Pt => { const k = rockAt(t), a = (deg * Math.PI) / 180; return [k.x + ROCK.r * Math.cos(a), k.y + ROCK.r * Math.sin(a)]; };
+const onRock = (t: number, deg: number): Pt => { const k = rockAt(t), a = (deg * Math.PI) / 180; return [k.x + ROCK.r * 0.97 * Math.cos(a), k.y + ROCK.r * 0.97 * Math.sin(a)]; };
 
 // ── the hero ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const mixP = (a: Pt, b: Pt, u: number): Pt => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
@@ -72,76 +72,79 @@ export const heroPose = (t: number): Pose => {
   const g = (x: number) => groundL(x);
   // 0–1.45: facing the crossing, waving them ahead (open arm sweeping toward the plank)
   if (t < 1.45) {
-    const hx = 455, sway = Math.sin(t * 5.2), calm = smooth(win(t, BEAT.wave, 1.45));
-    const hip: Pt = [hx, g(hx) - 150 * S];
-    const wave: Pt = mixP([hx + 70 + 22 * sway, hip[1] - 150 - 26 * sway], [hx + 18, hip[1] + 20], calm);
-    return solvePose(S, hip, lerp(6, 0, calm), [wave, mixP([hx - 30, hip[1] + 28], [hx - 16, hip[1] + 22], calm)], [[hx + 22, g(hx + 22)], [hx - 20, g(hx - 20)]], 1, lerp(-6, 0, calm));
+    const hx = 455, sway = Math.sin(t * 5.2), calm = smooth(win(t, 1.02, 1.42)); // the arm drops after the wave (to 1.27) into a neutral stance
+    const hip: Pt = [hx, g(hx) - 155 * S]; // legs straight: the turn at 1.45 is a clean mirror image
+    const wave: Pt = mixP([hx + 70 + 22 * sway, hip[1] - 150 - 26 * sway], [hx + 3, hip[1] + 7], calm);
+    return solvePose(S, hip, lerp(6, 0, calm), [wave, mixP([hx - 30, hip[1] + 28], [hx - 3, hip[1] + 7], calm)], [[hx + 22, g(hx + 22)], [hx - 20, g(hx - 20)]], 1, lerp(-6, 0, calm));
   }
   // 1.45–2.00: turned to the rock, sinking into the brace; 2.00–14.25: braced (steady breathing, no tremble)
   const hipB: Pt = [470, g(470) - 118], brace = smooth(win(t, 1.45, BEAT.brace));
   const breathe = 2.5 * Math.sin((t * 2 * Math.PI) / 2.4);
-  const warn = smooth(win(t, BEAT.warn - 0.25, BEAT.warn + 0.1)) * (1 - smooth(win(t, 12.9, 13.3))); // free (back) hand up, palm out
+  const warn = smooth(win(t, BEAT.warn - 0.65, BEAT.warn)) * (1 - smooth(win(t, 12.8, 13.5))); // free (back) hand up, palm out
   const handA = onRock(t, 15), handB0 = onRock(t, 28);
   const handB = mixP(handB0, [hipB[0] + 70, hipB[1] - 200 + 10 * Math.sin(t * 9)], warn);
   if (t < BEAT.release) {
-    const hip = mixP([455, g(455) - 150 * S], [hipB[0], hipB[1] + breathe * 0.4], brace);
+    const hip = mixP([455, g(455) - 155 * S], [hipB[0], hipB[1] + breathe * 0.4], brace);
     const lean = lerp(0, 40, brace);
-    const hands = [mixP([hip[0] - 16, hip[1] + 20], handA, brace), mixP([hip[0] + 16, hip[1] + 22], handB, brace)];
+    const hands = [mixP([hip[0] - 3, hip[1] + 7], handA, brace), mixP([hip[0] + 3, hip[1] + 7], handB, brace)];
     const feet = [mixP([433, g(433)], [425, g(425)], brace), mixP([475, g(475)], [494, g(494)], brace)];
     return solvePose(S, hip, lean, hands, feet, -1, lerp(0, -16, brace) + 10 * warn);
   }
   // 14.25–14.75: lets go and steps down-stage (toward the camera, onto the near shelf) out of the rock's path
   const shelf = 1168, down = smooth(win(t, BEAT.release, BEAT.release + 0.5));
   const standHip: Pt = [440, shelf - 150 * S];
+  // standing tall (legs straight, arms by his sides, no lean) by 15.70, so the turn to face the path is a mirror image, no snap
+  const tall = smooth(win(t, BEAT.settle - 0.2, BEAT.settle + 0.2)), TALL = 160 * S * 1.05;
   if (t < BEAT.settle + 0.2) {
-    const hip = mixP([hipB[0], hipB[1]], standHip, down);
+    const hip = mixP(mixP([hipB[0], hipB[1]], standHip, down), [440, shelf - TALL], tall);
     const lift = 26 * bump(t, BEAT.release + 0.1, BEAT.release + 0.45);
-    const hands = [mixP(onRock(BEAT.release, 15), [hip[0] - 22, hip[1] + 26], down), mixP(onRock(BEAT.release, 28), [hip[0] + 22, hip[1] + 24], down)];
-    const feet = [mixP([425, g(425)], [420, shelf], down), [lerp(494, 462, down), lerp(g(494), shelf, down) - lift]];
-    return solvePose(S * lerp(1, 1.05, down), hip, lerp(40, 4, down), hands, feet, -1, lerp(-16, 0, down));
+    const hands = [mixP(onRock(BEAT.release, 15), [hip[0] - 22, hip[1] + 26], down), mixP(onRock(BEAT.release, 28), [hip[0] + 22, hip[1] + 26], down)];
+    const feet = [mixP([425, g(425)], [420, shelf], down), [lerp(494, 460, down), lerp(g(494), shelf, down) - lift]];
+    return solvePose(S * lerp(1, 1.05, down), hip, lerp(40, 4, down) * (1 - tall), hands, feet, -1, lerp(-16, 0, down));
   }
-  // 15.70–17.40: turns to the new path (a symmetric, neutral stance at the turn), then the first step toward it
+  // 15.70–17.40: faces the new path, then the first step toward it (front foot lifts and reaches for the rock path)
   const st = smooth(win(t, BEAT.step, END)), sc = S * 1.05;
-  const hip: Pt = [440 + 24 * st, shelf - 150 * S - 8 * st];
-  const front: Pt = [lerp(462, 504, st), lerp(shelf, shelf - 30, st) - 36 * Math.sin(Math.PI * Math.min(1, st * 1.15))];
-  return solvePose(sc, hip, 6 * st, [[hip[0] + 20, hip[1] + 28 - 10 * st], [hip[0] - 22, hip[1] + 26]], [front, [420, shelf]], 1, -4);
+  const hip: Pt = [440 + 24 * st, shelf - TALL + 10 * st];
+  const front: Pt = [lerp(460, 504, st), lerp(shelf, shelf - 30, st) - 36 * Math.sin(Math.PI * Math.min(1, st * 1.15))];
+  return solvePose(sc, hip, 6 * st, [[hip[0] + 22, hip[1] + 26 - 10 * st], [hip[0] - 22, hip[1] + 26]], [front, [420, shelf]], 1, -4 * st);
 };
 
 // ── the pair: over the plank (0–3.00), turn (3.00–3.93), mock (3.93–12.90), lost with the ledge (13.10–13.40) ──────────────
 const walk = (x: number, y: number, ph: number, amp: number): [Pt, Pt] => [[x + amp * Math.sin(ph), y - 10 * Math.max(0, Math.cos(ph))], [x - amp * Math.sin(ph), y - 10 * Math.max(0, -Math.cos(ph))]];
 export const LEDGE = { tilt: (t: number) => 34 * Math.pow(win(t, BEAT.give, BEAT.gone + 0.2), 1.6), drop: (t: number) => 520 * Math.pow(win(t, BEAT.give, BEAT.gone + 0.3), 2) } as const;
-const PAIR_X = [[575, 752], [645, 836]] as const; // [start on the plank, spot on the far ledge]
+const PAIR_X = [[575, 742], [645, 812]] as const; // [start on the plank, spot on the far ledge]
 export const pairPose = (i: number, t: number): { pose: Pose; alpha: number } => {
   const [x0, x1] = PAIR_X[i], arrive = BEAT.across - 0.15 * i;
   const u = win(t, 0, arrive), x = lerp(x0, x1, u), y = DECK;
   if (t < arrive) {
     const ph = t * 7.4 + i * 1.9, [fa, fb] = walk(x, y, ph, 16);
-    const hip: Pt = [x, y - 150 * SP + 4 * Math.abs(Math.sin(ph))];
+    const hip: Pt = [x, y - 154 * SP + 4 * Math.abs(Math.sin(ph))];
     return { pose: solvePose(SP, hip, 8, [[x + 26 * Math.sin(ph + 3.1), hip[1] + 40], [x - 26 * Math.sin(ph + 3.1), hip[1] + 40]], [fa, fb], 1, 0), alpha: 1 };
   }
   // turned toward the hero (facing left) from 3.0–3.9; mocking: A points back and doubles over laughing, B leans in on A
   const turned = t >= arrive + 0.45 ? -1 : 1;
   const laugh = smooth(win(t, BEAT.turn, BEAT.turn + 0.3)) * (1 - smooth(win(t, 12.7, 13.1)));
   const jig = Math.sin(t * 16 + i * 2) * laugh, hop = Math.abs(Math.sin(t * 8 + i)) * laugh;
-  const hip: Pt = [x1 + (i ? -10 * smooth(win(t, 6.8, 7.6)) : 0), y - 150 * SP + 10 * hop];
+  const hip: Pt = [x1 + (i ? -10 * smooth(win(t, 6.8, 7.6)) : 0), y - 154 * SP + 10 * hop];
+  const rest: Pt[] = [[hip[0] - 16, hip[1] + 28], [hip[0] + 16, hip[1] + 28]];
   let hands: Pt[], lean = 0, head = 0;
   if (i === 0) {
-    const point = smooth(win(t, BEAT.turn, BEAT.turn + 0.25)) * (1 - smooth(win(t, 8.8, 9.3)));
-    hands = [mixP([hip[0] - 18, hip[1] + 24], [hip[0] - 120, hip[1] - 132 + 8 * jig], point), [hip[0] + 6, hip[1] - 52 + 6 * jig]]; // pointing back · hand on the belly
+    const point = smooth(win(t, BEAT.turn - 0.1, BEAT.turn + 0.35)) * (1 - smooth(win(t, 8.8, 9.3)));
+    hands = [mixP(rest[0], [hip[0] - 120, hip[1] - 132 + 8 * jig], point), mixP(rest[1], [hip[0] + 6, hip[1] - 52 + 6 * jig], laugh)]; // pointing back · hand on the belly
     lean = -8 * laugh + 14 * smooth(win(t, 9.0, 9.4)) * laugh; head = 22 * laugh * (0.6 + 0.4 * Math.sin(t * 9));
   } else {
     const onShoulder = smooth(win(t, 6.8, 7.6)); // leans into the exchange, an arm slung on A's shoulder
-    hands = [mixP([hip[0] - 20, hip[1] + 24], [hip[0] - 70, hip[1] - 116], onShoulder), [hip[0] + 4, hip[1] - 50 + 6 * jig]];
-    lean = 10 * onShoulder - 10 * laugh * (1 - onShoulder); head = 18 * laugh * (0.6 + 0.4 * Math.sin(t * 8 + 1));
+    hands = [mixP(rest[0], [hip[0] - 70, hip[1] - 116], onShoulder * (1 - smooth(win(t, 12.7, 13.0)))), mixP(rest[1], [hip[0] + 4, hip[1] - 50 + 6 * jig], laugh)];
+    lean = 10 * onShoulder * (1 - smooth(win(t, 12.7, 13.0))) - 10 * laugh * (1 - onShoulder); head = 18 * laugh * (0.6 + 0.4 * Math.sin(t * 8 + 1));
   }
-  if (t < BEAT.turn) { hands = [[hip[0] - 16, hip[1] + 28], [hip[0] + 16, hip[1] + 28]]; lean = 0; head = 0; }
-  const feet: Pt[] = [[hip[0] - 18, y], [hip[0] + 18, y]];
-  let pose = solvePose(SP, hip, lean, hands, feet, turned, head);
-  // the crack: they notice too late (12.9–13.1: arms out), then go down with the ledge, fading into the dark
-  if (t >= 12.9) {
-    const startle = smooth(win(t, 12.9, 13.1));
-    pose = solvePose(SP, hip, 0, [mixP(hands[0], [hip[0] - 70, hip[1] - 90], startle), mixP(hands[1], [hip[0] + 70, hip[1] - 90], startle)], feet, turned, -10 * startle);
-  }
+  // off the plank: the last walking step settles into the stance over 0.25 s
+  const settle = smooth(win(t, arrive, arrive + 0.25)), ph = arrive * 7.4 + i * 1.9, [wa, wb] = walk(x1, y, ph, 16);
+  const feet: Pt[] = [mixP(wa, [hip[0] - 18, y], settle), mixP(wb, [hip[0] + 18, y], settle)];
+  if (settle < 1) { lean = lerp(8, lean, settle); hands = hands.map((h, k) => mixP([x1 + (k ? -1 : 1) * 26 * Math.sin(ph + 3.1), hip[1] + 40], h, settle)); }
+  // the crack: they notice too late (12.9–13.1: arms flung up and in), then go down with the ledge, fading into the dark
+  const startle = smooth(win(t, 12.9, 13.1));
+  hands = [mixP(hands[0], [hip[0] - 66, hip[1] - 96], startle), mixP(hands[1], [hip[0] + (i ? 30 : 60), hip[1] - 100], startle)];
+  const pose = solvePose(SP, hip, lean * (1 - startle), hands, feet, turned, head * (1 - startle) - 10 * startle);
   return { pose, alpha: 1 - smooth(win(t, BEAT.give + 0.1, BEAT.gone)) };
 };
 
@@ -204,16 +207,17 @@ const Banks: React.FC<{ t: number }> = ({ t }) => {
 const RockShape: React.FC<{ t: number }> = ({ t }) => {
   const k = rockAt(t);
   if (!k.vis) return null;
-  const r = ROCK.r, pts = Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * Math.PI * 2, w = 1 + 0.05 * Math.sin(i * 2.3) + 0.03 * Math.cos(i * 4.1); return `${P1(Math.cos(a) * r * w)},${P1(Math.sin(a) * r * w)}`; }).join(" ");
+  const r = ROCK.r, pts = Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * Math.PI * 2, w = 1 - 0.0175 * (1 + Math.sin(i * 2.3)) - 0.01 * (1 + Math.cos(i * 4.1)); /* never past r: x ≥ 100 while held */ return `${P1(Math.cos(a) * r * w)},${P1(Math.sin(a) * r * w)}`; }).join(" ");
   return (
     <g transform={`translate(${P1(k.x)} ${P1(k.y)})`}>
       <ellipse cx={0} cy={r - 4} rx={r * 0.9} ry={12} fill="#000" opacity={k.x <= EDGE_L ? 0.35 : 0} />
       <g transform={`rotate(${P1(k.spin)})`}>
         <polygon points={pts} fill="url(#tbRock)" stroke="#2b2420" strokeWidth={5} />
-        {[[-0.42, -0.3, 0.16, 0.07, 20], [0.3, 0.32, 0.2, 0.06, -15], [-0.1, 0.5, 0.12, 0.05, 40], [0.45, -0.4, 0.1, 0.05, 70]].map(([x, y, a, b, rr], i) => (
-          <ellipse key={i} cx={P1(x * r)} cy={P1(y * r)} rx={P1(a * r)} ry={P1(b * r)} transform={`rotate(${rr} ${P1(x * r)} ${P1(y * r)})`} fill="#3f362f" opacity={0.55} />
+        {/* weathering: a long crack and lichen patches placed off-axis (nothing that reads as a face) */}
+        <path d={`M ${P1(-r * 0.85)} ${P1(-r * 0.25)} L ${P1(-r * 0.45)} ${P1(-r * 0.05)} L ${P1(-r * 0.3)} ${P1(r * 0.3)} L ${P1(-r * 0.05)} ${P1(r * 0.55)}`} stroke="#3a312b" strokeWidth={4} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={0.8} />
+        {[[0.42, -0.5, 0.2, 0.09, 30], [0.55, 0.35, 0.14, 0.07, -50], [-0.6, 0.55, 0.12, 0.06, 15]].map(([x, y, a, b, rr], i) => (
+          <ellipse key={i} cx={P1(x * r)} cy={P1(y * r)} rx={P1(a * r)} ry={P1(b * r)} transform={`rotate(${rr} ${P1(x * r)} ${P1(y * r)})`} fill="#56604a" opacity={0.35} />
         ))}
-        <path d={`M ${P1(-r * 0.62)} ${P1(r * 0.05)} Q ${P1(-r * 0.2)} ${P1(r * 0.18)} ${P1(r * 0.05)} ${P1(-r * 0.1)}`} stroke="#4b4038" strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.7} />
       </g>
       {/* a fixed top-left highlight (light from the sun, not spinning with the rock) */}
       <ellipse cx={-r * 0.35} cy={-r * 0.45} rx={r * 0.35} ry={r * 0.18} fill="#fff" opacity={0.08} />
@@ -255,7 +259,7 @@ const Scene: React.FC<{ race: RaceSpec }> = () => {
   const f = useTick(), t = sec(f), cam = camAt(t);
   const pair = [0, 1].map((i) => pairPose(i, t));
   const ledgeT = `translate(0 ${P1(LEDGE.drop(t))}) rotate(${P1(-LEDGE.tilt(t))} ${SEAM} ${DECK + 300})`;
-  const warnGlow = smooth(win(t, BEAT.warn - 0.25, BEAT.warn + 0.1)) * (1 - smooth(win(t, 12.9, 13.3)));
+  const warnGlow = smooth(win(t, BEAT.warn - 0.65, BEAT.warn)) * (1 - smooth(win(t, 12.8, 13.5)));
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
       <defs>

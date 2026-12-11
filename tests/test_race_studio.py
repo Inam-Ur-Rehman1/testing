@@ -3061,3 +3061,60 @@ console.log(JSON.stringify({{ worst, spread, move, spin: [1166, 1168, 1214].map(
     def test_the_3_am_pin_points_at_the_voiced_fixture(self):
         pins = json.loads((ROOT / "config/slot-pins.json").read_text())
         self.assertEqual(pins["20261211-22"]["fixture"], "config/fixtures/snake-pit-who-reaches-rim.json")
+
+
+class TrustBoulderTests(unittest.TestCase):
+    """Trust Boulder (O3aRzp5hKFw, 17.4 s) — Codex Dec 11 [CODEX MEASURED PREP | TRUST BOULDER] + [READY FOR CLAUDE CODE | TRUST
+    BOULDER — START STORYBOARD]: three figures, one rock, one crossing; warning, rock settle and the final first step kept."""
+    FIX = ROOT / "config/fixtures/trust-boulder-who-would-you-trust.json"
+
+    def test_the_fixture_matches_the_reference_runtime_and_passes_its_checks(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["race"]["layout"], v["race"]["seconds"], v["reference"]), ("trust-boulder", 17.4, {"id": "O3aRzp5hKFw", "seconds": 17.4}))
+        self.assertEqual(round(v["race"]["seconds"] * 60), 1044)
+        self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v), [])
+        self.assertEqual(upload_meta.validate_race(v["upload_meta"]), [])
+        self.assertEqual((v["race"]["end_prompt"], v["upload_meta"]["title"]), ("WHO WOULD YOU TRUST?", "Who Would You Trust? #shorts"))
+        self.assertEqual([r["name"] for r in v["race"]["racers"] if r.get("winner")], ["STEADY"])  # the hero
+
+    def test_five_adam_lines_speak_inside_codex_cue_windows(self):
+        vo = json.loads(self.FIX.read_text())["race"]["voiceover"]
+        windows = [(0.15, 1.25), (1.65, 3.4), (4.0, 5.65), (10.7, 12.35), (15.55, 17.05)]
+        self.assertEqual([l["voice"] for l in vo], ["pNInz6obpgDQGcFmaJgB"] * 5)
+        self.assertTrue(all(l["licence"] == "commercial:starter" for l in vo))
+        for l, (a, b) in zip(vo, windows):
+            pad = 0.08  # 0.08 s of air before the first word; the last clip keeps 0.02 s after its last word
+            tail = 0.02 if l is vo[-1] else pad
+            self.assertTrue(a <= round(l["at"] + pad, 3) and round(l["at"] + l["dur"] - tail, 3) <= b, l["text"])
+        self.assertLessEqual(vo[-1]["at"] + vo[-1]["dur"], 17.4 - 0.5)
+
+    def test_staging_stays_in_the_column_moves_smoothly_and_ends_on_the_first_step(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ heroPose, pairPose, rockAt, camAt, ROCK, EDGE_L, BEAT }} from "{D}/TrustBoulder.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig').as_posix()}";
+const pts = (p: any) => {{ const j = joints(p); return [j.head, j.sh, j.hip, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft]; }};
+const scr = (q: number[], t: number) => {{ const c = camAt(t); return [540 + c.z * (q[0] - c.x), 960 + c.z * (q[1] - c.y)]; }};
+const SW = [0, 1, 2, 5, 6, 3, 4, 9, 10, 7, 8];
+let lo = 1e9, hi = -1e9, move = 0, prev: any = {{}};
+for (let f = 0; f < 1044; f++) {{
+  const t = f / 60, cur: any = {{ h: pts(heroPose(t)).map((q) => scr(q, t)) }};
+  [0, 1].forEach((i) => {{ const p = pairPose(i, t); if (t < BEAT.give) cur["p" + i] = pts(p.pose).map((q) => scr(q, t)); }});
+  for (const k in cur) for (const q of cur[k]) {{ lo = Math.min(lo, q[0]); hi = Math.max(hi, q[0]); }}
+  const r = rockAt(t); if (r.vis && t > BEAT.across) {{ const c = scr([r.x, r.y], t); lo = Math.min(lo, c[0] - ROCK.r - 2.5); hi = Math.max(hi, c[0] + ROCK.r + 2.5); }}
+  for (const k in cur) if (prev[k]) {{
+    const m = (perm: number[]) => Math.max(...cur[k].map((q: number[], i: number) => Math.hypot(q[0] - prev[k][perm[i]][0], q[1] - prev[k][perm[i]][1])));
+    move = Math.max(move, Math.min(m([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), m(SW)));
+  }}
+  prev = cur;
+}}
+const last = joints(heroPose(1043 / 60));
+console.log(JSON.stringify({{ lo, hi, move, feet: [last.lF.ft[0], last.lB.ft[0]], edge: EDGE_L, held: rockAt(BEAT.release).x, wedged: [rockAt(15.0).x, rockAt(15.5).y], cam: [camAt(0).z, camAt(3.0).z] }}));
+""")
+        self.assertGreaterEqual(res["lo"], 100, res)
+        self.assertLessEqual(res["hi"], 880, res)
+        self.assertLessEqual(res["move"], 24, res)  # px per 60 fps frame, any joint (a facing turn compared limb-for-limb mirrored)
+        self.assertTrue(all(x < res["edge"] + 10 for x in res["feet"]), res)  # still on the left bank: no completed crossing
+        self.assertLess(abs(res["held"] - 245), 3)
+        self.assertEqual([round(v) for v in res["wedged"]], [687, 1277])
+        self.assertEqual(res["cam"], [1.24, 1])
