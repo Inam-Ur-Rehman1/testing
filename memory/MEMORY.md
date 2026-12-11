@@ -57,7 +57,7 @@ Read the relevant note before building anything new. These are study notes; buil
   Music: slowed-phonk tracks race-track-5..8 (7–8 added 2026-12-07) on every active layout; master -14 LUFS.
   Responds to the 48 h breakdown (viewers swiped at 0:17–0:20 once the winner was clear; ??? had the best APV, 90 %).
 - GitHub's cron never fires here: the delivery Apps Script starts each 6-hour slot's render (token Actions: Read and write).
-- The owner's channel uploader runs at 04:08 / 10:08 / 16:08 / 22:08 PKT (Dec 11 2026, `coachflow-upload-schedule.gs`). The
+- The owner's channel uploader timer is set by the owner for the 4-a-day schedule (Dec 11 2026; don't ask them to change it). The
   Drive delivery checks GitHub every 15 minutes and a :41 backup run covers late / dropped :00 runs, so each slot's video
   is in Drive well before the uploader. Never re-run the delivery `setup()` to change the trigger (it marks pending
   videos as handled) — use `useFastDelivery()` or edit the trigger.

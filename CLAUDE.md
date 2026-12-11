@@ -482,7 +482,15 @@ psych `tactic`.
   (`race_studio.slot_key`, `SLOT_HOURS` 6, `SLOT_START_UTC` 4): `-04` 09:00 PKT · `-10` 15:00 · `-16` 21:00 · `-22` 03:00 PKT
   of the NEXT day (00:00–03:59 UTC still belongs to the previous date's `-22`). `-04` and `-16` kept their old meaning, so pins
   / holds for 9 AM and 9 PM are unchanged; old 4-hour keys (`-00`, `-08`, `-12`, `-20`) never come up again. Protected merge
-  windows = :00–:25 of 03 / 09 / 15 / 21 PKT.
+  windows = :00–:25 of 03 / 09 / 15 / 21 PKT. The repo copy of the delivery script follows the same slots; an installed copy
+  from before Dec 11 still dispatches on the old 4-hour grid (its 04 / 16 UTC runs are right, its other runs stop at the
+  one-per-slot check), so until the owner re-pastes it the 10 / 22 UTC slots rely on GitHub's cron, with the old copy's
+  12:05 / 00:05 UTC dispatch as a ~2 h late safety net.
+- **Voice lock (owner policy lock Dec 10, 11:43 PM PKT; Codex QA on PR #63):** from slot `20261210-20` (`VOICE_LOCK_FROM` in
+  `auto-generate-daily.py`) a slot renders ONLY an exact QA-cleared voiced fixture pinned to it (`race.voiceover`, every
+  fixture check passing). No pin, a redirect pin, an unvoiced / unreadable / failing fixture → `release_block` skips the slot
+  like a hold (go=false even with force; the picker refuses every `--layout`) — never a legacy unvoiced video
+  (`VoiceLockTests`). Before the lock, a failing pin still falls back to auto-rotation.
 - **Render clock = the delivery Apps Script (user, 2026-12-03: "provide videos before every 4 hour").** GitHub's `schedule`
   is unreliable here (2026-12-03 08:00 and 08:41 UTC both missed; on 2026-12-04 it fired, ~50 min late), so every 15-minute delivery
   check also runs `startMissedRender_()`: when no "Daily forever render" run exists 5 minutes into the current 6-hour UTC
@@ -504,9 +512,8 @@ psych `tactic`.
   depend on a chat session again (user, 2026-12-02: "don't leave any dependency").
 - **YouTube publishing:** the owner's Google Apps Script runs in the owner's YouTube channel account (Editor on the Drive
   folder), publishes each `.mp4` + `.json` pair it finds and moves the pair into the folder's **"Uploaded"** subfolder.
-  With 4 videos a day it runs ~1 h after each render, at 04:08 / 10:08 / 16:08 / 22:08 PKT: the owner pastes
-  `apps-script/coachflow-upload-schedule.gs` into the uploader project and runs `useFourUploadsADay` once (it swaps the
-  uploader's own timer for 4 daily PKT triggers; `UploadScheduleTests`). The race pinned comment is still pinned by hand.
+  With 4 videos a day the owner set its timer themselves (Dec 11 2026: "don't worry about that") — never ask them to change
+  it. The race pinned comment is still pinned by hand.
   Whatever lands in the folder goes live — never put test renders or previews there.
 - **No YouTube upload from GitHub for now** (user decision, 2026-12-02); the owner's Apps Script uploads from Drive using
   the `.json` sidecar. The old GitHub uploader and its setup guide can be restored from commit `975533a` if asked.

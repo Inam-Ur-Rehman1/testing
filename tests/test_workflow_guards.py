@@ -201,39 +201,6 @@ class DriveDeliveryScriptTests(unittest.TestCase):
         self.assertEqual(out["created"], [["vid-1.json", "application/json"], ["vid-1.mp4", "video/mp4"]])
 
 
-class UploadScheduleTests(unittest.TestCase):
-    """apps-script/coachflow-upload-schedule.gs (owner, Dec 11 2026): the uploader runs 4 times a day, ~1 h after each render."""
-
-    def run_it(self, existing, override=""):
-        import json
-        import shutil
-        node = shutil.which("node")
-        if not node:
-            self.skipTest("node not installed")
-        r = subprocess.run([node, str(ROOT / "tests" / "gas_upload_schedule_harness.js"), str(ROOT / "apps-script" / "coachflow-upload-schedule.gs"),
-                            json.dumps(existing), override], capture_output=True, text=True, timeout=60)
-        self.assertEqual(r.returncode, 0, r.stderr)
-        return json.loads(r.stdout)
-
-    def test_the_uploader_timer_becomes_4_daily_runs_in_pkt(self):
-        out = self.run_it(["uploadFromDrive"])
-        self.assertIsNone(out["error"])
-        self.assertEqual(out["deleted"], ["uploadFromDrive"])  # the old every-4-hours timer is gone
-        self.assertEqual(out["triggers"], [f"uploadFromDrive day {h}:8 Asia/Karachi every 1" for h in (4, 10, 16, 22)])
-        again = self.run_it(["uploadFromDrive"] * 4)  # running it again (4 daily timers already there) is safe
-        self.assertEqual(len(again["deleted"]), 4)
-        self.assertEqual(again["triggers"], out["triggers"])
-
-    def test_it_never_guesses_which_function_uploads(self):
-        for existing in ([], ["uploadFromDrive", "cleanup"]):
-            out = self.run_it(existing)
-            self.assertIn("UPLOAD_FUNCTION", out["error"])
-            self.assertEqual(out["deleted"], [])  # nothing is touched when it cannot tell
-        out = self.run_it(["uploadFromDrive", "cleanup"], "uploadFromDrive")
-        self.assertEqual(out["deleted"], ["uploadFromDrive"])
-        self.assertIn("cleanup every 4h", out["triggers"])  # other timers stay
-
-
 class TrendScoutTests(unittest.TestCase):
     """apps-script/coachflow-trend-scout.gs: exact API numbers, only viral recent Shorts, free quota, no duplicates."""
 

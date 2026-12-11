@@ -1004,9 +1004,38 @@ def held(pin):
     return bool(pin and pin.get("hold"))
 
 
+# Owner policy lock (Dec 10 2026, 11:43 PM PKT): from 1:00 AM PKT Dec 11 (slot 20261210-20) every release needs a distinct
+# story with spoken ElevenLabs VO. A slot in the lock renders ONLY an exact QA-cleared voiced fixture pinned to it; with no
+# pin, a redirect pin (an auto-rotation video), an unvoiced fixture or a fixture that fails its checks the slot is skipped
+# like a hold — never a legacy unvoiced auto-rotation video (Codex QA FAIL on PR #63, item 3). None = lock off (tests only).
+VOICE_LOCK_FROM = "20261210-20"
+
+
+def release_block(slot):
+    """Why `slot` gets no video (an owner hold or the voice lock), or None when it may render."""
+    pin = slot_pin(slot)
+    if held(pin):
+        return f"owner hold ({pin.get('why') or 'no reason given'})"
+    if not VOICE_LOCK_FROM or slot < VOICE_LOCK_FROM:
+        return None
+    if not (pin and pin.get("fixture")):
+        return "voice lock: no QA-cleared voiced fixture is pinned to this slot (owner policy lock Dec 10, 11:43 PM PKT)"
+    try:
+        video, res, _ = fixture_video(pin, slot)
+    except (OSError, ValueError, KeyError, StopIteration) as e:
+        return f"voice lock: pinned fixture {pin['fixture']} can't be read ({type(e).__name__}: {e})"
+    if not (video.get("race") or {}).get("voiceover"):
+        return f"voice lock: pinned fixture {pin['fixture']} has no spoken voiceover"
+    fails = [f"{k}: {f}" for k, v in res.items() for f in v]
+    if fails:
+        return f"voice lock: pinned fixture {pin['fixture']} fails its checks ({fails[0]})"
+    return None
+
+
 def cmd_race(hist, slot, dry=False, layout=None):
-    if held(slot_pin(slot)):  # checked before any --layout override, so no layout can bypass a hold (Codex QA, PR #60)
-        print(f"✗ HELD: slot {slot} is on owner hold ({slot_pin(slot).get('why', 'no reason given')}) — no video is made for it")
+    block = release_block(slot)  # checked before any --layout override, so no layout can bypass a hold (Codex QA, PR #60)
+    if block:
+        print(f"✗ HELD: slot {slot} — {block} — no video is made for it")
         return 1
     pin = None if layout else slot_pin(slot)
     if pin and pin.get("fixture"):
@@ -1078,9 +1107,9 @@ def cmd_made_slot(hist, slot):
     """Workflow gate: go=false when this 6-hour slot already has its video (unless FORCE=true) — 4 videos a day."""
     done = [h for h in hist["used"] if h.get("slot") == slot and h.get("source", "daily") == "daily"]
     force = os.getenv("FORCE", "").strip().lower() == "true"
-    hold = held(slot_pin(slot))
+    hold = release_block(slot)
     go = not hold and (force or not done)
-    msg = (f"Slot {slot} is on owner hold ({slot_pin(slot).get('why', '')}) — no video for this slot." if hold
+    msg = (f"Slot {slot} is held: {hold} — no video for this slot." if hold
            else f"Slot {slot} already has its video ({done[-1]['video_id']}) — nothing to do." if done and not force
            else f"Slot {slot} has a video, but 'force' is on — making another one." if done else f"No video for slot {slot} yet — making it.")
     print(msg)
