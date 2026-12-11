@@ -3061,3 +3061,117 @@ console.log(JSON.stringify({{ worst, spread, move, spin: [1166, 1168, 1214].map(
     def test_the_3_am_pin_points_at_the_voiced_fixture(self):
         pins = json.loads((ROOT / "config/slot-pins.json").read_text())
         self.assertEqual(pins["20261211-22"]["fixture"], "config/fixtures/snake-pit-who-reaches-rim.json")
+
+
+class TrustBoulderTests(unittest.TestCase):
+    """Trust Boulder (O3aRzp5hKFw, 17.4 s) — Codex Dec 11 [CODEX MEASURED PREP | TRUST BOULDER] + [READY FOR CLAUDE CODE | TRUST
+    BOULDER — START STORYBOARD]: three figures, one rock, one crossing; warning, rock settle and the final first step kept."""
+    FIX = ROOT / "config/fixtures/trust-boulder-who-would-you-trust.json"
+
+    def test_the_fixture_matches_the_reference_runtime_and_passes_its_checks(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["race"]["layout"], v["race"]["seconds"], v["reference"]), ("trust-boulder", 17.4, {"id": "O3aRzp5hKFw", "seconds": 17.4}))
+        self.assertEqual(round(v["race"]["seconds"] * 60), 1044)
+        self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v), [])
+        self.assertEqual(upload_meta.validate_race(v["upload_meta"]), [])
+        self.assertEqual((v["race"]["end_prompt"], v["upload_meta"]["title"]), ("WHO WOULD YOU TRUST?", "Who Would You Trust? #shorts"))
+        self.assertEqual([r["name"] for r in v["race"]["racers"] if r.get("winner")], ["STEADY"])  # the hero
+
+    def test_five_adam_lines_speak_inside_codex_cue_windows(self):
+        vo = json.loads(self.FIX.read_text())["race"]["voiceover"]
+        windows = [(0.15, 1.25), (1.65, 3.4), (4.0, 5.65), (10.7, 12.35), (15.55, 17.05)]
+        self.assertEqual([l["voice"] for l in vo], ["pNInz6obpgDQGcFmaJgB"] * 5)
+        self.assertTrue(all(l["licence"] == "commercial:starter" for l in vo))
+        for l, (a, b) in zip(vo, windows):
+            pad = 0.08  # 0.08 s of air before the first word; the last clip keeps 0.02 s after its last word
+            tail = 0.02 if l is vo[-1] else pad
+            self.assertTrue(a <= round(l["at"] + pad, 3) and round(l["at"] + l["dur"] - tail, 3) <= b, l["text"])
+        self.assertLessEqual(vo[-1]["at"] + vo[-1]["dur"], 17.4 - 0.5)
+
+    def test_staging_stays_in_the_column_moves_smoothly_and_ends_on_the_first_step(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ heroPose, pairPose, rockAt, camAt, ROCK, EDGE_L, BEAT }} from "{D}/TrustBoulder.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig').as_posix()}";
+const pts = (p: any) => {{ const j = joints(p); return [j.head, j.sh, j.hip, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft]; }};
+const scr = (q: number[], t: number) => {{ const c = camAt(t); return [540 + c.z * (q[0] - c.x), 960 + c.z * (q[1] - c.y)]; }};
+const SW = [0, 1, 2, 5, 6, 3, 4, 9, 10, 7, 8];
+let lo = 1e9, hi = -1e9, move = 0, prev: any = {{}};
+for (let f = 0; f < 1044; f++) {{
+  const t = f / 60, cur: any = {{ h: pts(heroPose(t)).map((q) => scr(q, t)) }};
+  [0, 1].forEach((i) => {{ const p = pairPose(i, t); if (t < BEAT.give) cur["p" + i] = pts(p.pose).map((q) => scr(q, t)); }});
+  for (const k in cur) for (const q of cur[k]) {{ lo = Math.min(lo, q[0]); hi = Math.max(hi, q[0]); }}
+  const r = rockAt(t); if (r.vis && t > BEAT.across) {{ const c = scr([r.x, r.y], t); lo = Math.min(lo, c[0] - ROCK.r - 2.5); hi = Math.max(hi, c[0] + ROCK.r + 2.5); }}
+  for (const k in cur) if (prev[k]) {{
+    const m = (perm: number[]) => Math.max(...cur[k].map((q: number[], i: number) => Math.hypot(q[0] - prev[k][perm[i]][0], q[1] - prev[k][perm[i]][1])));
+    move = Math.max(move, Math.min(m([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), m(SW)));
+  }}
+  prev = cur;
+}}
+const last = joints(heroPose(1043 / 60));
+console.log(JSON.stringify({{ lo, hi, move, feet: [last.lF.ft[0], last.lB.ft[0]], edge: EDGE_L, held: rockAt(BEAT.release).x, wedged: [rockAt(15.0).x, rockAt(15.5).y], cam: [camAt(0).z, camAt(3.0).z] }}));
+""")
+        self.assertGreaterEqual(res["lo"], 100, res)
+        self.assertLessEqual(res["hi"], 880, res)
+        self.assertLessEqual(res["move"], 24, res)  # px per 60 fps frame, any joint (a facing turn compared limb-for-limb mirrored)
+        self.assertTrue(all(x < res["edge"] + 10 for x in res["feet"]), res)  # still on the left bank: no completed crossing
+        self.assertLess(abs(res["held"] - 245), 3)
+        self.assertEqual([round(v) for v in res["wedged"]], [737, 1270])
+        self.assertEqual(res["cam"], [1.24, 1])
+
+    def test_pinned_to_9_am_dec_12_only(self):
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        self.assertEqual(pins["20261212-04"]["fixture"], "config/fixtures/trust-boulder-who-would-you-trust.json")
+        self.assertEqual([k for k, v in pins.items() if v.get("fixture", "").endswith("trust-boulder-who-would-you-trust.json")], ["20261212-04"])
+
+    def test_both_palms_stay_on_the_stone_from_the_catch_to_the_release(self):
+        # Codex QA (e556719): the resolved hand tips, not the targets, must sit on the rock's near face (inside the drawn
+        # outline) on every frame of the hold, incl. the F108-236 catch and the F610-650 warning (a head turn + call)
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ heroPose, rockAt, ROCK_PTS, BEAT }} from "{D}/TrustBoulder.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig').as_posix()}";
+const sd = (t: number, p: number[]) => {{
+  const k = rockAt(t), sp = (k.spin * Math.PI) / 180;
+  const P = ROCK_PTS.map(([x, y]) => [k.x + x * Math.cos(sp) - y * Math.sin(sp), k.y + x * Math.sin(sp) + y * Math.cos(sp)]);
+  let d = 1e9, inside = false;
+  for (let i = 0; i < P.length; i++) {{ const a = P[i], b = P[(i + 1) % P.length], ex = b[0] - a[0], ey = b[1] - a[1];
+    const u = Math.max(0, Math.min(1, ((p[0] - a[0]) * ex + (p[1] - a[1]) * ey) / (ex * ex + ey * ey)));
+    d = Math.min(d, Math.hypot(p[0] - a[0] - u * ex, p[1] - a[1] - u * ey));
+    if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < a[0] + ((p[1] - a[1]) * ex) / ey) inside = !inside; }}
+  return inside ? -d : d;
+}};
+let worst = -1e9, first = -1;
+for (let f = Math.ceil(BEAT.catch * 60); f < Math.floor(BEAT.release * 60); f++) {{
+  const t = f / 60, j = joints(heroPose(t));
+  worst = Math.max(worst, sd(t, j.aF.h), sd(t, j.aB.h));
+}}
+console.log(JSON.stringify({{ worst, catchF: Math.ceil(BEAT.catch * 60) }}));
+""")
+        self.assertLessEqual(res["catchF"], 108, res)
+        self.assertLess(res["worst"], -4, res)  # both palms at least 4 px inside the stone's outline on every held frame
+
+    def test_end_question_is_in_screen_space_inside_the_hud_band_and_column(self):
+        src = (ROOT / RACE_DIR / "TrustBoulder.tsx").read_text()
+        m = re.search(r"<rect x=\{(\d+)\} y=\{(\d+)\} width=\{(\d+)\} height=\{(\d+)\}[^>]*rgba\(4,5,8", src)
+        x, y, w, h = map(int, m.groups())
+        self.assertGreaterEqual(x, 100); self.assertLessEqual(x + w, 880)
+        self.assertGreaterEqual(y, 220); self.assertLessEqual(y + h, 360)
+        self.assertIn('fit(PROMPT, 56, 40, 680)', src)  # one line, <= 60 px, <= 680 px wide
+
+    def test_the_3d_rock_is_a_baked_transparent_layer_frame_for_frame_with_the_scene(self):
+        # owner Dec 11 7:57 PM PKT "3D use krwo": one lit mesh baked in the isolated R&D bench; production plays the file
+        src = (ROOT / RACE_DIR / "TrustBoulder.tsx").read_text()
+        self.assertIn("ROCK_3D = true", src)
+        self.assertNotRegex(src, r"from\s+[\"'](three|@remotion/three|@react-three/fiber)[\"']")
+        webm = ROOT / "public/race/trust-rock-3d.webm"
+        self.assertTrue(webm.exists())
+        if not shutil.which("ffprobe"):
+            self.skipTest("ffprobe not installed")
+        out = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries",
+                              "stream=codec_name,width,height,r_frame_rate,nb_read_frames:stream_tags=alpha_mode", "-of", "json", str(webm)],
+                             capture_output=True, text=True, check=True).stdout
+        s = json.loads(out)["streams"][0]
+        tags = {k.lower(): v for k, v in s.get("tags", {}).items()}
+        self.assertEqual((s["codec_name"], s["width"], s["height"], s["r_frame_rate"], int(s["nb_read_frames"]), tags.get("alpha_mode")),
+                         ("vp9", 600, 600, "60/1", 1044, "1"))

@@ -10,6 +10,7 @@ including a scan of the production bundle for three.js code).
 | `rnd-noise` | `noise2D` / `noise3D`: rain (wind drift), torch flicker, strain sparks, a decaying wall-impact tremor |
 | `rnd-paths` | `evolvePath` wall crack, `getLength` / `getPointAtLength` / `getTangentAtLength` along a tunnel spline |
 | `rnd-three` | `ThreeCanvas`: perspective camera dolly, directional + point light, shadow map, a spinning 12-tooth blade |
+| `rnd-trust-rock` | Trust Boulder's rock as one lit 3D mesh (600×600, 1,044 frames), baked by `bake-trust-rock.sh` to the transparent `public/race/trust-rock-3d.webm` that `TrustBoulder.tsx` plays: the production bundle reads only the baked file, never WebGL |
 
 All 1080×1920, 60 fps, 180 frames, frame-driven (any frame renders the same on its own).
 
