@@ -831,7 +831,7 @@ def cmd_simulate(cfg, hist, days, start):
 
 
 # ── race studio (the default format since 2026-12-03) ─────────────────────────────────────────────────────────────────
-# One zero-voice race / elimination video per 4-hour slot (YYYYMMDD-HH); see scripts/race_studio.py for the casting,
+# One video per 6-hour slot (YYYYMMDD-HH, 4 a day since Dec 11 2026: 03 / 09 / 15 / 21 PKT); see scripts/race_studio.py for the casting,
 # beats, checks and rotation (layout never twice in a row · cast never repeated · 7-video winner cooldown).
 RACE_RULES = ("structure", "inauthentic_content", "advertiser_friendly", "safe_zone_text_fit", "honest_metadata")
 LICENCE = ROOT / "output" / "voice-licence.txt"
@@ -1075,7 +1075,7 @@ def cmd_race_remake(hist, slot, dry=False):
 
 
 def cmd_made_slot(hist, slot):
-    """Workflow gate: go=false when this 4-hour slot already has its video (unless FORCE=true) — 6 videos a day."""
+    """Workflow gate: go=false when this 6-hour slot already has its video (unless FORCE=true) — 4 videos a day."""
     done = [h for h in hist["used"] if h.get("slot") == slot and h.get("source", "daily") == "daily"]
     force = os.getenv("FORCE", "").strip().lower() == "true"
     hold = held(slot_pin(slot))
@@ -1147,7 +1147,7 @@ def cmd_simulate_race(hist, n, slot):
                   + (f"  [{entry['key'].split('|')[1]}]" if "|" in entry["key"] else "") + ("" if mode == "fresh" else f"  ({mode})"))
     print("layouts: " + " · ".join(f"{l} {c}" for l, c in sorted(lays.items(), key=lambda kv: -kv[1]))
           + "  |  casts: " + " · ".join(f"{m} {modes.get(m, 0)}" for m in race_studio.VARIETY_MODES))
-    print(f"\n{n} slots ({n / 6:.1f} days at 6 a day) · hard-rule violations: {len(errs)}" + ("" if not errs else "\n  " + "\n  ".join(errs[:40])))
+    print(f"\n{n} slots ({n * race_studio.SLOT_HOURS / 24:.1f} days at {24 // race_studio.SLOT_HOURS} a day) · hard-rule violations: {len(errs)}" + ("" if not errs else "\n  " + "\n  ".join(errs[:40])))
 
 
 def main():
@@ -1161,9 +1161,9 @@ def main():
     ap.add_argument("--made-today-check", action="store_true", help="workflow gate: is today's video already made?")
     ap.add_argument("--remake-today", action="store_true",
                     help="re-write the current video after a fix (race: this slot's; voiced: today's) — same look and file name, no new history entry")
-    ap.add_argument("--format", choices=("race", "voiced"), default="race", help="race (default, every 4 hours) or the retired voiced archetypes")
-    ap.add_argument("--slot", help="4-hour slot YYYYMMDD-HH (default: the current UTC slot)")
-    ap.add_argument("--made-slot-check", action="store_true", help="workflow gate: does this 4-hour slot already have its video?")
+    ap.add_argument("--format", choices=("race", "voiced"), default="race", help="race (default, every 6 hours) or the retired voiced archetypes")
+    ap.add_argument("--slot", help="6-hour slot YYYYMMDD-HH, HH = 04 / 10 / 16 / 22 UTC (default: the current slot)")
+    ap.add_argument("--made-slot-check", action="store_true", help="workflow gate: does this 6-hour slot already have its video?")
     ap.add_argument("--layout", choices=race_studio.LAYOUTS + list(race_studio.STORIES), help="race: make this layout (it must not repeat the previous video's layout)")
     a = ap.parse_args()
     cfg = json.loads(CFG.read_text(encoding="utf-8"))

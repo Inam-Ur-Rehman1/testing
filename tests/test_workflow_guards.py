@@ -37,7 +37,7 @@ class WorkflowGuardTests(unittest.TestCase):
 
     def test_daily_workflow_runs_the_one_per_slot_check_first(self):
         wf = read(".github/workflows/daily-forever-render.yml")
-        self.assertIn("--made-slot-check", wf)  # one video per 4-hour slot (6 a day, user 2026-12-03)
+        self.assertIn("--made-slot-check", wf)  # one video per 6-hour slot (4 a day, owner Dec 11 2026)
         self.assertIn("needs: check", wf)
         self.assertIn("if: needs.check.outputs.go == 'true'", wf)
         self.assertRegex(wf, r"force:\s*\n\s*description: .+\n\s*type: boolean\n\s*default: false")
@@ -162,7 +162,18 @@ class DriveDeliveryScriptTests(unittest.TestCase):
         """GitHub's cron never fired: the 15-minute check starts the slot's render itself — once, on main."""
         out = self.run_harness("missed-slot", {}, [])
         self.assertEqual(out["dispatched"], ["main"])
-        self.assertIn("Started the render for slot 2026-12-03T08 UTC", "\n".join(out["logs"]))
+        self.assertIn("Started the render for slot 2026-12-03T10 UTC", "\n".join(out["logs"]))
+
+    def test_render_clock_follows_the_4_a_day_slots(self):
+        """Owner, Dec 11 2026: 4 videos a day at 03:00 / 09:00 / 15:00 / 21:00 PKT = slots from 22 / 04 / 10 / 16 UTC."""
+        for at, slot in (("2026-12-11T04:06:00Z", "2026-12-11T04"), ("2026-12-11T09:59:00Z", "2026-12-11T04"),
+                         ("2026-12-11T12:30:00Z", "2026-12-11T10"), ("2026-12-11T16:05:00Z", "2026-12-11T16"),
+                         ("2026-12-11T22:10:00Z", "2026-12-11T22"), ("2026-12-12T01:30:00Z", "2026-12-11T22")):
+            out = self.run_harness("at-" + at, {}, [])
+            self.assertEqual(out["dispatched"], ["main"], at)
+            self.assertIn(f"Started the render for slot {slot} UTC", "\n".join(out["logs"]), at)
+        out = self.run_harness("at-2026-12-11T10:03:00Z", {}, [])  # under 5 minutes into the slot: GitHub's cron gets first go
+        self.assertEqual(out["dispatched"], [])
 
     def test_a_slot_already_running_is_left_alone(self):
         for scenario in ("slot-started", "slot-running"):
@@ -184,10 +195,43 @@ class DriveDeliveryScriptTests(unittest.TestCase):
 
     def test_read_only_token_still_delivers_and_says_how_to_fix(self):
         files = {"vid-1.mp4": "mp4", "vid-1.json": "{}", "voice-licence.txt": "vid-1 commercial:no-voice\n"}
-        out = self.run_harness("read-only-token", files, [self.artifact(1, when="2026-12-03T08:10:00Z")])
+        out = self.run_harness("read-only-token", files, [self.artifact(1, when="2026-12-03T10:10:00Z")])
         self.assertEqual(out["dispatched"], [])
         self.assertIn("Actions: Read and write", "\n".join(out["logs"]))
         self.assertEqual(out["created"], [["vid-1.json", "application/json"], ["vid-1.mp4", "video/mp4"]])
+
+
+class UploadScheduleTests(unittest.TestCase):
+    """apps-script/coachflow-upload-schedule.gs (owner, Dec 11 2026): the uploader runs 4 times a day, ~1 h after each render."""
+
+    def run_it(self, existing, override=""):
+        import json
+        import shutil
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not installed")
+        r = subprocess.run([node, str(ROOT / "tests" / "gas_upload_schedule_harness.js"), str(ROOT / "apps-script" / "coachflow-upload-schedule.gs"),
+                            json.dumps(existing), override], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)
+
+    def test_the_uploader_timer_becomes_4_daily_runs_in_pkt(self):
+        out = self.run_it(["uploadFromDrive"])
+        self.assertIsNone(out["error"])
+        self.assertEqual(out["deleted"], ["uploadFromDrive"])  # the old every-4-hours timer is gone
+        self.assertEqual(out["triggers"], [f"uploadFromDrive day {h}:8 Asia/Karachi every 1" for h in (4, 10, 16, 22)])
+        again = self.run_it(["uploadFromDrive"] * 4)  # running it again (4 daily timers already there) is safe
+        self.assertEqual(len(again["deleted"]), 4)
+        self.assertEqual(again["triggers"], out["triggers"])
+
+    def test_it_never_guesses_which_function_uploads(self):
+        for existing in ([], ["uploadFromDrive", "cleanup"]):
+            out = self.run_it(existing)
+            self.assertIn("UPLOAD_FUNCTION", out["error"])
+            self.assertEqual(out["deleted"], [])  # nothing is touched when it cannot tell
+        out = self.run_it(["uploadFromDrive", "cleanup"], "uploadFromDrive")
+        self.assertEqual(out["deleted"], ["uploadFromDrive"])
+        self.assertIn("cleanup every 4h", out["triggers"])  # other timers stay
 
 
 class TrendScoutTests(unittest.TestCase):

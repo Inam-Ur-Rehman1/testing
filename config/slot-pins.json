@@ -27,5 +27,9 @@
   "20261211-00": {
     "hold": true,
     "why": "owner policy lock Dec 10 11:43 PM PKT: every slot from 1:00 AM PKT Dec 11 needs a distinct story + unique ElevenLabs VO; no compliant build is QA-passed for 5 AM, so the slot is held (no legacy auto-rotation video)"
+  },
+  "20261211-10": {
+    "hold": true,
+    "why": "owner policy lock Dec 10 11:43 PM PKT + owner schedule change Dec 11 10:48 AM PKT (4 a day): the new 3:00 PM PKT slot has no QA-passed voiced build, so it is held (no legacy auto-rotation video); a QA-passed voiced pin replaces this entry"
   }
 }

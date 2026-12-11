@@ -216,12 +216,19 @@ class NoPlaceholderTitleTests(unittest.TestCase):
 
 
 class RotationAndSlotTests(unittest.TestCase):
-    def test_slot_keys_are_4_hour_blocks(self):
-        at = lambda h, m: dt.datetime(2026, 12, 3, h, m, tzinfo=dt.timezone.utc)
-        self.assertEqual(rs.slot_key(at(0, 0)), "20261203-00")
-        self.assertEqual(rs.slot_key(at(13, 59)), "20261203-12")
-        self.assertEqual(rs.slot_key(at(23, 59)), "20261203-20")
-        self.assertEqual({rs.slot_key(at(h, 7)) for h in range(24)}, {f"20261203-{h:02d}" for h in range(0, 24, 4)})
+    def test_slot_keys_are_6_hour_blocks_at_03_09_15_21_pkt(self):
+        """Owner, Dec 11 2026: 4 videos a day at 03:00 / 09:00 / 15:00 / 21:00 PKT = slots starting 22 / 04 / 10 / 16 UTC."""
+        at = lambda d, h, m: dt.datetime(2026, 12, d, h, m, tzinfo=dt.timezone.utc)
+        self.assertEqual(rs.slot_key(at(3, 4, 0)), "20261203-04")     # 09:00 PKT
+        self.assertEqual(rs.slot_key(at(3, 9, 59)), "20261203-04")
+        self.assertEqual(rs.slot_key(at(3, 10, 0)), "20261203-10")    # 15:00 PKT
+        self.assertEqual(rs.slot_key(at(3, 16, 41)), "20261203-16")   # 21:00 PKT (the :41 backup run lands in the same slot)
+        self.assertEqual(rs.slot_key(at(3, 22, 0)), "20261203-22")    # 03:00 PKT on the 4th
+        self.assertEqual(rs.slot_key(at(4, 3, 59)), "20261203-22")    # still the previous day's 22 slot
+        self.assertEqual(rs.slot_key(dt.datetime(2027, 1, 1, 1, 0, tzinfo=dt.timezone.utc)), "20261231-22")
+        day = {rs.slot_key(at(4, h, 7)) for h in range(24)}
+        self.assertEqual(day, {"20261203-22", "20261204-04", "20261204-10", "20261204-16", "20261204-22"})
+        self.assertEqual(len({rs.slot_key(at(4, 0, 0) + dt.timedelta(minutes=15 * k)) for k in range(96)}), 5)  # 4 a day + the edge
 
     def test_slot_gate_lets_each_slot_render_once(self):
         hist = {"used": [{"format": "race", "slot": "20261203-12", "video_id": "barbell-x-20261203-12", "source": "daily"}]}
@@ -240,7 +247,7 @@ class RotationAndSlotTests(unittest.TestCase):
                     for k, v in env_old.items():
                         os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
                 return out.read_text().strip()
-        self.assertEqual(go("20261203-12"), "go=false")          # this slot is done
+        self.assertEqual(go("20261203-12"), "go=false")          # this slot is done (an old 4-hour key still counts)
         self.assertEqual(go("20261203-16"), "go=true")           # the next slot renders
         self.assertEqual(go("20261203-12", "true"), "go=true")   # manual run with 'force'
 
@@ -248,7 +255,7 @@ class RotationAndSlotTests(unittest.TestCase):
         sim, last = [], None
         t0 = dt.datetime(2099, 1, 1, tzinfo=dt.timezone.utc)
         for k in range(30):
-            slot = rs.slot_key(t0 + dt.timedelta(hours=4 * k))
+            slot = rs.slot_key(t0 + dt.timedelta(hours=rs.SLOT_HOURS * k))
             video, res, entry = gen.race_video(sim, slot)
             self.assertNotEqual(entry["layout"], last)  # never the same layout twice in a row
             self.assertNotIn(entry["key"], [h["key"] for h in sim])  # a cast never repeats
@@ -639,10 +646,12 @@ class RaceCompositionTests(unittest.TestCase):
         self.assertIn("MUSIC_FADE_IN = 0", studio)  # no fade-in: the synth hits at 0.00 s
         self.assertIn('OPEN_HIT = { name: "deep-hit", at: 0', studio)
 
-    def test_workflow_every_4_hours_without_a_voice_key(self):
+    def test_workflow_4_a_day_without_a_voice_key(self):
         wf = read(".github/workflows/daily-forever-render.yml")
-        self.assertIn('cron: "0 */4 * * *"', wf)
-        self.assertIn('cron: "41 */4 * * *"', wf)  # backup inside the same slot (late / dropped :00 runs)
+        self.assertIn('cron: "0 4,10,16,22 * * *"', wf)  # 09 / 15 / 21 / 03 PKT (owner, Dec 11 2026)
+        self.assertIn('cron: "41 4,10,16,22 * * *"', wf)  # backup inside the same slot (late / dropped :00 runs)
+        self.assertNotIn("*/4", wf)
+        self.assertIn("SLOT_HOURS = 6, SLOT_START_UTC = 4", read("apps-script/coachflow-drive-delivery.gs"))
         self.assertIn("everyMinutes(CHECK_EVERY_MINUTES)", read("apps-script/coachflow-drive-delivery.gs"))
         self.assertIn("--made-slot-check", wf)
         self.assertIn("if: steps.pick.outputs.voiced == 'true'", wf)  # no ElevenLabs for race videos
@@ -980,7 +989,7 @@ class EndlessVarietyTests(unittest.TestCase):
     def _simulate(self, n, start="20990101-00"):
         sim, t = [], dt.datetime.strptime(start, "%Y%m%d-%H").replace(tzinfo=dt.timezone.utc)
         for k in range(n):
-            got = gen.race_video(sim, rs.slot_key(t + dt.timedelta(hours=4 * k)), tracks=[], sfx_pack={})
+            got = gen.race_video(sim, rs.slot_key(t + dt.timedelta(hours=rs.SLOT_HOURS * k)), tracks=[], sfx_pack={})
             self.assertIsNotNone(got, f"the generator stopped at slot {k}")
             video, res, entry = got
             self.assertTrue(gen.passed(res), res)
@@ -1509,7 +1518,7 @@ class VThreeUpgradeTests(unittest.TestCase):
     def _sim(self, n):
         sim, t0 = [], dt.datetime(2099, 3, 1, tzinfo=dt.timezone.utc)
         for k in range(n):
-            video, res, entry = gen.race_video(sim, rs.slot_key(t0 + dt.timedelta(hours=4 * k)), tracks=rs.MUSIC_TRACKS)
+            video, res, entry = gen.race_video(sim, rs.slot_key(t0 + dt.timedelta(hours=rs.SLOT_HOURS * k)), tracks=rs.MUSIC_TRACKS)
             self.assertTrue(gen.passed(res), res)
             sim.append(entry)
         return sim
