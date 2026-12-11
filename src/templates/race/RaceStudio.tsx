@@ -19,6 +19,7 @@ import { puck } from "./Puck";
 import { stone } from "./Stone";
 import { stairs } from "./Stairs";
 import { results } from "./Results";
+import { shredder } from "./Shredder";
 import { snakePit } from "./SnakePit";
 
 export const KITS: Record<RaceLayout, LayoutKit> = {
@@ -35,6 +36,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "stone-roll": stone,
   "stair-climb": stairs,
   "street-montage": results,
+  "shredder-lanes": shredder,
   "snake-pit": snakePit,
 };
 
@@ -143,7 +145,7 @@ export const HEADER_OUT = 4; // ticks
 // layouts that were already one fixed 1× shot before PR #55 rendered with no HUD scrim (the NaN gradient was dropped), and
 // those scenes were QA-passed / delivered that way — the 9 PM escape, timing gates, puck target, the 5 PM stone-roll pin and
 // the stair climb keep exactly that look; every other layout gets its intended scrim back
-export const NO_SCRIM: ReadonlySet<string> = new Set(["escape-chase", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage"]);
+export const NO_SCRIM: ReadonlySet<string> = new Set(["escape-chase", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes"]);
 export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();

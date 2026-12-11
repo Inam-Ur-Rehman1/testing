@@ -3,7 +3,7 @@
 import type { VideoSpec } from "../../types";
 
 export const RACE_LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine",
-  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "snake-pit"] as const;
+  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes", "snake-pit"] as const;
 // moving races: the camera follows the race, labels ride above the heads; stationary challenges: the Zone A scoreboard
 export type RaceLayout = (typeof RACE_LAYOUTS)[number];
 export const MOVING: readonly RaceLayout[] = ["rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine", "build-with-haters"];
@@ -124,6 +124,8 @@ export const CAM_STYLE: Record<RaceLayout, CamStyle> = {
   // stair climb (owner 1-to-1 reference rule, Gemini-approved Dec 10): one staircase, one fixed 1× wide shot, never moves
   "stair-climb": FIXED_WIDE,
   "street-montage": FIXED_WIDE,
+  // The Shredder (hFXSsazuXYw, Codex Dec 11 handoff): one fixed 1× global wide; only the upper lane pushes in, inside its own clip
+  "shredder-lanes": FIXED_WIDE,
   // Snake Pit (6ihRQA-FeJA, Codex Dec 11 handoff): one fixed camera per shot (the solo flash-forward, then the four columns)
   "snake-pit": FIXED_WIDE,
 };
