@@ -4,7 +4,7 @@
   "format": "race",
   "voice": "eleven",
   "palette": "warm-amber",
-  "audio": "race-track-5.mp3",
+  "audio": "phonk-heavy-1.mp3",
   "title": "WHO REACHES THE RIM FIRST?",
   "reference": {
     "id": "6ihRQA-FeJA",
@@ -43,8 +43,8 @@
     ],
     "music": {
       "seed": 6150,
-      "track": "race-track-5.mp3",
-      "loop_s": 28.3
+      "track": "phonk-heavy-1.mp3",
+      "loop_s": 49.95
     },
     "sfx_pack": {
       "swap": [
