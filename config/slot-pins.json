@@ -27,5 +27,9 @@
   "20261211-00": {
     "hold": true,
     "why": "owner policy lock Dec 10 11:43 PM PKT: every slot from 1:00 AM PKT Dec 11 needs a distinct story + unique ElevenLabs VO; no compliant build is QA-passed for 5 AM, so the slot is held (no legacy auto-rotation video)"
+  },
+  "20261211-08": {
+    "hold": true,
+    "why": "owner policy lock Dec 10 11:43 PM PKT + Gemini Dec 11 10:16 AM cutoff guard: no voiced Results Come From Discipline build is QA-passed for 1 PM PKT, so the slot is held (no legacy auto-rotation video). A QA-passed voiced fixture pin replaces this hold."
   }
 }
