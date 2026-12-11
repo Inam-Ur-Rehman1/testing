@@ -4,7 +4,7 @@
   "format": "race",
   "voice": "eleven",
   "palette": "warm-amber",
-  "audio": "race-track-6.mp3",
+  "audio": "phonk-heavy-5.mp3",
   "title": "WHO WOULD YOU TRUST?",
   "reference": {
     "id": "O3aRzp5hKFw",
@@ -38,7 +38,8 @@
     ],
     "music": {
       "seed": 6160,
-      "track": "race-track-6.mp3"
+      "track": "phonk-heavy-5.mp3",
+      "loop_s": 49.6
     },
     "sfx_pack": {
       "swap": [
