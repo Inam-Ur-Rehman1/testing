@@ -2358,6 +2358,19 @@ class VoiceLockTests(unittest.TestCase):
             self.assertEqual(self.agd.cmd_race_remake({"used": [made]}, self.SLOT), 0)
         self.assertEqual(self.written, [fx["id"]])
 
+    def test_remake_refuses_a_same_path_different_id_entry(self):
+        """Codex re-QA on 960379f: a history entry with the pinned path but another video id would re-write the fixture under
+        a new file name (a second delivery). The remake must keep the slot's own file name, or write nothing."""
+        fx = self.voiced()
+        self.pin({}, fx)
+        made = {"format": "race", "slot": self.SLOT, "source": "daily", "layout": fx["race"]["layout"], "video_id": "renamed-" + fx["id"],
+                "pinned_fixture": str(self.tmp / "fx.json")}
+        for dry in (True, False):
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(self.agd.cmd_race_remake({"used": [made]}, self.SLOT, dry=dry), 1)
+            self.assertIn("a remake keeps the file name", out.getvalue())
+        self.assertEqual(self.written, [])
+
     def test_last_gate_refuses_anything_but_the_pinned_voiced_fixture(self):
         fx = self.voiced()
         self.pin({}, fx)

@@ -1126,7 +1126,9 @@ def cmd_race_remake(hist, slot, dry=False):
             return 1
         video, res, fentry = fixture_video(pin, slot)
         rep = race_report(video, res, fentry)
-        refusal = lock_refusal(slot, video) or (None if rep["status"] == "passed" else "the pinned fixture fails its checks")
+        refusal = (lock_refusal(slot, video) or (None if rep["status"] == "passed" else "the pinned fixture fails its checks")
+                   or (None if video["id"] == entry.get("video_id") else
+                       f"the pinned fixture is {video['id']}, but this slot made {entry.get('video_id')} — a remake keeps the file name"))
         if refusal:
             print(f"✗ REFUSED: slot {slot} — {refusal}")
             return 1
