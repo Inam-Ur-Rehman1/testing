@@ -2939,7 +2939,7 @@ class ShredderTests(unittest.TestCase):
 
     def test_six_adam_lines_sit_inside_codex_cue_windows_and_clear_the_last_frame(self):
         vo = json.loads(self.FIX.read_text())["race"]["voiceover"]
-        windows = [(0.2, 2.8), (7.1, 9.9), (13.9, 16.9), (22.7, 25.2), (27.7, 30.75), (38.8, 41.4)]
+        windows = [(0.2, 2.8), (7.1, 9.9), (13.9, 16.9), (22.7, 25.2), (27.85, 30.8), (38.8, 41.4)]  # VO 5 after blue clears the door (Codex preflight)
         self.assertEqual([l["voice"] for l in vo], ["pNInz6obpgDQGcFmaJgB"] * 6)
         self.assertTrue(all(l["licence"] == "commercial:starter" for l in vo))
         for l, (a, b) in zip(vo, windows):
@@ -2950,7 +2950,8 @@ class ShredderTests(unittest.TestCase):
         src = (ROOT / "src/templates/race/Shredder.tsx").read_text()
         self.assertIn('export const NAMES = ["MADNESS", "OBSESSION", "DISCIPLINE", "MOTIVATION"] as const;', src)
         self.assertIn("export const LANE_TOP = [430, 765, 1100, 1435] as const;", src)
-        self.assertIn("export const EXIT = { obs: 24.8, dis: 25.9, mot: 33.6 } as const;", src)  # red 1st, blue 2nd, yellow 3rd
+        self.assertIn("export const EXIT = { obs: 26.7, dis: 27.6, mot: 31.05 } as const;", src)  # red 1st, blue 2nd, yellow 3rd (source brackets)
+        self.assertEqual(next(r["name"] for r in json.loads(self.FIX.read_text())["race"]["racers"] if r.get("winner")), "OBSESSION")
         self.assertIn("export const RAM1 = 13.5, RAM2 = 18.5;", src)
         self.assertIn("BURST = 36.8, CLEAR = 39.3", src)
         self.assertIn('"shredder-lanes": FIXED_WIDE', (ROOT / "src/templates/race/spec.ts").read_text())

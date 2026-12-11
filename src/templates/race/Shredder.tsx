@@ -4,6 +4,7 @@ import { sans } from "../../fonts";
 import { textWidth } from "../viral/textfit";
 import { joints, type Limb, type Pose } from "../viral/rig";
 import { Impact, Racer, Shatter, Smoke, useTick } from "./fx";
+import { solvePose } from "./ik";
 import { TICK, clamp, fr, lerp, smooth, type RaceSpec } from "./spec";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -31,7 +32,14 @@ export const LANE_TOP = [430, 765, 1100, 1435] as const;
 export const LANE_H = 305, FLOOR = 262, S = 0.72;
 export const DOOR_X = 822; // the exit door's centre in every lane once the scroll has stopped
 export const DOOR_ON = 22.6, DOOR_FULL = 23.45;
-export const EXIT = { obs: 24.8, dis: 25.9, mot: 33.6 } as const; // the rank badge appears (the runner is through)
+// Codex preflight on PR #66 (source brackets): the FIRST badge red 26.65–26.75 · blue 27.55–27.65 (blue still visible in the
+// doorway through 27.85) · yellow 30.95–31.15. Door crossing, disappearance, badge and the door shutting are separate states:
+// the runner reaches the threshold (CROSS), walks into the light, the badge appears (EXIT), the runner is gone (GONE_AT),
+// then the door shuts behind them
+export const EXIT = { obs: 26.7, dis: 27.6, mot: 31.05 } as const;
+export const CROSS = { obs: 26.2, dis: 27.3, mot: 30.65 } as const;
+export const GONE_AT = { obs: 26.85, dis: 27.9, mot: 31.2 } as const;
+export const THRESH = 800; // the doorway's near edge (runner hip x) once the scroll has stopped
 export const SNAP = 29.3, BLACK: [number, number] = [29.7, 31.0], CHARGE = 30.55, GONE = 31.2, BURST = 36.8, CLEAR = 39.3;
 export const RAM1 = 13.5, RAM2 = 18.5;
 export const NAMES = ["MADNESS", "OBSESSION", "DISCIPLINE", "MOTIVATION"] as const;
@@ -79,6 +87,7 @@ const bump = (t: number, a: number, b: number) => Math.sin(Math.PI * win(t, a, b
 
 // ── each lane's floor scroll (its own panel camera, px/s) ─────────────────────────────────────────────────────────────
 export const V_NOM = 340;
+const V_NOM_ = 340;
 export const SCROLL: K[] = [
   [[0, V_NOM], [12.55, V_NOM], [13.0, 0]], // MADNESS stops to take the bar; its panel holds still from then on
   [[0, V_NOM], [21.6, V_NOM], [23.6, 0]],
@@ -92,18 +101,30 @@ const sx = (k: number, w: number, t: number) => w - scrollAt(k, t);
 // runner screen x (hip), drum front x (the teeth line) — per lane
 export const RUN_X: K[] = [
   [[0, 470], [0.5, 478], [3.6, 492], [3.9, 486], [4.4, 496], [8.2, 504], [8.8, 512], [12.55, 520], [13.0, 528], [13.5, 540], [17.9, 586], [18.2, 572], [18.5, 560], [29.2, 652]],
-  [[0, 422], [0.9, 604], [3.6, 612], [3.9, 604], [4.4, 614], [8.5, 622], [13.5, 632], [18.5, 640], [21.6, 590], [23.6, 690], [24.25, 812], [24.8, 878]],
-  [[0, 450], [0.5, 462], [3.6, 470], [3.9, 466], [4.4, 472], [8.45, 478], [9.5, 560], [10.6, 548], [11.6, 500], [13.0, 470], [14.2, 458], [18.15, 470], [19.0, 512], [21.6, 470], [23.6, 540], [25.35, 800], [25.9, 870]],
-  [[0, 530], [0.5, 536], [3.6, 545], [3.9, 540], [4.4, 550], [8.2, 556], [8.8, 572], [13.4, 560], [13.9, 602], [14.6, 600], [21.6, 566], [23.6, 540], [33.05, 800], [33.6, 868]],
+  [[0, 422], [0.9, 604], [3.6, 612], [3.9, 604], [4.4, 614], [8.5, 622], [13.5, 632], [18.5, 640]], // + approach()
+  [[0, 450], [0.5, 462], [3.6, 470], [3.9, 466], [4.4, 472], [8.45, 478], [9.5, 560], [10.6, 548], [11.6, 500], [13.0, 470], [14.2, 458], [18.15, 470], [19.0, 512]], // + approach()
+  [[0, 530], [0.5, 536], [3.6, 545], [3.9, 540], [4.4, 550], [8.2, 556], [8.8, 572], [13.05, 560], [13.5, 588], [13.9, 600], [14.6, 600], [21.6, 566], [23.6, 540], [30.65, 800], [31.2, 860]],
 ];
 export const DRUM_X: K[] = [
   [[0, 236], [3.9, 250], [8.5, 262], [12.6, 280], [13.45, 296], [13.6, 250], [17.9, 312], [18.2, 330], [18.5, 270], [26.0, 318], [29.2, 368], [29.6, 392], [31.2, 400], [36.8, 404]],
-  [[0, 236], [0.5, 300], [8.5, 352], [13.5, 368], [21.6, 360], [23.6, 470], [24.8, 560], [25.6, 600], [27, 612]],
-  [[0, 216], [8.5, 230], [9.5, 300], [10.6, 380], [11.6, 336], [13.0, 300], [14.2, 316], [18.15, 318], [19.0, 330], [21.6, 300], [23.6, 330], [25.35, 560], [26.4, 620], [28, 640]],
-  [[0, 280], [8.5, 300], [13.5, 340], [14.6, 440], [21.6, 430], [23.6, 404], [33.05, 640], [34.2, 690], [36, 700]],
+  [[0, 236], [0.5, 300], [8.5, 352], [13.5, 368], [18.5, 380], [21.6, 300], [23.6, 300], [26.2, 560], [27.2, 620], [28.5, 640]],
+  [[0, 216], [8.5, 230], [9.5, 300], [10.6, 380], [11.6, 336], [13.0, 300], [14.2, 316], [18.15, 318], [19.0, 330], [21.6, 230], [23.6, 250], [27.3, 560], [28.3, 620], [30, 640]],
+  [[0, 280], [8.5, 300], [13.0, 330], [14.6, 440], [21.6, 430], [23.6, 404], [30.65, 640], [31.6, 690], [33, 700]],
 ];
 // OBSESSION's opening surge is one continuous cubic ease-out from behind the pack (≈ 422 → 535 → 588 at F0 / F15 / F30)
-export const runX = (k: number, t: number) => (k === 1 && t < 0.9 ? 422 + 182 * (1 - (1 - t / 0.9) ** 3) : kf(RUN_X[k], t));
+// the final approach of OBSESSION / DISCIPLINE (from 21.6 s): a world speed that eases down from the scroll speed and stays
+// continuous, integrated, so the runner reaches the threshold exactly at CROSS with no stop and no skating
+export const APPROACH_T0 = 21.6;
+export const WALK: Record<number, K> = { 1: [[21.6, V_NOM_], [23.0, 230], [23.6, 120], [26.2, 120], [27.2, 110]], 2: [[21.6, V_NOM_], [23.0, 220], [23.6, 105], [27.3, 100], [28.3, 95]] };
+const crossOf = (k: number) => (k === 1 ? CROSS.obs : CROSS.dis);
+const gain = (k: number, a: number, b: number) => integ(WALK[k], b) - integ(WALK[k], a) - (integ(SCROLL[k], b) - integ(SCROLL[k], a));
+export const approachX0 = (k: number) => THRESH - gain(k, APPROACH_T0, crossOf(k));
+const runKeys = (k: number): K => (k === 1 || k === 2 ? [...RUN_X[k], [APPROACH_T0, approachX0(k)]] : RUN_X[k]);
+export const runX = (k: number, t: number): number => {
+  if (k === 1 && t < 0.9) return 422 + 182 * (1 - (1 - t / 0.9) ** 3);
+  if ((k === 1 || k === 2) && t > APPROACH_T0) return approachX0(k) + gain(k, APPROACH_T0, t);
+  return kf(runKeys(k), t);
+};
 export const drumX = (k: number, t: number) => kf(DRUM_X[k], t);
 
 // world positions of the props (chosen so they meet the runner exactly at the beat)
@@ -111,7 +132,7 @@ const meetW = (k: number, t: number, dx = 0) => runX(k, t) + scrollAt(k, t) + dx
 const CABLE_AT = 3.9;
 const OB = {
   pipe0: meetW(0, 8.5, 12), pipe2: meetW(2, 8.45, 44), step3: meetW(3, 8.5, 0),
-  bar0: meetW(0, 12.8, 0), panel2: meetW(2, 13.6, 0), box3: meetW(3, 13.5, 190), box2: meetW(2, 18.55, 0),
+  bar0: meetW(0, 12.8, 0), panel2: meetW(2, 13.6, 0), box3: meetW(3, 13.5, 225), box2: meetW(2, 18.5, 71),
   bag1: meetW(1, 8.5, -30),
 };
 // the doors: world-fixed, lit from DOOR_ON; in the upper lane (panel held still since 13 s) it simply lights up in place
@@ -141,10 +162,17 @@ const DUCK: Partial<Pose> = { torso: 42, head: -26, legF: [44, 74], legB: [-26, 
 const duckK = (t: number, at = CABLE_AT) => smooth(win(t, at - 0.45, at - 0.12)) * (1 - smooth(win(t, at + 0.22, at + 0.55)));
 // leg phase: one cadence per runner (DISCIPLINE: one calm, even tempo); stride follows the world speed so feet don't skate
 const CAD = [2.15, 2.35, 1.85, 2.0];
-const phase = (k: number, t: number) => 2 * Math.PI * CAD[k] * t + k * 1.3;
 const worldSpeed = (k: number, t: number) => lin(SCROLL[k], t) + (runX(k, t + 0.02) - runX(k, t - 0.02)) / 0.04;
+// cadence slows with the world speed (down to 55 %), so slower approach steps are shorter AND slower — the feet don't skate
+const cadOf = (k: number, t: number) => CAD[k] * clamp(0.55 + 0.45 * worldSpeed(k, t) / V_NOM, 0.55, 1.1);
+const PH_DT = 1 / 120, PH: number[][] = [];
+const phase = (k: number, t: number) => {
+  if (!PH[k]) { const a = [0]; for (let i = 1; i * PH_DT <= END + 0.1; i++) a.push(a[i - 1] + 2 * Math.PI * cadOf(k, (i - 0.5) * PH_DT) * PH_DT); PH[k] = a; }
+  const u = clamp(t, 0, END) / PH_DT, i = Math.floor(u);
+  return lerp(PH[k][i], PH[k][Math.min(i + 1, PH[k].length - 1)], u - i) + k * 1.3;
+};
 // one leg cycle = two steps of ≈ 2·leg·sin(36°·amp) each
-const ampOf = (k: number, t: number) => clamp(worldSpeed(k, t) / (CAD[k] * 4 * (L.thigh + L.shin) * S * 0.588), 0.42, 1.15);
+const ampOf = (k: number, t: number) => clamp(worldSpeed(k, t) / (cadOf(k, t) * 4 * (L.thigh + L.shin) * S * 0.588), 0.32, 1.15);
 
 type Fig = { pose: Pose; spin?: number; pivot?: [number, number]; dim?: number; hand?: (h: number[]) => React.ReactNode; strain?: number; fury?: number; speed?: number; dizzy?: number; hide?: boolean };
 
@@ -206,8 +234,8 @@ const obsession = (t: number): Fig => {
   let p: Partial<Pose> = run(ph, ampOf(1, t) * 1.05, 24, 1.1);
   if (t < 0.7) p = mix({ ...p, torso: 38, head: 14 }, p, smooth(t / 0.7)); // frame 0: a low forward lean from BEHIND the others (Codex storyboard review: an early surge x376–468 → 488–572 → 552–644 over F0–F30, not a starting lead)
   p = mix(p, DUCK, duckK(t));
-  const exit = win(t, EXIT.obs - 0.55, EXIT.obs);
-  return { pose: plant({ x, y: 0, scale: S, facing: 1, ...p }, g), speed: 0.55, dim: 1 - exit, hide: t >= EXIT.obs,
+  const exit = win(t, GONE_AT.obs - 0.25, GONE_AT.obs); // walks into the light; gone just after the badge
+  return { pose: plant({ x, y: 0, scale: S, facing: 1, ...p }, g), speed: 0.55 * (1 - win(t, 22, 24)), dim: 1 - exit, hide: t >= GONE_AT.obs,
     hand: t < 8.5 ? (h) => <Bag x={h[0]} y={h[1]} /> : undefined };
 };
 
@@ -233,23 +261,54 @@ const discipline = (t: number): Fig => {
   }
   const around = bump(t, 13.0, 14.2); // works round the hanging panel: crouch-step under its edge
   if (around > 0) p = mix(p, { torso: 50, head: -30, legF: [50, 86], legB: [-30, 70], armF: [80, 40], armB: [-20, 50] }, around);
-  const vault = bump(t, 18.15, 19.0);
-  if (vault > 0) p = mix(p, { torso: 36, head: -10, legF: [80, 70], legB: [40, 80], armF: [70, -10], armB: [-10, 40] }, vault);
-  const exit = win(t, EXIT.dis - 0.55, EXIT.dis);
-  return { pose: plant({ x, y: 0, scale: S, facing: 1, ...p }, g, 70 * vault), dim: 1 - exit, hide: t >= EXIT.dis };
+  if (t > VAULT[0] && t < VAULT[1]) return { pose: vaultPose(t, p) };
+  const exit = win(t, GONE_AT.dis - 0.25, GONE_AT.dis); // still visible in the doorway through 27.85
+  return { pose: plant({ x, y: 0, scale: S, facing: 1, ...p }, g), dim: 1 - exit, hide: t >= GONE_AT.dis };
 };
+
+// DISCIPLINE's vault (Codex preflight: a locked hand target on the box top, a crouched body with ≥ 12 px head clearance): the
+// hips follow a path relative to the (scrolling) box; while the hands are planted (PLANT) both are solved by IK onto the box's
+// top face, the torso is near-horizontal over them and the feet are tucked above the box top; take-off and landing blend
+// from / to the run
+export const VAULT: [number, number] = [18.15, 19.0], PLANT: [number, number] = [0.28, 0.66], BOX2 = { w: 104, h: 60 };
+export const vaultPlantAt = VAULT[0] + PLANT[0] * (VAULT[1] - VAULT[0]);
+const boxX2 = (t: number) => sx(2, OB.box2, t);
+const vaultPose = (t: number, runP: Partial<Pose>): Pose => {
+  const g = G(2), u = win(t, VAULT[0], VAULT[1]), xb = boxX2(t);
+  const rel = lin([[0, -190], [PLANT[0], -100], [PLANT[1], -52], [1, 120]], u);
+  const hy = lin([[0, 112], [PLANT[0], 120], [0.47, 125], [PLANT[1], 122], [0.85, 116], [1, 112]], u);
+  const torso = lin([[0, 12], [PLANT[0], 76], [PLANT[1], 78], [0.86, 26], [1, 10]], u);
+  const hip = [xb + rel, g - hy * S / 0.72];
+  const edge = smooth(win(u, 0, 0.14)) * (1 - smooth(win(u, 0.88, 1)));
+  const hipX = lerp(runX(2, t), hip[0], edge), hipY = hip[1];
+  const plantK = smooth(win(u, PLANT[0] - 0.06, PLANT[0])) * (1 - smooth(win(u, PLANT[1], PLANT[1] + 0.07)));
+  const tuck = smooth(win(u, 0.18, 0.34)) * (1 - smooth(win(u, 0.8, 0.95)));
+  const hands = [[xb + 12, g - BOX2.h], [xb - 12, g - BOX2.h]];
+  const feet = [[hipX + 26, hipY + 40], [hipX - 14, hipY + 36]];
+  const solved = solvePose(S, [hipX, hipY], torso, hands, feet, 1, -20);
+  const base: Pose = { x: hipX, y: hipY, scale: S, facing: 1, ...runP, torso };
+  const arms = plantK > 0.001 ? { armF: mixL(base.armF, solved.armF, plantK), armB: mixL(base.armB, solved.armB, plantK) } : {};
+  const legs = tuck > 0.001 ? { legF: mixL(base.legF, solved.legF, tuck), legB: mixL(base.legB, solved.legB, tuck) } : {};
+  const pose: Pose = { ...base, ...arms, ...legs, head: -20 * plantK };
+  // take-off and landing: the lowest foot on the floor (blended), in the air over the box
+  const grounded = plant(pose, g);
+  return { ...pose, y: lerp(grounded.y, hipY, edge) };
+};
+const mixL = (a: Limb | undefined, b: Limb | undefined, k: number): Limb => [lerp(a?.[0] ?? 0, b?.[0] ?? 0, k), lerp(a?.[1] ?? 0, b?.[1] ?? 0, k)];
 
 // MOTIVATION (lane 3): big arms-back start, steps up onto the block (8.5), falls low beside the heavy box (13.5), crawls
 // on hands and knees the rest of the way, out third (33.6). It dims as its energy goes
+export const STEP_H = 32;
 const motivation = (t: number): Fig => {
   const g = G(3), x = runX(3, t), ph = phase(3, t);
   let p: Partial<Pose> = run(ph, ampOf(3, t), 12, 1.2);
   if (t < 0.7) p = mix({ ...p, armF: [-70, 30], armB: [-84, 26], torso: 18, head: -6 }, p, smooth(t / 0.7)); // frame 0: arms drawn back
   p = mix(p, DUCK, duckK(t));
-  const up = smooth(win(t, 8.2, 8.45)) * (1 - smooth(win(t, 8.62, 8.85))); // on the step block
+  const up = smooth(win(t, 8.2, 8.45)) * (1 - smooth(win(t, 8.62, 8.85))); // on the step block, knees bent (head ≥ 12 px inside the lane)
+  if (up > 0) p = mix(p, { torso: 24, head: -6, legF: [46, 70], legB: [-18, 52], armF: [40, 50], armB: [-30, 40] }, up);
   const dimK = 1 - 0.32 * win(t, 13.5, 20);
-  if (t < 13.4) return { pose: plant({ x, y: 0, scale: S, facing: 1, ...p }, g, 46 * up), dim: dimK };
-  const fall = smooth(win(t, 13.4, 13.85));
+  if (t < 13.05) return { pose: plant({ x, y: 0, scale: S, facing: 1, ...p }, g, STEP_H * up), dim: dimK };
+  const fall = smooth(win(t, 13.05, 13.45)); // hands and hip are down by F810 (13.5)
   const crawlPh = 2 * Math.PI * 0.9 * t;
   // hands and knees: torso ~70° forward, thighs down, shins flat behind, arms straight down to the floor; one limb pair at a time
   const sw = Math.sin(crawlPh);
@@ -258,9 +317,9 @@ const motivation = (t: number): Fig => {
   const down = { torso: 88, head: -70, legF: [-86, 4], legB: [-90, 2], armF: [60, 60], armB: [40, 70] } as Partial<Pose>;
   const k = smooth(win(t, 14.2, 14.9));
   const pz = t < 14.2 ? mix(p, down, fall) : mix(down, crawl, k);
-  const exit = win(t, EXIT.mot - 0.55, EXIT.mot);
+  const exit = win(t, GONE_AT.mot - 0.25, GONE_AT.mot);
   const pose = plant({ x, y: 0, scale: S, facing: 1, ...pz }, g);
-  return { pose: t < 14.2 ? { ...pose, y: pose.y - 14 * S * fall * (1 - k) } : pose, dim: dimK * (1 - exit), hide: t >= EXIT.mot, dizzy: bump(t, 13.8, 15.4) };
+  return { pose: t < 14.2 ? { ...pose, y: pose.y - 14 * S * fall * (1 - k) } : pose, dim: dimK * (1 - exit), hide: t >= GONE_AT.mot, dizzy: bump(t, 13.5, 15.2) };
 };
 const FIGS = [madness, obsession, discipline, motivation];
 
@@ -385,9 +444,9 @@ const Door: React.FC<{ k: number; t: number; rank?: string; at?: number; open?: 
       <rect x={x - w / 2 - 10} y={g - h - 12} width={w + 20} height={h + 12} rx={6} fill="#1E222B" stroke="#E5E7EB" strokeWidth={4} />
       <rect x={x - w / 2} y={g - h} width={w} height={h} fill="#F8FAFC" opacity={0.92 - 0.5 * shut} style={{ filter: "drop-shadow(0 0 18px rgba(248,250,252,0.85))" }} />
       {shut > 0 && <rect x={x - w / 2} y={g - h} width={w * shut} height={h} fill="#2B303B" stroke="#4B515D" strokeWidth={2} />}
-      {rank && <RankBadge x={x} y={g - h / 2} text={rank} t={t} at={at} />}
+      {rank && <RankBadge x={x} y={g - h - 30} text={rank} t={t} at={at} />}
       {flash > 0 && <rect x={x - w / 2 - 30} y={g - h - 30} width={w + 60} height={h + 30} fill="#FFFFFF" opacity={0.5 * flash} />}
-      <text x={x} y={g - h - 22} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={20} fill="#E5E7EB" letterSpacing={2}>EXIT</text>
+      {!(rank && t >= at) && <text x={x} y={g - h - 22} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={20} fill="#E5E7EB" letterSpacing={2}>EXIT</text>}
     </g>
   );
 };
@@ -397,8 +456,8 @@ const RankBadge: React.FC<{ x: number; y: number; text: string; t: number; at: n
   const gold = text === "1ST";
   return (
     <g transform={`translate(${x} ${y}) scale(${P1(0.4 + 0.6 * s)})`} opacity={clamp(s * 1.5)}>
-      <rect x={-44} y={-30} width={88} height={60} rx={12} fill="rgba(8,9,12,0.92)" stroke={gold ? "#FACC15" : "#E5E7EB"} strokeWidth={4} style={{ filter: `drop-shadow(0 0 10px ${gold ? "rgba(250,204,21,0.7)" : "rgba(244,244,246,0.5)"})` }} />
-      <text x={0} y={12} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={32} fill={gold ? "#FACC15" : "#F4F4F6"}>{text}</text>
+      <rect x={-46} y={-22} width={92} height={44} rx={10} fill="rgba(8,9,12,0.92)" stroke={gold ? "#FACC15" : "#E5E7EB"} strokeWidth={4} style={{ filter: `drop-shadow(0 0 10px ${gold ? "rgba(250,204,21,0.7)" : "rgba(244,244,246,0.5)"})` }} />
+      <text x={0} y={11} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={30} fill={gold ? "#FACC15" : "#F4F4F6"}>{text}</text>
     </g>
   );
 };
@@ -456,7 +515,7 @@ const Lane: React.FC<{ k: number; t: number; f: number }> = ({ k, t, f }) => {
       <g opacity={dim} transform={`translate(${P1(z.cx - z.cx * z.z + shake)} ${P1(z.cy - z.cy * z.z)}) scale(${P1(z.z * 1000) / 1000})`}>
         <Corridor k={k} t={t} tone={tone} />
         <Door k={k} t={t} rank={k === 1 ? "1ST" : k === 2 ? "2ND" : k === 3 ? "3RD" : undefined} at={k === 1 ? EXIT.obs : k === 2 ? EXIT.dis : k === 3 ? EXIT.mot : 0}
-          open={k === 1 ? win(t, EXIT.obs, EXIT.obs + 0.35) : k === 2 ? win(t, EXIT.dis, EXIT.dis + 0.35) : k === 3 ? win(t, EXIT.mot, EXIT.mot + 0.35) : win(t, GONE, GONE + 0.5)} />
+          open={k === 1 ? win(t, GONE_AT.obs + 0.05, GONE_AT.obs + 0.4) : k === 2 ? win(t, GONE_AT.dis + 0.05, GONE_AT.dis + 0.4) : k === 3 ? win(t, GONE_AT.mot + 0.05, GONE_AT.mot + 0.4) : win(t, GONE, GONE + 0.5)} />
         <Cable k={k} t={t} />
         <Props k={k} t={t} />
         {t < BURST ? <Drum k={k} front={front} t={t} jam={jam} green={greenIn} /> : k === 0 ? <DrumDebris front={drumX(0, BURST)} t={t} /> : <Drum k={k} front={front} t={t} />}
@@ -530,10 +589,10 @@ const Props: React.FC<{ k: number; t: number }> = ({ k, t }) => {
   if (k === 2) {
     const x = at(OB.pipe2); out.push(<g key="p2"><rect x={x - 60} y={g - 24} width={120} height={18} rx={9} fill="#6B7280" stroke="#D1D5DB" strokeWidth={2} /><rect x={x - 56} y={g - 6} width={8} height={6} fill="#4B5563" /><rect x={x + 48} y={g - 6} width={8} height={6} fill="#4B5563" /></g>);
     const xp = at(OB.panel2); out.push(<g key="pn"><rect x={xp - 4} y={top + 6} width={8} height={24} fill="#3A3F4A" /><rect x={xp - 60} y={top + 28} width={120} height={g - 215 * S - top - 28} rx={6} fill="#2B303B" stroke="#64748B" strokeWidth={3} />{[0, 1, 2].map((i) => <rect key={i} x={xp - 48} y={top + 46 + i * 20} width={96} height={8} fill="#FACC15" opacity={0.35} />)}</g>);
-    const xb = at(OB.box2); out.push(<g key="b2"><rect x={xb - 52} y={g - 84} width={104} height={84} rx={6} fill="#5B4636" stroke="#C8A27A" strokeWidth={3} /><path d={`M ${xb - 52} ${g - 84} L ${xb + 52} ${g} M ${xb + 52} ${g - 84} L ${xb - 52} ${g}`} stroke="#8A6A4E" strokeWidth={3} /></g>);
+    const xb = at(OB.box2), bw = BOX2.w / 2, bh = BOX2.h; out.push(<g key="b2"><rect x={xb - bw} y={g - bh} width={bw * 2} height={bh} rx={6} fill="#5B4636" stroke="#C8A27A" strokeWidth={3} /><path d={`M ${xb - bw} ${g - bh} L ${xb + bw} ${g} M ${xb + bw} ${g - bh} L ${xb - bw} ${g}`} stroke="#8A6A4E" strokeWidth={3} /></g>);
   }
   if (k === 3) {
-    const x = at(OB.step3); out.push(<rect key="s3" x={x - 64} y={g - 46} width={128} height={46} rx={4} fill="#4B5563" stroke="#9CA3AF" strokeWidth={3} />);
+    const x = at(OB.step3); out.push(<rect key="s3" x={x - 64} y={g - STEP_H} width={128} height={STEP_H} rx={4} fill="#4B5563" stroke="#9CA3AF" strokeWidth={3} />);
     const xb = at(OB.box3); out.push(<g key="b3"><rect x={xb - 62} y={g - 110} width={124} height={110} rx={6} fill="#3F3A33" stroke="#A8A29E" strokeWidth={3} /><rect x={xb - 62} y={g - 74} width={124} height={10} fill="#78716C" /><text x={xb} y={g - 22} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={22} fill="#A8A29E">500 KG</text></g>);
   }
   if (k === 1 && t >= 8.5) { // the dropped bag: tumbles to the floor, then scrolls back off with the floor
@@ -578,9 +637,9 @@ export const shredder: LayoutKit = {
     q("crash", 8.6, 0.3), // DISCIPLINE trips and slides
     q("soft-pop", 8.55, 0.2), // the bag hits the floor
     q("clank", RAM1, 0.6), q("deep-hit", RAM1, 0.45), // the bar into the drum
-    q("crash", 13.55, 0.35), // MOTIVATION falls beside the box
+    q("crash", 13.4, 0.35), // MOTIVATION hits the floor beside the box
     q("clank", RAM2, 0.6), q("deep-hit", RAM2, 0.4), // reset + second ram
-    q("tap", 18.3, 0.3), // the vault's planted hand
+    q("tap", vaultPlantAt, 0.3), // the vault's first hand plant
     q("chime", DOOR_ON + 0.5, 0.3), // the doors light up
     q("chime", EXIT.obs, 0.4), // 1ST
     q("chime", EXIT.dis, 0.35), // 2ND

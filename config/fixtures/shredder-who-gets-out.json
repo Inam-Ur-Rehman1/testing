@@ -14,7 +14,7 @@
     "layout": "shredder-lanes",
     "seconds": 41.8,
     "header": "FIND THE EXIT",
-    "finish": 28.0,
+    "finish": 26.7,
     "prompt_at": 39.3,
     "end_prompt": "WHO STAYED SHARP?",
     "resets": [],
@@ -27,12 +27,12 @@
       {
         "name": "OBSESSION",
         "role": "surge",
-        "color": "239, 68, 68"
+        "color": "239, 68, 68",
+        "winner": true
       },
       {
         "name": "DISCIPLINE",
         "role": "steady",
-        "winner": true,
         "color": "56, 189, 248"
       },
       {
@@ -111,7 +111,7 @@
       },
       {
         "file": "shredder-s5.mp3",
-        "at": 27.7,
+        "at": 27.85,
         "dur": 2.926,
         "text": "Two got out. One kept crawling.",
         "voice": "pNInz6obpgDQGcFmaJgB",
