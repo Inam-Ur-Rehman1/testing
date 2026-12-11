@@ -1,0 +1,171 @@
+{
+  "id": "snake-pit-who-reaches-rim",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "warm-amber",
+  "audio": "race-track-5.mp3",
+  "title": "WHO REACHES THE RIM FIRST?",
+  "reference": {
+    "id": "6ihRQA-FeJA",
+    "seconds": 35.9667
+  },
+  "race": {
+    "layout": "snake-pit",
+    "seconds": 35.967,
+    "header": "WHO REACHES THE RIM FIRST?",
+    "finish": 31.3,
+    "prompt_at": 34.6,
+    "end_prompt": "WHICH WOULD YOU CHOOSE?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "MOTIVATION",
+        "role": "quitter",
+        "color": "250, 222, 160"
+      },
+      {
+        "name": "DISCIPLINE",
+        "role": "steady",
+        "color": "244, 244, 246"
+      },
+      {
+        "name": "OBSESSION",
+        "role": "surge",
+        "winner": true,
+        "color": "239, 68, 68"
+      },
+      {
+        "name": "MADNESS",
+        "role": "burnout",
+        "color": "196, 170, 255"
+      }
+    ],
+    "music": {
+      "seed": 6150,
+      "track": "race-track-5.mp3",
+      "loop_s": 28.3
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "day100-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "rep",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "file": "snakepit-s1.mp3",
+        "at": 0.3,
+        "dur": 1.68,
+        "text": "The pit was waking up.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "snakepit-s2.mp3",
+        "at": 3.15,
+        "dur": 2.46,
+        "text": "Four climbers. One way out.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "snakepit-s3.mp3",
+        "at": 9.3,
+        "dur": 2.17,
+        "text": "Speed didn't guarantee a grip.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "snakepit-s4.mp3",
+        "at": 16.0,
+        "dur": 2.07,
+        "text": "One slowed down to stay steady.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "snakepit-s5.mp3",
+        "at": 22.3,
+        "dur": 2.3,
+        "text": "Then obsession took over.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "snakepit-s6.mp3",
+        "at": 31.45,
+        "dur": 1.81,
+        "text": "Red reached the rim first.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "snakepit-s7.mp3",
+        "at": 33.97,
+        "dur": 1.46,
+        "text": "Discipline made it too.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      }
+    ],
+    "open_hit": 0.6
+  },
+  "seo_title": "Who Reaches the Rim First?",
+  "pinned_comment": "Which climber are you when the pit wakes up?",
+  "scenes": [],
+  "hashtags": [
+    "#shorts",
+    "#motivation",
+    "#discipline",
+    "#mindset",
+    "#stickman"
+  ],
+  "upload_meta": {
+    "title": "Who Reaches the Rim First? #shorts",
+    "description": "Four climbers, one snake pit and one way out. Who reaches the rim first?\nWho did you pick? #shorts #motivation #discipline #mindset #stickman",
+    "tags": [
+      "shorts",
+      "motivation",
+      "discipline",
+      "mindset",
+      "stickman"
+    ],
+    "pinned_comment": "Which climber are you when the pit wakes up?"
+  },
+  "description": "Four climbers, one snake pit and one way out. Who reaches the rim first?\nWho did you pick? #shorts #motivation #discipline #mindset #stickman"
+}

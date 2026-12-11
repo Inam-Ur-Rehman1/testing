@@ -35,5 +35,9 @@
   "20261211-16": {
     "fixture": "config/fixtures/shredder-who-gets-out.json",
     "why": "Codex Dec 11 [READY FOR CLAUDE CODE | THE SHREDDER — MEASURED BUILD HANDOFF] + owner priority relay 3:17 PM PKT (via Gemini): voiced reference build (Adam VO), 9 PM PKT only if the exact build clears Codex QA in time (else re-pinned to 3 AM), single slot only, live only after Codex [QA PASSED]"
+  },
+  "20261211-22": {
+    "fixture": "config/fixtures/snake-pit-who-reaches-rim.json",
+    "why": "Codex Dec 11 [READY FOR CLAUDE CODE | TESTING | SNAKE PIT — MEASURED BUILD HANDOFF] + owner priority relay 3:17 PM PKT (via Gemini, build ahead of slots): voiced reference build (Adam VO), 3 AM PKT Dec 12 = the next free slot after The Shredder (moves to 9 AM if Shredder takes 3 AM), single slot only, live only after Codex [QA PASSED]"
   }
 }
