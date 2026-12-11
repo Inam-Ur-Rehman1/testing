@@ -1183,17 +1183,30 @@ def cmd_check_race(samples=40):
             if not got:
                 bad += 1
                 print(f"✗ {layout} sample {k}: no cast passes")
-    for story in race_studio.STORIES:  # each one-shot story must pass the gate on a fresh history
-        if not race_video([], "20990101-00", [story]):
+    held = []
+    for story in race_studio.STORIES:  # each active one-shot story must pass the gate on a fresh history
+        got = race_video([], "20990101-00", [story])
+        if story in race_studio.STORIES_PAUSED:
+            # A held story (Gemini, Dec 8) has no eligible new-pool track (race-track-5/6 retired, Dec 11): its intended
+            # outcome is NO build. Report it held, outside the active pass count; a held story that still builds fails.
+            if got:
+                bad += 1
+                print(f"✗ held story {story}: built a video ({got[0].get('audio')}) although it is held with no eligible track")
+            else:
+                held.append(story)
+            continue
+        if not got:
             bad += 1
             print(f"✗ story {story}: does not pass the gate")
     for name in race_studio.COLORS:
         if len(name) > 13:
             bad += 1
             print(f"✗ trait name {name} is too long for a tag")
-    total = len(race_studio.LAYOUTS) * samples + len(race_studio.STORIES)
-    print(f"race library: {total - bad}/{total} sample videos pass (incl. {len(race_studio.STORIES)} story layouts) · "
-          f"{len(race_studio.COLORS)} traits · {sum(len(v) for v in race_studio.TRAITS.values())} role slots")
+    active = len(race_studio.STORIES) - len(held)
+    total = len(race_studio.LAYOUTS) * samples + active
+    print(f"race library: {total - bad}/{total} sample videos pass (incl. {active} active story layouts) · "
+          f"{len(race_studio.COLORS)} traits · {sum(len(v) for v in race_studio.TRAITS.values())} role slots"
+          + (f"\nheld stories (no build, as intended): {', '.join(held)}" if held else ""))
     return 1 if bad else 0
 
 

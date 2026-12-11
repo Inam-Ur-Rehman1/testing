@@ -1625,6 +1625,33 @@ console.log(JSON.stringify({{ steps, drift, load: hip15 - hip0, roll: boulderAt(
             self.assertIsNone(rs.build_story(story, "20990101-04", [], rs.cached_tracks(), random.Random(1), set(), []))
             self.assertIsNone(gen.race_video([], "20990101-04", [story]))
 
+    def test_check_command_passes_with_both_stories_held(self):
+        # Codex FIX on PR #71 (Dec 12, 1:31 AM PKT): --check is a required preflight of daily-forever-render.yml, so the two
+        # intentionally held stories (no eligible track) must count as held, not failed, while staying unbuildable.
+        self.assertEqual(set(rs.STORIES_PAUSED), set(rs.STORIES))
+        run = subprocess.run([sys.executable, str(ROOT / "scripts/auto-generate-daily.py"), "--check"], cwd=ROOT,
+                             capture_output=True, text=True, timeout=600)
+        self.assertEqual(run.returncode, 0, run.stdout[-2000:] + run.stderr[-2000:])
+        self.assertIn("held stories (no build, as intended): underdog-comeback, rising-flood-chamber", run.stdout)
+        self.assertNotIn("✗", run.stdout)
+        for story in rs.STORIES:  # still no build on any track, retired ones included
+            self.assertIsNone(rs.build_story(story, "20990101-04", [], [*rs.cached_tracks(), *rs.RETIRED_STORY_TRACKS],
+                                             random.Random(2), set(), []))
+            self.assertIsNone(gen.race_video([], "20990101-04", [story]))
+
+    def test_check_still_fails_an_active_story_that_cannot_build(self):
+        # only the held stories are exempt: an unexpected None on an active story stays a real failure
+        with mock.patch.object(gen.race_studio, "STORIES_PAUSED", ()), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(gen.cmd_check_race(samples=1), 1)
+        self.assertIn("✗ story underdog-comeback: does not pass the gate", out.getvalue())
+        # and a held story that somehow builds is a failure too
+        fake = ({"audio": "race-track-5.mp3"}, {}, {})
+        real = gen.race_video
+        with mock.patch.object(gen, "race_video", lambda h, s, lays=None, **k: fake if lays and lays[0] in rs.STORIES else real(h, s, lays, **k)), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(gen.cmd_check_race(samples=1), 1)
+        self.assertIn("✗ held story underdog-comeback: built a video (race-track-5.mp3)", out.getvalue())
+
 
 class HeaderSwitchTests(unittest.TestCase):
     """Codex QA of PR #37 / #39 (Dec 9 2026): at ~18.78 s the old winner line and the new question were both readable in the
