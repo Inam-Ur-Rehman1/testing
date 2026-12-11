@@ -113,7 +113,8 @@ export const musicFile = (video: VideoSpec) => video.audio ?? video.race?.music?
 // one rule for which file plays and whether it loops (Codex re-QA, Dec 10; mirrors race_studio.music_loop_failures and
 // generate-audio-assets.py normalize_music): `audio` wins, else race.music.track; only a cached race-track-N.mp3 loops —
 // the per-video procedural synth is already exactly as long as the video
-export const CACHED_TRACK = /^race-track-\d+\.mp3$/;
+// + the heavy super-slowed phonk pool phonk-heavy-N.mp3 (owner via Gemini, Dec 11 10:19 / 11:18 PM PKT; 50 s ElevenLabs tracks)
+export const CACHED_TRACK = /^(?:race-track|phonk-heavy)-\d+\.mp3$/;
 export const musicPlan = (video: VideoSpec, total: number, fps: number) => {
   const file = musicFile(video);
   return { file, segments: CACHED_TRACK.test(file) ? musicSegments(total, fps, video.race?.music?.loop_s ?? TRACK_S) : [{ from: 0, dur: total }] };
