@@ -1,0 +1,123 @@
+{
+  "id": "results-discipline-not-luck",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "warm-amber",
+  "audio": "race-track-7.mp3",
+  "title": "BORN LUCKY?",
+  "reference": {
+    "id": "3bj8Bg38Orw",
+    "seconds": 31.88
+  },
+  "race": {
+    "layout": "street-montage",
+    "seconds": 31.9,
+    "header": "",
+    "finish": 30.5,
+    "prompt_at": 99,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "DISCIPLINE",
+        "role": "steady",
+        "winner": true,
+        "color": "244, 244, 246"
+      }
+    ],
+    "music": {
+      "seed": 3191,
+      "track": "race-track-7.mp3",
+      "loop_s": 29.0
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "day100-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "rep",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "file": "results-discipline-s1.mp3",
+        "at": 1.2,
+        "dur": 2.14,
+        "text": "They only see what you drive.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 2.0
+      },
+      {
+        "file": "results-discipline-s2.mp3",
+        "at": 13.0,
+        "dur": 1.88,
+        "text": "They don't see when you start.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 2.0
+      },
+      {
+        "file": "results-discipline-s3.mp3",
+        "at": 21.8,
+        "dur": 2.43,
+        "text": "Especially on the days you want to stop.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 2.0
+      },
+      {
+        "file": "results-discipline-s4.mp3",
+        "at": 29.6,
+        "dur": 1.78,
+        "text": "That's the part they miss.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 2.0
+      }
+    ],
+    "open_hit": 0.45
+  },
+  "seo_title": "Was He Born Lucky or Did He Wake Up at 5 AM?",
+  "pinned_comment": "What time does your alarm go off when nobody is watching?",
+  "scenes": [],
+  "hashtags": [
+    "#shorts",
+    "#motivation",
+    "#discipline",
+    "#mindset",
+    "#stickman"
+  ],
+  "upload_meta": {
+    "title": "Born Lucky or Up at 5 AM? #shorts",
+    "description": "Everyone sees the car at the red light. Nobody saw the 5 AM alarms.\nWhich one are you? #shorts #motivation #discipline #mindset #stickman",
+    "tags": [
+      "shorts",
+      "motivation",
+      "discipline",
+      "mindset",
+      "stickman"
+    ],
+    "pinned_comment": "What time does your alarm go off when nobody is watching?"
+  },
+  "description": "Everyone sees the car at the red light. Nobody saw the 5 AM alarms.\nWhich one are you? #shorts #motivation #discipline #mindset #stickman"
+}
