@@ -70,7 +70,7 @@
         "voice_name": "Adam",
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "gain": 2.0
+        "gain": 3.2
       },
       {
         "file": "results-discipline-s3.mp3",

@@ -1,7 +1,7 @@
 import React from "react";
 import { walk, type Pose } from "../viral/rig";
-import { Bubble, Racer, useTick } from "./fx";
-import { TICK, clamp, fr, lerp, smooth, type RaceSpec } from "./spec";
+import { Bubble, CamContext, Racer, useTick } from "./fx";
+import { STAGE_MID, TICK, clamp, fr, lerp, smooth, type RaceSpec } from "./spec";
 import type { LayoutKit, Sfx } from "./kit";
 
 // street-montage (owner rule Dec 9 2026: strict 1-to-1 adaptation of a supplied reference — "Results come from discipline, not
@@ -31,17 +31,33 @@ export const shotAt = (t: number): { name: ShotName; t0: number; t1: number } =>
 export const SIGNAL = { x: 720, y: 600, w: 76, h: 210 } as const; // housing, street units (on screen ×STREET_Z: x ≈ 771–870)
 // the street is drawn 1.3× about (540, 1120) so the car, the pair and the signal read at phone size
 export const STREET_Z = 1.3, STREET_O = [540, 1120] as const;
-const StreetZoom: React.FC<{ children: React.ReactNode }> = ({ children }) =>
-  <g transform={`translate(${STREET_O[0]} ${STREET_O[1]}) scale(${STREET_Z}) translate(${-STREET_O[0]} ${-STREET_O[1]})`}>{children}</g>;
+// Codex QA of 87d718a (item 2): the reference pushes in on the departing car / driver over ~10.0–12.3 s and cuts to 05:00 from that
+// close view, so the street view tracks the driver's window from 9.8 s (z 1.3 → 2.0) and the car stays in shot on the last frame
+export const PUSH_AT = 9.8, PUSH_Z = 2.0;
+export const streetView = (t: number) => {
+  const k = t < CUT ? smooth((t - PUSH_AT) / 1.4) : 0;
+  const cx = lerp(STREET_O[0], carFront(t) - 230, k), cy = lerp(STREET_O[1], ROAD - 170, k);
+  return { z: lerp(STREET_Z, PUSH_Z, k), cx, cy, Y0: lerp(STREET_O[1], 1000, k) };
+};
+const StreetZoom: React.FC<{ t?: number; children: React.ReactNode }> = ({ t = 0, children }) => {
+  const v = streetView(t);
+  // the bubbles clamp their box to the x 100–880 column through the camera context, so it describes this exact transform
+  const cam = { x: v.cx, y: v.cy - (v.Y0 - STAGE_MID) / v.z, z: v.z, sx: 0, sy: 0 };
+  return (
+    <CamContext.Provider value={cam}>
+      <g transform={`translate(${540 - v.cx * v.z} ${v.Y0 - v.cy * v.z}) scale(${v.z})`}>{children}</g>
+    </CamContext.Provider>
+  );
+};
 export const GREEN_AT = 9.4;
 export const signalGreen = (t: number) => t >= FINAL || (t >= GREEN_AT && t < CUT);
 // the car's front-bumper x on the street (it is CAR_L long): already in frame at 0, stops at the line, pulls away at 9.8 s
-export const CAR_L = 560, STOP_X = 700, ROAD = 1340;
+export const CAR_L = 560, STOP_X = 700, ROAD = 1340, ENTER_FRONT = STOP_X - 60;
 export const carFront = (t: number) => {
-  if (t >= FINAL) { const u = t - FINAL; return 470 + 140 * u + 260 * u * u; } // hero drives out through the green
+  if (t >= FINAL) { const u = t - FINAL; return ENTER_FRONT + 120 * u + 260 * u * u; } // hero drives out from where he got in (Codex item 4)
   if (t < 1.4) { const u = t / 1.4; return lerp(440, STOP_X, 1 - (1 - u) * (1 - u)); } // decelerates to the stop line
   if (t < 9.8) return STOP_X;
-  const u = t - 9.8; return STOP_X + 120 * u * u + 60 * u;
+  const u = t - 9.8; return STOP_X + 34 * u * u + 26 * u; // eases away under the push-in, still in shot at 12.48 s
 };
 
 const HERO = "244, 244, 246", NEUTRAL = "148, 163, 184", CAR = "#D61F2C";
@@ -60,9 +76,9 @@ const NightStreet: React.FC<{ t: number }> = ({ t }) => {
         <linearGradient id="rsRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1C1F29" /><stop offset="1" stopColor="#0B0C11" /></linearGradient>
         <radialGradient id="rsGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor={`rgb(${lamp})`} stopOpacity="0.55" /><stop offset="1" stopColor={`rgb(${lamp})`} stopOpacity="0" /></radialGradient>
       </defs>
-      <rect x={0} y={0} width={1080} height={1920} fill="url(#rsSky)" />
+      <rect x={-700} y={-400} width={2600} height={2600} fill="url(#rsSky)" />
       {/* skyline with lit windows */}
-      {[[0, 520, 200], [180, 430, 170], [330, 600, 220], [530, 470, 190], [700, 380, 200], [880, 540, 200]].map(([x, top, w], i) => (
+      {[[-400, 480, 200], [-200, 560, 200], [0, 520, 200], [180, 430, 170], [330, 600, 220], [530, 470, 190], [700, 380, 200], [880, 540, 200], [1080, 450, 210], [1290, 560, 200], [1490, 420, 220]].map(([x, top, w], i) => (
         <g key={i}>
           <rect x={x} y={top} width={w} height={1130 - top} fill={i % 2 ? "#0E1220" : "#121729"} />
           {Array.from({ length: 18 }, (_, k) => {
@@ -72,14 +88,14 @@ const NightStreet: React.FC<{ t: number }> = ({ t }) => {
         </g>
       ))}
       {/* far sidewalk, road, near kerb */}
-      <rect x={0} y={1120} width={1080} height={40} fill="#2A2F3D" />
-      <rect x={0} y={1160} width={1080} height={300} fill="url(#rsRoad)" />
-      <rect x={0} y={1460} width={1080} height={460} fill="#14161D" />
-      <rect x={0} y={1460} width={1080} height={10} fill="#3A4050" />
+      <rect x={-700} y={1120} width={2600} height={40} fill="#2A2F3D" />
+      <rect x={-700} y={1160} width={2600} height={300} fill="url(#rsRoad)" />
+      <rect x={-700} y={1460} width={2600} height={900} fill="#14161D" />
+      <rect x={-700} y={1460} width={2600} height={10} fill="#3A4050" />
       {/* zebra crossing in front of the stop line + lane dashes */}
       {Array.from({ length: 6 }, (_, k) => { const x = STOP_X + 24 + k * 26; return <path key={k} d={`M ${x + 18} 1180 L ${x + 32} 1180 L ${x + 14} 1450 L ${x} 1450 Z`} fill="#E8EAF0" opacity={0.55} />; })}
       <rect x={STOP_X + 6} y={1170} width={8} height={290} fill="#E8EAF0" opacity={0.7} />
-      {Array.from({ length: 5 }, (_, k) => <rect key={k} x={k * 240 - 60} y={1300} width={120} height={8} fill="#C9A227" opacity={0.5} />)}
+      {Array.from({ length: 10 }, (_, k) => <rect key={k} x={k * 240 - 540} y={1300} width={120} height={8} fill="#C9A227" opacity={0.5} />)}
       {/* wet-road reflection of the signal */}
       <ellipse cx={SIGNAL.x + SIGNAL.w / 2} cy={1390} rx={70} ry={18} fill={`rgb(${lamp})`} opacity={0.22} />
       {/* traffic signal */}
@@ -179,9 +195,9 @@ const Desk: React.FC<{ x: number; G: number; screen?: string }> = ({ x, G, scree
 const Box: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
   <g><rect x={x - 60 * s} y={y - 100 * s} width={120 * s} height={100 * s} fill="#A87A45" stroke="#5E4022" strokeWidth={4} /><rect x={x - 60 * s} y={y - 56 * s} width={120 * s} height={12 * s} fill="#C9A36B" opacity={0.7} /></g>
 );
-const Clock: React.FC<{ text: string; x: number; y: number; w: number; blink?: boolean; color?: string }> = ({ text, x, y, w, blink = false, color = "#FF3B3B" }) => {
+const Clock: React.FC<{ text: string; x: number; y: number; w: number; blink?: number; color?: string }> = ({ text, x, y, w, blink, color = "#FF3B3B" }) => {
   const f = useTick();
-  const on = !blink || Math.floor(f / 8) % 2 === 0;
+  const on = blink === undefined || f - blink < 0.25 * TICK || Math.floor((f - blink - 0.25 * TICK) / 8) % 2 === 1; // bright for the first 0.25 s (Codex item 2)
   return (
     <g>
       <rect x={x - w / 2} y={y} width={w} height={w * 0.37} rx={24} fill="#0B0C10" stroke="#2C2F38" strokeWidth={8} />
@@ -193,6 +209,20 @@ const Clock: React.FC<{ text: string; x: number; y: number; w: number; blink?: b
 
 // ---- the shots -----------------------------------------------------------------------------------------------------------
 const G0 = 1300, S = 1.25; // montage floor line and stickman scale (~ 390 px tall)
+// Codex QA of 87d718a (item 3): in the rain the hero sits ON the ground with his back on the alley wall (x 620), knees up and both
+// boots flat; the rise first plants the front boot and leans the weight over it, then extends. The hip height is solved from the
+// leg angles every frame so the lowest boot always sits exactly on the floor line (never in the air, never through it).
+type Sit = { x: number; torso: number; head: number; legF: [number, number]; legB: [number, number]; armF: [number, number]; armB: [number, number] };
+const D = Math.PI / 180;
+const footDrop = (l: [number, number]) => (80 * Math.cos(l[0] * D) + 76 * Math.cos((l[0] - l[1]) * D)) * S;
+export const planted = (p: Sit): Pose => ({ ...p, y: G0 - Math.max(footDrop(p.legF), footDrop(p.legB)), scale: S, facing: -1 });
+export const SLUMP: Sit = { x: 600, torso: -16, head: 50, legF: [138, 120], legB: [130, 112], armF: [64, 50], armB: [52, 60] };
+const CROUCH: Sit = { x: 572, torso: 38, head: 0, legF: [118, 128], legB: [64, 120], armF: [70, 40], armB: [40, 50] };
+const STAND: Sit = { x: 540, torso: 0, head: -6, legF: [4, 0], legB: [-4, 0], armF: [16, 70], armB: [-16, 70] };
+const mix = (a: Sit, b: Sit, k: number): Sit => ({ x: lerp(a.x, b.x, k), torso: lerp(a.torso, b.torso, k), head: lerp(a.head, b.head, k),
+  legF: [lerp(a.legF[0], b.legF[0], k), lerp(a.legF[1], b.legF[1], k)], legB: [lerp(a.legB[0], b.legB[0], k), lerp(a.legB[1], b.legB[1], k)],
+  armF: [lerp(a.armF[0], b.armF[0], k), lerp(a.armF[1], b.armF[1], k)], armB: [lerp(a.armB[0], b.armB[0], k), lerp(a.armB[1], b.armB[1], k)] });
+export const risePose = (u: number) => planted(u < 0.45 ? mix(SLUMP, CROUCH, smooth(u / 0.45)) : mix(CROUCH, STAND, smooth((u - 0.45) / 0.55)));
 
 const Street: React.FC<{ t: number }> = ({ t }) => {
   const G = 1120; // far sidewalk (father + child)
@@ -204,13 +234,13 @@ const Street: React.FC<{ t: number }> = ({ t }) => {
   const dad = man(fx, G, 0.95, t >= 5.4 && t < 8.4 ? { armF: [34, 60], head: -4, ...step } : { ...step, armB: [-14, 10] }, -1);
   const brake = t < 1.6 ? clamp(t / 0.6) : t < 9.8 ? 0.6 : 0;
   return (
-    <StreetZoom>
+    <StreetZoom t={t}>
       <NightStreet t={t} />
       <Extra pose={dad} G={G} />
       <Extra pose={kid} G={G} />
-      <SportsCar front={carFront(t)} brake={brake} />
+      <SportsCar front={carFront(t)} brake={brake} driver />
       <Bubble x={kx - 10} y={G - 260} text="DAD, LOOK AT THAT CAR!" at={fr(2.2)} hold={fr(3.0)} side={-1} />
-      <Bubble x={fx} y={G - 340} text="SOME PEOPLE ARE BORN LUCKY." at={fr(5.4)} hold={fr(2.9)} side={-1} />
+      <Bubble x={fx} y={G - 340} text="SOME ARE BORN LUCKY." at={fr(5.4)} hold={fr(2.9)} side={-1} />
     </StreetZoom>
   );
 };
@@ -219,7 +249,7 @@ const Shot: React.FC<{ name: ShotName; u: number; t: number; d: number }> = ({ n
   const k = clamp(u / d);
   switch (name) {
     case "alarm":
-      return <g><Room tone="cold" lamp={[540, 1000]} /><rect x={200} y={1180} width={680} height={120} fill="#1A1A22" /><Clock text="05:00" x={540} y={900 + osc(u, 9) * 4} w={560} blink /></g>;
+      return <g><Room tone="cold" lamp={[540, 1000]} /><rect x={200} y={1180} width={680} height={120} fill="#1A1A22" /><Clock text="05:00" x={540} y={900 + osc(u, 9) * 4} w={560} blink={fr(CUT)} /></g>;
     case "wake": {
       const up = smooth(u / 0.55);
       return (
@@ -313,16 +343,16 @@ const Shot: React.FC<{ name: ShotName; u: number; t: number; d: number }> = ({ n
       return (
         <g><Outside t={t} dark={0.25} />
           <rect x={620} y={420} width={460} height={880} fill="#0A0F1A" /><rect x={620} y={420} width={10} height={880} fill="#1B2638" />
-          <Hero dim glow={0.35} G={G0} pose={{ x: 560, y: G0 - 20, scale: S, torso: -14, head: 48, legF: [70, 110], legB: [64, 120], armF: [40, 60], armB: [30, 70], facing: -1 }} />
+          <Hero dim glow={0.35} G={G0} pose={planted(SLUMP)} />
         </g>
       );
     case "rise": {
-      const r = smooth(u / 0.9);
+      const r = smooth(u / 1.0);
       return (
         <g><Outside t={t} dark={0.25 * (1 - r)} />
           <rect x={620} y={420} width={460} height={880} fill="#0A0F1A" /><rect x={620} y={420} width={10} height={880} fill="#1B2638" />
           <ellipse cx={500} cy={760} rx={300 * r} ry={520 * r} fill="#FACC15" opacity={0.08 * r} />
-          <Hero dim={r < 0.35} glow={lerp(0.35, 1, r)} G={G0} pose={{ x: lerp(560, 520, r), y: lerp(G0 - 20, G0 - 156 * S, r), scale: S, torso: lerp(-14, 0, r), head: lerp(48, -6, r), legF: [lerp(70, 4, r), lerp(110, 0, r)], legB: [lerp(64, -4, r), lerp(120, 0, r)], armF: [lerp(40, 16, r), lerp(60, 70, r)], armB: [lerp(30, -16, r), lerp(70, 70, r)], facing: -1 }} />
+          <Hero dim={r < 0.35} glow={lerp(0.35, 1, r)} G={G0} pose={risePose(u)} />
         </g>
       );
     }
@@ -398,13 +428,13 @@ const Shot: React.FC<{ name: ShotName; u: number; t: number; d: number }> = ({ n
       const e = smooth(k * 1.4);
       return (
         <StreetZoom><NightStreet t={FINAL} />
-          <SportsCar front={STOP_X - 60} driver={e > 0.85} />
+          <SportsCar front={ENTER_FRONT} driver={e > 0.85} />
           {e <= 0.85 && <Hero G={ROAD} pose={man(lerp(220, 360, e), ROAD, 1.05, { ...walk(u * 9, 0.7 * (1 - e)), armF: [lerp(20, 70, e), 20] })} />}
         </StreetZoom>
       );
     }
     case "final":
-      return <StreetZoom><NightStreet t={t} /><SportsCar front={carFront(t)} driver /></StreetZoom>;
+      return <StreetZoom t={t}><NightStreet t={t} /><SportsCar front={carFront(t)} driver /></StreetZoom>;
     default:
       return null;
   }
@@ -422,6 +452,7 @@ const Scene: React.FC<{ race: RaceSpec }> = () => {
 };
 
 const RAIN: ShotName[] = ["bike", "jog", "slump", "rise"];
+export const VO_WINDOWS: [number, number][] = [[1.2, 3.34], [13.0, 14.88], [21.8, 24.23], [29.6, 31.38]]; // the fixture's Adam lines
 export const results: LayoutKit = {
   Scene,
   pos: () => ({ x: 540, y: 850 }),
@@ -436,15 +467,15 @@ export const results: LayoutKit = {
     { name: "soft-pop", at: fr(5.4), volume: 0.35 }, // the father's bubble
     { name: "chime", at: fr(GREEN_AT), volume: 0.3 }, // the signal turns green
     { name: "whoosh", at: fr(9.8), volume: 0.6 }, // the car pulls away
-    { name: "day100-drop", at: fr(CUT), volume: 0.75 }, // hard cut to the alarm
-    { name: "tick", at: fr(CUT + 0.05), volume: 0.5 },
-    ...SHOTS.slice(1, -1).map(([, at]) => ({ name: "tap", at: fr(at), volume: 0.28 })), // a cut tick on every montage cut
-    { name: "thunder", at: fr(21.8), volume: 0.55 }, // slumped in the rain
-    { name: "sub-drop", at: fr(23.0), volume: 0.6 }, // stands back up
+    { name: "day100-drop", at: fr(CUT), volume: 0.22 }, // hard cut to the alarm (Codex item 5: lower, so its tail clears line 2 at 13.0)
+    // a cut tick on every montage cut, except inside a spoken line (+0.15 s either side) — nothing competes with the words
+    ...SHOTS.slice(1, -1).filter(([, at]) => !VO_WINDOWS.some(([a, b]) => at > a - 0.15 && at < b + 0.15)).map(([, at]) => ({ name: "tap", at: fr(at), volume: 0.28 })),
+    { name: "thunder", at: fr(21.8), volume: 0.4 }, // slumped in the rain
+    { name: "sub-drop", at: fr(23.0), volume: 0.4 }, // stands back up (under line 3)
     { name: "chime", at: fr(25.8), volume: 0.35 }, // green chart
     { name: "clank", at: fr(28.2), volume: 0.3 }, // coins
     { name: "chime", at: fr(29.0), volume: 0.4 }, // keys
-    { name: "deep-hit", at: fr(FINAL), volume: 0.7 }, // back at the green light
-    { name: "whoosh", at: fr(FINAL + 0.3), volume: 0.6 },
+    { name: "deep-hit", at: fr(FINAL), volume: 0.3 }, // back at the green light (under line 4)
+    { name: "whoosh", at: fr(FINAL + 0.3), volume: 0.25 },
   ],
 };
