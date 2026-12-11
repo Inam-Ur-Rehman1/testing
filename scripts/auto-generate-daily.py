@@ -847,7 +847,7 @@ def current_slot():
 
 def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pack=None):
     """Plan the race video for `slot` from the history before it: (video, checks, history entry) or None.
-    Music: the least-recently-used cached ElevenLabs track (no API call), else the procedural per-video synth.
+    Music: the least-recently-used cached phonk-heavy track (no API call); none eligible = no video (fail closed, Codex QA on PR #69).
     Never runs dry (user, 2026-12-04): a never-used cast + variant first (every layout, in the mix order); only when none is
     left, a cast not used in the last REPEAT_WINDOW videos; as a last resort any cast that passes every other check."""
     races = [h for h in hist_used if h.get("format") == "race"]
@@ -901,6 +901,7 @@ def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pac
         video["description"] = video["upload_meta"]["description"]
         res = race_studio.check(video, hist_used, safety_failures, mode)
         res["honest_metadata"] += upload_meta.validate_race(video["upload_meta"])
+        res["structure"] += race_studio.music_pool_failures(video)  # Codex QA on PR #69: no eligible heavy track = fail closed
         entry = {"key": key, "format": "race", "layout": layout, "racers": [x["name"] for x in spec["racers"]], "winner": winner,
                  "spotlight_palette": palette, "music": track or "procedural", "extra": extra, "variety": mode, "video_id": vid, "date": race_studio.slot_date(slot), "slot": slot, "source": "daily"}
         if passed(res):
@@ -988,7 +989,8 @@ def fixture_video(pin, slot):
     res = {k: [] for k in RACE_RULES}
     res["advertiser_friendly"] = safety_failures(text)
     res["honest_metadata"] = upload_meta.validate_race(video["upload_meta"])
-    res["structure"] = race_studio.runtime_failures(video) + race_studio.music_loop_failures(video) + race_studio.voiceover_failures(video) + race_studio.camera_key_failures(video)
+    res["structure"] = (race_studio.runtime_failures(video) + race_studio.music_loop_failures(video) + race_studio.voiceover_failures(video)
+                        + race_studio.camera_key_failures(video) + race_studio.music_pool_failures(video))
     racers = video["race"]["racers"]
     entry = {"key": f"{video['race']['layout']}:{'|'.join(r['name'] for r in racers)}", "format": "race", "layout": video["race"]["layout"],
              "racers": [r["name"] for r in racers], "winner": next(r["name"] for r in racers if r.get("winner")),

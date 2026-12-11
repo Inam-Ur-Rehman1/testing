@@ -412,7 +412,7 @@ const Scene: React.FC<{ race: RaceSpec }> = () => {
 };
 
 // the five Adam lines (fixture race.voiceover): SFX inside a line stay quiet so nothing competes with the words
-export const VO_WINDOWS: [number, number][] = [[0.3, 2.0], [11.58, 13.87], [22.48, 24.71], [32.28, 33.83], [37.6, 40.08]];
+export const VO_WINDOWS: [number, number][] = [[0.22, 1.92], [11.58, 13.87], [22.48, 24.71], [32.28, 33.83], [37.6, 40.08]];
 const inVO = (t: number) => VO_WINDOWS.some(([a, b]) => t > a - 0.1 && t < b + 0.1);
 const q = (name: string, t: number, v: number): Sfx => ({ name, at: fr(t), volume: inVO(t) ? Math.min(v, 0.2) : v });
 export const lifeBoulder: LayoutKit = {

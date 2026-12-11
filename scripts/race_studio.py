@@ -220,6 +220,31 @@ def music_loop_failures(video, root=ROOT):
     return []
 
 
+# Codex QA on PR #69 (Dec 12, 12:30 AM PKT): new builds fail closed unless they play a licensed, cached, usable phonk-heavy
+# track. Fixtures cleared before the Dec 11 heavy-pool order keep their music (legacy decoding for historical / cleared pins).
+LEGACY_MUSIC_FIXTURES = frozenset({
+    "puck-power-angle-touch-20261209-20", "results-discipline-not-luck", "shredder-who-gets-out", "snake-pit-who-reaches-rim",
+    "stairs-discipline-distraction", "stone-doer-overthinker", "timing-gates-react-reset-plan-20261209-16",
+    "trust-boulder-who-would-you-trust"})
+
+
+def music_pool_failures(video, root=ROOT):
+    """[] when a new build plays an eligible heavy-pool track; legacy cleared fixtures are exempt. No eligible track (a retired
+    race-track, the procedural synth, a missing / unlicensed file, or one shorter than the video) = a failure, never a fallback."""
+    if video.get("id") in LEGACY_MUSIC_FIXTURES:
+        return []
+    r = video.get("race") or video
+    track = (r.get("music") or {}).get("track") or video.get("audio")
+    if track in RETIRED_TRACKS:
+        return [f"{track} is retired for new builds (owner Dec 11: only the phonk-heavy pool)"]
+    if track not in cached_tracks(root):
+        return [f"new builds need a licensed, cached phonk-heavy track (got {track!r}) — fail closed, no fallback"]
+    usable, sec = track_usable_s(track, root), _duration(r.get("seconds"))
+    if usable is None or (sec is not None and sec > usable):
+        return [f"{track} has no measured usable_s covering the {sec} s video"]
+    return []
+
+
 def track_styles(root=ROOT):
     """{file: style} from the manifest (only tracks that declare one, e.g. "slowed-phonk")."""
     try:

@@ -842,20 +842,27 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
         self.assertIsNone(rs.pick_track(races, []))
 
     def test_the_daily_pick_uses_the_cache_or_the_synth(self):
-        v, res, e = gen.race_video([], "20990102-00", ["pullup-bar-endurance"], tracks=["race-track-2.mp3"], sfx_pack={"impact": "eleven-impact"})
-        self.assertEqual((v["audio"], v["race"]["music"]["track"], e["music"]), ("race-track-2.mp3",) * 3)
+        v, res, e = gen.race_video([], "20990102-00", ["pullup-bar-endurance"], tracks=["phonk-heavy-2.mp3"], sfx_pack={"impact": "eleven-impact"})
+        self.assertEqual((v["audio"], v["race"]["music"]["track"], e["music"]), ("phonk-heavy-2.mp3",) * 3)
         self.assertEqual(v["race"]["sfx_pack"], {"impact": "eleven-impact"})
-        v, res, e = gen.race_video([], "20990102-00", ["pullup-bar-endurance"], tracks=[], sfx_pack={})
-        self.assertEqual(v["audio"], f"race/{v['id']}.mp3")
-        self.assertNotIn("track", v["race"]["music"])
-        self.assertNotIn("sfx_pack", v["race"])
-        self.assertEqual(e["music"], "procedural")
+        # Codex QA on PR #69: no eligible heavy track = no video (fail closed), never the synth or a retired race-track
+        self.assertIsNone(gen.race_video([], "20990102-00", ["pullup-bar-endurance"], tracks=[], sfx_pack={}))
+        self.assertIsNone(gen.race_video([], "20990102-00", ["pullup-bar-endurance"], tracks=["race-track-2.mp3"], sfx_pack={}))
+        self.assertIsNone(gen.race_video([], "20990102-00", ["pullup-bar-endurance"], tracks=["phonk-heavy-99.mp3"], sfx_pack={}))
 
     def test_a_missing_track_falls_back_to_the_synth_at_render_time(self):
         aspec = importlib.util.spec_from_file_location("assets_fb", ROOT / "scripts" / "generate-audio-assets.py")
         assets = importlib.util.module_from_spec(aspec)
         aspec.loader.exec_module(assets)
-        v = gen.race_video([], "20990102-04", ["rope-climb-race"], tracks=["race-track-4.mp3"], sfx_pack={"impact": "no-such-sfx"})[0]
+        v = gen.race_video([], "20990102-04", ["rope-climb-race"], tracks=["phonk-heavy-4.mp3"], sfx_pack={"impact": "no-such-sfx"})[0]
+        with tempfile.TemporaryDirectory() as d:  # a new build whose heavy track is missing at render time: fail closed
+            root = Path(d)
+            (root / "s.json").write_text(json.dumps({"videos": [v]}))
+            assets.ROOT = str(root)
+            assets.save = lambda *a: None
+            with self.assertRaises(SystemExit):
+                assets.race_music("s.json")
+        v["audio"] = v["race"]["music"]["track"] = "race-track-4.mp3"  # a legacy (already-cleared) video keeps the old fallback
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             (root / "s.json").write_text(json.dumps({"videos": [v]}))
@@ -877,7 +884,8 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
         aspec.loader.exec_module(assets)
         pack = {"impact": "eleven-impact", "swap": ["crash", "tick"]}
         for track_exists in (True, False):
-            v = gen.race_video([], "20990102-04", ["rope-climb-race"], tracks=["race-track-4.mp3"], sfx_pack=pack)[0]
+            v = gen.race_video([], "20990102-04", ["rope-climb-race"], tracks=["phonk-heavy-4.mp3"], sfx_pack=pack)[0]
+            v["audio"] = v["race"]["music"]["track"] = "race-track-4.mp3"  # the legacy render path (a missing file falls back)
             with tempfile.TemporaryDirectory() as d:
                 root = Path(d)
                 (root / "public" / "sfx").mkdir(parents=True); (root / "public" / "audio").mkdir(parents=True)
@@ -992,7 +1000,7 @@ class EndlessVarietyTests(unittest.TestCase):
     def _simulate(self, n, start="20990101-00"):
         sim, t = [], dt.datetime.strptime(start, "%Y%m%d-%H").replace(tzinfo=dt.timezone.utc)
         for k in range(n):
-            got = gen.race_video(sim, rs.slot_key(t + dt.timedelta(hours=rs.SLOT_HOURS * k)), tracks=[], sfx_pack={})
+            got = gen.race_video(sim, rs.slot_key(t + dt.timedelta(hours=rs.SLOT_HOURS * k)), tracks=rs.cached_tracks(), sfx_pack={})
             self.assertIsNotNone(got, f"the generator stopped at slot {k}")
             video, res, entry = got
             self.assertTrue(gen.passed(res), res)
@@ -1529,10 +1537,21 @@ class LifeDoesntGetEasierTests(unittest.TestCase):
             self.assertNotIn(video.get("audio"), rs.RETIRED_TRACKS)
             self.assertTrue(str(entry["music"]).startswith("phonk-heavy-"), entry["music"])
             sim.append(entry)
-        # with no cached heavy track the fallback is the per-video procedural synth, never a retired file
-        v, res, e = gen.race_video([], "20990601-04", ["rope-climb-race"], tracks=[])
-        self.assertEqual(e["music"], "procedural")
-        self.assertNotIn(v.get("audio"), rs.RETIRED_TRACKS)
+        # no eligible heavy track: fail closed (no video), never the synth or a retired file (Codex QA on PR #69)
+        for tracks in ([], list(rs.RETIRED_TRACKS), ["phonk-heavy-99.mp3"]):
+            self.assertIsNone(gen.race_video([], "20990601-04", ["rope-climb-race"], tracks=tracks))
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual(rs.music_pool_failures(v), [])
+        for bad in ("race-track-5.mp3", "phonk-heavy-99.mp3", None):
+            w = json.loads(json.dumps(v)); w["audio"] = w["race"]["music"]["track"] = bad
+            self.assertTrue(rs.music_pool_failures(w), bad)  # a new-build fixture on an old / missing / no track is refused
+        for fx in sorted((ROOT / "config/fixtures").glob("*.json")):  # already-cleared pins keep their legacy music
+            if fx != self.FIX:
+                self.assertEqual(rs.music_pool_failures(json.loads(fx.read_text())), [], fx.name)
+        pins = json.loads(read("config/slot-pins.json"))
+        for slot in ("20261211-22", "20261212-04"):  # the confirmed 3 AM / 9 AM pins still resolve and pass
+            video, res, entry = gen.fixture_video(pins[slot], slot)
+            self.assertTrue(gen.passed(res), (slot, res))
 
 
 class HeaderSwitchTests(unittest.TestCase):
