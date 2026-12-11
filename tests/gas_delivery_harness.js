@@ -45,11 +45,15 @@ if (scenario === "fresh-day") {
 } else if (scenario === "setup") {
   vm.runInContext("setup(); deliverDailyVideo();", ctx);
 } else if (["missed-slot", "slot-started", "slot-running", "slot-cancelled", "read-only-token"].includes(scenario)) {
-  ctx.Date.now = () => Date.parse("2026-12-03T08:20:00Z"); // 20 min into the 08 UTC slot
+  ctx.Date.now = () => Date.parse("2026-12-03T10:20:00Z"); // 20 min into the 10 UTC slot (15:00 PKT)
   vm.runInContext("deliverDailyVideo(); deliverDailyVideo();", ctx);
+} else if (scenario.startsWith("at-")) {
+  // "at-<ISO time>": one check at that moment with no run listed — which slot (if any) does it start?
+  ctx.Date.now = () => Date.parse(scenario.slice(3));
+  vm.runInContext("deliverDailyVideo();", ctx);
 } else if (scenario === "slot-failed") {
   // every 15-minute check sees the same failed run: exactly one retry, then it gives up
-  ctx.Date.now = () => Date.parse("2026-12-03T08:20:00Z");
+  ctx.Date.now = () => Date.parse("2026-12-03T10:20:00Z");
   vm.runInContext("deliverDailyVideo(); deliverDailyVideo(); deliverDailyVideo();", ctx);
 } else if (scenario === "fast") {
   ctx.Date.now = () => new Date(JSON.parse(fs.readFileSync(artifactsJson)).artifacts[0].created_at).getTime() + 3600e3; // pinned: never ages out

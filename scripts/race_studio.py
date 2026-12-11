@@ -1,11 +1,13 @@
 """Race & elimination studio (user, 2026-12-03): zero-voice multi-competitor stickman race videos — casting, beat schedule,
-checks, rotation, 4-hour slots and the SEO sidecar fields.
+checks, rotation, 6-hour slots and the SEO sidecar fields.
 
-The daily workflow runs every 4 hours (cron "0 */4 * * *") and makes ONE video per slot (slot key YYYYMMDD-HH, HH = the
-4-hour block in UTC). Each video: one of 4 layouts (never the same layout twice in a row, least-recently-used first), a
+The daily workflow runs every 6 hours (owner, Dec 11 2026: 4 videos a day at 03:00 / 09:00 / 15:00 / 21:00 PKT = cron
+"0 4,10,16,22 * * *") and makes ONE video per slot (slot key YYYYMMDD-HH = the UTC date and hour the slot started: 04, 10,
+16 or 22). Each video: one of 4 layouts (never the same layout twice in a row, least-recently-used first), a
 cast drawn from the trait libraries below (a cast is never repeated; the winner trait doesn't come back within the last
 7 videos — the barbell's mystery ??? is exempt), jittered beats, a rotated palette and its own synth track.
 """
+import datetime as dt
 import math
 import json
 import random
@@ -137,7 +139,7 @@ UNDERDOG = ("pullup-bar-endurance", "rope-climb-race", "mountain-climb-race", "e
 MYSTERY = ("rope-climb-race", "mountain-climb-race")  # v3: the winner is a ??? silhouette ("vs ???" titles, "WHO IS ???" prompts)
 TAUNT = "TOO SLOW"
 # ElevenLabs music rotation (user, 2026-12-04): public/audio/race-track-1..4.mp3 are generated ON DEMAND only
-# (scripts/generate-elevenlabs-music.py / Actions → "ElevenLabs music tracks") and committed; the 4-hour runs just rotate
+# (scripts/generate-elevenlabs-music.py / Actions → "ElevenLabs music tracks") and committed; the scheduled runs just rotate
 # across the committed files (0 credits) and fall back to the per-video procedural synth when none is there.
 MUSIC_TRACKS = [f"race-track-{i}.mp3" for i in range(1, 9)]  # 5–8 = slowed phonk (5–6 2026-12-04, 7–8 2026-12-07)
 LEVER_STYLE = "slowed-phonk"  # the track style every active layout prefers (race-tracks.json "style"; v3: all six, not only smart-vs-hard)
@@ -280,7 +282,8 @@ TEASE_Z_MOVING = 1.22  # moving races: a gentler tease under the ×1.32 fail pus
 RESET_LEN = (KEYS["reset_in"] + KEYS["reset_hold"] + KEYS["reset_out"]) / TICK
 WORD_GAP = 0.28  # em between words on every HUD card (flex gap) — zones.ts
 CARD_W = 764  # the 780 px column (x 100–880, v3) minus a little air
-SLOT_HOURS = 4
+SLOT_HOURS = 6  # 4 videos a day (owner, Dec 11 2026; 6 a day / 4-hour slots before)
+SLOT_START_UTC = 4  # slots start 04 / 10 / 16 / 22 UTC = 09:00 / 15:00 / 21:00 / 03:00 PKT
 PALETTES = ["warm-amber", "cool-cyan", "crimson", "emerald", "silver-blue"]
 RACE_TAGS = ["shorts", "motivation", "discipline", "mindset", "stickman"]
 RACE_HASHTAGS = "#shorts #motivation #discipline #mindset #stickman"
@@ -434,7 +437,7 @@ HARD_SLIP = {"axe": ["AXE BOUNCES", "DULL BLADE"], "bridge": ["{N} SLIPS", "LOOS
 LEVER_LOADS = list(range(300, 1000, 100))
 LEVER_MOCK = "LAZY?"  # HARD mocks SMART while it stops to build (by LEVER_MOCK_BY s)
 LEVER_MOCK_BY = 1.5
-REPEAT_WINDOW = 720  # race videos (= 120 days at 6 a day): once every fresh cast is used, a cast may come back after this
+REPEAT_WINDOW = 720  # race videos (= 180 days at 4 a day): once every fresh cast is used, a cast may come back after this
 VARIETY_MODES = ("fresh", "rotate", "reuse")  # race_video tries them in order, so the generator can never run dry
 
 
@@ -525,8 +528,10 @@ def slug(s):
 
 # ── slots ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 def slot_key(now):
-    """YYYYMMDD-HH of the 4-hour block (UTC) that `now` falls in: 00, 04, 08, 12, 16 or 20."""
-    return f"{now:%Y%m%d}-{now.hour // SLOT_HOURS * SLOT_HOURS:02d}"
+    """YYYYMMDD-HH of the 6-hour slot (UTC) that `now` falls in: it started at 04, 10, 16 or 22 UTC (09:00 / 15:00 / 21:00 /
+    03:00 PKT). 00:00–03:59 UTC still belongs to the previous day's 22 slot (03:00 PKT), so its key keeps that date."""
+    start = now.replace(minute=0, second=0, microsecond=0) - dt.timedelta(hours=(now.hour - SLOT_START_UTC) % SLOT_HOURS)
+    return f"{start:%Y%m%d}-{start.hour:02d}"
 
 
 def slot_date(slot):

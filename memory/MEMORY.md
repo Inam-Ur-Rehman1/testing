@@ -10,7 +10,7 @@ Read the relevant note before building anything new. These are study notes; buil
 | [viral-shorts-research.md](viral-shorts-research.md) | Viral Dark Psychology / stickman Shorts data: silent comparisons (4–13M views, 10–26 s) vs narrated Dark Psychology (1–2M views, higher like rates, 29–58 s); story > list; suggested silent-vs-voice A/B test |
 
 ## Current format (user, 2026-12-03) — read first
-- **Zero-voice multi-competitor race & elimination Shorts**, one every **4 hours** (6 a day, cron `0 */4 * * *`, slot key
+- **Zero-voice multi-competitor race & elimination Shorts**, one every **6 hours** (4 a day at 03/09/15/21 PKT since Dec 11 2026, cron `0 4,10,16,22 * * *`, slot key
   `YYYYMMDD-HH`). 8 layouts: barbell-elimination, pullup-bar-endurance (both paused since 2026-12-07), rope-climb-race,
   mountain-climb-race, escape-chase, smart-vs-hard, the-mine, build-with-haters
   (`src/templates/race/`, `scripts/race_studio.py`). Never the same layout twice in a row; a cast never repeats; the winner
@@ -56,8 +56,8 @@ Read the relevant note before building anything new. These are study notes; buil
   Question titles ("Who Reaches the Top?", "Who Breaks Through?", "Who Moves It First?"), "vs ???" on rope / mountain.
   Music: slowed-phonk tracks race-track-5..8 (7–8 added 2026-12-07) on every active layout; master -14 LUFS.
   Responds to the 48 h breakdown (viewers swiped at 0:17–0:20 once the winner was clear; ??? had the best APV, 90 %).
-- GitHub's cron never fires here: the delivery Apps Script starts each 4-hour slot's render (token Actions: Read and write).
-- The owner's channel uploader runs every 4 hours (since 2026-12-03 11:24 PKT ≈ 2 h 24 min after each render slot). The
+- GitHub's cron never fires here: the delivery Apps Script starts each 6-hour slot's render (token Actions: Read and write).
+- The owner's channel uploader timer is set by the owner for the 4-a-day schedule (Dec 11 2026; don't ask them to change it). The
   Drive delivery checks GitHub every 15 minutes and a :41 backup run covers late / dropped :00 runs, so each slot's video
   is in Drive well before the uploader. Never re-run the delivery `setup()` to change the trigger (it marks pending
   videos as handled) — use `useFastDelivery()` or edit the trigger.

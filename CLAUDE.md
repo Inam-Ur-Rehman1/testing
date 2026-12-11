@@ -2,8 +2,9 @@
 
 Vertical **1080×1920** stickman Shorts built with Remotion and rendered by GitHub Actions — race videos at **60 fps** (H.264,
 bt709, yuv420p; user, 2026-12-03), the retired voiced format at 30 fps. **Current format (user,
-2026-12-03): zero-voice multi-competitor race & elimination videos, one every 4 hours (6 a day)** — each one is checked,
-given its own synth track, rendered and delivered to Google Drive.
+2026-12-03): zero-voice multi-competitor race & elimination videos, one every 6 hours (4 a day at 03:00 / 09:00 / 15:00 /
+21:00 PKT since owner, Dec 11 2026; 6 a day before)** — each one is checked, given its own synth track, rendered and
+delivered to Google Drive.
 **Delivery = the MP4 + a matching `<video-id>.json`** (same base name, character for character) holding
 `{"title", "description", "tags", "pinned_comment"}` for the owner's Google Apps Script YouTube uploader (it reads title /
 description / tags; the pinned comment is pinned by hand). No YouTube upload from GitHub.
@@ -251,7 +252,7 @@ new wheel / box / hiking variations.
   `public/sfx/eleven-impact.mp3` / `eleven-whoosh.mp3` (Sound Effects API). `public/audio/race-tracks.json` records each
   file's prompt, model and `licence` (`commercial:<plan>` from `/v1/user/subscription`; a free plan stops the run).
   ElevenLabs music terms: paid plans = online commercial use (not film / TV / radio), no attribution.
-- **On demand only — the 4-hour runs NEVER call ElevenLabs.** `scripts/generate-elevenlabs-music.py` (`--status` = no API
+- **On demand only — the scheduled 6-hour runs NEVER call ElevenLabs.** `scripts/generate-elevenlabs-music.py` (`--status` = no API
   call; no flag = only missing files; `--refresh` = 4 new tracks). The key lives only in GitHub Secrets, so run it via
   **Actions → "ElevenLabs music tracks" → Run workflow** (`.github/workflows/elevenlabs-music.yml`, `workflow_dispatch` only;
   tick **refresh** for new tracks); it commits the files to the branch it ran on.
@@ -461,12 +462,12 @@ psych `tactic`.
 
 ## Daily automation
 - **No unneeded runs (user, 2026-12-02: "stop things which are not needed"):** spend credits / minutes only on what is
-  delivered. The daily workflow makes **one video per 4-hour slot** (6 a day, user 2026-12-03) — a `check` job stops the
-  run before any install or render when history already has a video for this slot (`--made-slot-check`, slot key
+  delivered. The daily workflow makes **one video per 6-hour slot** (4 a day, owner Dec 11 2026; 6 a day from 2026-12-03)
+  — a `check` job stops the run before any install or render when history already has a video for this slot (`--made-slot-check`, slot key
   `YYYYMMDD-HH`); tick **force** on a manual run to make another. Batch renders are manual only. Before triggering anything
   that voices or renders, ask whether its output will be used.
-- `.github/workflows/daily-forever-render.yml` (every 4 hours — cron `0 */4 * * *`, i.e. 00/04/08/12/16/20 UTC = 05/09/13/
-  17/21/01 PKT, plus a **backup at :41 in the same slot** (`41 */4 * * *`) that makes the slot's video only if the :00 run
+- `.github/workflows/daily-forever-render.yml` (every 6 hours — cron `0 4,10,16,22 * * *`, i.e. 04/10/16/22 UTC = 09/15/21/
+  03 PKT, plus a **backup at :41 in the same slot** (`41 4,10,16,22 * * *`) that makes the slot's video only if the :00 run
   was late or dropped — the check job stops it in seconds otherwise — + manual run; both jobs check out the latest `main`): one-per-slot check → synthesize SFX → lint + tests →
   `auto-generate-daily.py` (race pick + checks → one-video `scripts.json`, history entry, run-page summary,
   `output/<id>.json`, licence line) → race music (`generate-audio-assets.py --race`) → voice (voiced videos only) → render →
@@ -477,9 +478,22 @@ psych `tactic`.
   no new history entry. The Drive delivery skips a file name that is already in the folder
   or "Uploaded", so the old pair must be deleted from Drive first — by the owner: files the delivery script made belong to
   the channel account, which Claude's Drive connector can't delete.
+- **4 a day (owner, Dec 11 2026, Daily Brief 10:48 AM PKT):** slot keys `YYYYMMDD-HH` = the UTC date + hour the slot started
+  (`race_studio.slot_key`, `SLOT_HOURS` 6, `SLOT_START_UTC` 4): `-04` 09:00 PKT · `-10` 15:00 · `-16` 21:00 · `-22` 03:00 PKT
+  of the NEXT day (00:00–03:59 UTC still belongs to the previous date's `-22`). `-04` and `-16` kept their old meaning, so pins
+  / holds for 9 AM and 9 PM are unchanged; old 4-hour keys (`-00`, `-08`, `-12`, `-20`) never come up again. Protected merge
+  windows = :00–:25 of 03 / 09 / 15 / 21 PKT. The repo copy of the delivery script follows the same slots; an installed copy
+  from before Dec 11 still dispatches on the old 4-hour grid (its 04 / 16 UTC runs are right, its other runs stop at the
+  one-per-slot check), so until the owner re-pastes it the 10 / 22 UTC slots rely on GitHub's cron, with the old copy's
+  12:05 / 00:05 UTC dispatch as a ~2 h late safety net.
+- **Voice lock (owner policy lock Dec 10, 11:43 PM PKT; Codex QA on PR #63):** from slot `20261210-20` (`VOICE_LOCK_FROM` in
+  `auto-generate-daily.py`) a slot renders ONLY an exact QA-cleared voiced fixture pinned to it (`race.voiceover`, every
+  fixture check passing). No pin, a redirect pin, an unvoiced / unreadable / failing fixture → `release_block` skips the slot
+  like a hold (go=false even with force; the picker refuses every `--layout`) — never a legacy unvoiced video
+  (`VoiceLockTests`). Before the lock, a failing pin still falls back to auto-rotation.
 - **Render clock = the delivery Apps Script (user, 2026-12-03: "provide videos before every 4 hour").** GitHub's `schedule`
   is unreliable here (2026-12-03 08:00 and 08:41 UTC both missed; on 2026-12-04 it fired, ~50 min late), so every 15-minute delivery
-  check also runs `startMissedRender_()`: when no "Daily forever render" run exists 5 minutes into the current 4-hour UTC
+  check also runs `startMissedRender_()`: when no "Daily forever render" run exists 5 minutes into the current 6-hour UTC
   slot, it dispatches one on `main` (once per slot, property `started:<slot>`); the workflow's one-per-slot check stops any
   duplicate. It then watches the slot's runs until one succeeds: when every run of the slot failed (2026-12-04: three
   failed runs left the 16:00 UTC slot empty) it starts **one retry** (`retried:<slot>`), and gives up with a log line if
@@ -487,7 +501,7 @@ psych `tactic`.
   crons stay as a second path.
 - **Google Drive delivery (automatic, no Claude / chat dependency):** the owner's Apps Script project "CoachFlow Drive
   delivery" (`apps-script/coachflow-drive-delivery.gs`, in the YouTube channel account, **15-minute trigger** — on time for the
-  owner's every-4-hours uploader; `useFastDelivery()` switches an installed copy without re-running setup) reads GitHub
+  owner's uploader; `useFastDelivery()` switches an installed copy without re-running setup) reads GitHub
   Actions with a fine-grained token (script property `GITHUB_TOKEN`: repo `testing`, Actions: Read and write — write only to start missed renders),
   downloads each new `daily-video-N` artifact (≤ 26 h old) once, and saves the pair into Drive `Video Studio/coachflow-studio`
   (folder id `1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH`) — the `.json` first, then the `.mp4`, identical base names — only if
@@ -498,8 +512,8 @@ psych `tactic`.
   depend on a chat session again (user, 2026-12-02: "don't leave any dependency").
 - **YouTube publishing:** the owner's Google Apps Script runs in the owner's YouTube channel account (Editor on the Drive
   folder), publishes each `.mp4` + `.json` pair it finds and moves the pair into the folder's **"Uploaded"** subfolder.
-  With 6 videos a day it has to run as often as the slots (every 4 hours) — at one post a day, Drive builds a backlog of 5 a
-  day. The race pinned comment is still pinned by hand.
+  With 4 videos a day the owner set its timer themselves (Dec 11 2026: "don't worry about that") — never ask them to change
+  it. The race pinned comment is still pinned by hand.
   Whatever lands in the folder goes live — never put test renders or previews there.
 - **No YouTube upload from GitHub for now** (user decision, 2026-12-02); the owner's Apps Script uploads from Drive using
   the `.json` sidecar. The old GitHub uploader and its setup guide can be restored from commit `975533a` if asked.

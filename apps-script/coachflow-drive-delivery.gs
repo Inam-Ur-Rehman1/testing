@@ -2,14 +2,18 @@
  * CoachFlow Studio — daily Google Drive delivery (Google Apps Script, script.google.com).
  *
  * Replaces the Claude chat task: runs on its own in Google's cloud, no chat / laptop / Claude needed.
- * Every 15 minutes it looks at GitHub Actions for a new "daily-video-N" artifact (one race video every 4 hours), checks
+ * Every 15 minutes it looks at GitHub Actions for a new "daily-video-N" artifact (one video every 6 hours), checks
  * the licence line, and saves <video-id>.json and then <video-id>.mp4 into Drive "Video Studio/coachflow-studio" —
  * each artifact only once, so every video is in Drive well before your YouTube uploader's next run (this script never
  * touches YouTube and doesn't change your uploader).
  *
- * IT IS ALSO THE RENDER CLOCK: GitHub's own schedule never fired for this repo, so each check starts the current 4-hour
- * slot's render when no run has started 5 minutes into the slot. That needs the token's "Actions: Read and write"
+ * IT IS ALSO THE RENDER CLOCK: GitHub's own schedule never fired for this repo, so each check starts the current 6-hour
+ * slot's render when no run has started 5 minutes into the slot. 4 videos a day since Dec 11 2026: slots start at
+ * 03:00 / 09:00 / 15:00 / 21:00 PKT (22 / 04 / 10 / 16 UTC). That needs the token's "Actions: Read and write"
  * (github.com/settings/personal-access-tokens → CoachFlow Drive delivery → Repository permissions → Actions).
+ *
+ * UPDATING AN INSTALLED COPY (e.g. the Dec 11 2026 switch to 4 videos a day): replace the code with this file → Save. That's
+ * all: the trigger, the token and the handled-video list stay as they are. Never re-run `setup` for an update.
  *
  * ALREADY INSTALLED? Switch to the 15-minute check WITHOUT re-running setup (setup marks pending videos as handled):
  * replace the code with this file → Save → choose `useFastDelivery` → Run. Or: Triggers (alarm clock) → deliverDailyVideo
@@ -32,8 +36,9 @@ const REPO = 'Inam-Ur-Rehman1/testing';
 const FOLDER_ID = '1iACF4NiKzG90tPS1Wwy7aJE0JYzt2tWH'; // Drive: Video Studio/coachflow-studio
 const MAX_AGE_HOURS = 26;                                // only recent renders; older artifacts are ignored
 const CHECK_EVERY_MINUTES = 15;                          // a finished render reaches Drive within 15 minutes
-const WORKFLOW = 'daily-forever-render.yml';             // the 4-hour render (GitHub's own cron is unreliable)
-const SLOT_HOURS = 4, START_AFTER_MINUTES = 5;           // slots start 00/04/08/12/16/20 UTC
+const WORKFLOW = 'daily-forever-render.yml';             // the 6-hour render (GitHub's own cron is unreliable)
+const SLOT_HOURS = 6, SLOT_START_UTC = 4;                // 4 a day: slots start 04/10/16/22 UTC = 09/15/21/03 PKT
+const START_AFTER_MINUTES = 5;
 
 /** Run once on a fresh install: marks the current artifacts as handled and creates the 15-minute trigger. */
 function setup() {
@@ -94,7 +99,7 @@ function deliverDailyVideo() {
 
 /**
  * The render clock. GitHub's scheduled runs proved unreliable (none fired on 2026-12-02/03), so every check also makes
- * sure the current 4-hour slot gets its video: if no "Daily forever render" run exists since the slot began (+5 min), it
+ * sure the current 6-hour slot gets its video: if no "Daily forever render" run exists since the slot began (+5 min), it
  * starts one (workflow_dispatch on main). The workflow's own one-per-slot check stops any duplicate.
  * It then watches that slot's runs until one succeeds (2026-12-04: three failed runs left the 16:00 UTC slot empty,
  * because any run used to count as "started"): when every run of the slot has FAILED (or timed out), it starts ONE retry;
@@ -105,10 +110,10 @@ function deliverDailyVideo() {
 function startMissedRender_(props) {
   try {
     const now = new Date(Date.now());
-    const slotStart = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(),
-                               Math.floor(now.getUTCHours() / SLOT_HOURS) * SLOT_HOURS);
+    const slotStart = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), now.getUTCHours()) -
+                      (((now.getUTCHours() - SLOT_START_UTC) % SLOT_HOURS + SLOT_HOURS) % SLOT_HOURS) * 3600e3;
     if (now.getTime() - slotStart < START_AFTER_MINUTES * 60e3) return;
-    const slot = new Date(slotStart).toISOString().slice(0, 13); // e.g. 2026-12-03T08
+    const slot = new Date(slotStart).toISOString().slice(0, 13); // e.g. 2026-12-03T10
     if (props.getProperty('settled:' + slot)) return;
     const base = 'https://api.github.com/repos/' + REPO + '/actions/workflows/' + WORKFLOW;
     const list = JSON.parse(gh_(base + '/runs?per_page=20&created=' + encodeURIComponent('>=' + new Date(slotStart).toISOString())).getContentText());

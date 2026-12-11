@@ -1,6 +1,8 @@
-"""Race & elimination studio (user, 2026-12-03): zero-voice multi-competitor race videos, one per 4-hour slot.
+"""Race & elimination studio (user, 2026-12-03): zero-voice multi-competitor race videos, one per 6-hour slot.
 Run: python3 -m unittest discover -s tests -v
 """
+import contextlib
+import io
 import datetime as dt
 import importlib.util
 import json
@@ -216,12 +218,19 @@ class NoPlaceholderTitleTests(unittest.TestCase):
 
 
 class RotationAndSlotTests(unittest.TestCase):
-    def test_slot_keys_are_4_hour_blocks(self):
-        at = lambda h, m: dt.datetime(2026, 12, 3, h, m, tzinfo=dt.timezone.utc)
-        self.assertEqual(rs.slot_key(at(0, 0)), "20261203-00")
-        self.assertEqual(rs.slot_key(at(13, 59)), "20261203-12")
-        self.assertEqual(rs.slot_key(at(23, 59)), "20261203-20")
-        self.assertEqual({rs.slot_key(at(h, 7)) for h in range(24)}, {f"20261203-{h:02d}" for h in range(0, 24, 4)})
+    def test_slot_keys_are_6_hour_blocks_at_03_09_15_21_pkt(self):
+        """Owner, Dec 11 2026: 4 videos a day at 03:00 / 09:00 / 15:00 / 21:00 PKT = slots starting 22 / 04 / 10 / 16 UTC."""
+        at = lambda d, h, m: dt.datetime(2026, 12, d, h, m, tzinfo=dt.timezone.utc)
+        self.assertEqual(rs.slot_key(at(3, 4, 0)), "20261203-04")     # 09:00 PKT
+        self.assertEqual(rs.slot_key(at(3, 9, 59)), "20261203-04")
+        self.assertEqual(rs.slot_key(at(3, 10, 0)), "20261203-10")    # 15:00 PKT
+        self.assertEqual(rs.slot_key(at(3, 16, 41)), "20261203-16")   # 21:00 PKT (the :41 backup run lands in the same slot)
+        self.assertEqual(rs.slot_key(at(3, 22, 0)), "20261203-22")    # 03:00 PKT on the 4th
+        self.assertEqual(rs.slot_key(at(4, 3, 59)), "20261203-22")    # still the previous day's 22 slot
+        self.assertEqual(rs.slot_key(dt.datetime(2027, 1, 1, 1, 0, tzinfo=dt.timezone.utc)), "20261231-22")
+        day = {rs.slot_key(at(4, h, 7)) for h in range(24)}
+        self.assertEqual(day, {"20261203-22", "20261204-04", "20261204-10", "20261204-16", "20261204-22"})
+        self.assertEqual(len({rs.slot_key(at(4, 0, 0) + dt.timedelta(minutes=15 * k)) for k in range(96)}), 5)  # 4 a day + the edge
 
     def test_slot_gate_lets_each_slot_render_once(self):
         hist = {"used": [{"format": "race", "slot": "20261203-12", "video_id": "barbell-x-20261203-12", "source": "daily"}]}
@@ -240,7 +249,7 @@ class RotationAndSlotTests(unittest.TestCase):
                     for k, v in env_old.items():
                         os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
                 return out.read_text().strip()
-        self.assertEqual(go("20261203-12"), "go=false")          # this slot is done
+        self.assertEqual(go("20261203-12"), "go=false")          # this slot is done (an old 4-hour key still counts)
         self.assertEqual(go("20261203-16"), "go=true")           # the next slot renders
         self.assertEqual(go("20261203-12", "true"), "go=true")   # manual run with 'force'
 
@@ -248,7 +257,7 @@ class RotationAndSlotTests(unittest.TestCase):
         sim, last = [], None
         t0 = dt.datetime(2099, 1, 1, tzinfo=dt.timezone.utc)
         for k in range(30):
-            slot = rs.slot_key(t0 + dt.timedelta(hours=4 * k))
+            slot = rs.slot_key(t0 + dt.timedelta(hours=rs.SLOT_HOURS * k))
             video, res, entry = gen.race_video(sim, slot)
             self.assertNotEqual(entry["layout"], last)  # never the same layout twice in a row
             self.assertNotIn(entry["key"], [h["key"] for h in sim])  # a cast never repeats
@@ -639,10 +648,12 @@ class RaceCompositionTests(unittest.TestCase):
         self.assertIn("MUSIC_FADE_IN = 0", studio)  # no fade-in: the synth hits at 0.00 s
         self.assertIn('OPEN_HIT = { name: "deep-hit", at: 0', studio)
 
-    def test_workflow_every_4_hours_without_a_voice_key(self):
+    def test_workflow_4_a_day_without_a_voice_key(self):
         wf = read(".github/workflows/daily-forever-render.yml")
-        self.assertIn('cron: "0 */4 * * *"', wf)
-        self.assertIn('cron: "41 */4 * * *"', wf)  # backup inside the same slot (late / dropped :00 runs)
+        self.assertIn('cron: "0 4,10,16,22 * * *"', wf)  # 09 / 15 / 21 / 03 PKT (owner, Dec 11 2026)
+        self.assertIn('cron: "41 4,10,16,22 * * *"', wf)  # backup inside the same slot (late / dropped :00 runs)
+        self.assertNotIn("*/4", wf)
+        self.assertIn("SLOT_HOURS = 6, SLOT_START_UTC = 4", read("apps-script/coachflow-drive-delivery.gs"))
         self.assertIn("everyMinutes(CHECK_EVERY_MINUTES)", read("apps-script/coachflow-drive-delivery.gs"))
         self.assertIn("--made-slot-check", wf)
         self.assertIn("if: steps.pick.outputs.voiced == 'true'", wf)  # no ElevenLabs for race videos
@@ -980,7 +991,7 @@ class EndlessVarietyTests(unittest.TestCase):
     def _simulate(self, n, start="20990101-00"):
         sim, t = [], dt.datetime.strptime(start, "%Y%m%d-%H").replace(tzinfo=dt.timezone.utc)
         for k in range(n):
-            got = gen.race_video(sim, rs.slot_key(t + dt.timedelta(hours=4 * k)), tracks=[], sfx_pack={})
+            got = gen.race_video(sim, rs.slot_key(t + dt.timedelta(hours=rs.SLOT_HOURS * k)), tracks=[], sfx_pack={})
             self.assertIsNotNone(got, f"the generator stopped at slot {k}")
             video, res, entry = got
             self.assertTrue(gen.passed(res), res)
@@ -1509,7 +1520,7 @@ class VThreeUpgradeTests(unittest.TestCase):
     def _sim(self, n):
         sim, t0 = [], dt.datetime(2099, 3, 1, tzinfo=dt.timezone.utc)
         for k in range(n):
-            video, res, entry = gen.race_video(sim, rs.slot_key(t0 + dt.timedelta(hours=4 * k)), tracks=rs.MUSIC_TRACKS)
+            video, res, entry = gen.race_video(sim, rs.slot_key(t0 + dt.timedelta(hours=rs.SLOT_HOURS * k)), tracks=rs.MUSIC_TRACKS)
             self.assertTrue(gen.passed(res), res)
             sim.append(entry)
         return sim
@@ -2146,6 +2157,7 @@ class PinnedFixtureGateTests(unittest.TestCase):
         self.written = []
         self.agd.write_race = lambda video, rep: self.written.append((video["id"], rep["status"]))
         self.agd.HIST = self.tmp / "used-topics.json"
+        self.agd.VOICE_LOCK_FROM = None  # the pre-lock fallback mechanics; the voice lock itself: VoiceLockTests
 
     def pin(self, fixture):
         p = self.tmp / "fx.json"; p.write_text(json.dumps(fixture))
@@ -2198,6 +2210,7 @@ class SlotHoldTests(unittest.TestCase):
         self.agd.HIST = self.tmp / "used-topics.json"
         self.written = []
         self.agd.write_race = lambda video, rep: self.written.append(video["id"])
+        self.agd.VOICE_LOCK_FROM = None  # holds on their own; with the voice lock on: VoiceLockTests
 
     def gate(self, slot, force):
         out = self.tmp / "out.txt"; out.write_text("")
@@ -2231,6 +2244,153 @@ class SlotHoldTests(unittest.TestCase):
         self.assertEqual(self.gate("20991231-20", False), "go=true")
         self.assertEqual(self.agd.cmd_race({"used": []}, "20991231-20", dry=False), 0)
         self.assertEqual(self.written, [fx["id"]])
+
+
+class VoiceLockTests(unittest.TestCase):
+    """Owner policy lock (Dec 10, 11:43 PM PKT) + Codex QA FAIL on PR #63 item 3: from slot 20261210-20 on, only an exact
+    QA-cleared VOICED fixture pinned to the slot renders. A missing pin, a redirect pin, an unvoiced fixture, an unreadable
+    fixture or one that fails its checks skips the slot (go=false, even with force) — never a legacy unvoiced video."""
+
+    SLOT = "20991231-22"
+
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location("agd_lock", ROOT / "scripts/auto-generate-daily.py")
+        self.agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(self.agd)
+        self.assertEqual(self.agd.VOICE_LOCK_FROM, "20261210-20")  # 1:00 AM PKT Dec 11
+        self.tmp = Path(tempfile.mkdtemp())
+        self.pins = self.tmp / "pins.json"; self.pins.write_text("{}")
+        self.agd.SLOT_PINS = self.pins
+        self.agd.HIST = self.tmp / "used-topics.json"
+        self.written = []
+        self.agd.write_race = lambda video, rep: self.written.append(video["id"])
+
+    def pin(self, entry, fixture=None):
+        if fixture is not None:
+            p = self.tmp / "fx.json"; p.write_text(json.dumps(fixture))
+            entry = {**entry, "fixture": str(p)}
+        self.pins.write_text(json.dumps({self.SLOT: entry}))
+
+    def gate(self, slot, force=False):
+        out = self.tmp / "out.txt"; out.write_text("")
+        with mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(out), "FORCE": "true" if force else "false"}):
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(self.agd.cmd_made_slot({"used": []}, slot), 0)
+        return out.read_text().strip()
+
+    def assert_skipped(self, why):
+        self.assertIn(why, self.agd.release_block(self.SLOT))
+        self.assertEqual(self.gate(self.SLOT), "go=false")
+        self.assertEqual(self.gate(self.SLOT, force=True), "go=false")
+        for layout in (None, "the-mine"):
+            hist = {"used": []}
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(self.agd.cmd_race(hist, self.SLOT, dry=False, layout=layout), 1)
+            self.assertEqual((self.written, hist["used"]), ([], []))
+            self.assertFalse(self.agd.HIST.exists())
+
+    def voiced(self):
+        return json.loads((ROOT / "config/fixtures/stairs-discipline-distraction.json").read_text())
+
+    def test_future_slot_without_a_pin_is_skipped(self):
+        self.assert_skipped("no QA-cleared voiced fixture")
+
+    def test_redirect_pin_is_skipped(self):  # it would publish an unvoiced auto-rotation video
+        self.pin({"slot": "20991231-16"})
+        self.assert_skipped("no QA-cleared voiced fixture")
+
+    def test_unvoiced_fixture_is_skipped(self):
+        self.pin({}, json.loads((ROOT / "config/fixtures/stone-doer-overthinker.json").read_text()))
+        self.assert_skipped("has no spoken voiceover")
+
+    def test_rejected_voiced_fixture_is_skipped_not_replaced(self):
+        fx = self.voiced(); fx["race"]["voiceover"][0]["file"] = "missing-clip.mp3"
+        self.pin({}, fx)
+        self.assert_skipped("fails its checks")
+        fx = self.voiced(); fx["reference"]["seconds"] = 60.0  # runtime no longer matches its reference
+        self.pin({}, fx)
+        self.assert_skipped("fails its checks")
+
+    def test_missing_fixture_file_is_skipped(self):
+        self.pins.write_text(json.dumps({self.SLOT: {"fixture": str(self.tmp / "gone.json")}}))
+        self.assert_skipped("can't be read")
+
+    def test_valid_voiced_fixture_releases(self):
+        fx = self.voiced()
+        self.pin({}, fx)
+        self.assertIsNone(self.agd.release_block(self.SLOT))
+        self.assertEqual(self.gate(self.SLOT), "go=true")
+        hist = {"used": []}
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.agd.cmd_race(hist, self.SLOT, dry=False), 0)
+        self.assertEqual(self.written, [fx["id"]])
+        self.assertEqual(hist["used"][-1]["pinned_fixture"], str(self.tmp / "fx.json"))
+
+    def test_valid_pin_cannot_be_overridden_by_a_layout(self):
+        """Codex re-QA on a1e4281: with a valid voiced pin, --layout the-mine still picked an unvoiced Mine video."""
+        self.pin({}, self.voiced())
+        for dry in (True, False):
+            hist = {"used": []}
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(self.agd.cmd_race(hist, self.SLOT, dry=dry, layout="the-mine"), 1)
+            self.assertEqual((self.written, hist["used"]), ([], []))
+        self.assertFalse(self.agd.HIST.exists())
+
+    def test_remake_never_repicks_a_legacy_video(self):
+        """Codex re-QA on a1e4281: --remake-today on a slot whose history holds a legacy video re-picked it."""
+        self.pin({}, self.voiced())
+        legacy = {"format": "race", "slot": self.SLOT, "source": "daily", "layout": "smart-vs-hard", "video_id": "smart-x-" + self.SLOT,
+                  "extra": 0, "music": "race-track-5.mp3"}
+        for dry in (True, False):
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(self.agd.cmd_race_remake({"used": [legacy]}, self.SLOT, dry=dry), 1)
+        self.assertEqual(self.written, [])
+        self.pins.write_text("{}")  # no pin at all: still refused
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.agd.cmd_race_remake({"used": [legacy]}, self.SLOT), 1)
+        self.assertEqual(self.written, [])
+
+    def test_remake_of_the_pinned_voiced_fixture_rewrites_it(self):
+        fx = self.voiced()
+        self.pin({}, fx)
+        made = {"format": "race", "slot": self.SLOT, "source": "daily", "layout": fx["race"]["layout"], "video_id": fx["id"],
+                "pinned_fixture": str(self.tmp / "fx.json")}
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.agd.cmd_race_remake({"used": [made]}, self.SLOT), 0)
+        self.assertEqual(self.written, [fx["id"]])
+
+    def test_remake_refuses_a_same_path_different_id_entry(self):
+        """Codex re-QA on 960379f: a history entry with the pinned path but another video id would re-write the fixture under
+        a new file name (a second delivery). The remake must keep the slot's own file name, or write nothing."""
+        fx = self.voiced()
+        self.pin({}, fx)
+        made = {"format": "race", "slot": self.SLOT, "source": "daily", "layout": fx["race"]["layout"], "video_id": "renamed-" + fx["id"],
+                "pinned_fixture": str(self.tmp / "fx.json")}
+        for dry in (True, False):
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(self.agd.cmd_race_remake({"used": [made]}, self.SLOT, dry=dry), 1)
+            self.assertIn("a remake keeps the file name", out.getvalue())
+        self.assertEqual(self.written, [])
+
+    def test_last_gate_refuses_anything_but_the_pinned_voiced_fixture(self):
+        fx = self.voiced()
+        self.pin({}, fx)
+        self.assertIsNone(self.agd.lock_refusal(self.SLOT, fx))
+        other, _, _ = self.agd.race_video([], self.SLOT, ["the-mine"])
+        self.assertIn("is not the voiced fixture pinned", self.agd.lock_refusal(self.SLOT, other))
+        silent = json.loads(json.dumps(fx)); silent["race"]["voiceover"] = []
+        self.assertIn("is not the voiced fixture pinned", self.agd.lock_refusal(self.SLOT, silent))
+        self.assertIsNone(self.agd.lock_refusal("20261210-16", other))  # before the lock
+
+    def test_slots_before_the_lock_are_unchanged(self):
+        self.assertIsNone(self.agd.release_block("20261210-16"))
+        self.assertEqual(self.gate("20261210-16"), "go=true")
+
+    def test_every_locked_production_pin_is_a_hold_or_a_clean_voiced_fixture(self):
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        self.agd.SLOT_PINS = ROOT / "config/slot-pins.json"
+        for slot, p in pins.items():
+            if slot >= self.agd.VOICE_LOCK_FROM and not p.get("hold"):
+                self.assertIsNone(self.agd.release_block(slot), slot)
 
 
 class ReferenceDurationTests(unittest.TestCase):

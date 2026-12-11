@@ -831,7 +831,7 @@ def cmd_simulate(cfg, hist, days, start):
 
 
 # ── race studio (the default format since 2026-12-03) ─────────────────────────────────────────────────────────────────
-# One zero-voice race / elimination video per 4-hour slot (YYYYMMDD-HH); see scripts/race_studio.py for the casting,
+# One video per 6-hour slot (YYYYMMDD-HH, 4 a day since Dec 11 2026: 03 / 09 / 15 / 21 PKT); see scripts/race_studio.py for the casting,
 # beats, checks and rotation (layout never twice in a row · cast never repeated · 7-video winner cooldown).
 RACE_RULES = ("structure", "inauthentic_content", "advertiser_friendly", "safe_zone_text_fit", "honest_metadata")
 LICENCE = ROOT / "output" / "voice-licence.txt"
@@ -1004,9 +1004,59 @@ def held(pin):
     return bool(pin and pin.get("hold"))
 
 
+# Owner policy lock (Dec 10 2026, 11:43 PM PKT): from 1:00 AM PKT Dec 11 (slot 20261210-20) every release needs a distinct
+# story with spoken ElevenLabs VO. A slot in the lock renders ONLY an exact QA-cleared voiced fixture pinned to it; with no
+# pin, a redirect pin (an auto-rotation video), an unvoiced fixture or a fixture that fails its checks the slot is skipped
+# like a hold — never a legacy unvoiced auto-rotation video (Codex QA FAIL on PR #63, item 3). None = lock off (tests only).
+VOICE_LOCK_FROM = "20261210-20"
+
+
+def release_block(slot):
+    """Why `slot` gets no video (an owner hold or the voice lock), or None when it may render."""
+    pin = slot_pin(slot)
+    if held(pin):
+        return f"owner hold ({pin.get('why') or 'no reason given'})"
+    if not VOICE_LOCK_FROM or slot < VOICE_LOCK_FROM:
+        return None
+    if not (pin and pin.get("fixture")):
+        return "voice lock: no QA-cleared voiced fixture is pinned to this slot (owner policy lock Dec 10, 11:43 PM PKT)"
+    try:
+        video, res, _ = fixture_video(pin, slot)
+    except (OSError, ValueError, KeyError, StopIteration) as e:
+        return f"voice lock: pinned fixture {pin['fixture']} can't be read ({type(e).__name__}: {e})"
+    if not (video.get("race") or {}).get("voiceover"):
+        return f"voice lock: pinned fixture {pin['fixture']} has no spoken voiceover"
+    fails = [f"{k}: {f}" for k, v in res.items() for f in v]
+    if fails:
+        return f"voice lock: pinned fixture {pin['fixture']} fails its checks ({fails[0]})"
+    return None
+
+
+def locked(slot):
+    return bool(VOICE_LOCK_FROM) and slot >= VOICE_LOCK_FROM
+
+
+def lock_refusal(slot, video):
+    """The last gate before ANY write (Codex re-QA on PR #63): in a locked slot the video about to be written must be the
+    exact voiced fixture pinned to the slot, whatever path chose it (default, --layout, --remake-today). None = OK."""
+    if not locked(slot):
+        return None
+    block = release_block(slot)
+    if block:
+        return block
+    pinned = json.loads((ROOT / slot_pin(slot)["fixture"]).read_text(encoding="utf-8"))
+    if video.get("id") != pinned.get("id") or not (video.get("race") or {}).get("voiceover"):
+        return f"voice lock: {video.get('id')} is not the voiced fixture pinned to this slot ({pinned.get('id')})"
+    return None
+
+
 def cmd_race(hist, slot, dry=False, layout=None):
-    if held(slot_pin(slot)):  # checked before any --layout override, so no layout can bypass a hold (Codex QA, PR #60)
-        print(f"✗ HELD: slot {slot} is on owner hold ({slot_pin(slot).get('why', 'no reason given')}) — no video is made for it")
+    block = release_block(slot)  # checked before any --layout override, so no layout can bypass a hold (Codex QA, PR #60)
+    if block:
+        print(f"✗ HELD: slot {slot} — {block} — no video is made for it")
+        return 1
+    if layout and locked(slot):
+        print(f"✗ REFUSED: slot {slot} is under the voice lock — --layout can't replace its pinned voiced fixture")
         return 1
     pin = None if layout else slot_pin(slot)
     if pin and pin.get("fixture"):
@@ -1016,6 +1066,10 @@ def cmd_race(hist, slot, dry=False, layout=None):
         rep = race_report(video, res, entry)
         print_race(video, rep, entry)
         if rep["status"] == "passed":
+            refusal = lock_refusal(slot, video)
+            if refusal:
+                print(f"✗ REFUSED: slot {slot} — {refusal}")
+                return 1
             if dry:
                 return 0
             write_race(video, rep)
@@ -1042,6 +1096,10 @@ def cmd_race(hist, slot, dry=False, layout=None):
         entry = {**entry, "slot": slot, "pinned_from": pin["slot"]}
     rep = race_report(video, res, entry)
     print_race(video, rep, entry)
+    refusal = lock_refusal(slot, video)  # an auto-rotation video never passes in a locked slot
+    if refusal:
+        print(f"✗ REFUSED: slot {slot} — {refusal}")
+        return 1
     if dry:
         return 1 if blocked else 0
     write_race(video, rep)
@@ -1058,6 +1116,27 @@ def cmd_race_remake(hist, slot, dry=False):
         print(f"✗ nothing to remake — no race video was made in slot {slot}")
         return 1
     entry = done[-1]
+    if locked(slot):
+        # Under the voice lock a remake may only re-write the exact voiced fixture pinned to this slot, and only when that
+        # fixture is what the slot actually made — never re-pick a legacy auto-rotation video (Codex re-QA on PR #63).
+        block, pin = release_block(slot), slot_pin(slot)
+        if block or entry.get("pinned_fixture") != (pin or {}).get("fixture"):
+            why = block or f"its video {entry['video_id']} is not the pinned voiced fixture"
+            print(f"✗ REFUSED: slot {slot} is under the voice lock — {why}; nothing to remake")
+            return 1
+        video, res, fentry = fixture_video(pin, slot)
+        rep = race_report(video, res, fentry)
+        refusal = (lock_refusal(slot, video) or (None if rep["status"] == "passed" else "the pinned fixture fails its checks")
+                   or (None if video["id"] == entry.get("video_id") else
+                       f"the pinned fixture is {video['id']}, but this slot made {entry.get('video_id')} — a remake keeps the file name"))
+        if refusal:
+            print(f"✗ REFUSED: slot {slot} — {refusal}")
+            return 1
+        rep["remake_of"] = entry["video_id"]
+        print_race(video, rep, fentry, "remake")
+        if not dry:
+            write_race(video, rep)
+        return 0
     before = hist["used"][: hist["used"].index(entry)]
     same = entry.get("music")  # a remake keeps the slot's music (or falls back to the synth if that track is gone)
     got = race_video(before, slot, [entry["layout"]], entry.get("extra", 0),
@@ -1075,12 +1154,12 @@ def cmd_race_remake(hist, slot, dry=False):
 
 
 def cmd_made_slot(hist, slot):
-    """Workflow gate: go=false when this 4-hour slot already has its video (unless FORCE=true) — 6 videos a day."""
+    """Workflow gate: go=false when this 6-hour slot already has its video (unless FORCE=true) — 4 videos a day."""
     done = [h for h in hist["used"] if h.get("slot") == slot and h.get("source", "daily") == "daily"]
     force = os.getenv("FORCE", "").strip().lower() == "true"
-    hold = held(slot_pin(slot))
+    hold = release_block(slot)
     go = not hold and (force or not done)
-    msg = (f"Slot {slot} is on owner hold ({slot_pin(slot).get('why', '')}) — no video for this slot." if hold
+    msg = (f"Slot {slot} is held: {hold} — no video for this slot." if hold
            else f"Slot {slot} already has its video ({done[-1]['video_id']}) — nothing to do." if done and not force
            else f"Slot {slot} has a video, but 'force' is on — making another one." if done else f"No video for slot {slot} yet — making it.")
     print(msg)
@@ -1147,7 +1226,7 @@ def cmd_simulate_race(hist, n, slot):
                   + (f"  [{entry['key'].split('|')[1]}]" if "|" in entry["key"] else "") + ("" if mode == "fresh" else f"  ({mode})"))
     print("layouts: " + " · ".join(f"{l} {c}" for l, c in sorted(lays.items(), key=lambda kv: -kv[1]))
           + "  |  casts: " + " · ".join(f"{m} {modes.get(m, 0)}" for m in race_studio.VARIETY_MODES))
-    print(f"\n{n} slots ({n / 6:.1f} days at 6 a day) · hard-rule violations: {len(errs)}" + ("" if not errs else "\n  " + "\n  ".join(errs[:40])))
+    print(f"\n{n} slots ({n * race_studio.SLOT_HOURS / 24:.1f} days at {24 // race_studio.SLOT_HOURS} a day) · hard-rule violations: {len(errs)}" + ("" if not errs else "\n  " + "\n  ".join(errs[:40])))
 
 
 def main():
@@ -1161,9 +1240,9 @@ def main():
     ap.add_argument("--made-today-check", action="store_true", help="workflow gate: is today's video already made?")
     ap.add_argument("--remake-today", action="store_true",
                     help="re-write the current video after a fix (race: this slot's; voiced: today's) — same look and file name, no new history entry")
-    ap.add_argument("--format", choices=("race", "voiced"), default="race", help="race (default, every 4 hours) or the retired voiced archetypes")
-    ap.add_argument("--slot", help="4-hour slot YYYYMMDD-HH (default: the current UTC slot)")
-    ap.add_argument("--made-slot-check", action="store_true", help="workflow gate: does this 4-hour slot already have its video?")
+    ap.add_argument("--format", choices=("race", "voiced"), default="race", help="race (default, every 6 hours) or the retired voiced archetypes")
+    ap.add_argument("--slot", help="6-hour slot YYYYMMDD-HH, HH = 04 / 10 / 16 / 22 UTC (default: the current slot)")
+    ap.add_argument("--made-slot-check", action="store_true", help="workflow gate: does this 6-hour slot already have its video?")
     ap.add_argument("--layout", choices=race_studio.LAYOUTS + list(race_studio.STORIES), help="race: make this layout (it must not repeat the previous video's layout)")
     a = ap.parse_args()
     cfg = json.loads(CFG.read_text(encoding="utf-8"))
