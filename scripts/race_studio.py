@@ -177,7 +177,7 @@ def track_usable_s(track, root=ROOT):
     return _duration(known.get(track, {}).get("usable_s"))
 
 
-CACHED_TRACK = re.compile(r"race-track-\d+\.mp3")  # RaceStudio.tsx CACHED_TRACK: only these loop
+CACHED_TRACK = re.compile(r"(?:race-track|phonk-heavy)-\d+\.mp3")  # RaceStudio.tsx CACHED_TRACK: only these loop (phonk-heavy-N = the Dec 12 heavy pool)
 
 
 def is_cached_track(name):
