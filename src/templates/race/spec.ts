@@ -3,7 +3,7 @@
 import type { VideoSpec } from "../../types";
 
 export const RACE_LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine",
-  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb"] as const;
+  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage"] as const;
 // moving races: the camera follows the race, labels ride above the heads; stationary challenges: the Zone A scoreboard
 export type RaceLayout = (typeof RACE_LAYOUTS)[number];
 export const MOVING: readonly RaceLayout[] = ["rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine", "build-with-haters"];
@@ -46,7 +46,8 @@ export type RaceSpec = {
   music?: { seed?: number; track?: string; loop_s?: number }; // loop_s: where the cached track's music ends (its silent tail is skipped when a > 30 s video plays it twice); track = a cached ElevenLabs file in public/audio (race-track-N.mp3); none → procedural synth
   trim?: [number, number, number]; // reference-led pins only: tighten one low-action stretch — scene seconds [from, to] play `cut` s faster (eased), everything after moves earlier (owner, Dec 10 2026)
   camera_keys?: [number, number, number, number][]; // reference-led pins only (owner via Gemini/Codex, Dec 10 2026): source-verified push-ins as [t s, z, scene x, scene y] keys, eased; z 1 at (540, 850) = the wide shot. Auto-rotation never has them (1× fixed)
-  voiceover?: { file: string; at: number; dur: number }[]; // spoken lines (owner, Dec 10 2026: VO on reference-led builds): public/voiceovers/<file>, at / dur in seconds; the music ducks under each (duckGain in RaceStudio.tsx)
+  open_hit?: number; // volume of the frame-0 deep hit (default OPEN_HIT.volume 0.9)
+  voiceover?: { file: string; at: number; dur: number; gain?: number }[]; // spoken lines (owner, Dec 10 2026: VO on reference-led builds): public/voiceovers/<file>, at / dur in seconds; the music ducks under each (duckGain in RaceStudio.tsx)
   sfx_pack?: { impact?: string; whoosh?: string; swap?: string[] }; // cached ElevenLabs SFX in public/sfx, layered on the impacts / push-ins when present
   hazard?: Hazard; // escape-chase only; default "fire"
   twist?: "underdog"; // the winner starts last while the others flash "TOO SLOW", then overtakes
@@ -122,6 +123,7 @@ export const CAM_STYLE: Record<RaceLayout, CamStyle> = {
   "stone-roll": FIXED_WIDE,
   // stair climb (owner 1-to-1 reference rule, Gemini-approved Dec 10): one staircase, one fixed 1× wide shot, never moves
   "stair-climb": FIXED_WIDE,
+  "street-montage": FIXED_WIDE,
 };
 export const camStyle = (r: RaceSpec): CamStyle => CAM_STYLE[r.layout] ?? CAM_STYLE["barbell-elimination"];
 // key offsets in ticks — scripts/race_studio.py (attention_moments) mirrors these numbers

@@ -27,5 +27,9 @@
   "20261211-00": {
     "hold": true,
     "why": "owner policy lock Dec 10 11:43 PM PKT: every slot from 1:00 AM PKT Dec 11 needs a distinct story + unique ElevenLabs VO; no compliant build is QA-passed for 5 AM, so the slot is held (no legacy auto-rotation video)"
+  },
+  "20261211-08": {
+    "fixture": "config/fixtures/results-discipline-not-luck.json",
+    "why": "Gemini Dec 11 10:16 AM PKT [SCRIPT APPROVED FOR CLAUDE CODE — 1 PM: RESULTS COME FROM DISCIPLINE (3bj8Bg38Orw)]: voiced reference build (Adam VO), single slot only, live only after Codex [QA PASSED]"
   }
 }

@@ -198,7 +198,7 @@ console.log(JSON.stringify(out));
     def test_the_scrim_is_finite_on_fixed_layouts_and_kept_off_only_where_it_was(self):
         studio = read(f"{RACE_DIR}/RaceStudio.tsx")
         self.assertIn("const busy = span > 1e-6 ? clamp((cam.z - camStyle(r).wideZ) / span) : 0;", studio)
-        self.assertIn('new Set(["escape-chase", "timing-gates", "puck-target", "stone-roll", "stair-climb"])', studio)
+        self.assertIn('new Set(["escape-chase", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage"])', studio)
         self.assertIn("{scrim && <AbsoluteFill", studio)
 
 
@@ -2884,3 +2884,31 @@ console.log(JSON.stringify({{ clipped, worst, speed, back, s0: T.sceneTime(r, 5.
         self.assertAlmostEqual(self.res["land"], 5.7)  # opening, door and TV untouched
         self.assertAlmostEqual(self.res["grab"], 7.3)  # the first grab and everything after play 0.7 s earlier
         self.assertAlmostEqual(self.res["hit"], 32.65)
+
+
+class ResultsDisciplineTests(unittest.TestCase):
+    """1 PM Dec 11 voiced reference pin (Gemini 10:16 AM script approval): Results Come From Discipline (3bj8Bg38Orw)."""
+    FIX = ROOT / "config/fixtures/results-discipline-not-luck.json"
+
+    def test_the_pin_points_at_the_voiced_fixture_and_passes_its_checks(self):
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        self.assertEqual(pins["20261211-08"]["fixture"], "config/fixtures/results-discipline-not-luck.json")
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["race"]["layout"], v["race"]["seconds"], v["reference"]), ("street-montage", 31.9, {"id": "3bj8Bg38Orw", "seconds": 31.88}))
+        self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v), [])
+        self.assertEqual(v["race"]["end_prompt"], "")  # no moral / prompt card (Codex handoff)
+
+    def test_hook_guard_adam_line_one_lands_inside_one_to_three_seconds(self):
+        v = json.loads(self.FIX.read_text())
+        vo = v["race"]["voiceover"]
+        self.assertEqual([l["voice"] for l in vo], ["pNInz6obpgDQGcFmaJgB"] * 4)  # Adam
+        self.assertTrue(all(l["licence"] == "commercial:starter" for l in vo))
+        self.assertTrue(1.0 <= vo[0]["at"] and vo[0]["at"] + vo[0]["dur"] <= 3.4)
+        self.assertEqual([l["text"] for l in vo], ["They only see what you drive.", "They don't see when you start.",
+                                                   "Especially on the days you want to stop.", "That's the part they miss."])
+
+    def test_car_and_red_signal_are_on_screen_at_frame_zero_and_the_cut_is_at_12_5(self):
+        src = (ROOT / "src/templates/race/Results.tsx").read_text()
+        self.assertIn("export const CUT = 12.5, END = 31.9, FINAL = 30.5;", src)
+        self.assertIn("return lerp(440, STOP_X,", src)  # the car's front is already well inside the frame at 0
+        self.assertIn("export const GREEN_AT = 9.4;", src)  # red until 9.4 s, green again at the callback
