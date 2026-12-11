@@ -18,6 +18,7 @@ import { gates } from "./Gates";
 import { puck } from "./Puck";
 import { stone } from "./Stone";
 import { stairs } from "./Stairs";
+import { results } from "./Results";
 
 export const KITS: Record<RaceLayout, LayoutKit> = {
   "barbell-elimination": barbell,
@@ -32,6 +33,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "puck-target": puck,
   "stone-roll": stone,
   "stair-climb": stairs,
+  "street-montage": results,
 };
 
 // Sound: the per-video synth track (scripts/generate-audio-assets.py --race, exactly as long as the video) hits at 0.00 s — a
@@ -55,7 +57,7 @@ export const jumpGate = (frame: number, jumps: number[], fps: number) => {
   }
   return 1;
 };
-// Spoken voiceover (owner, Dec 10 2026): the music ducks to DUCK (≈ -10.5 dB) under every line — down over DUCK_ATTACK_S before the
+// Spoken voiceover (owner, Dec 10 2026; an optional per-line `gain` lifts a quieter narrator, Dec 11): the music ducks to DUCK (≈ -10.5 dB) under every line — down over DUCK_ATTACK_S before the
 // first word, back up over DUCK_RELEASE_S after the last — so the narration stays clear on a phone speaker; SFX are not ducked.
 export const DUCK = 0.3, DUCK_ATTACK_S = 0.15, DUCK_RELEASE_S = 0.4, VO_VOLUME = 1;
 // Codex QA of PR #58 (8e88520): the raw voiced mix summed past 0 dBFS (clipped) on the opening hit; a voiced video mixes every
@@ -73,6 +75,8 @@ export const duckGain = (frame: number, lines: { at: number; dur: number }[], fp
 export const musicVolume = (r: { music?: { track?: string }; events?: { at: number }[]; voiceover?: { at: number; dur: number }[] }, frame: number, total: number, fps: number) =>
   (r.music?.track ? MUSIC_TRACK : MUSIC) * jumpGate(frame, (r.events ?? []).map((e) => fr(e.at)), fps) * musicFade(frame, total, fps) * duckGain(frame, r.voiceover ?? [], fps);
 export const OPEN_HIT = { name: "deep-hit", at: 0, volume: 0.9 } as const;
+// race.open_hit (Dec 11): a pin may lower the frame-0 hit when its music already opens hot, so the decoded true peak of the
+// master stays ≤ -1.5 dBTP (Results Come From Discipline: the hit + track 7 at sample 0 measured -1.0 dBTP at 0.9)
 // Reference-matched runtimes (owner rule, Dec 10 2026: a reference-led video runs within ±2–3 s of its reference, e.g. ~36.9 s):
 // the cached ElevenLabs tracks are 30 s, so a longer video plays the same track again from its start, cross-faded over
 // TRACK_XFADE_S, until the end (no silence, no extra generation). A video up to 30 s gets exactly one pass, as before.
@@ -137,7 +141,7 @@ export const HEADER_OUT = 4; // ticks
 // layouts that were already one fixed 1× shot before PR #55 rendered with no HUD scrim (the NaN gradient was dropped), and
 // those scenes were QA-passed / delivered that way — the 9 PM escape, timing gates, puck target, the 5 PM stone-roll pin and
 // the stair climb keep exactly that look; every other layout gets its intended scrim back
-export const NO_SCRIM: ReadonlySet<string> = new Set(["escape-chase", "timing-gates", "puck-target", "stone-roll", "stair-climb"]);
+export const NO_SCRIM: ReadonlySet<string> = new Set(["escape-chase", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage"]);
 export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
@@ -197,10 +201,10 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
       ))}
       {(r.voiceover ?? []).map((l, i) => (
         <Sequence key={`vo${i}`} from={Math.round(l.at * fps)} durationInFrames={Math.ceil((l.dur + 0.1) * fps)} layout="none">
-          <Audio src={staticFile(`voiceovers/${l.file}`)} volume={VO_VOLUME * mixGain(r)} />
+          <Audio src={staticFile(`voiceovers/${l.file}`)} volume={VO_VOLUME * (l.gain ?? 1) * mixGain(r)} />
         </Sequence>
       ))}
-      {[OPEN_HIT, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={sfxFile(s.name, r.sfx_pack?.swap)} at={s.at} volume={s.volume * mixGain(r)} total={durationInFrames} fps={fps} />)}
+      {[{ ...OPEN_HIT, volume: r.open_hit ?? OPEN_HIT.volume }, ...kit.sfx(r), ...packSfx(r, (kit.impacts ?? impactsOf)(r))].map((s, i) => <Sfx key={i} name={sfxFile(s.name, r.sfx_pack?.swap)} at={s.at} volume={s.volume * mixGain(r)} total={durationInFrames} fps={fps} />)}
     </AbsoluteFill>
   );
 };
