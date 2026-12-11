@@ -1006,6 +1006,24 @@
       "slot": "20261210-16",
       "source": "daily",
       "pinned_fixture": "config/fixtures/stairs-discipline-distraction.json"
+    },
+    {
+      "key": "smart-vs-hard:STRAIN+SYSTEMS|axe",
+      "format": "race",
+      "layout": "smart-vs-hard",
+      "racers": [
+        "STRAIN",
+        "SYSTEMS"
+      ],
+      "winner": "SYSTEMS",
+      "spotlight_palette": "cool-cyan",
+      "music": "race-track-7.mp3",
+      "extra": 0,
+      "variety": "fresh",
+      "video_id": "smart-strain-systems-20261211-04",
+      "date": "2026-12-11",
+      "slot": "20261211-04",
+      "source": "daily"
     }
   ]
 }
