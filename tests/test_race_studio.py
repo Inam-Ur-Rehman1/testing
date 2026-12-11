@@ -2325,6 +2325,49 @@ class VoiceLockTests(unittest.TestCase):
         self.assertEqual(self.written, [fx["id"]])
         self.assertEqual(hist["used"][-1]["pinned_fixture"], str(self.tmp / "fx.json"))
 
+    def test_valid_pin_cannot_be_overridden_by_a_layout(self):
+        """Codex re-QA on a1e4281: with a valid voiced pin, --layout the-mine still picked an unvoiced Mine video."""
+        self.pin({}, self.voiced())
+        for dry in (True, False):
+            hist = {"used": []}
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(self.agd.cmd_race(hist, self.SLOT, dry=dry, layout="the-mine"), 1)
+            self.assertEqual((self.written, hist["used"]), ([], []))
+        self.assertFalse(self.agd.HIST.exists())
+
+    def test_remake_never_repicks_a_legacy_video(self):
+        """Codex re-QA on a1e4281: --remake-today on a slot whose history holds a legacy video re-picked it."""
+        self.pin({}, self.voiced())
+        legacy = {"format": "race", "slot": self.SLOT, "source": "daily", "layout": "smart-vs-hard", "video_id": "smart-x-" + self.SLOT,
+                  "extra": 0, "music": "race-track-5.mp3"}
+        for dry in (True, False):
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(self.agd.cmd_race_remake({"used": [legacy]}, self.SLOT, dry=dry), 1)
+        self.assertEqual(self.written, [])
+        self.pins.write_text("{}")  # no pin at all: still refused
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.agd.cmd_race_remake({"used": [legacy]}, self.SLOT), 1)
+        self.assertEqual(self.written, [])
+
+    def test_remake_of_the_pinned_voiced_fixture_rewrites_it(self):
+        fx = self.voiced()
+        self.pin({}, fx)
+        made = {"format": "race", "slot": self.SLOT, "source": "daily", "layout": fx["race"]["layout"], "video_id": fx["id"],
+                "pinned_fixture": str(self.tmp / "fx.json")}
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.agd.cmd_race_remake({"used": [made]}, self.SLOT), 0)
+        self.assertEqual(self.written, [fx["id"]])
+
+    def test_last_gate_refuses_anything_but_the_pinned_voiced_fixture(self):
+        fx = self.voiced()
+        self.pin({}, fx)
+        self.assertIsNone(self.agd.lock_refusal(self.SLOT, fx))
+        other, _, _ = self.agd.race_video([], self.SLOT, ["the-mine"])
+        self.assertIn("is not the voiced fixture pinned", self.agd.lock_refusal(self.SLOT, other))
+        silent = json.loads(json.dumps(fx)); silent["race"]["voiceover"] = []
+        self.assertIn("is not the voiced fixture pinned", self.agd.lock_refusal(self.SLOT, silent))
+        self.assertIsNone(self.agd.lock_refusal("20261210-16", other))  # before the lock
+
     def test_slots_before_the_lock_are_unchanged(self):
         self.assertIsNone(self.agd.release_block("20261210-16"))
         self.assertEqual(self.gate("20261210-16"), "go=true")
