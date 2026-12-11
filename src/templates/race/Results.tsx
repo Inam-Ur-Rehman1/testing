@@ -239,7 +239,9 @@ const Street: React.FC<{ t: number }> = ({ t }) => {
       <Extra pose={dad} G={G} />
       <Extra pose={kid} G={G} />
       <SportsCar front={carFront(t)} brake={brake} driver />
-      <Bubble x={kx - 10} y={G - 260} text="DAD, LOOK AT THAT CAR!" at={fr(2.2)} hold={fr(3.0)} side={-1} />
+      {/* Codex re-QA of 849a807: the child's bubble sits ~110 px higher (clear of the father's face) and has faded out before
+          the father's opens at 5.4 s */}
+      <Bubble x={kx - 10} y={G - 345} text="DAD, LOOK AT THAT CAR!" at={fr(2.2)} hold={fr(2.8)} side={-1} />
       <Bubble x={fx} y={G - 340} text="SOME ARE BORN LUCKY." at={fr(5.4)} hold={fr(2.9)} side={-1} />
     </StreetZoom>
   );
