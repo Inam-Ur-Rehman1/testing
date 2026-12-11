@@ -2987,6 +2987,38 @@ class SnakePitTests(unittest.TestCase):
                 self.assertEqual(got, v, (t, k))
         self.assertEqual((keys[2][31.1], keys[2][31.3]), (119, 120))
 
+    def test_every_climber_keeps_10px_inside_its_column_and_madness_inverts_tucked_and_supported(self):
+        """Codex master QA on c8e6a5f: MADNESS's un-tucked spin clipped the fourth column at F1166–1170 / F1212–1217. On every
+        60 fps frame after the cut each silhouette (head, torso, limbs, turned round its pivot) keeps >= 10 px inside its
+        column; through the inversion one hand stays planted on its hold and no joint moves > 21 px per frame."""
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ figure, INV }} from "{D}/SnakePit.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig').as_posix()}";
+const COL_X = [100, 297, 494, 691], s = 0.72, worst = [99, 99, 99, 99];
+let grip: number[][] = [], move = 0;
+const world = (k: number, f: number) => {{
+  const fig = figure(k, f / 60), j = joints(fig.pose), pv = fig.pivot ?? [j.hip[0], j.hip[1] - 40], a = (fig.spin * Math.PI) / 180;
+  const rot = (p: number[]) => {{ const dx = p[0] - pv[0], dy = p[1] - pv[1]; return [pv[0] + dx * Math.cos(a) - dy * Math.sin(a), pv[1] + dx * Math.sin(a) + dy * Math.cos(a)]; }};
+  return {{ fig, pts: [[j.head, 22 * s], [j.sh, 9.5 * s], [j.hip, 9.5 * s], ...[j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft].map((p) => [p, 7.5 * s])].map(([p, r]: any) => [rot(p), r]) }};
+}};
+for (let k = 0; k < 4; k++) for (let f = 132; f < 2158; f++) {{
+  const {{ pts }} = world(k, f);
+  for (const [q, r] of pts as any) worst[k] = Math.min(worst[k], q[0] - r - COL_X[k], COL_X[k] + 190 - q[0] - r);
+}}
+for (let f = Math.round(INV.turn[0] * 60); f <= Math.round(INV.turn[3] * 60); f++) {{ const w = world(3, f); if (w.fig.spin > 0) grip.push(w.pts[4][0] as number[]); }}
+for (let f = 1100; f < 1300; f++) {{
+  const a = world(3, f).pts, b = world(3, f + 1).pts;
+  move = Math.max(move, ...a.map((p: any, i: number) => Math.hypot(b[i][0][0] - p[0][0], b[i][0][1] - p[0][1])));
+}}
+const spread = Math.max(...grip.map((g) => Math.hypot(g[0] - grip[0][0], g[1] - grip[0][1])));
+console.log(JSON.stringify({{ worst, spread, move, spin: [1166, 1168, 1214].map((f) => figure(3, f / 60).spin) }}));
+""")
+        self.assertTrue(all(w >= 10 for w in res["worst"]), res["worst"])
+        self.assertLess(res["spread"], 0.5, res)  # the planted hand never leaves its hold
+        self.assertLessEqual(res["move"], 21, res)
+        self.assertTrue(all(60 < a < 150 for a in res["spin"]), res)  # the horizontal phases are still there (folded)
+
     def test_the_3_am_pin_points_at_the_voiced_fixture(self):
         pins = json.loads((ROOT / "config/slot-pins.json").read_text())
         self.assertEqual(pins["20261211-22"]["fixture"], "config/fixtures/snake-pit-who-reaches-rim.json")

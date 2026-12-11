@@ -83,7 +83,7 @@ const holdsOf = (k: number) => {
   return out;
 };
 
-type Fig = { pose: Pose; strain: number; fury: number; spin: number };
+type Fig = { pose: Pose; strain: number; fury: number; spin: number; pivot?: Pt };
 type Pt = number[];
 // where the four limbs are at climbed distance d (hands / feet on holds, the one that is reaching lifted off the wall)
 const gait = (k: number, d: number) => {
@@ -147,6 +147,23 @@ const topPose = (k: number, t: number, at: number): Pose => {
   return solvePose(S, [c, hip], lean, hands, feet, 1, lerp(-18, up ? -4 : 10, u));
 };
 
+// the inversion: turn 0 → 180° (19.3–19.6), held inverted, back to 0 (20.1–20.4); folded from 19.0 to 20.7 (fully folded before the turn starts, unfolded only after it ends)
+export const INV = { fold: [19.0, 19.28, 20.42, 20.7], turn: [19.3, 19.6, 20.1, 20.4], mid: 54 } as const;
+const invOf = (t: number) => {
+  const [f0, f1, f2, f3] = INV.fold, [a0, a1, a2, a3] = INV.turn;
+  const tuck = smooth(win(t, f0, f1)) * (1 - smooth(win(t, f2, f3)));
+  if (tuck <= 0) return null;
+  const c = cx(3), hip = H0 - climbPx(3, t), spin = 180 * smooth(win(t, a0, a1)) * (1 - smooth(win(t, a2, a3)));
+  const pivot: Pt = [c, hip - INV.mid]; // the middle of the folded body (head top ≈ hip − 126 … folded heels ≈ hip + 26)
+  // the planted hand: the left-hand hold nearest the fold's centre at the start, fixed on the wall (world space)
+  const p0 = H0 - climbPx(3, f0) - INV.mid;
+  const hold = holdsOf(3).filter((h) => h.x < c).reduce((b, h) => (Math.abs(h.y - p0) < Math.abs(b.y - p0) ? h : b));
+  const a = (-spin * Math.PI) / 180, dx = hold.x - pivot[0], dy = hold.y - pivot[1];
+  const grip: Pt = [pivot[0] + dx * Math.cos(a) - dy * Math.sin(a), pivot[1] + dx * Math.sin(a) + dy * Math.cos(a)]; // into the turned frame
+  const tg: Targets = { hip: [c, hip], torso: 0, head: 22, hands: [grip, [c + 24, hip - 40]], feet: [[c + 22, hip + 16], [c + 12, hip + 20]] };
+  return { tuck, spin, pivot, tg };
+};
+
 export const figure = (k: number, t: number): Fig => {
   const h = heightOf(k, t), d = climbPx(k, t), hip = H0 - d, v = vel(k, t);
   const at = arrivalOf(k);
@@ -158,8 +175,14 @@ export const figure = (k: number, t: number): Fig => {
     const nest = smooth(win(t, 7.5, 7.9)) * (1 - smooth(win(t, 13.3, 13.7)));
     if (nest > 0) tg = mixT(tg, { hip: [cx(3) + 6 * Math.sin(t * 5), H0 + 10], torso: 6 * Math.sin(t * 3), hands: [[cx(3) - 30, H0 - 160 - 20 * Math.abs(Math.sin(t * 4))], [cx(3) + 34, H0 - 120]], feet: [[cx(3) - 22, H0 + 96], [cx(3) + 24, H0 + 92]], head: -24 }, nest);
   }
+  // MADNESS's brief inversion (Codex master QA on c8e6a5f): a tucked, supported flip — never a full-body spin. The body folds
+  // (knees to the chest, the free hand hugging the shins, chin tucked) before it turns, one hand stays planted on a real hold
+  // the whole time, and the turn is about the middle of the folded body, so every silhouette point keeps ≥ 10 px inside the
+  // lane at the horizontal phases (F1158–1225).
+  const inv = k === 3 ? invOf(t) : null;
+  if (inv) tg = mixT(tg, inv.tg, inv.tuck);
   let pose = posed(tg);
-  let strain = 0, fury = 0, spin = 0;
+  let strain = 0, fury = 0, spin = inv ? inv.spin : 0;
   if (k === 0) { // the ankle coil (6.0–9.8): the free leg kicks, the caught foot tugs
     const tug = bump(t, 6.0, 9.8);
     if (tug > 0) pose = { ...pose, legB: [pose.legB![0] + 14 * tug * Math.sin(t * 9), pose.legB![1]] };
@@ -171,11 +194,10 @@ export const figure = (k: number, t: number): Fig => {
     strain = Math.max(hang, bump(t, 18.6, 21.6));
     fury = t < TRANSFORM ? 0.25 + 0.5 * win(t, 4, 21) : 0.9;
   }
-  if (k === 3) { // the nest struggle (7.6–13.5) and the brief inversion (19.3–20.4)
-    fury = 0.35 + 0.4 * smooth(win(t, 7.5, 7.9)) * (1 - smooth(win(t, 13.3, 13.7)));
-    spin = 180 * smooth(win(t, 19.3, 19.6)) * (1 - smooth(win(t, 20.1, 20.4)));
+  if (k === 3) { // the nest struggle (7.6–13.5); the rage marks rest while it is folded for the inversion (19.3–20.4)
+    fury = (0.35 + 0.4 * smooth(win(t, 7.5, 7.9)) * (1 - smooth(win(t, 13.3, 13.7)))) * (1 - (inv ? inv.tuck : 0));
   }
-  return { pose, strain, fury, spin };
+  return { pose, strain, fury, spin, pivot: inv && inv.spin > 0 ? inv.pivot : undefined };
 };
 
 // ── the solo flash-forward (0–2.2 s): one big climber on a narrow lit wall, the nest below ────────────────────────────
@@ -252,7 +274,7 @@ const Climber: React.FC<{ k: number; t: number; fig: Fig; dim: number }> = ({ k,
     <g>
       <Racer pose={fig.pose} color={COLORS[k]} focus={k === 1 ? "cyan" : null} glow={k === 1 ? 1 : 0.6} dim={dim} strain={fig.strain}
         prop={k === 1 ? "headband" : k === 2 ? "aura" : undefined} rage={k === 2 ? (possessed ? 1 : 0.3 + 0.5 * win(t, 4, 21)) : 0}
-        chaos={{ calm: k === 1 ? 1 : 0, fury: fig.fury, spin: fig.spin, pivot: [piv[0], piv[1] - 40] }} />
+        chaos={{ calm: k === 1 ? 1 : 0, fury: fig.fury, spin: fig.spin, pivot: fig.pivot ? [fig.pivot[0], fig.pivot[1]] : [piv[0], piv[1] - 40] }} />
       {possessed && <Outline pose={fig.pose} t={t} k={smooth(win(t, TRANSFORM, TRANSFORM + 0.5))} />}
     </g>
   );
