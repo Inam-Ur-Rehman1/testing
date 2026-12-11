@@ -1,0 +1,19 @@
+import React from "react";
+import { Composition } from "remotion";
+import { NoiseBench } from "./NoiseBench";
+import { PathsBench } from "./PathsBench";
+import { ThreeBench } from "./ThreeBench";
+
+// Same canvas as production: 1080×1920, constant 60 fps. 3 s each = 180 frames.
+export const W = 1080;
+export const H = 1920;
+export const FPS = 60;
+const FRAMES = 180;
+
+export const BenchmarkRoot: React.FC = () => (
+  <>
+    <Composition id="rnd-noise" component={NoiseBench} width={W} height={H} fps={FPS} durationInFrames={FRAMES} />
+    <Composition id="rnd-paths" component={PathsBench} width={W} height={H} fps={FPS} durationInFrames={FRAMES} />
+    <Composition id="rnd-three" component={ThreeBench} width={W} height={H} fps={FPS} durationInFrames={FRAMES} />
+  </>
+);

@@ -1,0 +1,101 @@
+name: Tooling R&D check
+
+# Verifies the R&D tooling packages (@remotion/noise, @remotion/paths, @remotion/three + three) on a pull request:
+# npm ci (online, then again --offline from the cache), TypeScript, an isolation proof, and a headless render of the
+# isolated benchmark in rnd/tooling-benchmark (WebGL through SwiftShader). It never renders a production video, never
+# touches history, slot pins or Drive, and uploads NO artifact: the Drive delivery Apps Script reads only the 30 newest
+# artifacts, so extra ones could push a daily-video-N artifact out of its view. Results go to the run summary.
+on:
+  pull_request:
+    paths:
+      - package.json
+      - package-lock.json
+      - rnd/**
+      - .github/workflows/tooling-rnd-check.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tooling-rnd-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        # An explicit "bash" runs every step as bash -eo pipefail, so a failing command piped into tee fails the step.
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: npm ci (from the lockfile)
+        run: npm ci --no-audit --no-fund
+
+      - name: npm ci --offline (reinstall from the npm cache only, no network) + installed = lockfile versions
+        run: |
+          rm -rf node_modules
+          npm ci --offline --no-audit --no-fund
+          node rnd/tooling-benchmark/check-versions.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: TypeScript (production + R&D benchmark)
+        run: |
+          npx tsc --noEmit
+          npx tsc --noEmit -p rnd/tooling-benchmark
+
+      - name: Isolation proof (no production import, no three.js in the production bundle)
+        run: node rnd/tooling-benchmark/check-isolation.mjs
+
+      - name: Chrome system libraries + headless browser
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libxkbcommon0 libxcomposite1 \
+            libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64
+          npx remotion browser ensure
+          pip install pillow
+
+      - name: Benchmark stills + frame check (a failed WebGL context renders black)
+        run: |
+          out="$RUNNER_TEMP/rnd"; mkdir -p "$out"
+          for c in rnd-noise rnd-paths rnd-three; do
+            npx remotion still rnd/tooling-benchmark/index.ts "$c" "$out/$c.png" --frame=100 --gl=swangle --log=error
+          done
+          bash rnd/tooling-benchmark/frame-check.sh "$out"
+
+      - name: Negative control (the same frame-check command must FAIL on a black WebGL still)
+        run: |
+          neg="$RUNNER_TEMP/rnd-neg"; mkdir -p "$neg"
+          cp "$RUNNER_TEMP/rnd/rnd-noise.png" "$RUNNER_TEMP/rnd/rnd-paths.png" "$neg/"
+          python3 -c "from PIL import Image; Image.new('RGB', (1080, 1920), (11, 13, 18)).save('$neg/rnd-three.png')"
+          if GITHUB_STEP_SUMMARY=/dev/null bash rnd/tooling-benchmark/frame-check.sh "$neg"; then
+            echo "Negative control passed a black still: the frame check is broken"; exit 1
+          fi
+          echo "Negative control: a black rnd-three still fails the frame check (expected)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Benchmark renders (1080×1920, 60 fps, 180 frames each, SwiftShader)
+        run: |
+          out="$RUNNER_TEMP/rnd"; mkdir -p "$out"
+          echo "| composition | render s | frames/s | MP4 bytes |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          for c in rnd-noise rnd-paths rnd-three; do
+            s=$(date +%s.%N)
+            npx remotion render rnd/tooling-benchmark/index.ts "$c" "$out/$c.mp4" --gl=swangle --log=error
+            e=$(date +%s.%N)
+            t=$(python3 -c "print(round($e - $s, 1))"); fps=$(python3 -c "print(round(180 / ($e - $s), 1))")
+            echo "| $c | $t | $fps | $(stat -c %s "$out/$c.mp4") |" >> "$GITHUB_STEP_SUMMARY"
+            echo "$c: $t s ($fps frames/s)"
+          done
+
+      - name: Production smoke still (the new lockfile still renders a production fixture)
+        run: |
+          python3 -c "import json; json.dump({'videos': [json.load(open('config/fixtures/results-discipline-not-luck.json'))]}, open('$RUNNER_TEMP/prod.json', 'w'))"
+          node scripts/render-stills.mjs --json "$RUNNER_TEMP/prod.json" results-discipline-not-luck=0.5
+          echo "Production smoke still: OK" >> "$GITHUB_STEP_SUMMARY"
