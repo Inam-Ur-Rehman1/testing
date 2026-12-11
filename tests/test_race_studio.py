@@ -816,8 +816,8 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             self.assertEqual(rs.cached_tracks(root), [])  # nothing cached → procedural
-            self.cache(root, ["race-track-1.mp3", "race-track-3.mp3"], sfx=["eleven-impact"])
-            self.assertEqual(rs.cached_tracks(root), ["race-track-1.mp3", "race-track-3.mp3"])
+            self.cache(root, ["phonk-heavy-1.mp3", "phonk-heavy-3.mp3", "race-track-1.mp3"], sfx=["eleven-impact"])
+            self.assertEqual(rs.cached_tracks(root), ["phonk-heavy-1.mp3", "phonk-heavy-3.mp3"])  # a retired race-track is never rotated
             self.assertEqual(rs.cached_sfx(root), {"impact": "eleven-impact"})
             (root / "public" / "sfx" / "eleven-crash.mp3").write_bytes(b"x")
             m = json.loads((root / "public" / "audio" / "race-tracks.json").read_text())
@@ -825,17 +825,18 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
             (root / "public" / "audio" / "race-tracks.json").write_text(json.dumps(m))
             self.assertEqual(rs.cached_sfx(root), {"impact": "eleven-impact", "swap": ["crash"]})  # ElevenLabs twin of a synth SFX
         with tempfile.TemporaryDirectory() as d:
-            self.cache(Path(d), ["race-track-1.mp3"], licence="free")
+            self.cache(Path(d), ["phonk-heavy-1.mp3"], licence="free")
             self.assertEqual(rs.cached_tracks(Path(d)), [])  # a track without a commercial licence is never used
 
     def test_rotation_is_least_recently_used_and_never_back_to_back(self):
         tracks = rs.MUSIC_TRACKS
-        self.assertEqual(tracks, [f"race-track-{n}.mp3" for n in range(1, 9)])  # 1–4 synth / phonk drive, 5–8 slowed phonk (5–6 2026-12-04, 7–8 2026-12-07)
+        self.assertEqual(tracks, [f"phonk-heavy-{n}.mp3" for n in range(1, 13)])  # owner Dec 11: only the heavy phonk pool on new builds
+        self.assertFalse(set(tracks) & set(rs.RETIRED_TRACKS))
         races, picked = [], []
-        for _ in range(12):
+        for _ in range(16):
             t = rs.pick_track(races, tracks)
             picked.append(t); races.append({"music": t})
-        self.assertEqual(picked[:8], tracks)  # every track before any repeats
+        self.assertEqual(picked[:12], tracks)  # every track before any repeats
         self.assertTrue(all(a != b for a, b in zip(picked, picked[1:])))
         self.assertEqual(rs.pick_track([{"music": "race-track-1.mp3"}], ["race-track-1.mp3"]), "race-track-1.mp3")  # only one left
         self.assertIsNone(rs.pick_track(races, []))
@@ -1461,18 +1462,19 @@ class SmartVsHardTests(unittest.TestCase):
         self.assertFalse(gen.passed(rs.check(three, [], gen.safety_failures)))
 
     def test_phonk_is_preferred_on_smart_vs_hard(self):
-        tracks = rs.MUSIC_TRACKS
-        phonk = [f"race-track-{n}.mp3" for n in range(5, 9)]
+        tracks = rs.cached_tracks()  # the heavy pool files committed on this branch
+        styles = rs.track_styles()
+        phonk = [t for t in tracks if styles.get(t) == rs.LEVER_STYLE]
+        self.assertGreaterEqual(len(phonk), 4)
+        self.assertEqual(phonk, tracks)  # every cached rotation track is a heavy-phonk track
         races = []
-        for _ in range(8):
+        for _ in range(2 * len(phonk)):
             t = rs.pick_track(races, tracks, phonk)
             self.assertIn(t, phonk); races.append({"music": t})
-        self.assertEqual([r["music"] for r in races[:4]], phonk)  # LRU inside the phonk pool, never back-to-back
+        self.assertEqual([r["music"] for r in races[:len(phonk)]], phonk)  # LRU inside the phonk pool, never back-to-back
         self.assertTrue(all(a["music"] != b["music"] for a, b in zip(races, races[1:])))
-        self.assertEqual(rs.pick_track([{"music": "race-track-1.mp3"}], tracks, []), "race-track-2.mp3")  # other layouts: the whole cache
-        self.assertEqual(rs.pick_track([], tracks, ["race-track-9.mp3"]), "race-track-1.mp3")  # preference not cached → whole cache
-        styles = rs.track_styles()
-        self.assertEqual([t for t in tracks if styles.get(t) == rs.LEVER_STYLE], phonk)
+        self.assertEqual(rs.pick_track([{"music": tracks[0]}], tracks, []), tracks[1])  # other layouts: the whole cache
+        self.assertEqual(rs.pick_track([], tracks, ["phonk-heavy-99.mp3"]), tracks[0])  # preference not cached → whole cache
         meta = {t["file"]: t for t in json.loads(read("public/audio/race-tracks.json"))["tracks"]}
         for t in phonk:
             self.assertTrue(meta[t]["licence"].startswith("commercial:"))
@@ -1488,6 +1490,49 @@ class SmartVsHardTests(unittest.TestCase):
         for part in ("const LANE = [890, 1310]", "HeadPill", "Impact", "GoldenSpot", "WinBurst", "impacts:", "ROLL", "GRIND", "PLANK", "STONE"):
             self.assertIn(part, scene)
         self.assertNotIn("sail", scene.lower())  # v3: the sail variant is gone (unrealistic for 600 KG indoors)
+
+
+class LifeDoesntGetEasierTests(unittest.TestCase):
+    """Life Doesn't Get Easier (I_NoDX7v3ms, 45.7 s; Codex measured prep Dec 11): a 1-to-1 adaptation on the new heavy phonk
+    pool (owner via Gemini Dec 11, 11:18 PM PKT): never race-track-1..8, one pass of phonk-heavy-7, the first word by 0.30 s."""
+    FIX = ROOT / "config/fixtures/life-doesnt-get-easier.json"
+
+    def test_fixture_matches_the_reference_and_the_new_pool(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["race"]["layout"], v["race"]["seconds"], v["reference"]), ("life-boulder", 45.7, {"id": "I_NoDX7v3ms", "seconds": 45.7}))
+        self.assertEqual(v["audio"], v["race"]["music"]["track"])
+        self.assertEqual(v["audio"], "phonk-heavy-7.mp3")
+        self.assertNotIn(v["audio"], rs.RETIRED_TRACKS)
+        self.assertGreaterEqual(v["race"]["music"]["loop_s"], v["race"]["seconds"])  # one pass, no loop seam
+        self.assertEqual(rs.music_loop_failures(v), [])
+        vo = v["race"]["voiceover"]
+        self.assertEqual(len(vo), 5)
+        self.assertLessEqual(vo[0]["at"], 0.30)  # the first word by 0.30 s
+        self.assertTrue(all(x["licence"].startswith("commercial:") and (ROOT / "public/voiceovers" / x["file"]).exists() for x in vo))
+        self.assertTrue(all(a["at"] + a["dur"] < b["at"] for a, b in zip(vo, vo[1:])))  # lines never overlap
+        self.assertEqual(v["race"]["end_prompt"], "WHAT KEPT YOU GOING?")
+        self.assertEqual(v["upload_meta"]["title"], "What Makes You Stronger? #shorts")
+
+    def test_layout_is_registered(self):
+        self.assertIn('"life-boulder": lifeBoulder', read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertIn('"life-boulder": FIXED_WIDE', read(f"{RACE_DIR}/spec.ts"))
+        scene = read(f"{RACE_DIR}/LifeBoulder.tsx")
+        for name in ("DISCIPLINE", "OBSESSION", "CONSISTENCY", "RESILIENCE", "HOPE", "COURAGE", "FAITH"):
+            self.assertIn(f'name: "{name}"', scene)
+
+    def test_new_builds_never_pick_a_retired_track(self):
+        self.assertFalse(set(rs.cached_tracks()) & set(rs.RETIRED_TRACKS))
+        sim, t0 = [], dt.datetime(2099, 5, 1, tzinfo=dt.timezone.utc)
+        for k in range(12):  # the scheduled new-build path with the real cache
+            video, res, entry = gen.race_video(sim, rs.slot_key(t0 + dt.timedelta(hours=rs.SLOT_HOURS * k)))
+            self.assertTrue(gen.passed(res), res)
+            self.assertNotIn(video.get("audio"), rs.RETIRED_TRACKS)
+            self.assertTrue(str(entry["music"]).startswith("phonk-heavy-"), entry["music"])
+            sim.append(entry)
+        # with no cached heavy track the fallback is the per-video procedural synth, never a retired file
+        v, res, e = gen.race_video([], "20990601-04", ["rope-climb-race"], tracks=[])
+        self.assertEqual(e["music"], "procedural")
+        self.assertNotIn(v.get("audio"), rs.RETIRED_TRACKS)
 
 
 class HeaderSwitchTests(unittest.TestCase):
@@ -1547,7 +1592,7 @@ class VThreeUpgradeTests(unittest.TestCase):
         tasks = [h["key"].split("|")[1].split("-")[0] for h in sim if h["layout"] == rs.LEVER]
         for a in range(len(tasks) - 3):  # the 4 scenarios rotate: all 4 before any repeats
             self.assertEqual(len(set(tasks[a:a + 4])), 4, tasks)
-        self.assertTrue(all(h["music"] in [f"race-track-{n}.mp3" for n in range(5, 9)] for h in sim))  # slowed phonk on every layout
+        self.assertTrue(all(h["music"].startswith("phonk-heavy-") and h["music"] not in rs.RETIRED_TRACKS for h in sim))  # the heavy pool on every layout
 
     def test_smart_vs_hard_has_four_believable_scenarios_and_no_sail(self):
         self.assertEqual(set(rs.LEVER_TASKS), {"axe", "wheel", "bridge", "rollers"})
@@ -2495,6 +2540,12 @@ class ReferenceDurationTests(unittest.TestCase):
             db = 20 * np.log10(np.sqrt((w ** 2).mean(axis=1)) + 1e-12)
             loud = np.where(db > rs.USABLE_DB)[0]
             self.assertAlmostEqual((loud[-1] + 1) * WIN / SR, usable, delta=0.051, msg=track)  # usable_s = the measured end
+            if usable >= 40:  # the 50 s heavy pool: every video plays ONE pass (no seam); through the first 46 s no rest or
+                # stop-break in the groove stays under -40 dB for more than 0.3 s (measured worst: 0.25 s, phonk-heavy-1 at 24.45 s)
+                quiet = db[: int(46 * SR / WIN)] < -40
+                longest = max((len(r) for r in "".join("1" if q else "0" for q in quiet).split("0")), default=0) * WIN / SR
+                self.assertLessEqual(longest, 0.3, track)
+                continue
             self.assertGreater(mix_floor(a, usable), rs.USABLE_DB + 10, track)  # the seam stays well above silence
             if usable < 29.0:
                 self.assertLess(mix_floor(a, rs.TRACK_S), rs.USABLE_DB, track)  # what the fixed 30 s loop did

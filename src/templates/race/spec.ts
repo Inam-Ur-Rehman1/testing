@@ -3,7 +3,7 @@
 import type { VideoSpec } from "../../types";
 
 export const RACE_LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine",
-  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes", "snake-pit", "trust-boulder"] as const;
+  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes", "snake-pit", "trust-boulder", "life-boulder"] as const;
 // moving races: the camera follows the race, labels ride above the heads; stationary challenges: the Zone A scoreboard
 export type RaceLayout = (typeof RACE_LAYOUTS)[number];
 export const MOVING: readonly RaceLayout[] = ["rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine", "build-with-haters"];
@@ -130,6 +130,8 @@ export const CAM_STYLE: Record<RaceLayout, CamStyle> = {
   "snake-pit": FIXED_WIDE,
   // Trust Boulder (O3aRzp5hKFw, Codex Dec 11 measured prep): one wide shot; the scene eases its own reframe to the wide by 3.0 s
   "trust-boulder": FIXED_WIDE,
+  // Life Doesn't Get Easier (I_NoDX7v3ms, Codex Dec 11 measured prep): the studio stays 1:1; the scene runs its own follow camera
+  "life-boulder": FIXED_WIDE,
 };
 export const camStyle = (r: RaceSpec): CamStyle => CAM_STYLE[r.layout] ?? CAM_STYLE["barbell-elimination"];
 // key offsets in ticks — scripts/race_studio.py (attention_moments) mirrors these numbers

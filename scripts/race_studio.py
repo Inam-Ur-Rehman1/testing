@@ -141,8 +141,12 @@ TAUNT = "TOO SLOW"
 # ElevenLabs music rotation (user, 2026-12-04): public/audio/race-track-1..4.mp3 are generated ON DEMAND only
 # (scripts/generate-elevenlabs-music.py / Actions → "ElevenLabs music tracks") and committed; the scheduled runs just rotate
 # across the committed files (0 credits) and fall back to the per-video procedural synth when none is there.
-MUSIC_TRACKS = [f"race-track-{i}.mp3" for i in range(1, 9)]  # 5–8 = slowed phonk (5–6 2026-12-04, 7–8 2026-12-07)
-LEVER_STYLE = "slowed-phonk"  # the track style every active layout prefers (race-tracks.json "style"; v3: all six, not only smart-vs-hard)
+# Owner via Gemini, Dec 11 2026 10:19 PM / 11:18 PM PKT: new builds use ONLY the heavy super-slowed phonk pool phonk-heavy-N
+# (ElevenLabs music_v2_5 on the Starter plan, style "heavy-phonk"); race-track-1..8 are retired for new builds — they stay in
+# the repo for delivered videos and the paused Codex stories (story.ts StoryOptions.music), never in this rotation.
+MUSIC_TRACKS = [f"phonk-heavy-{i}.mp3" for i in range(1, 13)]
+RETIRED_TRACKS = tuple(f"race-track-{i}.mp3" for i in range(1, 9))  # 1–4 synth / phonk drive, 5–8 slowed phonk (Dec 4 / Dec 7)
+LEVER_STYLE = "heavy-phonk"  # the track style every active layout prefers (race-tracks.json "style")
 PHONK_LAYOUTS = ACTIVE
 MUSIC_MANIFEST = ROOT / "public" / "audio" / "race-tracks.json"
 SFX_PACK = {"impact": "eleven-impact", "whoosh": "eleven-whoosh"}

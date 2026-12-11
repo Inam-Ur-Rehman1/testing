@@ -65,6 +65,22 @@
       "order": "owner via Gemini Dec 11 10:19 PM / 11:18 PM PKT: new heavy super-slowed phonk pool, replaces race-track-1..8 on new builds"
     },
     {
+      "file": "phonk-heavy-7.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2_5",
+      "seconds": 50.0,
+      "format": "mp3_44100_128",
+      "instrumental": true,
+      "style": "heavy-phonk",
+      "loudness_lufs": -10.1,
+      "prompt": "Heavy super-slowed dark Brazilian funk phonk instrumental at 79 BPM, one continuous driving groove with no breaks, no stops, no silent gaps and no fade-out. From the very first beat: a deep distorted 808 sub-bass, a hard punchy kick, a heavy half-time clap-snare, a sparse swung cowbell figure and a dark minor synth stab. A slow uplifting build in intensity over the length without ever dropping out. Uncluttered mids leave room for a narrator. Instrumental only: no vocals, no voice, no spoken words, no choir, no lyrics.",
+      "licence": "commercial:starter",
+      "generated": "2026-12-12",
+      "usable_s": 49.6,
+      "bpm": "79 (prompt); measured ~77–85 (half of the 154–169 kick-band peaks)",
+      "order": "owner via Gemini Dec 11 10:19 PM / 11:18 PM PKT: new heavy super-slowed phonk pool, replaces race-track-1..8 on new builds; continuous groove (no stop-breaks) for Life Doesn't Get Easier"
+    },
+    {
       "file": "race-track-1.mp3",
       "source": "elevenlabs:music",
       "model": "music_v2_5",
