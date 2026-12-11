@@ -345,7 +345,7 @@ def normalize_music(v):
     import re
     m = v["race"].setdefault("music", {})
     track, audio = m.get("track"), v.get("audio")
-    cached = lambda x: isinstance(x, str) and re.fullmatch(r"race-track-\d+\.mp3", x)
+    cached = lambda x: isinstance(x, str) and re.fullmatch(r"(?:race-track|phonk-heavy)-\d+\.mp3", x)
     if track and not audio and cached(track):
         v["audio"] = track
         return True
