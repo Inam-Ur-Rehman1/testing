@@ -16,4 +16,7 @@ export type LayoutKit = {
   // stationary challenges: the Zone A scoreboard (live hub + one cell per racer) replaces the header and the floor labels
   board?: (r: RaceSpec, f: number) => { hub: { label: string; value: string; popAge?: number }; cells: BoardCell[] };
   world?: (r: RaceSpec) => World; // the scene's size when it is bigger than the 1080 × 1920 stage (the escape chase)
+  // the layout draws its own HUD (bet / callouts / counters / end prompt) in the scene, e.g. counter cells aligned to its columns:
+  // the studio then draws no Header / Scoreboard / EndPrompt and no HUD scrim (snake-pit, Dec 11)
+  ownHud?: boolean;
 };

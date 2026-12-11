@@ -31,5 +31,9 @@
   "20261211-08": {
     "fixture": "config/fixtures/results-discipline-not-luck.json",
     "why": "Gemini Dec 11 10:16 AM PKT [SCRIPT APPROVED FOR CLAUDE CODE — 1 PM: RESULTS COME FROM DISCIPLINE (3bj8Bg38Orw)]: voiced reference build (Adam VO), single slot only, live only after Codex [QA PASSED]"
+  },
+  "20261211-22": {
+    "fixture": "config/fixtures/snake-pit-who-reaches-rim.json",
+    "why": "Codex Dec 11 [READY FOR CLAUDE CODE | TESTING | SNAKE PIT — MEASURED BUILD HANDOFF] + owner priority relay 3:17 PM PKT (via Gemini, build ahead of slots): voiced reference build (Adam VO), 3 AM PKT Dec 12 = the next free slot after The Shredder (moves to 9 AM if Shredder takes 3 AM), single slot only, live only after Codex [QA PASSED]"
   }
 }

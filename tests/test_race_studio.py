@@ -2925,3 +2925,57 @@ class ResultsDisciplineTests(unittest.TestCase):
         self.assertIn("export const CUT = 12.5, END = 31.9, FINAL = 30.5;", src)
         self.assertIn("return lerp(440, STOP_X,", src)  # the car's front is already well inside the frame at 0
         self.assertIn("export const GREEN_AT = 9.4;", src)  # red until 9.4 s, green again at the callback
+
+
+class SnakePitTests(unittest.TestCase):
+    """Who Climbs Out Of The Snake Pit (6ihRQA-FeJA, 35.9667 s) — Codex Dec 11 [READY FOR CLAUDE CODE | TESTING | SNAKE PIT — MEASURED BUILD HANDOFF]."""
+    FIX = ROOT / "config/fixtures/snake-pit-who-reaches-rim.json"
+
+    def test_the_fixture_matches_the_reference_runtime_and_passes_its_checks(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["race"]["layout"], v["race"]["seconds"], v["reference"]), ("snake-pit", 35.967, {"id": "6ihRQA-FeJA", "seconds": 35.9667}))
+        self.assertEqual(round(v["race"]["seconds"] * 60), 2158)
+        self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v), [])
+        self.assertEqual((v["race"]["header"], v["race"]["end_prompt"], v["upload_meta"]["title"]), ("WHO REACHES THE RIM FIRST?", "WHICH WOULD YOU CHOOSE?", "Who Reaches the Rim First? #shorts"))
+        # the reference's result: red reaches the rim first, so history records OBSESSION; DISCIPLINE stays the drawn hero
+        self.assertEqual([r["name"] for r in v["race"]["racers"] if r.get("winner")], ["OBSESSION"])
+
+    def test_seven_adam_lines_are_audible_inside_codex_cue_windows_after_each_arrival(self):
+        vo = json.loads(self.FIX.read_text())["race"]["voiceover"]
+        windows = [(0.3, 2.0), (3.15, 5.9), (9.3, 12.0), (16.0, 18.9), (22.3, 25.4), (31.45, 33.3), (34.05, 35.6)]
+        self.assertEqual([l["voice"] for l in vo], ["pNInz6obpgDQGcFmaJgB"] * 7)
+        self.assertTrue(all(l["licence"] == "commercial:starter" for l in vo))
+        for l, (a, b) in zip(vo, windows):
+            pad = 0.08  # each clip keeps 0.08 s of air before the first word
+            self.assertTrue(a <= l["at"] + pad and l["at"] + l["dur"] <= b, l["text"])
+        self.assertGreater(vo[5]["at"] + 0.08, 31.3)  # "Red reached the rim first." after red tops out
+        self.assertGreater(vo[6]["at"] + 0.08, 33.75)  # "Discipline made it too." after DISCIPLINE tops out
+        self.assertLessEqual(vo[-1]["at"] + vo[-1]["dur"], 35.967 - 0.5)
+
+    def test_columns_counters_and_arrivals_follow_the_handoff(self):
+        src = (ROOT / "src/templates/race/SnakePit.tsx").read_text()
+        self.assertIn('export const NAMES = ["MOTIVATION", "DISCIPLINE", "OBSESSION", "MADNESS"] as const;', src)
+        self.assertIn("export const COL_X = [100, 297, 494, 691] as const;", src)
+        self.assertIn("export const COL_W = 190, TOP = 430, BOT = 1720, RIM = 640;", src)
+        self.assertIn("export const ARRIVE = { obs: 31.3, dis: 33.75 } as const;", src)
+        self.assertIn("export const POSSESSED_AT = 24.0, TRANSFORM = 21.5;", src)
+        self.assertIn('"snake-pit": FIXED_WIDE', (ROOT / "src/templates/race/spec.ts").read_text())
+
+    def test_every_sampled_counter_in_the_handoff_is_a_height_key(self):
+        src = (ROOT / "src/templates/race/SnakePit.tsx").read_text()
+        rows = re.findall(r"^  \[(\[[^\n]*\]),$", src.split("export const HEIGHTS")[1].split("];")[0] + "\n", re.M)
+        keys = [dict((float(a), float(b)) for a, b in re.findall(r"\[([\d.]+), ([\d.]+)\]", r)) for r in rows]
+        self.assertEqual(len(keys), 4)
+        samples = {4.5: (19, 10, 14, 9), 8.5: (19, 28, 40, 0), 13.0: (45, 47, 59, 0), 17.5: (45, 60, 52, 31), 20.0: (54, 67, 52, 54),
+                   24.0: (35, 89, 72, 62), 27.6: (36, 104, 98, 97), 30.8: (37, 113, 116, 58), 31.5: (37, 115, 120, 58), 33.75: (37, 120, 120, 58)}
+        for t, vals in samples.items():
+            for k, v in enumerate(vals):
+                got = keys[k].get(t, None)
+                if got is None:  # held after the last key (the two that reached the rim)
+                    got = keys[k][max(x for x in keys[k] if x <= t)]
+                self.assertEqual(got, v, (t, k))
+        self.assertEqual((keys[2][31.1], keys[2][31.3]), (119, 120))
+
+    def test_the_3_am_pin_points_at_the_voiced_fixture(self):
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        self.assertEqual(pins["20261211-22"]["fixture"], "config/fixtures/snake-pit-who-reaches-rim.json")

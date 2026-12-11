@@ -19,6 +19,7 @@ import { puck } from "./Puck";
 import { stone } from "./Stone";
 import { stairs } from "./Stairs";
 import { results } from "./Results";
+import { snakePit } from "./SnakePit";
 
 export const KITS: Record<RaceLayout, LayoutKit> = {
   "barbell-elimination": barbell,
@@ -34,6 +35,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "stone-roll": stone,
   "stair-climb": stairs,
   "street-montage": results,
+  "snake-pit": snakePit,
 };
 
 // Sound: the per-video synth track (scripts/generate-audio-assets.py --race, exactly as long as the video) hits at 0.00 s — a
@@ -165,8 +167,8 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
   // Dec 10: (1−1)/(1−1) = NaN made rgba(…,NaN) and the browser dropped the whole scrim)
   const span = camStyle(r).close - camStyle(r).wideZ;
   const busy = span > 1e-6 ? clamp((cam.z - camStyle(r).wideZ) / span) : 0;
-  const scrim = !NO_SCRIM.has(r.layout);
-  const board = kit.board?.(r, f);
+  const scrim = !NO_SCRIM.has(r.layout) && !kit.ownHud;
+  const board = kit.ownHud ? undefined : kit.board?.(r, f); // a layout with its own HUD draws its counters itself
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       {/* v3 (user, 2026-12-07): full-bleed 9:16 — the scene fills the whole frame (no letterbox bars); the camera moves the
@@ -186,11 +188,11 @@ export const RaceStudio: React.FC<{ video: VideoSpec }> = ({ video }) => {
       </AbsoluteFill>
       {/* HUD — Zone A: the live counter + bet, on screen at frame 0, giving way to the debate prompt at the end (no brand card) */}
       {board ? <Scoreboard bet={r.header} hub={board.hub} cells={board.cells} hide={hide} />
-        : <Header live={kit.live?.(r, f)} bet={r.header} hide={hide} livePop={livePop} />}
+        : kit.ownHud ? null : <Header live={kit.live?.(r, f)} bet={r.header} hide={hide} livePop={livePop} />}
       {/* Zone C: the fail callouts and the DAYS LATER cards */}
       {r.racers.map((x, i) => { const at = x.out ?? x.slip; return at !== undefined && x.callout ? <Callout key={i} text={x.callout} at={fr(at) + 2} /> : null; })}
       {(r.events ?? []).map((e, i) => <JumpCard key={i} text={e.card} at={fr(e.at)} />)}
-      <EndPrompt text={r.end_prompt} at={promptAt} />
+      {!kit.ownHud && <EndPrompt text={r.end_prompt} at={promptAt} />}
       {/* v3: the winner's 0.4 s celebration, then the 2–3 word punchline stamp over the final 0.6 s, looping straight to frame 0 */}
       {r.stamp && <Stamp text={r.stamp} at={promptAt} />}
       <Grain />
