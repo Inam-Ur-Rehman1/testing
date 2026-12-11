@@ -3158,3 +3158,20 @@ console.log(JSON.stringify({{ worst, catchF: Math.ceil(BEAT.catch * 60) }}));
         self.assertGreaterEqual(x, 100); self.assertLessEqual(x + w, 880)
         self.assertGreaterEqual(y, 220); self.assertLessEqual(y + h, 360)
         self.assertIn('fit(PROMPT, 56, 40, 680)', src)  # one line, <= 60 px, <= 680 px wide
+
+    def test_the_3d_rock_is_a_baked_transparent_layer_frame_for_frame_with_the_scene(self):
+        # owner Dec 11 7:57 PM PKT "3D use krwo": one lit mesh baked in the isolated R&D bench; production plays the file
+        src = (ROOT / RACE_DIR / "TrustBoulder.tsx").read_text()
+        self.assertIn("ROCK_3D = true", src)
+        self.assertNotRegex(src, r"from\s+[\"'](three|@remotion/three|@react-three/fiber)[\"']")
+        webm = ROOT / "public/race/trust-rock-3d.webm"
+        self.assertTrue(webm.exists())
+        if not shutil.which("ffprobe"):
+            self.skipTest("ffprobe not installed")
+        out = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries",
+                              "stream=codec_name,width,height,r_frame_rate,nb_read_frames:stream_tags=alpha_mode", "-of", "json", str(webm)],
+                             capture_output=True, text=True, check=True).stdout
+        s = json.loads(out)["streams"][0]
+        tags = {k.lower(): v for k, v in s.get("tags", {}).items()}
+        self.assertEqual((s["codec_name"], s["width"], s["height"], s["r_frame_rate"], int(s["nb_read_frames"]), tags.get("alpha_mode")),
+                         ("vp9", 600, 600, "60/1", 1044, "1"))

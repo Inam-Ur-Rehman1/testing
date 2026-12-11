@@ -1,4 +1,5 @@
 import React from "react";
+import { OffthreadVideo, staticFile } from "remotion";
 import { sans } from "../../fonts";
 import { joints, type Pose } from "../viral/rig";
 import { Racer, measure, pop, useTick } from "./fx";
@@ -249,9 +250,10 @@ const Keyed: React.FC<{ t: number }> = ({ t }) => {
     </g>
   );
 };
-const RockShape: React.FC<{ t: number }> = ({ t }) => {
+const RockShape: React.FC<{ t: number; shadowOnly?: boolean }> = ({ t, shadowOnly }) => {
   const k = rockAt(t);
   if (!k.vis) return null;
+  if (shadowOnly) return <ellipse cx={P1(k.x)} cy={P1(k.y + ROCK.r - 4)} rx={ROCK.r * 0.9} ry={12} fill="#000" opacity={k.x <= EDGE_L ? 0.35 : 0} />;
   const r = ROCK.r, pts = Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * Math.PI * 2, w = 1 - 0.0175 * (1 + Math.sin(i * 2.3)) - 0.01 * (1 + Math.cos(i * 4.1)); /* never past r: x ≥ 100 while held */ return `${P1(Math.cos(a) * r * w)},${P1(Math.sin(a) * r * w)}`; }).join(" ");
   return (
     <g transform={`translate(${P1(k.x)} ${P1(k.y)})`}>
@@ -267,6 +269,22 @@ const RockShape: React.FC<{ t: number }> = ({ t }) => {
       {/* a fixed top-left highlight (light from the sun, not spinning with the rock) */}
       <ellipse cx={-r * 0.35} cy={-r * 0.45} rx={r * 0.35} ry={r * 0.18} fill="#fff" opacity={0.08} />
     </g>
+  );
+};
+// the 3D rock (owner Dec 11 7:57 PM PKT "3D use krwo"): ONE lit mesh baked in the isolated R&D bundle
+// (the isolated R&D bench: TrustRock3D.tsx → bake-trust-rock.sh) to a transparent VP9 layer, 300×300 scene px at 2×, centred
+// on the rock, one video frame per scene frame. No WebGL in this bundle. Its silhouette is ROCK_PTS turned by the same spin,
+// so the palms (placed on that outline) stay on the stone. ROCK_3D false = the flat 2D rock.
+export const ROCK_3D = true, ROCK_3D_SRC = "race/trust-rock-3d.webm", ROCK_3D_WIN = 300;
+const camCss = (t: number) => { const c = camAt(t); return `translate(540px, 960px) scale(${P1(c.z * 1000) / 1000}) translate(${P1(-c.x)}px, ${P1(-c.y)}px)`; };
+const Rock3D: React.FC<{ t: number }> = ({ t }) => {
+  const k = rockAt(t);
+  if (!k.vis) return null;
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transformOrigin: "0 0", transform: camCss(t), pointerEvents: "none" }}>
+      <OffthreadVideo src={staticFile(ROCK_3D_SRC)} transparent muted
+        style={{ position: "absolute", left: P1(k.x - ROCK_3D_WIN / 2), top: P1(k.y - ROCK_3D_WIN / 2), width: ROCK_3D_WIN, height: ROCK_3D_WIN }} />
+    </div>
   );
 };
 // dust from the chasm when the ledge goes (covers the pair's disappearance) and when the rock wedges
@@ -308,38 +326,56 @@ const Scene: React.FC<{ race: RaceSpec }> = () => {
   const ledgeT = `translate(0 ${P1(LEDGE.drop(t))}) rotate(${P1(-LEDGE.tilt(t))} ${SEAM} ${DECK + 300})`;
   const warnGlow = smooth(win(t, BEAT.warn - 0.65, BEAT.warn)) * (1 - smooth(win(t, 12.8, 13.5)));
   const hero = heroPose(t), hj = joints(hero);
+  const camT = `translate(540 960) scale(${P1(cam.z * 1000) / 1000}) translate(${P1(-cam.x)} ${P1(-cam.y)})`;
+  const svgProps = { width: 1080, height: 1920, viewBox: "0 0 1080 1920", style: { position: "absolute", left: 0, top: 0, overflow: "visible" } as React.CSSProperties };
+  const flat = !ROCK_3D;
+  // layered so the baked 3D rock can sit between SVG layers: back (set, pair, rock shadow) · rock while held · hero ·
+  // rock once released (it rolls past IN FRONT of him) · front (rubble keys, dust) + the HUD in screen space
   return (
-    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-      <defs>
-        <linearGradient id="tbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1d1630" /><stop offset="0.45" stopColor="#7a3f4a" /><stop offset="0.62" stopColor="#e2895a" /><stop offset="1" stopColor="#2a1c24" /></linearGradient>
-        <linearGradient id="tbChasm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2a1c16" /><stop offset="0.35" stopColor="#0b0706" /><stop offset="1" stopColor="#000" /></linearGradient>
-        <radialGradient id="tbRock" cx="0.35" cy="0.3" r="0.85"><stop offset="0" stopColor="#9a8c7e" /><stop offset="0.6" stopColor="#6b5f55" /><stop offset="1" stopColor="#40372f" /></radialGradient>
-      </defs>
-      <g transform={`translate(540 960) scale(${P1(cam.z * 1000) / 1000}) translate(${P1(-cam.x)} ${P1(-cam.y)})`}>
-        <Backdrop t={t} />
-        <Banks t={t} />
-        {/* the pair ride the ledge as it goes (same transform), fading into the dark */}
-        {pair.map((p, i) => p.alpha > 0.01 && (
-          <g key={i} transform={t >= BEAT.give ? ledgeT : undefined} opacity={P1(p.alpha)}>
-            <Racer pose={p.pose} color={PAIR[i]} glow={0.35} dim={0.92} />
-          </g>
-        ))}
-        {/* held: the rock behind the hero (his palms on it); released: it rolls past IN FRONT of him into the cradle */}
-        {t < BEAT.release && <RockShape t={t} />}
-        <Racer pose={hero} color={HERO} focus="cyan" glow={1} prop="headband" chaos={{ calm: 1 }} />
-        {/* the palms: small light caps on the resolved hand tips, so both read as bearing on the rock */}
-        {t >= BEAT.catch - 0.05 && t < BEAT.release + 0.3 && [hj.aF.h, hj.aB.h].map((h, i) => <circle key={i} cx={P1(h[0])} cy={P1(h[1])} r={8} fill="#E6F6FF" stroke="#38BDF8" strokeWidth={2} opacity={P1(smooth(win(t, BEAT.catch - 0.05, BEAT.catch + 0.1)) * (1 - smooth(win(t, BEAT.release, BEAT.release + 0.3))))} />)}
-        {/* the warning: he turns his head to the pair and calls out — three arcs travel from his head toward them */}
-        {warnGlow > 0.02 && [0, 1, 2].map((k) => { const ph = (t * 1.6 + k / 3) % 1, rr = 44 + 56 * ph; return (
-          <path key={k} d={`M ${P1(hj.head[0] + rr * Math.cos(-0.6))} ${P1(hj.head[1] + rr * Math.sin(-0.6))} A ${P1(rr)} ${P1(rr)} 0 0 1 ${P1(hj.head[0] + rr * Math.cos(0.6))} ${P1(hj.head[1] + rr * Math.sin(0.6))}`}
-            fill="none" stroke="#7DD3FC" strokeWidth={6} strokeLinecap="round" opacity={P1(warnGlow * (1 - 0.8 * ph))} />); })}
-        {t >= BEAT.release && <RockShape t={t} />}
-        <Keyed t={t} />
-        <Dust t={t} at={13.15} x={800} y={1300} size={170} span={1.1} />
-        <Dust t={t} at={BEAT.wedge - 0.05} x={ROCK.wedge[0]} y={ROCK.wedge[1] + 60} size={150} span={0.9} />
-      </g>
-      <Hud t={t} />
-    </svg>
+    <>
+      <svg {...svgProps}>
+        <defs>
+          <linearGradient id="tbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1d1630" /><stop offset="0.45" stopColor="#7a3f4a" /><stop offset="0.62" stopColor="#e2895a" /><stop offset="1" stopColor="#2a1c24" /></linearGradient>
+          <linearGradient id="tbChasm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2a1c16" /><stop offset="0.35" stopColor="#0b0706" /><stop offset="1" stopColor="#000" /></linearGradient>
+          <radialGradient id="tbRock" cx="0.35" cy="0.3" r="0.85"><stop offset="0" stopColor="#9a8c7e" /><stop offset="0.6" stopColor="#6b5f55" /><stop offset="1" stopColor="#40372f" /></radialGradient>
+        </defs>
+        <g transform={camT}>
+          <Backdrop t={t} />
+          <Banks t={t} />
+          {/* the pair ride the ledge as it goes (same transform), fading into the dark */}
+          {pair.map((p, i) => p.alpha > 0.01 && (
+            <g key={i} transform={t >= BEAT.give ? ledgeT : undefined} opacity={P1(p.alpha)}>
+              <Racer pose={p.pose} color={PAIR[i]} glow={0.35} dim={0.92} />
+            </g>
+          ))}
+          {!flat && <RockShape t={t} shadowOnly />}
+          {/* held: the rock behind the hero (his palms on it); released: it rolls past IN FRONT of him into the cradle */}
+          {flat && t < BEAT.release && <RockShape t={t} />}
+        </g>
+      </svg>
+      {!flat && t < BEAT.release && <Rock3D t={t} />}
+      <svg {...svgProps}>
+        <g transform={camT}>
+          <Racer pose={hero} color={HERO} focus="cyan" glow={1} prop="headband" chaos={{ calm: 1 }} />
+          {/* the palms: small light caps on the resolved hand tips, so both read as bearing on the rock */}
+          {t >= BEAT.catch - 0.05 && t < BEAT.release + 0.3 && [hj.aF.h, hj.aB.h].map((h, i) => <circle key={i} cx={P1(h[0])} cy={P1(h[1])} r={8} fill="#E6F6FF" stroke="#38BDF8" strokeWidth={2} opacity={P1(smooth(win(t, BEAT.catch - 0.05, BEAT.catch + 0.1)) * (1 - smooth(win(t, BEAT.release, BEAT.release + 0.3))))} />)}
+          {/* the warning: he turns his head to the pair and calls out — three arcs travel from his head toward them */}
+          {warnGlow > 0.02 && [0, 1, 2].map((k) => { const ph = (t * 1.6 + k / 3) % 1, rr = 44 + 56 * ph; return (
+            <path key={k} d={`M ${P1(hj.head[0] + rr * Math.cos(-0.6))} ${P1(hj.head[1] + rr * Math.sin(-0.6))} A ${P1(rr)} ${P1(rr)} 0 0 1 ${P1(hj.head[0] + rr * Math.cos(0.6))} ${P1(hj.head[1] + rr * Math.sin(0.6))}`}
+              fill="none" stroke="#7DD3FC" strokeWidth={6} strokeLinecap="round" opacity={P1(warnGlow * (1 - 0.8 * ph))} />); })}
+          {flat && t >= BEAT.release && <RockShape t={t} />}
+        </g>
+      </svg>
+      {!flat && t >= BEAT.release && <Rock3D t={t} />}
+      <svg {...svgProps}>
+        <g transform={camT}>
+          <Keyed t={t} />
+          <Dust t={t} at={13.15} x={800} y={1300} size={170} span={1.1} />
+          <Dust t={t} at={BEAT.wedge - 0.05} x={ROCK.wedge[0]} y={ROCK.wedge[1] + 60} size={150} span={0.9} />
+        </g>
+        <Hud t={t} />
+      </svg>
+    </>
   );
 };
 
