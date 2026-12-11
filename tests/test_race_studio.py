@@ -3175,3 +3175,44 @@ console.log(JSON.stringify({{ worst, catchF: Math.ceil(BEAT.catch * 60) }}));
         tags = {k.lower(): v for k, v in s.get("tags", {}).items()}
         self.assertEqual((s["codec_name"], s["width"], s["height"], s["r_frame_rate"], int(s["nb_read_frames"]), tags.get("alpha_mode")),
                          ("vp9", 600, 600, "60/1", 1044, "1"))
+
+
+class HeavyPhonkPoolTests(unittest.TestCase):
+    """Owner via Gemini, Dec 11 10:19 / 11:18 PM PKT: a NEW pool of heavy super-slowed dark phonk / Brazilian funk
+    instrumentals (ElevenLabs Music, Starter = commercial) replaces race-track-1..8 on Snake Pit, Trust Boulder, Life and
+    every later build."""
+    POOL = [f"phonk-heavy-{i}.mp3" for i in range(1, 5)]
+
+    def test_pool_is_cached_licensed_instrumental_and_loops_by_the_same_rule(self):
+        man = {x["file"]: x for x in json.loads((ROOT / "public/audio/race-tracks.json").read_text())["tracks"]}
+        for f in self.POOL:
+            self.assertTrue((ROOT / "public/audio" / f).exists(), f)
+            x = man[f]
+            self.assertTrue(x["licence"].startswith("commercial:"), f)
+            self.assertTrue(x["instrumental"], f)
+            self.assertEqual(x["style"], "heavy-phonk")
+            self.assertGreaterEqual(x["usable_s"], 46.0, f)  # one pass covers a 45.7 s reference (Life) with no loop
+            self.assertTrue(rs.is_cached_track(f), f)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg to decode the tracks")
+    def test_usable_s_matches_the_decoded_audio(self):
+        import numpy as np
+        SR, WIN = 44100, 2205
+        man = {x["file"]: x for x in json.loads((ROOT / "public/audio/race-tracks.json").read_text())["tracks"]}
+        for f in self.POOL:
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / "public/audio" / f), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                                 capture_output=True, check=True).stdout
+            a = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+            w = a[: len(a) // WIN * WIN].reshape(-1, WIN)
+            db = 20 * np.log10(np.sqrt((w ** 2).mean(axis=1)) + 1e-12)
+            loud = np.where(db > rs.USABLE_DB)[0]
+            self.assertAlmostEqual((loud[-1] + 1) * WIN / SR, man[f]["usable_s"], delta=0.051, msg=f)
+            self.assertGreater(db[:2].mean(), -30, f)  # music from 0.00 s (no silent lead-in)
+
+    def test_snake_pit_plays_a_new_pool_track_in_one_pass(self):
+        v = json.loads((ROOT / "config/fixtures/snake-pit-who-reaches-rim.json").read_text())
+        self.assertEqual(v["audio"], "phonk-heavy-1.mp3")
+        self.assertEqual(v["race"]["music"]["track"], "phonk-heavy-1.mp3")
+        self.assertNotRegex(v["audio"], r"^race-track-")
+        self.assertGreaterEqual(v["race"]["music"]["loop_s"], v["race"]["seconds"])  # no loop seam inside the video
+        self.assertEqual(rs.music_loop_failures(v), [])
