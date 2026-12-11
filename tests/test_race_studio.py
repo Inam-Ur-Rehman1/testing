@@ -2961,6 +2961,17 @@ class SnakePitTests(unittest.TestCase):
         self.assertIn("export const POSSESSED_AT = 24.0, TRANSFORM = 21.5;", src)
         self.assertIn('"snake-pit": FIXED_WIDE', (ROOT / "src/templates/race/spec.ts").read_text())
 
+    def test_one_arrival_event_counter_contact_and_cue_with_a_blended_reach(self):
+        # Codex preflight on 84f574c: 120 m only from the contact frame (F1878 red / F2025 blue), the reach blended over 9 frames
+        src = (ROOT / "src/templates/race/SnakePit.tsx").read_text()
+        self.assertIn("Math.min(arrived(k, t) ? 120 : 119,", src)
+        self.assertIn("const frameOf = (t: number) => Math.round(t * 60);", src)
+        self.assertIn("export const REACH = 0.15, SUPPORT = 0.12, HAUL = 0.6;", src)
+        self.assertEqual((round(31.3 * 60), round(33.75 * 60)), (1878, 2025))
+        self.assertIn('q("chime", ARRIVE.dis, 0.28)', src)  # DISCIPLINE's softer cue, no second winner burst
+        self.assertIn("<SoftArrive x={c} y={LIP} t={t} at={ARRIVE.dis} />", src)
+        self.assertNotIn("at={fr(ARRIVE.dis)}", src)
+
     def test_every_sampled_counter_in_the_handoff_is_a_height_key(self):
         src = (ROOT / "src/templates/race/SnakePit.tsx").read_text()
         rows = re.findall(r"^  \[(\[[^\n]*\]),$", src.split("export const HEIGHTS")[1].split("];")[0] + "\n", re.M)

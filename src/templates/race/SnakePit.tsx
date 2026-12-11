@@ -62,7 +62,7 @@ export const HEIGHTS: K[] = [
 ];
 export const heightOf = (k: number, t: number) => kf(HEIGHTS[k], t);
 // the counter follows the body, a beat late on a fall (the body visibly slides before the number drops)
-export const countOf = (k: number, t: number) => Math.max(0, Math.min(120, Math.round(Math.max(heightOf(k, t), heightOf(k, Math.max(0, t - 0.25))))));
+export const countOf = (k: number, t: number) => Math.max(0, Math.min(arrived(k, t) ? 120 : 119, Math.round(Math.max(heightOf(k, t), heightOf(k, Math.max(0, t - 0.25))))));
 const vel = (k: number, t: number) => (heightOf(k, t) - heightOf(k, t - 0.1)) / 0.1;
 
 // ── the climbing gait: every hand and foot sits on a world-space hold while the hips move; it lets go only to reach the next ─
@@ -84,35 +84,81 @@ const holdsOf = (k: number) => {
 };
 
 type Fig = { pose: Pose; strain: number; fury: number; spin: number };
-// a hanging / climbing pose at hip height `hip` with the gait at climbed distance d
-const climbPose = (k: number, d: number, hip: number, t: number): Pose => {
+type Pt = number[];
+// where the four limbs are at climbed distance d (hands / feet on holds, the one that is reaching lifted off the wall)
+const gait = (k: number, d: number) => {
   const c = cx(k), hA = limb(k, d, OFF.hA), hB = limb(k, d, OFF.hB), fA = limb(k, d, OFF.fA), fB = limb(k, d, OFF.fB);
-  const sway = 5 * Math.sin((d / STEP[k]) * Math.PI);
-  const hand = (l: ReturnType<typeof limb>, side: number) => [c + side * (30 + 14 * l.moving), H0 + HAND_R - l.idx * STEP[k] - 8 * l.moving];
-  const foot = (l: ReturnType<typeof limb>, side: number) => [c + side * (22 + 10 * l.moving), H0 + FOOT_R - l.idx * STEP[k] - 10 * l.moving];
-  return solvePose(S, [c + sway, hip], 0, [hand(hA, -1), hand(hB, 1)], [foot(fA, -1), foot(fB, 1)], 1, -12 + 3 * Math.sin(t * 2));
+  const hand = (l: ReturnType<typeof limb>, side: number): Pt => [c + side * (30 + 14 * l.moving), H0 + HAND_R - l.idx * STEP[k] - 8 * l.moving];
+  const foot = (l: ReturnType<typeof limb>, side: number): Pt => [c + side * (22 + 10 * l.moving), H0 + FOOT_R - l.idx * STEP[k] - 10 * l.moving];
+  // the same limb on its nearest real hold (planted), for the final reach
+  const holdH = (l: ReturnType<typeof limb>, o: number, side: number): Pt => [c + side * 30, H0 + HAND_R - (Math.round(l.idx + o) - o) * STEP[k]];
+  const holdF = (l: ReturnType<typeof limb>, o: number, side: number): Pt => [c + side * 22, H0 + FOOT_R - (Math.round(l.idx + o) - o) * STEP[k]];
+  return { hands: [hand(hA, -1), hand(hB, 1)], feet: [foot(fA, -1), foot(fB, 1)], heldHands: [holdH(hA, OFF.hA, -1), holdH(hB, OFF.hB, 1)], heldFeet: [holdF(fA, OFF.fA, -1), holdF(fB, OFF.fB, 1)] };
 };
-// a slide: hands scrape up the wall, legs dangle and kick
-const slidePose = (k: number, hip: number, t: number): Pose => {
-  const c = cx(k), w = Math.sin(t * 22);
-  return solvePose(S, [c, hip], 0, [[c - 34, hip - 150 + 10 * w], [c + 34, hip - 150 - 10 * w]], [[c - 26 + 8 * w, hip + 104], [c + 26 - 8 * w, hip + 100]], 1, -18);
+const mixP = (a: Pt, b: Pt, u: number): Pt => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
+// a hanging / climbing pose at hip height `hip` with the gait at climbed distance d
+type Targets = { hip: Pt; hands: Pt[]; feet: Pt[]; head: number; torso: number };
+// the climbing gait, eased into a slide (hands scrape up the wall, legs dangle and kick) by `sl` (0 → 1) — never a one-frame
+// switch between the two
+const climbTargets = (k: number, d: number, hip: number, t: number, sl: number): Targets => {
+  const c = cx(k), w = Math.sin(t * 22), g = gait(k, d), sway = 5 * Math.sin((d / STEP[k]) * Math.PI) * (1 - sl);
+  const sh: Pt[] = [[c - 34, hip - 150 + 10 * w], [c + 34, hip - 150 - 10 * w]], sf: Pt[] = [[c - 26 + 8 * w, hip + 104], [c + 26 - 8 * w, hip + 100]];
+  return { hip: [c + sway, hip], hands: g.hands.map((h, i) => mixP(h, sh[i], sl)), feet: g.feet.map((p, i) => mixP(p, sf[i], sl)), head: lerp(-12 + 3 * Math.sin(t * 2), -18, sl), torso: 0 };
+};
+const mixT = (a: Targets, b: Targets, u: number): Targets => ({ hip: mixP(a.hip, b.hip, u), hands: a.hands.map((h, i) => mixP(h, b.hands[i], u)), feet: a.feet.map((p, i) => mixP(p, b.feet[i], u)), head: lerp(a.head, b.head, u), torso: lerp(a.torso, b.torso, u) });
+const posed = (x: Targets): Pose => solvePose(S, x.hip, x.torso, x.hands, x.feet, 1, x.head);
+
+// ── the arrival (Codex preflight on 84f574c): ONE event per climber — the reaching hand touches the lip, the counter turns 120
+// and the cue plays on the same 60 fps frame. Over the REACH frames before it the reaching (lower) hand travels to the lip while
+// the support hand and both feet settle onto their nearest holds and stay planted; after contact the support hand follows to
+// the lip (SUPPORT s), then the weight shifts and the climber hauls over (HAUL s).
+export const REACH = 0.15, SUPPORT = 0.12, HAUL = 0.6; // 9 frames of reach at 60 fps
+export const arrivalOf = (k: number) => (k === 2 ? ARRIVE.obs : k === 1 ? ARRIVE.dis : Infinity);
+const frameOf = (t: number) => Math.round(t * 60);
+export const arrived = (k: number, t: number) => frameOf(t) >= frameOf(arrivalOf(k));
+const LIP = RIM + 2;
+const reachSide = (k: number) => { const g = gait(k, climbPx(k, arrivalOf(k) - REACH)); return g.hands[0][1] > g.hands[1][1] ? 0 : 1; };
+const lipOf = (k: number, side: number): Pt => [cx(k) + (side ? 32 : -32), LIP];
+// the planted state at contact: reaching hand on the lip, the other hand and both feet on their holds
+const contact = (k: number) => {
+  const g = gait(k, climbPx(k, arrivalOf(k) - REACH)), rs = reachSide(k);
+  const hands = g.heldHands.map((h, i) => (i === rs ? lipOf(k, i) : h));
+  return { hands, feet: g.heldFeet, rs };
+};
+const reachPose = (k: number, t: number, d: number, hip: number): Pose => {
+  const at = arrivalOf(k), w = smooth(win(t, at - REACH, at)), g = gait(k, d), c0 = contact(k);
+  const hands = g.hands.map((h, i) => mixP(h, c0.hands[i], w)), feet = g.feet.map((p, i) => mixP(p, c0.feet[i], w));
+  const sway = 5 * Math.sin((d / STEP[k]) * Math.PI) * (1 - w); // the climb's sway settles as the grips plant (no jump at the window start)
+  return solvePose(S, [cx(k) + sway, hip], 0, hands, feet, 1, lerp(-12 + 3 * Math.sin(t * 2), -18, w));
 };
 // on the rim: hauled over the lip, then crouched (POSSESSED, heaving) or kneeling upright (DISCIPLINE, steady)
 const topPose = (k: number, t: number, at: number): Pose => {
-  const c = cx(k), u = smooth(win(t, at, at + 0.7)), up = k === 1;
+  const c = cx(k), up = k === 1, c0 = contact(k);
+  const s1 = smooth(win(t, at, at + SUPPORT)), u = smooth(win(t, at + SUPPORT, at + SUPPORT + HAUL));
   const hip = lerp(H120, up ? 588 : 566, u) + (u >= 1 ? (up ? 1.5 : 4) * Math.sin(t * (up ? 2.6 : 7)) : 0);
   const lean = lerp(0, up ? 12 : 32, u);
   // DISCIPLINE kneels upright, hands resting on the thighs; POSSESSED stands hunched over, hands braced on its knees, heaving
-  const hands: number[][] = u < 1 ? [[c - 32, RIM - 4], [c + 32, RIM - 4]] : up ? [[c - 30, hip + 40], [c + 34, hip + 30]] : [[c + 16, hip + 40], [c + 30, hip + 44]];
-  const feet: number[][] = u < 0.5 ? [[c - 24, hip + 106], [c + 24, hip + 100]] : up ? [[c - 36, RIM - 2], [c + 38, RIM - 2]] : [[c - 16, RIM - 2], [c + 26, RIM - 2]];
-  return solvePose(S, [c, hip], lean, hands, feet, 1, up ? -4 : 10);
+  const onLip = c0.hands.map((h, i) => (i === c0.rs ? h : mixP(h, lipOf(k, i), s1)));
+  const handsEnd: Pt[] = up ? [[c - 30, hip + 40], [c + 34, hip + 30]] : [[c + 16, hip + 40], [c + 30, hip + 44]];
+  const feetEnd: Pt[] = up ? [[c - 36, RIM - 2], [c + 38, RIM - 2]] : [[c - 16, RIM - 2], [c + 26, RIM - 2]];
+  const hu = smooth(win(u, 0.4, 1)), fu = smooth(win(u, 0, 0.92));
+  const hands = onLip.map((h, i) => mixP(h, handsEnd[i], hu));
+  const feet = c0.feet.map((p, i) => { const q = mixP(p, feetEnd[i], fu); return [q[0], q[1] - 28 * Math.sin(Math.PI * fu)]; });
+  return solvePose(S, [c, hip], lean, hands, feet, 1, lerp(-18, up ? -4 : 10, u));
 };
 
 export const figure = (k: number, t: number): Fig => {
   const h = heightOf(k, t), d = climbPx(k, t), hip = H0 - d, v = vel(k, t);
-  const at = k === 2 ? ARRIVE.obs : k === 1 ? ARRIVE.dis : Infinity;
-  if (t >= at) return { pose: topPose(k, t, at), strain: 0, fury: 0, spin: 0 };
-  let pose = v < -6 ? slidePose(k, hip, t) : climbPose(k, d, hip, t);
+  const at = arrivalOf(k);
+  if (arrived(k, t)) return { pose: topPose(k, t, at), strain: 0, fury: 0, spin: 0 };
+  if (t >= at - REACH) return { pose: reachPose(k, t, d, hip), strain: 0, fury: k === 2 ? 0.9 : 0, spin: 0 };
+  // a slide eases in and out with the fall speed
+  let tg = climbTargets(k, d, hip, t, smooth(clamp((-v - 2) / 6)));
+  if (k === 3) { // MADNESS down in the nest (7.6–13.5): blended in and out over 0.3 s
+    const nest = smooth(win(t, 7.5, 7.9)) * (1 - smooth(win(t, 13.3, 13.7)));
+    if (nest > 0) tg = mixT(tg, { hip: [cx(3) + 6 * Math.sin(t * 5), H0 + 10], torso: 6 * Math.sin(t * 3), hands: [[cx(3) - 30, H0 - 160 - 20 * Math.abs(Math.sin(t * 4))], [cx(3) + 34, H0 - 120]], feet: [[cx(3) - 22, H0 + 96], [cx(3) + 24, H0 + 92]], head: -24 }, nest);
+  }
+  let pose = posed(tg);
   let strain = 0, fury = 0, spin = 0;
   if (k === 0) { // the ankle coil (6.0–9.8): the free leg kicks, the caught foot tugs
     const tug = bump(t, 6.0, 9.8);
@@ -126,9 +172,7 @@ export const figure = (k: number, t: number): Fig => {
     fury = t < TRANSFORM ? 0.25 + 0.5 * win(t, 4, 21) : 0.9;
   }
   if (k === 3) { // the nest struggle (7.6–13.5) and the brief inversion (19.3–20.4)
-    const nest = win(t, 7.6, 7.9) * (1 - win(t, 13.3, 13.6));
-    if (nest > 0) pose = solvePose(S, [cx(3) + 6 * Math.sin(t * 5), H0 + 10], 6 * Math.sin(t * 3), [[cx(3) - 30, H0 - 160 - 20 * Math.abs(Math.sin(t * 4))], [cx(3) + 34, H0 - 120]], [[cx(3) - 22, H0 + 96], [cx(3) + 24, H0 + 92]], 1, -24);
-    fury = 0.35 + 0.4 * nest;
+    fury = 0.35 + 0.4 * smooth(win(t, 7.5, 7.9)) * (1 - smooth(win(t, 13.3, 13.7)));
     spin = 180 * smooth(win(t, 19.3, 19.6)) * (1 - smooth(win(t, 20.1, 20.4)));
   }
   return { pose, strain, fury, spin };
@@ -171,7 +215,7 @@ const Column: React.FC<{ k: number; t: number; f: number }> = ({ k, t, f }) => {
   const x0 = COL_X[k], x1 = x0 + COL_W, c = cx(k), dim = emphasis(k, t);
   const fig = figure(k, t), warm = k === 2 ? smooth(win(t, TRANSFORM, POSSESSED_AT)) : 0;
   const daylight = 0.6 + 0.4 * smooth(win(t, 30.0, 30.8)) * (k === 1 || k === 2 ? 1 : 0);
-  const lit = (k === 2 && t >= ARRIVE.obs) || (k === 1 && t >= ARRIVE.dis);
+  const lit = arrived(k, t);
   const motDim = k === 0 ? 1 - 0.3 * smooth(win(t, 20, 26)) : 1;
   return (
     <g clipPath={`url(#spClip${k})`}>
@@ -182,16 +226,23 @@ const Column: React.FC<{ k: number; t: number; f: number }> = ({ k, t, f }) => {
         {warm > 0 && <rect x={x0} y={RIM} width={COL_W} height={BOT - RIM} fill="#ff3b1f" opacity={0.16 * warm * (0.85 + 0.15 * Math.sin(t * 6))} style={{ mixBlendMode: "screen" }} />}
         <rect x={x0} y={RIM - 10} width={COL_W} height={14} fill="#6b5a44" />
         <rect x={x0} y={RIM - 10} width={COL_W} height={4} fill="#ffe2a6" opacity={0.8 * daylight} />
-        {lit && <rect x={x0} y={TOP} width={COL_W} height={RIM - TOP} fill={`rgb(${RIMS[k]})`} opacity={0.18 * smooth(win(t, k === 2 ? ARRIVE.obs : ARRIVE.dis, (k === 2 ? ARRIVE.obs : ARRIVE.dis) + 0.4))} />}
+        {lit && <rect x={x0} y={TOP} width={COL_W} height={RIM - TOP} fill={`rgb(${RIMS[k]})`} opacity={(k === 2 ? 0.18 : 0.1) * smooth(win(t, arrivalOf(k), arrivalOf(k) + (k === 2 ? 0.4 : 0.9)))} />}
         <ColumnSnakes k={k} t={t} f={f} />
         <Climber k={k} t={t} fig={fig} dim={motDim} />
         {k === 2 && <Impact x={c} y={H0 - climbPx(2, TRANSFORM) - 30} at={fr(TRANSFORM)} size={0.7} />}
         {k === 2 && <Impact x={c} y={RIM - 30} at={fr(ARRIVE.obs)} size={0.6} />}
-        {k === 1 && <Impact x={c} y={RIM - 30} at={fr(ARRIVE.dis)} size={0.6} />}
+        {/* DISCIPLINE's arrival is a quiet, distinct accent (a slow blue ring), never a second winner burst */}
+        {k === 1 && <SoftArrive x={c} y={LIP} t={t} at={ARRIVE.dis} />}
       </g>
       <rect x={x0} y={TOP} width={COL_W} height={BOT - TOP} fill="none" stroke={k === 1 ? "rgba(56,189,248,0.6)" : k === 2 && warm > 0 ? `rgba(239,68,68,${P1(0.25 + 0.4 * warm)})` : "rgba(255,255,255,0.12)"} strokeWidth={k === 1 ? 3 : 2} />
     </g>
   );
+};
+
+const SoftArrive: React.FC<{ x: number; y: number; t: number; at: number }> = ({ x, y, t, at }) => {
+  const u = (t - at) / 1.1;
+  if (u < 0 || u > 1) return null;
+  return <ellipse cx={x} cy={y} rx={P1(20 + 70 * smooth(u))} ry={P1(6 + 18 * smooth(u))} fill="none" stroke="#7DD3FC" strokeWidth={3} opacity={P1(0.7 * (1 - u))} />;
 };
 
 const Climber: React.FC<{ k: number; t: number; fig: Fig; dim: number }> = ({ k, t, fig, dim }) => {
@@ -280,7 +331,7 @@ const Hud: React.FC<{ t: number }> = ({ t }) => {
         transform={`translate(540 248) scale(${P1(s * 1000) / 1000}) translate(-540 -248)`} style={{ filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.6))" }}>{L.text}</text>
       {NAMES.map((n, k) => {
         const x = COL_X[k] + 4, w = COL_W - 8, name = k === 2 && t >= POSSESSED_AT ? "POSSESSED" : n;
-        const v = countOf(k, t), lit = (k === 2 && t >= ARRIVE.obs) || (k === 1 && t >= ARRIVE.dis);
+        const v = countOf(k, t), lit = arrived(k, t);
         const ns = fit(name, 19, 14, w - 16);
         return (
           <g key={k}>
@@ -340,6 +391,6 @@ export const snakePit: LayoutKit = {
     q("crash", 22.0, 0.25), // MOTIVATION slides back
     q("crash", 28.3, 0.35), // MADNESS slips from 97
     q("chime", ARRIVE.obs, 0.45), q("deep-hit", ARRIVE.obs, 0.3), // red tops out first
-    q("chime", ARRIVE.dis, 0.45), // DISCIPLINE tops out
+    q("chime", ARRIVE.dis, 0.28), // DISCIPLINE tops out — a softer cue than red's first arrival
   ],
 };
