@@ -9,6 +9,7 @@ cast drawn from the trait libraries below (a cast is never repeated; the winner 
 """
 import datetime as dt
 import math
+import hashlib
 import json
 import random
 import re
@@ -141,8 +142,12 @@ TAUNT = "TOO SLOW"
 # ElevenLabs music rotation (user, 2026-12-04): public/audio/race-track-1..4.mp3 are generated ON DEMAND only
 # (scripts/generate-elevenlabs-music.py / Actions → "ElevenLabs music tracks") and committed; the scheduled runs just rotate
 # across the committed files (0 credits) and fall back to the per-video procedural synth when none is there.
-MUSIC_TRACKS = [f"race-track-{i}.mp3" for i in range(1, 9)]  # 5–8 = slowed phonk (5–6 2026-12-04, 7–8 2026-12-07)
-LEVER_STYLE = "slowed-phonk"  # the track style every active layout prefers (race-tracks.json "style"; v3: all six, not only smart-vs-hard)
+# Owner via Gemini, Dec 11 2026 10:19 PM / 11:18 PM PKT: new builds use ONLY the heavy super-slowed phonk pool phonk-heavy-N
+# (ElevenLabs music_v2_5 on the Starter plan, style "heavy-phonk"); race-track-1..8 are retired for new builds — they stay in
+# the repo for delivered videos and the paused Codex stories (story.ts StoryOptions.music), never in this rotation.
+MUSIC_TRACKS = [f"phonk-heavy-{i}.mp3" for i in range(1, 13)]
+RETIRED_TRACKS = tuple(f"race-track-{i}.mp3" for i in range(1, 9))  # 1–4 synth / phonk drive, 5–8 slowed phonk (Dec 4 / Dec 7)
+LEVER_STYLE = "heavy-phonk"  # the track style every active layout prefers (race-tracks.json "style")
 PHONK_LAYOUTS = ACTIVE
 MUSIC_MANIFEST = ROOT / "public" / "audio" / "race-tracks.json"
 SFX_PACK = {"impact": "eleven-impact", "whoosh": "eleven-whoosh"}
@@ -213,6 +218,51 @@ def music_loop_failures(video, root=ROOT):
         return [] if sec <= usable + 1e-9 else [f"{asset} goes silent at {usable} s, before the {sec} s video ends — set race.music.loop_s ≤ {usable}"]
     if loop > usable + 1e-9:
         return [f"{asset} goes silent at {usable} s but would loop at {loop} s — set race.music.loop_s ≤ {usable}"]
+    return []
+
+
+# Codex QA on PR #69 / #71 (Dec 12): new builds fail closed unless they play a licensed, cached, usable phonk-heavy track.
+# Only these exact already-cleared fixture records keep their old race-track (fixture path, id, track, SHA-256 of the file
+# bytes as cleared): a fixture with the same id at another path, edited bytes or another track is a NEW build.
+LEGACY_MUSIC_RECORDS = frozenset({
+    ("config/fixtures/puck-power-angle-touch-20261209-20.json", "puck-power-angle-touch-20261209-20", "race-track-6.mp3", "6abe26509a1d5526fd314db0785517d0a1e59425f6d6b0c101911952b7de90e0"),
+    ("config/fixtures/results-discipline-not-luck.json", "results-discipline-not-luck", "race-track-7.mp3", "69b11f2bfb73fedd9f3b76e022089019843200a7b55085a9b80dabb057659d96"),
+    ("config/fixtures/shredder-who-gets-out.json", "shredder-who-gets-out", "race-track-8.mp3", "cad651c0bee72288d0182c6f4b0ae078e67e5e4e4f5d6d617f325102cee5dd8e"),
+    ("config/fixtures/stairs-discipline-distraction.json", "stairs-discipline-distraction", "race-track-6.mp3", "ee38958194135a1cd2fb37de1cb1a001847241c92948e3d8abc05ee8ea1faf37"),
+    ("config/fixtures/stone-doer-overthinker.json", "stone-doer-overthinker", "race-track-5.mp3", "a389ac71dc63093bb917cdfb27a987231b64315d68cd03139f81464b5660d861"),
+    ("config/fixtures/timing-gates-react-reset-plan-20261209-16.json", "timing-gates-react-reset-plan-20261209-16", "race-track-5.mp3", "3a8eca5b997d0c5bb3050f784c3c581e123d8869377f8947ea846e73aa9428e7"),
+})
+
+
+def legacy_music_record(fixture, root=ROOT):
+    """(path, id, track, sha256) of a fixture file, as LEGACY_MUSIC_RECORDS keys it, or None when it can't be read."""
+    try:
+        raw = (root / fixture).read_bytes()
+        v = json.loads(raw)
+    except (OSError, ValueError, TypeError):
+        return None
+    return (str(fixture), v.get("id"), v.get("audio"), hashlib.sha256(raw).hexdigest())
+
+
+def music_pool_failures(video, root=ROOT, fixture=None):
+    """[] when a new build plays an eligible heavy-pool track (top-level `audio` and race.music.track must match); an exact
+    LEGACY_MUSIC_RECORDS fixture is exempt. No eligible track (retired race-track, the procedural synth, a missing /
+    unlicensed file, a mismatch, or one shorter than the video) = a failure, never a fallback."""
+    if fixture is not None:
+        rec = legacy_music_record(fixture, root)
+        if rec in LEGACY_MUSIC_RECORDS and rec[1] == video.get("id") and rec[2] == video.get("audio"):
+            return []
+    r = video.get("race") or video
+    track, audio = (r.get("music") or {}).get("track"), video.get("audio")
+    if track != audio:
+        return [f"audio {audio!r} and race.music.track {track!r} must name the same heavy-pool track"]
+    if track in RETIRED_TRACKS:
+        return [f"{track} is retired for new builds (owner Dec 11: only the phonk-heavy pool)"]
+    if track not in cached_tracks(root):
+        return [f"new builds need a licensed, cached phonk-heavy track (got {track!r}) — fail closed, no fallback"]
+    usable, sec = track_usable_s(track, root), _duration(r.get("seconds"))
+    if usable is None or (sec is not None and sec > usable):
+        return [f"{track} has no measured usable_s covering the {sec} s video"]
     return []
 
 
@@ -1001,7 +1051,10 @@ STORY_GAP = 3  # a story only when none is in the last 3 videos
 # the brief logs it lifted.
 STORIES_PAUSED = ("underdog-comeback", "rising-flood-chamber")
 STORY_SECONDS = 19.3  # story.ts STORY_SECONDS
-STORY_TRACKS = ("race-track-5.mp3", "race-track-6.mp3")  # story.ts StoryOptions.music
+# story.ts StoryOptions.music only knows race-track-5/6, which the owner retired for new builds (Dec 11, 11:18 PM PKT). Until
+# a story accepts a phonk-heavy track, no new story can be built (fail closed, Codex QA on PR #71); both stories are held anyway.
+RETIRED_STORY_TRACKS = ("race-track-5.mp3", "race-track-6.mp3")
+STORY_TRACKS = ()
 SETTINGS = {"observatory": ("observatory", "beacon"), "radio-station": ("radio station", "signal"), "greenhouse": ("greenhouse", "pump")}
 CAREER = {"observatory": ("CREW LEAD", "BEACON OFFLINE"), "radio-station": ("RADIO LEAD", "SIGNAL LOST"), "greenhouse": ("GROWTH LEAD", "PUMP OFFLINE")}
 MEDIA = {"water": "WATER KEEPS RISING", "sand": "SAND KEEPS RISING", "closing-walls": "WALLS KEEP CLOSING"}
@@ -1034,7 +1087,10 @@ def stories_due(races):
 def build_story(story, slot, races, tracks, rnd, used_keys, recent):
     """(video, history-entry fields) for a fresh story variant, or None. `used_keys` = keys to avoid (variety mode);
     `recent` = winner names in the cooldown window."""
-    music = pick_track(races, [t for t in tracks if t in STORY_TRACKS] or list(STORY_TRACKS))
+    pool = [t for t in tracks if t in STORY_TRACKS and t not in RETIRED_TRACKS]
+    if not pool:
+        return None  # no eligible new-pool story track: fail closed, never the old STORY_TRACKS fallback
+    music = pick_track(races, pool)
     last_var = [h["key"].split("|")[1] for h in races if h.get("layout") == story and "|" in h.get("key", "")][-2:]
     for _ in range(200):
         pal = rnd.choice(STORY_PALETTES)

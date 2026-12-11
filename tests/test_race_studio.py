@@ -8,6 +8,7 @@ import importlib.util
 import json
 import math
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -816,8 +817,8 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             self.assertEqual(rs.cached_tracks(root), [])  # nothing cached → procedural
-            self.cache(root, ["race-track-1.mp3", "race-track-3.mp3"], sfx=["eleven-impact"])
-            self.assertEqual(rs.cached_tracks(root), ["race-track-1.mp3", "race-track-3.mp3"])
+            self.cache(root, ["phonk-heavy-1.mp3", "phonk-heavy-3.mp3", "race-track-1.mp3"], sfx=["eleven-impact"])
+            self.assertEqual(rs.cached_tracks(root), ["phonk-heavy-1.mp3", "phonk-heavy-3.mp3"])  # a retired race-track is never rotated
             self.assertEqual(rs.cached_sfx(root), {"impact": "eleven-impact"})
             (root / "public" / "sfx" / "eleven-crash.mp3").write_bytes(b"x")
             m = json.loads((root / "public" / "audio" / "race-tracks.json").read_text())
@@ -825,36 +826,44 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
             (root / "public" / "audio" / "race-tracks.json").write_text(json.dumps(m))
             self.assertEqual(rs.cached_sfx(root), {"impact": "eleven-impact", "swap": ["crash"]})  # ElevenLabs twin of a synth SFX
         with tempfile.TemporaryDirectory() as d:
-            self.cache(Path(d), ["race-track-1.mp3"], licence="free")
+            self.cache(Path(d), ["phonk-heavy-1.mp3"], licence="free")
             self.assertEqual(rs.cached_tracks(Path(d)), [])  # a track without a commercial licence is never used
 
     def test_rotation_is_least_recently_used_and_never_back_to_back(self):
         tracks = rs.MUSIC_TRACKS
-        self.assertEqual(tracks, [f"race-track-{n}.mp3" for n in range(1, 9)])  # 1–4 synth / phonk drive, 5–8 slowed phonk (5–6 2026-12-04, 7–8 2026-12-07)
+        self.assertEqual(tracks, [f"phonk-heavy-{n}.mp3" for n in range(1, 13)])  # owner Dec 11: only the heavy phonk pool on new builds
+        self.assertFalse(set(tracks) & set(rs.RETIRED_TRACKS))
         races, picked = [], []
-        for _ in range(12):
+        for _ in range(16):
             t = rs.pick_track(races, tracks)
             picked.append(t); races.append({"music": t})
-        self.assertEqual(picked[:8], tracks)  # every track before any repeats
+        self.assertEqual(picked[:12], tracks)  # every track before any repeats
         self.assertTrue(all(a != b for a, b in zip(picked, picked[1:])))
         self.assertEqual(rs.pick_track([{"music": "race-track-1.mp3"}], ["race-track-1.mp3"]), "race-track-1.mp3")  # only one left
         self.assertIsNone(rs.pick_track(races, []))
 
     def test_the_daily_pick_uses_the_cache_or_the_synth(self):
-        v, res, e = gen.race_video([], "20990102-00", ["pullup-bar-endurance"], tracks=["race-track-2.mp3"], sfx_pack={"impact": "eleven-impact"})
-        self.assertEqual((v["audio"], v["race"]["music"]["track"], e["music"]), ("race-track-2.mp3",) * 3)
+        v, res, e = gen.race_video([], "20990102-00", ["pullup-bar-endurance"], tracks=["phonk-heavy-2.mp3"], sfx_pack={"impact": "eleven-impact"})
+        self.assertEqual((v["audio"], v["race"]["music"]["track"], e["music"]), ("phonk-heavy-2.mp3",) * 3)
         self.assertEqual(v["race"]["sfx_pack"], {"impact": "eleven-impact"})
-        v, res, e = gen.race_video([], "20990102-00", ["pullup-bar-endurance"], tracks=[], sfx_pack={})
-        self.assertEqual(v["audio"], f"race/{v['id']}.mp3")
-        self.assertNotIn("track", v["race"]["music"])
-        self.assertNotIn("sfx_pack", v["race"])
-        self.assertEqual(e["music"], "procedural")
+        # Codex QA on PR #69: no eligible heavy track = no video (fail closed), never the synth or a retired race-track
+        self.assertIsNone(gen.race_video([], "20990102-00", ["pullup-bar-endurance"], tracks=[], sfx_pack={}))
+        self.assertIsNone(gen.race_video([], "20990102-00", ["pullup-bar-endurance"], tracks=["race-track-2.mp3"], sfx_pack={}))
+        self.assertIsNone(gen.race_video([], "20990102-00", ["pullup-bar-endurance"], tracks=["phonk-heavy-99.mp3"], sfx_pack={}))
 
     def test_a_missing_track_falls_back_to_the_synth_at_render_time(self):
         aspec = importlib.util.spec_from_file_location("assets_fb", ROOT / "scripts" / "generate-audio-assets.py")
         assets = importlib.util.module_from_spec(aspec)
         aspec.loader.exec_module(assets)
-        v = gen.race_video([], "20990102-04", ["rope-climb-race"], tracks=["race-track-4.mp3"], sfx_pack={"impact": "no-such-sfx"})[0]
+        v = gen.race_video([], "20990102-04", ["rope-climb-race"], tracks=["phonk-heavy-4.mp3"], sfx_pack={"impact": "no-such-sfx"})[0]
+        with tempfile.TemporaryDirectory() as d:  # a new build whose heavy track is missing at render time: fail closed
+            root = Path(d)
+            (root / "s.json").write_text(json.dumps({"videos": [v]}))
+            assets.ROOT = str(root)
+            assets.save = lambda *a: None
+            with self.assertRaises(SystemExit):
+                assets.race_music("s.json")
+        v["audio"] = v["race"]["music"]["track"] = "race-track-4.mp3"  # a legacy (already-cleared) video keeps the old fallback
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             (root / "s.json").write_text(json.dumps({"videos": [v]}))
@@ -876,7 +885,8 @@ class ElevenLabsMusicRotationTests(unittest.TestCase):
         aspec.loader.exec_module(assets)
         pack = {"impact": "eleven-impact", "swap": ["crash", "tick"]}
         for track_exists in (True, False):
-            v = gen.race_video([], "20990102-04", ["rope-climb-race"], tracks=["race-track-4.mp3"], sfx_pack=pack)[0]
+            v = gen.race_video([], "20990102-04", ["rope-climb-race"], tracks=["phonk-heavy-4.mp3"], sfx_pack=pack)[0]
+            v["audio"] = v["race"]["music"]["track"] = "race-track-4.mp3"  # the legacy render path (a missing file falls back)
             with tempfile.TemporaryDirectory() as d:
                 root = Path(d)
                 (root / "public" / "sfx").mkdir(parents=True); (root / "public" / "audio").mkdir(parents=True)
@@ -991,7 +1001,7 @@ class EndlessVarietyTests(unittest.TestCase):
     def _simulate(self, n, start="20990101-00"):
         sim, t = [], dt.datetime.strptime(start, "%Y%m%d-%H").replace(tzinfo=dt.timezone.utc)
         for k in range(n):
-            got = gen.race_video(sim, rs.slot_key(t + dt.timedelta(hours=rs.SLOT_HOURS * k)), tracks=[], sfx_pack={})
+            got = gen.race_video(sim, rs.slot_key(t + dt.timedelta(hours=rs.SLOT_HOURS * k)), tracks=rs.cached_tracks(), sfx_pack={})
             self.assertIsNotNone(got, f"the generator stopped at slot {k}")
             video, res, entry = got
             self.assertTrue(gen.passed(res), res)
@@ -1461,18 +1471,19 @@ class SmartVsHardTests(unittest.TestCase):
         self.assertFalse(gen.passed(rs.check(three, [], gen.safety_failures)))
 
     def test_phonk_is_preferred_on_smart_vs_hard(self):
-        tracks = rs.MUSIC_TRACKS
-        phonk = [f"race-track-{n}.mp3" for n in range(5, 9)]
+        tracks = rs.cached_tracks()  # the heavy pool files committed on this branch
+        styles = rs.track_styles()
+        phonk = [t for t in tracks if styles.get(t) == rs.LEVER_STYLE]
+        self.assertGreaterEqual(len(phonk), 4)
+        self.assertEqual(phonk, tracks)  # every cached rotation track is a heavy-phonk track
         races = []
-        for _ in range(8):
+        for _ in range(2 * len(phonk)):
             t = rs.pick_track(races, tracks, phonk)
             self.assertIn(t, phonk); races.append({"music": t})
-        self.assertEqual([r["music"] for r in races[:4]], phonk)  # LRU inside the phonk pool, never back-to-back
+        self.assertEqual([r["music"] for r in races[:len(phonk)]], phonk)  # LRU inside the phonk pool, never back-to-back
         self.assertTrue(all(a["music"] != b["music"] for a, b in zip(races, races[1:])))
-        self.assertEqual(rs.pick_track([{"music": "race-track-1.mp3"}], tracks, []), "race-track-2.mp3")  # other layouts: the whole cache
-        self.assertEqual(rs.pick_track([], tracks, ["race-track-9.mp3"]), "race-track-1.mp3")  # preference not cached → whole cache
-        styles = rs.track_styles()
-        self.assertEqual([t for t in tracks if styles.get(t) == rs.LEVER_STYLE], phonk)
+        self.assertEqual(rs.pick_track([{"music": tracks[0]}], tracks, []), tracks[1])  # other layouts: the whole cache
+        self.assertEqual(rs.pick_track([], tracks, ["phonk-heavy-99.mp3"]), tracks[0])  # preference not cached → whole cache
         meta = {t["file"]: t for t in json.loads(read("public/audio/race-tracks.json"))["tracks"]}
         for t in phonk:
             self.assertTrue(meta[t]["licence"].startswith("commercial:"))
@@ -1488,6 +1499,158 @@ class SmartVsHardTests(unittest.TestCase):
         for part in ("const LANE = [890, 1310]", "HeadPill", "Impact", "GoldenSpot", "WinBurst", "impacts:", "ROLL", "GRIND", "PLANK", "STONE"):
             self.assertIn(part, scene)
         self.assertNotIn("sail", scene.lower())  # v3: the sail variant is gone (unrealistic for 600 KG indoors)
+
+
+class LifeDoesntGetEasierTests(unittest.TestCase):
+    """Life Doesn't Get Easier (I_NoDX7v3ms, 45.7 s; Codex measured prep Dec 11): a 1-to-1 adaptation on the new heavy phonk
+    pool (owner via Gemini Dec 11, 11:18 PM PKT): never race-track-1..8, one pass of phonk-heavy-7, the first word by 0.30 s."""
+    FIX = ROOT / "config/fixtures/life-doesnt-get-easier.json"
+
+    def test_fixture_matches_the_reference_and_the_new_pool(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["race"]["layout"], v["race"]["seconds"], v["reference"]), ("life-boulder", 45.7, {"id": "I_NoDX7v3ms", "seconds": 45.7}))
+        self.assertEqual(v["audio"], v["race"]["music"]["track"])
+        self.assertEqual(v["audio"], "phonk-heavy-7.mp3")
+        self.assertNotIn(v["audio"], rs.RETIRED_TRACKS)
+        self.assertGreaterEqual(v["race"]["music"]["loop_s"], v["race"]["seconds"])  # one pass, no loop seam
+        self.assertEqual(rs.music_loop_failures(v), [])
+        vo = v["race"]["voiceover"]
+        self.assertEqual(len(vo), 5)
+        self.assertLessEqual(vo[0]["at"], 0.30)  # the first word by 0.30 s
+        self.assertTrue(all(x["licence"].startswith("commercial:") and (ROOT / "public/voiceovers" / x["file"]).exists() for x in vo))
+        self.assertTrue(all(a["at"] + a["dur"] < b["at"] for a, b in zip(vo, vo[1:])))  # lines never overlap
+        self.assertEqual(v["race"]["end_prompt"], "WHAT KEPT YOU GOING?")
+        self.assertEqual(v["upload_meta"]["title"], "What Makes You Stronger? #shorts")
+
+    def test_layout_is_registered(self):
+        self.assertIn('"life-boulder": lifeBoulder', read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertIn('"life-boulder": FIXED_WIDE', read(f"{RACE_DIR}/spec.ts"))
+        scene = read(f"{RACE_DIR}/LifeBoulder.tsx")
+        for name in ("DISCIPLINE", "OBSESSION", "CONSISTENCY", "RESILIENCE", "HOPE", "COURAGE", "FAITH"):
+            self.assertIn(f'name: "{name}"', scene)
+
+    def test_new_builds_never_pick_a_retired_track(self):
+        self.assertFalse(set(rs.cached_tracks()) & set(rs.RETIRED_TRACKS))
+        sim, t0 = [], dt.datetime(2099, 5, 1, tzinfo=dt.timezone.utc)
+        for k in range(12):  # the scheduled new-build path with the real cache
+            video, res, entry = gen.race_video(sim, rs.slot_key(t0 + dt.timedelta(hours=rs.SLOT_HOURS * k)))
+            self.assertTrue(gen.passed(res), res)
+            self.assertNotIn(video.get("audio"), rs.RETIRED_TRACKS)
+            self.assertTrue(str(entry["music"]).startswith("phonk-heavy-"), entry["music"])
+            sim.append(entry)
+        # no eligible heavy track: fail closed (no video), never the synth or a retired file (Codex QA on PR #69)
+        for tracks in ([], list(rs.RETIRED_TRACKS), ["phonk-heavy-99.mp3"]):
+            self.assertIsNone(gen.race_video([], "20990601-04", ["rope-climb-race"], tracks=tracks))
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual(rs.music_pool_failures(v), [])
+        for bad in ("race-track-5.mp3", "phonk-heavy-99.mp3", None):
+            w = json.loads(json.dumps(v)); w["audio"] = w["race"]["music"]["track"] = bad
+            self.assertTrue(rs.music_pool_failures(w), bad)  # a new-build fixture on an old / missing / no track is refused
+        for fx in sorted((ROOT / "config/fixtures").glob("*.json")):  # every fixture: heavy pool, or an exact cleared record
+            rel = fx.relative_to(ROOT).as_posix()
+            self.assertEqual(rs.music_pool_failures(json.loads(fx.read_text()), fixture=rel), [], fx.name)
+        # an exemption is the exact record, never the id: same id at another path, edited bytes or no fixture = a new build
+        shred = json.loads(read("config/fixtures/shredder-who-gets-out.json"))
+        self.assertTrue(rs.music_pool_failures(shred))  # no fixture record given
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for name, body in (("config/fixtures/x.json", read("config/fixtures/shredder-who-gets-out.json")),
+                               ("config/fixtures/shredder-who-gets-out.json", read("config/fixtures/shredder-who-gets-out.json") + " ")):
+                (root / name).parent.mkdir(parents=True, exist_ok=True); (root / name).write_text(body)
+                self.assertTrue(rs.music_pool_failures(shred, root=root, fixture=name), name)
+        mism = json.loads(self.FIX.read_text()); mism["race"]["music"]["track"] = "phonk-heavy-1.mp3"
+        self.assertTrue(rs.music_pool_failures(mism))  # audio / race.music.track mismatch
+        pins = json.loads(read("config/slot-pins.json"))
+        for slot in ("20261211-22", "20261212-04"):  # the confirmed 3 AM / 9 AM pins still resolve and pass
+            video, res, entry = gen.fixture_video(pins[slot], slot)
+            self.assertTrue(gen.passed(res), (slot, res))
+            self.assertIsNone(gen.release_block(slot))
+
+    def test_the_release_gate_refuses_a_new_pin_without_an_eligible_track(self):
+        """The actual release path (release_block → fixture_video) on a temporary new pin: one valid fixture, then a retired
+        track, an absent asset, a missing / mismatched track field and no eligible pool are each refused before any write."""
+        slot, good = "20991231-10", json.loads(self.FIX.read_text())
+        cases = {"valid": lambda v: v}
+        def retired(v): v["audio"] = v["race"]["music"]["track"] = "race-track-5.mp3"; return v
+        def absent(v): v["audio"] = v["race"]["music"]["track"] = "phonk-heavy-9.mp3"; return v
+        def no_track(v): v["race"]["music"].pop("track"); return v
+        def mismatch(v): v["race"]["music"]["track"] = "phonk-heavy-1.mp3"; return v
+        cases.update(retired=retired, absent=absent, no_track=no_track, mismatch=mismatch)
+        with tempfile.TemporaryDirectory(dir=ROOT / "config/fixtures") as d:
+            for name, edit in cases.items():
+                fx = Path(d) / f"{name}.json"
+                fx.write_text(json.dumps(edit(json.loads(json.dumps(good)))))
+                pin = {"fixture": fx.relative_to(ROOT).as_posix()}
+                with mock.patch.object(gen, "slot_pin", lambda s, p=pin: p):
+                    block = gen.release_block(slot)
+                if name == "valid":
+                    self.assertIsNone(block)
+                else:
+                    self.assertIsNotNone(block, name)
+            fx = Path(d) / "pool.json"; fx.write_text(json.dumps(good))  # no eligible pool at all
+            pin = {"fixture": fx.relative_to(ROOT).as_posix()}
+            with mock.patch.object(gen, "slot_pin", lambda s, p=pin: p), mock.patch.object(rs, "cached_tracks", lambda root=ROOT: []):
+                self.assertIsNotNone(gen.release_block(slot))
+
+    def test_opener_crest_and_celebration_geometry(self):
+        """Codex FIX on PR #71: visible loaded motion from F0 with both feet planted (≤ 3 px through 1.5 s); no isolated jump
+        of the stone on screen across the crest (30.35–30.80 s); the team stays behind the rolling stone 31.15–32.80 s."""
+        life = (ROOT / RACE_DIR / "LifeBoulder.tsx").as_posix()
+        res = run_bundled(f"""
+import {{ boulderAt, camAt, memberPose, TEAM, R }} from "{life}";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig.tsx').as_posix()}";
+const scr = (t: number, x: number, y: number) => {{ const c = camAt(t); return [(x - c.x) * c.z + 540, (y - c.y) * c.z + 960]; }};
+const steps: number[] = []; let prev: number[] | null = null;
+for (let f = 1821; f <= 1848; f++) {{ const t = f / 60, b = boulderAt(t), s = scr(t, b.x, b.y); if (prev) steps.push(Math.hypot(s[0] - prev[0], s[1] - prev[1])); prev = s; }}
+const feet = (t: number) => {{ const j: any = joints(memberPose(0, t).pose); return [j.lF.ft, j.lB.ft]; }};
+const f0 = feet(0); let drift = 0;
+for (let f = 0; f <= 90; f++) {{ const ft = feet(f / 60); drift = Math.max(drift, Math.hypot(ft[0][0] - f0[0][0], ft[0][1] - f0[0][1]), Math.hypot(ft[1][0] - f0[1][0], ft[1][1] - f0[1][1])); }}
+const hip0 = (memberPose(0, 0).pose as any).y, hip15 = (memberPose(0, 0.25).pose as any).y;
+let sep = 1e9;
+for (let f = 1869; f <= 1968; f++) {{ const t = f / 60, b = boulderAt(t); sep = Math.min(sep, b.x - R - Math.max(...TEAM.map((_, i) => (memberPose(i, t).pose as any).x))); }}
+console.log(JSON.stringify({{ steps, drift, load: hip15 - hip0, roll: boulderAt(0.25).spin - boulderAt(0).spin, sep }}));
+""")
+        st = res["steps"]
+        self.assertLess(max(abs(a - b) for a, b in zip(st, st[1:])), 0.5, st)  # smooth on-screen motion through the crest
+        self.assertLess(max(st), 8, st)
+        self.assertLessEqual(res["drift"], 3)  # both feet planted 0–1.5 s
+        self.assertGreater(res["load"], 3)  # the hips visibly load within 0.25 s
+        self.assertGreater(res["roll"], 0.5)  # with a small coupled roll (degrees)
+        self.assertGreaterEqual(res["sep"], 40)  # every team member stays behind the rolling stone
+
+    def test_held_stories_cannot_select_a_retired_track(self):
+        self.assertEqual(rs.STORY_TRACKS, ())
+        self.assertFalse(set(rs.RETIRED_STORY_TRACKS) - set(rs.RETIRED_TRACKS))
+        for story in rs.STORIES:  # even when asked for by name, with the full new pool, no story is built on an old track
+            self.assertIsNone(rs.build_story(story, "20990101-04", [], rs.cached_tracks(), random.Random(1), set(), []))
+            self.assertIsNone(gen.race_video([], "20990101-04", [story]))
+
+    def test_check_command_passes_with_both_stories_held(self):
+        # Codex FIX on PR #71 (Dec 12, 1:31 AM PKT): --check is a required preflight of daily-forever-render.yml, so the two
+        # intentionally held stories (no eligible track) must count as held, not failed, while staying unbuildable.
+        self.assertEqual(set(rs.STORIES_PAUSED), set(rs.STORIES))
+        run = subprocess.run([sys.executable, str(ROOT / "scripts/auto-generate-daily.py"), "--check"], cwd=ROOT,
+                             capture_output=True, text=True, timeout=600)
+        self.assertEqual(run.returncode, 0, run.stdout[-2000:] + run.stderr[-2000:])
+        self.assertIn("held stories (no build, as intended): underdog-comeback, rising-flood-chamber", run.stdout)
+        self.assertNotIn("✗", run.stdout)
+        for story in rs.STORIES:  # still no build on any track, retired ones included
+            self.assertIsNone(rs.build_story(story, "20990101-04", [], [*rs.cached_tracks(), *rs.RETIRED_STORY_TRACKS],
+                                             random.Random(2), set(), []))
+            self.assertIsNone(gen.race_video([], "20990101-04", [story]))
+
+    def test_check_still_fails_an_active_story_that_cannot_build(self):
+        # only the held stories are exempt: an unexpected None on an active story stays a real failure
+        with mock.patch.object(gen.race_studio, "STORIES_PAUSED", ()), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(gen.cmd_check_race(samples=1), 1)
+        self.assertIn("✗ story underdog-comeback: does not pass the gate", out.getvalue())
+        # and a held story that somehow builds is a failure too
+        fake = ({"audio": "race-track-5.mp3"}, {}, {})
+        real = gen.race_video
+        with mock.patch.object(gen, "race_video", lambda h, s, lays=None, **k: fake if lays and lays[0] in rs.STORIES else real(h, s, lays, **k)), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(gen.cmd_check_race(samples=1), 1)
+        self.assertIn("✗ held story underdog-comeback: built a video (race-track-5.mp3)", out.getvalue())
 
 
 class HeaderSwitchTests(unittest.TestCase):
@@ -1547,7 +1710,7 @@ class VThreeUpgradeTests(unittest.TestCase):
         tasks = [h["key"].split("|")[1].split("-")[0] for h in sim if h["layout"] == rs.LEVER]
         for a in range(len(tasks) - 3):  # the 4 scenarios rotate: all 4 before any repeats
             self.assertEqual(len(set(tasks[a:a + 4])), 4, tasks)
-        self.assertTrue(all(h["music"] in [f"race-track-{n}.mp3" for n in range(5, 9)] for h in sim))  # slowed phonk on every layout
+        self.assertTrue(all(h["music"].startswith("phonk-heavy-") and h["music"] not in rs.RETIRED_TRACKS for h in sim))  # the heavy pool on every layout
 
     def test_smart_vs_hard_has_four_believable_scenarios_and_no_sail(self):
         self.assertEqual(set(rs.LEVER_TASKS), {"axe", "wheel", "bridge", "rollers"})
@@ -1633,13 +1796,15 @@ class StoryRotationTests(unittest.TestCase):
             self.assertTrue(agd.passed(res))
             self.assertNotIn(e["layout"], rs.STORIES_PAUSED, e["slot"])
             hist.append(e)
-        v, res, e = agd.race_video([], "20990101-00", ["underdog-comeback"])  # still renderable on request (--layout)
-        self.assertEqual(e["layout"], "underdog-comeback")
+        # with race-track-5/6 retired (owner Dec 11), a held story can no longer be built even on request: fail closed
+        self.assertIsNone(agd.race_video([], "20990101-00", ["underdog-comeback"]))
 
     def test_variants_rotate_and_never_repeat(self):
         agd = self._agd()
         held = mock.patch.object(rs, "STORIES_PAUSED", ())  # the rotation logic itself, as if no story were held
         held.start(); self.addCleanup(held.stop)
+        pool = mock.patch.object(rs, "STORY_TRACKS", ("phonk-heavy-1.mp3", "phonk-heavy-2.mp3"))  # …and a story track were eligible
+        pool.start(); self.addCleanup(pool.stop)
         hist, seen = [], []
         for k in range(36):
             v, res, e = agd.race_video(hist, f"209901{k // 6 + 1:02d}-{k % 6 * 4:02d}")
@@ -2145,6 +2310,18 @@ class StoneRollPinTests(unittest.TestCase):
         self.assertEqual((v["race"]["layout"], v["race"]["seconds"]), ("stone-roll", 19.3))
 
 
+def on_heavy_pool(fixture, track="phonk-heavy-7.mp3"):
+    """A copy of a cleared fixture written to a NEW path is a new build, so it must play a heavy-pool track (Codex QA on
+    PR #71: legacy exemptions are exact records); one 49.6 s pass covers every fixture here."""
+    fx = json.loads(json.dumps(fixture))
+    if isinstance(fx.get("race"), dict) and fx.get("audio"):
+        fx["audio"] = track
+        fx["race"].setdefault("music", {})["track"] = track
+        if "loop_s" in fx["race"]["music"]:
+            fx["race"]["music"]["loop_s"] = 49.6
+    return fx
+
+
 class PinnedFixtureGateTests(unittest.TestCase):
     """Codex QA on PR #53: a pinned fixture that fails its checks never reaches scripts.json or the history — the slot falls
     back to normal auto-rotation (CLAUDE.md "BLOCKED / fallback"), and a dry run exits 1. A valid pin still goes through."""
@@ -2160,7 +2337,7 @@ class PinnedFixtureGateTests(unittest.TestCase):
         self.agd.VOICE_LOCK_FROM = None  # the pre-lock fallback mechanics; the voice lock itself: VoiceLockTests
 
     def pin(self, fixture):
-        p = self.tmp / "fx.json"; p.write_text(json.dumps(fixture))
+        p = self.tmp / "fx.json"; p.write_text(json.dumps(on_heavy_pool(fixture)))
         pins = self.tmp / "pins.json"; pins.write_text(json.dumps({"20991231-12": {"fixture": str(p)}}))
         self.agd.SLOT_PINS = pins
 
@@ -2239,7 +2416,7 @@ class SlotHoldTests(unittest.TestCase):
         self.assertEqual(self.gate("20991231-20", False), "go=true")
         self.assertEqual(self.agd.cmd_race({"used": []}, "20991231-20", dry=True), 0)
         fx = json.loads((ROOT / "config/fixtures/stone-doer-overthinker.json").read_text())
-        p = self.tmp / "fx.json"; p.write_text(json.dumps(fx))
+        p = self.tmp / "fx.json"; p.write_text(json.dumps(on_heavy_pool(fx)))
         pins.write_text(json.dumps({"20991231-20": {"fixture": str(p)}}))  # hold replaced by a fixture pin
         self.assertEqual(self.gate("20991231-20", False), "go=true")
         self.assertEqual(self.agd.cmd_race({"used": []}, "20991231-20", dry=False), 0)
@@ -2266,7 +2443,7 @@ class VoiceLockTests(unittest.TestCase):
 
     def pin(self, entry, fixture=None):
         if fixture is not None:
-            p = self.tmp / "fx.json"; p.write_text(json.dumps(fixture))
+            p = self.tmp / "fx.json"; p.write_text(json.dumps(on_heavy_pool(fixture)))
             entry = {**entry, "fixture": str(p)}
         self.pins.write_text(json.dumps({self.SLOT: entry}))
 
@@ -2495,6 +2672,12 @@ class ReferenceDurationTests(unittest.TestCase):
             db = 20 * np.log10(np.sqrt((w ** 2).mean(axis=1)) + 1e-12)
             loud = np.where(db > rs.USABLE_DB)[0]
             self.assertAlmostEqual((loud[-1] + 1) * WIN / SR, usable, delta=0.051, msg=track)  # usable_s = the measured end
+            if usable >= 40:  # the 50 s heavy pool: every video plays ONE pass (no seam); through the first 46 s no rest or
+                # stop-break in the groove stays under -40 dB for more than 0.3 s (measured worst: 0.25 s, phonk-heavy-1 at 24.45 s)
+                quiet = db[: int(46 * SR / WIN)] < -40
+                longest = max((len(r) for r in "".join("1" if q else "0" for q in quiet).split("0")), default=0) * WIN / SR
+                self.assertLessEqual(longest, 0.3, track)
+                continue
             self.assertGreater(mix_floor(a, usable), rs.USABLE_DB + 10, track)  # the seam stays well above silence
             if usable < 29.0:
                 self.assertLess(mix_floor(a, rs.TRACK_S), rs.USABLE_DB, track)  # what the fixed 30 s loop did

@@ -43,5 +43,9 @@
   "20261212-04": {
     "fixture": "config/fixtures/trust-boulder-who-would-you-trust.json",
     "why": "Codex Dec 11 [READY FOR CLAUDE CODE | TESTING | TRUST BOULDER — START STORYBOARD] + Gemini Dec 11 7:59 PM PKT: 9 AM PKT Dec 12 confirmed — voiced reference build (O3aRzp5hKFw, Adam VO), single slot only, live only after Codex [QA PASSED: PR #68]"
+  },
+  "20261212-10": {
+    "fixture": "config/fixtures/life-doesnt-get-easier.json",
+    "why": "owner order via Gemini Dec 11 11:18 PM PKT + Codex [QA PASSED: PR #71] Dec 12 2:22 AM PKT on c8cdc02: Life Doesn't Get Easier (I_NoDX7v3ms, 45.7 s, Adam VO, phonk-heavy-7) at 3 PM PKT Dec 12, single slot only"
   }
 }

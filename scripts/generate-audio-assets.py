@@ -375,7 +375,9 @@ def race_music(path_json="scripts.json"):
         if track and os.path.exists(os.path.join(ROOT, "public", "audio", track)):
             print(f"{v['id']}: cached ElevenLabs track {track} (0 credits)")
             continue
-        if track:
+        if track and track.startswith("phonk-heavy-"):  # a new build: fail closed, never a substitute (Codex QA on PR #69)
+            raise SystemExit(f"✗ {v['id']}: {track} is missing — new builds fail closed (no procedural or race-track fallback)")
+        if track:  # a legacy race-track video (historical / already-cleared pins only)
             print(f"⚠ {v['id']}: {track} is missing — procedural synth fallback")
             m.pop("track"); v["audio"] = f"race/{v['id']}.mp3"; changed = True
         seed = int(m.get("seed", zlib.crc32(v["id"].encode())))

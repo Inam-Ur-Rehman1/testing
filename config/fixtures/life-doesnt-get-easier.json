@@ -1,0 +1,169 @@
+{
+  "id": "life-doesnt-get-easier",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "warm-amber",
+  "audio": "phonk-heavy-7.mp3",
+  "title": "WHAT KEPT YOU GOING?",
+  "reference": {
+    "id": "I_NoDX7v3ms",
+    "seconds": 45.7
+  },
+  "race": {
+    "layout": "life-boulder",
+    "seconds": 45.7,
+    "header": "WHAT KEPT YOU GOING?",
+    "finish": 30.5,
+    "prompt_at": 43.2,
+    "end_prompt": "WHAT KEPT YOU GOING?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "winner": true,
+        "color": "244, 244, 246"
+      },
+      {
+        "name": "DISCIPLINE",
+        "role": "helper",
+        "color": "176, 182, 194"
+      },
+      {
+        "name": "OBSESSION",
+        "role": "helper",
+        "color": "214, 96, 96"
+      },
+      {
+        "name": "CONSISTENCY",
+        "role": "helper",
+        "color": "96, 164, 220"
+      },
+      {
+        "name": "RESILIENCE",
+        "role": "helper",
+        "color": "118, 196, 132"
+      },
+      {
+        "name": "HOPE",
+        "role": "helper",
+        "color": "240, 204, 96"
+      },
+      {
+        "name": "COURAGE",
+        "role": "helper",
+        "color": "236, 146, 76"
+      },
+      {
+        "name": "FAITH",
+        "role": "helper",
+        "color": "186, 146, 234"
+      }
+    ],
+    "music": {
+      "seed": 7457,
+      "track": "phonk-heavy-7.mp3",
+      "loop_s": 49.6
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "day100-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "rep",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "file": "life-s1.mp3",
+        "at": 0.14,
+        "dur": 1.78,
+        "text": "The weight didn't get lighter.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "life-s2.mp3",
+        "at": 11.5,
+        "dur": 2.45,
+        "text": "Discipline showed up before anyone else.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "life-s3.mp3",
+        "at": 22.4,
+        "dur": 2.39,
+        "text": "One by one, they found their footing.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "life-s4.mp3",
+        "at": 32.2,
+        "dur": 1.71,
+        "text": "They made it up the same hill.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "life-s5.mp3",
+        "at": 37.52,
+        "dur": 2.64,
+        "text": "The climb was hard. He got stronger.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      }
+    ],
+    "open_hit": 0.6
+  },
+  "seo_title": "What Makes You Stronger?",
+  "pinned_comment": "What kept you going when it got heavy?",
+  "scenes": [],
+  "hashtags": [
+    "#shorts",
+    "#motivation",
+    "#discipline",
+    "#mindset",
+    "#stickman"
+  ],
+  "upload_meta": {
+    "title": "What Makes You Stronger? #shorts",
+    "description": "The weight never got lighter. One by one, help showed up and the climb made him stronger.\nWhat kept you going? #shorts #motivation #discipline #mindset #stickman",
+    "tags": [
+      "shorts",
+      "motivation",
+      "discipline",
+      "mindset",
+      "stickman"
+    ],
+    "pinned_comment": "What kept you going when it got heavy?"
+  },
+  "description": "The weight never got lighter. One by one, help showed up and the climb made him stronger.\nWhat kept you going? #shorts #motivation #discipline #mindset #stickman"
+}

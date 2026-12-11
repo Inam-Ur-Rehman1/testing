@@ -847,7 +847,7 @@ def current_slot():
 
 def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pack=None):
     """Plan the race video for `slot` from the history before it: (video, checks, history entry) or None.
-    Music: the least-recently-used cached ElevenLabs track (no API call), else the procedural per-video synth.
+    Music: the least-recently-used cached phonk-heavy track (no API call); none eligible = no video (fail closed, Codex QA on PR #69).
     Never runs dry (user, 2026-12-04): a never-used cast + variant first (every layout, in the mix order); only when none is
     left, a cast not used in the last REPEAT_WINDOW videos; as a last resort any cast that passes every other check."""
     races = [h for h in hist_used if h.get("format") == "race"]
@@ -901,6 +901,7 @@ def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pac
         video["description"] = video["upload_meta"]["description"]
         res = race_studio.check(video, hist_used, safety_failures, mode)
         res["honest_metadata"] += upload_meta.validate_race(video["upload_meta"])
+        res["structure"] += race_studio.music_pool_failures(video)  # Codex QA on PR #69: no eligible heavy track = fail closed
         entry = {"key": key, "format": "race", "layout": layout, "racers": [x["name"] for x in spec["racers"]], "winner": winner,
                  "spotlight_palette": palette, "music": track or "procedural", "extra": extra, "variety": mode, "video_id": vid, "date": race_studio.slot_date(slot), "slot": slot, "source": "daily"}
         if passed(res):
@@ -988,7 +989,8 @@ def fixture_video(pin, slot):
     res = {k: [] for k in RACE_RULES}
     res["advertiser_friendly"] = safety_failures(text)
     res["honest_metadata"] = upload_meta.validate_race(video["upload_meta"])
-    res["structure"] = race_studio.runtime_failures(video) + race_studio.music_loop_failures(video) + race_studio.voiceover_failures(video) + race_studio.camera_key_failures(video)
+    res["structure"] = (race_studio.runtime_failures(video) + race_studio.music_loop_failures(video) + race_studio.voiceover_failures(video)
+                        + race_studio.camera_key_failures(video) + race_studio.music_pool_failures(video, fixture=pin["fixture"]))
     racers = video["race"]["racers"]
     entry = {"key": f"{video['race']['layout']}:{'|'.join(r['name'] for r in racers)}", "format": "race", "layout": video["race"]["layout"],
              "racers": [r["name"] for r in racers], "winner": next(r["name"] for r in racers if r.get("winner")),
@@ -1181,17 +1183,30 @@ def cmd_check_race(samples=40):
             if not got:
                 bad += 1
                 print(f"✗ {layout} sample {k}: no cast passes")
-    for story in race_studio.STORIES:  # each one-shot story must pass the gate on a fresh history
-        if not race_video([], "20990101-00", [story]):
+    held = []
+    for story in race_studio.STORIES:  # each active one-shot story must pass the gate on a fresh history
+        got = race_video([], "20990101-00", [story])
+        if story in race_studio.STORIES_PAUSED:
+            # A held story (Gemini, Dec 8) has no eligible new-pool track (race-track-5/6 retired, Dec 11): its intended
+            # outcome is NO build. Report it held, outside the active pass count; a held story that still builds fails.
+            if got:
+                bad += 1
+                print(f"✗ held story {story}: built a video ({got[0].get('audio')}) although it is held with no eligible track")
+            else:
+                held.append(story)
+            continue
+        if not got:
             bad += 1
             print(f"✗ story {story}: does not pass the gate")
     for name in race_studio.COLORS:
         if len(name) > 13:
             bad += 1
             print(f"✗ trait name {name} is too long for a tag")
-    total = len(race_studio.LAYOUTS) * samples + len(race_studio.STORIES)
-    print(f"race library: {total - bad}/{total} sample videos pass (incl. {len(race_studio.STORIES)} story layouts) · "
-          f"{len(race_studio.COLORS)} traits · {sum(len(v) for v in race_studio.TRAITS.values())} role slots")
+    active = len(race_studio.STORIES) - len(held)
+    total = len(race_studio.LAYOUTS) * samples + active
+    print(f"race library: {total - bad}/{total} sample videos pass (incl. {active} active story layouts) · "
+          f"{len(race_studio.COLORS)} traits · {sum(len(v) for v in race_studio.TRAITS.values())} role slots"
+          + (f"\nheld stories (no build, as intended): {', '.join(held)}" if held else ""))
     return 1 if bad else 0
 
 
