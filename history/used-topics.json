@@ -1063,6 +1063,27 @@
       "slot": "20261211-16",
       "source": "daily",
       "pinned_fixture": "config/fixtures/shredder-who-gets-out.json"
+    },
+    {
+      "key": "snake-pit:MOTIVATION|DISCIPLINE|OBSESSION|MADNESS",
+      "format": "race",
+      "layout": "snake-pit",
+      "racers": [
+        "MOTIVATION",
+        "DISCIPLINE",
+        "OBSESSION",
+        "MADNESS"
+      ],
+      "winner": "OBSESSION",
+      "spotlight_palette": "warm-amber",
+      "music": "phonk-heavy-1.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "snake-pit-who-reaches-rim",
+      "date": "2026-12-11",
+      "slot": "20261211-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/snake-pit-who-reaches-rim.json"
     }
   ]
 }
