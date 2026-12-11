@@ -25,6 +25,10 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    defaults:
+      run:
+        # An explicit "bash" runs every step as bash -eo pipefail, so a failing command piped into tee fails the step.
+        shell: bash
     steps:
       - uses: actions/checkout@v4
 
@@ -36,17 +40,11 @@ jobs:
       - name: npm ci (from the lockfile)
         run: npm ci --no-audit --no-fund
 
-      - name: npm ci --offline (reinstall from the npm cache only, no network)
+      - name: npm ci --offline (reinstall from the npm cache only, no network) + installed = lockfile versions
         run: |
           rm -rf node_modules
           npm ci --offline --no-audit --no-fund
-          # Read each installed package.json from disk (three's "exports" hides ./package.json from require) and
-          # fail on a missing or empty version.
-          for p in @remotion/noise @remotion/paths @remotion/three three @react-three/fiber remotion; do
-            v=$(node -p "JSON.parse(require('fs').readFileSync('node_modules/$p/package.json', 'utf8')).version")
-            [ -n "$v" ] || { echo "missing $p"; exit 1; }
-            echo "$p $v" | tee -a "$GITHUB_STEP_SUMMARY"
-          done
+          node rnd/tooling-benchmark/check-versions.mjs | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: TypeScript (production + R&D benchmark)
         run: |
@@ -70,7 +68,17 @@ jobs:
           for c in rnd-noise rnd-paths rnd-three; do
             npx remotion still rnd/tooling-benchmark/index.ts "$c" "$out/$c.png" --frame=100 --gl=swangle --log=error
           done
-          python3 -W ignore rnd/tooling-benchmark/verify_frames.py "$out" | tee -a "$GITHUB_STEP_SUMMARY"
+          bash rnd/tooling-benchmark/frame-check.sh "$out"
+
+      - name: Negative control (the same frame-check command must FAIL on a black WebGL still)
+        run: |
+          neg="$RUNNER_TEMP/rnd-neg"; mkdir -p "$neg"
+          cp "$RUNNER_TEMP/rnd/rnd-noise.png" "$RUNNER_TEMP/rnd/rnd-paths.png" "$neg/"
+          python3 -c "from PIL import Image; Image.new('RGB', (1080, 1920), (11, 13, 18)).save('$neg/rnd-three.png')"
+          if GITHUB_STEP_SUMMARY=/dev/null bash rnd/tooling-benchmark/frame-check.sh "$neg"; then
+            echo "Negative control passed a black still: the frame check is broken"; exit 1
+          fi
+          echo "Negative control: a black rnd-three still fails the frame check (expected)" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Benchmark renders (1080×1920, 60 fps, 180 frames each, SwiftShader)
         run: |
