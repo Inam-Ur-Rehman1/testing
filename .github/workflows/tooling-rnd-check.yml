@@ -40,9 +40,13 @@ jobs:
         run: |
           rm -rf node_modules
           npm ci --offline --no-audit --no-fund
+          # Read each installed package.json from disk (three's "exports" hides ./package.json from require) and
+          # fail on a missing or empty version.
           for p in @remotion/noise @remotion/paths @remotion/three three @react-three/fiber remotion; do
-            echo "$p $(node -p "require('$p/package.json').version")"
-          done | tee -a "$GITHUB_STEP_SUMMARY"
+            v=$(node -p "JSON.parse(require('fs').readFileSync('node_modules/$p/package.json', 'utf8')).version")
+            [ -n "$v" ] || { echo "missing $p"; exit 1; }
+            echo "$p $v" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
 
       - name: TypeScript (production + R&D benchmark)
         run: |
