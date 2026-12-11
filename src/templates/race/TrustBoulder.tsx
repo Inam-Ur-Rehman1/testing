@@ -1,8 +1,10 @@
 import React from "react";
 import { sans } from "../../fonts";
-import { type Pose } from "../viral/rig";
+import { joints, type Pose } from "../viral/rig";
 import { Racer, measure, pop, useTick } from "./fx";
 import { solvePose } from "./ik";
+import { evolvePath } from "@remotion/paths";
+import { noise2D } from "@remotion/noise";
 import { TICK, clamp, fr, lerp, smooth, type RaceSpec } from "./spec";
 import type { LayoutKit, Sfx } from "./kit";
 
@@ -22,9 +24,9 @@ import type { LayoutKit, Sfx } from "./kit";
 // Hero contrast (project rule): the hero is clean ivory with a cool blue rim, a headband and a slow breathing halo, every move
 // even and deliberate; the pair are muted, slouching, their rims dull and their gestures jerky.
 export const END = 17.4;
-export const DECK = 1120, EDGE_L = 500, LIP = 700, SEAM = 880; // the deck line, the left cliff edge, the far lip, the crack
-export const ROCK = { r: 140, hold: 245, wedge: [687, 1277] as const } as const; // radius, held centre x, wedged centre
-export const BEAT = { wave: 1.27, roll: 1.4, brace: 2.0, across: 3.0, turn: 3.93, warn: 10.43, crack2: 11.0, give: 13.1, gone: 13.4, clear: 13.93, release: 14.25, wedge: 15.0, settle: 15.5, step: 16.9 } as const;
+export const DECK = 1120, EDGE_L = 600, LIP = 720, SEAM = 880; // the deck line, the left cliff edge, the far lip, the crack
+export const ROCK = { r: 140, hold: 245, wedge: [737, 1270] as const } as const; // wedged: keyed between both banks, top 10 px under the deck // radius, held centre x, wedged centre
+export const BEAT = { wave: 1.27, roll: 1.4, catch: 1.8, brace: 2.0, across: 3.0, turn: 3.93, warn: 10.43, crack2: 11.0, give: 13.1, gone: 13.4, clear: 13.93, release: 14.25, wedge: 15.0, settle: 15.5, step: 16.9 } as const;
 export const PROMPT = "WHO WOULD YOU TRUST?", PROMPT_AT = 15.5;
 const HERO = "244, 244, 246", PAIR = ["150, 146, 120", "158, 104, 104"] as const; // hero ivory · muted olive · dull brick
 const S = 1.0, SP = 0.94; // hero / pair scale
@@ -50,69 +52,92 @@ export const rockAt = (t: number): { x: number; y: number; spin: number; vis: bo
   const r = ROCK.r, [wx, wy] = ROCK.wedge;
   let x: number, y: number;
   if (t < BEAT.roll) x = -260;
-  else if (t < BEAT.brace) { const u = win(t, BEAT.roll, BEAT.brace); x = lerp(-260, ROCK.hold + 14, 1 - (1 - u) * (1 - u)); } // decelerates into the hero's hands
-  else if (t < BEAT.release + 0.15) x = ROCK.hold + 14 - 14 * smooth(win(t, BEAT.brace, BEAT.brace + 0.5)) + 1.5 * Math.sin(t * 1.7); // pushed back, creeping
+  else if (t < BEAT.catch) { const u = win(t, BEAT.roll, BEAT.catch); x = lerp(-260, ROCK.hold + 14, 1 - (1 - u) * (1 - u)); } // decelerates into the hero's waiting hands
+  else if (t < BEAT.release + 0.15) x = ROCK.hold + 14 - 14 * smooth(win(t, BEAT.catch, BEAT.catch + 0.5)) + 1.5 * Math.sin(t * 1.7); // caught at 1.80, pushed back, creeping
   else x = lerp(ROCK.hold + 1.5 * Math.sin((BEAT.release + 0.15) * 1.7), wx, Math.pow(win(t, BEAT.release + 0.15, BEAT.wedge - 0.12), 1.6));
   if (t < BEAT.release + 0.15 || x <= EDGE_L) y = groundL(x) - r;
-  else { // over the edge: drops along an arc into the wedge, then one weighty settle (down 10, back up)
-    const u = win(t, BEAT.release + 0.15, BEAT.wedge - 0.12), drop = lerp(groundL(EDGE_L) - r, wy, smooth(win(x, EDGE_L, wx)));
-    y = u < 1 ? drop : wy;
-    if (t >= BEAT.wedge - 0.12) y = wy + 10 * bump(t, BEAT.wedge - 0.12, BEAT.wedge + 0.2) - 3 * bump(t, BEAT.wedge + 0.2, BEAT.settle);
+  else { // over the edge: drops along an arc into the cradle, then one weighty settle
+    const u = win(t, BEAT.release + 0.15, BEAT.wedge - 0.12), drop = lerp(groundL(EDGE_L) - r, wy - 6, smooth(win(x, EDGE_L, wx)));
+    y = u < 1 ? drop : wy - 6;
+    if (t >= BEAT.wedge - 0.12) y = wy - 6 + 6 * (1 - Math.pow(1 - win(t, BEAT.wedge - 0.12, BEAT.settle), 3)); // one settle: lands, sinks 6 px into the cradle, stays
     if (t >= BEAT.wedge - 0.12) x = wx;
   }
   const spin = ((x + 260) / r) * (180 / Math.PI);
   return { x, y, spin, vis: t >= BEAT.roll - 0.05 };
 };
-// the two hand contacts under the rock's near (right) edge, at 20° and 42° below horizontal
-const onRock = (t: number, deg: number): Pt => { const k = rockAt(t), a = (deg * Math.PI) / 180; return [k.x + ROCK.r * 0.97 * Math.cos(a), k.y + ROCK.r * 0.97 * Math.sin(a)]; };
+// the rock's outline (local, from its centre): never past r, so the held rock stays at x ≥ 100
+export const ROCK_PTS: Pt[] = Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * Math.PI * 2, w = 1 - 0.0175 * (1 + Math.sin(i * 2.3)) - 0.01 * (1 + Math.cos(i * 4.1)); return [Math.cos(a) * ROCK.r * w, Math.sin(a) * ROCK.r * w]; });
+// where the drawn outline crosses the ray from the centre at world angle `deg` (the rock is turned by its spin)
+export const rimAt = (t: number, deg: number): Pt => {
+  const k = rockAt(t), sp = (k.spin * Math.PI) / 180, th = (deg * Math.PI) / 180, d = [Math.cos(th), Math.sin(th)];
+  const P = ROCK_PTS.map(([x, y]) => [x * Math.cos(sp) - y * Math.sin(sp), x * Math.sin(sp) + y * Math.cos(sp)]);
+  let best: number = ROCK.r;
+  for (let i = 0; i < P.length; i++) {
+    const a = P[i], b = P[(i + 1) % P.length], e = [b[0] - a[0], b[1] - a[1]], den = d[0] * e[1] - d[1] * e[0];
+    if (Math.abs(den) < 1e-9) continue;
+    const u = (a[0] * e[1] - a[1] * e[0]) / den, v = (a[0] * d[1] - a[1] * d[0]) / den;
+    if (u > 0 && v >= 0 && v <= 1) best = u;
+  }
+  return [k.x + d[0] * best, k.y + d[1] * best];
+};
+// a palm on the near lower face: 9 px inside the outline, so the palm (and its cap) sits on the stone and covers the edge
+export const PALM_IN = 9;
+export const onRock = (t: number, deg: number): Pt => { const q = rimAt(t, deg), th = (deg * Math.PI) / 180; return [q[0] - PALM_IN * Math.cos(th), q[1] - PALM_IN * Math.sin(th)]; };
+export const GRIP = [10, 26] as const; // the two palms: world angles below the horizontal on the rock's near (right) side
 
 // ── the hero ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const mixP = (a: Pt, b: Pt, u: number): Pt => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
+export const HERO_X = { wave: 395, brace: 470, side: 452 } as const;
 export const heroPose = (t: number): Pose => {
   const g = (x: number) => groundL(x);
-  // 0–1.45: facing the crossing, waving them ahead (open arm sweeping toward the plank)
+  // 0–1.45: on the near bank, facing the crossing, the lead arm extended toward it (an inviting sweep, palm forward), the
+  // other relaxed; the arm settles straight down by 1.42 so the turn at 1.45 is a mirror image (legs and arms straight)
   if (t < 1.45) {
-    const hx = 455, sway = Math.sin(t * 5.2), calm = smooth(win(t, 1.02, 1.42)); // the arm drops after the wave (to 1.27) into a neutral stance
-    const hip: Pt = [hx, g(hx) - 155 * S]; // legs straight: the turn at 1.45 is a clean mirror image
-    const wave: Pt = mixP([hx + 70 + 22 * sway, hip[1] - 150 - 26 * sway], [hx + 3, hip[1] + 7], calm);
-    return solvePose(S, hip, lerp(6, 0, calm), [wave, mixP([hx - 30, hip[1] + 28], [hx - 3, hip[1] + 7], calm)], [[hx + 22, g(hx + 22)], [hx - 20, g(hx - 20)]], 1, lerp(-6, 0, calm));
+    const hx = HERO_X.wave, sway = Math.sin(t * 4.2), calm = smooth(win(t, 1.02, 1.42));
+    const hip: Pt = [hx, g(hx) - 155 * S];
+    const lead: Pt = mixP([hx + 84 + 8 * sway, hip[1] - 84 - 12 * sway], [hx + 3, hip[1] + 7], calm);
+    return solvePose(S, hip, lerp(5, 0, calm), [lead, mixP([hx - 24, hip[1] + 30], [hx - 3, hip[1] + 7], calm)], [[hx + 22, g(hx + 22)], [hx - 20, g(hx - 20)]], 1, lerp(-4, 0, calm));
   }
-  // 1.45–2.00: turned to the rock, sinking into the brace; 2.00–14.25: braced (steady breathing, no tremble)
-  const hipB: Pt = [470, g(470) - 118], brace = smooth(win(t, 1.45, BEAT.brace));
+  // 1.45–1.80: turned to the rock, one step right (the trailing foot lifts), both arms reaching to where the rock arrives;
+  // 1.80 catch: both palms land on its near lower face and stay there through 14.25 (he sinks into the brace by 2.00, legs
+  // planted and bent, steady breathing, no tremble). The warning at 10.43 is a head turn + call: both palms never leave it
+  const hipB: Pt = [HERO_X.brace, g(HERO_X.brace) - 118], brace = smooth(win(t, 1.45, BEAT.brace));
   const breathe = 2.5 * Math.sin((t * 2 * Math.PI) / 2.4);
-  const warn = smooth(win(t, BEAT.warn - 0.65, BEAT.warn)) * (1 - smooth(win(t, 12.8, 13.5))); // free (back) hand up, palm out
-  const handA = onRock(t, 15), handB0 = onRock(t, 28);
-  const handB = mixP(handB0, [hipB[0] + 70, hipB[1] - 200 + 10 * Math.sin(t * 9)], warn);
+  const warn = smooth(win(t, BEAT.warn - 0.65, BEAT.warn)) * (1 - smooth(win(t, 12.8, 13.5))); // the back hand up, palm out
+  const reach = smooth(win(t, 1.45, BEAT.catch)), tc = Math.max(t, BEAT.catch);
+  const handA = onRock(tc, GRIP[0]), handB = onRock(tc, GRIP[1]);
+  const feetB: Pt[] = [[425, g(425)], [494, g(494)]];
   if (t < BEAT.release) {
-    const hip = mixP([455, g(455) - 155 * S], [hipB[0], hipB[1] + breathe * 0.4], brace);
-    const lean = lerp(0, 40, brace);
-    const hands = [mixP([hip[0] - 3, hip[1] + 7], handA, brace), mixP([hip[0] + 3, hip[1] + 7], handB, brace)];
-    const feet = [mixP([433, g(433)], [425, g(425)], brace), mixP([475, g(475)], [494, g(494)], brace)];
-    return solvePose(S, hip, lean, hands, feet, -1, lerp(0, -16, brace) + 10 * warn);
+    const hx = HERO_X.wave, hip = mixP([hx, g(hx) - 155 * S], [hipB[0], hipB[1] + breathe * 0.4], brace);
+    const hands = [mixP([hip[0] - 3, hip[1] + 7], handA, reach), mixP([hip[0] + 3, hip[1] + 7], handB, reach)];
+    const step = 24 * bump(t, 1.5, 1.92);
+    const feet = [mixP([hx - 22, g(hx - 22)], feetB[0], brace), mixP([hx + 20, g(hx + 20)], feetB[1], smooth(win(t, 1.5, 1.92)))];
+    feet[1] = [feet[1][0], feet[1][1] - step];
+    return solvePose(S, hip, lerp(0, 40, brace), hands, feet, -1, lerp(0, -16, brace) + 16 * warn);
   }
-  // 14.25–14.75: lets go and steps down-stage (toward the camera, onto the near shelf) out of the rock's path
-  const shelf = 1168, down = smooth(win(t, BEAT.release, BEAT.release + 0.5));
-  const standHip: Pt = [440, shelf - 150 * S];
-  // standing tall (legs straight, arms by his sides, no lean) by 15.70, so the turn to face the path is a mirror image, no snap
-  const tall = smooth(win(t, BEAT.settle - 0.2, BEAT.settle + 0.2)), TALL = 160 * S * 1.05;
+  // 14.25–14.70: lets go with a small planted side-step (the front foot stays put, the back foot steps in) and straightens;
+  // the rock rolls past IN FRONT of him; by 15.70 he stands tall (legs and arms straight) so the turn to the path mirrors
+  const up = smooth(win(t, BEAT.release, BEAT.release + 0.45)), tall = smooth(win(t, BEAT.settle - 0.2, BEAT.settle + 0.2));
+  const TALL = 155 * S, stand: Pt = [HERO_X.side, g(HERO_X.side) - 140];
   if (t < BEAT.settle + 0.2) {
-    const hip = mixP(mixP([hipB[0], hipB[1]], standHip, down), [440, shelf - TALL], tall);
-    const lift = 26 * bump(t, BEAT.release + 0.1, BEAT.release + 0.45);
-    const hands = [mixP(onRock(BEAT.release, 15), [hip[0] - 22, hip[1] + 26], down), mixP(onRock(BEAT.release, 28), [hip[0] + 22, hip[1] + 26], down)];
-    const feet = [mixP([425, g(425)], [420, shelf], down), [lerp(494, 460, down), lerp(g(494), shelf, down) - lift]];
-    return solvePose(S * lerp(1, 1.05, down), hip, lerp(40, 4, down) * (1 - tall), hands, feet, -1, lerp(-16, 0, down));
+    const hip = mixP(mixP(hipB, stand, up), [HERO_X.side, g(HERO_X.side) - TALL], tall);
+    const hands = [mixP(onRock(BEAT.release, GRIP[0]), [hip[0] - 20, hip[1] + 30], up), mixP(onRock(BEAT.release, GRIP[1]), [hip[0] + 20, hip[1] + 30], up)].map((h) => mixP(h, [hip[0] + (h[0] < hip[0] ? -3 : 3), hip[1] + 7], tall));
+    const lift = 20 * bump(t, BEAT.release + 0.05, BEAT.release + 0.4);
+    const feet: Pt[] = [feetB[0], [lerp(494, 474, up), g(lerp(494, 474, up)) - lift]];
+    return solvePose(S, hip, lerp(40, 6, up) * (1 - tall), hands, feet, -1, lerp(-16, 0, up));
   }
-  // 15.70–17.40: faces the new path, then the first step toward it (front foot lifts and reaches for the rock path)
-  const st = smooth(win(t, BEAT.step, END)), sc = S * 1.05;
-  const hip: Pt = [440 + 24 * st, shelf - TALL + 10 * st];
-  const front: Pt = [lerp(460, 504, st), lerp(shelf, shelf - 30, st) - 36 * Math.sin(Math.PI * Math.min(1, st * 1.15))];
-  return solvePose(sc, hip, 6 * st, [[hip[0] + 22, hip[1] + 26 - 10 * st], [hip[0] - 22, hip[1] + 26]], [front, [420, shelf]], 1, -4 * st);
+  // 15.70–17.40: faces the new path; from 16.90 the first step toward it (the front foot lifts and reaches right), still on
+  // the near bank at the last frame
+  const st = smooth(win(t, BEAT.step, END));
+  const hip: Pt = [HERO_X.side + 22 * st, g(HERO_X.side) - TALL + 10 * st];
+  const fx = lerp(474, 520, st), front: Pt = [fx, g(fx) - 34 * Math.sin(Math.PI * Math.min(1, st * 1.15))];
+  return solvePose(S, hip, 6 * st, [[hip[0] + 3 + 18 * st, hip[1] + 7 + 18 * st], [hip[0] - 3 - 18 * st, hip[1] + 7 + 18 * st]], [front, feetB[0]], 1, -4 * st);
 };
 
 // ── the pair: over the plank (0–3.00), turn (3.00–3.93), mock (3.93–12.90), lost with the ledge (13.10–13.40) ──────────────
 const walk = (x: number, y: number, ph: number, amp: number): [Pt, Pt] => [[x + amp * Math.sin(ph), y - 10 * Math.max(0, Math.cos(ph))], [x - amp * Math.sin(ph), y - 10 * Math.max(0, -Math.cos(ph))]];
 export const LEDGE = { tilt: (t: number) => 34 * Math.pow(win(t, BEAT.give, BEAT.gone + 0.2), 1.6), drop: (t: number) => 520 * Math.pow(win(t, BEAT.give, BEAT.gone + 0.3), 2) } as const;
-const PAIR_X = [[575, 742], [645, 812]] as const; // [start on the plank, spot on the far ledge]
+const PAIR_X = [[522, 742], [578, 812]] as const; // [start on the near bank (feet before x 600), spot on the far ledge]
 export const pairPose = (i: number, t: number): { pose: Pose; alpha: number } => {
   const [x0, x1] = PAIR_X[i], arrive = BEAT.across - 0.15 * i;
   const u = win(t, 0, arrive), x = lerp(x0, x1, u), y = DECK;
@@ -159,48 +184,68 @@ const Backdrop: React.FC<{ t: number }> = ({ t }) => (
     <circle cx={820} cy={560} r={150} fill="#ffcf8a" opacity={0.08} />
   </g>
 );
+// the chasm cradle: walls straight down 2r apart to the rock's equator (y 1270), then narrowing — the rock keys in there
+const CHASM = `M ${EDGE_L} ${DECK} L ${EDGE_L} 1270 L 650 1420 L 670 2400 L 810 2400 L 830 1420 L ${SEAM} 1270 L ${SEAM} ${DECK} Z`;
+const CRACKS = [ // drawn progressively from the seam (@remotion/paths): the first with the warning, then branching
+  { d: `M ${SEAM - 4} ${DECK} L 862 1168 L 868 1222 L 846 1290`, a: BEAT.warn, b: BEAT.warn + 0.3, w: 5 },
+  { d: "M 862 1168 L 828 1194 L 806 1186", a: BEAT.crack2, b: BEAT.crack2 + 0.5, w: 4 },
+  { d: "M 868 1222 L 818 1250 L 792 1300", a: BEAT.crack2 + 0.2, b: BEAT.crack2 + 0.8, w: 4 },
+  { d: `M 786 ${DECK} L 776 1160 L 788 1204 L 780 1240`, a: 12.3, b: BEAT.give, w: 4 },
+];
 const Banks: React.FC<{ t: number }> = ({ t }) => {
   const tilt = LEDGE.tilt(t), drop = LEDGE.drop(t), gone = t >= BEAT.gone + 0.3;
-  const crack = smooth(win(t, BEAT.warn, BEAT.warn + 0.2)), crack2 = smooth(win(t, BEAT.crack2, BEAT.crack2 + 0.4)), crack3 = smooth(win(t, 12.3, BEAT.give));
   return (
     <g>
-      {/* the chasm: dark below, walls narrowing */}
-      <path d={`M ${EDGE_L} ${DECK} L 580 1420 L 610 2400 L 770 2400 L 790 1420 L ${SEAM} ${DECK} Z`} fill="url(#tbChasm)" />
+      <path d={CHASM} fill="url(#tbChasm)" />
       {/* the left bank (rising to the left) + its cliff face */}
-      <path d={`M -400 ${groundL(-400)} L ${EDGE_L} ${DECK} L 580 1420 L 610 2400 L -400 2400 Z`} fill="#5a3f2e" />
-      <path d={`M -400 ${groundL(-400)} L ${EDGE_L} ${DECK} L ${EDGE_L - 6} ${DECK + 14} L -400 ${groundL(-400) + 14} Z`} fill="#c08a58" />
-      <path d={`M ${EDGE_L} ${DECK} L 580 1420 L 562 1420 L ${EDGE_L - 8} ${DECK + 20} Z`} fill="#3a281d" />
+      <path d={`M -400 ${groundL(-400)} L ${EDGE_L} ${DECK} L ${EDGE_L} 1270 L 650 1420 L 670 2400 L -400 2400 Z`} fill="#5a3f2e" />
+      <path d={`M -400 ${groundL(-400)} L ${EDGE_L} ${DECK} L ${EDGE_L - 4} ${DECK + 14} L -400 ${groundL(-400) + 14} Z`} fill="#c08a58" />
+      <path d={`M ${EDGE_L} ${DECK} L ${EDGE_L} 1270 L ${EDGE_L - 14} 1270 L ${EDGE_L - 10} ${DECK + 18} Z`} fill="#3a281d" />
       {/* rock strata on both faces (depth, not filler) */}
       <g stroke="#3e2b1f" strokeWidth={6} opacity={0.55} fill="none" strokeLinecap="round">
-        {[1330, 1450, 1580, 1720, 1850].map((y, i) => <path key={i} d={`M -400 ${y} L ${180 + 30 * (i % 2)} ${y + 12} L ${520 + (y - 1260) * 0.08} ${y + 4}`} />)}
-        {[1300, 1440, 1590, 1740].map((y, i) => <path key={`r${i}`} d={`M ${820 - (y - 1120) * 0.1} ${y} L 960 ${y - 10 - 8 * (i % 2)} L 1480 ${y + 6}`} />)}
+        {[1240, 1360, 1490, 1630, 1780].map((y, i) => <path key={i} d={`M -400 ${y} L ${200 + 30 * (i % 2)} ${y + 12} L ${EDGE_L - 30} ${y + 4}`} />)}
+        {[1230, 1380, 1530, 1690].map((y, i) => <path key={`r${i}`} d={`M ${SEAM + 20} ${y} L 980 ${y - 10 - 8 * (i % 2)} L 1480 ${y + 6}`} />)}
       </g>
-      {/* the near shelf (down-stage) the hero steps onto */}
-      <path d={`M -400 1168 L 520 1168 L 500 1260 L -400 1260 Z`} fill="#6c4b35" />
-      <path d="M -400 1168 L 520 1168 L 516 1180 L -400 1180 Z" fill="#d79c63" />
-      <path d="M -400 1260 L 500 1260 L 590 2400 L -400 2400 Z" fill="#4a3324" />
       {/* the far bank behind the seam */}
-      <path d={`M ${SEAM} ${DECK} L 1480 ${DECK} L 1480 2400 L 770 2400 L 790 1420 Z`} fill="#5a3f2e" />
+      <path d={`M ${SEAM} ${DECK} L 1480 ${DECK} L 1480 2400 L 810 2400 L 830 1420 L ${SEAM} 1270 Z`} fill="#5a3f2e" />
       <path d={`M ${SEAM} ${DECK} L 1480 ${DECK} L 1480 ${DECK + 14} L ${SEAM + 4} ${DECK + 14} Z`} fill="#c08a58" />
       {/* the fragile far ledge (the pair's side of the crossing), with its cracks; it tilts and drops at 13.10 */}
       {!gone && (
         <g transform={`translate(0 ${P1(drop)}) rotate(${P1(-tilt)} ${SEAM} ${DECK + 300})`}>
-          <path d={`M ${LIP} ${DECK} L ${SEAM} ${DECK} L 790 1420 L 730 1420 Z`} fill="#62452f" />
+          <path d={`M ${LIP} ${DECK} L ${SEAM} ${DECK} L ${SEAM} 1270 L 830 1420 L 760 1420 Z`} fill="#62452f" />
           <path d={`M ${LIP} ${DECK} L ${SEAM} ${DECK} L ${SEAM - 2} ${DECK + 14} L ${LIP + 2} ${DECK + 14} Z`} fill="#c08a58" />
-          <path d={`M ${LIP} ${DECK} L 730 1420 L 746 1420 L ${LIP + 10} ${DECK + 18} Z`} fill="#3a281d" />
-          <g stroke="#1b120c" strokeWidth={5} strokeLinecap="round" fill="none">
-            <path d={`M ${SEAM} ${DECK} L 866 1170 L 872 1222 L 850 1290`} opacity={crack} />
-            <path d="M 866 1170 L 830 1196 L 806 1188" opacity={crack2} strokeWidth={4} />
-            <path d="M 872 1222 L 820 1250 L 792 1300" opacity={crack2} strokeWidth={4} />
-            <path d={`M 790 ${DECK} L 778 1160 L 790 1200`} opacity={crack3} strokeWidth={4} />
+          <path d={`M ${LIP} ${DECK} L 760 1420 L 776 1420 L ${LIP + 10} ${DECK + 18} Z`} fill="#3a281d" />
+          <g stroke="#1b120c" strokeLinecap="round" strokeLinejoin="round" fill="none">
+            {CRACKS.map((c, i) => {
+              const u = smooth(win(t, c.a, c.b));
+              if (u <= 0) return null;
+              const ev = evolvePath(u, c.d);
+              return <path key={i} d={c.d} strokeWidth={c.w} strokeDasharray={ev.strokeDasharray} strokeDashoffset={ev.strokeDashoffset} />;
+            })}
           </g>
         </g>
       )}
       {/* the plank crossing (its far end rides the ledge; it swings down with it) */}
       {!gone && <g transform={`rotate(${P1(70 * Math.pow(win(t, BEAT.give, BEAT.gone + 0.2), 1.4))} ${EDGE_L - 4} ${DECK - 2})`}>
         <rect x={EDGE_L - 14} y={DECK - 12} width={LIP - EDGE_L + 40} height={14} rx={3} fill="#8a6440" />
-        {[0, 1, 2, 3].map((k) => <line key={k} x1={EDGE_L + 20 + k * 40} y1={DECK - 12} x2={EDGE_L + 20 + k * 40} y2={DECK + 2} stroke="#5c4128" strokeWidth={3} />)}
+        {[0, 1, 2].map((k) => <line key={k} x1={EDGE_L + 20 + k * 40} y1={DECK - 12} x2={EDGE_L + 20 + k * 40} y2={DECK + 2} stroke="#5c4128" strokeWidth={3} />)}
       </g>}
+    </g>
+  );
+};
+// loose stone knocked down by the landing fills the two shoulders between the banks and the rock: the path reads as closed
+const Keyed: React.FC<{ t: number }> = ({ t }) => {
+  const k = smooth(win(t, BEAT.wedge - 0.05, BEAT.wedge + 0.25));
+  if (k <= 0) return null;
+  const [wx, wy] = ROCK.wedge, r = ROCK.r;
+  const side = (s: number) => {
+    const ex = s < 0 ? EDGE_L : SEAM, ix = wx + s * r * 0.62, iy = wy - r * 0.78; // bank lip → the rock's upper shoulder
+    return `M ${ex} ${DECK + 2} L ${ex} ${wy - 10} L ${P1(wx + s * r * 0.96)} ${wy - 30} L ${P1(ix)} ${P1(iy)} L ${P1(lerp(ex, ix, 0.5))} ${DECK + 10} Z`;
+  };
+  return (
+    <g opacity={P1(k)}>
+      {[-1, 1].map((s) => <path key={s} d={side(s)} fill="#6b5847" stroke="#3b2f26" strokeWidth={3} strokeLinejoin="round" />)}
+      {[-1, 1].map((s) => [0, 1, 2].map((i) => <circle key={`${s}${i}`} cx={P1((s < 0 ? EDGE_L : SEAM) + s * -(14 + i * 16))} cy={DECK + 12 + 6 * (i % 2)} r={6 + 2 * (i % 2)} fill="#857160" />))}
     </g>
   );
 };
@@ -232,7 +277,8 @@ const Dust: React.FC<{ t: number; at: number; x: number; y: number; size: number
     <g opacity={P1((1 - u) * 0.9)}>
       {[...Array(9)].map((_, i) => {
         const a = -Math.PI / 2 + (i - 4) * 0.32, d = size * (0.3 + u) * (0.7 + 0.3 * Math.sin(i * 1.7));
-        return <circle key={i} cx={P1(x + Math.cos(a) * d)} cy={P1(y + Math.sin(a) * d * 0.8)} r={P1(size * (0.22 + 0.35 * u))} fill="#b49a7e" />;
+        const nx = 26 * noise2D(`tbd${at}`, i * 0.7, t * 1.3), ny = 16 * noise2D(`tbe${at}`, i * 0.7, t * 1.1); // organic drift
+        return <circle key={i} cx={P1(x + Math.cos(a) * d + nx)} cy={P1(y + Math.sin(a) * d * 0.8 + ny)} r={P1(size * (0.22 + 0.35 * u))} fill="#b49a7e" />;
       })}
     </g>
   );
@@ -242,24 +288,26 @@ const Dust: React.FC<{ t: number; at: number; x: number; y: number; size: number
 const fit = (text: string, size: number, min: number, w = 760) => { let s = size; while (s > min && measure(text, s) > w) s--; return s; };
 const Hud: React.FC<{ t: number }> = ({ t }) => {
   if (t < PROMPT_AT) return null;
-  const age = (t - PROMPT_AT) * TICK, s = 0.7 + 0.3 * Math.min(1, pop(age)), size = fit(PROMPT, 64, 40);
+  const age = (t - PROMPT_AT) * TICK, s = 0.82 + 0.18 * Math.min(1, pop(age)), size = fit(PROMPT, 56, 40, 680);
+  // screen coordinates (the studio's wide shot is the identity for this layout): box x 120–880 · y 226–334 (inside the x 100–880 column), one line ≤ 680 px centred on (500, 280)
   return (
-    <g fontFamily={sans} fontWeight={800}>
-      <rect x={110} y={236} width={860} height={108} rx={22} fill="rgba(4,5,8,0.62)" opacity={Math.min(1, age / 6)} />
-      <text x={540} y={312} textAnchor="middle" fontSize={size} fill="#FFFFFF" stroke="rgba(0,0,0,0.75)" strokeWidth={3} paintOrder="stroke"
-        transform={`translate(540 290) scale(${P1(s * 1000) / 1000}) translate(-540 -290)`} style={{ filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.6))" }}>{PROMPT}</text>
+    <g fontFamily={sans} fontWeight={800} opacity={P1(Math.min(1, 0.35 + age / 8))}>
+      <rect x={120} y={226} width={760} height={108} rx={22} fill="rgba(4,5,8,0.62)" />
+      <text x={500} y={300} textAnchor="middle" fontSize={size} fill="#FFFFFF" stroke="rgba(0,0,0,0.75)" strokeWidth={3} paintOrder="stroke"
+        transform={`translate(500 280) scale(${P1(s * 1000) / 1000}) translate(-500 -280)`} style={{ filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.6))" }}>{PROMPT}</text>
     </g>
   );
 };
 
 // the camera: a closer framing on the hero + crossing at frame 0, easing to the crossing-wide composition by 3.00 (the only reframe)
-export const camAt = (t: number) => { const u = smooth(win(t, 0.6, BEAT.across)); return { z: lerp(1.24, 1, u), x: lerp(625, 540, u), y: lerp(1010, 960, u) }; };
+export const camAt = (t: number) => { const u = smooth(win(t, 0.6, BEAT.across)); return { z: lerp(1.24, 1, u), x: lerp(560, 540, u), y: lerp(1010, 960, u) }; };
 
 const Scene: React.FC<{ race: RaceSpec }> = () => {
   const f = useTick(), t = sec(f), cam = camAt(t);
   const pair = [0, 1].map((i) => pairPose(i, t));
   const ledgeT = `translate(0 ${P1(LEDGE.drop(t))}) rotate(${P1(-LEDGE.tilt(t))} ${SEAM} ${DECK + 300})`;
   const warnGlow = smooth(win(t, BEAT.warn - 0.65, BEAT.warn)) * (1 - smooth(win(t, 12.8, 13.5)));
+  const hero = heroPose(t), hj = joints(hero);
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
       <defs>
@@ -276,11 +324,18 @@ const Scene: React.FC<{ race: RaceSpec }> = () => {
             <Racer pose={p.pose} color={PAIR[i]} glow={0.35} dim={0.92} />
           </g>
         ))}
-        {/* the rock rolls behind the hero once he has stepped down-stage */}
-        <RockShape t={t} />
-        <Racer pose={heroPose(t)} color={HERO} focus="cyan" glow={1} prop="headband" chaos={{ calm: 1 }} />
-        {warnGlow > 0.02 && <circle cx={heroPose(t).x + 70} cy={heroPose(t).y - 200} r={26} fill="none" stroke="#7DD3FC" strokeWidth={4} opacity={P1(0.6 * warnGlow * (0.7 + 0.3 * Math.sin(t * 9)))} />}
-        <Dust t={t} at={13.15} x={790} y={1300} size={170} span={1.1} />
+        {/* held: the rock behind the hero (his palms on it); released: it rolls past IN FRONT of him into the cradle */}
+        {t < BEAT.release && <RockShape t={t} />}
+        <Racer pose={hero} color={HERO} focus="cyan" glow={1} prop="headband" chaos={{ calm: 1 }} />
+        {/* the palms: small light caps on the resolved hand tips, so both read as bearing on the rock */}
+        {t >= BEAT.catch - 0.05 && t < BEAT.release + 0.3 && [hj.aF.h, hj.aB.h].map((h, i) => <circle key={i} cx={P1(h[0])} cy={P1(h[1])} r={8} fill="#E6F6FF" stroke="#38BDF8" strokeWidth={2} opacity={P1(smooth(win(t, BEAT.catch - 0.05, BEAT.catch + 0.1)) * (1 - smooth(win(t, BEAT.release, BEAT.release + 0.3))))} />)}
+        {/* the warning: he turns his head to the pair and calls out — three arcs travel from his head toward them */}
+        {warnGlow > 0.02 && [0, 1, 2].map((k) => { const ph = (t * 1.6 + k / 3) % 1, rr = 44 + 56 * ph; return (
+          <path key={k} d={`M ${P1(hj.head[0] + rr * Math.cos(-0.6))} ${P1(hj.head[1] + rr * Math.sin(-0.6))} A ${P1(rr)} ${P1(rr)} 0 0 1 ${P1(hj.head[0] + rr * Math.cos(0.6))} ${P1(hj.head[1] + rr * Math.sin(0.6))}`}
+            fill="none" stroke="#7DD3FC" strokeWidth={6} strokeLinecap="round" opacity={P1(warnGlow * (1 - 0.8 * ph))} />); })}
+        {t >= BEAT.release && <RockShape t={t} />}
+        <Keyed t={t} />
+        <Dust t={t} at={13.15} x={800} y={1300} size={170} span={1.1} />
         <Dust t={t} at={BEAT.wedge - 0.05} x={ROCK.wedge[0]} y={ROCK.wedge[1] + 60} size={150} span={0.9} />
       </g>
       <Hud t={t} />
@@ -295,13 +350,14 @@ const q = (name: string, t: number, v: number): Sfx => ({ name, at: fr(t), volum
 export const trustBoulder: LayoutKit = {
   Scene,
   ownHud: true,
-  pos: () => ({ x: 540, y: 960 }),
-  wide: () => ({ x: 540, y: 960 }),
+  // the studio's wide shot centres y 850 = STAGE_MID: with this focus the scene maps 1:1 onto the screen (HUD at y 226–334)
+  pos: () => ({ x: 540, y: 850 }),
+  wide: () => ({ x: 540, y: 850 }),
   impacts: () => [],
   sfx: (): Sfx[] => [
     q("tap", 0.4, 0.18), q("tap", 0.9, 0.18), // steps on the plank
     q("thunder", BEAT.roll, 0.3), // the rock rumbles in
-    q("deep-hit", BEAT.brace, 0.35), // caught
+    q("deep-hit", BEAT.catch, 0.35), // caught
     q("clank", BEAT.warn, 0.32), // the first dry crack (with the warning)
     q("tick", BEAT.crack2, 0.3), q("tick", 12.4, 0.3),
     q("crash", BEAT.give + 0.05, 0.4), q("air-whoosh", BEAT.give + 0.1, 0.3), // the ledge goes (a short debris beat)

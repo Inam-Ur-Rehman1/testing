@@ -3116,5 +3116,45 @@ console.log(JSON.stringify({{ lo, hi, move, feet: [last.lF.ft[0], last.lB.ft[0]]
         self.assertLessEqual(res["move"], 24, res)  # px per 60 fps frame, any joint (a facing turn compared limb-for-limb mirrored)
         self.assertTrue(all(x < res["edge"] + 10 for x in res["feet"]), res)  # still on the left bank: no completed crossing
         self.assertLess(abs(res["held"] - 245), 3)
-        self.assertEqual([round(v) for v in res["wedged"]], [687, 1277])
+        self.assertEqual([round(v) for v in res["wedged"]], [737, 1270])
         self.assertEqual(res["cam"], [1.24, 1])
+
+    def test_pinned_to_9_am_dec_12_only(self):
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        self.assertEqual(pins["20261212-04"]["fixture"], "config/fixtures/trust-boulder-who-would-you-trust.json")
+        self.assertEqual([k for k, v in pins.items() if v.get("fixture", "").endswith("trust-boulder-who-would-you-trust.json")], ["20261212-04"])
+
+    def test_both_palms_stay_on_the_stone_from_the_catch_to_the_release(self):
+        # Codex QA (e556719): the resolved hand tips, not the targets, must sit on the rock's near face (inside the drawn
+        # outline) on every frame of the hold, incl. the F108-236 catch and the F610-650 warning (a head turn + call)
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ heroPose, rockAt, ROCK_PTS, BEAT }} from "{D}/TrustBoulder.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig').as_posix()}";
+const sd = (t: number, p: number[]) => {{
+  const k = rockAt(t), sp = (k.spin * Math.PI) / 180;
+  const P = ROCK_PTS.map(([x, y]) => [k.x + x * Math.cos(sp) - y * Math.sin(sp), k.y + x * Math.sin(sp) + y * Math.cos(sp)]);
+  let d = 1e9, inside = false;
+  for (let i = 0; i < P.length; i++) {{ const a = P[i], b = P[(i + 1) % P.length], ex = b[0] - a[0], ey = b[1] - a[1];
+    const u = Math.max(0, Math.min(1, ((p[0] - a[0]) * ex + (p[1] - a[1]) * ey) / (ex * ex + ey * ey)));
+    d = Math.min(d, Math.hypot(p[0] - a[0] - u * ex, p[1] - a[1] - u * ey));
+    if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < a[0] + ((p[1] - a[1]) * ex) / ey) inside = !inside; }}
+  return inside ? -d : d;
+}};
+let worst = -1e9, first = -1;
+for (let f = Math.ceil(BEAT.catch * 60); f < Math.floor(BEAT.release * 60); f++) {{
+  const t = f / 60, j = joints(heroPose(t));
+  worst = Math.max(worst, sd(t, j.aF.h), sd(t, j.aB.h));
+}}
+console.log(JSON.stringify({{ worst, catchF: Math.ceil(BEAT.catch * 60) }}));
+""")
+        self.assertLessEqual(res["catchF"], 108, res)
+        self.assertLess(res["worst"], -4, res)  # both palms at least 4 px inside the stone's outline on every held frame
+
+    def test_end_question_is_in_screen_space_inside_the_hud_band_and_column(self):
+        src = (ROOT / RACE_DIR / "TrustBoulder.tsx").read_text()
+        m = re.search(r"<rect x=\{(\d+)\} y=\{(\d+)\} width=\{(\d+)\} height=\{(\d+)\}[^>]*rgba\(4,5,8", src)
+        x, y, w, h = map(int, m.groups())
+        self.assertGreaterEqual(x, 100); self.assertLessEqual(x + w, 880)
+        self.assertGreaterEqual(y, 220); self.assertLessEqual(y + h, 360)
+        self.assertIn('fit(PROMPT, 56, 40, 680)', src)  # one line, <= 60 px, <= 680 px wide
