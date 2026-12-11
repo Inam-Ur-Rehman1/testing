@@ -517,6 +517,7 @@ psych `tactic`.
 4. Commit (with `public/voiceovers/`) on a branch, push, open a PR — the repo must stay private.
 
 ## Technical notes
+- **Tooling R&D (Dec 11, owner via Gemini):** `@remotion/noise` and `@remotion/paths` are available to scenes; `@remotion/three` + `three` (+ `@react-three/fiber`) stay in the isolated benchmark `rnd/tooling-benchmark/` (own entry + tsconfig, `--gl=swangle` on CI) and out of production scenes unless SVG depth can't match a reference beat. `Tooling R&D check` (`.github/workflows/tooling-rnd-check.yml`, PR-only, no artifact) verifies npm ci / `--offline`, tsc, isolation and a headless render.
 - Timing: each beat = voiceover length + 0.35 s breath (+ `hold`, 0.4 s on the payoff); the counter follows
   `day_start`/`day_end` while each line is spoken and ticks to 100 at the start of the payoff line; total = beats + 0.9 s
   COACHFLOW sting (`END_CARD_FRAMES = 27` in `src/timing.ts`).

@@ -1,0 +1,26 @@
+# Tooling R&D benchmark (not production)
+
+Isolated check for `@remotion/noise`, `@remotion/paths` and `@remotion/three` + `three` (+ its peer `@react-three/fiber`),
+all pinned exactly (Remotion packages at the installed `remotion` 4.0.548). Own entry point (`index.ts`), own
+`tsconfig.json`; nothing in `src/`, `scripts/` or the daily / batch workflows imports it (`check-isolation.mjs` proves it,
+including a scan of the production bundle for three.js code).
+
+| composition | what it checks |
+|---|---|
+| `rnd-noise` | `noise2D` / `noise3D`: rain (wind drift), torch flicker, strain sparks, a decaying wall-impact tremor |
+| `rnd-paths` | `evolvePath` wall crack, `getLength` / `getPointAtLength` / `getTangentAtLength` along a tunnel spline |
+| `rnd-three` | `ThreeCanvas`: perspective camera dolly, directional + point light, shadow map, a spinning 12-tooth blade |
+
+All 1080×1920, 60 fps, 180 frames, frame-driven (any frame renders the same on its own).
+
+```bash
+npx tsc --noEmit -p rnd/tooling-benchmark
+node rnd/tooling-benchmark/check-isolation.mjs
+npx remotion still rnd/tooling-benchmark/index.ts rnd-three /tmp/rnd/rnd-three.png --frame=100 --gl=swangle
+python3 rnd/tooling-benchmark/verify_frames.py /tmp/rnd      # needs all three stills
+npx remotion render rnd/tooling-benchmark/index.ts rnd-three /tmp/rnd/rnd-three.mp4 --gl=swangle
+```
+
+CI: `.github/workflows/tooling-rnd-check.yml` (pull requests touching the lockfile / this folder, or manual) runs all of
+the above plus `npm ci --offline` and a production smoke still. It uploads no artifact and never delivers anything.
+`--gl=swangle` = SwiftShader through ANGLE, the GPU-less WebGL path that works on GitHub's runners.
