@@ -8,6 +8,7 @@ import importlib.util
 import json
 import math
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -1545,13 +1546,84 @@ class LifeDoesntGetEasierTests(unittest.TestCase):
         for bad in ("race-track-5.mp3", "phonk-heavy-99.mp3", None):
             w = json.loads(json.dumps(v)); w["audio"] = w["race"]["music"]["track"] = bad
             self.assertTrue(rs.music_pool_failures(w), bad)  # a new-build fixture on an old / missing / no track is refused
-        for fx in sorted((ROOT / "config/fixtures").glob("*.json")):  # already-cleared pins keep their legacy music
-            if fx != self.FIX:
-                self.assertEqual(rs.music_pool_failures(json.loads(fx.read_text())), [], fx.name)
+        for fx in sorted((ROOT / "config/fixtures").glob("*.json")):  # every fixture: heavy pool, or an exact cleared record
+            rel = fx.relative_to(ROOT).as_posix()
+            self.assertEqual(rs.music_pool_failures(json.loads(fx.read_text()), fixture=rel), [], fx.name)
+        # an exemption is the exact record, never the id: same id at another path, edited bytes or no fixture = a new build
+        shred = json.loads(read("config/fixtures/shredder-who-gets-out.json"))
+        self.assertTrue(rs.music_pool_failures(shred))  # no fixture record given
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for name, body in (("config/fixtures/x.json", read("config/fixtures/shredder-who-gets-out.json")),
+                               ("config/fixtures/shredder-who-gets-out.json", read("config/fixtures/shredder-who-gets-out.json") + " ")):
+                (root / name).parent.mkdir(parents=True, exist_ok=True); (root / name).write_text(body)
+                self.assertTrue(rs.music_pool_failures(shred, root=root, fixture=name), name)
+        mism = json.loads(self.FIX.read_text()); mism["race"]["music"]["track"] = "phonk-heavy-1.mp3"
+        self.assertTrue(rs.music_pool_failures(mism))  # audio / race.music.track mismatch
         pins = json.loads(read("config/slot-pins.json"))
         for slot in ("20261211-22", "20261212-04"):  # the confirmed 3 AM / 9 AM pins still resolve and pass
             video, res, entry = gen.fixture_video(pins[slot], slot)
             self.assertTrue(gen.passed(res), (slot, res))
+            self.assertIsNone(gen.release_block(slot))
+
+    def test_the_release_gate_refuses_a_new_pin_without_an_eligible_track(self):
+        """The actual release path (release_block → fixture_video) on a temporary new pin: one valid fixture, then a retired
+        track, an absent asset, a missing / mismatched track field and no eligible pool are each refused before any write."""
+        slot, good = "20991231-10", json.loads(self.FIX.read_text())
+        cases = {"valid": lambda v: v}
+        def retired(v): v["audio"] = v["race"]["music"]["track"] = "race-track-5.mp3"; return v
+        def absent(v): v["audio"] = v["race"]["music"]["track"] = "phonk-heavy-9.mp3"; return v
+        def no_track(v): v["race"]["music"].pop("track"); return v
+        def mismatch(v): v["race"]["music"]["track"] = "phonk-heavy-1.mp3"; return v
+        cases.update(retired=retired, absent=absent, no_track=no_track, mismatch=mismatch)
+        with tempfile.TemporaryDirectory(dir=ROOT / "config/fixtures") as d:
+            for name, edit in cases.items():
+                fx = Path(d) / f"{name}.json"
+                fx.write_text(json.dumps(edit(json.loads(json.dumps(good)))))
+                pin = {"fixture": fx.relative_to(ROOT).as_posix()}
+                with mock.patch.object(gen, "slot_pin", lambda s, p=pin: p):
+                    block = gen.release_block(slot)
+                if name == "valid":
+                    self.assertIsNone(block)
+                else:
+                    self.assertIsNotNone(block, name)
+            fx = Path(d) / "pool.json"; fx.write_text(json.dumps(good))  # no eligible pool at all
+            pin = {"fixture": fx.relative_to(ROOT).as_posix()}
+            with mock.patch.object(gen, "slot_pin", lambda s, p=pin: p), mock.patch.object(rs, "cached_tracks", lambda root=ROOT: []):
+                self.assertIsNotNone(gen.release_block(slot))
+
+    def test_opener_crest_and_celebration_geometry(self):
+        """Codex FIX on PR #71: visible loaded motion from F0 with both feet planted (≤ 3 px through 1.5 s); no isolated jump
+        of the stone on screen across the crest (30.35–30.80 s); the team stays behind the rolling stone 31.15–32.80 s."""
+        life = (ROOT / RACE_DIR / "LifeBoulder.tsx").as_posix()
+        res = run_bundled(f"""
+import {{ boulderAt, camAt, memberPose, TEAM, R }} from "{life}";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig.tsx').as_posix()}";
+const scr = (t: number, x: number, y: number) => {{ const c = camAt(t); return [(x - c.x) * c.z + 540, (y - c.y) * c.z + 960]; }};
+const steps: number[] = []; let prev: number[] | null = null;
+for (let f = 1821; f <= 1848; f++) {{ const t = f / 60, b = boulderAt(t), s = scr(t, b.x, b.y); if (prev) steps.push(Math.hypot(s[0] - prev[0], s[1] - prev[1])); prev = s; }}
+const feet = (t: number) => {{ const j: any = joints(memberPose(0, t).pose); return [j.lF.ft, j.lB.ft]; }};
+const f0 = feet(0); let drift = 0;
+for (let f = 0; f <= 90; f++) {{ const ft = feet(f / 60); drift = Math.max(drift, Math.hypot(ft[0][0] - f0[0][0], ft[0][1] - f0[0][1]), Math.hypot(ft[1][0] - f0[1][0], ft[1][1] - f0[1][1])); }}
+const hip0 = (memberPose(0, 0).pose as any).y, hip15 = (memberPose(0, 0.25).pose as any).y;
+let sep = 1e9;
+for (let f = 1869; f <= 1968; f++) {{ const t = f / 60, b = boulderAt(t); sep = Math.min(sep, b.x - R - Math.max(...TEAM.map((_, i) => (memberPose(i, t).pose as any).x))); }}
+console.log(JSON.stringify({{ steps, drift, load: hip15 - hip0, roll: boulderAt(0.25).spin - boulderAt(0).spin, sep }}));
+""")
+        st = res["steps"]
+        self.assertLess(max(abs(a - b) for a, b in zip(st, st[1:])), 0.5, st)  # smooth on-screen motion through the crest
+        self.assertLess(max(st), 8, st)
+        self.assertLessEqual(res["drift"], 3)  # both feet planted 0–1.5 s
+        self.assertGreater(res["load"], 3)  # the hips visibly load within 0.25 s
+        self.assertGreater(res["roll"], 0.5)  # with a small coupled roll (degrees)
+        self.assertGreaterEqual(res["sep"], 40)  # every team member stays behind the rolling stone
+
+    def test_held_stories_cannot_select_a_retired_track(self):
+        self.assertEqual(rs.STORY_TRACKS, ())
+        self.assertFalse(set(rs.RETIRED_STORY_TRACKS) - set(rs.RETIRED_TRACKS))
+        for story in rs.STORIES:  # even when asked for by name, with the full new pool, no story is built on an old track
+            self.assertIsNone(rs.build_story(story, "20990101-04", [], rs.cached_tracks(), random.Random(1), set(), []))
+            self.assertIsNone(gen.race_video([], "20990101-04", [story]))
 
 
 class HeaderSwitchTests(unittest.TestCase):
@@ -1697,13 +1769,15 @@ class StoryRotationTests(unittest.TestCase):
             self.assertTrue(agd.passed(res))
             self.assertNotIn(e["layout"], rs.STORIES_PAUSED, e["slot"])
             hist.append(e)
-        v, res, e = agd.race_video([], "20990101-00", ["underdog-comeback"])  # still renderable on request (--layout)
-        self.assertEqual(e["layout"], "underdog-comeback")
+        # with race-track-5/6 retired (owner Dec 11), a held story can no longer be built even on request: fail closed
+        self.assertIsNone(agd.race_video([], "20990101-00", ["underdog-comeback"]))
 
     def test_variants_rotate_and_never_repeat(self):
         agd = self._agd()
         held = mock.patch.object(rs, "STORIES_PAUSED", ())  # the rotation logic itself, as if no story were held
         held.start(); self.addCleanup(held.stop)
+        pool = mock.patch.object(rs, "STORY_TRACKS", ("phonk-heavy-1.mp3", "phonk-heavy-2.mp3"))  # …and a story track were eligible
+        pool.start(); self.addCleanup(pool.stop)
         hist, seen = [], []
         for k in range(36):
             v, res, e = agd.race_video(hist, f"209901{k // 6 + 1:02d}-{k % 6 * 4:02d}")
@@ -2209,6 +2283,18 @@ class StoneRollPinTests(unittest.TestCase):
         self.assertEqual((v["race"]["layout"], v["race"]["seconds"]), ("stone-roll", 19.3))
 
 
+def on_heavy_pool(fixture, track="phonk-heavy-7.mp3"):
+    """A copy of a cleared fixture written to a NEW path is a new build, so it must play a heavy-pool track (Codex QA on
+    PR #71: legacy exemptions are exact records); one 49.6 s pass covers every fixture here."""
+    fx = json.loads(json.dumps(fixture))
+    if isinstance(fx.get("race"), dict) and fx.get("audio"):
+        fx["audio"] = track
+        fx["race"].setdefault("music", {})["track"] = track
+        if "loop_s" in fx["race"]["music"]:
+            fx["race"]["music"]["loop_s"] = 49.6
+    return fx
+
+
 class PinnedFixtureGateTests(unittest.TestCase):
     """Codex QA on PR #53: a pinned fixture that fails its checks never reaches scripts.json or the history — the slot falls
     back to normal auto-rotation (CLAUDE.md "BLOCKED / fallback"), and a dry run exits 1. A valid pin still goes through."""
@@ -2224,7 +2310,7 @@ class PinnedFixtureGateTests(unittest.TestCase):
         self.agd.VOICE_LOCK_FROM = None  # the pre-lock fallback mechanics; the voice lock itself: VoiceLockTests
 
     def pin(self, fixture):
-        p = self.tmp / "fx.json"; p.write_text(json.dumps(fixture))
+        p = self.tmp / "fx.json"; p.write_text(json.dumps(on_heavy_pool(fixture)))
         pins = self.tmp / "pins.json"; pins.write_text(json.dumps({"20991231-12": {"fixture": str(p)}}))
         self.agd.SLOT_PINS = pins
 
@@ -2303,7 +2389,7 @@ class SlotHoldTests(unittest.TestCase):
         self.assertEqual(self.gate("20991231-20", False), "go=true")
         self.assertEqual(self.agd.cmd_race({"used": []}, "20991231-20", dry=True), 0)
         fx = json.loads((ROOT / "config/fixtures/stone-doer-overthinker.json").read_text())
-        p = self.tmp / "fx.json"; p.write_text(json.dumps(fx))
+        p = self.tmp / "fx.json"; p.write_text(json.dumps(on_heavy_pool(fx)))
         pins.write_text(json.dumps({"20991231-20": {"fixture": str(p)}}))  # hold replaced by a fixture pin
         self.assertEqual(self.gate("20991231-20", False), "go=true")
         self.assertEqual(self.agd.cmd_race({"used": []}, "20991231-20", dry=False), 0)
@@ -2330,7 +2416,7 @@ class VoiceLockTests(unittest.TestCase):
 
     def pin(self, entry, fixture=None):
         if fixture is not None:
-            p = self.tmp / "fx.json"; p.write_text(json.dumps(fixture))
+            p = self.tmp / "fx.json"; p.write_text(json.dumps(on_heavy_pool(fixture)))
             entry = {**entry, "fixture": str(p)}
         self.pins.write_text(json.dumps({self.SLOT: entry}))
 

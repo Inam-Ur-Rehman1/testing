@@ -57,16 +57,23 @@ const mono = (keys: K) => {
 // ── the boulder: its contact point x on the ground (frame 0 already loaded; a slip back at 8–10.5; faster with every helper;
 // the crest at 30.5; then it rolls on over the plateau by itself and off the far side) ────────────────────────────────────
 export const BEAT = { reveal: 1.5, near: 4, falter: 8, slip: 9.6, crest: 30.5, roll: 31.2, gone: 34.2, celebrate: 31.6, dissolve: 36, raise: 39.4, pull: 40.5, wide: 43.5 } as const;
-const CLIMB = mono([[0, 600], [1.5, 600], [8, 642], [9.6, 618], [10.5, 615], [12.8, 616], [15, 668], [17.5, 758], [20.5, 878], [22.5, 978], [25, 1098], [25.6, 1112], [26.6, 1132], [27.5, 1180], [30.5, 1500]]);
-const ROLL = mono([[30.5, 1500], [31.2, 1570], [32.0, 1820], [32.8, 2160], [33.5, 2520], [34.2, 2950]]);
-export const contactX = (t: number) => (t <= BEAT.crest ? CLIMB(t) : ROLL(t));
-// the boulder's centre: on the slope it sits on the 1:2 line (centre = contact + R·normal); on the plateau straight above;
-// over the far edge it follows the drop
+// ONE path coordinate p for the whole move (Codex FIX on PR #71: no slope→plateau normal flip at the crest): p ≤ LIP_X = the
+// contact point on the slope; LIP_X < p ≤ LIP_X + PIVOT = the boulder pivots over the lip (its centre on an arc of radius R
+// around the lip point, the contact normal turning smoothly from the slope's to vertical); beyond = rolling on the plateau.
+// From frame 0 the weight is already working: a small coupled roll (+3.5 px by 0.25 s, small surges) while the hips load.
+export const TILT = Math.atan(SLOPE), PIVOT = R * TILT; // the slope angle (rad) and the travel the pivot over the lip takes
+const PATH = mono([[0, 600], [0.25, 603.5], [0.55, 602.5], [0.9, 605.5], [1.2, 604.5], [1.5, 607], [8, 642], [9.6, 618], [10.5, 615], [12.8, 616], [15, 668], [17.5, 758], [20.5, 878], [22.5, 978], [25, 1098], [25.6, 1112], [26.6, 1132], [27.5, 1180],
+  [30.5, 1500], [31.2, 1570 + PIVOT], [32.0, 1820 + PIVOT], [32.8, 2160 + PIVOT], [33.5, 2520 + PIVOT], [34.2, 2950 + PIVOT]]);
+export const pathAt = (t: number) => PATH(t);
+// the boulder's centre: on the slope it sits on the 1:2 line (centre = contact + R·normal); over the lip on the pivot arc; on
+// the plateau straight above its contact; over the far edge it follows the drop. Rotation = travel / R (no separate spin clock).
 export const boulderAt = (t: number) => {
-  const x = contactX(t);
-  const onSlope = x <= LIP_X, c = onSlope ? [x - R * SA, groundY(x) - R * CA] : [x, groundY(Math.min(x, FAR_X)) - R + (x > FAR_X ? 0.6 * (x - FAR_X) : 0)];
-  // rotation proportional to travel (arc length along the ground / R), clockwise as it moves right
-  const travel = x <= LIP_X ? (x - 600) / CA : (LIP_X - 600) / CA + (x - LIP_X);
+  const p = PATH(t);
+  let c: number[], x: number;
+  if (p <= LIP_X) { x = p; c = [x - R * SA, groundY(x) - R * CA]; }
+  else if (p <= LIP_X + PIVOT) { const phi = (p - LIP_X) / R - TILT; x = LIP_X; c = [LIP_X + R * Math.sin(phi), PLAT_Y - R * Math.cos(phi)]; }
+  else { x = p - PIVOT; c = [x, PLAT_Y - R + (x > FAR_X ? 0.6 * (x - FAR_X) : 0)]; }
+  const travel = (Math.min(p, LIP_X) - 600) / CA + Math.max(0, p - LIP_X);
   return { x: c[0], y: c[1], spin: (travel / R) * (180 / Math.PI), vis: x < FAR_X + 420 };
 };
 
@@ -84,15 +91,17 @@ export const TEAM: Member[] = [
   { name: "FAITH", color: "186, 146, 234", row: "A", dx: 598, emerge: 26.9, plant: 28.2 },
 ];
 export const DEPTH = 40; // the path's depth: row B walks on its back edge
+const HERO_PHASE = 0.319; // see memberPose: f(front) 0.505 → 0.594, f(back) 0.005 → 0.094 over 0–1.5 s (stance < 0.6)
 const ROW = { A: { dy: 0, s: S }, B: { dy: -DEPTH, s: SH } } as const;
 // on the plateau: where each one stands to celebrate (around the hero) and when each dissolves into light
 const CELEB_X = [1560, 1660, 1470, 1735, 1395, 1805, 1330, 1870];
+const CELEB_RANK = CELEB_X.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).map((a) => a[1]); // rightmost spot first
 export const dissolveAt = (i: number) => (i === 0 ? Infinity : BEAT.dissolve + (7 - i) * 0.55); // FAITH first … DISCIPLINE last
 
 // the gait: each foot stays planted in world x while the hip passes it, then swings forward (lifts) to its next plant —
 // so a foot only moves when the body moves forward (no sliding while the team holds), and slides back only on the slip
-const gait = (hipX: number, L: number, reach: number, s: number) => [0, 1].map((i) => {
-  const base = hipX - reach, u = (base - (i * L) / 2) / L, n = Math.floor(u), f = u - n, sw = smooth(clamp((f - 0.6) / 0.4));
+const gait = (hipX: number, L: number, reach: number, s: number, phase = 0) => [0, 1].map((i) => {
+  const base = hipX - reach + phase * L, u = (base - (i * L) / 2) / L, n = Math.floor(u), f = u - n, sw = smooth(clamp((f - 0.6) / 0.4));
   const x = (n + sw) * L + (i * L) / 2, lift = Math.sin(Math.PI * clamp((f - 0.6) / 0.4)) * 16 * s;
   return [x, groundY(x) - lift];
 });
@@ -103,7 +112,11 @@ const hipX = (m: Member, i: number, t: number) => {
   const b = boulderAt(Math.min(t, BEAT.crest)).x, slot = b - m.dx;
   if (t < m.plant) { const u = smooth(win(t, m.emerge, m.plant)); return lerp(slot - 640, slot, u); }
   if (t <= BEAT.crest) return slot;
-  return lerp(slot, CELEB_X[i], smooth(win(t, BEAT.crest, BEAT.celebrate + 0.6)));
+  // after the crest each one walks to their celebration spot, but never level with the rolling stone: they stay behind it
+  // (a rank-spaced gap, rightmost spot first) until it has cleared their path (Codex FIX on PR #71, 31.15–32.80 s)
+  const want = lerp(slot, CELEB_X[i], smooth(win(t, BEAT.crest, BEAT.celebrate + 0.6)));
+  const rank = CELEB_RANK.indexOf(i), limit = boulderAt(t).x - R - 70 - rank * 72;
+  return Math.min(want, Math.max(slot, limit));
 };
 // the hands: the two at the front (YOU, DISCIPLINE) on the boulder's near lower face; everyone else on the back of the one
 // ahead in the same row (a pushing chain)
@@ -119,9 +132,11 @@ export const memberPose = (i: number, t: number): { pose: Pose; alpha: number; p
   const fade = i === 0 ? 1 : 1 - smooth(win(t, dissolveAt(i), dissolveAt(i) + 0.5));
   // running in (upright, quick steps) → pushing (lean 46°, hips low) → upright celebration
   const lean = lerp(14, 46, push) * (1 - celebrate);
-  const hipY = g - lerp(148, 118, push) * s - (celebrate > 0 ? 14 * celebrate * Math.abs(Math.sin((t - BEAT.celebrate) * 5.2 + i)) : 0) * (t < BEAT.dissolve ? 1 : 0);
+  const load = push * (1 - celebrate) * Math.pow(Math.sin(((t + i * 0.21) * Math.PI) / 0.85), 2) * 9 * s; // knees / hips load, from F0
+  const hipY = g + load - lerp(148, 118, push) * s - (celebrate > 0 ? 14 * celebrate * Math.abs(Math.sin((t - BEAT.celebrate) * 5.2 + i)) : 0) * (t < BEAT.dissolve ? 1 : 0);
   const hip: Pt = [hx, hipY];
-  const feet = gait(hx, lerp(120, 92, push) * s, lerp(-8, 22, push) * s, s).map((p) => [p[0], p[1] + row.dy]);
+  // the hero's stride phase puts BOTH feet in stance at frame 0 and through the 0–1.5 s load (Codex: ≤ 3 px drift)
+  const feet = gait(hx, lerp(120, 92, push) * s, lerp(-8, 22, push) * s, s, i === 0 ? HERO_PHASE : 0).map((p) => [p[0], p[1] + row.dy]);
   if (celebrate > 0) feet.forEach((p, k) => { p[0] = lerp(p[0], hx + (k ? -24 : 24) * s, celebrate); p[1] = lerp(p[1], groundY(p[0]) + row.dy, celebrate); });
   // hands
   let hands: Pt[];
@@ -155,7 +170,7 @@ export const memberPose = (i: number, t: number): { pose: Pose; alpha: number; p
 const ZK = mono([[0, 1.3], [1.5, 1.3], [3.5, 0.92], [4.0, 0.94], [5.2, 1.34], [7.0, 1.34], [10.5, 1.12], [12.5, 1.14], [17, 1.1], [22, 1.02], [28.2, 1.0], [30.5, 1.02], [33, 1.12], [36.5, 1.22], [40.5, 1.22], [43.5, 0.36], [45.7, 0.36]]);
 export const camAt = (t: number) => {
   const z = ZK(t);
-  const b = boulderAt(Math.min(t, BEAT.crest));
+  const b = boulderAt(t); // keeps following the stone through the crest (no camera stop), blending to the team
   // follow: the boulder at screen (730, 1060) during the climb; the hero at screen centre after the crest
   const climb: Pt = [b.x - 170 / z, b.y + 40 / z]; // the boulder at screen (710, 920)
   const h = TEAM[0], hx = hipX(h, 0, Math.max(t, BEAT.crest)), team: Pt = [hx + 40, groundY(hx) - 80];
