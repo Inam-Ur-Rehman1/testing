@@ -3314,8 +3314,23 @@ class CrushingRoomTests(unittest.TestCase):
         self.assertEqual({l["voice"] for l in vo}, {"pNInz6obpgDQGcFmaJgB"})
         self.assertTrue(all(l["licence"] == "commercial:starter" and (ROOT / "public/voiceovers" / l["file"]).exists() for l in vo))
         self.assertLessEqual(vo[0]["at"], 0.30)
-        self.assertEqual(vo[1]["text"], "Madness. Obsession. Discipline. Motivation.")  # the cast is named while all four are on screen
+        # owner VO pickups (Dec 12, 10:26 PM PKT) + Codex VO recheck (10:22 PM): no spoken roll call, short action cues instead;
+        # DISCIPLINE named on every subject switch; the rescue named as the hands lock; "Both are safe." replaces the overstated exit
+        self.assertEqual([l["text"] for l in vo], [
+            "The walls closed in.", "They pushed back.", "The walls kept closing.", "Pushing back wasn't working.", "Motivation gave up.",
+            "Discipline stopped pushing and looked down.", "Madness lost his mind.", "Discipline worked the hatch loose and dropped through.",
+            "Madness charged the spikes.", "Discipline got out first.", "Obsession smashed through the wall.",
+            "Motivation was still trapped.", "Discipline grabbed Motivation's hand.", "Both are safe."])
+        self.assertFalse(any(" he " in f" {l['text'].lower()} " or "together" in l["text"].lower() for l in vo))
         self.assertTrue(all(a["at"] + a["dur"] + 0.3 <= b["at"] + 1e-9 for a, b in zip(vo, vo[1:])))
+        at = {l["text"]: l["at"] for l in vo}
+        self.assertLessEqual(abs(at["They pushed back."] + 0.157 - 2.25), 0.15)  # first word (after 0.157 s of the clip's own lead-in)
+        self.assertTrue(16.6 <= at["Discipline worked the hatch loose and dropped through."] + 0.671 <= 17.8)  # "worked" while the lid opens
+        self.assertTrue(18.35 <= at["Discipline worked the hatch loose and dropped through."] + 1.832 <= 18.9)  # "dropped" on the drop
+        self.assertTrue(20.4 <= at["Madness charged the spikes."] + 0.83 <= 21.0)  # "charged" on the leap / kick (20.4 / 20.75)
+        self.assertTrue(abs(at["Discipline got out first."] + 0.781 - 23.2) <= 0.35)  # "got out" on the 1ST badge (23.2)
+        self.assertTrue(30.55 <= at["Discipline grabbed Motivation's hand."] + 0.685 <= 31.95)  # "grabbed" between the clasp and the end of the lift
+        self.assertTrue(32.1 <= at["Both are safe."] and at["Both are safe."] + 1.28 <= 34.55)  # under BOTH SAFE / SAVED, before the prompt
         gaps = [b["at"] - (a["at"] + a["dur"]) for a, b in zip(vo, vo[1:])]
         self.assertLessEqual(max(gaps), 1.1)  # no dead air between lines
         scene = read(f"{RACE_DIR}/CrushingRoom.tsx")
@@ -3424,8 +3439,8 @@ console.log(JSON.stringify({{ greyUntil, feetAtColour, rim: G(2), out, colour: B
         self.assertLessEqual(res["out"], 0, res)  # never masked by the panel edge while crossing
         self.assertLessEqual(res["slide"][1], res["drop"][1] + 0.1, res)
         vo = json.loads(self.FIX.read_text())["race"]["voiceover"]
-        dropped = next(l for l in vo if l["text"] == "He dropped through.")
-        self.assertGreater(dropped["at"], res["drop"][1])  # the line follows the landing
+        dropped = next(l for l in vo if l["text"] == "Discipline worked the hatch loose and dropped through.")
+        self.assertGreaterEqual(dropped["at"] + 2.442, res["drop"][1])  # "through" lands with the feet (the verb "dropped" is on the drop)
         self.assertTrue(res["madGone"], res)  # MADNESS is out before 3RD
         self.assertGreaterEqual(res["prompt"] - res["third"], 0.6, res)  # a readable rank beat before the prompt
 
