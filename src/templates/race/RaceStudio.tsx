@@ -23,6 +23,7 @@ import { shredder } from "./Shredder";
 import { snakePit } from "./SnakePit";
 import { trustBoulder } from "./TrustBoulder";
 import { lifeBoulder } from "./LifeBoulder";
+import { crushingRoom } from "./CrushingRoom";
 
 export const KITS: Record<RaceLayout, LayoutKit> = {
   "barbell-elimination": barbell,
@@ -42,6 +43,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "snake-pit": snakePit,
   "trust-boulder": trustBoulder,
   "life-boulder": lifeBoulder,
+  "crushing-room": crushingRoom,
 };
 
 // Sound: the per-video synth track (scripts/generate-audio-assets.py --race, exactly as long as the video) hits at 0.00 s — a

@@ -47,5 +47,9 @@
   "20261212-10": {
     "fixture": "config/fixtures/life-doesnt-get-easier.json",
     "why": "owner order via Gemini Dec 11 11:18 PM PKT + Codex [QA PASSED: PR #71] Dec 12 2:22 AM PKT on c8cdc02: Life Doesn't Get Easier (I_NoDX7v3ms, 45.7 s, Adam VO, phonk-heavy-7) at 3 PM PKT Dec 12, single slot only"
+  },
+  "20261212-16": {
+    "fixture": "config/fixtures/crushing-room-who-finds-a-way.json",
+    "why": "Codex Dec 12 1:49 PM PKT [CODEX HANDOFF | TONIGHT + OVERNIGHT READINESS] + 6:32 AM measurements: voiced reference build (VRhF6urKiXs, 35.5 s, Adam VO, phonk-heavy-3), 9 PM PKT only if the exact build clears Codex QA in time (else re-pinned to 3 AM 20261212-22), single slot only, live only after Codex [QA PASSED]"
   }
 }

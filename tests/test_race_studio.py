@@ -3292,6 +3292,92 @@ console.log(JSON.stringify({{ worst, spread, move, spin: [1166, 1168, 1214].map(
         self.assertEqual(pins["20261211-22"]["fixture"], "config/fixtures/snake-pit-who-reaches-rim.json")
 
 
+class CrushingRoomTests(unittest.TestCase):
+    """Who Escapes The Crushing Room? (VRhF6urKiXs, 35.0 s) — Codex Dec 12 [CODEX SOURCE MEASUREMENTS] 6:32 AM PKT + [CODEX HANDOFF |
+    TONIGHT + OVERNIGHT READINESS] 1:49 PM PKT: four stacked chambers, the hero's exit and the rescue kept as separate beats,
+    Adam by 0.30 s, the heavy phonk pool, no joint ever popping between frames."""
+    FIX = ROOT / "config/fixtures/crushing-room-who-finds-a-way.json"
+
+    def test_the_fixture_matches_the_reference_runtime_and_passes_its_checks(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["race"]["layout"], v["race"]["seconds"], v["reference"]), ("crushing-room", 35.5, {"id": "VRhF6urKiXs", "seconds": 35.0}))
+        self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v) + rs.music_pool_failures(v), [])
+        self.assertEqual(upload_meta.validate_race(v["upload_meta"]), [])
+        self.assertEqual((v["race"]["end_prompt"], v["upload_meta"]["title"]), ("WOULD YOU GO BACK?", "Who Finds a Way Out? #shorts"))
+        self.assertEqual([r["name"] for r in v["race"]["racers"]], ["MADNESS", "OBSESSION", "DISCIPLINE", "MOTIVATION"])
+        self.assertEqual([r["name"] for r in v["race"]["racers"] if r.get("winner")], ["DISCIPLINE"])  # the hero
+
+    def test_adam_speaks_from_frame_zero_without_overlaps(self):
+        v = json.loads(self.FIX.read_text())
+        vo = v["race"]["voiceover"]
+        self.assertEqual(len(vo), 14)
+        self.assertEqual({l["voice"] for l in vo}, {"pNInz6obpgDQGcFmaJgB"})
+        self.assertTrue(all(l["licence"] == "commercial:starter" and (ROOT / "public/voiceovers" / l["file"]).exists() for l in vo))
+        self.assertLessEqual(vo[0]["at"], 0.30)
+        self.assertEqual(vo[1]["text"], "Madness. Obsession. Discipline. Motivation.")  # the cast is named while all four are on screen
+        self.assertTrue(all(a["at"] + a["dur"] + 0.3 <= b["at"] + 1e-9 for a, b in zip(vo, vo[1:])))
+        gaps = [b["at"] - (a["at"] + a["dur"]) for a, b in zip(vo, vo[1:])]
+        self.assertLessEqual(max(gaps), 1.1)  # no dead air between lines
+        scene = read(f"{RACE_DIR}/CrushingRoom.tsx")
+        self.assertEqual(json.loads(scene.split("export const VO_WINDOWS: [number, number][] = ")[1].split(";")[0]),
+                         [[l["at"], round(l["at"] + l["dur"], 2)] for l in vo])
+
+    def test_music_is_the_heavy_phonk_pool_in_one_pass(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["audio"], v["race"]["music"]["track"]), ("phonk-heavy-3.mp3", "phonk-heavy-3.mp3"))
+        self.assertNotIn(v["audio"], rs.RETIRED_TRACKS)
+        self.assertGreaterEqual(v["race"]["music"]["loop_s"], v["race"]["seconds"])
+
+    def test_layout_is_registered_and_pinned_to_one_slot(self):
+        self.assertIn('"crushing-room": crushingRoom', read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertIn('"crushing-room": FIXED_WIDE', read(f"{RACE_DIR}/spec.ts"))
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        self.assertEqual([k for k, v in pins.items() if v.get("fixture", "").endswith("crushing-room-who-finds-a-way.json")], ["20261212-16"])
+
+    def test_figures_stay_in_the_column_and_never_pop(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ madness, obsession, discipline, motivation, BEAT, END }} from "{D}/CrushingRoom.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig').as_posix()}";
+const pts = (p: any) => {{ const j = joints(p); return [j.head, j.sh, j.hip, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft]; }};
+const SW = [0, 1, 2, 5, 6, 3, 4, 9, 10, 7, 8];
+const F = [madness, obsession, discipline, motivation];
+let lo = 1e9, hi = -1e9, move = 0; const prev: any[] = [null, null, null, null];
+for (let f = 0; f < Math.round(END * 60); f++) {{
+  const t = f / 60;
+  F.forEach((fn, k) => {{
+    const fig = fn(t);
+    if (fig.hide || (k === 1 && t > BEAT.burst)) {{ prev[k] = null; return; }} // OBSESSION leaves through its hole
+    const ps = pts(fig.pose);
+    for (const q of ps) {{ lo = Math.min(lo, q[0]); hi = Math.max(hi, q[0]); }}
+    if (prev[k]) {{
+      const m = (perm: number[]) => Math.max(...ps.map((q: number[], i: number) => Math.hypot(q[0] - prev[k][perm[i]][0], q[1] - prev[k][perm[i]][1])));
+      move = Math.max(move, Math.min(m([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), m(SW)));
+    }}
+    prev[k] = ps;
+  }});
+}}
+console.log(JSON.stringify({{ lo, hi, move }}));
+""")
+        self.assertGreaterEqual(res["lo"], 100, res)
+        self.assertLessEqual(res["hi"], 880, res)
+        self.assertLessEqual(res["move"], 42, res)  # px per 60 fps frame: the drop, the kick and the climb-out are the fastest moves
+
+    def test_the_hands_lock_before_the_lift(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ discipline, motivation, BEAT, PANEL_H, CONTACT }} from "{D}/CrushingRoom.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig').as_posix()}";
+let worst = 0;
+for (let f = Math.ceil(BEAT.clasp * 60) + 3; f <= Math.floor(31.3 * 60); f++) {{
+  const t = f / 60, h = joints(discipline(t).pose).aF.h, m = joints(motivation(t).pose).aF.h;
+  worst = Math.max(worst, Math.hypot(h[0] - m[0], h[1] - PANEL_H - m[1]));
+}}
+console.log(JSON.stringify({{ worst }}));
+""")
+        self.assertLessEqual(res["worst"], 14, res)  # hero hand (its world is one room lower) and MOTIVATION's hand stay together
+
+
 class TrustBoulderTests(unittest.TestCase):
     """Trust Boulder (O3aRzp5hKFw, 17.4 s) — Codex Dec 11 [CODEX MEASURED PREP | TRUST BOULDER] + [READY FOR CLAUDE CODE | TRUST
     BOULDER — START STORYBOARD]: three figures, one rock, one crossing; warning, rock settle and the final first step kept."""
