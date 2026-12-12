@@ -13,10 +13,10 @@
   },
   "race": {
     "layout": "life-boulder",
-    "seconds": 34.0,
+    "seconds": 33.5,
     "header": "WHAT KEPT YOU GOING?",
-    "finish": 22.57,
-    "prompt_at": 31.71,
+    "finish": 22.55,
+    "prompt_at": 31.04,
     "end_prompt": "WHAT KEPT YOU GOING?",
     "resets": [],
     "racers": [
@@ -197,8 +197,19 @@
         "gain": 3.2
       },
       {
+        "file": "life-c12.mp3",
+        "at": 24.6,
+        "dur": 2.77,
+        "text": "Then their work became his strength.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
         "file": "life-c11.mp3",
-        "at": 28.4,
+        "at": 27.69,
         "dur": 3.32,
         "text": "The hill stayed the same. He got stronger.",
         "voice": "pNInz6obpgDQGcFmaJgB",

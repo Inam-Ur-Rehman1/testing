@@ -1509,7 +1509,7 @@ class LifeDoesntGetEasierTests(unittest.TestCase):
     def test_fixture_matches_the_reference_and_the_new_pool(self):
         v = json.loads(self.FIX.read_text())
         # owner re-cut (Dec 12, 10:20 AM PKT): the measured 45.7 s arc at ~1.34× (tempo 1.35 → 33.9 s ± 3), dead time cut
-        self.assertEqual((v["race"]["layout"], v["race"]["seconds"], v["reference"]), ("life-boulder", 34.0, {"id": "I_NoDX7v3ms", "seconds": 45.7, "tempo": 1.35}))
+        self.assertEqual((v["race"]["layout"], v["race"]["seconds"], v["reference"]), ("life-boulder", 33.5, {"id": "I_NoDX7v3ms", "seconds": 45.7, "tempo": 1.35}))
         self.assertEqual(rs.runtime_failures(v), [])
         self.assertEqual(v["audio"], v["race"]["music"]["track"])
         self.assertEqual(v["audio"], "phonk-heavy-7.mp3")
@@ -1520,7 +1520,8 @@ class LifeDoesntGetEasierTests(unittest.TestCase):
         self.assertEqual([x["text"] for x in vo], [
             "The hill wasn't getting any easier.", "The stone wouldn't budge.", "Discipline braced beside him.", "Obsession pushed hard.",
             "Consistency kept pushing.", "Rain hit. Resilience held on.", "Hope stepped in.", "Courage took a grip.", "Faith joined the push.",
-            "Together, they got it over.", "The hill stayed the same. He got stronger."])  # the owner's cue draft (10:22 AM)
+            "Together, they got it over.", "Then their work became his strength.", "The hill stayed the same. He got stronger."])
+        # the owner's cue draft (10:22 AM) + Codex's dissolve cue (FIX on PR #72)
         self.assertLessEqual(vo[0]["at"], 0.30)  # the first word by 0.30 s
         self.assertTrue(all(x["licence"].startswith("commercial:") and (ROOT / "public/voiceovers" / x["file"]).exists() for x in vo))
         self.assertTrue(all(a["at"] + a["dur"] + 0.3 <= b["at"] + 1e-9 for a, b in zip(vo, vo[1:])))  # lines never overlap
@@ -1531,11 +1532,22 @@ class LifeDoesntGetEasierTests(unittest.TestCase):
                          [[x["at"], round(x["at"] + x["dur"] - 0.15, 2)] for x in vo])
 
     def test_recut_runtime_rule(self):
-        base = {"reference": {"id": "I_NoDX7v3ms", "seconds": 45.7}, "race": {"seconds": 34.0}}
-        self.assertTrue(rs.runtime_failures(base))  # without a tempo the old ±3 s of 45.7 s still applies
-        for tempo, ok in ((1.35, True), (1.4, True), (1.0, False), (1.5, False), (0.9, False), ("1.35", False), (True, False)):
-            v = json.loads(json.dumps(base)); v["reference"]["tempo"] = tempo
+        # Codex FIX on PR #72: the tempo exception is scoped to the approved Life fixture and its approved value only
+        life = {"id": "life-doesnt-get-easier", "reference": {"id": "I_NoDX7v3ms", "seconds": 45.7}, "race": {"seconds": 33.5}}
+        self.assertTrue(rs.runtime_failures(life))  # without its tempo the plain ±3 s of 45.7 s applies
+        for tempo, ok in ((1.35, True), (1.4, False), (1.3, False), (True, False), ("1.35", False)):
+            v = json.loads(json.dumps(life)); v["reference"]["tempo"] = tempo
             self.assertEqual(rs.runtime_failures(v) == [], ok, tempo)
+        for vid, rid in (("another-fixture", "I_NoDX7v3ms"), ("life-doesnt-get-easier", "someOtherId")):  # no generic widening
+            v = {"id": vid, "reference": {"id": rid, "seconds": 45.7, "tempo": 1.35}, "race": {"seconds": 33.5}}
+            self.assertTrue(rs.runtime_failures(v), (vid, rid))
+        ordinary = {"id": "x", "reference": {"id": "abc", "seconds": 36.9}, "race": {"seconds": 36.9}}
+        self.assertEqual(rs.runtime_failures(ordinary), [])  # ordinary fixtures keep the reference-length check
+        ordinary["race"]["seconds"] = 33.5
+        self.assertTrue(rs.runtime_failures(ordinary))
+
+    def test_master_audio_ends_with_the_picture(self):
+        self.assertIn('"-shortest"', read("scripts/render-all.mjs"))  # Codex FIX on PR #72: audio 34.10 s vs picture 34.00 s
 
     def test_layout_is_registered(self):
         self.assertIn('"life-boulder": lifeBoulder', read(f"{RACE_DIR}/RaceStudio.tsx"))
@@ -1622,24 +1634,27 @@ const scr = (t: number, x: number, y: number) => {{ const c = camAt(t); return [
 const steps: number[] = []; let prev: number[] | null = null;
 for (let f = Math.floor(outT(30.35) * 60); f <= Math.ceil(outT(30.8) * 60); f++) {{ const t = sceneT(f / 60), b = boulderAt(t), s = scr(t, b.x, b.y); if (prev) steps.push(Math.hypot(s[0] - prev[0], s[1] - prev[1])); prev = s; }}
 const feet = (u: number) => {{ const j: any = joints(memberPose(0, sceneT(u), u).pose); return [j.lF.ft, j.lB.ft]; }};
-const f0 = feet(0); let drift = 0;
-for (let f = 0; f <= 15; f++) {{ const ft = feet(f / 60); drift = Math.max(drift, Math.hypot(ft[0][0] - f0[0][0], ft[0][1] - f0[0][1]), Math.hypot(ft[1][0] - f0[1][0], ft[1][1] - f0[1][1])); }}
+const f0 = feet(0); let slide = 0, lifted = 0;
+for (let f = 1; f <= 30; f++) {{ const a = feet((f - 1) / 60), c = feet(f / 60);
+  for (let k = 0; k < 2; k++) {{ const onA = Math.abs(a[k][1] - groundY(a[k][0])) < 0.5, onC = Math.abs(c[k][1] - groundY(c[k][0])) < 0.5;
+    if (onA && onC) slide = Math.max(slide, Math.abs(c[k][0] - a[k][0])); else lifted++; }} }}
 const b0 = boulderAt(0), b1 = boulderAt(sceneT(0.25)), h0 = (memberPose(0, 0, 0).pose as any).x, h1 = (memberPose(0, sceneT(0.25), 0.25).pose as any).x;
 const sp: number[] = []; for (let u = 0; u < END - 0.02; u += 0.02) sp.push((sceneT(u + 0.02) - sceneT(u)) / 0.02);
 let sep = 1e9;
 for (let f = Math.floor(outT(31.15) * 60); f <= Math.ceil(outT(32.8) * 60); f++) {{ const u = f / 60, t = sceneT(u), b = boulderAt(t); sep = Math.min(sep, b.x - R - Math.max(...TEAM.map((_, i) => (memberPose(i, t, u).pose as any).x))); }}
 const named = {json.dumps(named)};
-console.log(JSON.stringify({{ steps, drift, ground: f0.map((p: number[]) => Math.abs(p[1] - groundY(p[0]))), move: b1.x - b0.x, roll: b1.spin - b0.spin, hip: h1 - h0,
+console.log(JSON.stringify({{ steps, slide, lifted, ground: f0.map((p: number[]) => Math.abs(p[1] - groundY(p[0]))), move: b1.x - b0.x, roll: b1.spin - b0.spin, hip: h1 - h0,
   smin: Math.min(...sp), smax: Math.max(...sp), END, back: Math.abs(outT(sceneT(17.3)) - 17.3), sep,
   tags: named.map((u: number, k: number) => tagAlpha(k + 1, sceneT(u))), vis: named.map((u: number, k: number) => memberPose(k + 1, sceneT(u), u).alpha) }}));
 """)
         st = res["steps"]
         self.assertLess(max(abs(a - b) for a, b in zip(st, st[1:])), 0.5, st)  # smooth on-screen motion through the crest
         self.assertLess(max(st), 8, st)
-        self.assertLessEqual(res["drift"], 3)  # both feet planted through the first 0.25 s …
-        self.assertLess(max(res["ground"]), 1)  # … on the ground at frame 0
-        self.assertGreater(res["move"], 6)  # the stone visibly moves up the slope within 0.25 s
-        self.assertGreater(res["roll"], 2)  # and rolls (degrees)
+        self.assertLess(res["slide"], 0.5)  # a foot on the ground never slides in the shove (0–0.5 s) …
+        self.assertGreater(res["lifted"], 0)  # … the drive step lifts instead
+        self.assertLess(max(res["ground"]), 1)  # both feet on the ground at frame 0
+        self.assertGreater(res["move"], 12)  # the stone visibly moves up the slope within 0.25 s (Codex FIX on PR #72) …
+        self.assertGreater(res["roll"], 5)  # … and rolls (degrees)
         self.assertGreater(res["hip"], 6)  # the hero drives forward with it
         self.assertEqual(res["END"], v["race"]["seconds"])
         self.assertGreater(res["smin"], 0.45)  # the speed map never freezes …

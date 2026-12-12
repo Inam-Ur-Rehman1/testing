@@ -23,8 +23,8 @@ import type { LayoutKit, Sfx } from "./kit";
 // gaps not the beats; 11:01 AM quality lock: ~1.2–1.35× tempo, something new every 2–3 s). The scene below is still authored
 // in the measured 45.7 s SCENE time; CUT maps OUTPUT time → scene time (a monotone cubic, so speed changes are smooth, never a
 // jump). The knots are the beats each new Adam cue lands on (fixture race.voiceover): every helper is named on their arrival.
-export const SCENE_END = 45.7;
-export const PROMPT = "WHAT KEPT YOU GOING?", PROMPT_AT = 44.4; // scene time (output ≈ 30.8 s, after the last line)
+export const SCENE_END = 44.1; // the measured 45.7 s arc with the celebration hold trimmed 1.6 s (Codex FIX on PR #72)
+export const PROMPT = "WHAT KEPT YOU GOING?", PROMPT_AT = 42.8; // scene time (output ≈ 30.7 s, after the last line)
 export const SLOPE = 0.5, LIP_X = 1500, PLAT_Y = 1200, FAR_X = 2400; // ground: y = 1950 − 0.5 x up to the crest
 export const groundY = (x: number) => (x <= LIP_X ? PLAT_Y + SLOPE * (LIP_X - x) : x <= FAR_X ? PLAT_Y : PLAT_Y + 0.6 * (x - FAR_X));
 const CA = 1 / Math.hypot(1, SLOPE), SA = SLOPE / Math.hypot(1, SLOPE); // cos / sin of the slope angle (26.6°)
@@ -60,13 +60,15 @@ const mono = (keys: K) => {
 
 // ── the boulder: its contact point x on the ground (frame 0 already loaded; a slip back at 8–10.5; faster with every helper;
 // the crest at 30.5; then it rolls on over the plateau by itself and off the far side) ────────────────────────────────────
-export const BEAT = { reveal: 1.5, near: 4, falter: 8, slip: 9.6, crest: 30.5, roll: 31.2, gone: 34.2, celebrate: 31.6, dissolve: 36, raise: 39.4, pull: 40.5, wide: 43.5 } as const;
+// the raised-arms hold after the crest is 1.6 s shorter than measured (Codex FIX on PR #72): the dissolve follows the stone off
+export const BEAT = { reveal: 1.5, near: 4, falter: 8, slip: 9.6, crest: 30.5, roll: 31.2, gone: 34.2, celebrate: 31.6, dissolve: 34.4, raise: 37.9, pull: 38.9, wide: 41.9 } as const;
 // ONE path coordinate p for the whole move (Codex FIX on PR #71: no slope→plateau normal flip at the crest): p ≤ LIP_X = the
 // contact point on the slope; LIP_X < p ≤ LIP_X + PIVOT = the boulder pivots over the lip (its centre on an arc of radius R
 // around the lip point, the contact normal turning smoothly from the slope's to vertical); beyond = rolling on the plateau.
-// From frame 0 the weight is already moving (owner re-cut: a committed push, +6 px and a visible roll by 0.25 s scene time).
+// From frame 0 the weight is already moving (owner re-cut + Codex FIX on PR #72: a loaded shove, the stone rolls ~10° in the
+// first half second of output).
 export const TILT = Math.atan(SLOPE), PIVOT = R * TILT; // the slope angle (rad) and the travel the pivot over the lip takes
-const PATH = mono([[0, 600], [0.25, 606], [0.55, 609], [0.9, 615], [1.2, 618], [1.5, 623], [4, 641], [6, 652], [8, 662], [9.6, 630], [10.5, 624], [12.8, 625], [15, 668], [17.5, 758], [20.5, 878], [22.5, 978], [25, 1098], [25.6, 1112], [26.6, 1132], [27.5, 1180],
+const PATH = mono([[0, 600], [0.25, 608], [0.55, 617], [0.9, 624], [1.2, 628], [1.5, 632], [4, 646], [6, 655], [8, 662], [9.6, 630], [10.5, 624], [12.8, 625], [15, 668], [17.5, 758], [20.5, 878], [22.5, 978], [25, 1098], [25.6, 1112], [26.6, 1132], [27.5, 1180],
   [30.5, 1500], [31.2, 1570 + PIVOT], [32.0, 1820 + PIVOT], [32.8, 2160 + PIVOT], [33.5, 2520 + PIVOT], [34.2, 2950 + PIVOT]]);
 export const pathAt = (t: number) => PATH(t);
 // the boulder's centre: on the slope it sits on the 1:2 line (centre = contact + R·normal); over the lip on the pivot arc; on
@@ -102,10 +104,12 @@ const CELEB_X = [1560, 1660, 1470, 1735, 1395, 1805, 1330, 1870];
 const CELEB_RANK = CELEB_X.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).map((a) => a[1]); // rightmost spot first
 export const dissolveAt = (i: number) => (i === 0 ? Infinity : BEAT.dissolve + (7 - i) * 0.55); // FAITH first … DISCIPLINE last
 export const CUT: [number, number][] = [
-  [0, 0], [3.6, 8.0], // 0.14 "The hill wasn't getting any easier." · 3.6 "The stone wouldn't budge." (the falter → slip back)
-  [6.04, 12.1], [8.48, 14.4], [10.84, 16.9], // DISCIPLINE braced · OBSESSION pushed hard · CONSISTENCY kept pushing
-  [13.43, 19.7], [16.75, 22.9], [18.22, 25.3], [20.19, 27.7], // "Rain hit." RESILIENCE · HOPE · COURAGE · FAITH
-  [22.16, 29.9], [28.4, 40.5], [30.6, 43.5], [34.0, SCENE_END], // "Together, they got it over." · the pull back + payoff
+  [0, 0], [3.6, 8.0], // 0.14 "The hill wasn't getting any easier." (already shoving) · "The stone wouldn't budge." (falter → slip)
+  // each helper's line starts as they plant (Codex FIX on PR #72: the verb on the first visible plant / push)
+  [6.04, 12.85], [8.48, 14.95], [10.84, 17.55], // DISCIPLINE braced · OBSESSION pushed hard · CONSISTENCY kept pushing
+  [13.43, 19.65], [16.75, 22.7], [18.22, 25.75], [20.19, 28.15], // "Rain hit." → RESILIENCE plants · HOPE · COURAGE · FAITH
+  [22.16, 29.9], [24.6, 34.4], [27.69, 38.9], // "Together, they got it over." · the dissolve: "Then their work became his strength." · the pull back
+  [29.89, BEAT.wide], [33.5, SCENE_END], // "The hill stayed the same. He got stronger." over the two houses · the prompt
 ];
 export const END = CUT[CUT.length - 1][0]; // the output runtime
 export const sceneT = mono(CUT);
@@ -153,7 +157,9 @@ export const memberPose = (i: number, t: number, clock = t): { pose: Pose; alpha
   const lean = lerp(14, 46, push) * (1 - celebrate);
   const load = push * (1 - celebrate) * Math.pow(Math.sin(((clock + i * 0.21) * Math.PI) / 0.85), 2) * 9 * s; // knees / hips load, from F0
   const hipY = g + load - lerp(148, 118, push) * s - (celebrate > 0 ? 14 * celebrate * Math.abs(Math.sin(clock * 5.2 + i)) : 0) * (t < BEAT.dissolve ? 1 : 0);
-  const hip: Pt = [hx, hipY];
+  // the hero's opening shove (Codex FIX on PR #72): hips / knees already deep at F0, driving up through the first second
+  const shove = i === 0 ? 16 * s * (1 - smooth(clamp(clock / 1.1))) : 0;
+  const hip: Pt = [hx, hipY + shove];
   // the hero's stride phase puts BOTH feet in stance at frame 0 and through the 0–1.5 s load (Codex: ≤ 3 px drift)
   const feet = gait(hx, lerp(120, 92, push) * s, lerp(-8, 22, push) * s, s, i === 0 ? HERO_PHASE : 0).map((p) => [p[0], p[1] + row.dy]);
   if (celebrate > 0) feet.forEach((p, k) => { p[0] = lerp(p[0], hx + (k ? -24 : 24) * s, celebrate); p[1] = lerp(p[1], groundY(p[0]) + row.dy, celebrate); });
@@ -186,7 +192,7 @@ export const memberPose = (i: number, t: number, clock = t): { pose: Pose; alpha
 };
 
 // ── the camera (the scene's own): follows the team up the slope; the measured framings; the final pull back ─────────────────
-const ZK = mono([[0, 1.3], [1.2, 1.27], [3.5, 0.95], [5.5, 0.98], [7.6, 1.22], [9.6, 1.22], [10.5, 1.12], [12.5, 1.14], [17, 1.1], [22, 1.02], [28.2, 1.0], [30.5, 1.02], [33, 1.12], [36.5, 1.22], [40.5, 1.22], [43.5, 0.36], [45.7, 0.36]]);
+const ZK = mono([[0, 1.3], [1.2, 1.27], [3.5, 0.95], [5.5, 0.98], [7.6, 1.22], [9.6, 1.22], [10.5, 1.12], [12.5, 1.14], [17, 1.1], [22, 1.02], [28.2, 1.0], [30.5, 1.02], [33, 1.12], [34.9, 1.22], [38.9, 1.22], [41.9, 0.36], [44.1, 0.36]]);
 export const camAt = (t: number) => {
   const z = ZK(t);
   const b = boulderAt(t); // keeps following the stone through the crest (no camera stop), blending to the team
@@ -379,7 +385,7 @@ export const tagAlpha = (k: number, t: number) => {
   const m = TEAM[k];
   if (k === 0) return 1 - smooth(win(t, YOU_TAG_OFF - 0.4, YOU_TAG_OFF));
   const next = TEAM[k + 1]?.emerge ?? m.plant + 3, off = Math.min(m.plant + 2.4, next);
-  return smooth(win(t, m.emerge + 0.2, m.emerge + 0.6)) * (1 - smooth(win(t, off - 0.4, off)));
+  return smooth(win(t, m.plant - 0.7, m.plant - 0.3)) * (1 - smooth(win(t, off - 0.4, off))); // only once they're in view
 };
 const Tag: React.FC<{ t: number; m: Member; head: Pt; cam: { x: number; y: number; z: number } }> = ({ t, m, head: h0, cam }) => {
   const z = cam.z;
@@ -454,9 +460,9 @@ const Scene: React.FC<{ race: RaceSpec }> = () => {
   );
 };
 
-// the eleven Adam lines of the re-cut (fixture race.voiceover, OUTPUT seconds of audible speech): SFX inside a line stay quiet
+// the twelve Adam lines of the re-cut (fixture race.voiceover, OUTPUT seconds of audible speech): SFX inside a line stay quiet
 // so nothing competes with the words. Every SFX is authored in scene time and placed at its output time.
-export const VO_WINDOWS: [number, number][] = [[0.14, 2.34], [3.6, 5.57], [6.04, 8.01], [8.48, 10.37], [10.84, 12.96], [13.43, 16.28], [16.75, 17.75], [18.22, 19.72], [20.19, 21.69], [22.16, 24.13], [28.4, 31.57]];
+export const VO_WINDOWS: [number, number][] = [[0.14, 2.34], [3.6, 5.57], [6.04, 8.01], [8.48, 10.37], [10.84, 12.96], [13.43, 16.28], [16.75, 17.75], [18.22, 19.72], [20.19, 21.69], [22.16, 24.13], [24.6, 27.22], [27.69, 30.86]];
 const inVO = (o: number) => VO_WINDOWS.some(([a, b]) => o > a - 0.1 && o < b + 0.1);
 const q = (name: string, t: number, v: number): Sfx => { const o = t <= 0 ? 0 : outT(t); return { name, at: fr(o), volume: inVO(o) ? Math.min(v, 0.2) : v }; };
 export const lifeBoulder: LayoutKit = {
