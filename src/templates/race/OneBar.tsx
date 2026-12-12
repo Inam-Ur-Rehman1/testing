@@ -46,8 +46,11 @@ export const CARDS: { at: number; end: number; text: string; weather?: "rain" | 
 ];
 export const PROMPT_AT = 48.0, PROMPT = "KEEP SHOWING UP.", BET = "WHO KEEPS SHOWING UP?";
 export const dayAt = (t: number) => [...DAYS].reverse().find((d) => t >= d.at)!.day;
-export const cardK = (t: number) => { // 0 → 1 → 0 over each card (in 0.25 s, out 0.3 s)
-  for (const c of CARDS) if (t > c.at - 0.25 && t < c.end + 0.3) return smooth(clamp((t - c.at + 0.25) / 0.25)) * (1 - smooth(clamp((t - c.end) / 0.3)));
+// 0 → 1 → 0 over each card: in over the 0.25 s before `at`, out over the 0.3 s BEFORE `end` (Codex QA, Dec 13), so the card is
+// fully gone on the first frame of the new day: the header and totals never change under a visible card
+export const CARD_OUT = 0.3;
+export const cardK = (t: number) => {
+  for (const c of CARDS) if (t > c.at - 0.25 && t < c.end) return smooth(clamp((t - c.at + 0.25) / 0.25)) * (1 - smooth(clamp((t - c.end + CARD_OUT) / CARD_OUT)));
   return 0;
 };
 export const rainK = (t: number) => smooth(clamp((t - 23.7) / 0.9)) * (1 - smooth(clamp((t - 35.1) / 0.8)));
@@ -291,13 +294,40 @@ export const BUBBLES: { i: number; at: number; end: number; text: string }[] = [
   { i: 2, at: 41.4, end: 43.0, text: "NOT ENOUGH." },
 ];
 export const BUBBLE_Y = GROUND + 46;
-// the counter comparison (45.0–47.6): the three cards pulse in turn
-export const COMPARE: [number, number][] = [[45.0, 45.8], [45.6, 46.4], [46.2, 47.6]];
+// the counter comparison (45.0–47.6): the three cards pulse in turn, DISCIPLINE last (Codex QA, Dec 13: the payoff names the
+// steady winner separately from OBSESSION's raw total; the scores themselves never change)
+export const COMPARE: [number, number][] = [[45.0, 45.8], [46.2, 47.6], [45.6, 46.4]];
+export const TAGS: { i: number; at: number; lines: string[] }[] = [
+  { i: 2, at: 45.6, lines: ["MOST", "REPS"] },
+  { i: 1, at: 46.2, lines: ["STEADY", "ALL YEAR"] },
+];
+// under each racer's feet, on the bubble row (free after 43.0 s): between the cards and the bar the climbers' heads rise to y 638
+export const TAG = { y: GROUND + 46, size: 36, line: 42, pad: 16 };
+export const tagBox = (g: (typeof TAGS)[number]) => {
+  const w = Math.max(...g.lines.map((l) => measure(l, TAG.size))) + 2 * TAG.pad;
+  return { x: LANES[g.i] - w / 2, y: TAG.y, w, h: g.lines.length * TAG.line + 2 * TAG.pad - 8 };
+};
+const Tag: React.FC<{ g: (typeof TAGS)[number]; t: number }> = ({ g, t }) => {
+  if (t < g.at) return null;
+  const age = (t - g.at) * TICK, k = smooth(clamp(age / 6)), s = 0.8 + 0.2 * Math.min(1, pop(age)), b = tagBox(g);
+  const hero = g.i === 1, ink = hero ? "250,204,21" : COLORS[g.i];
+  return (
+    <g opacity={P1(k * 100) / 100} fontFamily={sans} fontWeight={800}
+      transform={`translate(${LANES[g.i]} ${b.y}) scale(${P1(s * 1000) / 1000}) translate(${-LANES[g.i]} ${-b.y})`}>
+      <rect x={P1(b.x)} y={b.y} width={P1(b.w)} height={b.h} rx={18} fill="rgba(6,8,14,0.86)" stroke={`rgb(${ink})`} strokeWidth={hero ? 4 : 3}
+        style={hero ? { filter: "drop-shadow(0 0 14px rgba(250,204,21,0.85))" } : undefined} />
+      {g.lines.map((l, j) => (
+        <text key={j} x={LANES[g.i]} y={b.y + TAG.pad + 31 + j * TAG.line} textAnchor="middle" fontSize={TAG.size}
+          fill={hero ? "#FACC15" : "#F4F4F6"} letterSpacing={1}>{l}</text>
+      ))}
+    </g>
+  );
+};
 const Counter: React.FC<{ i: number; t: number }> = ({ i, t }) => {
   const n = countOf(i, t), hero = i === 1, c = COLORS[i];
   const cr = CROSS[i].filter((x) => x <= t).pop();
   const age = cr !== undefined ? (t - cr) * TICK : 99;
-  const s = age < 10 ? 1 + 0.12 * (1 - pop(age)) : 1;
+  const s = age < 10 && t < PROMPT_AT ? 1 + 0.12 * (1 - pop(age)) : 1; // no score flash under the final prompt
   const cmp = COMPARE[i], pulse = Math.sin(Math.PI * win(t, cmp[0], cmp[1]));
   const dim = 1 - 0.55 * cardK(t), x0 = LANES[i] - CARD.w / 2;
   const size = fit(fmt(n), 62, 36, CARD.w - 24);
@@ -325,7 +355,7 @@ const Bubble: React.FC<{ b: (typeof BUBBLES)[number]; t: number }> = ({ b, t }) 
   );
 };
 const DayCard: React.FC<{ t: number }> = ({ t }) => {
-  const c = CARDS.find((x) => t > x.at - 0.25 && t < x.end + 0.3);
+  const c = CARDS.find((x) => t > x.at - 0.25 && t < x.end);
   if (!c) return null;
   const k = cardK(t), s = 0.86 + 0.14 * Math.min(1, pop((t - c.at + 0.25) * TICK)), size = fit(c.text, 76, 50, 740);
   return (
@@ -370,6 +400,7 @@ const Scene: React.FC<{ race: RaceSpec }> = () => {
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
         <DayCard t={t} />
         {[0, 1, 2].map((i) => <Counter key={i} i={i} t={t} />)}
+        {TAGS.map((g) => <Tag key={g.i} g={g} t={t} />)}
         {BUBBLES.map((b, k) => <Bubble key={k} b={b} t={t} />)}
         <Hud t={t} />
       </svg>

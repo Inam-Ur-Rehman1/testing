@@ -3762,6 +3762,40 @@ console.log(JSON.stringify({{ cards, gaps: cards.slice(1).map((c, i) => c[0] - c
         self.assertGreater(res["bubbleY"], res["ground"], res)  # bubbles sit on the floor band, never over a figure
         self.assertLessEqual(res["bubbleY"] + 68, 1560, res)
 
+    def test_day_cards_clear_before_the_new_day_and_the_payoff_names_the_steady_winner(self):
+        # Codex QA (Dec 13, 1:52 AM): the card fades out in the 0.3 s BEFORE each day boundary, so the header and totals never
+        # change under a visible card; the closing comparison tags DISCIPLINE "STEADY ALL YEAR" (last, gold) and OBSESSION
+        # "MOST REPS" without touching the scores.
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ cardK, CARDS, DAYS, dayAt, countOf, TAGS, tagBox, COMPARE, CARD, GROUND, BUBBLES, LANES, PROMPT_AT }} from "{D}/OneBar.tsx";
+const bad: any[] = [];
+for (const c of CARDS) {{
+  const f = Math.round(c.end * 60);
+  if (cardK(f / 60) !== 0) bad.push(["card on at the boundary", c.end, cardK(f / 60)]);
+  if (cardK((f - 18) / 60) < 0.99) bad.push(["card not full 0.3 s before", c.end]);
+}}
+for (let f = 1; f < 50 * 60; f++) {{
+  const t = f / 60, t0 = (f - 1) / 60;
+  if (dayAt(t) !== dayAt(t0) && cardK(t) > 0) bad.push(["day changes under a card", t]);
+  for (let i = 0; i < 3; i++) if (countOf(i, t) !== countOf(i, t0) && cardK(t) > 0.5) bad.push(["count changes under a card", i, t]);
+}}
+const boxes = TAGS.map(tagBox);
+boxes.forEach((b, k) => {{
+  if (b.x < 100 || b.x + b.w > 880) bad.push(["tag out of column", k]);
+  if (b.w > CARD.w) bad.push(["tag wider than its card", k]);
+  if (b.y < GROUND + 20 || b.y + b.h > 1560) bad.push(["tag not on the floor row inside the safe zone", k]);
+  if (BUBBLES.some((u) => u.end > TAGS[k].at)) bad.push(["tag shares the row with a bubble", k]);
+}});
+if (boxes[0].x - (boxes[1].x + boxes[1].w) < 20 && boxes[1].x - (boxes[0].x + boxes[0].w) < 20) bad.push(["tags touch"]);
+const dis = TAGS.find((g) => g.i === 1)!, obs = TAGS.find((g) => g.i === 2)!;
+console.log(JSON.stringify({{ bad, dis: dis.lines.join(" "), obs: obs.lines.join(" "), last: dis.at > obs.at && COMPARE[1][0] > COMPARE[2][0],
+  before: dis.at < PROMPT_AT - 1.5 }}));
+""")
+        self.assertEqual(res["bad"], [], res)
+        self.assertEqual((res["dis"], res["obs"]), ("STEADY ALL YEAR", "MOST REPS"), res)
+        self.assertTrue(res["last"] and res["before"], res)
+
     def test_the_whole_scene_is_the_baked_full_3d_layer(self):
         scene = read(f"{RACE_DIR}/OneBar.tsx")
         self.assertIn('export const SCENE_3D = "race/one-bar-3d.mp4"', scene)
