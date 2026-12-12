@@ -3292,6 +3292,203 @@ console.log(JSON.stringify({{ worst, spread, move, spin: [1166, 1168, 1214].map(
         self.assertEqual(pins["20261211-22"]["fixture"], "config/fixtures/snake-pit-who-reaches-rim.json")
 
 
+class CrushingRoomTests(unittest.TestCase):
+    """Who Escapes The Crushing Room? (VRhF6urKiXs, 35.0 s) — Codex Dec 12 [CODEX SOURCE MEASUREMENTS] 6:32 AM PKT + [CODEX HANDOFF |
+    TONIGHT + OVERNIGHT READINESS] 1:49 PM PKT: four stacked chambers, the hero's exit and the rescue kept as separate beats,
+    Adam by 0.30 s, the heavy phonk pool, no joint ever popping between frames."""
+    FIX = ROOT / "config/fixtures/crushing-room-who-finds-a-way.json"
+
+    def test_the_fixture_matches_the_reference_runtime_and_passes_its_checks(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["race"]["layout"], v["race"]["seconds"], v["reference"]), ("crushing-room", 35.5, {"id": "VRhF6urKiXs", "seconds": 35.0}))
+        self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v) + rs.music_pool_failures(v), [])
+        self.assertEqual(upload_meta.validate_race(v["upload_meta"]), [])
+        self.assertEqual((v["race"]["end_prompt"], v["upload_meta"]["title"]), ("WOULD YOU GO BACK?", "Who Finds a Way Out? #shorts"))
+        self.assertEqual([r["name"] for r in v["race"]["racers"]], ["MADNESS", "OBSESSION", "DISCIPLINE", "MOTIVATION"])
+        self.assertEqual([r["name"] for r in v["race"]["racers"] if r.get("winner")], ["DISCIPLINE"])  # the hero
+
+    def test_adam_speaks_from_frame_zero_without_overlaps(self):
+        v = json.loads(self.FIX.read_text())
+        vo = v["race"]["voiceover"]
+        self.assertEqual(len(vo), 14)
+        self.assertEqual({l["voice"] for l in vo}, {"pNInz6obpgDQGcFmaJgB"})
+        self.assertTrue(all(l["licence"] == "commercial:starter" and (ROOT / "public/voiceovers" / l["file"]).exists() for l in vo))
+        self.assertLessEqual(vo[0]["at"], 0.30)
+        self.assertEqual(vo[1]["text"], "Madness. Obsession. Discipline. Motivation.")  # the cast is named while all four are on screen
+        self.assertTrue(all(a["at"] + a["dur"] + 0.3 <= b["at"] + 1e-9 for a, b in zip(vo, vo[1:])))
+        gaps = [b["at"] - (a["at"] + a["dur"]) for a, b in zip(vo, vo[1:])]
+        self.assertLessEqual(max(gaps), 1.1)  # no dead air between lines
+        scene = read(f"{RACE_DIR}/CrushingRoom.tsx")
+        self.assertEqual(json.loads(scene.split("export const VO_WINDOWS: [number, number][] = ")[1].split(";")[0]),
+                         [[l["at"], round(l["at"] + l["dur"], 2)] for l in vo])
+
+    def test_music_is_the_heavy_phonk_pool_in_one_pass(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["audio"], v["race"]["music"]["track"]), ("phonk-heavy-3.mp3", "phonk-heavy-3.mp3"))
+        self.assertNotIn(v["audio"], rs.RETIRED_TRACKS)
+        self.assertGreaterEqual(v["race"]["music"]["loop_s"], v["race"]["seconds"])
+
+    def test_layout_is_registered_and_pinned_to_one_slot(self):
+        self.assertIn('"crushing-room": crushingRoom', read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertIn('"crushing-room": FIXED_WIDE', read(f"{RACE_DIR}/spec.ts"))
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        self.assertEqual([k for k, v in pins.items() if v.get("fixture", "").endswith("crushing-room-who-finds-a-way.json")], ["20261212-22"])
+
+    def test_figures_stay_in_the_column_and_never_pop(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ madness, obsession, discipline, motivation, BEAT, END }} from "{D}/CrushingRoom.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig').as_posix()}";
+const pts = (p: any) => {{ const j = joints(p); return [j.head, j.sh, j.hip, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft]; }};
+const SW = [0, 1, 2, 5, 6, 3, 4, 9, 10, 7, 8];
+const F = [madness, obsession, discipline, motivation];
+let lo = 1e9, hi = -1e9, move = 0; const prev: any[] = [null, null, null, null];
+for (let f = 0; f < Math.round(END * 60); f++) {{
+  const t = f / 60;
+  F.forEach((fn, k) => {{
+    const fig = fn(t);
+    if (fig.hide || (k === 1 && t > BEAT.burst)) {{ prev[k] = null; return; }} // OBSESSION leaves through its hole
+    const ps = pts(fig.pose);
+    for (const q of ps) {{ lo = Math.min(lo, q[0]); hi = Math.max(hi, q[0]); }}
+    if (prev[k]) {{
+      const m = (perm: number[]) => Math.max(...ps.map((q: number[], i: number) => Math.hypot(q[0] - prev[k][perm[i]][0], q[1] - prev[k][perm[i]][1])));
+      move = Math.max(move, Math.min(m([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), m(SW)));
+    }}
+    prev[k] = ps;
+  }});
+}}
+console.log(JSON.stringify({{ lo, hi, move }}));
+""")
+        self.assertGreaterEqual(res["lo"], 100, res)
+        self.assertLessEqual(res["hi"], 880, res)
+        self.assertLessEqual(res["move"], 42, res)  # px per 60 fps frame: the drop, the kick and the climb-out are the fastest moves
+
+    def test_the_hands_lock_before_the_lift(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ discipline, motivation, BEAT, PANEL_H, CONTACT }} from "{D}/CrushingRoom.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig').as_posix()}";
+let worst = 0;
+for (let f = Math.ceil(BEAT.clasp * 60) + 3; f <= Math.floor(31.3 * 60); f++) {{
+  const t = f / 60, h = joints(discipline(t).pose).aF.h, m = joints(motivation(t).pose).aF.h;
+  worst = Math.max(worst, Math.hypot(h[0] - m[0], h[1] - PANEL_H - m[1]));
+}}
+console.log(JSON.stringify({{ worst }}));
+""")
+        self.assertLessEqual(res["worst"], 14, res)  # hero hand (its world is one room lower) and MOTIVATION's hand stay together
+
+    def test_the_whole_scene_is_the_baked_full_3d_layer(self):
+        # owner Dec 12 11:57 AM PKT: full 3D cast and world; production only plays the bake (no WebGL, no SVG fighters / set)
+        scene = read(f"{RACE_DIR}/CrushingRoom.tsx")
+        self.assertIn('export const SCENE_3D = "race/crushing-room-3d.mp4"', scene)
+        self.assertIn("<OffthreadVideo src={staticFile(SCENE_3D)}", scene)
+        for flat in ("<Racer", "<Stickman", "<Wall ", "<Room ", "<Hatch ", "<Corridor"):
+            self.assertNotIn(flat, scene)
+        three = read("rnd/tooling-benchmark/CrushingRoom3D.tsx")
+        for shared in ("madness", "obsession", "discipline", "motivation", "closeOf", "lidAngle1", "lidAngle2", "VIEW", "motColour"):
+            self.assertIn(shared, three.split('} from "../../src/templates/race/CrushingRoom";')[0])
+        self.assertIn('id="rnd-crushing-room"', read("rnd/tooling-benchmark/Root.tsx"))
+        layer = ROOT / "public/race/crushing-room-3d.mp4"
+        self.assertTrue(layer.exists())
+        if shutil.which("ffprobe"):
+            out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                                  "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
+            st = json.loads(out.stdout)["streams"][0]
+            self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", 2130))
+
+    def test_codex_fixes_rescue_colour_drop_and_ending(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ discipline, motivation, madness, motColour, VIEW, BEAT, PANEL_TOP, PANEL_H, G }} from "{D}/CrushingRoom.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig').as_posix()}";
+// MOTIVATION stays grey until both feet are on the corridor floor (screen y = G(2)), then colour and SAVED start together
+let greyUntil = 0, feetAtColour = 0;
+for (let f = Math.round(29 * 60); f <= Math.round(33 * 60); f++) {{
+  const t = f / 60, k = motColour(t).k, j = joints(motivation(t).pose);
+  if (k > 0.98) greyUntil = t;
+  if (Math.abs(t - BEAT.colour[0]) < 1 / 120) feetAtColour = Math.max(j.lF.ft[1], j.lB.ft[1]);
+}}
+// the drop: head and hips stay inside DISCIPLINE's own panel band the whole way through the hatch
+let out = 0;
+for (let f = Math.round(BEAT.drop[0] * 60); f <= Math.round(BEAT.drop[1] * 60); f++) {{
+  const t = f / 60, j = joints(discipline(t).pose), v = VIEW(t);
+  const qs = f === Math.round(BEAT.drop[1] * 60) ? [j.head, j.hip, j.lF.ft, j.lB.ft] : [j.head, j.hip]; // the feet once landed
+  for (const q of qs) out = Math.max(out, PANEL_TOP[2] - (q[1] - v), (q[1] - v) - (PANEL_TOP[2] + PANEL_H));
+}}
+console.log(JSON.stringify({{ greyUntil, feetAtColour, rim: G(2), out, colour: BEAT.colour, saved: BEAT.saved, third: BEAT.third, prompt: BEAT.prompt,
+  madGone: madness(BEAT.third).hide === true, drop: BEAT.drop, slide: BEAT.slide }}));
+""")
+        self.assertEqual(res["colour"][0], res["saved"])  # colour and SAVED together
+        self.assertGreaterEqual(res["greyUntil"], 32.05, res)
+        self.assertLessEqual(res["feetAtColour"], res["rim"] + 2, res)  # both feet up on the corridor floor
+        self.assertLessEqual(res["out"], 0, res)  # never masked by the panel edge while crossing
+        self.assertLessEqual(res["slide"][1], res["drop"][1] + 0.1, res)
+        vo = json.loads(self.FIX.read_text())["race"]["voiceover"]
+        dropped = next(l for l in vo if l["text"] == "He dropped through.")
+        self.assertGreater(dropped["at"], res["drop"][1])  # the line follows the landing
+        self.assertTrue(res["madGone"], res)  # MADNESS is out before 3RD
+        self.assertGreaterEqual(res["prompt"] - res["third"], 0.6, res)  # a readable rank beat before the prompt
+
+    def test_codex_round2_tags_clear_heads_hands_and_each_other_and_legs_stay_above_the_floor(self):
+        # Codex QA round 2 on 0178718: (1) a pill never covers or grazes a head (own head: clear of its glow + 2 px; in the
+        # rescue, ≥ 20 px from DISCIPLINE's and MOTIVATION's heads and hands), pills ≥ 20 px apart; (2) the hero's knees and
+        # feet never sink into the corridor floor during the prone / haul; (3) every pill (scaled pulse incl. stroke + glow)
+        # stays inside the x 100–880 column on every frame
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ tagsAt, tagLayout, screenOf, discipline, END, BEAT, GC, LANE_Y }} from "{D}/CrushingRoom.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig').as_posix()}";
+const bad: any[] = [];
+for (let f = 0; f < Math.round(END * 60); f++) {{
+  const t = f / 60, tags = tagsAt(t), rescue = t >= 29.6 && t <= 32.8;
+  const box = tags.map(g => {{ const L = tagLayout(g); return [L.x0 - L.grow, L.y, L.x0 + L.total + L.grow, L.y + 46]; }});
+  tags.forEach((g, i) => {{
+    if ((g.dim ?? 1) < 0.05) return;
+    const b = box[i];
+    if (b[0] < 99.5 || b[2] > 880.5) bad.push(["column", f, g.name]);
+    for (let k = 0; k < 4; k++) {{
+      const sc = screenOf(k, t);
+      if (sc.hide || (k !== i && !(rescue && k >= 2))) continue;
+      const need = k === i ? 6 + 8 * (g.pulse ?? 0) + 2 : 20;
+      const pts: [number, number, number][] = [[sc.head[0], sc.head[1], 14], ...(rescue && k >= 2 ? sc.hands.map(h => [h[0], h[1], 6] as [number, number, number]) : [])];
+      for (const [x, y, r] of pts) {{
+        const d = Math.hypot(Math.max(b[0] - x, 0, x - b[2]), Math.max(b[1] - y, 0, y - b[3])) - r;
+        if (d < need) bad.push(["clear", f, g.name, k, Math.round(d)]);
+      }}
+    }}
+  }});
+  tags.forEach((g, i) => {{ // a lane pill's leader line passes ≥ 12 px from every other head and hand
+    const L = tagLayout(g); if (!L.leader) return;
+    const [p, q] = L.leader, vx = q[0] - p[0], vy = q[1] - p[1], ll = vx * vx + vy * vy || 1;
+    for (let k = 0; k < 4; k++) {{
+      const sc = screenOf(k, t); if (sc.hide) continue;
+      (k === i ? sc.hands : [sc.head, ...sc.hands]).forEach((h, n) => {{
+        const u = Math.max(0, Math.min(1, ((h[0] - p[0]) * vx + (h[1] - p[1]) * vy) / ll));
+        if (Math.hypot(h[0] - p[0] - u * vx, h[1] - p[1] - u * vy) - (k !== i && n === 0 ? 17 : 6) < 12) bad.push(["leader", f, g.name, k]);
+      }});
+    }}
+  }});
+  for (let a = 0; a < 4; a++) for (let c = a + 1; c < 4; c++) {{
+    if ((tags[a].dim ?? 1) < 0.05 || (tags[c].dim ?? 1) < 0.05) continue;
+    const A = box[a], B = box[c];
+    if (Math.max(B[0] - A[2], A[0] - B[2], B[1] - A[3], A[1] - B[3]) < 20) bad.push(["touch", f, a, c]);
+  }}
+}}
+let sink = 0;
+for (let f = Math.round(BEAT.prone[0] * 60); f <= Math.round(BEAT.lift[1] * 60); f++) {{
+  const j = joints(discipline(f / 60).pose);
+  for (const q of [j.lF.k, j.lB.k, j.lF.ft, j.lB.ft]) sink = Math.max(sink, q[1] - GC);
+}}
+const lanes = tagsAt(30.5).slice(2).map(g => tagLayout(g)).map(L => [Math.round(L.x0), Math.round(L.y), Math.round(L.x0 + L.total)]);
+console.log(JSON.stringify({{ bad: bad.slice(0, 20), n: bad.length, sink, lanes, laneY: LANE_Y }}));
+""")
+        self.assertEqual(res["n"], 0, res["bad"])
+        self.assertLessEqual(res["sink"], 3, res)  # knees and feet on (≤ 3 px into) the corridor floor
+        dis, mot = res["lanes"]
+        self.assertEqual((dis[1], mot[1]), (res["laneY"], res["laneY"]))  # both rescue pills in the fixed lane row
+        self.assertLess(mot[2] + 20, dis[0])  # MOTIVATION left, DISCIPLINE right
+
+
 class TrustBoulderTests(unittest.TestCase):
     """Trust Boulder (O3aRzp5hKFw, 17.4 s) — Codex Dec 11 [CODEX MEASURED PREP | TRUST BOULDER] + [READY FOR CLAUDE CODE | TRUST
     BOULDER — START STORYBOARD]: three figures, one rock, one crossing; warning, rock settle and the final first step kept."""

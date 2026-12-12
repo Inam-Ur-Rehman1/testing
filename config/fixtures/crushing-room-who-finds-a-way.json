@@ -1,0 +1,248 @@
+{
+  "id": "crushing-room-who-finds-a-way",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "phonk-heavy-3.mp3",
+  "title": "WHO FINDS A WAY OUT?",
+  "reference": {
+    "id": "VRhF6urKiXs",
+    "seconds": 35.0
+  },
+  "race": {
+    "layout": "crushing-room",
+    "seconds": 35.5,
+    "header": "WHO FINDS A WAY OUT?",
+    "finish": 23.2,
+    "prompt_at": 34.55,
+    "end_prompt": "WOULD YOU GO BACK?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "MADNESS",
+        "role": "burnout",
+        "color": "34, 197, 94"
+      },
+      {
+        "name": "OBSESSION",
+        "role": "surge",
+        "color": "239, 68, 68"
+      },
+      {
+        "name": "DISCIPLINE",
+        "role": "steady",
+        "color": "56, 189, 248",
+        "winner": true
+      },
+      {
+        "name": "MOTIVATION",
+        "role": "quitter",
+        "color": "250, 204, 21"
+      }
+    ],
+    "music": {
+      "seed": 3512,
+      "track": "phonk-heavy-3.mp3",
+      "loop_s": 49.9
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "day100-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "rep",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "file": "crush-c1.mp3",
+        "at": 0.14,
+        "dur": 1.73,
+        "text": "The walls closed in.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "crush-c2.mp3",
+        "at": 2.18,
+        "dur": 4.44,
+        "text": "Madness. Obsession. Discipline. Motivation.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "crush-c3.mp3",
+        "at": 6.93,
+        "dur": 1.97,
+        "text": "Pushing back wasn't working.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "crush-c4.mp3",
+        "at": 9.21,
+        "dur": 1.76,
+        "text": "Motivation gave up.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "crush-c5.mp3",
+        "at": 11.28,
+        "dur": 2.76,
+        "text": "Discipline stopped pushing and looked down.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "crush-c6.mp3",
+        "at": 14.35,
+        "dur": 2.04,
+        "text": "Madness lost his mind.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "crush-c7.mp3",
+        "at": 16.7,
+        "dur": 1.65,
+        "text": "He worked the hatch loose.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "crush-c8.mp3",
+        "at": 19.05,
+        "dur": 1.26,
+        "text": "He dropped through.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "crush-c9.mp3",
+        "at": 20.62,
+        "dur": 2.3,
+        "text": "Madness charged the spikes.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "crush-c10.mp3",
+        "at": 23.23,
+        "dur": 1.46,
+        "text": "He made it out first.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "crush-c11.mp3",
+        "at": 25.0,
+        "dur": 2.53,
+        "text": "Obsession smashed through the wall.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "crush-c12.mp3",
+        "at": 27.84,
+        "dur": 1.95,
+        "text": "Then he saw who was missing.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "crush-c13.mp3",
+        "at": 30.1,
+        "dur": 1.27,
+        "text": "He reached back.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "crush-c14.mp3",
+        "at": 32.4,
+        "dur": 2.07,
+        "text": "This time, they left together.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      }
+    ],
+    "open_hit": 0.6
+  },
+  "seo_title": "Who Finds a Way Out?",
+  "pinned_comment": "Would you go back for the one left behind?",
+  "scenes": [],
+  "hashtags": [
+    "#shorts",
+    "#motivation",
+    "#discipline",
+    "#mindset",
+    "#stickman"
+  ],
+  "upload_meta": {
+    "title": "Who Finds a Way Out? #shorts",
+    "description": "Four rooms, the walls closing in. One found a way out, then went back for the one left behind.\nWould you go back? #shorts #motivation #discipline #mindset #stickman",
+    "tags": [
+      "shorts",
+      "motivation",
+      "discipline",
+      "mindset",
+      "stickman"
+    ],
+    "pinned_comment": "Would you go back for the one left behind?"
+  },
+  "description": "Four rooms, the walls closing in. One found a way out, then went back for the one left behind.\nWould you go back? #shorts #motivation #discipline #mindset #stickman"
+}
