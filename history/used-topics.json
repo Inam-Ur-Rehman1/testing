@@ -1084,6 +1084,26 @@
       "slot": "20261211-22",
       "source": "daily",
       "pinned_fixture": "config/fixtures/snake-pit-who-reaches-rim.json"
+    },
+    {
+      "key": "trust-boulder:STEADY|SCOFFER|MOCKER",
+      "format": "race",
+      "layout": "trust-boulder",
+      "racers": [
+        "STEADY",
+        "SCOFFER",
+        "MOCKER"
+      ],
+      "winner": "STEADY",
+      "spotlight_palette": "warm-amber",
+      "music": "phonk-heavy-5.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "trust-boulder-who-would-you-trust",
+      "date": "2026-12-12",
+      "slot": "20261212-04",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/trust-boulder-who-would-you-trust.json"
     }
   ]
 }
