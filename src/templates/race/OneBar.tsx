@@ -409,7 +409,7 @@ const Scene: React.FC<{ race: RaceSpec }> = () => {
 };
 
 // the Adam lines (fixture race.voiceover): SFX inside a line stay quiet so nothing competes with the words
-export const VO_WINDOWS: [number, number][] = [[0.14, 2.99], [3.3, 5.73], [6.05, 8.09], [8.5, 10.85], [11.2, 13.24], [14.65, 16.14], [16.45, 18.49], [18.9, 22.06], [23.65, 25.37], [25.7, 27.82], [28.2, 30.89], [31.6, 34.37], [35.05, 36.28], [36.6, 39.37], [39.7, 41.55], [41.85, 43.26], [43.56, 47.03], [48.05, 49.36]];
+export const VO_WINDOWS: [number, number][] = [[0.14, 2.99], [3.3, 5.73], [6.05, 8.09], [8.5, 10.85], [11.2, 13.24], [14.65, 16.14], [16.45, 18.49], [18.9, 22.06], [23.65, 25.37], [25.7, 27.82], [28.2, 30.89], [31.6, 34.37], [35.05, 36.28], [36.6, 39.37], [39.68, 42.66], [43.3, 46.77], [48.05, 49.36]];
 const inVO = (t: number) => VO_WINDOWS.some(([a, b]) => t > a - 0.1 && t < b + 0.1);
 const q = (name: string, t: number, v: number): Sfx => ({ name, at: fr(t), volume: inVO(t) ? Math.min(v, 0.22) : v });
 const disReps = () => CROSS[1].filter((c) => c < PROMPT_AT).map((c) => q("tick", c, 0.1));
