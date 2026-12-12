@@ -1,0 +1,276 @@
+{
+  "id": "one-bar-who-keeps-showing-up",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "phonk-heavy-1.mp3",
+  "title": "WHO KEEPS SHOWING UP?",
+  "reference": {
+    "id": "MBghiGJ6Gso",
+    "seconds": 49.983
+  },
+  "race": {
+    "layout": "one-bar",
+    "seconds": 49.9,
+    "header": "WHO KEEPS SHOWING UP?",
+    "finish": 45.0,
+    "prompt_at": 48.0,
+    "end_prompt": "KEEP SHOWING UP.",
+    "resets": [],
+    "racers": [
+      {
+        "name": "MOTIVATION",
+        "role": "quitter",
+        "color": "250, 204, 21"
+      },
+      {
+        "name": "DISCIPLINE",
+        "role": "steady",
+        "color": "56, 189, 248",
+        "winner": true
+      },
+      {
+        "name": "OBSESSION",
+        "role": "burnout",
+        "color": "239, 68, 68"
+      }
+    ],
+    "music": {
+      "seed": 4913,
+      "track": "phonk-heavy-1.mp3",
+      "loop_s": 49.95
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "day100-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "rep",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "file": "onebar-v1.mp3",
+        "at": 0.14,
+        "dur": 2.85,
+        "text": "Same bar. Three different habits.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v2.mp3",
+        "at": 3.3,
+        "dur": 2.43,
+        "text": "Obsession rushed every rep.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v4.mp3",
+        "at": 6.05,
+        "dur": 2.04,
+        "text": "Motivation let go first.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v5.mp3",
+        "at": 8.5,
+        "dur": 2.35,
+        "text": "Discipline stepped down to reset.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v6.mp3",
+        "at": 11.2,
+        "dur": 2.04,
+        "text": "Then came back for the next set.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v7.mp3",
+        "at": 14.65,
+        "dur": 1.49,
+        "text": "Thirty days later.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v8.mp3",
+        "at": 16.45,
+        "dur": 2.04,
+        "text": "Motivation picked up his phone.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v9.mp3",
+        "at": 18.9,
+        "dur": 3.16,
+        "text": "Discipline came back, even on slow days.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v11.mp3",
+        "at": 23.65,
+        "dur": 1.72,
+        "text": "One hundred days.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v12.mp3",
+        "at": 25.7,
+        "dur": 2.12,
+        "text": "The rain didn't change the plan.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v14.mp3",
+        "at": 28.2,
+        "dur": 2.69,
+        "text": "Obsession's grip started to burn.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v15.mp3",
+        "at": 31.6,
+        "dur": 2.77,
+        "text": "Discipline rested before it broke.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v16.mp3",
+        "at": 35.05,
+        "dur": 1.23,
+        "text": "A year later.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v17.mp3",
+        "at": 36.6,
+        "dur": 2.77,
+        "text": "Motivation was still waiting for Monday.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v18.mp3",
+        "at": 39.68,
+        "dur": 2.98,
+        "text": "Obsession lost his grip. He grabbed back on.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v19.mp3",
+        "at": 43.3,
+        "dur": 3.47,
+        "text": "Pushing harder isn't the same as lasting longer.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v21.mp3",
+        "at": 48.05,
+        "dur": 1.31,
+        "text": "Keep showing up.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      }
+    ],
+    "open_hit": 0.6
+  },
+  "seo_title": "Who Keeps Showing Up?",
+  "pinned_comment": "Be honest: which habit runs your training right now?",
+  "scenes": [],
+  "hashtags": [
+    "#shorts",
+    "#motivation",
+    "#discipline",
+    "#mindset",
+    "#stickman"
+  ],
+  "upload_meta": {
+    "title": "Who Keeps Showing Up? #shorts",
+    "description": "Same bar, three habits, one year. One rushed every rep, one quit on day one, one kept coming back.\nWhich one are you? #shorts #motivation #discipline #mindset #stickman",
+    "tags": [
+      "shorts",
+      "motivation",
+      "discipline",
+      "mindset",
+      "stickman"
+    ],
+    "pinned_comment": "Be honest: which habit runs your training right now?"
+  },
+  "description": "Same bar, three habits, one year. One rushed every rep, one quit on day one, one kept coming back.\nWhich one are you? #shorts #motivation #discipline #mindset #stickman"
+}
