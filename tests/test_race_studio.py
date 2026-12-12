@@ -3332,7 +3332,7 @@ class CrushingRoomTests(unittest.TestCase):
         self.assertIn('"crushing-room": crushingRoom', read(f"{RACE_DIR}/RaceStudio.tsx"))
         self.assertIn('"crushing-room": FIXED_WIDE', read(f"{RACE_DIR}/spec.ts"))
         pins = json.loads((ROOT / "config/slot-pins.json").read_text())
-        self.assertEqual([k for k, v in pins.items() if v.get("fixture", "").endswith("crushing-room-who-finds-a-way.json")], ["20261212-16"])
+        self.assertEqual([k for k, v in pins.items() if v.get("fixture", "").endswith("crushing-room-who-finds-a-way.json")], ["20261212-22"])
 
     def test_figures_stay_in_the_column_and_never_pop(self):
         D = (ROOT / RACE_DIR).as_posix()
@@ -3428,6 +3428,65 @@ console.log(JSON.stringify({{ greyUntil, feetAtColour, rim: G(2), out, colour: B
         self.assertGreater(dropped["at"], res["drop"][1])  # the line follows the landing
         self.assertTrue(res["madGone"], res)  # MADNESS is out before 3RD
         self.assertGreaterEqual(res["prompt"] - res["third"], 0.6, res)  # a readable rank beat before the prompt
+
+    def test_codex_round2_tags_clear_heads_hands_and_each_other_and_legs_stay_above_the_floor(self):
+        # Codex QA round 2 on 0178718: (1) a pill never covers or grazes a head (own head: clear of its glow + 2 px; in the
+        # rescue, ≥ 20 px from DISCIPLINE's and MOTIVATION's heads and hands), pills ≥ 20 px apart; (2) the hero's knees and
+        # feet never sink into the corridor floor during the prone / haul; (3) every pill (scaled pulse incl. stroke + glow)
+        # stays inside the x 100–880 column on every frame
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ tagsAt, tagLayout, screenOf, discipline, END, BEAT, GC, LANE_Y }} from "{D}/CrushingRoom.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig').as_posix()}";
+const bad: any[] = [];
+for (let f = 0; f < Math.round(END * 60); f++) {{
+  const t = f / 60, tags = tagsAt(t), rescue = t >= 29.6 && t <= 32.8;
+  const box = tags.map(g => {{ const L = tagLayout(g); return [L.x0 - L.grow, L.y, L.x0 + L.total + L.grow, L.y + 46]; }});
+  tags.forEach((g, i) => {{
+    if ((g.dim ?? 1) < 0.05) return;
+    const b = box[i];
+    if (b[0] < 99.5 || b[2] > 880.5) bad.push(["column", f, g.name]);
+    for (let k = 0; k < 4; k++) {{
+      const sc = screenOf(k, t);
+      if (sc.hide || (k !== i && !(rescue && k >= 2))) continue;
+      const need = k === i ? 6 + 8 * (g.pulse ?? 0) + 2 : 20;
+      const pts: [number, number, number][] = [[sc.head[0], sc.head[1], 14], ...(rescue && k >= 2 ? sc.hands.map(h => [h[0], h[1], 6] as [number, number, number]) : [])];
+      for (const [x, y, r] of pts) {{
+        const d = Math.hypot(Math.max(b[0] - x, 0, x - b[2]), Math.max(b[1] - y, 0, y - b[3])) - r;
+        if (d < need) bad.push(["clear", f, g.name, k, Math.round(d)]);
+      }}
+    }}
+  }});
+  tags.forEach((g, i) => {{ // a lane pill's leader line passes ≥ 12 px from every other head and hand
+    const L = tagLayout(g); if (!L.leader) return;
+    const [p, q] = L.leader, vx = q[0] - p[0], vy = q[1] - p[1], ll = vx * vx + vy * vy || 1;
+    for (let k = 0; k < 4; k++) {{
+      const sc = screenOf(k, t); if (sc.hide) continue;
+      (k === i ? sc.hands : [sc.head, ...sc.hands]).forEach((h, n) => {{
+        const u = Math.max(0, Math.min(1, ((h[0] - p[0]) * vx + (h[1] - p[1]) * vy) / ll));
+        if (Math.hypot(h[0] - p[0] - u * vx, h[1] - p[1] - u * vy) - (k !== i && n === 0 ? 17 : 6) < 12) bad.push(["leader", f, g.name, k]);
+      }});
+    }}
+  }});
+  for (let a = 0; a < 4; a++) for (let c = a + 1; c < 4; c++) {{
+    if ((tags[a].dim ?? 1) < 0.05 || (tags[c].dim ?? 1) < 0.05) continue;
+    const A = box[a], B = box[c];
+    if (Math.max(B[0] - A[2], A[0] - B[2], B[1] - A[3], A[1] - B[3]) < 20) bad.push(["touch", f, a, c]);
+  }}
+}}
+let sink = 0;
+for (let f = Math.round(BEAT.prone[0] * 60); f <= Math.round(BEAT.lift[1] * 60); f++) {{
+  const j = joints(discipline(f / 60).pose);
+  for (const q of [j.lF.k, j.lB.k, j.lF.ft, j.lB.ft]) sink = Math.max(sink, q[1] - GC);
+}}
+const lanes = tagsAt(30.5).slice(2).map(g => tagLayout(g)).map(L => [Math.round(L.x0), Math.round(L.y), Math.round(L.x0 + L.total)]);
+console.log(JSON.stringify({{ bad: bad.slice(0, 20), n: bad.length, sink, lanes, laneY: LANE_Y }}));
+""")
+        self.assertEqual(res["n"], 0, res["bad"])
+        self.assertLessEqual(res["sink"], 3, res)  # knees and feet on (≤ 3 px into) the corridor floor
+        dis, mot = res["lanes"]
+        self.assertEqual((dis[1], mot[1]), (res["laneY"], res["laneY"]))  # both rescue pills in the fixed lane row
+        self.assertLess(mot[2] + 20, dis[0])  # MOTIVATION left, DISCIPLINE right
 
 
 class TrustBoulderTests(unittest.TestCase):

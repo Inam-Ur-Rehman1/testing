@@ -284,23 +284,27 @@ const disciplineRaw = (t: number): Fig => {
   return heroRescue(t);
 };
 // prone over the opening (head and shoulders in it, one hand down to MOTIVATION), the haul, standing up, walking out together
+const legReach = (h: number) => Math.sqrt(Math.max(0, (LEG - 0.6) ** 2 - h * h)); // foot distance for a near-straight leg at hip height h
 const heroRescue = (t: number): Fig => {
   const dirL = -1 as const, dirR = 1 as const, off = PANEL_H; // world = screen + off (the view has slid by now)
   const W = (p: P2): P2 => [p[0], p[1] + off];
   if (t < BEAT.lift[0]) {
     const u = smooth(win(t, BEAT.prone[0], BEAT.prone[1]));
-    const hip: P2 = [lerp(HX + 72, HX + 80, u), lerp(GC - 50, GC - 6, u)];
+    const hip: P2 = [lerp(HX + 72, HX + 80, u), lerp(GC - 50, GC - 11, u)];
     const torso = lerp(34, 112, u); // head and shoulders down into the opening
     const reach: P2 = t < BEAT.clasp ? W([lerp(HX + 20, CONTACT[0], u), lerp(1360, CONTACT[1] - 2 * (1 - win(t, 30.2, BEAT.clasp)), u)]) : W(CONTACT);
-    return { pose: pose(hip, torso, [reach, [HX + 52, GC - 2]], [[hip[0] + 56, GC], [hip[0] + 60 + 8 * u, GC - 2]], dirL, -10 * u) };
+    const r = legReach(GC - hip[1]); // no knee ever dips into the slab (Codex Dec 12 QA)
+    const XK = HX + 72; // the front foot stays where it knelt (knee up), the rear leg lies straight along the floor
+    return { pose: pose(hip, torso, [reach, [HX + 52, GC - 2]], [[XK - 18, GC], [hip[0] + Math.max(12, r), GC]], dirL, -10 * u) };
   }
   if (t < BEAT.together) { // the haul: rises from prone to kneeling, then stands, the hand pulling up and back
     const u = smooth(win(t, BEAT.lift[0], BEAT.together));
-    const hip: P2 = [lerp(HX + 80, HX + 70, u), lerp(GC - 6, GC - LEG + 4, smooth(win(t, 31.35, BEAT.together)))];
+    const hip: P2 = [lerp(HX + 80, HX + 70, u), lerp(GC - 11, GC - LEG + 4, smooth(win(t, 31.35, BEAT.together)))];
     const torso = lerp(112, 10, smooth(win(t, BEAT.lift[0], 31.6)));
     const h = t < 31.35 ? W(liftHand(t)) : (() => { const sh = shoulderOf(hip, torso, dirL, S); return [sh[0] + 4, sh[1] + 64] as P2; })();
     const kneel = 1 - smooth(win(t, 31.35, BEAT.together));
-    return { pose: pose(hip, torso, [h, [HX + 60 + 10 * (1 - kneel), GC - 2 - 60 * (1 - kneel)]], [[hip[0] - 8, GC], [hip[0] + 40 * kneel + 12, GC - 2 * kneel]], dirL, -10 + 10 * u), ground: GC };
+    const r = legReach(GC - hip[1]); // the legs draw in under the body as it rises; knees always above the floor
+    return { pose: pose(hip, torso, [h, [HX + 60 + 10 * (1 - kneel), GC - 2 - 60 * (1 - kneel)]], [[HX + 54, GC], [hip[0] + Math.max(12, r), GC]], dirL, -10 + 10 * u), ground: GC };
   }
   if (t < BEAT.leave[0]) { // standing together above the opening; turns toward the light, a hand on MOTIVATION's shoulder
     const turn = smooth(win(t, BEAT.together, BEAT.together + 0.35));
@@ -412,31 +416,57 @@ export const CUTS = () => ({ madness: cutsOf(madnessRaw), obsession: cutsOf(obse
 
 // one name pill over a head (x clamped to the 100–880 column); a temporary state under it; a rank tag beside it
 const TAG = 34;
-const NameTag: React.FC<{ name: string; color: string; head: P2; t: number; hero?: boolean; state?: string; stateK?: number; rank?: string; rankAt?: number; pulse?: number; minY?: number; dim?: number; side?: number; dx?: number }> = ({ name, color, head, t, hero, state, stateK = 0, rank, rankAt = 1e9, pulse = 0, minY = 0, dim = 1, side = 0, dx = 0 }) => {
-  const w = measure(name, TAG) + 34, rw = rank ? measure(rank, 26) + 24 : 0, gap = rank && t >= rankAt ? 10 : 0;
-  const total = w + (t >= rankAt ? rw + gap : 0);
-  // side −1: the tag's right edge at head x + dx (it extends left) · side 1: its left edge at head x + dx · 0: centred
-  const want = side < 0 ? head[0] + dx - total / 2 : side > 0 ? head[0] + dx + total / 2 : head[0];
-  const cx = Math.min(880 - total / 2, Math.max(100 + total / 2, want));
-  const y = Math.max(minY, head[1] - 46 - 18);
-  const s = 1 + 0.16 * pulse;
-  const x0 = cx - total / 2;
-  const rk = t >= rankAt ? Math.min(1, 0.85 + pop((t - rankAt) * TICK) * 0.15) : 0;
+// Codex Dec 12 QA: a pill never sits within 20 px of its own head (it moves beside the head instead), a state (INSANITY /
+// MANIA) is mounted beside its name pill (never under it, across the head), the pulsing pill is clamped on its scaled box
+// incl. stroke and glow, and during the rescue both pills move into fixed lanes at the top of the corridor (`lane`)
+type Lane = { x: number; y: number; side: -1 | 1; k: number };
+type TagIn = { name: string; head: P2; t: number; state?: string; stateK?: number; rank?: string; rankAt?: number; pulse?: number; minY?: number; lane?: Lane; dim?: number };
+export const tagLayout = ({ name, head, t, state, stateK = 0, rank, rankAt = 1e9, pulse = 0, minY = 0, lane }: TagIn) => {
+  const GAP = 10, w = measure(name, TAG) + 34, ranked = !!rank && t >= rankAt, rw = rank ? measure(rank, 26) + 24 : 0;
+  const sw = state && stateK > 0.02 ? measure(state, 22) + 24 : 0;
+  const total = (sw ? sw + GAP : 0) + w + (ranked ? rw + GAP : 0);
+  const s = 1 + 0.16 * pulse, grow = (w * (s - 1)) / 2 + 4 + 14 * pulse; // the pulse's extra half-width + stroke + glow
+  // follow the head: centred above it, or beside it when the pill would come within 20 px of the head
+  let x0 = head[0] - total / 2, y = head[1] - 46 - 18;
+  if (y < minY) {
+    y = minY;
+    if (y + 46 + 20 > head[1] - 2) x0 = head[0] < 490 ? head[0] + 18 + 20 : head[0] - 18 - 20 - total;
+  }
+  if (lane && lane.k > 0) {
+    const lx = lane.side < 0 ? lane.x : lane.x - total;
+    // sideways first, then up, so the pill never sweeps across the other fighter's head on its way into the lane
+    x0 = lerp(x0, lx, Math.min(1, lane.k * 1.5)); y = lerp(y, lane.y, lane.k * lane.k);
+  }
+  x0 = Math.min(880 - grow - total, Math.max(100 + grow, x0));
+  const nx = x0 + (sw ? sw + GAP : 0); // the name pill's left edge
+  // a thin leader line from a lane pill down to its own head (stops 20 px short of the head)
+  let leader: [P2, P2, number] | null = null;
+  if (lane && lane.k > 0.05) {
+    const a: P2 = [nx + w / 2, y + 46], hc: P2 = [head[0], head[1] + 13], d = Math.hypot(a[0] - hc[0], a[1] - hc[1]) || 1, r = 17 + 20;
+    if (d > r + 12) leader = [a, [hc[0] + ((a[0] - hc[0]) / d) * r, hc[1] + ((a[1] - hc[1]) / d) * r], lane.k];
+  }
+  return { GAP, w, ranked, rw, sw, total, s, grow, x0, y, nx, leader };
+};
+const NameTag: React.FC<TagIn & { color: string; hero?: boolean }> = (props) => {
+  const { name, color, t, hero, state, stateK = 0, rank, rankAt = 1e9, pulse = 0, dim = 1 } = props;
+  const { GAP, w, ranked, rw, sw, s, x0, y, nx, leader } = tagLayout(props);
+  const rk = ranked ? Math.min(1, 0.85 + pop((t - rankAt) * TICK) * 0.15) : 0;
   return (
     <g fontFamily={sans} fontWeight={800} opacity={dim}>
-      <g transform={`translate(${P1(x0 + w / 2)} ${P1(y + 23)}) scale(${P1(s * 1000) / 1000}) translate(${P1(-(x0 + w / 2))} ${P1(-(y + 23))})`}>
-        <rect x={P1(x0)} y={P1(y)} width={P1(w)} height={46} rx={16} fill="rgba(6,8,14,0.86)" stroke={`rgb(${color})`} strokeWidth={hero ? 4 : 3.5}
-          style={hero || pulse > 0.05 ? { filter: `drop-shadow(0 0 ${P1(8 + 14 * pulse)}px rgba(${color},0.9))` } : undefined} />
-        <text x={P1(x0 + w / 2)} y={P1(y + 35)} textAnchor="middle" fontSize={TAG} fill={hero ? "#FFFFFF" : "#F4F4F6"} letterSpacing={1}>{name}</text>
+      {leader && <line x1={P1(leader[0][0])} y1={P1(leader[0][1])} x2={P1(leader[1][0])} y2={P1(leader[1][1])} stroke={`rgb(${color})`} strokeWidth={2.5} strokeLinecap="round" opacity={P1(0.85 * leader[2])} />}
+      <g transform={`translate(${P1(nx + w / 2)} ${P1(y + 23)}) scale(${P1(s * 1000) / 1000}) translate(${P1(-(nx + w / 2))} ${P1(-(y + 23))})`}>
+        <rect x={P1(nx)} y={P1(y)} width={P1(w)} height={46} rx={16} fill="rgba(6,8,14,0.86)" stroke={`rgb(${color})`} strokeWidth={hero ? 4 : 3.5}
+          style={hero || pulse > 0.05 ? { filter: `drop-shadow(0 0 ${P1(6 + 8 * pulse)}px rgba(${color},0.9))` } : undefined} />
+        <text x={P1(nx + w / 2)} y={P1(y + 35)} textAnchor="middle" fontSize={TAG} fill={hero ? "#FFFFFF" : "#F4F4F6"} letterSpacing={1}>{name}</text>
       </g>
-      {state && stateK > 0.02 && (
+      {sw > 0 && (
         <g opacity={P1(stateK)}>
-          <rect x={P1(x0 + w / 2 - (measure(state, 22) + 22) / 2)} y={P1(y + 50)} width={P1(measure(state, 22) + 22)} height={30} rx={10} fill={`rgba(${color},0.9)`} />
-          <text x={P1(x0 + w / 2)} y={P1(y + 72)} textAnchor="middle" fontSize={22} fill="#0B0B0F">{state}</text>
+          <rect x={P1(x0)} y={P1(y + 8)} width={P1(sw)} height={30} rx={10} fill={`rgba(${color},0.9)`} />
+          <text x={P1(x0 + sw / 2)} y={P1(y + 30)} textAnchor="middle" fontSize={22} fill="#0B0B0F">{state}</text>
         </g>
       )}
-      {rank && t >= rankAt && (
-        <g transform={`translate(${P1(x0 + w + gap + rw / 2)} ${P1(y + 23)}) scale(${P1(rk * 1000) / 1000})`}>
+      {ranked && (
+        <g transform={`translate(${P1(nx + w + GAP + rw / 2)} ${P1(y + 23)}) scale(${P1(rk * 1000) / 1000})`}>
           <rect x={P1(-rw / 2)} y={-23} width={P1(rw)} height={46} rx={12} fill="rgba(8,9,12,0.94)" stroke={rank === "1ST" ? "#FACC15" : rank === "SAVED" ? "#38BDF8" : "#E5E7EB"} strokeWidth={4} />
           <text x={0} y={10} textAnchor="middle" fontSize={26} fill={rank === "1ST" ? "#FACC15" : rank === "SAVED" ? "#7DD3FC" : "#F4F4F6"}>{rank}</text>
         </g>
@@ -444,11 +474,16 @@ const NameTag: React.FC<{ name: string; color: string; head: P2; t: number; hero
     </g>
   );
 };
-
+// the rescue lanes (29.4 s on): MOTIVATION top-left, DISCIPLINE top-right of the corridor, clear of both heads and the hands
+export const LANE_Y = PANEL_TOP[2] + 6;
+const laneK = (t: number) => smooth(win(t, 29.4, 29.75));
 
 // the roll call (line 2): each name pill pulses on its own word
 const pulseOf = (i: number, t: number) => bump(t, NAME_AT[i] - 0.05, NAME_AT[i] + 0.75);
 
+// MADNESS's pill clears while it leaps up through the hatch (no room beside its head for INSANITY + MADNESS), then comes back
+// over the empty chamber with 3RD
+export const madTagK = (t: number) => 1 - smooth(win(t, BEAT.jump - 0.1, BEAT.jump + 0.08)) + smooth(win(t, BEAT.third - 0.04, BEAT.third + 0.1));
 export const madTfK = (t: number) => smooth(win(t, BEAT.madTf, BEAT.madTf + 0.6));
 export const obsTfK = (t: number) => smooth(win(t, BEAT.obsTf, BEAT.obsTf + 0.5));
 
@@ -457,23 +492,31 @@ export const obsTfK = (t: number) => smooth(win(t, BEAT.obsTf, BEAT.obsTf + 0.5)
 // the corridor as Three.js geometry from these same pose functions and beats under one locked camera whose z = 0 plane maps
 // 1:1 onto the screen, and bake-crushing-room.sh bakes it to this file (WebGL never runs in the production bundle). Only the
 // screen-space overlays stay flat: the name pills, rank tags and the HUD, placed on the same head positions.
+// the four pills' inputs at time t (screen space: DISCIPLINE's world is shifted by its panel view)
+const headOf = (p: Pose): P2 => { const j = joints(p); return [j.head[0], j.head[1] - 13]; };
+export const screenOf = (k: number, t: number): { head: P2; hands: P2[]; hide: boolean } => {
+  const fig = [madness, obsession, discipline, motivation][k](t), j = joints(fig.pose);
+  const dy = k === 2 ? (t >= BEAT.prone[0] ? PANEL_H : VIEW(t)) : 0;
+  return { head: [j.head[0], j.head[1] - dy], hands: [[j.aF.h[0], j.aF.h[1] - dy], [j.aB.h[0], j.aB.h[1] - dy]], hide: !!fig.hide };
+};
+export const tagsAt = (t: number): TagIn[] => {
+  const mad = madness(t), obs = obsession(t), dis = discipline(t), mot = motivation(t), view = VIEW(t);
+  const disHead = headOf(dis.pose), disHeadS: P2 = [disHead[0], disHead[1] - (t >= BEAT.prone[0] ? PANEL_H : view)];
+  return [
+    { name: "MADNESS", head: mad.hide ? [HX, PANEL_TOP[0] + 120] : headOf(mad.pose), t, state: "INSANITY", stateK: madTfK(t), rank: "3RD", rankAt: BEAT.third, pulse: pulseOf(0, t), minY: PANEL_TOP[0] + 6, dim: madTagK(t) },
+    { name: "OBSESSION", head: obs.hide ? [170, G(1) - 200] : headOf(obs.pose), t, state: "MANIA", stateK: obsTfK(t), rank: "2ND", rankAt: BEAT.second, pulse: pulseOf(1, t), minY: PANEL_TOP[1] + 6 },
+    { name: "DISCIPLINE", head: disHeadS, t, rank: "1ST", rankAt: BEAT.first, pulse: pulseOf(2, t), minY: PANEL_TOP[2] + 6, lane: { x: 870, y: LANE_Y, side: 1, k: laneK(t) } },
+    { name: "MOTIVATION", head: headOf(mot.pose), t, rank: "SAVED", rankAt: BEAT.saved, pulse: pulseOf(3, t), minY: t >= 29.6 ? PANEL_TOP[2] + 6 : PANEL_TOP[3] + 6, lane: { x: 110, y: LANE_Y, side: -1, k: laneK(t) } },
+  ];
+};
 export const SCENE_3D = "race/crushing-room-3d.mp4";
 const Scene: React.FC<{ race: RaceSpec }> = () => {
   const f = useTick(), t = sec(f);
-  const mad = madness(t), obs = obsession(t), dis = discipline(t), mot = motivation(t);
-  const view = VIEW(t);
-  const motInRescue = t >= 29.6;
-  const headOf = (p: Pose): P2 => { const j = joints(p); return [j.head[0], j.head[1] - 13]; };
-  const disHead = headOf(dis.pose), disHeadS: P2 = t >= BEAT.prone[0] ? [disHead[0], disHead[1] - PANEL_H] : [disHead[0], disHead[1] - view];
-  const motHead = headOf(mot.pose);
   return (
     <>
       <OffthreadVideo src={staticFile(SCENE_3D)} muted style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 }} />
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-        <NameTag name="MADNESS" color={COLORS[0]} head={mad.hide ? [HX, PANEL_TOP[0] + 120] : headOf(mad.pose)} t={t} state="INSANITY" stateK={madTfK(t)} rank="3RD" rankAt={BEAT.third} pulse={pulseOf(0, t)} minY={PANEL_TOP[0] + 6} />
-        <NameTag name="OBSESSION" color={COLORS[1]} head={obs.hide ? [170, G(1) - 200] : headOf(obs.pose)} t={t} state="MANIA" stateK={obsTfK(t)} rank="2ND" rankAt={BEAT.second} pulse={pulseOf(1, t)} minY={PANEL_TOP[1] + 6} />
-        <NameTag name="DISCIPLINE" color={COLORS[2]} head={disHeadS} t={t} hero rank="1ST" rankAt={BEAT.first} pulse={pulseOf(2, t)} side={t >= 31.4 ? 1 : 0} dx={-40} minY={PANEL_TOP[2] + 6} />
-        <NameTag name="MOTIVATION" color={win(t, BEAT.colour[0], BEAT.colour[1]) > 0 ? COLORS[3] : motColour(t).c} head={motHead} t={t} rank="SAVED" rankAt={BEAT.saved} pulse={pulseOf(3, t)} side={t >= 29.4 ? -1 : 0} dx={t >= 31.4 ? 40 : -50} minY={motInRescue ? PANEL_TOP[2] + 6 : PANEL_TOP[3] + 6} />
+        {tagsAt(t).map((g, i) => <NameTag key={g.name} {...g} color={i === 3 ? (win(t, BEAT.colour[0], BEAT.colour[1]) > 0 ? COLORS[3] : motColour(t).c) : COLORS[i]} hero={i === 2} />)}
         <Hud t={t} />
       </svg>
     </>
