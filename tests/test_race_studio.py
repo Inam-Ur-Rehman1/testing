@@ -3377,6 +3377,58 @@ console.log(JSON.stringify({{ worst }}));
 """)
         self.assertLessEqual(res["worst"], 14, res)  # hero hand (its world is one room lower) and MOTIVATION's hand stay together
 
+    def test_the_whole_scene_is_the_baked_full_3d_layer(self):
+        # owner Dec 12 11:57 AM PKT: full 3D cast and world; production only plays the bake (no WebGL, no SVG fighters / set)
+        scene = read(f"{RACE_DIR}/CrushingRoom.tsx")
+        self.assertIn('export const SCENE_3D = "race/crushing-room-3d.mp4"', scene)
+        self.assertIn("<OffthreadVideo src={staticFile(SCENE_3D)}", scene)
+        for flat in ("<Racer", "<Stickman", "<Wall ", "<Room ", "<Hatch ", "<Corridor"):
+            self.assertNotIn(flat, scene)
+        three = read("rnd/tooling-benchmark/CrushingRoom3D.tsx")
+        for shared in ("madness", "obsession", "discipline", "motivation", "closeOf", "lidAngle1", "lidAngle2", "VIEW", "motColour"):
+            self.assertIn(shared, three.split('} from "../../src/templates/race/CrushingRoom";')[0])
+        self.assertIn('id="rnd-crushing-room"', read("rnd/tooling-benchmark/Root.tsx"))
+        layer = ROOT / "public/race/crushing-room-3d.mp4"
+        self.assertTrue(layer.exists())
+        if shutil.which("ffprobe"):
+            out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                                  "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
+            st = json.loads(out.stdout)["streams"][0]
+            self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", 2130))
+
+    def test_codex_fixes_rescue_colour_drop_and_ending(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ discipline, motivation, madness, motColour, VIEW, BEAT, PANEL_TOP, PANEL_H, G }} from "{D}/CrushingRoom.tsx";
+import {{ joints }} from "{(ROOT / 'src/templates/viral/rig').as_posix()}";
+// MOTIVATION stays grey until both feet are on the corridor floor (screen y = G(2)), then colour and SAVED start together
+let greyUntil = 0, feetAtColour = 0;
+for (let f = Math.round(29 * 60); f <= Math.round(33 * 60); f++) {{
+  const t = f / 60, k = motColour(t).k, j = joints(motivation(t).pose);
+  if (k > 0.98) greyUntil = t;
+  if (Math.abs(t - BEAT.colour[0]) < 1 / 120) feetAtColour = Math.max(j.lF.ft[1], j.lB.ft[1]);
+}}
+// the drop: head and hips stay inside DISCIPLINE's own panel band the whole way through the hatch
+let out = 0;
+for (let f = Math.round(BEAT.drop[0] * 60); f <= Math.round(BEAT.drop[1] * 60); f++) {{
+  const t = f / 60, j = joints(discipline(t).pose), v = VIEW(t);
+  const qs = f === Math.round(BEAT.drop[1] * 60) ? [j.head, j.hip, j.lF.ft, j.lB.ft] : [j.head, j.hip]; // the feet once landed
+  for (const q of qs) out = Math.max(out, PANEL_TOP[2] - (q[1] - v), (q[1] - v) - (PANEL_TOP[2] + PANEL_H));
+}}
+console.log(JSON.stringify({{ greyUntil, feetAtColour, rim: G(2), out, colour: BEAT.colour, saved: BEAT.saved, third: BEAT.third, prompt: BEAT.prompt,
+  madGone: madness(BEAT.third).hide === true, drop: BEAT.drop, slide: BEAT.slide }}));
+""")
+        self.assertEqual(res["colour"][0], res["saved"])  # colour and SAVED together
+        self.assertGreaterEqual(res["greyUntil"], 32.05, res)
+        self.assertLessEqual(res["feetAtColour"], res["rim"] + 2, res)  # both feet up on the corridor floor
+        self.assertLessEqual(res["out"], 0, res)  # never masked by the panel edge while crossing
+        self.assertLessEqual(res["slide"][1], res["drop"][1] + 0.1, res)
+        vo = json.loads(self.FIX.read_text())["race"]["voiceover"]
+        dropped = next(l for l in vo if l["text"] == "He dropped through.")
+        self.assertGreater(dropped["at"], res["drop"][1])  # the line follows the landing
+        self.assertTrue(res["madGone"], res)  # MADNESS is out before 3RD
+        self.assertGreaterEqual(res["prompt"] - res["third"], 0.6, res)  # a readable rank beat before the prompt
+
 
 class TrustBoulderTests(unittest.TestCase):
     """Trust Boulder (O3aRzp5hKFw, 17.4 s) — Codex Dec 11 [CODEX MEASURED PREP | TRUST BOULDER] + [READY FOR CLAUDE CODE | TRUST

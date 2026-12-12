@@ -1,8 +1,9 @@
 import React from "react";
+import { OffthreadVideo, staticFile } from "remotion";
 import { noise2D } from "@remotion/noise";
 import { sans } from "../../fonts";
 import { joints, type Pose } from "../viral/rig";
-import { Impact, Racer, Shatter, Smoke, measure, pop, useTick } from "./fx";
+import { measure, pop, useTick } from "./fx";
 import { shoulderOf, solvePose, type P2 } from "./ik";
 import { TICK, clamp, fr, lerp, smooth, type RaceSpec } from "./spec";
 import type { LayoutKit, Sfx } from "./kit";
@@ -19,9 +20,12 @@ import type { LayoutKit, Sfx } from "./kit";
 //          escape corridor under it · 20.4 MADNESS charges the spikes and is thrown back · ~20–23 MOTIVATION greys out
 //   23.2   DISCIPLINE reaches the light: 1ST · 24.5 OBSESSION turns into MANIA, cracks the left wall, 25.7 smashes through: 2ND
 //   27.7   DISCIPLINE turns back · 29.2 opens the second hatch (the corridor floor = MOTIVATION's ceiling), reaches down, 30.55
-//          the hands lock · 30.9 the lift · colour returns, SAVED · 32.3 the empty bottom chamber slams shut
-//   32.0   both stand together above the opening, then walk to the light · 33.9 MADNESS jumps out through its ceiling hatch as
-//          its spikes slam shut: 3RD · 34.55 "WOULD YOU GO BACK?"
+//          the hands lock · 30.9 the lift · 32.1 both feet on the corridor floor: colour returns with SAVED · 32.3 the empty
+//          bottom chamber slams shut
+//   32.0   both stand together above the opening, then walk to the light · 33.35 MADNESS jumps out through its ceiling hatch
+//          as its spikes slam shut: 3RD (33.85) · 34.55 "WOULD YOU GO BACK?"
+// Full 3D since Codex's Dec 12 QA (owner rule: every character and the whole set in 3D): the scene is the baked layer drawn by
+// the isolated R&D bench (CrushingRoom3D.tsx) from the pose functions below; this file keeps the choreography + flat overlays.
 // One fixed 1× wide: no global zoom, no cuts; the panel dividers never move. Hero contrast (project rule): DISCIPLINE is drawn
 // bright off-white with a cyan rim, a headband and one calm tempo; the others are dark silhouettes with harsh coloured rims;
 // MOTIVATION fades to grey and only gets its colour back once it is safe. No injury anywhere: the spikes stop short, pressure
@@ -39,12 +43,15 @@ const HERO = "244, 244, 246", GREY = "128, 132, 140";
 export const GR = G(2), GC = G(2) + PANEL_H; // room floor / corridor floor in DISCIPLINE's world
 export const BEAT = {
   lurch: 6.75, sit: 8.9, release: 11.24, look: 12.4, kneel: 12.8, seam: 13.2, madTf: 14.0, grip: 16.3, lid: [16.6, 17.8] as [number, number],
-  edge: 18.0, drop: [18.35, 18.9] as [number, number], slide: [18.6, 19.4] as [number, number], walk: [19.7, 23.1] as [number, number],
+  edge: 18.0, drop: [18.35, 18.9] as [number, number], slide: [18.3, 18.95] as [number, number], walk: [19.7, 23.1] as [number, number],
   leap: 20.4, kick: 20.75, grey: [20.0, 23.0] as [number, number], first: 23.2, obsTf: 24.5, hit1: 25.25, burst: 25.7, second: 26.85,
   turn: 27.7, back: [28.2, 29.2] as [number, number], open2: [29.2, 29.6] as [number, number], prone: [29.6, 30.2] as [number, number],
-  clasp: 30.55, lift: [30.9, 31.95] as [number, number], colour: [31.5, 32.1] as [number, number], saved: 32.1, slam4: 32.3,
-  together: 32.0, leave: [32.8, 35.2] as [number, number], jump: 33.9, slam1: 34.3, third: 34.4, prompt: 34.55,
+  clasp: 30.55, lift: [30.9, 31.95] as [number, number], colour: [32.1, 32.45] as [number, number], saved: 32.1, slam4: 32.3,
+  together: 32.0, leave: [32.8, 35.2] as [number, number], jump: 33.35, slam1: 33.75, third: 33.85, prompt: 34.55,
 };
+// the roll call (line 2): each fighter makes its own visible brace on its spoken name (Codex Dec 12: no flat roll call)
+export const NAME_AT = [2.2, 3.35, 4.52, 5.62];
+export const rollCall = (i: number, t: number) => Math.sin(Math.PI * clamp((t - NAME_AT[i] + 0.05) / 0.7));
 export const PROMPT = "WOULD YOU GO BACK?", BET = "WHO FINDS A WAY OUT?";
 
 const sec = (f: number) => f / TICK;
@@ -76,7 +83,7 @@ export const closeOf = (k: number, t: number) => {
 export const faceL = (k: number, t: number) => 100 + closeOf(k, t);
 export const faceR = (k: number, t: number) => 880 - closeOf(k, t);
 // grinding: the walls shiver a little while they move
-const grind = (k: number, t: number) => 1.6 * noise2D("crgrind", k * 3.1, t * 9);
+export const grind = (k: number, t: number) => 1.6 * noise2D("crgrind", k * 3.1, t * 9);
 
 // ── pose helpers ───────────────────────────────────────────────────────────────────────────────────────────────────────
 const LEG = (48 + 45.6); // thigh + shin at scale 0.6
@@ -115,7 +122,7 @@ const pushPose = (wall: number, g: number, dir: 1 | -1, lean: number, shove = 0,
   return pose(hip, lean + j(3), hands, feet, dir, -8);
 };
 
-type Fig = { pose: Pose; dim?: number; hide?: boolean; fury?: number; strain?: number; dizzy?: number; ground?: number; rage?: number };
+export type Fig = { pose: Pose; dim?: number; hide?: boolean; fury?: number; strain?: number; dizzy?: number; ground?: number; rage?: number };
 
 // ── MADNESS (chamber 1): jabs at the right spikes from frame 0 (fists stop short of the tips), turns into INSANITY (14 s),
 // a flying kick into the spikes is thrown back in sparks (20.4–21.4), sprawls, gets up, ends under its ceiling hatch and
@@ -124,7 +131,7 @@ const madnessRaw = (t: number): Fig => {
   const g = G(0), dir = 1 as const;
   const tip = faceR(0, t) - SPIKE;
   const hz = t < BEAT.madTf ? 3.0 : 4.4;
-  const base = t < 31 ? tip - 96 : lerp(tip - 96, HX, smooth(win(t, 31, 33.4)));
+  const base = (t < 31 ? tip - 96 : lerp(tip - 96, HX, smooth(win(t, 31, 32.95)))) + 22 * rollCall(0, t);
   if (t >= BEAT.jump + 0.42) return { pose: stand(HX, g - 400, 1), hide: true };
   if (t >= BEAT.jump - 0.15) { // crouch, then straight up through the hatch (hands first)
     const u = win(t, BEAT.jump, BEAT.jump + 0.42), cr = smooth(win(t, BEAT.jump - 0.15, BEAT.jump));
@@ -177,8 +184,8 @@ const mixPose = (a0: Pose, b: Pose, k: number): Pose => {
 const obsessionRaw = (t: number): Fig => {
   const g = G(1), dir = -1 as const, wall = faceL(1, t);
   if (t < BEAT.obsTf + 0.35) {
-    const shove = 0.5 + 0.5 * Math.sin(2 * Math.PI * 1.3 * t);
-    return { pose: pushPose(wall, g, dir, 38, shove, 1.4, t), strain: 0.5, rage: 0.45 + 0.5 * win(t, 18, BEAT.obsTf), ground: g };
+    const rc = rollCall(1, t), shove = Math.max(0.5 + 0.5 * Math.sin(2 * Math.PI * 1.3 * t), rc);
+    return { pose: pushPose(wall, g, dir, 38 + 12 * rc, shove, 1.4, t), strain: 0.5, rage: 0.45 + 0.5 * win(t, 18, BEAT.obsTf), ground: g };
   }
   const W = faceL(1, BEAT.burst);
   if (t < BEAT.burst + 0.2) { // back off, slam (25.25), back off, slam (25.7)
@@ -211,7 +218,8 @@ export const liftHand = (t: number): P2 => {
 const disciplineRaw = (t: number): Fig => {
   const dirR = 1 as const, dirL = -1 as const;
   if (t < BEAT.release) { // the brace: both palms on the right wall's plate, calm
-    return { pose: pushPose(faceR(2, t), GR, dirR, 28, 0.3 + 0.1 * Math.sin(2 * Math.PI * 0.6 * t)), ground: GR };
+    const rc = rollCall(2, t);
+    return { pose: pushPose(faceR(2, t), GR, dirR, 28 + 10 * rc, 0.3 + 0.1 * Math.sin(2 * Math.PI * 0.6 * t) + 0.6 * rc), ground: GR };
   }
   const wall = faceR(2, BEAT.release);
   const xB = wall - 100; // where the brace left the hip
@@ -312,8 +320,8 @@ const heroRescue = (t: number): Fig => {
 const motivationRaw = (t: number): Fig => {
   const g = G(3);
   if (t < BEAT.sit) {
-    const shove = Math.max(0, Math.sin(2 * Math.PI * 1.6 * t));
-    return { pose: pushPose(faceL(3, t), g, -1, 30, shove, 0.6, t), strain: 0.3, ground: g };
+    const rc = rollCall(3, t), shove = Math.max(0, Math.sin(2 * Math.PI * 1.6 * t), rc);
+    return { pose: pushPose(faceL(3, t), g, -1, 30 + 12 * rc, shove, 0.6, t), strain: 0.3, ground: g };
   }
   const xP = faceL(3, BEAT.sit) + 100;
   if (t < 9.8) { // stops, turns away from the wall, stumbles back to the middle and sits
@@ -401,82 +409,6 @@ export const madness = continuous(madnessRaw), obsession = continuous(obsessionR
 export const CUTS = () => ({ madness: cutsOf(madnessRaw), obsession: cutsOf(obsessionRaw), discipline: cutsOf(disciplineRaw), motivation: cutsOf(motivationRaw) });
 
 // ── art ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-const unmute = (c: string) => { const a = c.split(",").map(Number), b = [150, 156, 170]; return a.map((v, i) => Math.round(clamp((v - b[i] * 0.38) / 0.62, 0, 255))).join(", "); };
-
-const Torch: React.FC<{ x: number; y: number; t: number; seed: number }> = ({ x, y, t, seed }) => {
-  const fl = 0.75 + 0.25 * noise2D("crtorch", seed, t * 7);
-  return (
-    <g>
-      <ellipse cx={x} cy={y - 6} rx={70 * fl} ry={56 * fl} fill="#F59E0B" opacity={0.09} />
-      <rect x={x - 4} y={y} width={8} height={26} fill="#3A2A1C" />
-      <path d={`M ${x - 8} ${y} Q ${x} ${P1(y - 30 * fl)} ${x + 8} ${y} Z`} fill="#FBBF24" opacity={0.9} />
-      <path d={`M ${x - 4} ${y} Q ${x} ${P1(y - 16 * fl)} ${x + 4} ${y} Z`} fill="#FEF3C7" />
-    </g>
-  );
-};
-// the room's back wall: stone blocks, two torches
-const Room: React.FC<{ k: number; t: number; top: number; tone: string }> = ({ k, t, top, tone }) => (
-  <g>
-    <rect x={0} y={top} width={1080} height={PANEL_H} fill={tone} />
-    {Array.from({ length: 6 }, (_, r) => Array.from({ length: 9 }, (_, c) => (
-      <rect key={`${r}-${c}`} x={(r % 2 ? -60 : 0) + c * 124} y={top + CEIL + r * 44} width={120} height={40} rx={3} fill="#FFFFFF" opacity={0.03} />
-    )))}
-    <Torch x={300} y={top + 70} t={t} seed={k * 2} />
-    <Torch x={680} y={top + 70} t={t} seed={k * 2 + 1} />
-    <rect x={0} y={top} width={1080} height={CEIL} fill="#1A1C22" />
-    <rect x={0} y={top + FLOOR} width={1080} height={PANEL_H - FLOOR} fill="#14161B" />
-    <rect x={0} y={top + FLOOR} width={1080} height={4} fill="#4B515D" />
-  </g>
-);
-// a hazard wall (left or right): hazard stripes, a steel face, spike rows above and below the flat push plate
-const Wall: React.FC<{ k: number; side: -1 | 1; face: number; top: number; floor: number; hole?: number; t: number }> = ({ k, side, face, top, floor, hole = 0, t }) => {
-  const x0 = side < 0 ? -40 : face, x1 = side < 0 ? face : 1120, gx = grind(k, t);
-  const spikes: number[] = [];
-  for (let y = top + CEIL + 14; y < floor - 8; y += 30) if (y < floor + PLATE[0] - 6 || y > floor + PLATE[1] + 6) spikes.push(y);
-  const id = `crHaz${k}${side < 0 ? "L" : "R"}`;
-  return (
-    <g transform={`translate(${P1(gx)} 0)`}>
-      <defs>
-        <pattern id={id} width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="44" height="44" fill="#151515" /><rect width="22" height="44" fill="#E2B007" />
-        </pattern>
-      </defs>
-      <rect x={x0} y={top + CEIL} width={Math.max(0, x1 - x0)} height={floor - top - CEIL} fill={`url(#${id})`} />
-      <rect x={side < 0 ? face - 14 : face} y={top + CEIL} width={14} height={floor - top - CEIL} fill="#5B616C" stroke="#9AA1AD" strokeWidth={2} />
-      {/* the flat push plate between the spike rows */}
-      <rect x={side < 0 ? face - 4 : face - 6} y={floor + PLATE[0]} width={10} height={PLATE[1] - PLATE[0]} rx={3} fill="#8C939E" />
-      {spikes.map((y) => (
-        <polygon key={y} points={`${P1(face)},${y - 10} ${P1(face - side * SPIKE)},${y} ${P1(face)},${y + 10}`} fill="#C9CED6" stroke="#5B616C" strokeWidth={1.5} />
-      ))}
-      {hole > 0 && <WallHole face={face} top={top} floor={floor} k={hole} />}
-    </g>
-  );
-};
-// the hole OBSESSION smashes through the left wall (25.7): a jagged opening with light behind it
-const WallHole: React.FC<{ face: number; top: number; floor: number; k: number }> = ({ face, top, floor, k }) => {
-  const y0 = floor - 230, pts = [[face + 2, floor], [face + 2, y0 + 30], [face - 30, y0], [face - 90, y0 + 18], [-50, y0 - 6], [-50, floor]];
-  return (
-    <g opacity={k}>
-      <polygon points={pts.map((p) => `${P1(p[0])},${P1(p[1])}`).join(" ")} fill="#FFF7E0" style={{ filter: "drop-shadow(0 0 22px rgba(255,236,180,0.9))" }} />
-      <polygon points={pts.map((p) => `${P1(p[0])},${P1(p[1])}`).join(" ")} fill="none" stroke="#2A2A2A" strokeWidth={6} />
-      <rect x={-50} y={top + CEIL} width={face + 50} height={1} fill="none" />
-    </g>
-  );
-};
-// a floor hatch (lid hinged on its left edge, opening up and over to the left); `glow` = the seam lights cyan
-const Hatch: React.FC<{ g: number; angle: number; glow?: number; dark?: boolean }> = ({ g, angle, glow = 0, dark = true }) => {
-  const x0 = HX - HATCH_W / 2, e = lidEdge(x0, g, angle);
-  return (
-    <g>
-      {angle > 1 && <rect x={x0} y={g} width={HATCH_W} height={PANEL_H - FLOOR} fill={dark ? "#020203" : "#FFF7E0"} />}
-      {glow > 0 && <rect x={x0 - 3} y={g - 3} width={HATCH_W + 6} height={9} rx={3} fill="none" stroke="#38BDF8" strokeWidth={3} opacity={glow} style={{ filter: "drop-shadow(0 0 8px #38BDF8)" }} />}
-      <line x1={x0} y1={g + 3} x2={P1(e[0])} y2={P1(e[1] + 3)} stroke="#6B5A45" strokeWidth={9} strokeLinecap="round" />
-      <line x1={x0} y1={g + 3} x2={P1(e[0])} y2={P1(e[1] + 3)} stroke="#A68A66" strokeWidth={3} strokeLinecap="round" />
-      {angle < 60 && <circle cx={P1(lerp(x0, e[0], 0.88))} cy={P1(lerp(g, e[1], 0.88) - 4)} r={5} fill="none" stroke="#D6C3A2" strokeWidth={2.5} />}
-      <circle cx={x0} cy={g + 3} r={4} fill="#3A3F4A" />
-    </g>
-  );
-};
 
 // one name pill over a head (x clamped to the 100–880 column); a temporary state under it; a rank tag beside it
 const TAG = 34;
@@ -513,212 +445,38 @@ const NameTag: React.FC<{ name: string; color: string; head: P2; t: number; hero
   );
 };
 
-// the glowing outline of a transformed racer (INSANITY / MANIA), drawn over its silhouette
-const Glow: React.FC<{ p: Pose; color: string; k: number; t: number }> = ({ p, color, k, t }) => {
-  const j = joints(p), s = p.scale ?? S;
-  const seg = (a: number[], b: number[], c: number[]) => `M ${P1(a[0])} ${P1(a[1])} L ${P1(b[0])} ${P1(b[1])} L ${P1(c[0])} ${P1(c[1])}`;
-  const pulse = 0.75 + 0.25 * Math.sin(t * 14);
-  return (
-    <g opacity={P1(k)} style={{ filter: `drop-shadow(0 0 ${P1(12 * pulse)}px rgb(${color})) drop-shadow(0 0 26px rgba(${color},0.8))` }} fill="none" stroke="#F4FFF4" strokeWidth={5 * s} strokeLinecap="round" strokeLinejoin="round">
-      <path d={seg(j.sh, j.aB.e, j.aB.h)} /><path d={seg(j.hip, j.lB.k, j.lB.ft)} /><path d={`M ${P1(j.hip[0])} ${P1(j.hip[1])} L ${P1(j.sh[0])} ${P1(j.sh[1])}`} />
-      <path d={seg(j.hip, j.lF.k, j.lF.ft)} /><path d={seg(j.sh, j.aF.e, j.aF.h)} /><circle cx={P1(j.head[0])} cy={P1(j.head[1])} r={22 * s} />
-    </g>
-  );
-};
 
 // the roll call (line 2): each name pill pulses on its own word
-export const NAME_AT = [2.2, 3.35, 4.52, 5.62];
 const pulseOf = (i: number, t: number) => bump(t, NAME_AT[i] - 0.05, NAME_AT[i] + 0.75);
-
-const Dust: React.FC<{ x: number; y: number; at: number; seed: number; scale?: number }> = ({ x, y, at, seed, scale = 0.7 }) => <Smoke x={x} y={y} at={fr(at)} seed={seed} n={7} life={32} scale={scale} />;
-
-// ── the chambers ────────────────────────────────────────────────────────────────────────────────────────────────────────
-const TONES = ["#0B130E", "#150B0D", "#0A111C", "#14120A"];
-const Chamber: React.FC<{ k: number; t: number; children?: React.ReactNode }> = ({ k, t, children }) => {
-  const top = PANEL_TOP[k], g = G(k);
-  const hole = k === 1 ? smooth(win(t, BEAT.burst, BEAT.burst + 0.12)) : 0;
-  return (
-    <g>
-      <Room k={k} t={t} top={top} tone={TONES[k]} />
-      <Wall k={k} side={-1} face={faceL(k, t)} top={top} floor={g} hole={hole} t={t} />
-      <Wall k={k} side={1} face={faceR(k, t)} top={top} floor={g} t={t} />
-      {children}
-    </g>
-  );
-};
-// the escape corridor under DISCIPLINE's room (its world y = one room lower): torch-lit stone, a warm light at the mouth (x 840+)
-const Corridor: React.FC<{ t: number }> = ({ t }) => {
-  const top = PANEL_TOP[2] + PANEL_H, g = GC;
-  return (
-    <g>
-      <defs>
-        <linearGradient id="crMouth" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#FFE8B0" stopOpacity="0" /><stop offset="0.7" stopColor="#FFE8B0" stopOpacity="0.45" /><stop offset="1" stopColor="#FFF7E0" stopOpacity="1" /></linearGradient>
-      </defs>
-      <rect x={0} y={top} width={1080} height={PANEL_H} fill="#0E1320" />
-      {Array.from({ length: 6 }, (_, r) => Array.from({ length: 9 }, (_, c) => (
-        <rect key={`${r}-${c}`} x={(r % 2 ? -60 : 0) + c * 124} y={top + CEIL + r * 44} width={120} height={40} rx={3} fill="#FFFFFF" opacity={0.035} />
-      )))}
-      <Torch x={250} y={top + 80} t={t} seed={11} />
-      <rect x={560} y={top} width={520} height={PANEL_H} fill="url(#crMouth)" />
-      <rect x={860} y={top + CEIL} width={220} height={FLOOR - CEIL} fill="#FFF7E0" style={{ filter: "drop-shadow(0 0 30px rgba(255,240,200,0.95))" }} />
-      <rect x={0} y={g} width={1080} height={PANEL_H - FLOOR} fill="#14161B" />
-      <rect x={0} y={g} width={1080} height={4} fill="#4B515D" />
-    </g>
-  );
-};
-
-const unmuted = COLORS.map(unmute);
-const Fighter: React.FC<{ k: number; fig: Fig; t: number }> = ({ k, fig, t }) => {
-  if (fig.hide) return null;
-  if (k === 2) return <Racer pose={fig.pose} color={HERO} focus="cyan" glow={1.2} prop="headband" groundY={fig.ground} chaos={{ calm: 1 }} />;
-  if (k === 3) {
-    const mc = motColour(t);
-    const restored = win(t, BEAT.colour[0], BEAT.colour[1]);
-    return <Racer pose={fig.pose} color={restored > 0 ? COLORS[3] : unmute(mc.c)} focus={restored > 0.5 ? "gold" : null} mystery={restored < 0.5} glow={1.1 - 0.6 * mc.k} groundY={fig.ground} dim={1 - 0.3 * mc.k} strain={fig.strain ?? 0} />;
-  }
-  return <Racer pose={fig.pose} color={k === 1 ? COLORS[1] : unmuted[k]} focus={k === 1 ? "crimson" : null} mystery glow={1.1} groundY={fig.ground}
-    strain={fig.strain ?? 0} prop={k === 1 ? "aura" : undefined} rage={fig.rage ?? 0} chaos={{ fury: fig.fury, dizzy: fig.dizzy }} />;
-};
 
 export const madTfK = (t: number) => smooth(win(t, BEAT.madTf, BEAT.madTf + 0.6));
 export const obsTfK = (t: number) => smooth(win(t, BEAT.obsTf, BEAT.obsTf + 0.5));
 
+// the scene itself is the baked full-3D layer (owner Dec 12 11:57 AM PKT: full 3D cast and world; Codex [READY FOR CLAUDE
+// CODE — FIX | PR #73]): the isolated R&D bench (CrushingRoom3D.tsx) draws every fighter, chamber, hazard wall, spike, hatch and
+// the corridor as Three.js geometry from these same pose functions and beats under one locked camera whose z = 0 plane maps
+// 1:1 onto the screen, and bake-crushing-room.sh bakes it to this file (WebGL never runs in the production bundle). Only the
+// screen-space overlays stay flat: the name pills, rank tags and the HUD, placed on the same head positions.
+export const SCENE_3D = "race/crushing-room-3d.mp4";
 const Scene: React.FC<{ race: RaceSpec }> = () => {
   const f = useTick(), t = sec(f);
   const mad = madness(t), obs = obsession(t), dis = discipline(t), mot = motivation(t);
   const view = VIEW(t);
-  const rescue = t >= BEAT.prone[0]; // from here both rescue figures draw in the shared clip (corridor + shaft + bottom chamber)
   const motInRescue = t >= 29.6;
-  const lit2 = smooth(win(t, BEAT.open2[0] + 0.15, BEAT.open2[1])); // light through the second hatch into the bottom chamber
-  const shaftTop = G(2) + 0, shaftBot = PANEL_TOP[3] + CEIL;
   const headOf = (p: Pose): P2 => { const j = joints(p); return [j.head[0], j.head[1] - 13]; };
-  const disHead = headOf(dis.pose), disHeadS: P2 = [disHead[0], disHead[1] - view];
+  const disHead = headOf(dis.pose), disHeadS: P2 = t >= BEAT.prone[0] ? [disHead[0], disHead[1] - PANEL_H] : [disHead[0], disHead[1] - view];
   const motHead = headOf(mot.pose);
   return (
-    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-      <defs>
-        {PANEL_TOP.map((y, k) => <clipPath key={k} id={`crClip${k}`}><rect x={0} y={y} width={1080} height={PANEL_H} /></clipPath>)}
-        <clipPath id="crRescue"><rect x={0} y={PANEL_TOP[2]} width={1080} height={PANEL_H} /><rect x={HX - HATCH_W / 2} y={PANEL_TOP[2] + PANEL_H - 4} width={HATCH_W} height={PANEL_TOP[3] - PANEL_TOP[2] - PANEL_H + 8} /><rect x={0} y={PANEL_TOP[3]} width={1080} height={PANEL_H} /></clipPath>
-        <linearGradient id="crBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF2C8" stopOpacity="0.55" /><stop offset="1" stopColor="#FFF2C8" stopOpacity="0" /></linearGradient>
-      </defs>
-      <rect x={-200} y={-200} width={1480} height={2320} fill="#050608" />
-      {/* chamber 1 — MADNESS */}
-      <g clipPath="url(#crClip0)">
-        <Chamber k={0} t={t}>
-          <CeilHatch t={t} />
-          <Fighter k={0} fig={mad} t={t} />
-          {!mad.hide && <Glow p={mad.pose} color={COLORS[0]} k={madTfK(t)} t={t} />}
-          <Impact x={faceR(0, BEAT.kick) - SPIKE} y={G(0) - 120} at={fr(BEAT.kick)} size={0.7} />
-          <Shatter x={faceR(0, BEAT.kick) - SPIKE} y={G(0) - 120} at={fr(BEAT.kick)} kind="steel" scale={0.6} dir={-1} />
-          <Dust x={HX} y={G(0)} at={BEAT.slam1} seed={21} scale={0.9} />
-        </Chamber>
-      </g>
-      {/* chamber 2 — OBSESSION */}
-      <g clipPath="url(#crClip1)">
-        <Chamber k={1} t={t}>
-          <Cracks t={t} />
-          <Fighter k={1} fig={obs} t={t} />
-          {!obs.hide && <Glow p={obs.pose} color={COLORS[1]} k={obsTfK(t)} t={t} />}
-          <Impact x={faceL(1, BEAT.hit1) + 4} y={G(1) - 140} at={fr(BEAT.hit1)} size={0.55} />
-          <Impact x={faceL(1, BEAT.burst) + 4} y={G(1) - 120} at={fr(BEAT.burst)} size={0.9} />
-          <Debris t={t} />
-          <Dust x={faceL(1, BEAT.burst) + 30} y={G(1)} at={BEAT.burst} seed={9} scale={0.9} />
-        </Chamber>
-      </g>
-      {/* chamber 3 — DISCIPLINE: its own view slides down one room to the corridor (18.6–19.4); the dividers never move */}
-      <g clipPath="url(#crClip2)">
-        <g transform={`translate(0 ${P1(-view)})`}>
-          <Chamber k={2} t={t}>
-            <Hatch g={GR} angle={lidAngle1(t)} glow={smooth(win(t, BEAT.seam, BEAT.seam + 0.3)) * (1 - win(t, BEAT.grip, BEAT.grip + 0.3)) * (0.7 + 0.3 * Math.sin(t * 6))} />
-          </Chamber>
-          <Corridor t={t} />
-          <Hatch g={GC} angle={lidAngle2(t)} dark={false} />
-          {!rescue && <Fighter k={2} fig={dis} t={t} />}
-          {/* the floor slab in front of the falling hero, either side of the opening */}
-          {t < BEAT.walk[0] && <>
-            <rect x={0} y={GR + 4} width={HX - HATCH_W / 2} height={PANEL_H - FLOOR - 4} fill="#14161B" />
-            <rect x={HX + HATCH_W / 2} y={GR + 4} width={1080} height={PANEL_H - FLOOR - 4} fill="#14161B" />
-          </>}
-          <Dust x={HX} y={GC} at={BEAT.drop[1]} seed={5} scale={0.6} />
-        </g>
-      </g>
-      {/* chamber 4 — MOTIVATION */}
-      <g clipPath="url(#crClip3)">
-        <Chamber k={3} t={t}>
-          <CeilHatch4 t={t} />
-          {lit2 > 0 && <polygon points={`${HX - 40},${PANEL_TOP[3] + CEIL} ${HX + 40},${PANEL_TOP[3] + CEIL} ${HX + 120},${G(3)} ${HX - 120},${G(3)}`} fill="url(#crBeam)" opacity={P1(lit2)} />}
-          {!motInRescue && <Fighter k={3} fig={mot} t={t} />}
-          <Dust x={HX} y={G(3)} at={BEAT.slam4} seed={14} scale={1} />
-          <Dust x={faceL(3, BEAT.lurch) + 40} y={G(3)} at={BEAT.lurch} seed={3} />
-        </Chamber>
-      </g>
-      {/* the shaft between the corridor floor and the bottom chamber's ceiling, once the second hatch is open */}
-      {lit2 > 0 && <rect x={HX - HATCH_W / 2} y={shaftTop + 4} width={HATCH_W} height={shaftBot - shaftTop - 4} fill="#FFF2C8" opacity={P1(0.25 + 0.5 * lit2)} />}
-      {rescue && (
-        <g clipPath="url(#crRescue)">
-          {motInRescue && <Fighter k={3} fig={mot} t={t} />}
-          <g transform={`translate(0 ${-PANEL_H})`}><Fighter k={2} fig={dis} t={t} /></g>
-          {t >= BEAT.clasp && t < 31.5 && <circle cx={CONTACT[0]} cy={liftHand(t)[1]} r={P1(16 + 10 * Math.sin(t * 10))} fill="none" stroke="#7DD3FC" strokeWidth={4} opacity={P1(1 - win(t, 31.2, 31.5))} style={{ filter: "drop-shadow(0 0 10px #38BDF8)" }} />}
-          <Impact x={CONTACT[0]} y={CONTACT[1]} at={fr(BEAT.clasp)} size={0.35} />
-        </g>
-      )}
-      {/* dividers (fixed) */}
-      {PANEL_TOP.map((y, k) => <rect key={k} x={0} y={y} width={1080} height={PANEL_H} fill="none" stroke={k === 2 ? "rgba(56,189,248,0.55)" : "rgba(255,255,255,0.12)"} strokeWidth={k === 2 ? 4 : 2} />)}
-      {/* name pills above the heads */}
-      <NameTag name="MADNESS" color={COLORS[0]} head={mad.hide ? [HX, PANEL_TOP[0] + 120] : headOf(mad.pose)} t={t} state="INSANITY" stateK={madTfK(t)} rank="3RD" rankAt={BEAT.third} pulse={pulseOf(0, t)} minY={PANEL_TOP[0] + 6} />
-      <NameTag name="OBSESSION" color={COLORS[1]} head={obs.hide ? [170, G(1) - 200] : headOf(obs.pose)} t={t} state="MANIA" stateK={obsTfK(t)} rank="2ND" rankAt={BEAT.second} pulse={pulseOf(1, t)} minY={PANEL_TOP[1] + 6} />
-      <NameTag name="DISCIPLINE" color={COLORS[2]} head={disHeadS} t={t} hero rank="1ST" rankAt={BEAT.first} pulse={pulseOf(2, t)} side={t >= 31.4 ? 1 : 0} dx={-40} minY={PANEL_TOP[2] + 6} />
-      <NameTag name="MOTIVATION" color={win(t, BEAT.colour[0], BEAT.colour[1]) > 0 ? COLORS[3] : motColour(t).c} head={motHead} t={t} rank="SAVED" rankAt={BEAT.saved} pulse={pulseOf(3, t)} side={t >= 29.4 ? -1 : 0} dx={t >= 31.4 ? 40 : -50} minY={motInRescue ? PANEL_TOP[2] + 6 : PANEL_TOP[3] + 6} />
-      <Hud t={t} />
-    </svg>
-  );
-};
-
-// MADNESS's ceiling hatch (chamber 1): shut until it is punched open on the jump (33.9), light behind it
-const CeilHatch: React.FC<{ t: number }> = ({ t }) => {
-  const top = PANEL_TOP[0], open = smooth(win(t, BEAT.jump + 0.08, BEAT.jump + 0.25));
-  return (
-    <g>
-      <rect x={HX - HATCH_W / 2} y={top} width={HATCH_W} height={CEIL} fill={open > 0 ? "#FFF2C8" : "#2A2E36"} opacity={1} />
-      {open < 1 && <rect x={HX - HATCH_W / 2} y={top + CEIL - 6} width={HATCH_W * (1 - open)} height={6} fill="#6B5A45" />}
-      <rect x={HX - HATCH_W / 2 - 2} y={top + CEIL - 2} width={HATCH_W + 4} height={3} fill="#9AA1AD" />
-    </g>
-  );
-};
-// MOTIVATION's ceiling hatch = the corridor floor's second hatch, seen from below
-const CeilHatch4: React.FC<{ t: number }> = ({ t }) => {
-  const top = PANEL_TOP[3], open = smooth(win(t, BEAT.open2[0] + 0.1, BEAT.open2[1]));
-  return (
-    <g>
-      <rect x={HX - HATCH_W / 2} y={top} width={HATCH_W} height={CEIL} fill={open > 0.05 ? "#FFF2C8" : "#2A2E36"} />
-      {open < 1 && <rect x={HX - HATCH_W / 2} y={top + CEIL - 6} width={HATCH_W * (1 - open)} height={6} fill="#6B5A45" />}
-      <rect x={HX - HATCH_W / 2 - 2} y={top + CEIL - 2} width={HATCH_W + 4} height={3} fill="#9AA1AD" />
-    </g>
-  );
-};
-// cracks spreading on OBSESSION's left wall from the first slam (25.25)
-const Cracks: React.FC<{ t: number }> = ({ t }) => {
-  const k = smooth(win(t, BEAT.hit1, BEAT.hit1 + 0.2)) * (1 - win(t, BEAT.burst, BEAT.burst + 0.05));
-  if (k <= 0) return null;
-  const x = faceL(1, BEAT.hit1), y = G(1) - 140;
-  return (
-    <g stroke="#0A0A0A" strokeWidth={4} fill="none" opacity={k} strokeLinecap="round">
-      <path d={`M ${x} ${y} l -26 -34 l -16 -40 M ${x} ${y} l -34 12 l -30 -6 M ${x} ${y} l -18 40 l -26 30`} />
-    </g>
-  );
-};
-// chunks of OBSESSION's wall flying out at the burst (25.7)
-const Debris: React.FC<{ t: number }> = ({ t }) => {
-  const u = t - BEAT.burst;
-  if (u < 0 || u > 1.4) return null;
-  const x0 = faceL(1, BEAT.burst), g = G(1);
-  return (
-    <g>
-      {[[-1, 120, 30], [-1, 60, 22], [1, 40, 18], [-1, 180, 26], [1, 80, 14]].map(([dir, dist, sz], i) => {
-        const k = clamp(u / 0.8), x = x0 + dir * dist * k, y = Math.min(g - sz / 2, g - 160 - 120 * Math.sin(Math.PI * Math.min(1, k * 1.1)) * 0.5 + 160 * k * k);
-        return <rect key={i} x={P1(x - sz / 2)} y={P1(y - sz / 2)} width={sz} height={sz * 0.8} rx={3} fill={i % 2 ? "#E2B007" : "#2A2A2A"} transform={`rotate(${P1(dir * 300 * k)} ${P1(x)} ${P1(y)})`} />;
-      })}
-    </g>
+    <>
+      <OffthreadVideo src={staticFile(SCENE_3D)} muted style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 }} />
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+        <NameTag name="MADNESS" color={COLORS[0]} head={mad.hide ? [HX, PANEL_TOP[0] + 120] : headOf(mad.pose)} t={t} state="INSANITY" stateK={madTfK(t)} rank="3RD" rankAt={BEAT.third} pulse={pulseOf(0, t)} minY={PANEL_TOP[0] + 6} />
+        <NameTag name="OBSESSION" color={COLORS[1]} head={obs.hide ? [170, G(1) - 200] : headOf(obs.pose)} t={t} state="MANIA" stateK={obsTfK(t)} rank="2ND" rankAt={BEAT.second} pulse={pulseOf(1, t)} minY={PANEL_TOP[1] + 6} />
+        <NameTag name="DISCIPLINE" color={COLORS[2]} head={disHeadS} t={t} hero rank="1ST" rankAt={BEAT.first} pulse={pulseOf(2, t)} side={t >= 31.4 ? 1 : 0} dx={-40} minY={PANEL_TOP[2] + 6} />
+        <NameTag name="MOTIVATION" color={win(t, BEAT.colour[0], BEAT.colour[1]) > 0 ? COLORS[3] : motColour(t).c} head={motHead} t={t} rank="SAVED" rankAt={BEAT.saved} pulse={pulseOf(3, t)} side={t >= 29.4 ? -1 : 0} dx={t >= 31.4 ? 40 : -50} minY={motInRescue ? PANEL_TOP[2] + 6 : PANEL_TOP[3] + 6} />
+        <Hud t={t} />
+      </svg>
+    </>
   );
 };
 

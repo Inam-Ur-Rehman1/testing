@@ -4,6 +4,7 @@ import { NoiseBench } from "./NoiseBench";
 import { PathsBench } from "./PathsBench";
 import { ThreeBench } from "./ThreeBench";
 import { TrustRock3D, TRUST_ROCK } from "./TrustRock3D";
+import { CrushingRoom3D, CR3D } from "./CrushingRoom3D";
 
 // Same canvas as production: 1080×1920, constant 60 fps. 3 s each = 180 frames.
 export const W = 1080;
@@ -18,5 +19,7 @@ export const BenchmarkRoot: React.FC = () => (
     <Composition id="rnd-three" component={ThreeBench} width={W} height={H} fps={FPS} durationInFrames={FRAMES} />
     {/* Trust Boulder's baked 3D rock layer (17.4 s, transparent): see TrustRock3D.tsx and bake-trust-rock.sh */}
     <Composition id="rnd-trust-rock" component={TrustRock3D} width={TRUST_ROCK.px} height={TRUST_ROCK.px} fps={FPS} durationInFrames={1044} />
+    {/* Crushing Room's baked full-3D scene layer (35.5 s, opaque): see CrushingRoom3D.tsx and bake-crushing-room.sh */}
+    <Composition id="rnd-crushing-room" component={CrushingRoom3D} width={CR3D.w} height={CR3D.h} fps={FPS} durationInFrames={CR3D.frames} />
   </>
 );
