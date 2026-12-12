@@ -1129,6 +1129,27 @@
       "slot": "20261212-10",
       "source": "daily",
       "pinned_fixture": "config/fixtures/life-doesnt-get-easier.json"
+    },
+    {
+      "key": "crushing-room:MADNESS|OBSESSION|DISCIPLINE|MOTIVATION",
+      "format": "race",
+      "layout": "crushing-room",
+      "racers": [
+        "MADNESS",
+        "OBSESSION",
+        "DISCIPLINE",
+        "MOTIVATION"
+      ],
+      "winner": "DISCIPLINE",
+      "spotlight_palette": "cool-cyan",
+      "music": "phonk-heavy-3.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "crushing-room-who-finds-a-way",
+      "date": "2026-12-12",
+      "slot": "20261212-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/crushing-room-who-finds-a-way.json"
     }
   ]
 }
