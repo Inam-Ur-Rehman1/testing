@@ -40,7 +40,7 @@ const useTextures = () => useMemo(() => {
     }),
     stars: canvasTex(512, 512, (c) => {
       c.clearRect(0, 0, 512, 512);
-      for (let i = 0; i < 140; i++) { const a = 0.4 + 0.6 * R(); c.fillStyle = `rgba(255,255,255,${a})`; c.fillRect(R() * 512, R() * 300, 1.6, 1.6); }
+      for (let i = 0; i < 220; i++) { const a = 0.4 + 0.6 * R(); c.fillStyle = `rgba(255,255,255,${a})`; c.fillRect(R() * 512, R() * 420, 1.6, 1.6); }
     }, 3, 1),
     fence: canvasTex(64, 64, (c) => {
       c.clearRect(0, 0, 64, 64); c.strokeStyle = "rgba(170,180,196,0.55)"; c.lineWidth = 2.2;
@@ -168,11 +168,12 @@ const Park: React.FC<{ t: number; snow: number; rain: number }> = ({ t, snow, ra
   const trees = useMemo(() => Array.from({ length: 14 }, (_, i) => ({ x: -260 + i * 120 + R() * 50, h: 260 + R() * 220, w: 90 + R() * 60, z: -820 - R() * 160 })), []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <group>
-      <mesh position={V(540, 640, -1900)}><planeGeometry args={[4200, 3200]} /><meshBasicMaterial map={tx.sky} /></mesh>
-      <mesh position={V(540, 300, -1890)}><planeGeometry args={[4200, 1400]} /><meshBasicMaterial map={tx.stars} transparent opacity={0.85 - 0.5 * rain} depthWrite={false} /></mesh>
+      <mesh position={V(540, 100, -1900)}><planeGeometry args={[4400, 4600]} /><meshBasicMaterial map={tx.sky} /></mesh>
+      <mesh position={V(540, -150, -1890)}><planeGeometry args={[4200, 2300]} /><meshBasicMaterial map={tx.stars} transparent opacity={0.85 - 0.5 * rain} depthWrite={false} /></mesh>
       {/* the moon */}
-      <mesh position={V(860, 120, -1850)}><circleGeometry args={[58, 40]} /><meshBasicMaterial color="#F3F0E3" /></mesh>
-      <mesh position={V(860, 120, -1855)}><circleGeometry args={[150, 40]} /><meshBasicMaterial color="#B8C4FF" transparent opacity={0.12} depthWrite={false} /></mesh>
+      {/* the moon, high in the top-left sky (screen ≈ x 200, y 160), clear of the HUD, the counter cards and every head */}
+      <mesh position={V(-233, -858, -1850)}><circleGeometry args={[80, 40]} /><meshBasicMaterial color="#F3F0E3" /></mesh>
+      <mesh position={V(-233, -858, -1855)}><circleGeometry args={[200, 40]} /><meshBasicMaterial color="#B8C4FF" transparent opacity={0.12} depthWrite={false} /></mesh>
       {/* distant tree line (dark cones) */}
       {trees.map((tr, i) => (
         <mesh key={i} position={V(tr.x, GROUND - tr.h / 2, tr.z)}><coneGeometry args={[tr.w, tr.h, 7]} /><meshStandardMaterial color={new THREE.Color("#111A1F").lerp(new THREE.Color("#C9D3E0"), snow * 0.45)} roughness={1} /></mesh>
