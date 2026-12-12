@@ -12,6 +12,7 @@ including a scan of the production bundle for three.js code).
 | `rnd-three` | `ThreeCanvas`: perspective camera dolly, directional + point light, shadow map, a spinning 12-tooth blade |
 | `rnd-trust-rock` | Trust Boulder's rock as one lit 3D mesh (600×600, 1,044 frames), baked by `bake-trust-rock.sh` to the transparent `public/race/trust-rock-3d.webm` that `TrustBoulder.tsx` plays: the production bundle reads only the baked file, never WebGL |
 | `rnd-crushing-room` | Crushing Room's whole scene in full 3D (owner Dec 12: every fighter, chamber, hazard wall, spike, hatch and the corridor as lit Three.js geometry with cast shadows; 1080×1920, 2,130 frames, one locked perspective camera whose z = 0 plane maps 1:1 onto the screen), baked by `bake-crushing-room.sh` to the opaque `public/race/crushing-room-3d.mp4` that `CrushingRoom.tsx` plays under its flat name pills and HUD |
+| `rnd-one-bar` | One Bar's whole scene in full 3D (Gemini Dec 12 10:26 PM: three fighters on true 3D skeletons, the steel bar and posts, the park, lamps, fence, phone, rain, snow and sparks as lit Three.js geometry with cast shadows; 1080×1920, 3,000 frames, one locked camera whose z = 0 plane maps 1:1 onto the screen), baked by `bake-one-bar.sh` to the opaque `public/race/one-bar-3d.mp4` that `OneBar.tsx` plays under its flat counter cards, bubbles and HUD |
 
 All 1080×1920, 60 fps, 180 frames, frame-driven (any frame renders the same on its own).
 

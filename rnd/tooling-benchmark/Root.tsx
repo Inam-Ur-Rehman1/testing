@@ -5,6 +5,7 @@ import { PathsBench } from "./PathsBench";
 import { ThreeBench } from "./ThreeBench";
 import { TrustRock3D, TRUST_ROCK } from "./TrustRock3D";
 import { CrushingRoom3D, CR3D } from "./CrushingRoom3D";
+import { OneBar3D, OB3D } from "./OneBar3D";
 
 // Same canvas as production: 1080×1920, constant 60 fps. 3 s each = 180 frames.
 export const W = 1080;
@@ -21,5 +22,7 @@ export const BenchmarkRoot: React.FC = () => (
     <Composition id="rnd-trust-rock" component={TrustRock3D} width={TRUST_ROCK.px} height={TRUST_ROCK.px} fps={FPS} durationInFrames={1044} />
     {/* Crushing Room's baked full-3D scene layer (35.5 s, opaque): see CrushingRoom3D.tsx and bake-crushing-room.sh */}
     <Composition id="rnd-crushing-room" component={CrushingRoom3D} width={CR3D.w} height={CR3D.h} fps={FPS} durationInFrames={CR3D.frames} />
+    {/* One Bar's baked full-3D scene layer (50.0 s, opaque): see OneBar3D.tsx and bake-one-bar.sh */}
+    <Composition id="rnd-one-bar" component={OneBar3D} width={OB3D.w} height={OB3D.h} fps={FPS} durationInFrames={OB3D.frames} />
   </>
 );

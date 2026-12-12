@@ -3652,3 +3652,131 @@ class HeavyPhonkPoolTests(unittest.TestCase):
         self.assertNotRegex(v["audio"], r"^race-track-")
         self.assertGreaterEqual(v["race"]["music"]["loop_s"], v["race"]["seconds"])  # no loop seam inside the video
         self.assertEqual(rs.music_loop_failures(v), [])
+
+
+class OneBarTests(unittest.TestCase):
+    """365 Days on One Bar (MBghiGJ6Gso, 49.983 s) — Gemini Dec 12 10:26 PM PKT [SCRIPT APPROVED FOR CLAUDE CODE: ONE BAR] + Codex
+    Dec 12 6:32 AM measurements / 6:32 PM opener addendum: three loaded pulls from frame 0, counters tick only on a chin crossing
+    the bar, Adam by 0.30 s with "Same bar. Three different habits.", the heavy phonk pool, full 3D, gore-free, no blackout."""
+    FIX = ROOT / "config/fixtures/one-bar-who-keeps-showing-up.json"
+
+    def test_the_fixture_matches_the_reference_runtime_and_passes_its_checks(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["race"]["layout"], v["race"]["seconds"], v["reference"]), ("one-bar", 49.9, {"id": "MBghiGJ6Gso", "seconds": 49.983}))
+        self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v) + rs.music_pool_failures(v), [])
+        self.assertEqual(upload_meta.validate_race(v["upload_meta"]), [])
+        self.assertEqual((v["race"]["end_prompt"], v["upload_meta"]["title"]), ("KEEP SHOWING UP.", "Who Keeps Showing Up? #shorts"))
+        self.assertEqual([r["name"] for r in v["race"]["racers"]], ["MOTIVATION", "DISCIPLINE", "OBSESSION"])  # source order, left → right
+        self.assertEqual([r["name"] for r in v["race"]["racers"] if r.get("winner")], ["DISCIPLINE"])  # the hero
+
+    def test_adam_opens_by_0_30_s_without_overlaps_or_dead_air(self):
+        v = json.loads(self.FIX.read_text())
+        vo = v["race"]["voiceover"]
+        self.assertEqual({l["voice"] for l in vo}, {"pNInz6obpgDQGcFmaJgB"})
+        self.assertTrue(all(l["licence"] == "commercial:starter" and (ROOT / "public/voiceovers" / l["file"]).exists() for l in vo))
+        self.assertLessEqual(vo[0]["at"], 0.30)
+        self.assertEqual(vo[0]["text"], "Same bar. Three different habits.")  # an action line, not a roll call (Codex 6:32 PM addendum)
+        self.assertTrue(all(a["at"] + a["dur"] + 0.3 <= b["at"] + 1e-9 for a, b in zip(vo, vo[1:])))
+        self.assertLessEqual(max(b["at"] - (a["at"] + a["dur"]) for a, b in zip(vo, vo[1:])), 1.7)
+        scene = read(f"{RACE_DIR}/OneBar.tsx")
+        self.assertEqual(json.loads(scene.split("export const VO_WINDOWS: [number, number][] = ")[1].split(";")[0]),
+                         [[l["at"], round(l["at"] + l["dur"], 2)] for l in vo])
+
+    def test_music_is_the_heavy_phonk_pool_in_one_pass(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["audio"], v["race"]["music"]["track"]), ("phonk-heavy-1.mp3", "phonk-heavy-1.mp3"))
+        self.assertNotIn(v["audio"], rs.RETIRED_TRACKS)
+        self.assertGreaterEqual(v["race"]["music"]["loop_s"], v["race"]["seconds"])
+
+    def test_layout_is_registered_and_pinned_to_one_slot(self):
+        self.assertIn('"one-bar": oneBar', read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertIn('"one-bar": FIXED_WIDE', read(f"{RACE_DIR}/spec.ts"))
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        self.assertEqual([k for k, v in pins.items() if v.get("fixture", "").endswith("one-bar-who-keeps-showing-up.json")], ["20261213-04"])
+
+    def test_counters_tick_only_when_a_chin_crosses_the_bar(self):
+        # Gemini lock: live rep counters ticking only on valid chin-over-bar crossings; never during a rest, a failed pull, a
+        # regrip or a day card (Codex 1:49 PM). Every 60 fps frame: +1 exactly when that racer's chin rises past the bar top.
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ countOf, chinAt, BAR_TOP, END, DAYS, CARDS, crossings }} from "{D}/OneBar.tsx";
+let bad: any[] = [], ticks = [0, 0, 0], inCard = 0;
+for (let f = 1; f < Math.round(END * 60); f++) {{
+  const t = f / 60, t0 = (f - 1) / 60;
+  if (DAYS.some((d) => d.at > t0 && d.at <= t)) continue; // a new day's total appears as its card lifts
+  for (let i = 0; i < 3; i++) {{
+    const dc = countOf(i, t) - countOf(i, t0), up = chinAt(i, t0) >= BAR_TOP && chinAt(i, t) < BAR_TOP;
+    if (dc < 0 || dc > 1 || (dc === 1) !== up) bad.push([i, t]);
+    ticks[i] += dc;
+    if (dc && CARDS.some((c) => t > c.at - 0.25 && t < c.end)) inCard++;
+  }}
+}}
+console.log(JSON.stringify({{ bad: bad.slice(0, 5), ticks, inCard, f0: [0, 1, 2].map((i) => countOf(i, 0)), end: [0, 1, 2].map((i) => countOf(i, END)) }}));
+""")
+        self.assertEqual(res["bad"], [], res)
+        self.assertEqual(res["inCard"], 0, res)
+        self.assertEqual(res["f0"], [2, 2, 4], res)  # counters already live at frame 0
+        self.assertEqual(res["ticks"][0], 6, res)  # MOTIVATION quits on day one at 8
+        self.assertTrue(res["end"][2] > res["end"][1] > res["end"][0], res)  # the source's rank pattern (OBSESSION most reps)
+
+    def test_figures_stay_in_the_column_grip_the_bar_and_never_pop(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ bodyAt, END, BAR, GROUND }} from "{D}/OneBar.tsx";
+const K = ["head", "shL", "shR", "elL", "elR", "haL", "haR", "hip", "knL", "knR", "ftL", "ftR"];
+let lo = 1e9, hi = -1e9, move = 0, grip = 0, feet = 0, top = 1e9; const prev: any[] = [null, null, null];
+for (let f = 0; f < Math.round(END * 60); f++) {{
+  const t = f / 60;
+  for (let i = 0; i < 3; i++) {{
+    const b: any = bodyAt(i, t), ps = K.map((k) => b[k]);
+    for (const q of ps) {{ lo = Math.min(lo, q[0]); hi = Math.max(hi, q[0]); }}
+    top = Math.min(top, b.head[1]);
+    if (b.grip[0]) grip = Math.max(grip, Math.abs(b.haL[1] - BAR)); if (b.grip[1]) grip = Math.max(grip, Math.abs(b.haR[1] - BAR));
+    feet = Math.max(feet, b.ftL[1] - GROUND, b.ftR[1] - GROUND);
+    if (prev[i]) move = Math.max(move, ...ps.map((q: number[], k: number) => Math.hypot(q[0] - prev[i][k][0], q[1] - prev[i][k][1])));
+    prev[i] = ps;
+  }}
+}}
+console.log(JSON.stringify({{ lo, hi, move, grip, feet, top }}));
+""")
+        self.assertGreaterEqual(res["lo"], 100, res)
+        self.assertLessEqual(res["hi"], 880, res)
+        self.assertLessEqual(res["move"], 42, res)  # px per 60 fps frame: the jumps onto the bar are the fastest moves
+        self.assertLessEqual(res["grip"], 0.5, res)  # a gripping hand sits on the bar (grounded contact, no floating)
+        self.assertLessEqual(res["feet"], 0.5, res)  # feet never sink into the ground
+        self.assertGreaterEqual(res["top"], 430, res)  # action stays below the HUD band (y ≥ 430)
+
+    def test_overlays_fit_the_safe_zones(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ LANES, CARD, BUBBLES, BUBBLE_Y, GROUND, BAR_TOP }} from "{D}/OneBar.tsx";
+import {{ measure }} from "{D}/fx.tsx";
+const cards = LANES.map((x) => [x - CARD.w / 2, x + CARD.w / 2]);
+console.log(JSON.stringify({{ cards, gaps: cards.slice(1).map((c, i) => c[0] - cards[i][1]), bub: BUBBLES.map((b) => measure(b.text, 34) + 44),
+  bubbleY: BUBBLE_Y, ground: GROUND, cardBottom: CARD.y + CARD.h, barTop: BAR_TOP }}));
+""")
+        self.assertGreaterEqual(min(res["gaps"]), 20, res)
+        self.assertGreaterEqual(res["cards"][0][0], 100, res)
+        self.assertLessEqual(res["cards"][2][1], 880, res)
+        self.assertLessEqual(max(res["bub"]), 772, res)
+        self.assertGreater(res["bubbleY"], res["ground"], res)  # bubbles sit on the floor band, never over a figure
+        self.assertLessEqual(res["bubbleY"] + 60, 1560, res)
+
+    def test_the_whole_scene_is_the_baked_full_3d_layer(self):
+        scene = read(f"{RACE_DIR}/OneBar.tsx")
+        self.assertIn('export const SCENE_3D = "race/one-bar-3d.mp4"', scene)
+        self.assertIn("<OffthreadVideo src={staticFile(SCENE_3D)}", scene)
+        for flat in ("<Racer", "<Stickman", "<line", "<circle"):
+            self.assertNotIn(flat, scene)
+        three = read("rnd/tooling-benchmark/OneBar3D.tsx")
+        self.assertIn("bodyAt", three.split('} from "../../src/templates/race/OneBar";')[0])
+        self.assertIn('id="rnd-one-bar"', read("rnd/tooling-benchmark/Root.tsx"))
+        for gore in ("blood", "wound", "sever"):
+            self.assertNotIn(gore, three.lower().replace("no blood anywhere", ""))
+        layer = ROOT / "public/race/one-bar-3d.mp4"
+        self.assertTrue(layer.exists())
+        if shutil.which("ffprobe"):
+            out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                                  "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
+            st = json.loads(out.stdout)["streams"][0]
+            self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", 2994))
