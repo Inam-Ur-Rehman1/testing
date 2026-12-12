@@ -50,6 +50,9 @@ SECONDS = (18.0, 22.0)
 # reference runs within ±REF_TOL s of the reference's own runtime (a 36.9 s reference → 33.9–39.9 s) instead of the 18–22 s
 # window. Only for owner-pinned fixtures that carry {"reference": {"id": <YouTube id>, "seconds": <reference runtime>}}.
 REF_TOL = 3.0
+# Owner re-cut (Dec 12 2026, 10:20 AM PKT: cut the dead time; 11:01 AM quality lock: tempo about 1.2–1.35×): a fixture may name
+# reference.tempo (1.0–REF_TEMPO_MAX); its runtime is then reference seconds / tempo, ±REF_TOL.
+REF_TEMPO_MAX = 1.4
 
 
 def _duration(x):
@@ -119,8 +122,12 @@ def runtime_failures(video):
         src = _duration(ref.get("seconds")) if isinstance(ref, dict) else None
         if not (isinstance(rid, str) and rid.strip() and src is not None):
             return ["reference must be {\"id\": <YouTube id string>, \"seconds\": <finite positive reference runtime>}"]
-        if abs(sec - src) > REF_TOL + 1e-9:
-            return [f"runtime {sec} s is not within ±{REF_TOL:.0f} s of the reference's {src} s"]
+        tempo = ref.get("tempo", 1.0)
+        if not (isinstance(tempo, (int, float)) and not isinstance(tempo, bool) and math.isfinite(tempo) and 1.0 <= tempo <= REF_TEMPO_MAX):
+            return [f"reference tempo {tempo!r} must be a number from 1.0 to {REF_TEMPO_MAX}"]
+        want = src / tempo
+        if abs(sec - want) > REF_TOL + 1e-9:
+            return [f"runtime {sec} s is not within ±{REF_TOL:.0f} s of the reference's {src} s" + (f" at {tempo}× tempo ({want:.1f} s)" if tempo != 1.0 else "")]
         return []
     return [] if SECONDS[0] <= sec <= SECONDS[1] else [f"runtime {sec} s outside {SECONDS[0]:.0f}–{SECONDS[1]:.0f} s"]
 

@@ -1508,19 +1508,34 @@ class LifeDoesntGetEasierTests(unittest.TestCase):
 
     def test_fixture_matches_the_reference_and_the_new_pool(self):
         v = json.loads(self.FIX.read_text())
-        self.assertEqual((v["race"]["layout"], v["race"]["seconds"], v["reference"]), ("life-boulder", 45.7, {"id": "I_NoDX7v3ms", "seconds": 45.7}))
+        # owner re-cut (Dec 12, 10:20 AM PKT): the measured 45.7 s arc at ~1.34× (tempo 1.35 → 33.9 s ± 3), dead time cut
+        self.assertEqual((v["race"]["layout"], v["race"]["seconds"], v["reference"]), ("life-boulder", 34.0, {"id": "I_NoDX7v3ms", "seconds": 45.7, "tempo": 1.35}))
+        self.assertEqual(rs.runtime_failures(v), [])
         self.assertEqual(v["audio"], v["race"]["music"]["track"])
         self.assertEqual(v["audio"], "phonk-heavy-7.mp3")
         self.assertNotIn(v["audio"], rs.RETIRED_TRACKS)
         self.assertGreaterEqual(v["race"]["music"]["loop_s"], v["race"]["seconds"])  # one pass, no loop seam
         self.assertEqual(rs.music_loop_failures(v), [])
         vo = v["race"]["voiceover"]
-        self.assertEqual(len(vo), 5)
+        self.assertEqual([x["text"] for x in vo], [
+            "The hill wasn't getting any easier.", "The stone wouldn't budge.", "Discipline braced beside him.", "Obsession pushed hard.",
+            "Consistency kept pushing.", "Rain hit. Resilience held on.", "Hope stepped in.", "Courage took a grip.", "Faith joined the push.",
+            "Together, they got it over.", "The hill stayed the same. He got stronger."])  # the owner's cue draft (10:22 AM)
         self.assertLessEqual(vo[0]["at"], 0.30)  # the first word by 0.30 s
         self.assertTrue(all(x["licence"].startswith("commercial:") and (ROOT / "public/voiceovers" / x["file"]).exists() for x in vo))
-        self.assertTrue(all(a["at"] + a["dur"] < b["at"] for a, b in zip(vo, vo[1:])))  # lines never overlap
+        self.assertTrue(all(a["at"] + a["dur"] + 0.3 <= b["at"] + 1e-9 for a, b in zip(vo, vo[1:])))  # lines never overlap
         self.assertEqual(v["race"]["end_prompt"], "WHAT KEPT YOU GOING?")
         self.assertEqual(v["upload_meta"]["title"], "What Makes You Stronger? #shorts")
+        scene = read(f"{RACE_DIR}/LifeBoulder.tsx")  # the scene's own cue windows follow the fixture
+        self.assertEqual(json.loads(scene.split("export const VO_WINDOWS: [number, number][] = ")[1].split(";")[0]),
+                         [[x["at"], round(x["at"] + x["dur"] - 0.15, 2)] for x in vo])
+
+    def test_recut_runtime_rule(self):
+        base = {"reference": {"id": "I_NoDX7v3ms", "seconds": 45.7}, "race": {"seconds": 34.0}}
+        self.assertTrue(rs.runtime_failures(base))  # without a tempo the old ±3 s of 45.7 s still applies
+        for tempo, ok in ((1.35, True), (1.4, True), (1.0, False), (1.5, False), (0.9, False), ("1.35", False), (True, False)):
+            v = json.loads(json.dumps(base)); v["reference"]["tempo"] = tempo
+            self.assertEqual(rs.runtime_failures(v) == [], ok, tempo)
 
     def test_layout_is_registered(self):
         self.assertIn('"life-boulder": lifeBoulder', read(f"{RACE_DIR}/RaceStudio.tsx"))
@@ -1593,30 +1608,46 @@ class LifeDoesntGetEasierTests(unittest.TestCase):
                 self.assertIsNotNone(gen.release_block(slot))
 
     def test_opener_crest_and_celebration_geometry(self):
-        """Codex FIX on PR #71: visible loaded motion from F0 with both feet planted (≤ 3 px through 1.5 s); no isolated jump
-        of the stone on screen across the crest (30.35–30.80 s); the team stays behind the rolling stone 31.15–32.80 s."""
+        """Owner re-cut (Dec 12, 10:20 AM PKT) on top of the Codex FIX on PR #71, all in OUTPUT time: a committed push at frame
+        0 (the stone visibly moves and rolls within 0.25 s, the feet planted, on the ground); a smooth speed map; no isolated
+        jump of the stone across the crest; the team behind the rolling stone; every helper visible + labelled when named."""
         life = (ROOT / RACE_DIR / "LifeBoulder.tsx").as_posix()
+        v = json.loads(self.FIX.read_text())
+        # DISCIPLINE … FAITH in arrival order, each at its spoken name ("Rain hit." comes first: "Resilience" ~1.3 s in)
+        named = [x["at"] + (1.4 if x["text"].startswith("Rain hit.") else 0.3) for x in v["race"]["voiceover"][2:9]]
         res = run_bundled(f"""
-import {{ boulderAt, camAt, memberPose, TEAM, R }} from "{life}";
+import {{ boulderAt, camAt, memberPose, TEAM, R, sceneT, outT, END, tagAlpha, groundY }} from "{life}";
 import {{ joints }} from "{(ROOT / 'src/templates/viral/rig.tsx').as_posix()}";
 const scr = (t: number, x: number, y: number) => {{ const c = camAt(t); return [(x - c.x) * c.z + 540, (y - c.y) * c.z + 960]; }};
 const steps: number[] = []; let prev: number[] | null = null;
-for (let f = 1821; f <= 1848; f++) {{ const t = f / 60, b = boulderAt(t), s = scr(t, b.x, b.y); if (prev) steps.push(Math.hypot(s[0] - prev[0], s[1] - prev[1])); prev = s; }}
-const feet = (t: number) => {{ const j: any = joints(memberPose(0, t).pose); return [j.lF.ft, j.lB.ft]; }};
+for (let f = Math.floor(outT(30.35) * 60); f <= Math.ceil(outT(30.8) * 60); f++) {{ const t = sceneT(f / 60), b = boulderAt(t), s = scr(t, b.x, b.y); if (prev) steps.push(Math.hypot(s[0] - prev[0], s[1] - prev[1])); prev = s; }}
+const feet = (u: number) => {{ const j: any = joints(memberPose(0, sceneT(u), u).pose); return [j.lF.ft, j.lB.ft]; }};
 const f0 = feet(0); let drift = 0;
-for (let f = 0; f <= 90; f++) {{ const ft = feet(f / 60); drift = Math.max(drift, Math.hypot(ft[0][0] - f0[0][0], ft[0][1] - f0[0][1]), Math.hypot(ft[1][0] - f0[1][0], ft[1][1] - f0[1][1])); }}
-const hip0 = (memberPose(0, 0).pose as any).y, hip15 = (memberPose(0, 0.25).pose as any).y;
+for (let f = 0; f <= 15; f++) {{ const ft = feet(f / 60); drift = Math.max(drift, Math.hypot(ft[0][0] - f0[0][0], ft[0][1] - f0[0][1]), Math.hypot(ft[1][0] - f0[1][0], ft[1][1] - f0[1][1])); }}
+const b0 = boulderAt(0), b1 = boulderAt(sceneT(0.25)), h0 = (memberPose(0, 0, 0).pose as any).x, h1 = (memberPose(0, sceneT(0.25), 0.25).pose as any).x;
+const sp: number[] = []; for (let u = 0; u < END - 0.02; u += 0.02) sp.push((sceneT(u + 0.02) - sceneT(u)) / 0.02);
 let sep = 1e9;
-for (let f = 1869; f <= 1968; f++) {{ const t = f / 60, b = boulderAt(t); sep = Math.min(sep, b.x - R - Math.max(...TEAM.map((_, i) => (memberPose(i, t).pose as any).x))); }}
-console.log(JSON.stringify({{ steps, drift, load: hip15 - hip0, roll: boulderAt(0.25).spin - boulderAt(0).spin, sep }}));
+for (let f = Math.floor(outT(31.15) * 60); f <= Math.ceil(outT(32.8) * 60); f++) {{ const u = f / 60, t = sceneT(u), b = boulderAt(t); sep = Math.min(sep, b.x - R - Math.max(...TEAM.map((_, i) => (memberPose(i, t, u).pose as any).x))); }}
+const named = {json.dumps(named)};
+console.log(JSON.stringify({{ steps, drift, ground: f0.map((p: number[]) => Math.abs(p[1] - groundY(p[0]))), move: b1.x - b0.x, roll: b1.spin - b0.spin, hip: h1 - h0,
+  smin: Math.min(...sp), smax: Math.max(...sp), END, back: Math.abs(outT(sceneT(17.3)) - 17.3), sep,
+  tags: named.map((u: number, k: number) => tagAlpha(k + 1, sceneT(u))), vis: named.map((u: number, k: number) => memberPose(k + 1, sceneT(u), u).alpha) }}));
 """)
         st = res["steps"]
         self.assertLess(max(abs(a - b) for a, b in zip(st, st[1:])), 0.5, st)  # smooth on-screen motion through the crest
         self.assertLess(max(st), 8, st)
-        self.assertLessEqual(res["drift"], 3)  # both feet planted 0–1.5 s
-        self.assertGreater(res["load"], 3)  # the hips visibly load within 0.25 s
-        self.assertGreater(res["roll"], 0.5)  # with a small coupled roll (degrees)
+        self.assertLessEqual(res["drift"], 3)  # both feet planted through the first 0.25 s …
+        self.assertLess(max(res["ground"]), 1)  # … on the ground at frame 0
+        self.assertGreater(res["move"], 6)  # the stone visibly moves up the slope within 0.25 s
+        self.assertGreater(res["roll"], 2)  # and rolls (degrees)
+        self.assertGreater(res["hip"], 6)  # the hero drives forward with it
+        self.assertEqual(res["END"], v["race"]["seconds"])
+        self.assertGreater(res["smin"], 0.45)  # the speed map never freezes …
+        self.assertLess(res["smax"], 2.4)  # … or races
+        self.assertLess(res["back"], 1e-3)  # outT inverts sceneT
         self.assertGreaterEqual(res["sep"], 40)  # every team member stays behind the rolling stone
+        self.assertTrue(all(a > 0.9 for a in res["tags"]), res["tags"])  # each helper's label is up when Adam names them
+        self.assertTrue(all(a > 0.9 for a in res["vis"]), res["vis"])  # and the helper is on screen
 
     def test_held_stories_cannot_select_a_retired_track(self):
         self.assertEqual(rs.STORY_TRACKS, ())
