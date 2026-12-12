@@ -77,10 +77,21 @@
         "gain": 3.2
       },
       {
-        "file": "crush-c2.mp3",
-        "at": 2.18,
-        "dur": 4.44,
-        "text": "Madness. Obsession. Discipline. Motivation.",
+        "file": "crush-p1.mp3",
+        "at": 2.17,
+        "dur": 1.31,
+        "text": "They pushed back.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "crush-p2.mp3",
+        "at": 4.55,
+        "dur": 1.84,
+        "text": "The walls kept closing.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",
@@ -132,21 +143,10 @@
         "gain": 3.2
       },
       {
-        "file": "crush-c7.mp3",
-        "at": 16.7,
-        "dur": 1.65,
-        "text": "He worked the hatch loose.",
-        "voice": "pNInz6obpgDQGcFmaJgB",
-        "voice_name": "Adam",
-        "model": "eleven_v4",
-        "licence": "commercial:starter",
-        "gain": 3.2
-      },
-      {
-        "file": "crush-c8.mp3",
-        "at": 19.05,
-        "dur": 1.26,
-        "text": "He dropped through.",
+        "file": "crush-m2.mp3",
+        "at": 16.69,
+        "dur": 3.02,
+        "text": "Discipline worked the hatch loose and dropped through.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",
@@ -155,7 +155,7 @@
       },
       {
         "file": "crush-c9.mp3",
-        "at": 20.62,
+        "at": 20.05,
         "dur": 2.3,
         "text": "Madness charged the spikes.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -165,10 +165,10 @@
         "gain": 3.2
       },
       {
-        "file": "crush-c10.mp3",
-        "at": 23.23,
-        "dur": 1.46,
-        "text": "He made it out first.",
+        "file": "crush-p5.mp3",
+        "at": 22.7,
+        "dur": 1.76,
+        "text": "Discipline got out first.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",
@@ -187,10 +187,10 @@
         "gain": 3.2
       },
       {
-        "file": "crush-c12.mp3",
+        "file": "crush-q2.mp3",
         "at": 27.84,
-        "dur": 1.95,
-        "text": "Then he saw who was missing.",
+        "dur": 2.24,
+        "text": "Motivation was still trapped.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",
@@ -198,10 +198,10 @@
         "gain": 3.2
       },
       {
-        "file": "crush-c13.mp3",
-        "at": 30.1,
-        "dur": 1.27,
-        "text": "He reached back.",
+        "file": "crush-p7.mp3",
+        "at": 30.38,
+        "dur": 2.41,
+        "text": "Discipline grabbed Motivation's hand.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",
@@ -209,10 +209,10 @@
         "gain": 3.2
       },
       {
-        "file": "crush-c14.mp3",
-        "at": 32.4,
-        "dur": 2.07,
-        "text": "This time, they left together.",
+        "file": "crush-p8.mp3",
+        "at": 33.09,
+        "dur": 1.28,
+        "text": "Both are safe.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",

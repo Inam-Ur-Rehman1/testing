@@ -558,7 +558,7 @@ const Hud: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // the fourteen Adam lines (fixture race.voiceover): SFX inside a line stay quiet so nothing competes with the words
-export const VO_WINDOWS: [number, number][] = [[0.14, 1.87], [2.18, 6.62], [6.93, 8.9], [9.21, 10.97], [11.28, 14.04], [14.35, 16.39], [16.7, 18.35], [19.05, 20.31], [20.62, 22.92], [23.23, 24.69], [25.0, 27.53], [27.84, 29.79], [30.1, 31.37], [32.4, 34.47]];
+export const VO_WINDOWS: [number, number][] = [[0.14, 1.87], [2.17, 3.48], [4.55, 6.39], [6.93, 8.9], [9.21, 10.97], [11.28, 14.04], [14.35, 16.39], [16.69, 19.71], [20.05, 22.35], [22.7, 24.46], [25.0, 27.53], [27.84, 30.08], [30.38, 32.79], [33.09, 34.37]];
 const inVO = (t: number) => VO_WINDOWS.some(([a, b]) => t > a - 0.1 && t < b + 0.1);
 const q = (name: string, t: number, v: number): Sfx => ({ name, at: fr(t), volume: inVO(t) ? Math.min(v, 0.22) : v });
 export const crushingRoom: LayoutKit = {
