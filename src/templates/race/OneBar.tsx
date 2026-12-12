@@ -24,15 +24,17 @@ import type { LayoutKit, Sfx } from "./kit";
 // rule): DISCIPLINE bright off-white with a cyan rim, a headband, one even tempo and full reps; OBSESSION dark with a harsh red rim,
 // glowing strained arms and a frantic tempo; MOTIVATION dark with a dim yellow rim. Gore-free: strain = glow, sparks, trembling.
 export const END = 49.9; // 2,994 frames: phonk-heavy-1's measured usable_s is 49.95 (reference 49.983 s)
-export const S = 1.4; // rig scale (≈ 465 px standing)
+export const S = 1.65; // rig scale (≈ 550 px standing; Gemini: phone-readable, the cast fills Zone B)
+export const KS = S / 1.4; // every pixel offset below was tuned at scale 1.4
+const k_ = (v: number) => v * KS;
 export const BAR = 740, BAR_R = 10, BAR_TOP = BAR - BAR_R; // the shared bar (centre line, screen y)
-export const GROUND = 1270;
-export const LANES = [230, 490, 750] as const;
+export const GROUND = Math.round(BAR + 530 * KS); // the dead hang leaves the feet ~30 px over the mat
+export const LANES = [236, 490, 744] as const;
 export const NAMES = ["MOTIVATION", "DISCIPLINE", "OBSESSION"] as const;
 export const COLORS = ["250, 204, 21", "56, 189, 248", "239, 68, 68"] as const;
-export const L = { upper: 62 * S, fore: 58 * S, torso: 112 * S, neck: 41 * S, head: 23 * S, thigh: 80 * S, shin: 76 * S, sh: 22, hipW: 13, grip: 50 };
+export const L = { upper: 62 * S, fore: 58 * S, torso: 112 * S, neck: 41 * S, head: 23 * S, thigh: 80 * S, shin: 76 * S, sh: 22 * KS, hipW: 13 * KS, grip: 50 * KS };
 // shoulder height (screen y) for a lift k ∈ [0, 1]: 0 = a slightly bent dead hang, 1 = chin a clear 10 px over the bar
-export const SH_HANG = BAR + 152, SH_TOP = BAR + 4;
+export const SH_HANG = BAR + 152 * KS, SH_TOP = BAR + 4;
 const shY = (k: number) => lerp(SH_HANG, SH_TOP, k);
 export const chinOf = (shy: number) => shy - L.neck + L.head * 0.85;
 export const CROSS_K = (SH_HANG - (BAR_TOP + L.neck - L.head * 0.85)) / (SH_HANG - SH_TOP); // chin = top of the bar
@@ -184,27 +186,27 @@ const hangBody = (lx: number, k: number, kip = 0, legs = 0, o: Parameters<typeof
   const hip: V3 = [lx + sway * 1.6, y + TORSO * Math.cos(kip * 0.5), TORSO * Math.sin(kip * 0.5) * 0.6];
   // legs hang with the knees a little forward; ankles crossed (the source's hang)
   const lift = 0.25 + 0.6 * kip + legs;
-  const fy = hip[1] + LEGS * (0.93 - 0.25 * lift), fz = 30 + 140 * lift;
-  return build(lx, sh, hip, [lx - L.grip, BAR, 0], [lx + L.grip, BAR, 0], [lx + 6, fy, fz], [lx - 6, fy + 4, fz - 8], { elOut: 1, grip: [true, true], ...o });
+  const fy = hip[1] + LEGS * (0.93 - 0.25 * lift), fz = k_(30 + 140 * lift);
+  return build(lx, sh, hip, [lx - L.grip, BAR, 0], [lx + L.grip, BAR, 0], [lx + k_(6), fy, fz], [lx - k_(6), fy + k_(4), fz - k_(8)], { elOut: 1, grip: [true, true], ...o });
 };
 const standBody = (lx: number, crouch = 0, arms: "down" | "reach" | "shake" | "fists" = "down", t = 0, o: Parameters<typeof build>[7] = {}, dx = 0): Body => {
-  const hipY = GROUND - LEGS * 0.97 + crouch * 60, x = lx + dx;
-  const hip: V3 = [x, hipY, 0], sh: V3 = [x, hipY - TORSO + crouch * 8, crouch * 20];
-  const fl: V3 = [x - 30, GROUND, 6], fr2: V3 = [x + 30, GROUND, -6];
+  const hipY = GROUND - LEGS * 0.97 + crouch * k_(60), x = lx + dx;
+  const hip: V3 = [x, hipY, 0], sh: V3 = [x, hipY - TORSO + crouch * k_(8), crouch * k_(20)];
+  const fl: V3 = [x - k_(30), GROUND, 6], fr2: V3 = [x + k_(30), GROUND, -6];
   let haL: V3, haR: V3;
-  if (arms === "reach") { haL = [x - L.grip, sh[1] - 150, 0]; haR = [x + L.grip, sh[1] - 150, 0]; }
-  else if (arms === "shake") { const w = Math.sin(t * 26) * 14; haL = [x - 52 + w, sh[1] + 118, 14]; haR = [x + 52 - w, sh[1] + 118, 14]; }
-  else if (arms === "fists") { haL = [x - 34, sh[1] + 84, 40]; haR = [x + 34, sh[1] + 84, 40]; }
-  else { haL = [x - 40, sh[1] + 150, 6]; haR = [x + 40, sh[1] + 150, 6]; }
+  if (arms === "reach") { haL = [x - L.grip, sh[1] - k_(150), 0]; haR = [x + L.grip, sh[1] - k_(150), 0]; }
+  else if (arms === "shake") { const w = Math.sin(t * 26) * k_(14); haL = [x - k_(52) + w, sh[1] + k_(118), 14]; haR = [x + k_(52) - w, sh[1] + k_(118), 14]; }
+  else if (arms === "fists") { haL = [x - k_(34), sh[1] + k_(84), k_(40)]; haR = [x + k_(34), sh[1] + k_(84), k_(40)]; }
+  else { haL = [x - k_(40), sh[1] + k_(150), 6]; haR = [x + k_(40), sh[1] + k_(150), 6]; }
   return build(x, sh, hip, haL, haR, fl, fr2, { elOut: 0.6, ...o });
 };
 const sitBody = (lx: number, slump: number, phone: number, t: number): Body => {
-  const hip: V3 = [lx, GROUND - 26, 0], sh: V3 = [lx, hip[1] - TORSO * 0.95 + slump * 18, 30 * slump];
+  const hip: V3 = [lx, GROUND - k_(26), 0], sh: V3 = [lx, hip[1] - TORSO * 0.95 + slump * k_(18), k_(30) * slump];
   sh[1] += Math.sin(t * 2.2) * 2; // breathing
-  const ph: V3 = [lx, hip[1] - 70 + 6 * slump, 120];
-  const ftL: V3 = [lx - 66, GROUND, 150], ftR: V3 = [lx + 66, GROUND, 150];
-  const rest: V3[] = [[lx - 62, GROUND - 118, 120], [lx + 62, GROUND - 118, 120]]; // forearms on the knees
-  const haL = mix(rest[0], add(ph, [-14, 0, 0]), phone), haR = mix(rest[1], add(ph, [14, 0, 0]), phone);
+  const ph: V3 = [lx, hip[1] - k_(70) + k_(6) * slump, k_(120)];
+  const ftL: V3 = [lx - k_(66), GROUND, k_(150)], ftR: V3 = [lx + k_(66), GROUND, k_(150)];
+  const rest: V3[] = [[lx - k_(62), GROUND - k_(118), k_(120)], [lx + k_(62), GROUND - k_(118), k_(120)]]; // forearms on the knees
+  const haL = mix(rest[0], add(ph, [-k_(14), 0, 0]), phone), haR = mix(rest[1], add(ph, [k_(14), 0, 0]), phone);
   return build(lx, sh, hip, haL, haR, ftL, ftR, { tilt: 0, phone, elOut: 0.5, knee: 0.2, knOut: 0.9 });
 };
 const lerpBody = (a: Body, b: Body, k: number): Body => {
@@ -229,11 +231,11 @@ const rawBody = (i: number, s: Seg, t: number): Body => {
   const lx = LANES[i];
   const strain = strainOf(i, t), base = { strain, phone: phoneOf(i, t) };
   const kipOf = (k: number) => (i === 0 ? 0.55 * Math.sin(Math.PI * k) : 0);
-  const sway = (k: number) => (i === 0 ? 10 * Math.sin(t * 4.4) * (1 - k) : 0);
+  const sway = (k: number) => (i === 0 ? k_(10) * Math.sin(t * 4.4) * (1 - k) : 0);
   const hang = (k: number, trem = 0) => hangBody(lx, k, kipOf(k), i === 2 ? 0.1 : 0, { ...base, trem }, sway(k));
   switch (s.k) {
     case "reps": { const k = liftOf(s, t); return hang(k, s.trem ?? 0); }
-    case "hang": return hangBody(lx, 0.04 + 0.03 * Math.sin(t * 2.4), 0, i === 2 ? 0.1 : 0, { ...base, trem: s.trem ?? 0 }, i === 0 ? 14 * Math.sin(t * 6) : 0);
+    case "hang": return hangBody(lx, 0.04 + 0.03 * Math.sin(t * 2.4), 0, i === 2 ? 0.1 : 0, { ...base, trem: s.trem ?? 0 }, i === 0 ? k_(14) * Math.sin(t * 6) : 0);
     case "drop": { // the hands leave the bar, the body drops, the knees absorb the landing, then it stands
       const u = win(t, s.t0, s.t1);
       const b = u < 0.5 ? lerpBody(hang(0), standBody(lx, 1, "reach", t, base), smooth(u / 0.5)) : lerpBody(standBody(lx, 1, "reach", t, base), standBody(lx, 0.6, "down", t, base), smooth((u - 0.5) / 0.5));
@@ -241,7 +243,7 @@ const rawBody = (i: number, s: Seg, t: number): Body => {
       return b;
     }
     case "stand": {
-      if ("pace" in s && s.pace) { const dx = 26 * Math.sin((t - s.t0) * 3.2); return standBody(lx, 0.1 + 0.1 * Math.abs(Math.sin(t * 6.4)), "fists", t, { ...base, trem: 0.6 }, dx); }
+      if ("pace" in s && s.pace) { const dx = k_(26) * Math.sin((t - s.t0) * 3.2); return standBody(lx, 0.1 + 0.1 * Math.abs(Math.sin(t * 6.4)), "fists", t, { ...base, trem: 0.6 }, dx); }
       const settle = 1 - smooth(win(t, s.t0, s.t0 + 0.35));
       if ("shake" in s && s.shake) return lerpBody(standBody(lx, settle, "shake", t, base), standBody(lx, settle, "down", t, base), smooth(win(t, s.t1 - 0.55, s.t1 - 0.15)));
       return standBody(lx, settle, "down", t, base);
@@ -263,8 +265,8 @@ const rawBody = (i: number, s: Seg, t: number): Body => {
       const b = hangBody(lx, 0.06, 0, 0.1, { ...base, trem: 1 }, -8 * Math.sin(Math.PI * u));
       // the right hand opens (0–0.15), hangs and shakes out (0.15–0.8), reaches back and regrips (0.8–1)
       const off = smooth(win(u, 0, 0.15)) * (1 - smooth(win(u, 0.8, 1)));
-      const shake: V3 = [Math.sin(t * 30) * 16, Math.cos(t * 24) * 10, 0];
-      const loose: V3 = add([lx + L.grip + 46, b.shR[1] + L.upper + L.fore - 30, 24], shake);
+      const shake: V3 = [Math.sin(t * 30) * k_(16), Math.cos(t * 24) * k_(10), 0];
+      const loose: V3 = add([lx + L.grip + k_(46), b.shR[1] + L.upper + L.fore - k_(30), k_(24)], shake);
       b.haR = mix(b.haR, loose, off);
       b.elR = ik3(b.shR, b.haR, L.upper, L.fore, [1, 0.6, -0.2]);
       b.grip = [true, off * 300 < 0.5];
@@ -280,7 +282,7 @@ export const chinAt = (i: number, t: number) => bodyAt(i, t).head[1] + L.head * 
 const P1 = (x: number) => Math.round(x * 10) / 10;
 const fit = (text: string, size: number, min: number, w: number) => { let s = size; while (s > min && measure(text, s) > w) s--; return s; };
 const fmt = (n: number) => n.toLocaleString("en-US");
-export const CARD = { y: 428, h: 160, w: 236 } as const; // counter cards: x LANES[i] ± w/2, y 428–588
+export const CARD = { y: 428, h: 160, w: 230 } as const; // counter cards: x LANES[i] ± w/2, y 428–588
 export const BUBBLES: { i: number; at: number; end: number; text: string }[] = [
   { i: 0, at: 5.9, end: 7.4, text: "TOO HARD." },
   { i: 2, at: 8.45, end: 9.95, text: "NO DAYS OFF!" },
@@ -288,7 +290,7 @@ export const BUBBLES: { i: number; at: number; end: number; text: string }[] = [
   { i: 0, at: 36.6, end: 38.6, text: "MONDAY. FOR SURE." },
   { i: 2, at: 41.4, end: 43.0, text: "NOT ENOUGH." },
 ];
-export const BUBBLE_Y = 1318;
+export const BUBBLE_Y = GROUND + 46;
 // the counter comparison (45.0–47.6): the three cards pulse in turn
 export const COMPARE: [number, number][] = [[45.0, 45.8], [45.6, 46.4], [46.2, 47.6]];
 const Counter: React.FC<{ i: number; t: number }> = ({ i, t }) => {
@@ -312,13 +314,13 @@ const Counter: React.FC<{ i: number; t: number }> = ({ i, t }) => {
 const Bubble: React.FC<{ b: (typeof BUBBLES)[number]; t: number }> = ({ b, t }) => {
   const k = smooth(win(t, b.at, b.at + 0.15)) * (1 - smooth(win(t, b.end - 0.15, b.end)));
   if (k <= 0) return null;
-  const w = measure(b.text, 34) + 44, x = clamp(LANES[b.i] - w / 2, 104, 876 - w), c = COLORS[b.i];
+  const w = measure(b.text, 40) + 48, x = clamp(LANES[b.i] - w / 2, 104, 876 - w), c = COLORS[b.i];
   const s = 0.85 + 0.15 * Math.min(1, pop((t - b.at) * TICK));
   return (
     <g opacity={P1(k * 100) / 100} fontFamily={sans} fontWeight={800} transform={`translate(${LANES[b.i]} ${BUBBLE_Y}) scale(${P1(s * 1000) / 1000}) translate(${-LANES[b.i]} ${-BUBBLE_Y})`}>
       <path d={`M ${LANES[b.i] - 14} ${BUBBLE_Y} L ${LANES[b.i]} ${BUBBLE_Y - 22} L ${LANES[b.i] + 14} ${BUBBLE_Y} Z`} fill="#F4F4F6" />
-      <rect x={P1(x)} y={BUBBLE_Y} width={P1(w)} height={60} rx={18} fill="#F4F4F6" stroke={`rgb(${c})`} strokeWidth={4} />
-      <text x={P1(x + w / 2)} y={BUBBLE_Y + 42} textAnchor="middle" fontSize={34} fill="#0B0B0F">{b.text}</text>
+      <rect x={P1(x)} y={BUBBLE_Y} width={P1(w)} height={68} rx={20} fill="#F4F4F6" stroke={`rgb(${c})`} strokeWidth={4} />
+      <text x={P1(x + w / 2)} y={BUBBLE_Y + 48} textAnchor="middle" fontSize={40} fill="#0B0B0F">{b.text}</text>
     </g>
   );
 };

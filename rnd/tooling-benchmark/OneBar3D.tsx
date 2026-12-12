@@ -4,7 +4,7 @@ import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { noise2D } from "@remotion/noise";
-import { BAR, BAR_R, END, GROUND, L, bodyAt, rainK, snowK, type Body, type V3 } from "../../src/templates/race/OneBar";
+import { BAR, BAR_R, END, GROUND, KS, L, bodyAt, rainK, snowK, type Body, type V3 } from "../../src/templates/race/OneBar";
 import { clamp, lerp, smooth } from "../../src/templates/race/spec";
 
 // One Bar, full 3D (owner Dec 12: every character and the whole set in 3D; Gemini Dec 12 10:26 PM [SCRIPT APPROVED FOR CLAUDE
@@ -85,7 +85,7 @@ const Ball: React.FC<{ p: V3; r: number; color: string; emissive?: string; ei?: 
 
 // ── the fighters ────────────────────────────────────────────────────────────────────────────────────────────────────────
 type Look = { body: string; emissive?: string; ei?: number; rim: string; rimW: number; band?: boolean; armGlow?: number; head?: string };
-const LIMB = 10, TORSO_R = 13, HEAD = L.head;
+const LIMB = 10 * KS, TORSO_R = 13 * KS, HEAD = L.head;
 const jitter = (p: V3, k: number, f: number, s: number): V3 => (k > 0.02 ? [p[0] + Math.sin(f * 2.9 + s) * k * 4, p[1] + Math.sin(f * 3.7 + s * 1.7) * k * 3, p[2]] : p);
 const Fighter: React.FC<{ b: Body; look: Look; f: number }> = ({ b, look, f }) => {
   // trembling moves the elbows, knees, shoulders and head; the hands on the bar and the feet on the ground never slide
@@ -236,8 +236,8 @@ const Phone: React.FC<{ b: Body; k: number }> = ({ b, k }) => {
   const p: V3 = [(b.haL[0] + b.haR[0]) / 2, (b.haL[1] + b.haR[1]) / 2 - 6, (b.haL[2] + b.haR[2]) / 2 + 6];
   return (
     <group>
-      <mesh position={V(...p)} rotation={[-0.9, 0, 0]}><boxGeometry args={[30, 52, 5]} /><meshStandardMaterial color="#101114" /></mesh>
-      <mesh position={V(p[0], p[1] - 1, p[2] + 3)} rotation={[-0.9, 0, 0]}><planeGeometry args={[26, 46]} /><meshBasicMaterial color="#9FD4FF" transparent opacity={k} /></mesh>
+      <mesh position={V(...p)} rotation={[-0.9, 0, 0]}><boxGeometry args={[30 * KS, 52 * KS, 5]} /><meshStandardMaterial color="#101114" /></mesh>
+      <mesh position={V(p[0], p[1] - 1, p[2] + 3)} rotation={[-0.9, 0, 0]}><planeGeometry args={[26 * KS, 46 * KS]} /><meshBasicMaterial color="#9FD4FF" transparent opacity={k} /></mesh>
       <pointLight position={V(p[0], p[1] - 40, p[2] + 40)} intensity={1.6 * k} distance={260} decay={1} color="#7CC4FF" />
     </group>
   );
@@ -248,8 +248,8 @@ const Halo: React.FC<{ b: Body; t: number }> = ({ b, t }) => {
   const c: V3 = [(b.head[0] + b.hip[0]) / 2, (b.head[1] + b.hip[1]) / 2 + 30, -70];
   return (
     <group>
-      <mesh position={V(...c)}><circleGeometry args={[200 + 20 * k, 48]} /><meshBasicMaterial color="#38BDF8" transparent opacity={0.07 + 0.05 * k} depthWrite={false} /></mesh>
-      <mesh position={V(c[0], c[1] - 40, -69)}><circleGeometry args={[110 + 10 * k, 40]} /><meshBasicMaterial color="#BDEBFF" transparent opacity={0.07 + 0.04 * k} depthWrite={false} /></mesh>
+      <mesh position={V(...c)}><circleGeometry args={[(200 + 20 * k) * KS, 48]} /><meshBasicMaterial color="#38BDF8" transparent opacity={0.07 + 0.05 * k} depthWrite={false} /></mesh>
+      <mesh position={V(c[0], c[1] - 40, -69)}><circleGeometry args={[(110 + 10 * k) * KS, 40]} /><meshBasicMaterial color="#BDEBFF" transparent opacity={0.07 + 0.04 * k} depthWrite={false} /></mesh>
     </group>
   );
 };

@@ -3741,7 +3741,7 @@ console.log(JSON.stringify({{ lo, hi, move, grip, feet, top }}));
 """)
         self.assertGreaterEqual(res["lo"], 100, res)
         self.assertLessEqual(res["hi"], 880, res)
-        self.assertLessEqual(res["move"], 42, res)  # px per 60 fps frame: the jumps onto the bar are the fastest moves
+        self.assertLessEqual(res["move"], 48, res)  # px per 60 fps frame at rig scale 1.65: the jumps onto the bar are the fastest moves
         self.assertLessEqual(res["grip"], 0.5, res)  # a gripping hand sits on the bar (grounded contact, no floating)
         self.assertLessEqual(res["feet"], 0.5, res)  # feet never sink into the ground
         self.assertGreaterEqual(res["top"], 430, res)  # action stays below the HUD band (y ≥ 430)
@@ -3752,7 +3752,7 @@ console.log(JSON.stringify({{ lo, hi, move, grip, feet, top }}));
 import {{ LANES, CARD, BUBBLES, BUBBLE_Y, GROUND, BAR_TOP }} from "{D}/OneBar.tsx";
 import {{ measure }} from "{D}/fx.tsx";
 const cards = LANES.map((x) => [x - CARD.w / 2, x + CARD.w / 2]);
-console.log(JSON.stringify({{ cards, gaps: cards.slice(1).map((c, i) => c[0] - cards[i][1]), bub: BUBBLES.map((b) => measure(b.text, 34) + 44),
+console.log(JSON.stringify({{ cards, gaps: cards.slice(1).map((c, i) => c[0] - cards[i][1]), bub: BUBBLES.map((b) => measure(b.text, 40) + 48),
   bubbleY: BUBBLE_Y, ground: GROUND, cardBottom: CARD.y + CARD.h, barTop: BAR_TOP }}));
 """)
         self.assertGreaterEqual(min(res["gaps"]), 20, res)
@@ -3760,7 +3760,7 @@ console.log(JSON.stringify({{ cards, gaps: cards.slice(1).map((c, i) => c[0] - c
         self.assertLessEqual(res["cards"][2][1], 880, res)
         self.assertLessEqual(max(res["bub"]), 772, res)
         self.assertGreater(res["bubbleY"], res["ground"], res)  # bubbles sit on the floor band, never over a figure
-        self.assertLessEqual(res["bubbleY"] + 60, 1560, res)
+        self.assertLessEqual(res["bubbleY"] + 68, 1560, res)
 
     def test_the_whole_scene_is_the_baked_full_3d_layer(self):
         scene = read(f"{RACE_DIR}/OneBar.tsx")
