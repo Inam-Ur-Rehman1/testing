@@ -19,8 +19,12 @@ import type { LayoutKit, Sfx } from "./kit";
 //   40.5–43.5 pull back: the small house low left, the new house + two unbranded cars upper right · 43.2 the one-line question
 // World coordinates (the scene's own camera follows the team): the slope rises to the right at 1:2 up to the crest, then the
 // summit plateau. Rain (@remotion/noise drift) only in its measured stretch, behind the characters and the text.
-export const END = 45.7;
-export const PROMPT = "WHAT KEPT YOU GOING?", PROMPT_AT = 43.2;
+// OWNER RE-CUT (Dec 12 2026, 10:20 AM PKT: cut the dead time, a committed push at frame 0, Adam by 0.30 s, trims shorten the
+// gaps not the beats; 11:01 AM quality lock: ~1.2–1.35× tempo, something new every 2–3 s). The scene below is still authored
+// in the measured 45.7 s SCENE time; CUT maps OUTPUT time → scene time (a monotone cubic, so speed changes are smooth, never a
+// jump). The knots are the beats each new Adam cue lands on (fixture race.voiceover): every helper is named on their arrival.
+export const SCENE_END = 44.1; // the measured 45.7 s arc with the celebration hold trimmed 1.6 s (Codex FIX on PR #72)
+export const PROMPT = "WHAT KEPT YOU GOING?", PROMPT_AT = 42.8; // scene time (output ≈ 30.7 s, after the last line)
 export const SLOPE = 0.5, LIP_X = 1500, PLAT_Y = 1200, FAR_X = 2400; // ground: y = 1950 − 0.5 x up to the crest
 export const groundY = (x: number) => (x <= LIP_X ? PLAT_Y + SLOPE * (LIP_X - x) : x <= FAR_X ? PLAT_Y : PLAT_Y + 0.6 * (x - FAR_X));
 const CA = 1 / Math.hypot(1, SLOPE), SA = SLOPE / Math.hypot(1, SLOPE); // cos / sin of the slope angle (26.6°)
@@ -56,13 +60,15 @@ const mono = (keys: K) => {
 
 // ── the boulder: its contact point x on the ground (frame 0 already loaded; a slip back at 8–10.5; faster with every helper;
 // the crest at 30.5; then it rolls on over the plateau by itself and off the far side) ────────────────────────────────────
-export const BEAT = { reveal: 1.5, near: 4, falter: 8, slip: 9.6, crest: 30.5, roll: 31.2, gone: 34.2, celebrate: 31.6, dissolve: 36, raise: 39.4, pull: 40.5, wide: 43.5 } as const;
+// the raised-arms hold after the crest is 1.6 s shorter than measured (Codex FIX on PR #72): the dissolve follows the stone off
+export const BEAT = { reveal: 1.5, near: 4, falter: 8, slip: 9.6, crest: 30.5, roll: 31.2, gone: 34.2, celebrate: 31.6, dissolve: 34.4, raise: 37.9, pull: 38.9, wide: 41.9 } as const;
 // ONE path coordinate p for the whole move (Codex FIX on PR #71: no slope→plateau normal flip at the crest): p ≤ LIP_X = the
 // contact point on the slope; LIP_X < p ≤ LIP_X + PIVOT = the boulder pivots over the lip (its centre on an arc of radius R
 // around the lip point, the contact normal turning smoothly from the slope's to vertical); beyond = rolling on the plateau.
-// From frame 0 the weight is already working: a small coupled roll (+3.5 px by 0.25 s, small surges) while the hips load.
+// From frame 0 the weight is already moving (owner re-cut + Codex FIX on PR #72: a loaded shove, the stone rolls ~10° in the
+// first half second of output).
 export const TILT = Math.atan(SLOPE), PIVOT = R * TILT; // the slope angle (rad) and the travel the pivot over the lip takes
-const PATH = mono([[0, 600], [0.25, 603.5], [0.55, 602.5], [0.9, 605.5], [1.2, 604.5], [1.5, 607], [8, 642], [9.6, 618], [10.5, 615], [12.8, 616], [15, 668], [17.5, 758], [20.5, 878], [22.5, 978], [25, 1098], [25.6, 1112], [26.6, 1132], [27.5, 1180],
+const PATH = mono([[0, 600], [0.25, 608], [0.55, 617], [0.9, 624], [1.2, 628], [1.5, 632], [4, 646], [6, 655], [8, 662], [9.6, 630], [10.5, 624], [12.8, 625], [15, 668], [17.5, 758], [20.5, 878], [22.5, 978], [25, 1098], [25.6, 1112], [26.6, 1132], [27.5, 1180],
   [30.5, 1500], [31.2, 1570 + PIVOT], [32.0, 1820 + PIVOT], [32.8, 2160 + PIVOT], [33.5, 2520 + PIVOT], [34.2, 2950 + PIVOT]]);
 export const pathAt = (t: number) => PATH(t);
 // the boulder's centre: on the slope it sits on the 1:2 line (centre = contact + R·normal); over the lip on the pivot arc; on
@@ -97,6 +103,21 @@ const ROW = { A: { dy: 0, s: S }, B: { dy: -DEPTH, s: SH } } as const;
 const CELEB_X = [1560, 1660, 1470, 1735, 1395, 1805, 1330, 1870];
 const CELEB_RANK = CELEB_X.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).map((a) => a[1]); // rightmost spot first
 export const dissolveAt = (i: number) => (i === 0 ? Infinity : BEAT.dissolve + (7 - i) * 0.55); // FAITH first … DISCIPLINE last
+export const CUT: [number, number][] = [
+  [0, 0], [3.6, 8.0], // 0.14 "The hill wasn't getting any easier." (already shoving) · "The stone wouldn't budge." (falter → slip)
+  // each helper's line starts as they plant (Codex FIX on PR #72: the verb on the first visible plant / push)
+  [6.04, 12.85], [8.48, 14.95], [10.84, 17.55], // DISCIPLINE braced · OBSESSION pushed hard · CONSISTENCY kept pushing
+  [13.43, 19.65], [16.75, 22.7], [18.22, 25.75], [20.19, 28.15], // "Rain hit." → RESILIENCE plants · HOPE · COURAGE · FAITH
+  [22.16, 29.9], [24.6, 34.4], [27.69, 38.9], // "Together, they got it over." · the dissolve: "Then their work became his strength." · the pull back
+  [29.89, BEAT.wide], [33.5, SCENE_END], // "The hill stayed the same. He got stronger." over the two houses · the prompt
+];
+export const END = CUT[CUT.length - 1][0]; // the output runtime
+export const sceneT = mono(CUT);
+export const outT = (scene: number) => { // the inverse (bisection; the map is strictly increasing)
+  let a = 0, b = END;
+  for (let k = 0; k < 40; k++) { const m = (a + b) / 2; if (sceneT(m) < scene) a = m; else b = m; }
+  return (a + b) / 2;
+};
 
 // the gait: each foot stays planted in world x while the hip passes it, then swings forward (lifts) to its next plant —
 // so a foot only moves when the body moves forward (no sliding while the team holds), and slides back only on the slip
@@ -123,7 +144,9 @@ const hipX = (m: Member, i: number, t: number) => {
 const rim = (t: number, deg: number, inset: number): Pt => { const b = boulderAt(t), a = (deg * Math.PI) / 180; return [b.x + (R - inset) * Math.cos(a), b.y + (R - inset) * Math.sin(a)]; };
 export const GRIP: Record<string, [number, number]> = { YOU: [138, 152], DISCIPLINE: [150, 164] }; // the rim points facing each pair of shoulders (arms ~85 % extended)
 
-export const memberPose = (i: number, t: number): { pose: Pose; alpha: number; push: number } => {
+// `clock` = OUTPUT seconds for the rhythmic motion (the hips' load pulse, the running arms, the celebration bounce), so the
+// re-cut's variable speed never makes a pulse flutter; every story position stays in scene time `t`.
+export const memberPose = (i: number, t: number, clock = t): { pose: Pose; alpha: number; push: number } => {
   const m = TEAM[i], row = ROW[m.row], s = row.s;
   const hx = hipX(m, i, t), g = groundY(hx) + row.dy;
   const pushing = t >= m.plant - 0.25 && t < BEAT.crest + 0.4;
@@ -132,28 +155,30 @@ export const memberPose = (i: number, t: number): { pose: Pose; alpha: number; p
   const fade = i === 0 ? 1 : 1 - smooth(win(t, dissolveAt(i), dissolveAt(i) + 0.5));
   // running in (upright, quick steps) → pushing (lean 46°, hips low) → upright celebration
   const lean = lerp(14, 46, push) * (1 - celebrate);
-  const load = push * (1 - celebrate) * Math.pow(Math.sin(((t + i * 0.21) * Math.PI) / 0.85), 2) * 9 * s; // knees / hips load, from F0
-  const hipY = g + load - lerp(148, 118, push) * s - (celebrate > 0 ? 14 * celebrate * Math.abs(Math.sin((t - BEAT.celebrate) * 5.2 + i)) : 0) * (t < BEAT.dissolve ? 1 : 0);
-  const hip: Pt = [hx, hipY];
+  const load = push * (1 - celebrate) * Math.pow(Math.sin(((clock + i * 0.21) * Math.PI) / 0.85), 2) * 9 * s; // knees / hips load, from F0
+  const hipY = g + load - lerp(148, 118, push) * s - (celebrate > 0 ? 14 * celebrate * Math.abs(Math.sin(clock * 5.2 + i)) : 0) * (t < BEAT.dissolve ? 1 : 0);
+  // the hero's opening shove (Codex FIX on PR #72): hips / knees already deep at F0, driving up through the first second
+  const shove = i === 0 ? 16 * s * (1 - smooth(clamp(clock / 1.1))) : 0;
+  const hip: Pt = [hx, hipY + shove];
   // the hero's stride phase puts BOTH feet in stance at frame 0 and through the 0–1.5 s load (Codex: ≤ 3 px drift)
   const feet = gait(hx, lerp(120, 92, push) * s, lerp(-8, 22, push) * s, s, i === 0 ? HERO_PHASE : 0).map((p) => [p[0], p[1] + row.dy]);
   if (celebrate > 0) feet.forEach((p, k) => { p[0] = lerp(p[0], hx + (k ? -24 : 24) * s, celebrate); p[1] = lerp(p[1], groundY(p[0]) + row.dy, celebrate); });
   // hands
   let hands: Pt[];
-  const swing = Math.sin(t * 9 + i) * 26 * s;
+  const swing = Math.sin(clock * 9 + i) * 26 * s;
   const runHands: Pt[] = [[hx + 30 * s + swing, hipY - 40 * s], [hx + 30 * s - swing, hipY - 36 * s]];
   if (pushing || push > 0) {
     let target: Pt[];
     if (GRIP[m.name]) target = GRIP[m.name].map((d, k) => rim(t, d, 8 + 4 * k));
     else {
       const ahead = TEAM.findIndex((o, k) => k < i && o.row === m.row && TEAM.slice(k + 1, i).every((x) => x.row !== m.row));
-      const aj = joints(memberPose(ahead, t).pose);
+      const aj = joints(memberPose(ahead, t, clock).pose);
       target = [[aj.sh[0] - 10, aj.sh[1] + 12], [lerp(aj.sh[0], aj.hip[0], 0.55) - 12, lerp(aj.sh[1], aj.hip[1], 0.55) + 6]];
     }
     hands = runHands.map((h, k) => mixP(h, target[k], push));
   } else hands = runHands;
   if (celebrate > 0) {
-    const up = Math.sin((t - BEAT.celebrate) * 5.2 + i) * 10;
+    const up = Math.sin(clock * 5.2 + i) * 10;
     const cheer: Pt[] = [[hx + 40 * s, hipY - 250 * s + up], [hx - 40 * s, hipY - 246 * s - up]];
     hands = hands.map((h, k) => mixP(h, cheer[k], celebrate * (t < BEAT.dissolve ? 1 : 0) + (i === 0 ? 0 : 0)));
     if (t >= BEAT.dissolve) hands = hands.map((h, k) => mixP(h, [hx + (k ? -16 : 16) * s, hipY + 8 * s], smooth(win(t, BEAT.dissolve - 0.2, BEAT.dissolve + 0.4))));
@@ -167,7 +192,7 @@ export const memberPose = (i: number, t: number): { pose: Pose; alpha: number; p
 };
 
 // ── the camera (the scene's own): follows the team up the slope; the measured framings; the final pull back ─────────────────
-const ZK = mono([[0, 1.3], [1.5, 1.3], [3.5, 0.92], [4.0, 0.94], [5.2, 1.34], [7.0, 1.34], [10.5, 1.12], [12.5, 1.14], [17, 1.1], [22, 1.02], [28.2, 1.0], [30.5, 1.02], [33, 1.12], [36.5, 1.22], [40.5, 1.22], [43.5, 0.36], [45.7, 0.36]]);
+const ZK = mono([[0, 1.3], [1.2, 1.27], [3.5, 0.95], [5.5, 0.98], [7.6, 1.22], [9.6, 1.22], [10.5, 1.12], [12.5, 1.14], [17, 1.1], [22, 1.02], [28.2, 1.0], [30.5, 1.02], [33, 1.12], [34.9, 1.22], [38.9, 1.22], [41.9, 0.36], [44.1, 0.36]]);
 export const camAt = (t: number) => {
   const z = ZK(t);
   const b = boulderAt(t); // keeps following the stone through the crest (no camera stop), blending to the team
@@ -308,14 +333,16 @@ const Boulder: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-// rain (20.3–30.2): streaks in screen space with organic wind drift, drawn behind the characters and the text
-const Rain: React.FC<{ t: number }> = ({ t }) => {
-  const k = smooth(win(t, 20.3, 21.1)) * (1 - smooth(win(t, 29.2, 30.2)));
+// rain (19.6–30.2, "Rain hit." on its first drops): streaks in screen space with organic wind drift, drawn behind the
+// characters and the text; the streaks fall on the output clock
+export const RAIN_AT = 19.6;
+const Rain: React.FC<{ t: number; clock: number }> = ({ t, clock }) => {
+  const k = smooth(win(t, RAIN_AT, RAIN_AT + 0.6)) * (1 - smooth(win(t, 29.2, 30.2)));
   if (k < 0.01) return null;
   return (
     <g opacity={P1(0.55 * k)} stroke="#b9c8e8" strokeWidth={2.4} strokeLinecap="round">
       {[...Array(110)].map((_, i) => {
-        const sp = 1500 + (i % 7) * 120, y = ((i * 977 + t * sp) % 2100) - 100, drift = 40 * noise2D("lbrain", i * 0.37, t * 0.6);
+        const sp = 1500 + (i % 7) * 120, y = ((i * 977 + clock * sp) % 2100) - 100, drift = 40 * noise2D("lbrain", i * 0.37, clock * 0.6);
         const x = ((i * 389) % 1180) - 50 + drift - y * 0.12;
         return <line key={i} x1={P1(x)} y1={P1(y)} x2={P1(x - 9)} y2={P1(y + 46)} />;
       })}
@@ -351,30 +378,37 @@ const Motes: React.FC<{ t: number; at: number; x: number; y: number; color: stri
   );
 };
 
-// name tags: each helper's name appears as they come in and stays ~3 s after they plant (no %, no counters)
+// name tags (owner quality lock Dec 12: large labels directly over each character): YOU from frame 0 until DISCIPLINE
+// comes in; each helper's name as they come in, held while Adam names them, until the next one arrives (no %, no counters)
+export const TAG_PX = 40, YOU_TAG_OFF = 10.8;
+export const tagAlpha = (k: number, t: number) => {
+  const m = TEAM[k];
+  if (k === 0) return 1 - smooth(win(t, YOU_TAG_OFF - 0.4, YOU_TAG_OFF));
+  const next = TEAM[k + 1]?.emerge ?? m.plant + 3, off = Math.min(m.plant + 2.4, next);
+  return smooth(win(t, m.plant - 0.7, m.plant - 0.3)) * (1 - smooth(win(t, off - 0.4, off))); // only once they're in view
+};
 const Tag: React.FC<{ t: number; m: Member; head: Pt; cam: { x: number; y: number; z: number } }> = ({ t, m, head: h0, cam }) => {
   const z = cam.z;
-  if (m.name === "YOU") return null;
-  const k = TEAM.indexOf(m), next = TEAM[k + 1]?.emerge ?? m.plant + 3, off = Math.min(m.plant + 2.4, next);
-  const a = smooth(win(t, m.emerge + 0.2, m.emerge + 0.6)) * (1 - smooth(win(t, off - 0.4, off)));
+  const a = tagAlpha(TEAM.indexOf(m), t);
   if (a < 0.02) return null;
-  const size = 30 / z, w = measure(m.name, 30) / z + 28 / z;
+  const size = TAG_PX / z, w = measure(m.name, TAG_PX) / z + 32 / z;
   // keep the tag inside the x 100–880 column on screen (a helper walking in from the frame edge)
   const sx = (h0[0] - cam.x) * z + 540, half = (w * z) / 2, cx = Math.min(880 - half, Math.max(100 + half, sx));
   const head: Pt = [cam.x + (cx - 540) / z, h0[1]];
   return (
     <g opacity={P1(a)} fontFamily={sans} fontWeight={800}>
-      <rect x={P1(head[0] - w / 2)} y={P1(head[1] - 92 / z)} width={P1(w)} height={P1(44 / z)} rx={P1(14 / z)} fill="rgba(6,8,14,0.72)" stroke={`rgb(${m.color})`} strokeWidth={P1(3 / z)} />
-      <text x={P1(head[0])} y={P1(head[1] - 59 / z)} textAnchor="middle" fontSize={P1(size)} fill="#F4F4F6">{m.name}</text>
+      <rect x={P1(head[0] - w / 2)} y={P1(head[1] - 106 / z)} width={P1(w)} height={P1(58 / z)} rx={P1(18 / z)} fill="rgba(6,8,14,0.74)" stroke={`rgb(${m.color})`} strokeWidth={P1(3.5 / z)} />
+      <text x={P1(head[0])} y={P1(head[1] - 63 / z)} textAnchor="middle" fontSize={P1(size)} fill="#F4F4F6">{m.name}</text>
     </g>
   );
 };
 
 // ── the HUD: nothing on screen until the closing question (one line, y 220–360, inside x 100–880) ───────────────────────
 const fit = (text: string, size: number, min: number, w = 680) => { let s = size; while (s > min && measure(text, s) > w) s--; return s; };
-const Hud: React.FC<{ t: number }> = ({ t }) => {
+const PROMPT_OUT = outT(PROMPT_AT);
+const Hud: React.FC<{ t: number; clock: number }> = ({ t, clock }) => {
   if (t < PROMPT_AT) return null;
-  const age = (t - PROMPT_AT) * TICK, s = 0.82 + 0.18 * Math.min(1, pop(age)), size = fit(PROMPT, 56, 40, 680);
+  const age = Math.max(0, clock - PROMPT_OUT) * TICK, s = 0.82 + 0.18 * Math.min(1, pop(age)), size = fit(PROMPT, 56, 40, 680);
   return (
     <g fontFamily={sans} fontWeight={800} opacity={P1(Math.min(1, 0.35 + age / 8))}>
       <rect x={120} y={226} width={760} height={108} rx={22} fill="rgba(4,5,8,0.62)" />
@@ -385,9 +419,9 @@ const Hud: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const Scene: React.FC<{ race: RaceSpec }> = () => {
-  const f = useTick(), t = sec(f), cam = camAt(t);
+  const f = useTick(), u = sec(f), t = sceneT(u), cam = camAt(t); // u = output seconds, t = scene seconds (the re-cut)
   const camT = `translate(540 960) scale(${P1(cam.z * 10000) / 10000}) translate(${P1(-cam.x)} ${P1(-cam.y)})`;
-  const team = TEAM.map((_, i) => memberPose(i, t));
+  const team = TEAM.map((_, i) => memberPose(i, t, u));
   const strain = 1 - smooth(win(t, 12.6, 13.4)); // the hero's red strain tint while alone, gold once DISCIPLINE joins
   const order = [1, 2, 4, 6, 0, 3, 5, 7]; // row B first (behind), then row A
   return (
@@ -402,7 +436,7 @@ const Scene: React.FC<{ race: RaceSpec }> = () => {
         <Houses t={t} />
         <Pebbles t={t} />
       </g>
-      <Rain t={t} />
+      <Rain t={t} clock={u} />
       <g transform={camT}>
         {order.filter((i) => TEAM[i].row === "B").map((i) => team[i].alpha > 0.01 && (
           <g key={i} opacity={P1(team[i].alpha)}><Racer pose={team[i].pose} color={TEAM[i].color} glow={0.5} dim={0.9} /></g>
@@ -421,15 +455,16 @@ const Scene: React.FC<{ race: RaceSpec }> = () => {
         {TEAM.map((m, i) => i > 0 && <Motes key={i} t={t} at={dissolveAt(i)} x={team[i].pose.x} y={team[i].pose.y - 60} color={m.color} />)}
         {TEAM.map((m, i) => team[i].alpha > 0.01 && <Tag key={i} t={t} m={m} head={joints(team[i].pose).head} cam={cam} />)}
       </g>
-      <Hud t={t} />
+      <Hud t={t} clock={u} />
     </svg>
   );
 };
 
-// the five Adam lines (fixture race.voiceover): SFX inside a line stay quiet so nothing competes with the words
-export const VO_WINDOWS: [number, number][] = [[0.22, 1.92], [11.58, 13.87], [22.48, 24.71], [32.28, 33.83], [37.6, 40.08]];
-const inVO = (t: number) => VO_WINDOWS.some(([a, b]) => t > a - 0.1 && t < b + 0.1);
-const q = (name: string, t: number, v: number): Sfx => ({ name, at: fr(t), volume: inVO(t) ? Math.min(v, 0.2) : v });
+// the twelve Adam lines of the re-cut (fixture race.voiceover, OUTPUT seconds of audible speech): SFX inside a line stay quiet
+// so nothing competes with the words. Every SFX is authored in scene time and placed at its output time.
+export const VO_WINDOWS: [number, number][] = [[0.14, 2.34], [3.6, 5.57], [6.04, 8.01], [8.48, 10.37], [10.84, 12.96], [13.43, 16.28], [16.75, 17.75], [18.22, 19.72], [20.19, 21.69], [22.16, 24.13], [24.6, 27.22], [27.69, 30.86]];
+const inVO = (o: number) => VO_WINDOWS.some(([a, b]) => o > a - 0.1 && o < b + 0.1);
+const q = (name: string, t: number, v: number): Sfx => { const o = t <= 0 ? 0 : outT(t); return { name, at: fr(o), volume: inVO(o) ? Math.min(v, 0.2) : v }; };
 export const lifeBoulder: LayoutKit = {
   Scene,
   ownHud: true,
@@ -440,7 +475,7 @@ export const lifeBoulder: LayoutKit = {
     q("deep-hit", 0, 0.3), // frame 0: already under the weight
     q("air-whoosh", BEAT.slip, 0.3), q("thunder", BEAT.slip + 0.1, 0.24), // the slip back
     ...TEAM.slice(1).map((m) => q("tap", m.plant, 0.28)), // each helper plants
-    q("thunder", 20.4, 0.22), // the rain rolls in
+    q("thunder", RAIN_AT + 0.05, 0.22), // the rain rolls in
     q("tick", 25.5, 0.24), q("tick", 25.8, 0.24), q("tick", 26.1, 0.22), // pebbles
     q("deep-hit", BEAT.crest, 0.4), q("air-whoosh", BEAT.roll, 0.3), // over the crest; the boulder rolls on
     q("chime", BEAT.celebrate, 0.3),

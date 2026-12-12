@@ -8,14 +8,15 @@
   "title": "WHAT KEPT YOU GOING?",
   "reference": {
     "id": "I_NoDX7v3ms",
-    "seconds": 45.7
+    "seconds": 45.7,
+    "tempo": 1.35
   },
   "race": {
     "layout": "life-boulder",
-    "seconds": 45.7,
+    "seconds": 33.5,
     "header": "WHAT KEPT YOU GOING?",
-    "finish": 30.5,
-    "prompt_at": 43.2,
+    "finish": 22.55,
+    "prompt_at": 31.04,
     "end_prompt": "WHAT KEPT YOU GOING?",
     "resets": [],
     "racers": [
@@ -86,10 +87,10 @@
     },
     "voiceover": [
       {
-        "file": "life-s1.mp3",
+        "file": "life-c1.mp3",
         "at": 0.14,
-        "dur": 1.78,
-        "text": "The weight didn't get lighter.",
+        "dur": 2.35,
+        "text": "The hill wasn't getting any easier.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",
@@ -97,10 +98,10 @@
         "gain": 3.2
       },
       {
-        "file": "life-s2.mp3",
-        "at": 11.5,
-        "dur": 2.45,
-        "text": "Discipline showed up before anyone else.",
+        "file": "life-c2.mp3",
+        "at": 3.6,
+        "dur": 2.12,
+        "text": "The stone wouldn't budge.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",
@@ -108,10 +109,10 @@
         "gain": 3.2
       },
       {
-        "file": "life-s3.mp3",
-        "at": 22.4,
-        "dur": 2.39,
-        "text": "One by one, they found their footing.",
+        "file": "life-c3.mp3",
+        "at": 6.04,
+        "dur": 2.12,
+        "text": "Discipline braced beside him.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",
@@ -119,10 +120,10 @@
         "gain": 3.2
       },
       {
-        "file": "life-s4.mp3",
-        "at": 32.2,
-        "dur": 1.71,
-        "text": "They made it up the same hill.",
+        "file": "life-c4.mp3",
+        "at": 8.48,
+        "dur": 2.04,
+        "text": "Obsession pushed hard.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",
@@ -130,10 +131,87 @@
         "gain": 3.2
       },
       {
-        "file": "life-s5.mp3",
-        "at": 37.52,
-        "dur": 2.64,
-        "text": "The climb was hard. He got stronger.",
+        "file": "life-c5.mp3",
+        "at": 10.84,
+        "dur": 2.27,
+        "text": "Consistency kept pushing.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "life-c6.mp3",
+        "at": 13.43,
+        "dur": 3.0,
+        "text": "Rain hit. Resilience held on.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "life-c7.mp3",
+        "at": 16.75,
+        "dur": 1.15,
+        "text": "Hope stepped in.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "life-c8.mp3",
+        "at": 18.22,
+        "dur": 1.65,
+        "text": "Courage took a grip.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "life-c9.mp3",
+        "at": 20.19,
+        "dur": 1.65,
+        "text": "Faith joined the push.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "life-c10.mp3",
+        "at": 22.16,
+        "dur": 2.12,
+        "text": "Together, they got it over.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "life-c12.mp3",
+        "at": 24.6,
+        "dur": 2.77,
+        "text": "Then their work became his strength.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "life-c11.mp3",
+        "at": 27.69,
+        "dur": 3.32,
+        "text": "The hill stayed the same. He got stronger.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",
