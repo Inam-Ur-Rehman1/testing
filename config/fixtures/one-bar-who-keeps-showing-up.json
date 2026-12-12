@@ -217,8 +217,19 @@
       {
         "file": "onebar-v18.mp3",
         "at": 39.7,
-        "dur": 3.24,
-        "text": "His grip cramped open. He grabbed back on.",
+        "dur": 1.85,
+        "text": "Obsession lost his grip.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "onebar-v18b.mp3",
+        "at": 41.85,
+        "dur": 1.41,
+        "text": "He grabbed back on.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",
@@ -227,7 +238,7 @@
       },
       {
         "file": "onebar-v19.mp3",
-        "at": 43.3,
+        "at": 43.56,
         "dur": 3.47,
         "text": "Pushing harder isn't the same as lasting longer.",
         "voice": "pNInz6obpgDQGcFmaJgB",
