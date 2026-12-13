@@ -1,7 +1,0 @@
-Fire private QA media for exact render commit 7f676a2 (tree 0abaf20), Codex QA round 1 fixes. Remove-before-merge: the next commit deletes this folder.
-Master: fire-7f676a2-master.mp4, 30999428 B, SHA-256 fb217ae54b486f0ff57dfd8c11e8d813e9609297113258a89f8b60e73e2f9ed8 (1080x1920, H.264 yuv420p bt709, CFR 60, 3,090 frames, 51.50 s, AAC; -15.4 LUFS, true peak -3.5 dBFS; Adam's first line placed at 0.06 s).
-Decoded-stream MD5 (container-independent, matches the Library copy): video 15c39a1bbb683380160b014793db1c67, audio c0ee9ca581e2ee0a4147d4ad03c68708.
-Rebuild: xxd -r -p fire-7f676a2-master.mp4.part00a.hex > m.mp4; cat fire-7f676a2-master.mp4.part00b fire-7f676a2-master.mp4.part{01..10} >> m.mp4; sha256sum m.mp4
-3D layer: fire-3d-layer-7f676a2.mp4 (parts 00a.hex, 00b..16) = public/race/fire-3d.mp4 at this head, 48257191 B, SHA-256 2fbe58b7a71d46bfe8cff57f23ed6a733a4f54d3a3a1c8141e39773ab387b892 (3,090 frames).
-Proof frames (fire-7f676a2-proof-frames.png): 0.00 s equal start (six workers beside every runner) · 21.50 s DISCIPLINE levers the beam off the pinned man · 48.30 s outcome (1ST / 2ND / 3RD · 1 SAVED / 6 SAVED).
-Fix strip (fire-7f676a2-fixes-36.8-39.3-42.5-43.2.png): 36.8 s the five huddled P4 workers lined up behind PURPOSE under the held slab · 39.3 s MANIA slumped at the rubble as Adam says it can't dig him out · 42.5 s the carried man fully visible on DISCIPLINE's back at the threshold · 43.2 s both past the threshold, 3RD · 1 SAVED.
