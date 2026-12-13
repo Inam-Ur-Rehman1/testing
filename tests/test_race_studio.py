@@ -4128,9 +4128,14 @@ class FireTests(unittest.TestCase):
     def test_metadata_follows_the_owner_variety_lock(self):
         m = json.loads(self.FIX.read_text())["upload_meta"]
         self.assertEqual(upload_meta.validate_race(m), [])
-        self.assertEqual(m["title"], "Fastest Out vs Most Saved #shorts")  # not a "Who ...?" start
-        self.assertEqual(m["tags"], ["shorts", "purpose", "teamwork"])
-        self.assertTrue(m["description"].endswith("#shorts #purpose #teamwork"))
+        # owner lock Dec 13 7:45 PM PKT: zero #shorts anywhere, a clean title, fresh topic hashtags, 3–5 story keywords
+        self.assertEqual(m["title"], "Fastest Out vs Most Saved")  # not a "Who ...?" start
+        self.assertEqual(m["description"], "Being first out and getting others out aren't the same win. #purpose #teamwork #mindsetshift")
+        self.assertEqual(m["tags"], ["purpose", "teamwork", "mindset shift", "fire escape", "helping others"])
+        self.assertNotIn("shorts", json.dumps(m).lower())
+        for bad in (dict(m, title=m["title"] + " #shorts"), dict(m, tags=["shorts"] + m["tags"][:3]),
+                    dict(m, description="Same win. #motivation #discipline #mindset"), dict(m, tags=["purpose", "teamwork"])):
+            self.assertTrue(upload_meta.validate_race(bad), bad)
 
     def test_adam_speaks_from_frame_zero_without_overlaps_or_dead_air(self):
         vo = json.loads(self.FIX.read_text())["race"]["voiceover"]
@@ -4165,7 +4170,7 @@ class FireTests(unittest.TestCase):
         said = {key: next(l["at"] for l in vo if key in l["text"]) for key in
                 ("into Mania", "becomes Purpose", "gets out first", "is second", "third, with one saved", "room for six", "levers the beam")}
         res = run_bundled(f"""
-import {{ FIGS, PINNED, END, BEAT, G, X_EXIT, SLAB, camX, labelOf, tagOf, crowd }} from "{D}/Fire.tsx";
+import {{ FIGS, PINNED, END, BEAT, G, X_EXIT, SLAB, SLAB_FAR, camX, labelOf, tagOf, crowd, crowdAll, saveTimes }} from "{D}/Fire.tsx";
 import {{ joints }} from "{D}/../viral/rig.tsx";
 const N = Math.round(END * 60);
 let pops: any[] = [], left: any[] = [];
@@ -4190,15 +4195,16 @@ console.log(JSON.stringify({{ pops: pops.slice(0, 5), left: left.slice(0, 5),
   names: [labelOf(1, BEAT.mania - 0.05), labelOf(1, BEAT.mania + 0.05), labelOf(1, BEAT.obsBack + 0.05), labelOf(3, BEAT.purpose - 0.05), labelOf(3, BEAT.purpose + 0.05)],
   at: {{ mania: BEAT.mania, purpose: BEAT.purpose, maniaOut: BEAT.maniaOut, madOut: BEAT.madOut, disOut: BEAT.disOut, six: BEAT.saves[5], lever: BEAT.lever[0] }},
   order: [BEAT.maniaOut, BEAT.madOut, BEAT.disOut],
-  p4: (() => {{ // PURPOSE's tally: the pinned man + the five P4 workers established at frame 0, each crossing once, on screen throughout
-    const cross: number[] = [], seen: number[] = []; let prev = crowd(3, 0).map((q: any) => joints(q.pose).hip[0]);
-    let pw = joints(PINNED[3](BEAT.saves[0] - 0.5).pose).hip[0];
-    for (let f = 1; f < N; f++) {{ const t = f / 60, cur = crowd(3, t).map((q: any) => joints(q.pose).hip[0]);
-      if (t < BEAT.saves[0] + 2 && t > BEAT.saves[0] - 0.5) {{ const x = joints(PINNED[3](t).pose).hip[0]; if (pw < SLAB.x && x >= SLAB.x) cross.push(+t.toFixed(2)); pw = x; }}
-      if (cur.length === prev.length) cur.forEach((x: number, i: number) => {{ if (prev[i] < SLAB.x && x >= SLAB.x) cross.push(+t.toFixed(2)); }});
-      if (t > 9 && t < BEAT.saves[1]) seen.push(Math.min(...cur.map((x: number) => x - camX(3, t))));
-      prev = cur; }}
-    return {{ n: crowd(3, 20).length, cross: cross.sort((a, b) => a - b), minScreen: Math.min(...seen), saves: BEAT.saves }}; }})(),
+  p4: (() => {{ // PURPOSE's tally: the pinned man + the five P4 workers established at frame 0, counted once each, only when
+    // the whole body is past the held slab's far edge (independent recount from the poses, frame by frame)
+    const trail = (q: any) => {{ const j = joints(q.pose); return Math.min(...[j.head, j.sh, j.hip, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft].map((p: any) => p[0])) - 8; }};
+    const seen: number[] = [];
+    for (let f = 1; f < N; f++) {{ const t = f / 60; if (t > 9 && t < saveTimes()[1]) seen.push(Math.min(...crowd(3, t).map((q: any) => joints(q.pose).hip[0] - camX(3, t)))); }}
+    const s = saveTimes();
+    return {{ n: crowd(3, 20).length, s, minScreen: Math.min(...seen), targets: BEAT.saves,
+      tags: s.map((x: number) => [tagOf(3, x - 1 / 60) ?? "", tagOf(3, x)]),
+      // at every counter frame exactly that many of the six are wholly past the far edge, and one frame earlier one fewer
+      past: s.map((x: number) => [x - 1 / 60, x].map((tt: number) => [PINNED[3](tt), ...[1, 2, 3, 4, 5].map((i) => crowdAll(3, i, tt))].filter((q: any) => !q || q.hide || trail(q) >= SLAB_FAR).length)) /* gone = already out the exit */ }}; }})(),
   carry: [joints(PINNED[2](BEAT.disOut).pose).hip[0] > X_EXIT, joints(FIGS[2](BEAT.disOut).pose).hip[0] > X_EXIT] }}));
 """)
         self.assertEqual(res["pops"], [], res)
@@ -4217,8 +4223,12 @@ console.log(JSON.stringify({{ pops: pops.slice(0, 5), left: left.slice(0, 5),
         # step with the counter; DISCIPLINE's tag only once both it and the man on its back are past the threshold
         p4 = res["p4"]
         self.assertEqual(p4["n"], 5)
-        self.assertEqual([round(c, 1) for c in p4["cross"]], [round(s, 1) for s in p4["saves"]])
+        self.assertEqual(len(p4["s"]), 6)
+        self.assertTrue(all(abs(a - b) <= 0.5 for a, b in zip(p4["s"], p4["targets"])), p4)
+        self.assertEqual(p4["tags"], [["" if n == 0 else f"{n} SAVED", f"{n + 1} SAVED"] for n in range(6)])
+        self.assertEqual(p4["past"], [[n, n + 1] for n in range(6)])  # counted on the clearance frame, never while underneath
         self.assertGreater(p4["minScreen"], 60)
+        self.assertLess(p4["s"][5], next(l["at"] for l in vo if "six" in l["text"]))  # the sixth is out before Adam says "six"
         self.assertEqual(res["carry"], [True, True])
         # Adam describes what is already on screen
         a = res["at"]

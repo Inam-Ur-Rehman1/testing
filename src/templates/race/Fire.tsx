@@ -57,7 +57,7 @@ export const BEAT = {
   slow: [3.0, 8.5] as [number, number], sit: [9.0, 9.8] as [number, number], motPin: 14.5, plea: 15.3, colour: [16.0, 16.4] as [number, number], stand: [16.4, 17.0] as [number, number],
   toBeam: [17.0, 17.8] as [number, number], heave: [18.0, 31.0] as [number, number], despair: [27.6, 29.0] as [number, number], glow: [31.0, 32.2] as [number, number],
   purpose: 32.2, liftOff: [32.4, 33.2] as [number, number], helpW: [33.4, 35.0] as [number, number], waveOn: 35.2, slab: [35.8, 36.2] as [number, number],
-  saves: [37.0, 38.6, 40.0, 41.6, 43.2, 46.4] as const,
+  saves: [37.4, 39.2, 40.6, 42.0, 43.6, 46.2] as const, // design targets: each one fully past the slab's far edge
   prompt: 49.15,
 };
 export const NAMES = [["MADNESS"], ["OBSESSION", "MANIA"], ["DISCIPLINE"], ["MOTIVATION", "PURPOSE"]] as const;
@@ -406,9 +406,11 @@ const off = X_EXIT + 220; // they leave the frame past the exit
 // once it frees the pinned man, then each gets through under the slab it holds (rightmost first) — on screen the whole time
 const HUDDLE_AT: [number, number, number, number][] = [[820, 980, 1110, 1], [680, 910, 1050, 2], [560, 840, 990, 3], [280, 770, 930, 4], [60, 700, 870, 5]]; // [F0 x, spot, line, save #]
 const LINE_UP: [number, number] = [33.6, 35.0];
+export const SLAB_FAR = SLAB.x + SLAB.w / 2; // the held slab's far edge: a save counts only once a body is wholly past it
+const CLEAR_X = SLAB_FAR + 70; // hip x when the trailing heel / hand has just cleared SLAB_FAR
 const HUDDLE: Worker[] = HUDDLE_AT.map(([x0, spot, line, n], j) => {
-  const at = BEAT.saves[n], go = at - 2.4, stop = 3.2 + (spot - x0) / 140, up = LINE_UP[1] + 0.12 * j;
-  return { keys: [[0, x0], [stop, spot], [LINE_UP[0] + 0.1 * j, spot], [up, line], [go, line], [at, SLAB.x], [at + 1.6, SLAB.x + 360], [at + 1.6 + (off - SLAB.x - 360) / 230, off]] as K,
+  const at = BEAT.saves[n], go = Math.max(at - 3.0, BEAT.slab[1] + 0.2), stop = 3.2 + (spot - x0) / 140, up = LINE_UP[1] + 0.12 * j;
+  return { keys: [[0, x0], [stop, spot], [LINE_UP[0] + 0.1 * j, spot], [up, line], [go, line], [at, CLEAR_X], [at + 1.4, CLEAR_X + 300], [at + 1.4 + (off - CLEAR_X - 300) / 230, off]] as K,
     huddle: [[stop + 0.3, LINE_UP[0] + 0.1 * j], [up + 0.3, go]] };
 });
 // lane-specific evacuation paths (the start is identical; what happens next follows the source)
@@ -428,27 +430,26 @@ const CROWD: Worker[][] = [
   // huddle low behind MOTIVATION (on screen the whole time), then each gets through under the slab PURPOSE holds (saves 2–6)
   [{ keys: [[0, 170], [BEAT.motPin - 0.05, PIN4]], until: BEAT.motPin - 0.05 }, ...HUDDLE],
 ];
-export const crowd = (k: number, t: number): Fig[] => {
-  const g = G(k), out: Fig[] = [];
-  CROWD[k].forEach((w, i) => {
-    if (w.until !== undefined && t >= w.until) return;
-    const x = kf(w.keys, t), x2 = kf(w.keys, t + 0.02), v = (x2 - x) / 0.02;
-    if (x > off - 1) return;
-    if (k === 1 && i === 1 && t >= 25.0) return; // drawn as the trapped worker
-    const dir: 1 | -1 = v < -1 ? -1 : 1, moving = Math.abs(v) > 3;
-    const under = k === 3 && t > BEAT.slab[1] && Math.abs(x - SLAB.x) < 170; // ducking under the held slab
-    let p = moving ? runPose(x, dir, g, under ? 38 : 10, under ? 84 : Math.abs(v) > 90 ? 100 : 72, 26, under ? 20 : -4 + (k === 1 && i === 2 && t > 6 ? 24 : 0), 18, 5) : stand(x, g, dir, 10, -6, 10 + 6 * Math.sin(t * 5 + i));
-    if (w.huddle) { // crouched low in the smoke, head down, arm over the head, swaying; eased in and out
-      const h = Math.max(...w.huddle.map(([a, b]) => smooth(Math.min(1, win(t, a - 0.5, a), 1 - win(t, b, b + 0.5)))));
-      if (h > 0) {
-        const sway = 4 * Math.sin(t * 2.1 + i);
-        p = mixPose(p, crouch(x + sway * 0.3, g, 1, 0.95, 34 + sway), h);
-      }
+export const crowdAll = (k: number, i: number, t: number): Fig | null => crowdFig(k, i, t); // by identity (index), null once gone
+function crowdFig(k: number, i: number, t: number): Fig | null {
+  const g = G(k), w = CROWD[k][i];
+  if (w.until !== undefined && t >= w.until) return null;
+  const x = kf(w.keys, t), x2 = kf(w.keys, t + 0.02), v = (x2 - x) / 0.02;
+  if (x > off - 1) return null;
+  if (k === 1 && i === 1 && t >= 25.0) return null; // drawn as the trapped worker
+  const dir: 1 | -1 = v < -1 ? -1 : 1, moving = Math.abs(v) > 3;
+  const under = k === 3 && t > BEAT.slab[1] && Math.abs(x - SLAB.x) < 200; // ducking under the held slab
+  let p = moving ? runPose(x, dir, g, under ? 38 : 10, under ? 84 : Math.abs(v) > 90 ? 100 : 72, 26, under ? 20 : -4 + (k === 1 && i === 2 && t > 6 ? 24 : 0), 18, 5) : stand(x, g, dir, 10, -6, 10 + 6 * Math.sin(t * 5 + i));
+  if (w.huddle) { // crouched low in the smoke, head down, arm over the head, swaying; eased in and out
+    const h = Math.max(...w.huddle.map(([a, b]) => smooth(Math.min(1, win(t, a - 0.5, a), 1 - win(t, b, b + 0.5)))));
+    if (h > 0) {
+      const sway = 4 * Math.sin(t * 2.1 + i);
+      p = mixPose(p, crouch(x + sway * 0.3, g, 1, 0.95, 34 + sway), h);
     }
-    out.push({ pose: p, z: w.huddle ? -58 + (i % 2) * 8 : -46 + (i % 2) * 12 });
-  });
-  return out;
+  }
+  return { pose: p, z: w.huddle ? -58 + (i % 2) * 8 : -46 + (i % 2) * 12 };
 };
+export const crowd = (k: number, t: number): Fig[] => CROWD[k].map((_, i) => crowdFig(k, i, t)).filter((f): f is Fig => !!f);
 // the pinned worker of each hallway: under its beam, then (P3 / P4) helped up; P3 rides DISCIPLINE's back; P4 runs off under the slab
 export const pinnedWorker = (k: number, t: number): Fig => {
   const g = G(k), b = BEAMS.find((q) => q.k === k && q.t1 === (k === 0 ? BEAT.madPin : k === 1 ? BEAT.obsPin : k === 2 ? BEAT.disPin : BEAT.motPin))!;
@@ -486,7 +487,7 @@ export const pinnedWorker = (k: number, t: number): Fig => {
     const UP: Tg = { hip: [x0 + 30, g - LEG + 6], torso: 8, hands: [[x0 + 44, g - 98], [x0 + 18, g - 96]], feet: [[x0 + 44, g], [x0 + 20, g]], head: 4 };
     return { pose: tgPose(KN, UP, u), z };
   }
-  const keys: K = [[BEAT.waveOn, x0 + 30], [BEAT.slab[0], x0 + 66], [BEAT.slab[1] + 0.2, x0 + 70], [BEAT.saves[0], SLAB.x], [BEAT.saves[0] + 1.6, SLAB.x + 340], [BEAT.saves[0] + 1.6 + (off - SLAB.x - 340) / 230, off]];
+  const keys: K = [[BEAT.waveOn, x0 + 30], [BEAT.slab[0], x0 + 66], [BEAT.slab[1] + 0.2, x0 + 70], [BEAT.saves[0], CLEAR_X], [BEAT.saves[0] + 1.4, CLEAR_X + 300], [BEAT.saves[0] + 1.4 + (off - CLEAR_X - 300) / 230, off]];
   const x = kf(keys, t);
   if (x > off - 1) return { pose: stand(0, g, 1), hide: true };
   if (t > BEAT.slab[0] && t < BEAT.slab[1] + 0.2) return { pose: crouch(x, g, 1, 0.7, -20), z: -40 };
@@ -568,7 +569,21 @@ export const laneColour = (k: number, t: number) => {
   }
   return COLORS[k];
 };
-export const savedAt = (t: number) => BEAT.saves.filter((s) => t >= s).length;
+// PURPOSE's six, by identity: the pinned man + the five P4 workers (stable indexes into crowd(3, t) before anyone leaves)
+const trailX = (f: Fig) => { const j = joints(f.pose); return Math.min(j.head[0], j.sh[0], j.hip[0], j.aF.e[0], j.aF.h[0], j.aB.e[0], j.aB.h[0], j.lF.k[0], j.lF.ft[0], j.lB.k[0], j.lB.ft[0]) - 8; };
+let saveCache: number[] | null = null;
+/** the frame each of the six is wholly past the slab's far edge: the counter, its ring and its click all use these */
+export const saveTimes = (): number[] => (saveCache ??= (() => {
+  const out: number[] = [], done = new Set<number>();
+  for (let f = Math.round(BEAT.slab[1] * 60); f <= Math.round(END * 60) && done.size < 6; f++) {
+    const t = f / 60;
+    [PINNED[3](t), ...[1, 2, 3, 4, 5].map((i) => crowdFig(3, i, t))].forEach((q, id) => {
+      if (!done.has(id) && q && !q.hide && trailX(q) >= SLAB_FAR) { done.add(id); out.push(f / 60); }
+    });
+  }
+  return out.sort((a, b) => a - b);
+})());
+export const savedAt = (t: number) => saveTimes().filter((s) => t >= s - 1e-9).length;
 // the tag beside each label: the finish rank (on crossing) or the running saved count — never one combined scoreboard
 export const tagOf = (k: number, t: number): string | undefined => {
   if (k === 0 && t >= BEAT.madOut + 0.1) return "2ND";
@@ -577,7 +592,7 @@ export const tagOf = (k: number, t: number): string | undefined => {
   if (k === 3 && savedAt(t) > 0) return `${savedAt(t)} SAVED`;
   return undefined;
 };
-const tagStart = (k: number, t: number) => (k === 0 ? BEAT.madOut + 0.1 : k === 1 ? BEAT.maniaOut + 0.1 : k === 2 ? BEAT.disOut + 0.1 : BEAT.saves[Math.max(0, savedAt(t) - 1)]);
+const tagStart = (k: number, t: number) => (k === 0 ? BEAT.madOut + 0.1 : k === 1 ? BEAT.maniaOut + 0.1 : k === 2 ? BEAT.disOut + 0.1 : saveTimes()[Math.max(0, savedAt(t) - 1)]);
 
 // ── flat overlays: lane frames, labels + tags, the HUD ─────────────────────────────────────────────────────────────────
 const LABEL = 30;
@@ -673,7 +688,7 @@ export const fire: LayoutKit = {
     q("air-whoosh", BEAT.glow[0], 0.3), q("sub-drop", BEAT.purpose - 0.05, 0.4), q("chime", BEAT.purpose, 0.35), q("crash", BEAT.liftOff[1], 0.35), // PURPOSE
     q("crash", BEAT.slab[1], 0.45), q("deep-hit", BEAT.slab[1], 0.35), // the slab caught
     q("chime", BEAT.madOut + 0.1, 0.26), // MADNESS out
-    ...BEAT.saves.map((s) => q("soft-pop", s, 0.24)), // each one through under the slab
+    ...saveTimes().map((s) => q("soft-pop", s, 0.24)), // each one through under the slab
     q("sub-drop", BEAT.obsBack, 0.3),
     q("chime", BEAT.disOut + 0.1, 0.32), // DISCIPLINE out with him
     q("soft-pop", BEAT.prompt, 0.25),

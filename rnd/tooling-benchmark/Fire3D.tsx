@@ -7,7 +7,7 @@ import { noise2D } from "@remotion/noise";
 import { joints, type Pose } from "../../src/templates/viral/rig";
 import {
   BEAMS, BEAT, CEIL, DESKS, DOOR_H, END, FIRES, FIGS, G, PANEL_H, PANEL_TOP, PINNED, PLANKS, RUBBLE, SLAB, TRAPPED, WALL, X_EXIT,
-  beamAt, camX, crowd, laneColour, plankAt, slabAt, type Fig,
+  beamAt, camX, crowd, laneColour, plankAt, saveTimes, slabAt, SLAB_FAR, type Fig,
 } from "../../src/templates/race/Fire";
 import { clamp, lerp, smooth } from "../../src/templates/race/spec";
 
@@ -397,7 +397,7 @@ const Scene3D: React.FC<{ t: number; f: number }> = ({ t, f }) => {
         <Ring x={mj.sh[0]} y={mj.sh[1] + 10} at={BEAT.purpose - 0.05} t={t} size={1.0} color="#FDE68A" dur={0.6} />
         <Ring x={SLAB.x} y={G(3) - 200} at={BEAT.slab[1]} t={t} size={0.9} color="#FFFFFF" dur={0.45} />
         <Dust x={SLAB.x} y={G(3) - 190} at={BEAT.slab[1]} t={t} seed={41} scale={0.9} />
-        {BEAT.saves.map((s, i) => <Ring key={i} x={SLAB.x + 60} y={G(3) - 110} at={s} t={t} size={0.45} color="#FDE68A" dur={0.4} />)}
+        {saveTimes().map((s, i) => <Ring key={i} x={SLAB_FAR + 30} y={G(3) - 110} at={s} t={t} size={0.45} color="#FDE68A" dur={0.4} />)}
         <mesh position={V(mj.hip[0], PANEL_TOP[3] + PANEL_H / 2, ZF + 30)}><planeGeometry args={[2600, PANEL_H + 20]} /><meshBasicMaterial color="#FFF6DA" transparent opacity={0.5 * flash4} depthWrite={false} clippingPlanes={band(PANEL_TOP[3], PANEL_TOP[3] + PANEL_H)} /></mesh>
       </Lane>
     </group>
