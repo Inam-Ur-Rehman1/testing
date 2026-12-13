@@ -3829,3 +3829,133 @@ console.log(JSON.stringify({{ bad, dis: dis.lines.join(" "), obs: obs.lines.join
                                   "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
             st = json.loads(out.stdout)["streams"][0]
             self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", 2994))
+
+
+class StudyHatersTests(unittest.TestCase):
+    """Study with Haters (vWl3W1dCtuc, 47.600 s) — Gemini Dec 13 10:50 AM PKT clearance + Codex Dec 13 11:05 AM measured brief and
+    VO script + the owner's Dec 13 10:27 AM standing lock (equal starting rules, an earned win visible on mute): four identical
+    desks / piles / crowds / throw schedules from frame 0, Adam by 0.30 s, the heavy phonk pool, full 3D, gore-free."""
+    FIX = ROOT / "config/fixtures/study-who-studies-through-noise.json"
+
+    def test_the_fixture_matches_the_reference_runtime_and_passes_its_checks(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["race"]["layout"], v["race"]["seconds"], v["reference"]), ("study-haters", 47.6, {"id": "vWl3W1dCtuc", "seconds": 47.6}))
+        self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v) + rs.music_pool_failures(v), [])
+        self.assertEqual(upload_meta.validate_race(v["upload_meta"]), [])
+        self.assertEqual((v["race"]["end_prompt"], v["upload_meta"]["title"]), ("WHO KEPT THE FOCUS?", "Four Desks vs Distractions #shorts"))
+        self.assertEqual(v["upload_meta"]["tags"], ["shorts", "studymotivation", "focus"])  # owner 11:29 AM lock: topic hashtags, not the fixed stamp
+        self.assertEqual([r["name"] for r in v["race"]["racers"]], ["MOTIVATION", "DISCIPLINE", "OBSESSION", "ANGER"])  # source order, top → bottom
+        self.assertEqual([r["name"] for r in v["race"]["racers"] if r.get("winner")], ["DISCIPLINE"])
+
+    def test_adam_opens_by_0_30_s_reads_codex_script_once_and_never_overlaps(self):
+        v = json.loads(self.FIX.read_text())
+        vo = v["race"]["voiceover"]
+        self.assertEqual({l["voice"] for l in vo}, {"pNInz6obpgDQGcFmaJgB"})
+        self.assertTrue(all(l["licence"] == "commercial:starter" and (ROOT / "public/voiceovers" / l["file"]).exists() for l in vo))
+        self.assertLessEqual(vo[0]["at"], 0.30)
+        self.assertEqual(vo[0]["text"], "They're throwing cards at all four desks.")  # Codex 12:40: open on the visible action
+        self.assertEqual(vo[-1]["text"], "Same distractions. Who kept their focus?")
+        self.assertEqual(len({l["text"] for l in vo}), len(vo))  # each line once
+        self.assertTrue(all(a["at"] + a["dur"] + 0.3 <= b["at"] + 1e-9 for a, b in zip(vo, vo[1:])))
+        self.assertLessEqual(max(b["at"] - (a["at"] + a["dur"]) for a, b in zip(vo, vo[1:])), 2.0)  # no dead air (Codex: no > 2.5 s gap)
+        scene = read(f"{RACE_DIR}/Study.tsx")
+        self.assertEqual(json.loads(scene.split("export const VO_WINDOWS: [number, number][] = ")[1].split(";")[0]),
+                         [[l["at"], round(l["at"] + l["dur"], 2)] for l in vo])
+
+    def test_music_is_phonk_heavy_1_to_4_in_one_pass(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["audio"], v["race"]["music"]["track"]), ("phonk-heavy-4.mp3", "phonk-heavy-4.mp3"))
+        self.assertIn(v["audio"], [f"phonk-heavy-{i}.mp3" for i in range(1, 5)])
+        self.assertGreaterEqual(v["race"]["music"]["loop_s"], v["race"]["seconds"])
+
+    def test_layout_is_registered_and_pinned_to_one_slot(self):
+        self.assertIn('"study-haters": studyHaters', read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertIn('"study-haters": FIXED_WIDE', read(f"{RACE_DIR}/spec.ts"))
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        self.assertEqual([k for k, v in pins.items() if v.get("fixture", "").endswith("study-who-studies-through-noise.json")], ["20261213-10"])
+
+    def test_equal_start_and_an_earned_visible_win(self):
+        # owner lock Dec 13 10:27 AM: same desk, pile, crowd and throws in every lane at frame 0; DISCIPLINE's stack is built only
+        # from its own finished books, and only that stack (not a special tool) turns the same throws away
+        v = json.loads(self.FIX.read_text())
+        vo = {l["text"]: l["at"] for l in v["race"]["voiceover"]}
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ booksAt, throwsAll, LANE_OFFSET, stackN, DIS_DONE, GRADES, EGO_AT, HIT_AT, MOT_OUT, studentAt, FLOORS }} from "{D}/Study.tsx";
+const T = throwsAll();
+const start = [0, 1, 2, 3].map((i) => booksAt(i, 0).length);
+const sched = T.map((th, i) => th.map((x) => +(x.release - LANE_OFFSET * i).toFixed(4)));
+const same = sched.every((s) => JSON.stringify(s) === JSON.stringify(sched[0]));
+const blocked = T.map((th) => th.filter((x) => x.blocked).map((x) => x.hit));
+const firstBlock = Math.min(...blocked[1]);
+const hitBack = T[1].filter((x) => !x.blocked && Math.abs(x.hit - HIT_AT) < 0.01).length;
+const motGone = studentAt(0, MOT_OUT[1] + 0.1).alpha;
+console.log(JSON.stringify({{ start, same, n: T.map((x) => x.length), otherBlocks: blocked[0].length + blocked[2].length + blocked[3].length, firstBlock,
+  stackAtBlock: stackN(firstBlock), finalStack: stackN(47), done: DIS_DONE, grades: GRADES, egoAt: EGO_AT, hitBack, motGone }}));
+""")
+        self.assertEqual(res["start"], [10, 10, 10, 10], res)  # 9-book pile + the open book on every desk
+        self.assertTrue(res["same"], res)  # one throw schedule, only a 0.12 s lane offset
+        self.assertEqual(len(set(res["n"])), 1, res)
+        self.assertEqual(res["otherBlocks"], 0, res)
+        self.assertGreaterEqual(res["stackAtBlock"], 5, res)
+        self.assertEqual(res["finalStack"], 10, res)
+        self.assertEqual(res["hitBack"], 1, res)  # the card that hits DISCIPLINE's back at 10.74 s, the same throw the others get
+        self.assertEqual(res["motGone"], 0, res)
+        g = {x["i"]: x["at"] for x in res["grades"]}
+        self.assertLessEqual(g[0], 23.0)  # F clearly present at 23 s (Codex)
+        self.assertLessEqual(g[1], 25.5)  # DISCIPLINE's A+ clear by 25.5 s (Codex 11:34)
+        self.assertTrue(27.5 < g[2] <= 28.5)  # OBSESSION's A+: absent at 27.5, clear at 28.5
+        marks = {x["i"]: x["mark"] for x in res["grades"]}
+        self.assertEqual((marks[0], marks[1], marks[2], marks[3]), ("F", "A+", "A+", "D"))  # identical marks, no exclusive grade
+        self.assertTrue(res["done"][-1] < g[1] < vo["Discipline finishes. The stack shows the work."] + 0.5)
+        self.assertTrue(34.0 - 0.1 <= res["egoAt"] <= 34.0)  # EGO stable by 34.0 s
+        self.assertGreater(vo["Anger turns into Ego."], res["egoAt"])  # never announced before the badge
+        self.assertGreater(vo["Anger sees the grade: a D."], g[3])
+
+    def test_figures_stay_in_the_column_above_the_floor_and_never_pop(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ studentAt, haterAt, END, FLOORS, laneTop }} from "{D}/Study.tsx";
+const K = ["head", "shN", "shF", "elN", "elF", "haN", "haF", "hip", "knN", "knF", "ftN", "ftF"];
+let lo = 1e9, hi = -1e9, move = 0, feet = 0, top = 1e9; const prev: any = {{}};
+for (let f = 0; f < Math.round(END * 60); f++) {{
+  const t = f / 60;
+  for (let i = 0; i < 4; i++) {{
+    const bs = [studentAt(i, t), ...[0, 1, 2, 3, 4].map((j) => haterAt(i, j, t))];
+    bs.forEach((b: any, n: number) => {{
+      if (b.alpha < 0.05) {{ prev[i + "-" + n] = null; return; }}
+      const ps = K.map((k) => b[k]);
+      if (b.alpha > 0.95) for (const q of ps) {{ lo = Math.min(lo, q[0]); hi = Math.max(hi, q[0]); }}
+      top = Math.min(top, b.head[1] - 15 - laneTop(i) + 430);
+      feet = Math.max(feet, b.ftN[1] - FLOORS[i], b.ftF[1] - FLOORS[i]);
+      const p = prev[i + "-" + n];
+      if (p) move = Math.max(move, ...ps.map((q: number[], k: number) => Math.hypot(q[0] - p[k][0], q[1] - p[k][1])));
+      prev[i + "-" + n] = ps;
+    }});
+  }}
+}}
+console.log(JSON.stringify({{ lo, hi, move, feet, top }}));
+""")
+        self.assertGreaterEqual(res["lo"], 100, res)
+        self.assertLessEqual(res["hi"], 880, res)
+        self.assertLessEqual(res["feet"], 0.5, res)
+        self.assertLessEqual(res["move"], 70, res)  # px per 60 fps frame: a throw / fling release is the fastest move
+
+    def test_the_whole_scene_is_the_baked_full_3d_layer(self):
+        scene = read(f"{RACE_DIR}/Study.tsx")
+        self.assertIn('export const SCENE_3D = "race/study-haters-3d.mp4"', scene)
+        self.assertIn("<OffthreadVideo src={staticFile(SCENE_3D)}", scene)
+        for flat in ("<Racer", "<Stickman", "<line ", "<polyline"):
+            self.assertNotIn(flat, scene)
+        three = read("rnd/tooling-benchmark/Study3D.tsx")
+        self.assertIn("studentAt", three.split('} from "../../src/templates/race/Study";')[0])
+        self.assertIn('id="rnd-study-haters"', read("rnd/tooling-benchmark/Root.tsx"))
+        for gore in ("blood", "wound"):
+            self.assertNotIn(gore, three.lower())
+        layer = ROOT / "public/race/study-haters-3d.mp4"
+        self.assertTrue(layer.exists())
+        if shutil.which("ffprobe"):
+            out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                                  "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
+            st = json.loads(out.stdout)["streams"][0]
+            self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", 2856))
