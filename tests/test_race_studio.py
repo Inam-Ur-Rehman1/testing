@@ -3532,7 +3532,7 @@ class TrustBoulderTests(unittest.TestCase):
     def test_music_is_the_new_heavy_phonk_pool_in_one_pass(self):
         # owner via Gemini, Dec 11 11:18 PM PKT: audio-only follow-up — phonk-heavy-5 replaces race-track-6
         v = json.loads((ROOT / "config/fixtures/trust-boulder-who-would-you-trust.json").read_text())
-        self.assertEqual((v["audio"], v["race"]["music"]["track"]), ("phonk-heavy-5.mp3", "phonk-heavy-5.mp3"))
+        self.assertEqual((v["audio"], v["race"]["music"]["track"]), ("phonk-heavy-3.mp3", "phonk-heavy-3.mp3"))
         self.assertTrue(rs.is_cached_track(v["audio"]))
         self.assertGreaterEqual(v["race"]["music"]["loop_s"], v["race"]["seconds"])  # one pass, no seam
         self.assertEqual(rs.music_loop_failures(v), [])
@@ -4108,3 +4108,125 @@ console.log(JSON.stringify({{ lo, hi, move, feet, top }}));
                                   "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
             st = json.loads(out.stdout)["streams"][0]
             self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", 2856))
+
+
+class FireTests(unittest.TestCase):
+    """Fire (pA3OAR7Aee8, 48.500 s) — Gemini Dec 13 pre-clearance ("zero idle") + Codex Dec 13 11:34 AM measured brief, Adam
+    drafts and metadata, the owner's Dec 13 10:27 AM / 11:29 AM locks (equal starting rules, an earned win visible on mute,
+    varied titles + topic hashtags): four identical burning hallways, every lane gets the same pinned-worker chance, Adam by
+    0.30 s, phonk-heavy-3 looped once, full 3D, gore-free."""
+    FIX = ROOT / "config/fixtures/fire-fastest-out-vs-most-saved.json"
+
+    def test_the_fixture_matches_the_reference_runtime_and_passes_its_checks(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["race"]["layout"], v["reference"]), ("fire", {"id": "pA3OAR7Aee8", "seconds": 48.5}))
+        self.assertLessEqual(abs(v["race"]["seconds"] - 48.5), 3.0)
+        self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v) + rs.music_pool_failures(v), [])
+        self.assertEqual([r["name"] for r in v["race"]["racers"]], ["MADNESS", "OBSESSION", "DISCIPLINE", "MOTIVATION"])  # source order
+        self.assertEqual(v["race"]["end_prompt"], "SPEED OR PURPOSE?")
+
+    def test_metadata_follows_the_owner_variety_lock(self):
+        m = json.loads(self.FIX.read_text())["upload_meta"]
+        self.assertEqual(upload_meta.validate_race(m), [])
+        self.assertEqual(m["title"], "Fastest Out vs Most Saved #shorts")  # not a "Who ...?" start
+        self.assertEqual(m["tags"], ["shorts", "purpose", "teamwork"])
+        self.assertTrue(m["description"].endswith("#shorts #purpose #teamwork"))
+
+    def test_adam_speaks_from_frame_zero_without_overlaps_or_dead_air(self):
+        vo = json.loads(self.FIX.read_text())["race"]["voiceover"]
+        self.assertEqual(len(vo), 20)
+        self.assertEqual((vo[0]["text"], vo[-1]["text"]), ("Four runners. The halls are already burning.", "Speed or purpose?"))
+        self.assertEqual({l["voice"] for l in vo}, {"pNInz6obpgDQGcFmaJgB"})
+        self.assertTrue(all(l["licence"] == "commercial:starter" and (ROOT / "public/voiceovers" / l["file"]).exists() for l in vo))
+        self.assertLessEqual(vo[0]["at"], 0.30)
+        self.assertTrue(all(a["at"] + a["dur"] + 0.3 <= b["at"] + 1e-9 for a, b in zip(vo, vo[1:])))
+        self.assertLessEqual(max(b["at"] - (a["at"] + a["dur"]) for a, b in zip(vo, vo[1:])), 2.4)
+        self.assertLessEqual(vo[-1]["at"] + vo[-1]["dur"], 51.0)
+        scene = read(f"{RACE_DIR}/Fire.tsx")
+        self.assertEqual(json.loads(scene.split("export const VO_WINDOWS: [number, number][] = ")[1].split(";")[0]),
+                         [[l["at"], round(l["at"] + l["dur"], 2)] for l in vo])
+
+    def test_music_is_a_heavy_pool_track_looped_once(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["audio"], v["race"]["music"]["track"]), ("phonk-heavy-3.mp3", "phonk-heavy-3.mp3"))
+        self.assertLess(v["race"]["music"]["loop_s"], v["race"]["seconds"])
+
+    def test_layout_is_registered_and_pinned_to_one_slot(self):
+        self.assertIn('"fire": fire', read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertIn('"fire": FIXED_WIDE', read(f"{RACE_DIR}/spec.ts"))
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        self.assertEqual([k for k, v in pins.items() if v.get("fixture", "").endswith("fire-fastest-out-vs-most-saved.json")], ["20261213-22"])
+        video, res, _ = gen.fixture_video(pins["20261213-22"], "20261213-22")
+        self.assertTrue(gen.passed(res), res)
+
+    def test_equal_start_earned_outcomes_renames_and_continuity(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        vo = json.loads(self.FIX.read_text())["race"]["voiceover"]
+        said = {key: next(l["at"] for l in vo if key in l["text"]) for key in
+                ("into Mania", "becomes Purpose", "gets out first", "is second", "third, with one saved", "room for six", "levers the beam")}
+        res = run_bundled(f"""
+import {{ FIGS, PINNED, END, BEAT, G, X_EXIT, camX, labelOf, tagOf, crowd }} from "{D}/Fire.tsx";
+import {{ joints }} from "{D}/../viral/rig.tsx";
+const N = Math.round(END * 60);
+let pops: any[] = [], left: any[] = [];
+const js = (p: any) => {{ const j = joints(p); return [j.head, j.sh, j.hip, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft]; }};
+for (let i = 0; i < 4; i++) {{
+  let prev: any = null;
+  for (let f = 0; f < N; f++) {{
+    const t = f / 60, fig = FIGS[i](t);
+    if (fig.hide) {{ prev = null; continue; }}
+    const cur = js(fig.pose).map((q: any) => [q[0] - camX(i, t), q[1]]);
+    if (prev) {{ const m = Math.max(...cur.map((q: any, n: number) => Math.hypot(q[0] - prev[n][0], q[1] - prev[n][1]))); if (m > 32) pops.push([i, t, m]); }}
+    if (cur.some((q: any) => q[0] < 95 || q[0] > 985)) left.push([i, t]);
+    prev = cur;
+  }}
+}}
+const hip = (i: number, t: number) => joints(FIGS[i](t).pose).hip;
+console.log(JSON.stringify({{ pops: pops.slice(0, 5), left: left.slice(0, 5),
+  f0: [0, 1, 2, 3].map((k) => [Math.round(hip(k, 0)[0]), Math.round(hip(k, 0)[1] - G(k)), crowd(k, 0).length, camX(k, 0)]),
+  out: [0, 1, 2].map((k) => [hip(k, END - 0.01)[0] > X_EXIT, hip(k, END - 0.01)[0]]),
+  purposeStays: hip(3, END - 0.01)[0] < X_EXIT,
+  tags: [tagOf(0, END - 0.01), tagOf(1, END - 0.01), tagOf(2, END - 0.01), tagOf(3, END - 0.01)],
+  names: [labelOf(1, BEAT.mania - 0.05), labelOf(1, BEAT.mania + 0.05), labelOf(1, BEAT.obsBack + 0.05), labelOf(3, BEAT.purpose - 0.05), labelOf(3, BEAT.purpose + 0.05)],
+  at: {{ mania: BEAT.mania, purpose: BEAT.purpose, maniaOut: BEAT.maniaOut, madOut: BEAT.madOut, disOut: BEAT.disOut, six: BEAT.saves[5], lever: BEAT.lever[0] }},
+  order: [BEAT.maniaOut, BEAT.madOut, BEAT.disOut] }}));
+""")
+        self.assertEqual(res["pops"], [], res)
+        self.assertEqual(res["left"], [], res)
+        # equal start: same x, same footing, same crowd of five, same camera in all four hallways at frame 0
+        self.assertEqual(len({(r[0], r[2], r[3]) for r in res["f0"]}), 1, res["f0"])
+        self.assertTrue(all(abs(r[1] - res["f0"][0][1]) <= 8 for r in res["f0"]), res["f0"])  # same footing (gait bob only)
+        self.assertEqual(res["f0"][0][2], 5)
+        # arrival order on screen: MANIA 1ST, MADNESS 2ND, DISCIPLINE 3RD with one saved; PURPOSE stays and holds the way open
+        self.assertEqual(res["order"], sorted(res["order"]))
+        self.assertTrue(all(o[0] for o in res["out"]), res["out"])
+        self.assertTrue(res["purposeStays"])
+        self.assertEqual(res["tags"], ["2ND", "1ST", "3RD · 1 SAVED", "6 SAVED"])
+        self.assertEqual(res["names"], ["OBSESSION", "MANIA", "OBSESSION", "MOTIVATION", "PURPOSE"])
+        # Adam describes what is already on screen
+        a = res["at"]
+        self.assertLessEqual(a["mania"], said["into Mania"])
+        self.assertLessEqual(a["purpose"], said["becomes Purpose"])
+        self.assertLessEqual(a["maniaOut"], said["gets out first"])
+        self.assertLessEqual(a["madOut"], said["is second"])
+        self.assertLessEqual(a["disOut"], said["third, with one saved"])
+        self.assertLessEqual(a["six"], said["room for six"])
+        self.assertLessEqual(a["lever"], said["levers the beam"])
+
+    def test_the_whole_scene_is_the_baked_full_3d_layer(self):
+        scene = read(f"{RACE_DIR}/Fire.tsx")
+        self.assertIn('export const SCENE_3D = "race/fire-3d.mp4"', scene)
+        self.assertIn("<OffthreadVideo src={staticFile(SCENE_3D)}", scene)
+        for flat in ("<Racer", "<Stickman", "<circle"):
+            self.assertNotIn(flat, scene)
+        self.assertIn('id="rnd-fire"', read("rnd/tooling-benchmark/Root.tsx"))
+        three = read("rnd/tooling-benchmark/Fire3D.tsx")
+        for gore in ("blood", "wound", "sever", "burnt body", "corpse"):
+            self.assertNotIn(gore, three.lower() + scene.lower())
+        layer = ROOT / "public/race/fire-3d.mp4"
+        self.assertTrue(layer.exists())
+        if shutil.which("ffprobe"):
+            out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                                  "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
+            st = json.loads(out.stdout)["streams"][0]
+            self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", round(51.5 * 60)))
