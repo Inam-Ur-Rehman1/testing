@@ -4108,3 +4108,161 @@ console.log(JSON.stringify({{ lo, hi, move, feet, top }}));
                                   "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
             st = json.loads(out.stdout)["streams"][0]
             self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", 2856))
+
+
+class IceBathTests(unittest.TestCase):
+    """Motivation vs Ego vs Discipline vs Obsession: 365 Days Ice Bath (FwABIobAVzE, 52.067 s) — Gemini Dec 13 10:50 AM / 4:15 PM PKT
+    [SCRIPT APPROVED FOR CLAUDE CODE: ICE BATH], Codex Dec 13 11:34 AM PKT measured brief + Adam draft, Claude storyboard 4:25 PM,
+    owner locks Dec 13 (equal start, an earned win visible on mute, topic hashtags, phonk only, full 3D, hero good / others bad):
+    four identical tubs and one clock rule, live day cards instead of blackouts, weather on every lane, NO SHOW / OUT / GAVE UP,
+    Adam by 0.30 s, phonk-heavy-1 looped once, a stylized habit metaphor (no exposure advice)."""
+    FIX = ROOT / "config/fixtures/ice-bath-same-start-different-habits.json"
+    SCRIPT = ["Same four tubs. The clock starts together.", "Motivation gets out first.", "Ego follows.", "Discipline stops, and plans to come back.",
+              "Obsession stays.", "Thirty days later.", "Motivation doesn't get in this time.", "Ego is back out. Discipline and Obsession keep going.",
+              "Discipline builds on the last day.", "A hundred days later.", "Rain arrives; Motivation sits it out.", "Ego quits sooner again.",
+              "Discipline is still showing up.", "Obsession stays longer.", "One year later.", "Snow falls. Two tubs are empty.",
+              "Discipline and Obsession are still here.", "Discipline steps out. Obsession stays the longest.", "One kept a routine. One chased the longest time."]
+
+    def test_the_fixture_matches_the_reference_runtime_and_passes_its_checks(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["race"]["layout"], v["reference"]), ("ice-bath", {"id": "FwABIobAVzE", "seconds": 52.067}))
+        self.assertLessEqual(abs(v["race"]["seconds"] - 52.067), 3.0)
+        self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v) + rs.music_pool_failures(v), [])
+        self.assertEqual([r["name"] for r in v["race"]["racers"]], ["MOTIVATION", "EGO", "DISCIPLINE", "OBSESSION"])  # source order, left → right
+        self.assertEqual(v["race"]["end_prompt"], "WHICH HABIT LASTED?")
+
+    def test_metadata_follows_the_owner_variety_lock(self):
+        m = json.loads(self.FIX.read_text())["upload_meta"]
+        self.assertEqual(upload_meta.validate_race(m), [])
+        self.assertEqual(m["title"], "Same Start, Different Habits #shorts")
+        self.assertFalse(m["title"].startswith("Who"))
+        self.assertEqual(m["tags"], ["shorts", "habits", "consistency"])
+        self.assertTrue(m["description"].endswith("#shorts #habits #consistency"))
+        self.assertNotIn("#stickman", m["description"])
+        for claim in ("health", "immune", "recovery", "minutes", "degrees", "burn fat", "doctor"):
+            self.assertNotIn(claim, json.dumps(m).lower())  # a habit metaphor, never cold-exposure advice
+
+    def test_adam_speaks_the_script_from_frame_zero_without_overlaps_or_dead_air(self):
+        v = json.loads(self.FIX.read_text())
+        vo = v["race"]["voiceover"]
+        self.assertEqual([l["text"] for l in vo], self.SCRIPT)
+        self.assertEqual({l["voice"] for l in vo}, {"pNInz6obpgDQGcFmaJgB"})
+        self.assertTrue(all(l["licence"] == "commercial:starter" and (ROOT / "public/voiceovers" / l["file"]).exists() for l in vo))
+        self.assertLessEqual(vo[0]["at"], 0.30)
+        self.assertTrue(all(a["at"] + a["dur"] + 0.3 <= b["at"] + 1e-9 for a, b in zip(vo, vo[1:])))
+        self.assertLessEqual(max(b["at"] - (a["at"] + a["dur"]) for a, b in zip(vo, vo[1:])), 2.4)  # no dead air > 2.5 s
+        scene = read(f"{RACE_DIR}/IceBath.tsx")
+        self.assertEqual(json.loads(scene.split("export const VO_WINDOWS: [number, number][] = ")[1].split(";")[0]),
+                         [[l["at"], round(l["at"] + l["dur"], 2)] for l in vo])
+
+    def test_music_is_a_heavy_pool_track_looped_once(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["audio"], v["race"]["music"]["track"]), ("phonk-heavy-1.mp3", "phonk-heavy-1.mp3"))
+        self.assertLess(v["race"]["music"]["loop_s"], v["race"]["seconds"])
+        short = json.loads(json.dumps(v)); short["race"]["music"].pop("loop_s")
+        self.assertTrue(rs.music_pool_failures(short))
+
+    def test_layout_is_registered_and_pinned_to_one_slot(self):
+        self.assertIn('"ice-bath": iceBath', read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertIn('"ice-bath": FIXED_WIDE', read(f"{RACE_DIR}/spec.ts"))
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        self.assertEqual([k for k, v in pins.items() if v.get("fixture", "").endswith("ice-bath-same-start-different-habits.json")], ["20261214-04"])
+        video, res, _ = gen.fixture_video(pins["20261214-04"], "20261214-04")
+        self.assertTrue(gen.passed(res), res)
+
+    def test_equal_rules_one_clock_earned_outcome_and_continuity(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        v = json.loads(self.FIX.read_text())
+        cue = {k: next(l["at"] for l in v["race"]["voiceover"] if k in l["text"]) for k in
+               ("Motivation gets out", "Ego follows", "Discipline stops", "Obsession stays.", "doesn't get in", "Ego is back out", "builds on",
+                "Rain arrives", "quits sooner", "Obsession stays longer", "Two tubs", "Discipline steps out", "One kept")}
+        res = run_bundled(f"""
+import {{ END, DAYS, TIMES, KIND, CARD_LEN, LANES, TUB, CLOCK, PILL, bodyAt, clockAt, freezeAt, inWater, segAt, pillY, project, rainK, snowK, hudDay }} from "{D}/IceBath.tsx";
+const N = Math.round(END * 60);
+const J = ["head", "shL", "shR", "elL", "elR", "haL", "haR", "hip", "knL", "knR", "ftL", "ftR"] as const;
+let pops: any[] = [], out: any[] = [], wall: any[] = [], pillHit: any[] = [], resetUnderCard: any[] = [];
+for (let i = 0; i < 4; i++) {{
+  let prev: any = null;
+  for (let f = 0; f < N; f++) {{
+    const t = f / 60, b = bodyAt(i, t);
+    if (b.vis < 0.05) {{ prev = null; continue; }}
+    const cur = J.map((k) => project(b[k]));
+    if (prev) {{ const m = Math.max(...cur.map((q: any, n: number) => Math.hypot(q.x - prev[n].x, q.y - prev[n].y))); if (m > 40) pops.push([i, t, Math.round(m)]); }}
+    if (cur.some((q: any) => q.x < 100 || q.x > 880)) out.push([i, t]);
+    const s = segAt(i, t).k;
+    if (s === "sit" || s === "exit" || s === "enter") for (const k of ["knL", "knR", "ftL", "ftR"] as const) {{ const p = b[k]; if (p[1] > TUB.rim + 6 && Math.hypot(p[0] - LANES[i], p[2]) > TUB.r) wall.push([i, t, k]); }}
+    prev = cur;
+  }}
+}}
+for (let f = 0; f < N; f += 6) {{ const t = f / 60; const ys = [0, 1, 2, 3].map((i) => pillY(i, t)); if (ys.some((y) => y < PILL.minY - 0.01)) pillHit.push(t); }}
+for (let d = 1; d < DAYS.length; d++) {{ const c = DAYS[d].card; for (let i = 0; i < 4; i++) if (clockAt(i, c + 0.5).value === "0.0" && TIMES[i][d - 1] !== null) resetUnderCard.push([i, d]); }}
+const st = (i: number, t: number) => clockAt(i, t).status;
+console.log(JSON.stringify({{ pops: pops.slice(0, 6), out: out.slice(0, 6), wall: wall.slice(0, 6), pillHit: pillHit.slice(0, 3), resetUnderCard,
+  f0: [0, 1, 2, 3].map((i) => [clockAt(i, 0).value, clockAt(i, 0).running, inWater(i, 0)]),
+  freeze: [0, 1, 2, 3].map((i) => DAYS.map((_, d) => {{ const f = freezeAt(i, d); if (f === null) return null; const b = bodyAt(i, f + 1 / 120); return [clockAt(i, f - 0.02).running, clockAt(i, f + 0.02).value, clockAt(i, d + 1 < DAYS.length ? DAYS[d + 1].card - 0.05 : END - 0.05).value, b.hip[1] < TUB.rim, inWater(i, f + 0.02)]; }})),
+  status: [[st(0, 3.0), st(1, 5.0), st(2, 6.0), st(3, 12.7)], [st(0, 15.5), st(1, 17.0), st(2, 22.0), st(3, 23.5)], [st(0, 27), st(1, 28), st(2, 34.2), st(3, 36.5)], [st(0, 40), st(1, 40), st(2, 46.6), st(3, 52)]],
+  starts: DAYS.map((d) => [d.start, [0, 1, 2, 3].map((i) => segAt(i, d.start + 0.01).k)]),
+  times: TIMES, freezes: [0, 1, 2, 3].map((i) => DAYS.map((_, d) => freezeAt(i, d))), cards: DAYS.map((d) => d.card), cardLen: CARD_LEN, kind: KIND,
+  weather: [rainK(20), rainK(30), snowK(30), snowK(45), rainK(45)], hud: [hudDay(DAYS[1].card + 0.5), hudDay(DAYS[1].card + CARD_LEN + 0.01)],
+  clockBoxes: LANES.map((x) => [x - CLOCK.w / 2, x + CLOCK.w / 2]) }}));
+""")
+        self.assertEqual(res["pops"], [], res["pops"])
+        self.assertEqual(res["out"], [], res["out"])  # every character stays inside the x 100–880 column
+        self.assertEqual(res["wall"], [], res["wall"])  # legs never poke through a tub wall
+        self.assertEqual(res["pillHit"], [])
+        # equal start: all four in identical tubs, every clock at 0.0 and running from frame 0
+        self.assertEqual(res["f0"], [["0.0", True, True]] * 4)
+        for row in res["starts"][1:]:  # a new day starts with everyone who showed up already seated, together
+            self.assertTrue(all(k in ("sit", "hidden") for k in row[1]), row)
+        # one clock rule: it runs while in the water, freezes the frame the hips clear the rim, holds, and never resets under a card
+        for i, days in enumerate(res["freeze"]):
+            for d, fz in enumerate(days):
+                if fz is None:
+                    continue
+                running_before, at_freeze, later, hips_over_rim, still_in = fz
+                self.assertTrue(running_before and hips_over_rim and not still_in, (i, d, fz))
+                self.assertEqual(at_freeze, later, (i, d))
+                self.assertEqual(float(later), res["times"][i][d])
+        self.assertEqual(res["resetUnderCard"], [])
+        self.assertEqual(res["hud"], [0, 1])  # the header / clocks switch only once the card has cleared
+        self.assertEqual(res["status"], [["GAVE UP", "GAVE UP", "OUT", "OUT"], ["NO SHOW", "GAVE UP", "OUT", "OUT"],
+                                         ["NO SHOW", "GAVE UP", "OUT", "OUT"], ["NO SHOW", "NO SHOW", "OUT", "OUT"]])
+        T = res["times"]
+        # the earned outcome, on mute: DISCIPLINE shows up all four days and builds a little each time; EGO quits sooner each time;
+        # OBSESSION is the last one out every day and its Day 365 is its longest; MOTIVATION never comes back
+        self.assertTrue(all(x is not None for x in T[2]) and T[2] == sorted(T[2]) and len(set(T[2])) == 4)
+        self.assertEqual(T[0][1:], [None, None, None])
+        self.assertTrue(T[1][0] > T[1][1] > T[1][2] and T[1][3] is None)
+        self.assertTrue(all(T[3][d] > T[2][d] for d in range(4)) and T[3][3] == max(T[3]))
+        # weather changes for every lane at once (one shared sky): rain on Day 100 only, snow from Day 365
+        self.assertEqual([round(x, 2) for x in res["weather"]], [0, 1, 0, 1, 0])
+        self.assertTrue(all(b[1] + 20 <= a[0] for b, a in zip(res["clockBoxes"], res["clockBoxes"][1:])))  # ≥ 20 px between cards
+        self.assertTrue(res["clockBoxes"][0][0] >= 100 and res["clockBoxes"][-1][1] <= 880)
+        # Adam describes what is already on screen
+        F = res["freezes"]
+        for key, at in (("Motivation gets out", F[0][0]), ("Ego follows", F[1][0]), ("Discipline stops", F[2][0]), ("Ego is back out", F[1][1]),
+                        ("builds on", F[2][1]), ("quits sooner", F[1][2]), ("Obsession stays longer", F[2][2]), ("Discipline steps out", F[2][3])):
+            self.assertLess(at, cue[key], key)
+        self.assertGreater(F[3][0] - 0.45, cue["Obsession stays."] + 1.3)  # OBSESSION is still in while Adam says it stays
+        self.assertGreater(F[3][3] - 0.45, cue["Discipline steps out"] + 3.5)
+        self.assertGreaterEqual(cue["doesn't get in"], res["cards"][1] + res["cardLen"])
+        self.assertGreaterEqual(cue["Rain arrives"], res["cards"][2] + res["cardLen"])
+        self.assertGreaterEqual(cue["Two tubs"], res["cards"][3] + res["cardLen"])
+
+    def test_the_whole_scene_is_the_baked_full_3d_layer(self):
+        scene = read(f"{RACE_DIR}/IceBath.tsx")
+        self.assertIn('export const SCENE_3D = "race/ice-bath-3d.mp4"', scene)
+        self.assertIn("<OffthreadVideo src={staticFile(SCENE_3D)}", scene)
+        for flat in ("<Racer", "<Stickman", "<circle"):
+            self.assertNotIn(flat, scene)
+        three = read("rnd/tooling-benchmark/IceBath3D.tsx")
+        self.assertIn('id="rnd-ice-bath"', read("rnd/tooling-benchmark/Root.tsx"))
+        for bad in ("blood", "wound", "hypotherm", "faint", "drown"):
+            self.assertNotIn(bad, three.lower() + scene.lower())
+        layer = ROOT / "public/race/ice-bath-3d.mp4"
+        self.assertTrue(layer.exists())
+        if shutil.which("ffprobe"):
+            out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                                  "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
+            st = json.loads(out.stdout)["streams"][0]
+            self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", round(54.9 * 60)))
