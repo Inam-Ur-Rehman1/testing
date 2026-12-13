@@ -1150,6 +1150,26 @@
       "slot": "20261212-22",
       "source": "daily",
       "pinned_fixture": "config/fixtures/crushing-room-who-finds-a-way.json"
+    },
+    {
+      "key": "one-bar:MOTIVATION|DISCIPLINE|OBSESSION",
+      "format": "race",
+      "layout": "one-bar",
+      "racers": [
+        "MOTIVATION",
+        "DISCIPLINE",
+        "OBSESSION"
+      ],
+      "winner": "DISCIPLINE",
+      "spotlight_palette": "cool-cyan",
+      "music": "phonk-heavy-1.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "one-bar-who-keeps-showing-up",
+      "date": "2026-12-13",
+      "slot": "20261213-04",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/one-bar-who-keeps-showing-up.json"
     }
   ]
 }
