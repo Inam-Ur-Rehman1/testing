@@ -1597,6 +1597,8 @@ class LifeDoesntGetEasierTests(unittest.TestCase):
         """The actual release path (release_block → fixture_video) on a temporary new pin: one valid fixture, then a retired
         track, an absent asset, a missing / mismatched track field and no eligible pool are each refused before any write."""
         slot, good = "20991231-10", json.loads(self.FIX.read_text())
+        self.addCleanup(setattr, gen, "METADATA_LOCK_FROM", gen.METADATA_LOCK_FROM)
+        gen.METADATA_LOCK_FROM = "99991231-22"  # a legacy (#shorts) fixture on a 2099 slot: this test covers the music gate only
         cases = {"valid": lambda v: v}
         def retired(v): v["audio"] = v["race"]["music"]["track"] = "race-track-5.mp3"; return v
         def absent(v): v["audio"] = v["race"]["music"]["track"] = "phonk-heavy-9.mp3"; return v
@@ -2375,6 +2377,8 @@ class PinnedFixtureGateTests(unittest.TestCase):
     def setUp(self):
         spec = importlib.util.spec_from_file_location("agd_gate", ROOT / "scripts/auto-generate-daily.py")
         self.agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(self.agd)
+        # these gates are exercised with legacy (#shorts) fixtures on 2099 slots; the owner metadata lock has its own tests (FireTests)
+        self.agd.METADATA_LOCK_FROM = "99991231-22"
         self.tmp = Path(tempfile.mkdtemp())
         self.hist = json.loads((ROOT / "history/used-topics.json").read_text())
         self.written = []
@@ -2426,6 +2430,8 @@ class SlotHoldTests(unittest.TestCase):
     def setUp(self):
         spec = importlib.util.spec_from_file_location("agd_hold", ROOT / "scripts/auto-generate-daily.py")
         self.agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(self.agd)
+        # these gates are exercised with legacy (#shorts) fixtures on 2099 slots; the owner metadata lock has its own tests (FireTests)
+        self.agd.METADATA_LOCK_FROM = "99991231-22"
         self.tmp = Path(tempfile.mkdtemp())
         pins = self.tmp / "pins.json"
         pins.write_text(json.dumps({"20991231-20": {"hold": True, "why": "test"}}))
@@ -2479,6 +2485,8 @@ class VoiceLockTests(unittest.TestCase):
     def setUp(self):
         spec = importlib.util.spec_from_file_location("agd_lock", ROOT / "scripts/auto-generate-daily.py")
         self.agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(self.agd)
+        # these gates are exercised with legacy (#shorts) fixtures on 2099 slots; the owner metadata lock has its own tests (FireTests)
+        self.agd.METADATA_LOCK_FROM = "99991231-22"
         self.assertEqual(self.agd.VOICE_LOCK_FROM, "20261210-20")  # 1:00 AM PKT Dec 11
         self.tmp = Path(tempfile.mkdtemp())
         self.pins = self.tmp / "pins.json"; self.pins.write_text("{}")
@@ -4108,3 +4116,174 @@ console.log(JSON.stringify({{ lo, hi, move, feet, top }}));
                                   "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
             st = json.loads(out.stdout)["streams"][0]
             self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", 2856))
+
+
+class FireTests(unittest.TestCase):
+    """Fire (pA3OAR7Aee8, 48.500 s) — Gemini Dec 13 pre-clearance ("zero idle") + Codex Dec 13 11:34 AM measured brief, Adam
+    drafts and metadata, the owner's Dec 13 10:27 AM / 11:29 AM locks (equal starting rules, an earned win visible on mute,
+    varied titles + topic hashtags): four identical burning hallways, every lane gets the same pinned-worker chance, Adam by
+    0.30 s, phonk-heavy-3 looped once, full 3D, gore-free."""
+    FIX = ROOT / "config/fixtures/fire-fastest-out-vs-most-saved.json"
+
+    def test_the_fixture_matches_the_reference_runtime_and_passes_its_checks(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["race"]["layout"], v["reference"]), ("fire", {"id": "pA3OAR7Aee8", "seconds": 48.5}))
+        self.assertLessEqual(abs(v["race"]["seconds"] - 48.5), 3.0)
+        self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v) + rs.music_pool_failures(v), [])
+        self.assertEqual([r["name"] for r in v["race"]["racers"]], ["MADNESS", "OBSESSION", "DISCIPLINE", "MOTIVATION"])  # source order
+        self.assertEqual(v["race"]["end_prompt"], "SPEED OR PURPOSE?")
+
+    def test_metadata_follows_the_owner_variety_lock(self):
+        m = json.loads(self.FIX.read_text())["upload_meta"]
+        self.assertEqual(upload_meta.validate_race(m), [])
+        # owner lock Dec 13 7:45 PM PKT: zero #shorts anywhere, a clean title, fresh topic hashtags, 3–5 story keywords
+        self.assertEqual(m["title"], "Fastest Out vs Most Saved")  # not a "Who ...?" start
+        self.assertEqual(m["description"], "Being first out and getting others out aren't the same win. #purpose #teamwork #mindsetshift")
+        self.assertEqual(m["tags"], ["purpose", "teamwork", "mindset shift", "fire escape", "helping others"])
+        self.assertNotIn("shorts", json.dumps(m).lower())
+        for bad in (dict(m, title=m["title"] + " #shorts"), dict(m, tags=["shorts"] + m["tags"][:3]),
+                    dict(m, description="Same win. #motivation #discipline #mindset"), dict(m, tags=["purpose", "teamwork"])):
+            self.assertTrue(upload_meta.validate_race(bad), bad)
+        self.assertEqual(upload_meta.validate_race_clean(m), [])
+        # the sidecar actually emitted for the upload (upload_meta.write, as write-upload-meta.py runs it) is the clean one
+        with tempfile.TemporaryDirectory() as d:
+            side = json.loads(upload_meta.write(json.loads(self.FIX.read_text()), d).read_text())
+        self.assertEqual(side, m)
+        self.assertEqual(upload_meta.validate_race_clean(side), [])
+        # the release gate on this slot never falls through to the legacy #shorts rules, even for a fully legacy shape
+        pin = json.loads(read("config/slot-pins.json"))["20261213-22"]
+        video, res, _ = gen.fixture_video(pin, "20261213-22")
+        self.assertTrue(gen.passed(res), res)
+        legacy = dict(m, title=m["title"] + " #shorts", description="Being first out and getting others out aren't the same win.\n"
+                      "Speed or purpose? #shorts #purpose #teamwork", tags=["shorts", "purpose", "teamwork"])
+        self.assertEqual(upload_meta.validate_race(legacy), [])  # what the legacy branch would still accept
+        fix = json.loads(self.FIX.read_text())
+        for bad in (legacy, dict(m, title=m["title"] + " #shorts"), dict(m, tags=m["tags"][:4] + ["shorts"]),
+                    dict(m, description=m["description"] + " #shorts")):
+            with tempfile.TemporaryDirectory() as d:
+                root = Path(d); (root / "fx.json").write_text(json.dumps(dict(fix, upload_meta=bad)))
+                with mock.patch.object(gen, "ROOT", root):
+                    _, res, _ = gen.fixture_video({"fixture": "fx.json"}, "20261213-22")
+            self.assertTrue(res["honest_metadata"], bad)
+            self.assertFalse(gen.passed(res), bad)
+
+    def test_adam_speaks_from_frame_zero_without_overlaps_or_dead_air(self):
+        vo = json.loads(self.FIX.read_text())["race"]["voiceover"]
+        self.assertEqual(len(vo), 20)
+        self.assertEqual((vo[0]["text"], vo[-1]["text"]), ("Four runners. The halls are already burning.", "Speed or purpose?"))
+        self.assertEqual({l["voice"] for l in vo}, {"pNInz6obpgDQGcFmaJgB"})
+        self.assertTrue(all(l["licence"] == "commercial:starter" and (ROOT / "public/voiceovers" / l["file"]).exists() for l in vo))
+        self.assertLessEqual(vo[0]["at"], 0.30)
+        self.assertTrue(all(a["at"] + a["dur"] + 0.3 <= b["at"] + 1e-9 for a, b in zip(vo, vo[1:])))
+        self.assertLessEqual(max(b["at"] - (a["at"] + a["dur"]) for a, b in zip(vo, vo[1:])), 2.4)
+        self.assertLessEqual(vo[-1]["at"] + vo[-1]["dur"], 51.0)
+        scene = read(f"{RACE_DIR}/Fire.tsx")
+        self.assertEqual(json.loads(scene.split("export const VO_WINDOWS: [number, number][] = ")[1].split(";")[0]),
+                         [[l["at"], round(l["at"] + l["dur"], 2)] for l in vo])
+
+    def test_music_is_a_heavy_pool_track_looped_once(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["audio"], v["race"]["music"]["track"]), ("phonk-heavy-3.mp3", "phonk-heavy-3.mp3"))
+        self.assertLess(v["race"]["music"]["loop_s"], v["race"]["seconds"])
+
+    def test_layout_is_registered_and_pinned_to_one_slot(self):
+        self.assertIn('"fire": fire', read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertIn('"fire": FIXED_WIDE', read(f"{RACE_DIR}/spec.ts"))
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        self.assertEqual([k for k, v in pins.items() if v.get("fixture", "").endswith("fire-fastest-out-vs-most-saved.json")], ["20261213-22"])
+        video, res, _ = gen.fixture_video(pins["20261213-22"], "20261213-22")
+        self.assertTrue(gen.passed(res), res)
+
+    def test_equal_start_earned_outcomes_renames_and_continuity(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        vo = json.loads(self.FIX.read_text())["race"]["voiceover"]
+        said = {key: next(l["at"] for l in vo if key in l["text"]) for key in
+                ("into Mania", "becomes Purpose", "gets out first", "is second", "third, with one saved", "room for six", "levers the beam")}
+        res = run_bundled(f"""
+import {{ FIGS, PINNED, END, BEAT, G, X_EXIT, SLAB, SLAB_FAR, camX, labelOf, tagOf, crowd, crowdAll, saveTimes }} from "{D}/Fire.tsx";
+import {{ joints }} from "{D}/../viral/rig.tsx";
+const N = Math.round(END * 60);
+let pops: any[] = [], left: any[] = [];
+const js = (p: any) => {{ const j = joints(p); return [j.head, j.sh, j.hip, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft]; }};
+for (let i = 0; i < 4; i++) {{
+  let prev: any = null;
+  for (let f = 0; f < N; f++) {{
+    const t = f / 60, fig = FIGS[i](t);
+    if (fig.hide) {{ prev = null; continue; }}
+    const cur = js(fig.pose).map((q: any) => [q[0] - camX(i, t), q[1]]);
+    if (prev) {{ const m = Math.max(...cur.map((q: any, n: number) => Math.hypot(q[0] - prev[n][0], q[1] - prev[n][1]))); if (m > 32) pops.push([i, t, m]); }}
+    if (cur.some((q: any) => q[0] < 95 || q[0] > 985)) left.push([i, t]);
+    prev = cur;
+  }}
+}}
+const hip = (i: number, t: number) => joints(FIGS[i](t).pose).hip;
+console.log(JSON.stringify({{ pops: pops.slice(0, 5), left: left.slice(0, 5),
+  f0: [0, 1, 2, 3].map((k) => [Math.round(hip(k, 0)[0]), Math.round(hip(k, 0)[1] - G(k)), crowd(k, 0).length, camX(k, 0)]),
+  out: [0, 1, 2].map((k) => [hip(k, END - 0.01)[0] > X_EXIT, hip(k, END - 0.01)[0]]),
+  purposeStays: hip(3, END - 0.01)[0] < X_EXIT,
+  tags: [tagOf(0, END - 0.01), tagOf(1, END - 0.01), tagOf(2, END - 0.01), tagOf(3, END - 0.01)],
+  names: [labelOf(1, BEAT.mania - 0.05), labelOf(1, BEAT.mania + 0.05), labelOf(1, BEAT.obsBack + 0.05), labelOf(3, BEAT.purpose - 0.05), labelOf(3, BEAT.purpose + 0.05)],
+  at: {{ mania: BEAT.mania, purpose: BEAT.purpose, maniaOut: BEAT.maniaOut, madOut: BEAT.madOut, disOut: BEAT.disOut, six: BEAT.saves[5], lever: BEAT.lever[0] }},
+  order: [BEAT.maniaOut, BEAT.madOut, BEAT.disOut],
+  p4: (() => {{ // PURPOSE's tally: the pinned man + the five P4 workers established at frame 0, counted once each, only when
+    // the whole body is past the held slab's far edge (independent recount from the poses, frame by frame)
+    const trail = (q: any) => {{ const j = joints(q.pose); return Math.min(...[j.head, j.sh, j.hip, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft].map((p: any) => p[0])) - 8; }};
+    const seen: number[] = [];
+    for (let f = 1; f < N; f++) {{ const t = f / 60; if (t > 9 && t < saveTimes()[1]) seen.push(Math.min(...crowd(3, t).map((q: any) => joints(q.pose).hip[0] - camX(3, t)))); }}
+    const s = saveTimes();
+    return {{ n: crowd(3, 20).length, s, minScreen: Math.min(...seen), targets: BEAT.saves,
+      tags: s.map((x: number) => [tagOf(3, x - 1 / 60) ?? "", tagOf(3, x)]),
+      // at every counter frame exactly that many of the six are wholly past the far edge, and one frame earlier one fewer
+      past: s.map((x: number) => [x - 1 / 60, x].map((tt: number) => [PINNED[3](tt), ...[1, 2, 3, 4, 5].map((i) => crowdAll(3, i, tt))].filter((q: any) => !q || q.hide || trail(q) >= SLAB_FAR).length)) /* gone = already out the exit */ }}; }})(),
+  carry: [joints(PINNED[2](BEAT.disOut).pose).hip[0] > X_EXIT, joints(FIGS[2](BEAT.disOut).pose).hip[0] > X_EXIT] }}));
+""")
+        self.assertEqual(res["pops"], [], res)
+        self.assertEqual(res["left"], [], res)
+        # equal start: same x, same footing, same crowd of five, same camera in all four hallways at frame 0
+        self.assertEqual(len({(r[0], r[2], r[3]) for r in res["f0"]}), 1, res["f0"])
+        self.assertTrue(all(abs(r[1] - res["f0"][0][1]) <= 8 for r in res["f0"]), res["f0"])  # same footing (gait bob only)
+        self.assertEqual(res["f0"][0][2], 6)  # the same six workers beside every runner at frame 0
+        # arrival order on screen: MANIA 1ST, MADNESS 2ND, DISCIPLINE 3RD with one saved; PURPOSE stays and holds the way open
+        self.assertEqual(res["order"], sorted(res["order"]))
+        self.assertTrue(all(o[0] for o in res["out"]), res["out"])
+        self.assertTrue(res["purposeStays"])
+        self.assertEqual(res["tags"], ["2ND", "1ST", "3RD · 1 SAVED", "6 SAVED"])
+        self.assertEqual(res["names"], ["OBSESSION", "MANIA", "OBSESSION", "MOTIVATION", "PURPOSE"])
+        # Codex 6:10 PM QA: six distinct, established people make up PURPOSE's six — no new bodies, each crosses once, in
+        # step with the counter; DISCIPLINE's tag only once both it and the man on its back are past the threshold
+        p4 = res["p4"]
+        self.assertEqual(p4["n"], 5)
+        self.assertEqual(len(p4["s"]), 6)
+        self.assertTrue(all(abs(a - b) <= 0.5 for a, b in zip(p4["s"], p4["targets"])), p4)
+        self.assertEqual(p4["tags"], [["" if n == 0 else f"{n} SAVED", f"{n + 1} SAVED"] for n in range(6)])
+        self.assertEqual(p4["past"], [[n, n + 1] for n in range(6)])  # counted on the clearance frame, never while underneath
+        self.assertGreater(p4["minScreen"], 60)
+        self.assertLess(p4["s"][5], next(l["at"] for l in vo if "six" in l["text"]))  # the sixth is out before Adam says "six"
+        self.assertEqual(res["carry"], [True, True])
+        # Adam describes what is already on screen
+        a = res["at"]
+        self.assertLessEqual(a["mania"], said["into Mania"])
+        self.assertLessEqual(a["purpose"], said["becomes Purpose"])
+        self.assertLessEqual(a["maniaOut"], said["gets out first"])
+        self.assertLessEqual(a["madOut"], said["is second"])
+        self.assertLessEqual(a["disOut"], said["third, with one saved"])
+        self.assertLessEqual(a["six"], said["room for six"])
+        self.assertLessEqual(a["lever"], said["levers the beam"])
+
+    def test_the_whole_scene_is_the_baked_full_3d_layer(self):
+        scene = read(f"{RACE_DIR}/Fire.tsx")
+        self.assertIn('export const SCENE_3D = "race/fire-3d.mp4"', scene)
+        self.assertIn("<OffthreadVideo src={staticFile(SCENE_3D)}", scene)
+        for flat in ("<Racer", "<Stickman", "<circle"):
+            self.assertNotIn(flat, scene)
+        self.assertIn('id="rnd-fire"', read("rnd/tooling-benchmark/Root.tsx"))
+        three = read("rnd/tooling-benchmark/Fire3D.tsx")
+        for gore in ("blood", "wound", "sever", "burnt body", "corpse"):
+            self.assertNotIn(gore, three.lower() + scene.lower())
+        layer = ROOT / "public/race/fire-3d.mp4"
+        self.assertTrue(layer.exists())
+        if shutil.which("ffprobe"):
+            out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                                  "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
+            st = json.loads(out.stdout)["streams"][0]
+            self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", round(51.5 * 60)))

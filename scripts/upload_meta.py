@@ -65,10 +65,49 @@ def build_race(video):
             "tags": list(RACE_TAGS), "pinned_comment": video["pinned_comment"]}
 
 
+# owner metadata lock (Dec 13 7:45 PM PKT): zero #shorts anywhere — a clean title under 60 characters, a natural 1–2 sentence
+# description ending in 2–3 fresh topic hashtags (never the old 5-tag stamp), and 3–5 story keywords as tags
+CLEAN_TITLE_MAX = 59
+OLD_STAMP = {"#motivation", "#discipline", "#mindset", "#stickman"}
+
+
+def _uses_shorts(meta):
+    return ("shorts" in meta["title"].lower() or "#shorts" in meta["description"].lower()
+            or any(str(x).strip().lower().lstrip("#") == "shorts" for x in meta["tags"]))
+
+
+def validate_race_clean(meta):
+    f = []
+    if set(meta) != KEYS:
+        return [f"keys must be exactly {sorted(KEYS)}"]
+    if _uses_shorts(meta):
+        f.append("no #shorts / 'shorts' in the title, description or tags (owner lock, Dec 13 7:45 PM)")
+    t = meta["title"]
+    if len(t) > CLEAN_TITLE_MAX or "#" in t or "???" in t:
+        f.append(f"title: under 60 characters, no hashtags, no '???' ({len(t)})")
+    if len(t.split()) < 3 or "!" in t or re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", t) or re.search(r"\b[A-Z]{4,}\b", t):
+        f.append("title: ≥ 3 words, no '!', no emoji, no ALL-CAPS words")
+    lines = meta["description"].split("\n")
+    tags_line = re.search(r"(?:^|\s)((?:#[a-z0-9]+)(?: #[a-z0-9]+){1,2})$", lines[-1])
+    if not 1 <= len(lines) <= 2 or not lines[0].strip() or not tags_line or tags_line.start(1) == 0 and len(lines) == 1:
+        f.append("description: 1–2 lines of story text ending in 2–3 topic hashtags")
+    elif OLD_STAMP <= set(tags_line.group(1).split()) or len(OLD_STAMP & set(tags_line.group(1).split())) >= 3:
+        f.append("description: fresh topic hashtags, not the old #motivation #discipline #mindset #stickman stamp")
+    tags = meta["tags"]
+    if not 3 <= len(tags) <= 5 or any(not isinstance(x, str) or not x.strip() or "#" in x or x != x.lower() for x in tags):
+        f.append("tags: 3–5 lowercase story keywords, no '#'")
+    p = meta["pinned_comment"]
+    if not p.endswith("?") or not 4 <= len(p.split()) <= 16 or "\n" in p or re.search(r"@|https?://|www\.", p):
+        f.append("pinned_comment: one short question (4–16 words, ends with ?), no links / @")
+    return f
+
+
 def validate_race(meta):
     f = []
     if set(meta) != KEYS:
         return [f"keys must be exactly {sorted(KEYS)}"]
+    if not _uses_shorts(meta):  # the Dec 13 7:45 PM clean format (fixtures from PR #79 Fire on)
+        return validate_race_clean(meta)
     t = meta["title"]
     if not t.endswith(SUFFIX) or len(t) > RACE_TITLE_MAX:
         f.append(f"title must end with ' #shorts' and stay under 65 characters ({len(t)})")

@@ -970,6 +970,10 @@ def print_race(video, rep, entry, tag="slot"):
 
 
 SLOT_PINS = ROOT / "config" / "slot-pins.json"
+# Owner metadata lock (Daily Brief, Dec 13 2026 7:45 PM PKT): zero #shorts in title, description or tags. From this slot on, a
+# pinned fixture's sidecar must pass upload_meta.validate_race_clean outright, so a returning "#shorts" can never fall
+# through to the legacy branch of validate_race. Earlier pins (the 9 PM Cave slot) keep the rules they were QA-passed on.
+METADATA_LOCK_FROM = "20261213-22"
 
 
 def slot_pin(slot):
@@ -988,7 +992,8 @@ def fixture_video(pin, slot):
                     [r.get("callout", "") for r in video["race"]["racers"]] + [str(v) for v in video["upload_meta"].values()])
     res = {k: [] for k in RACE_RULES}
     res["advertiser_friendly"] = safety_failures(text)
-    res["honest_metadata"] = upload_meta.validate_race(video["upload_meta"])
+    res["honest_metadata"] = (upload_meta.validate_race_clean(video["upload_meta"]) if slot >= METADATA_LOCK_FROM
+                              else upload_meta.validate_race(video["upload_meta"]))
     res["structure"] = (race_studio.runtime_failures(video) + race_studio.music_loop_failures(video) + race_studio.voiceover_failures(video)
                         + race_studio.camera_key_failures(video) + race_studio.music_pool_failures(video, fixture=pin["fixture"]))
     racers = video["race"]["racers"]
