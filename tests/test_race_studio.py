@@ -4361,7 +4361,7 @@ class IceBathTests(unittest.TestCase):
                ("Motivation gets out", "Ego follows", "Discipline stops", "Obsession stays.", "doesn't get in", "Ego is back out", "builds on",
                 "Rain arrives", "quits sooner", "Obsession stays longer", "Two tubs", "Discipline steps out", "pushes too far", "at any cost")}
         res = run_bundled(f"""
-import {{ END, DAYS, PLAN, CARD_LEN, CARD_TEXT, LANES, TUB, CLOCK, PILL, DAYCARD, DECLINE_AT, HELP, SLUMP, TAGS, bodyAt, cardAt, clockAt, freezeAt, inWater, segAt, pillY, pillRect, project, rainK, snowK, hudDay }} from "{D}/IceBath.tsx";
+import {{ END, DAYS, PLAN, CARD_LEN, CARD_TEXT, LANES, TUB, CLOCK, PILL, DAYCARD, DECLINE_AT, HELP, SLUMP, TAGS, bodyAt, cardAt, clockAt, freezeAt, inWater, segAt, pillY, pillRect, pillAnchors, project, rainK, snowK, hudDay }} from "{D}/IceBath.tsx";
 const N = Math.round(END * 60);
 const J = ["head", "shL", "shR", "elL", "elR", "haL", "haR", "hip", "knL", "knR", "ftL", "ftR"] as const;
 let pops: any[] = [], out: any[] = [], wall: any[] = [], pillHit: any[] = [], underWater: any[] = [], oOut: any[] = [], cardLeak: any[] = [], cardHit: any[] = [];
@@ -4385,7 +4385,7 @@ for (let f = 0; f < N; f += 2) {{ const t = f / 60; const ys = [0, 1, 2, 3].map(
     for (let i = 0; i < 4; i++) {{ const b = bodyAt(i, t); if (b.vis > 0.05 && project(b.head).y - 40 < DAYCARD.y + DAYCARD.h) cardHit.push([i, t]); }} }} }}
 // OBSESSION's arms during and after the slump: every point along both arms is above the rim or inside the tub wall (never through
 // the staves); DISCIPLINE's reaching arm and the contact on OBSESSION's back are never under any name pill
-let armWall: any[] = [], pillOverArm: any[] = [];
+let armWall: any[] = [], pillOverArm: any[] = [], pillOverBody: any[] = []; const anchorYs = new Set<number>();
 const along = (a: any, b: any) => [0, 0.25, 0.5, 0.75, 1].map((u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]);
 for (let f = Math.floor((freezeAt(3, 3)! - SLUMP - 0.2) * 60); f < N; f++) {{
   const t = f / 60, o = bodyAt(3, t);
@@ -4393,12 +4393,20 @@ for (let f = Math.floor((freezeAt(3, 3)! - SLUMP - 0.2) * 60); f < N; f++) {{
     if (p[1] > TUB.rim - 2 && Math.hypot(p[0] - LANES[3], p[2]) > TUB.r - 2) armWall.push([t, p.map(Math.round)]);
   if (t >= HELP) {{ const d = bodyAt(2, t);
     for (const [a, b] of [[d.shR, d.elR], [d.elR, d.haR]] as any) for (const p of along(a, b)) {{ const q = project(p as any);
-      for (let i = 0; i < 4; i++) {{ const r = pillRect(i, t); if (q.x > r.x - 6 && q.x < r.x + r.w + 6 && q.y > r.y - 6 && q.y < r.y + r.h + 6) pillOverArm.push([i, t]); }} }} }}
+      for (let i = 0; i < 4; i++) {{ const r = pillRect(i, t); for (const an of pillAnchors(i, t)) if (an.a > 0.02 && q.x > r.x - 6 && q.x < r.x + r.w + 6 && q.y > an.y - 6 && q.y < an.y + r.h + 6) pillOverArm.push([i, t]); }} }} }}
+  // OBSESSION's own pill never crosses its head or arms while it slumps and swaps anchors (no travelling path), and each anchor
+  // holds still
+  {{ const r = pillRect(3, t), hq = project(o.head), hr = 23 * 1.9 * hq.k;
+    for (const an of pillAnchors(3, t)) {{ if (an.a <= 0.02) continue;
+      const hit = (x: number, y: number, m: number) => x > r.x - m && x < r.x + r.w + m && y > an.y - m && y < an.y + r.h + m;
+      if (hit(hq.x, hq.y, hr)) pillOverBody.push([t, "head", Math.round(an.y)]);
+      for (const [s, e, h] of [[o.shL, o.elL, o.haL], [o.shR, o.elR, o.haR]] as any) for (const p of [...along(s, e), ...along(e, h)]) {{ const q = project(p as any); if (hit(q.x, q.y, 4)) pillOverBody.push([t, "arm", Math.round(an.y)]); }}
+      anchorYs.add(Math.round(an.y)); }} }}
 }}
 const quiet = DAYS.slice(1).map((d) => [0.5, 0.3, 0.1, 0.01].map((x) => cardAt(d.card - x).k));
 const st = (i: number, t: number) => clockAt(i, t).status;
 console.log(JSON.stringify({{ pops: pops.slice(0, 6), out: out.slice(0, 6), wall: wall.slice(0, 6), pillHit: pillHit.slice(0, 3), underWater: underWater.slice(0, 3),
-  oOut: oOut.slice(0, 3), armWall: armWall.slice(0, 3), pillOverArm: pillOverArm.slice(0, 3), cardLeak: cardLeak.slice(0, 3), cardHit: cardHit.slice(0, 3), quiet, cardBox: [DAYCARD.y, DAYCARD.y + DAYCARD.h, PILL.minY],
+  oOut: oOut.slice(0, 3), armWall: armWall.slice(0, 3), pillOverArm: pillOverArm.slice(0, 3), pillOverBody: pillOverBody.slice(0, 3), anchorYs: [...anchorYs], cardLeak: cardLeak.slice(0, 3), cardHit: cardHit.slice(0, 3), quiet, cardBox: [DAYCARD.y, DAYCARD.y + DAYCARD.h, PILL.minY],
   f0: [0, 1, 2, 3].map((i) => [clockAt(i, 0).value, clockAt(i, 0).running, inWater(i, 0)]),
   freeze: [0, 1, 2].map((i) => DAYS.map((_, d) => {{ const f = freezeAt(i, d); if (f === null) return null; const b = bodyAt(i, f + 1 / 120); return [clockAt(i, f - 0.02).running, clockAt(i, f + 0.02).value, clockAt(i, d + 1 < DAYS.length ? DAYS[d + 1].card + 0.9 : END - 0.05).value, b.hip[1] < TUB.rim, inWater(i, f + 0.02)]; }})),
   oCards: DAYS.slice(1).map((d) => [inWater(3, d.card - 0.05), clockAt(3, d.card - 0.05).running, clockAt(3, d.card + 0.5).value, clockAt(3, d.card + 0.5).status, inWater(3, d.card + CARD_LEN + 0.5), clockAt(3, d.start + 0.5).running]),
@@ -4441,6 +4449,8 @@ console.log(JSON.stringify({{ pops: pops.slice(0, 6), out: out.slice(0, 6), wall
         self.assertEqual(res["underWater"], [])
         self.assertEqual(res["armWall"], [], res["armWall"])  # forearms rest on top of the rim, never through the staves
         self.assertEqual(res["pillOverArm"], [], res["pillOverArm"])  # nothing hides DISCIPLINE's hand on OBSESSION's back
+        self.assertEqual(res["pillOverBody"], [], res["pillOverBody"])  # OBSESSION's pill never crosses its own head or arms
+        self.assertEqual(len(res["anchorYs"]), 2, res["anchorYs"])  # two fixed spots (above-head, tub front), no path between
         self.assertEqual(res["tags"], [{"i": 2, "text": "EVERY DAY"}])
         # EGO comes on Day 365, never gets in: 0.0, GAVE UP from DECLINE_AT, distinct from MOTIVATION's NO SHOW
         self.assertEqual(res["ego365"], ["in", "decline", False, "0.0", "", "0.0", "GAVE UP", "GAVE UP", 1])

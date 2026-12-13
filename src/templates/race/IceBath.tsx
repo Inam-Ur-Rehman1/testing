@@ -357,30 +357,46 @@ export const STATUS = { y: 1442, h: 46 } as const; // the status pill under each
 export const PILL = { h: 40, gap: 26, size: 24, minY: 452 } as const;
 // the name pill rides just above the head (projected through the camera), eased so it never jitters; an empty lane keeps it over
 // its tub at the seated height
-// Once OBSESSION has slumped, its pill eases down onto the front of its own tub (below the rim and the forearms), so nothing covers
-// DISCIPLINE's reaching arm or the contact on its back (Codex QA on 741ee35)
-export const PILL_LOW = 1112;
-export const pillY = (i: number, t: number) => {
-  const sample = (tt: number) => { const b = bodyAt(i, tt); if (b.vis < 0.5) return project([LANES[i], SH_SIT - L.neck - L.head, -k_(36)]).y; return project(b.head).y - L.head * project(b.head).k; };
-  const s = segAt(i, t);
-  if (s.k === "slump") { const above = Math.max(PILL.minY, sample(s.t0) - PILL.gap - PILL.h); return lerp(above, PILL_LOW, smooth(win(t, s.t0, s.t0 + SLUMP))); }
+// Once OBSESSION has slumped, its pill moves to the front of its own tub (below the rim and the forearms), so nothing covers
+// DISCIPLINE's reaching arm or the contact on its back (Codex QA on 741ee35). It never travels across the body (Codex QA on
+// 181bef3): the pill holds its last above-head spot through the slump, then cross-fades to the fixed tub-front spot after the
+// forearms land, two fixed positions and no path between them.
+export const PILL_LOW = 1112, PILL_SWAP = 0.25;
+const slumpSeg = SCHEDULE[3].find((x) => x.k === "slump");
+const pillFollow = (i: number, t: number) => {
+  const cap = i === 3 && slumpSeg ? slumpSeg.t0 : Infinity; // never anticipate the slump (the smoothing window looks ahead)
+  const sample = (tt: number) => { const u = Math.min(tt, cap), b = bodyAt(i, u); if (b.vis < 0.5) return project([LANES[i], SH_SIT - L.neck - L.head, -k_(36)]).y; return project(b.head).y - L.head * project(b.head).k; };
   let acc = 0, w = 0;
   for (let k = -6; k <= 6; k++) { const ww = 7 - Math.abs(k); acc += sample(Math.max(0, t + k / 30)) * ww; w += ww; }
   return Math.max(PILL.minY, acc / w - PILL.gap - PILL.h);
 };
+// every pill position drawn at t with its opacity (one, except for OBSESSION's cross-fade)
+export const pillAnchors = (i: number, t: number): { y: number; a: number }[] => {
+  if (i !== 3 || !slumpSeg || t < slumpSeg.t0) return [{ y: pillFollow(i, t), a: 1 }];
+  const land = slumpSeg.t0 + SLUMP, k = smooth(win(t, land, land + PILL_SWAP));
+  const out: { y: number; a: number }[] = [];
+  if (k < 1) out.push({ y: pillFollow(i, slumpSeg.t0), a: 1 - k });
+  if (k > 0) out.push({ y: PILL_LOW, a: k });
+  return out;
+};
+export const pillY = (i: number, t: number) => { const a = pillAnchors(i, t); return a[a.length - 1].y; };
 export const pillRect = (i: number, t: number) => {
   const size = fit(NAMES[i], PILL.size, 18, CLOCK.w - 24), w = Math.min(CLOCK.w, measure(NAMES[i], size) + 28);
   return { x: LANES[i] - w / 2, y: pillY(i, t), w, h: PILL.h, size };
 };
 const NamePill: React.FC<{ i: number; t: number }> = ({ i, t }) => {
-  const b = bodyAt(i, t), c = COLORS[i], hero = i === HERO, r = pillRect(i, t), y = r.y, size = r.size, w = r.w;
+  const b = bodyAt(i, t), c = COLORS[i], hero = i === HERO, r = pillRect(i, t), size = r.size, w = r.w;
   const away = b.vis < 0.5 && clockAt(i, t).status === "NO SHOW";
   return (
-    <g opacity={P1((away ? 0.55 : 1) * (1 - 0.75 * cardK(t)) * 100) / 100} fontFamily={sans} fontWeight={800}>
-      <rect x={P1(LANES[i] - w / 2)} y={P1(y)} width={P1(w)} height={PILL.h} rx={20} fill="rgba(6,8,14,0.84)" stroke={`rgb(${c})`} strokeWidth={hero ? 3.5 : 2.5}
-        style={hero ? { filter: "drop-shadow(0 0 10px rgba(56,189,248,0.85))" } : undefined} />
-      <text x={LANES[i]} y={P1(y + 28)} textAnchor="middle" fontSize={size} fill={hero ? "#FFFFFF" : `rgb(${c})`} letterSpacing={0.5}>{NAMES[i]}</text>
-    </g>
+    <>
+      {pillAnchors(i, t).map(({ y, a }, n) => (
+        <g key={n} opacity={P1((away ? 0.55 : 1) * (1 - 0.75 * cardK(t)) * a * 100) / 100} fontFamily={sans} fontWeight={800}>
+          <rect x={P1(LANES[i] - w / 2)} y={P1(y)} width={P1(w)} height={PILL.h} rx={20} fill="rgba(6,8,14,0.84)" stroke={`rgb(${c})`} strokeWidth={hero ? 3.5 : 2.5}
+            style={hero ? { filter: "drop-shadow(0 0 10px rgba(56,189,248,0.85))" } : undefined} />
+          <text x={LANES[i]} y={P1(y + 28)} textAnchor="middle" fontSize={size} fill={hero ? "#FFFFFF" : `rgb(${c})`} letterSpacing={0.5}>{NAMES[i]}</text>
+        </g>
+      ))}
+    </>
   );
 };
 const STATUS_INK: Record<string, string> = { "GAVE UP": "239,68,68", OUT: "244,244,246", "NO SHOW": "148,156,170", STOPPED: "239,68,68" };
