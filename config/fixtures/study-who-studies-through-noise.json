@@ -1,0 +1,341 @@
+{
+  "id": "study-who-studies-through-noise",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "phonk-heavy-4.mp3",
+  "title": "WHO STUDIES THROUGH THE NOISE?",
+  "reference": {
+    "id": "vWl3W1dCtuc",
+    "seconds": 47.6
+  },
+  "race": {
+    "layout": "study-haters",
+    "seconds": 47.6,
+    "header": "WHO STUDIES THROUGH THE NOISE?",
+    "finish": 25.3,
+    "prompt_at": 45.7,
+    "end_prompt": "WHO KEPT THE FOCUS?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "MOTIVATION",
+        "role": "quitter",
+        "color": "250, 204, 21"
+      },
+      {
+        "name": "DISCIPLINE",
+        "role": "steady",
+        "color": "56, 189, 248",
+        "winner": true
+      },
+      {
+        "name": "OBSESSION",
+        "role": "burnout",
+        "color": "192, 132, 252"
+      },
+      {
+        "name": "ANGER",
+        "role": "surge",
+        "color": "239, 68, 68"
+      }
+    ],
+    "camera_keys": [
+      [
+        22.4,
+        1,
+        540,
+        850
+      ],
+      [
+        22.9,
+        1.4,
+        400,
+        690
+      ],
+      [
+        24.2,
+        1.4,
+        400,
+        690
+      ],
+      [
+        24.8,
+        1,
+        540,
+        850
+      ],
+      [
+        25.0,
+        1,
+        540,
+        850
+      ],
+      [
+        25.4,
+        1.4,
+        400,
+        1006
+      ],
+      [
+        27.0,
+        1.4,
+        400,
+        1006
+      ],
+      [
+        27.5,
+        1.59,
+        345,
+        1246
+      ],
+      [
+        28.8,
+        1.59,
+        345,
+        1246
+      ],
+      [
+        29.3,
+        1,
+        540,
+        850
+      ],
+      [
+        31.6,
+        1,
+        540,
+        850
+      ],
+      [
+        32.1,
+        1.59,
+        345,
+        1246
+      ],
+      [
+        34.5,
+        1.59,
+        345,
+        1246
+      ],
+      [
+        35.0,
+        1,
+        540,
+        850
+      ]
+    ],
+    "music": {
+      "seed": 4813,
+      "track": "phonk-heavy-4.mp3",
+      "loop_s": 48.1
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "day100-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "rep",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "file": "study-v1.mp3",
+        "at": 0.15,
+        "dur": 2.74,
+        "text": "They're throwing cards at all four desks.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "study-v2.mp3",
+        "at": 4.6,
+        "dur": 1.65,
+        "text": "Anger gets up to answer.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "study-v3.mp3",
+        "at": 8.2,
+        "dur": 2.06,
+        "text": "Motivation keeps looking over.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "study-v4.mp3",
+        "at": 10.65,
+        "dur": 2.3,
+        "text": "Discipline goes back to the page.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "study-v5.mp3",
+        "at": 13.26,
+        "dur": 1.8,
+        "text": "Motivation walks out.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "study-v6.mp3",
+        "at": 15.37,
+        "dur": 2.66,
+        "text": "Every finished book adds to that stack.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "study-v7.mp3",
+        "at": 18.34,
+        "dur": 2.53,
+        "text": "Obsession makes a wall of books.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "study-v8.mp3",
+        "at": 21.18,
+        "dur": 3.5,
+        "text": "Motivation's seat is empty. That's an F.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "study-v9.mp3",
+        "at": 24.99,
+        "dur": 3.34,
+        "text": "Discipline finishes. The stack shows the work.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "study-v10.mp3",
+        "at": 28.64,
+        "dur": 3.58,
+        "text": "Obsession gets the same A plus, behind a wall of books.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "study-v11.mp3",
+        "at": 32.53,
+        "dur": 2.46,
+        "text": "Anger sees the grade: a D.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "study-v12.mp3",
+        "at": 35.3,
+        "dur": 1.99,
+        "text": "Anger turns into Ego.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "study-v13.mp3",
+        "at": 37.6,
+        "dur": 2.8,
+        "text": "Ego flings books back instead of studying.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "study-v14.mp3",
+        "at": 40.71,
+        "dur": 3.08,
+        "text": "The books pile up, but they aren't finished work.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "study-v15.mp3",
+        "at": 44.1,
+        "dur": 2.98,
+        "text": "Same distractions. Who kept their focus?",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      }
+    ],
+    "open_hit": 0.6
+  },
+  "seo_title": "Four Desks vs Distractions",
+  "pinned_comment": "Be honest: which one are you when people doubt you?",
+  "scenes": [],
+  "hashtags": [
+    "#shorts",
+    "#studymotivation",
+    "#focus"
+  ],
+  "upload_meta": {
+    "title": "Four Desks vs Distractions #shorts",
+    "description": "The same crowd tests four students. Two get the same grade, but only one keeps his focus without getting buried in the work.\nWho kept their focus? #shorts #studymotivation #focus",
+    "tags": [
+      "shorts",
+      "studymotivation",
+      "focus"
+    ],
+    "pinned_comment": "Be honest: which one are you when people doubt you?"
+  },
+  "description": "The same crowd tests four students. Two get the same grade, but only one keeps his focus without getting buried in the work.\nWho kept their focus? #shorts #studymotivation #focus"
+}
