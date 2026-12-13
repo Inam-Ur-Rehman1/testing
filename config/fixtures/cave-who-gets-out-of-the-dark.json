@@ -1,0 +1,314 @@
+{
+  "id": "cave-who-gets-out-of-the-dark",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "phonk-heavy-2.mp3",
+  "title": "WHO GETS OUT OF THE DARK?",
+  "reference": {
+    "id": "Ap66pvG1avI",
+    "seconds": 59.693
+  },
+  "race": {
+    "layout": "cave",
+    "seconds": 61.45,
+    "header": "WHO GETS OUT OF THE DARK?",
+    "finish": 49.6,
+    "prompt_at": 59.6,
+    "end_prompt": "WHO WOULD YOU HELP?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "MOTIVATION",
+        "role": "comeback",
+        "color": "250, 204, 21"
+      },
+      {
+        "name": "DISCIPLINE",
+        "role": "steady",
+        "color": "56, 189, 248",
+        "winner": true
+      },
+      {
+        "name": "EGO",
+        "role": "surge",
+        "color": "239, 68, 68"
+      },
+      {
+        "name": "INSTINCT",
+        "role": "rival",
+        "color": "45, 212, 191"
+      }
+    ],
+    "music": {
+      "seed": 5113,
+      "track": "phonk-heavy-2.mp3",
+      "loop_s": 48.0
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "day100-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "rep",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "file": "cave-v1.mp3",
+        "at": 0.15,
+        "dur": 2.0,
+        "text": "Four ways through the dark.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v2.mp3",
+        "at": 2.45,
+        "dur": 2.52,
+        "text": "Same cave. No clear exit.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v3.mp3",
+        "at": 6.5,
+        "dur": 1.76,
+        "text": "Motivation stumbles.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v4.mp3",
+        "at": 9.2,
+        "dur": 1.34,
+        "text": "Then gets back up.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v5.mp3",
+        "at": 12.7,
+        "dur": 1.65,
+        "text": "That's Determination now.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v6.mp3",
+        "at": 15.0,
+        "dur": 2.01,
+        "text": "Determination keeps moving.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v7.mp3",
+        "at": 18.4,
+        "dur": 1.97,
+        "text": "Ego pushes on alone.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v8.mp3",
+        "at": 22.7,
+        "dur": 2.12,
+        "text": "Ego turns into Obsession.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v9.mp3",
+        "at": 25.5,
+        "dur": 1.88,
+        "text": "Obsession presses ahead.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v10.mp3",
+        "at": 29.6,
+        "dur": 1.96,
+        "text": "Instinct spots what's coming.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v11.mp3",
+        "at": 31.9,
+        "dur": 1.34,
+        "text": "Ultra Instinct.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v12.mp3",
+        "at": 35.1,
+        "dur": 2.31,
+        "text": "Discipline keeps looking for a way.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v13.mp3",
+        "at": 39.2,
+        "dur": 3.94,
+        "text": "Discipline goes down. Determination turns to help.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v14.mp3",
+        "at": 43.45,
+        "dur": 1.75,
+        "text": "Now they're back on their feet.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v15.mp3",
+        "at": 45.5,
+        "dur": 1.9,
+        "text": "Two head for the opening together.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v16.mp3",
+        "at": 47.7,
+        "dur": 1.35,
+        "text": "They make it out together.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v17.mp3",
+        "at": 49.35,
+        "dur": 2.6,
+        "text": "Ultra Instinct finds no exit here.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v18.mp3",
+        "at": 52.25,
+        "dur": 3.02,
+        "text": "So Ultra Instinct leaves his own passage.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v19.mp3",
+        "at": 55.57,
+        "dur": 4.05,
+        "text": "Obsession found the exit. Finding it isn't the same as leaving.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "cave-v20.mp3",
+        "at": 59.92,
+        "dur": 0.99,
+        "text": "Who would you help?",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      }
+    ],
+    "open_hit": 0.6
+  },
+  "seo_title": "Who Gets Out of the Dark?",
+  "pinned_comment": "Be honest: would you have gone back to help?",
+  "scenes": [],
+  "hashtags": [
+    "#shorts",
+    "#motivation",
+    "#discipline",
+    "#mindset",
+    "#stickman"
+  ],
+  "upload_meta": {
+    "title": "Who Gets Out of the Dark? #shorts",
+    "description": "Same cave, same dark, the same boulder at every exit. One pushed alone, one left, one went back to help.\nWho would you help? #shorts #motivation #discipline #mindset #stickman",
+    "tags": [
+      "shorts",
+      "motivation",
+      "discipline",
+      "mindset",
+      "stickman"
+    ],
+    "pinned_comment": "Be honest: would you have gone back to help?"
+  },
+  "description": "Same cave, same dark, the same boulder at every exit. One pushed alone, one left, one went back to help.\nWho would you help? #shorts #motivation #discipline #mindset #stickman"
+}
