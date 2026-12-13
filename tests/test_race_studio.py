@@ -3842,7 +3842,7 @@ class CaveTests(unittest.TestCase):
               "That's Determination now.", "Determination keeps moving.", "Ego pushes on alone.", "Ego turns into Obsession.",
               "Obsession presses ahead.", "Instinct spots what's coming.", "Ultra Instinct.", "Discipline keeps looking for a way.",
               "Discipline goes down. Determination turns to help.", "Now they're back on their feet.", "Two head for the opening together.",
-              "They make it out together.", "Ultra Instinct finds no exit here.", "Ultra Instinct climbs into Obsession's passage.",
+              "They make it out together.", "Ultra Instinct still hasn't found a way out.", "Ultra Instinct climbs into Obsession's passage.",
               "They clash beside the opening. Finding it isn't the same as leaving.", "Who would you help?"]
 
     def test_the_fixture_matches_the_reference_runtime_and_passes_its_checks(self):
@@ -3896,9 +3896,9 @@ class CaveTests(unittest.TestCase):
         v = json.loads(self.FIX.read_text())
         vo = v["race"]["voiceover"]
         said = {name: next(l["at"] for l in vo if name.lower() in l["text"].lower()) for name in ("Determination", "Obsession", "Ultra Instinct")}
-        cue = {key: next(l["at"] for l in vo if key in l["text"]) for key in ("make it out", "finds no exit", "climbs into", "They clash")}
+        cue = {key: next(l["at"] for l in vo if key in l["text"]) for key in ("back on their feet", "make it out", "found a way out", "climbs into", "They clash")}
         res = run_bundled(f"""
-import {{ FIGS, END, BEAT, exitLight, rubbleOf, labelOf, statusAt, G }} from "{D}/Cave.tsx";
+import {{ FIGS, END, BEAT, exitLight, labelOf, statusAt, G, MOUTH_X }} from "{D}/Cave.tsx";
 import {{ joints }} from "{D}/../viral/rig.tsx";
 const N = Math.round(END * 60);
 let pops: any[] = [], left: any[] = [], early: any[] = [];
@@ -3914,40 +3914,46 @@ for (let i = 0; i < 4; i++) {{
     prev = cur;
   }}
 }}
-for (let f = 0; f < N; f++) {{ const t = f / 60; if (exitLight(1, t) > 0.01 && t < BEAT.walkOut[1] - 0.2) early.push(t); }}
+for (let f = 0; f < N; f++) {{ const t = f / 60; if (exitLight(1, t) > 0.01 && Math.max(...js(FIGS[1](t).pose).map((q: any) => q[0])) < MOUTH_X - 20) early.push(t); }}
 const hipX = (i: number, t: number) => joints(FIGS[i](t).pose).hip[0];
 console.log(JSON.stringify({{ pops: pops.slice(0, 5), left: left.slice(0, 5), early: early.slice(0, 3),
-  f0: [0, 1, 2, 3].map((k) => exitLight(k, 0)), rubble0: rubbleOf(BEAT.lunge[0]), rubbleEnd: rubbleOf(END),
+  f0: [0, 1, 2, 3].map((k) => exitLight(k, 0)), mouth: MOUTH_X, uiMax: Math.max(...Array.from({{ length: N }}, (_, f) => f / 60).filter((t) => t < BEAT.climb[0]).map((t) => Math.max(...js(FIGS[3](t).pose).map((q: any) => q[0])))),
+  crossed: [0, 1].map((i) => Math.min(...js(FIGS[i](BEAT.outTag).pose).map((q: any) => q[0]))), upAt: BEAT.disRise[1],
   lit: [0, 1, 2, 3].map((k) => exitLight(k, END)), obsAt: hipX(2, BEAT.found), obsLate: hipX(2, 57.5), detTurn: hipX(0, BEAT.hear),
-  disUp: FIGS[1](44.6).pose, disDown: joints(FIGS[1](40.5).pose).head[1] - G(1), disUpHead: joints(FIGS[1](44.6).pose).head[1] - G(1),
+  disDown: joints(FIGS[1](40.5).pose).head[1] - G(1), disUpHead: joints(FIGS[1](BEAT.disRise[1]).pose).head[1] - G(1),
   outHide: [FIGS[0](BEAT.fade[1] + 0.01).hide, FIGS[1](BEAT.fade[1] + 0.01).hide, !!FIGS[2](END - 0.01).hide],
-  uiLane: [FIGS[3](BEAT.uiPush[0]).lane, FIGS[3](BEAT.approach[0]).lane], uiFoot: (() => {{ const j = joints(FIGS[3](53.0).pose); return Math.max(j.lF.ft[1], j.lB.ft[1]) - G(2); }})(),
+  uiLane: [FIGS[3](40.0).lane, FIGS[3](BEAT.approach[0]).lane], uiFoot: (() => {{ const j = joints(FIGS[3](53.0).pose); return Math.max(j.lF.ft[1], j.lB.ft[1]) - G(2); }})(),
   names: [labelOf(0, 13), labelOf(2, 25), labelOf(3, 32), labelOf(0, 12.0), labelOf(2, 22.0), labelOf(3, 31.0)],
-  status: [statusAt(1, BEAT.outTag)?.text, statusAt(3, BEAT.noExit)?.text, statusAt(3, BEAT.leftTag)?.text, statusAt(2, END)?.text, statusAt(0, BEAT.help)?.text],
-  at: {{ out: BEAT.outTag, noExit: BEAT.noExit, climbed: BEAT.climb[1], clash: BEAT.clash }},
+  status: [statusAt(1, BEAT.outTag)?.text, statusAt(3, BEAT.noWay)?.text, statusAt(3, BEAT.leftTag)?.text, statusAt(2, END)?.text, statusAt(0, BEAT.help)?.text],
+  at: {{ out: BEAT.outTag, noWay: BEAT.noWay, climbed: BEAT.climb[1], clash: BEAT.clash }},
   switch: [BEAT.ignite[1], BEAT.egoTf, BEAT.ui] }}));
 """)
         self.assertEqual(res["pops"], [], res)
         self.assertEqual(res["left"], [], res)
-        # equal start: every exit identical and dark at frame 0; no rubble until INSTINCT's own fight brings the roof down
+        # equal start: every exit identical and dark at frame 0, the doorway threshold inside the x ≤ 880 column
         self.assertEqual(res["f0"], [0, 0, 0, 0])
-        self.assertEqual((res["rubble0"], res["rubbleEnd"]), (0, 1))
+        self.assertLessEqual(res["mouth"], 880)
+        # Codex 12:40: no obstacle in the bottom lane — it searches its open passage and simply never reaches its doorway
+        self.assertLess(res["uiMax"], res["mouth"])
+        # both bodies are fully across the threshold before OUT TOGETHER
+        self.assertTrue(all(x > res["mouth"] for x in res["crossed"]), res["crossed"])
         # one rule on mute: an exit lights only when someone reaches it — OBSESSION's when it gets there, DISCIPLINE's only
-        # when the two of them arrive together; DETERMINATION turned back short of its own, INSTINCT's is sealed
+        # when the two of them arrive together; DETERMINATION turned back short of its own; INSTINCT never found its own
         self.assertEqual(res["early"], [], res)
         self.assertEqual([round(x, 2) for x in res["lit"]], [0, 1, 0.75, 0])
-        self.assertGreater(res["obsAt"], 740)
-        self.assertGreater(res["detTurn"], 740)  # it was a few steps from its own exit when it turned back to help
+        self.assertGreater(res["obsAt"], 700)
+        self.assertGreater(res["detTurn"], 700)  # it was a few steps from its own exit when it turned back to help
         self.assertGreater(res["disDown"], -60)  # DISCIPLINE is down (head near the floor) …
-        self.assertLess(res["disUpHead"], -140)  # … and upright again by 44.6 s, on its own (no invented handshake)
+        self.assertLess(res["disUpHead"], -140)  # … and upright again on its own (no invented handshake)
         self.assertEqual(res["outHide"], [True, True, False])  # the two leave; OBSESSION never does
-        self.assertGreater(res["obsLate"], 700)  # still beside its lit exit at the end
+        self.assertGreater(res["obsLate"], 680)  # still beside its lit exit at the end
         self.assertEqual(res["uiLane"], [3, 2])  # ULTRA INSTINCT climbs UP into OBSESSION's passage
         self.assertLessEqual(abs(res["uiFoot"]), 2)
-        self.assertEqual(res["status"], ["OUT TOGETHER", "NO EXIT HERE", "LEFT HIS PASSAGE", "FOUND THE EXIT", "WENT TO HELP"])
+        self.assertEqual(res["status"], ["OUT TOGETHER", "NO WAY YET", "LEFT HIS PASSAGE", "FOUND THE EXIT", "WENT TO HELP"])
         # Adam describes what is already on screen
+        self.assertLessEqual(res["upAt"], cue["back on their feet"])
         self.assertLess(res["at"]["out"], cue["make it out"])
-        self.assertLess(res["at"]["noExit"], cue["finds no exit"])
+        self.assertLess(res["at"]["noWay"], cue["found a way out"])
         self.assertLess(res["at"]["climbed"], cue["climbs into"])
         self.assertLess(res["at"]["clash"], cue["They clash"])
         # renames: on screen by Codex's sampled times, never before, and always before Adam says the new name
@@ -3963,7 +3969,7 @@ console.log(JSON.stringify({{ pops: pops.slice(0, 5), left: left.slice(0, 5), ea
             self.assertNotIn(flat, scene)
         three = read("rnd/tooling-benchmark/Cave3D.tsx")
         self.assertIn('id="rnd-cave"', read("rnd/tooling-benchmark/Root.tsx"))
-        for gore in ("blood", "wound", "sever", "boulder"):
+        for gore in ("blood", "wound", "sever", "boulder", "rubble"):
             self.assertNotIn(gore, three.lower() + scene.lower().replace("no boulder", ""))
         layer = ROOT / "public/race/cave-3d.mp4"
         self.assertTrue(layer.exists())
@@ -3971,4 +3977,4 @@ console.log(JSON.stringify({{ pops: pops.slice(0, 5), left: left.slice(0, 5), ea
             out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
                                   "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
             st = json.loads(out.stdout)["streams"][0]
-            self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", round(62.05 * 60)))
+            self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", round(62.5 * 60)))

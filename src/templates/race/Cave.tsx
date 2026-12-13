@@ -18,28 +18,28 @@ import type { LayoutKit, Sfx } from "./kit";
 // "one person can't open it" rule — the teamwork earns the outcome by rescuing the downed partner).
 //    0.0   all four mid-stride · 6.3 MOTIVATION trips at the crack, falls, sits · 9.0 gets back up · 12.4 DETERMINATION,
 //          keeps walking toward its own exit · EGO charges ahead alone in bursts · 22.45 EGO → OBSESSION (the crown falls)
-//   26.6   OBSESSION reaches its exit first: it lights (FOUND THE EXIT) — and it turns round and guards it instead of leaving
-//   29.2   a shadow rises ahead of INSTINCT · 31.4 ULTRA INSTINCT · 32.5 it lunges, he leaps it · 33.3 the fight brings the
-//          tunnel roof down: rubble seals HIS exit (the consequence of the fight, not a rigged lane)
-//   38.2   a shadow rises behind DISCIPLINE (still searching mid-passage) · 39.05 shoves it down · 39.45 DETERMINATION, a few
-//          steps from its own exit, hears it, turns back: WENT TO HELP · 41.0 drops through the crack into DISCIPLINE's passage
-//   42.3   faces the shadow while DISCIPLINE is down; the shadow recoils and sinks · 44.5 DISCIPLINE is up on its own
-//   44.9   they walk to DISCIPLINE's exit together · 47.8 it lights, they walk out: OUT TOGETHER
-//   48.6   ULTRA INSTINCT gives up on the rubble: NO EXIT HERE · 51.5 climbs UP through the crack into OBSESSION's passage:
-//          LEFT HIS PASSAGE · 55.9 the two clash beside the lit opening (a bright / dark burst, no contact injury) · both still
-//          inside, OBSESSION upright beside its exit · 60.5 "WHO WOULD YOU HELP?"
+//   26.6   OBSESSION reaches its doorway first: it lights (FOUND THE EXIT) — and it turns round and guards it instead of leaving
+//   29.2   a shadow rises ahead of INSTINCT · 31.4 ULTRA INSTINCT · 32.5 it lunges, he leaps it, it is gone by 33.6; he keeps
+//          searching his open, dark passage (three beats) and never reaches his doorway, so it stays dark
+//   38.2   a shadow rises behind DISCIPLINE (still searching mid-passage) · 39.05 both hands land on its chest, it goes down ·
+//          39.45 DETERMINATION, a few steps from its own still-dark doorway, hears it, turns back: WENT TO HELP · 41.0 drops
+//          through the crack into DISCIPLINE's passage · 42.3 faces the shadow; it flinches back and dissolves up and away
+//   43.3   DISCIPLINE gets up on its own (upright 44.0) · 44.4 they walk to its doorway together; it lights as DISCIPLINE reaches
+//          it (46.7); both cross the threshold (x 790) · 48.35 OUT TOGETHER, then they fade into the light
+//   49.6   ULTRA INSTINCT stops, looks both ways: NO WAY YET · 50.0 looks up at the crack · 51.6 climbs UP into OBSESSION's
+//          passage: LEFT HIS PASSAGE · 56.3 the two clash beside the lit doorway (a bright / dark burst, no contact injury) ·
+//          both still inside, OBSESSION upright beside its exit · 60.95 "WHO WOULD YOU HELP?"
 // Full 3D (owner rule): the scene is the baked layer drawn by the isolated R&D bench (Cave3D.tsx) from the pose functions
 // below; this file keeps the choreography + the flat overlays (lane labels, status tags, HUD). One fixed 1× wide: no zoom, no
 // cuts. Hero contrast (project rule): DISCIPLINE bright off-white with a cyan rim + headband, one calm tempo; DETERMINATION
 // (after 12.4 s) bright warm-white with an orange flame rim; every other figure a dark body with a harsh coloured rim; the
 // shadow a faceless black silhouette. No injury anywhere: the shadow shoves, DISCIPLINE falls and gets up.
-export const END = 62.05;
+export const END = 62.5;
 export const PANEL_TOP = [430, 761, 1092, 1423] as const;
 export const PANEL_H = 315, FLOOR = 285, CEIL = 22, S = 0.6;
 export const G = (k: number) => PANEL_TOP[k] + FLOOR; // the floor line of passage k (screen y)
 export const CRACK_X = 430, CRACK_W = 36; // the floor crack in every passage (x 412–448)
-export const MOUTH_X = 830, MOUTH_H = 205; // the exit tunnel: from x 830 rightwards, floor to floor − 205
-export const RUBBLE_X = 742; // the left face of the rubble that seals INSTINCT's tunnel after the fight
+export const MOUTH_X = 790, MOUTH_H = 205; // the exit doorway: its threshold at x 790 (inside the x ≤ 880 column), floor to floor − 205
 export const NAMES = [["MOTIVATION", "DETERMINATION"], ["DISCIPLINE", "DISCIPLINE"], ["EGO", "OBSESSION"], ["INSTINCT", "ULTRA INSTINCT"]] as const;
 export const COLORS = ["250, 204, 21", "56, 189, 248", "239, 68, 68", "45, 212, 191"] as const; // the start colours
 export const COLORS2 = ["251, 146, 60", "56, 189, 248", "236, 72, 153", "226, 232, 240"] as const; // after the change
@@ -47,16 +47,15 @@ export const BEAT = {
   trip: 6.3, fallen: 6.75, rise: [9.0, 11.0] as [number, number], ignite: [12.0, 12.4] as [number, number], detWalk: 12.6,
   egoTf: 22.45, crown: [22.5, 23.1] as [number, number], found: 26.6, foundTag: 27.2,
   sh4: [29.2, 29.8] as [number, number], crouch: 29.6, ui: 31.4, lunge: [32.5, 33.0] as [number, number], sh4Gone: [33.0, 33.6] as [number, number],
-  collapse: [33.3, 34.1] as [number, number],
   disTurn: 37.6, sh2: [38.2, 38.7] as [number, number], glide: [38.7, 39.0] as [number, number], shove: 39.05, fall: [39.1, 39.6] as [number, number],
-  hear: 39.45, help: 39.8, run: [39.7, 40.5] as [number, number], drop: [40.65, 41.3] as [number, number], flare: [42.3, 42.7] as [number, number],
-  sh2Gone: [42.8, 43.5] as [number, number], detStep: [43.0, 43.8] as [number, number], disRise: [43.5, 44.5] as [number, number],
-  turnOut: [44.5, 44.9] as [number, number], walkOut: [44.9, 47.9] as [number, number], flash: [47.8, 48.2] as [number, number],
-  fade: [48.0, 48.6] as [number, number], outTag: 48.2,
-  uiPush: [35.8, 48.6] as [number, number], uiBack: [48.6, 49.0] as [number, number], noExit: 49.6, uiTurn: [50.3, 50.7] as [number, number],
-  uiWalk: [50.7, 51.5] as [number, number], climb: [51.5, 52.4] as [number, number], leftTag: 52.0, uiFace: [52.4, 52.7] as [number, number],
-  approach: [52.7, 54.8] as [number, number], square: [54.8, 55.6] as [number, number], clash: 55.9, recoil: [55.95, 56.6] as [number, number],
-  prompt: 60.5,
+  hear: 39.45, help: 39.8, run: [39.7, 40.5] as [number, number], drop: [40.65, 41.3] as [number, number], flare: [42.3, 42.75] as [number, number],
+  sh2Gone: [42.75, 43.3] as [number, number], detStep: [43.0, 43.8] as [number, number], disRise: [43.3, 44.0] as [number, number],
+  turnOut: [44.0, 44.4] as [number, number], walkOut: [44.4, 48.2] as [number, number], flash: [46.7, 47.1] as [number, number],
+  outTag: 48.35, fade: [48.4, 49.0] as [number, number],
+  uiPause: [48.6, 50.0] as [number, number], noWay: 49.6, uiLook: [50.0, 50.8] as [number, number],
+  uiWalk: [50.8, 51.6] as [number, number], climb: [51.6, 52.6] as [number, number], leftTag: 52.2, uiFace: [52.6, 52.9] as [number, number],
+  approach: [52.9, 55.1] as [number, number], square: [55.1, 55.9] as [number, number], clash: 56.3, recoil: [56.35, 57.0] as [number, number],
+  prompt: 60.95,
 };
 // the three name changes: the label swaps (with a pulse) before Adam says the new name (Codex: never announce a rename early)
 export const CHANGE_AT = [BEAT.ignite[1], -1, BEAT.egoTf, BEAT.ui] as const;
@@ -79,8 +78,6 @@ const kf = (keys: K, t: number) => {
 // ── the exits: identical in every passage; one lights up only when someone reaches it ─────────────────────────────────────
 export const exitLight = (k: number, t: number) =>
   k === 1 ? smooth(win(t, BEAT.flash[0], BEAT.flash[1])) : k === 2 ? 0.75 * smooth(win(t, BEAT.found, BEAT.found + 0.8)) : 0;
-// the rubble that the fight in passage 4 brings down over its own tunnel (0 = still in the roof, 1 = settled)
-export const rubbleOf = (t: number) => smooth(win(t, BEAT.collapse[0], BEAT.collapse[1]));
 
 // ── pose helpers (the shared IK rig) ───────────────────────────────────────────────────────────────────────────────────
 const LEG = (80 + 76) * S; // thigh + shin
@@ -111,20 +108,6 @@ const stand = (x: number, g: number, dir: 1 | -1, torso = 0, head = 0, armsOut =
   const hip: P2 = [x, g - LEG + 4];
   const sh = shoulderOf(hip, torso, dir, S);
   return pose(hip, torso, [[sh[0] + dir * (8 + armsOut), sh[1] + 68 - armsOut * 0.6], [sh[0] - dir * (6 + armsOut * 0.5), sh[1] + 68 - armsOut * 0.4]], [[x + dir * 14, g], [x - dir * 12, g]], dir, head);
-};
-// both palms on a rock face at x `face` (INSTINCT on its rubble); `heave` 0–1 drives the shove (hip forward, torso lower)
-const PUSH_HIP = 668;
-export const handOnFace = (k: number, dy: number, dx = 0): P2 => [RUBBLE_X + dx, G(k) - dy];
-const pushTg = (k: number, t: number, heave: number, trem = 0, hipX = PUSH_HIP, low = 0) => {
-  const g = G(k), j = trem ? (a: number) => trem * Math.sin(t * 47 + a) : () => 0;
-  const give = 2 * heave; // the rubble gives a hair under a shove, then settles back: it never clears
-  const hip: P2 = [hipX + 10 * heave + j(1), g - LEG + 16 + 10 * heave + 26 * low];
-  const hands: P2[] = [handOnFace(k, 112 - 34 * low + j(2), give), handOnFace(k, 92 - 34 * low + j(3), give)];
-  return { hip, torso: 34 + 14 * heave + 16 * low + j(4), hands, feet: [[hip[0] - 8, g], [hip[0] - 52 - 10 * heave, g]] as P2[], head: -10 };
-};
-const pushPose = (k: number, t: number, heave: number, trem = 0, hipX = PUSH_HIP, low = 0): Pose => {
-  const a = pushTg(k, t, heave, trem, hipX, low);
-  return pose(a.hip, a.torso, a.hands, a.feet, 1, a.head);
 };
 const crouch = (x: number, g: number, dir: 1 | -1, k: number, head = -6): Pose => {
   const hip: P2 = [x, g - LEG + 4 + 34 * k];
@@ -163,9 +146,9 @@ export type Fig = { pose: Pose; dim?: number; hide?: boolean; strain?: number; r
 // ── P1 MOTIVATION → DETERMINATION ───────────────────────────────────────────────────────────────────────────────────────
 const motX: K = [[0, 140], [BEAT.trip, 418]];
 // DETERMINATION keeps moving toward its own exit — short checks on the way — and is a few steps short of it at 39.45
-const detX: K = [[BEAT.detWalk, 500], [17.0, 580], [19.4, 580], [24.0, 650], [26.4, 650], [31.5, 720], [33.8, 720], [BEAT.hear, 768]];
+const detX: K = [[BEAT.detWalk, 500], [17.0, 570], [19.4, 570], [24.0, 630], [26.4, 630], [31.5, 690], [33.8, 690], [BEAT.hear, 720]];
 const detStopped = (t: number) => (t > 17.0 && t < 19.4) || (t > 24.0 && t < 26.4) || (t > 31.5 && t < 33.8);
-const DET_STOP = 768;
+const DET_STOP = 720;
 const motivationRaw = (t: number): Fig => {
   const g = G(0);
   if (t < BEAT.trip) return { pose: walkPose(kf(motX, t), 1, g, 8, 74, 22), ground: g };
@@ -231,7 +214,7 @@ const determinationInP2 = (t: number): Fig => {
     const u = smooth(win(t, BEAT.flare[0], BEAT.flare[1]));
     const hip: P2 = [CRACK_X + 10 * u, g - LEG + 4];
     const sh = shoulderOf(hip, -6 * u, dir, S);
-    return { pose: pose(hip, -6 * u, [[sh[0] + 30 + 50 * u, sh[1] + 40 - 50 * u], [sh[0] + 20 + 44 * u, sh[1] + 50 - 40 * u]], [[hip[0] + 20, g], [hip[0] - 20, g]], dir, -8 * u), ground: g, flame: 1 + 1.2 * bump(t, BEAT.flare[0], 43.1), z };
+    return { pose: pose(hip, -6 * u, [[sh[0] + 30 + 50 * u, sh[1] + 40 - 50 * u], [sh[0] + 20 + 44 * u, sh[1] + 50 - 40 * u]], [[hip[0] + 20, g], [hip[0] - 20, g]], dir, -8 * u), ground: g, flame: 1 + 0.5 * bump(t, BEAT.flare[0], 43.1), z };
   }
   if (t < BEAT.turnOut[1]) { // steps up beside DISCIPLINE and stands by, watching it get up
     const wp = walkPose(lerp(CRACK_X + 10, DET_BY, smooth(win(t, BEAT.detStep[0], BEAT.detStep[1]))), dir, g, 6, 70, 14, 10);
@@ -240,7 +223,7 @@ const determinationInP2 = (t: number): Fig => {
     const s = smooth(win(t, BEAT.detStep[1], BEAT.detStep[1] + 0.3));
     return { pose: mixPose(wp, stand(DET_BY, g, 1, 4, 16 - 22 * win(t, BEAT.disRise[0], BEAT.disRise[1]), 6), s), ground: g, flame: 1, z };
   }
-  const x = kf([[BEAT.walkOut[0], DET_BY], [BEAT.walkOut[1], 830], [BEAT.fade[1], 900]], t);
+  const x = kf([[BEAT.walkOut[0], DET_BY], [BEAT.walkOut[1], 845], [BEAT.fade[1], 905]], t);
   return { pose: walkPose(x, dir, g, 4, 72, 18), ground: g, flame: 1, z, dim: 1 - smooth(win(t, BEAT.fade[0], BEAT.fade[1])), hide: t >= BEAT.fade[1] };
 };
 
@@ -290,7 +273,7 @@ const disciplineRaw = (t: number): Fig => {
     const u = smooth(win(t, BEAT.turnOut[0], BEAT.turnOut[1]));
     return { pose: mixPose(stand(DIS_LIE - 20, g, -1, -6, -4), stand(DIS_LIE - 20, g, 1, 0, -4), u), ground: g, z: 24 * u };
   }
-  const x = kf([[BEAT.walkOut[0], DIS_LIE - 20], [BEAT.walkOut[1], 880], [BEAT.fade[1], 950]], t);
+  const x = kf([[BEAT.walkOut[0], DIS_LIE - 20], [BEAT.walkOut[1], 880], [BEAT.fade[1], 940]], t);
   return { pose: walkPose(x, 1, g, 4, 72, 16), ground: g, z: 24, dim: 1 - smooth(win(t, BEAT.fade[0], BEAT.fade[1])), hide: t >= BEAT.fade[1] };
 };
 // lying on its back, head to the right, arms at its sides
@@ -303,10 +286,10 @@ const lieTg = (u: number, t = 0): Tg => {
 const liePose = (u: number, t = 0): Pose => { const a = lieTg(u, t); return pose(a.hip, a.torso, a.hands, a.feet, -1, a.head); };
 
 // ── P3 EGO → OBSESSION ──────────────────────────────────────────────────────────────────────────────────────────────────
+export const OBS_X = 735; // where OBSESSION stands guard, just in front of its lit doorway
 // EGO charges ahead alone in bursts (stops, fists clenched, then charges again); OBSESSION presses on to its exit first
-const egoX: K = [[0, 200], [5.75, 520], [7.2, 520], [8.4, 575], [11.4, 575], [12.6, 630], [18.4, 630], [19.6, 690], [BEAT.egoTf, 690], [23.3, 690], [BEAT.found - 0.2, 770]];
+const egoX: K = [[0, 200], [5.75, 500], [7.2, 500], [8.4, 550], [11.4, 550], [12.6, 600], [18.4, 600], [19.6, 650], [BEAT.egoTf, 650], [23.3, 650], [BEAT.found - 0.2, OBS_X]];
 const egoMoving = (t: number) => t < 5.75 || (t > 7.2 && t < 8.4) || (t > 11.4 && t < 12.6) || (t > 18.4 && t < 19.6) || (t > 23.3 && t < BEAT.found - 0.2);
-export const OBS_X = 770; // where OBSESSION stands guard, just in front of its lit exit
 const obsessionRaw = (t: number): Fig => {
   const g = G(2), tf = smooth(win(t, BEAT.egoTf, BEAT.egoTf + 0.4));
   if (t < BEAT.found) {
@@ -329,7 +312,7 @@ const obsessionRaw = (t: number): Fig => {
 const clashPose = (x0: number, g: number, dir: 1 | -1, t: number): Pose => {
   const sq = smooth(win(t, BEAT.square[0], BEAT.square[1]));
   const lunge = bump(t, BEAT.clash - 0.3, BEAT.clash + 0.1), back = smooth(win(t, BEAT.recoil[0], BEAT.recoil[1]));
-  const x = x0 + dir * (26 * lunge - 26 * back);
+  const x = x0 + dir * (12 * lunge - 22 * back);
   const hip: P2 = [x, g - LEG + 4 + 18 * sq - 8 * back];
   const torso = 14 * sq + 14 * lunge - 18 * back;
   const sh = shoulderOf(hip, torso, dir, S);
@@ -341,7 +324,7 @@ export const CROWN_REST: P2 = [640, G(2) - 9]; // where EGO's crown comes to res
 // ── P4 INSTINCT → ULTRA INSTINCT ────────────────────────────────────────────────────────────────────────────────────────
 const instX: K = [[0, 150], [2.0, 205], [3.4, 205], [9.0, 396], [9.8, 396], [10.6, 470], [16.0, 560], [18.0, 560], [20.0, 590]];
 export const SH4_X = 712;
-export const UI_MEET = 616; // where ULTRA INSTINCT squares up to OBSESSION in passage 3
+export const UI_MEET = 590; // where ULTRA INSTINCT squares up to OBSESSION in passage 3
 const instinctRaw = (t: number): Fig => {
   const g = G(3);
   if (t < 20.0) {
@@ -364,18 +347,24 @@ const instinctRaw = (t: number): Fig => {
     return { pose: pose(hip, 6, [[hip[0] + 30, hip[1] - 70], [hip[0] - 20, hip[1] - 60]], [[hip[0] + 30 * tuck, hip[1] + LEG - 40 * tuck], [hip[0] - 26 * tuck, hip[1] + LEG - 46 * tuck]], 1, -16), ground: t > 33.2 ? g : undefined, lane: 3 };
   }
   if (t < 34.2) { const k = 1 - smooth(win(t, 33.3, 34.2)); return { pose: crouch(590, g, 1, 0.5 * k, -20 * bump(t, 33.3, 34.2)), ground: g, lane: 3 }; }
-  if (t < BEAT.uiPush[0]) return { pose: walkPose(lerp(590, PUSH_HIP, smooth(win(t, 34.2, BEAT.uiPush[0]))), 1, g, 2, 62, 10), ground: g, lane: 3 };
-  if (t < BEAT.uiBack[0]) { // tries to clear the rubble alone — calm, even shoves: it never shifts
-    const heave = Math.max(0, Math.sin(2 * Math.PI * 0.8 * (t - BEAT.uiPush[0])));
-    return { pose: pushPose(3, t, heave * 0.8, 0, PUSH_HIP), ground: g, lane: 3 };
+  // keeps searching its open, dark passage — three distinct beats, never reaching the doorway, so it never lights
+  const seg = (a: number, b: number) => t >= a && t < b;
+  if (seg(34.2, 36.4)) return { pose: walkPose(lerp(590, 700, smooth(win(t, 34.2, 36.4))), 1, g, 4, 62, 10, -20 * Math.sin(Math.PI * win(t, 34.2, 36.4))), ground: g, lane: 3 };
+  if (seg(36.4, 39.0)) return { pose: feelWall(700, g, 1, win(t, 36.4, 39.0)), ground: g, lane: 3 };
+  if (seg(39.0, 40.6)) return { pose: walkPose(lerp(700, 560, smooth(win(t, 39.0, 40.6))), -1, g, 4, 64, 12, 10), ground: g, lane: 3 };
+  if (seg(40.6, 43.2)) return { pose: kneelCheck(560, g, -1, bump(t, 40.6, 43.2)), ground: g, lane: 3 };
+  if (seg(43.2, 44.6)) return { pose: walkPose(lerp(560, 650, smooth(win(t, 43.2, 44.6))), 1, g, 4, 64, 12, -10), ground: g, lane: 3 };
+  if (seg(44.6, 47.4)) return { pose: feelWall(650, g, 1, win(t, 44.6, 47.4)), ground: g, lane: 3 };
+  if (seg(47.4, BEAT.uiPause[0])) return { pose: walkPose(lerp(650, 500, smooth(win(t, 47.4, BEAT.uiPause[0]))), -1, g, 4, 64, 12, 0), ground: g, lane: 3 };
+  if (t < BEAT.uiLook[0]) { // stops: looks one way, then the other — still no way out
+    const look = 34 * Math.sin(Math.PI * win(t, BEAT.uiPause[0], 49.3)) - 30 * Math.sin(Math.PI * win(t, 49.3, BEAT.uiPause[1]));
+    return { pose: stand(500, g, -1, 0, look, 6), ground: g, lane: 3 };
   }
-  if (t < BEAT.uiTurn[0]) { // steps back and looks up and around the sealed tunnel: no way through here
-    const u = smooth(win(t, BEAT.uiBack[0], BEAT.uiBack[1]));
-    const look = -34 * Math.sin(Math.PI * win(t, 49.0, 49.8)) + 30 * Math.sin(Math.PI * win(t, 49.8, BEAT.uiTurn[0]));
-    return { pose: mixPose(pushPose(3, BEAT.uiBack[0], 0), stand(PUSH_HIP - 40, g, 1, 0, look, 6), u), ground: g, lane: 3 };
+  if (t < BEAT.uiWalk[0]) { // looks UP at the crack in the roof
+    const u = bump(t, BEAT.uiLook[0], BEAT.uiLook[1]) * 0.6 + 0.4 * smooth(win(t, BEAT.uiLook[0], BEAT.uiLook[0] + 0.3));
+    return { pose: stand(500, g, -1, -8 * u, -40 * u, 4), ground: g, lane: 3 };
   }
-  if (t < BEAT.uiWalk[0]) { const u = smooth(win(t, BEAT.uiTurn[0], BEAT.uiTurn[1])); return { pose: mixPose(stand(PUSH_HIP - 40, g, 1, 0, 0), stand(PUSH_HIP - 44, g, -1, 0, 0), u), ground: g, lane: 3 }; }
-  if (t < BEAT.climb[0]) return { pose: walkPose(lerp(PUSH_HIP - 44, CRACK_X + 26, smooth(win(t, BEAT.uiWalk[0], BEAT.uiWalk[1]))), -1, g, 4, 80, 14), ground: g, lane: 3 };
+  if (t < BEAT.climb[0]) return { pose: walkPose(lerp(500, CRACK_X + 26, smooth(win(t, BEAT.uiWalk[0], BEAT.uiWalk[1]))), -1, g, 0, 64, 10, -24), ground: g, lane: 3 };
   if (t < BEAT.climb[1]) { // reaches up into the crack in the roof and pulls itself up into the passage above
     const u = win(t, BEAT.climb[0], BEAT.climb[1]), g3 = G(2);
     const pull = smooth(Math.max(0, (u - 0.2) / 0.8));
@@ -414,19 +403,20 @@ export const shadowOf = (k: 1 | 3, t: number): Shadow => {
     const u = smooth(win(t, BEAT.glide[0], BEAT.shove + 0.05)), x = lerp(CRACK_X + 40, SX, u);
     const hip: P2 = [x, g - LEG + 10];
     const sh = shoulderOf(hip, 20, 1, S);
-    const reach = bump(t, BEAT.shove - 0.12, BEAT.fall[0] + 0.15);
-    return { pose: pose(hip, 20 + 10 * reach, [[sh[0] + 40 + 40 * reach, sh[1] + 10], [sh[0] + 34 + 36 * reach, sh[1] + 22]], [[x + 16, g], [x - 22, g]], 1, -6), op: 1, smoke: 1, hide: false };
+    const reach = bump(t, BEAT.shove - 0.25, BEAT.fall[0] + 0.15); // both hands come up and land on DISCIPLINE's chest, then off
+    return { pose: pose(hip, 20 + 10 * reach, [[sh[0] + 24 + 34 * reach, sh[1] + 14], [sh[0] + 18 + 30 * reach, sh[1] + 26]], [[x + 16, g], [x - 22, g]], 1, -6), op: 1, smoke: 1, hide: false };
   }
   // looms over DISCIPLINE, then turns on DETERMINATION as it faces it, recoils and sinks away
   const turn = smooth(win(t, BEAT.drop[1], BEAT.flare[0]));
   const recoil = smooth(win(t, BEAT.flare[0], BEAT.sh2Gone[0]));
   const gone = smooth(win(t, BEAT.sh2Gone[0], BEAT.sh2Gone[1]));
   const loom = stand(SX, g, 1, 24, 18, 26 + 8 * Math.sin(t * 4));
-  const face = stand(SX + 30 * recoil, g, -1, -24 * recoil, -20 * recoil, 30 * recoil);
+  const face = stand(SX + 46 * recoil, g, -1, -30 * recoil, -24 * recoil, 34 * recoil); // flinches back, away from the flame
   const p = turn < 0.02 ? loom : mixPose(loom, face, turn);
-  return { pose: { ...p, y: p.y + 140 * gone * gone }, op: 1 - gone, smoke: 1, hide: false };
+  // dissolves up and away to the right (above the wall, clear of the flame and of DISCIPLINE on the floor)
+  return { pose: { ...p, x: p.x + 60 * gone, y: p.y - 90 * gone }, op: 1 - gone, smoke: 1, hide: false };
 };
-export const SHADOW_X = 540; // where the shadow stands over DISCIPLINE
+export const SHADOW_X = 525; // where the shadow stands over DISCIPLINE
 
 // ── continuity: a phase change in any figure never pops (the same blend as Crushing Room) ─────────────────────────────
 const CUT_BLEND = 0.18, CUT_STEP = 1 / 120, CUT_PX = 16;
@@ -473,7 +463,7 @@ export const STATUS: { k: number; text: string; at: number; color: string }[] = 
   { k: 2, text: "FOUND THE EXIT", at: BEAT.foundTag, color: "236, 72, 153" },
   { k: 0, text: "WENT TO HELP", at: BEAT.help, color: "251, 146, 60" },
   { k: 1, text: "OUT TOGETHER", at: BEAT.outTag, color: "250, 204, 21" },
-  { k: 3, text: "NO EXIT HERE", at: BEAT.noExit, color: "226, 232, 240" },
+  { k: 3, text: "NO WAY YET", at: BEAT.noWay, color: "226, 232, 240" },
   { k: 3, text: "LEFT HIS PASSAGE", at: BEAT.leftTag, color: "226, 232, 240" },
 ];
 export const statusAt = (k: number, t: number) => [...STATUS].reverse().find((s) => s.k === k && t >= s.at);
@@ -547,7 +537,7 @@ const Hud: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // the twenty Adam lines (fixture race.voiceover): SFX inside a line stay quiet so nothing competes with the words
-export const VO_WINDOWS: [number, number][] = [[0.15, 2.15], [2.45, 4.97], [6.5, 8.26], [9.2, 10.54], [12.7, 14.35], [15.0, 17.01], [18.4, 20.37], [22.7, 24.82], [25.5, 27.38], [29.6, 31.56], [31.9, 33.24], [35.1, 37.41], [39.2, 43.14], [43.45, 45.2], [45.5, 47.4], [48.3, 49.65], [49.95, 52.55], [52.85, 55.79], [56.1, 60.24], [60.54, 61.53]];
+export const VO_WINDOWS: [number, number][] = [[0.15, 2.15], [2.45, 4.97], [6.5, 8.26], [9.2, 10.54], [12.7, 14.35], [15.0, 17.01], [18.4, 20.37], [22.7, 24.82], [25.5, 27.38], [29.6, 31.56], [31.9, 33.24], [35.1, 37.41], [39.2, 43.14], [44.05, 45.8], [46.1, 48.0], [48.6, 49.95], [50.25, 52.98], [53.28, 56.22], [56.55, 60.69], [61.0, 61.99]];
 const inVO = (t: number) => VO_WINDOWS.some(([a, b]) => t > a - 0.1 && t < b + 0.1);
 const q = (name: string, t: number, v: number): Sfx => ({ name, at: fr(t), volume: inVO(t) ? Math.min(v, 0.22) : v });
 export const cave: LayoutKit = {
@@ -565,14 +555,13 @@ export const cave: LayoutKit = {
     q("chime", BEAT.found, 0.3), q("soft-pop", BEAT.foundTag, 0.2), // its exit lights · FOUND THE EXIT
     q("sub-drop", BEAT.sh4[0], 0.35), q("whoosh", BEAT.sh4[0] + 0.1, 0.25), // the shadow rises in P4
     q("chime", BEAT.ui, 0.3), q("air-whoosh", BEAT.lunge[0], 0.35), q("whoosh", BEAT.sh4Gone[0], 0.25), // ULTRA INSTINCT · lunge · gone
-    q("crash", BEAT.collapse[0] + 0.1, 0.4), q("thunder", BEAT.collapse[0] + 0.15, 0.3), q("deep-hit", BEAT.collapse[1] - 0.1, 0.3), // the tunnel roof comes down
     q("sub-drop", BEAT.sh2[0], 0.35), q("whoosh", BEAT.glide[0], 0.25), // the shadow rises behind DISCIPLINE
     q("crash", BEAT.fall[1], 0.4), q("deep-hit", BEAT.fall[1], 0.3), // DISCIPLINE hits the floor
     q("whoosh", BEAT.run[0], 0.25), q("air-whoosh", BEAT.drop[0], 0.3), q("tap", BEAT.drop[1], 0.3), // run · drop · land
     q("air-whoosh", BEAT.flare[0], 0.4), q("chime", BEAT.flare[1], 0.25), q("whoosh", BEAT.sh2Gone[0], 0.25), // faces it · it sinks away
     q("chime", BEAT.flash[0], 0.35), q("chime", BEAT.outTag, 0.25), // their exit lights · OUT TOGETHER
-    q("clank", 40.0, 0.2), q("clank", 44.0, 0.2), // ULTRA INSTINCT shoving the rubble
-    q("soft-pop", BEAT.noExit, 0.2), q("whoosh", BEAT.climb[0], 0.22), q("tap", BEAT.climb[1], 0.25), // NO EXIT HERE · climbs up
+    q("tap", 41.4, 0.15), q("tap", 45.6, 0.15), // ULTRA INSTINCT checks the floor / the wall
+    q("soft-pop", BEAT.noWay, 0.2), q("whoosh", BEAT.climb[0], 0.22), q("tap", BEAT.climb[1], 0.25), // NO WAY YET · climbs up
     q("air-whoosh", BEAT.clash - 0.3, 0.35), q("crash", BEAT.clash, 0.42), q("deep-hit", BEAT.clash, 0.3), // the clash
     q("soft-pop", BEAT.prompt, 0.25),
   ],

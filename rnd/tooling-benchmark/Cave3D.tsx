@@ -7,12 +7,12 @@ import { noise2D } from "@remotion/noise";
 import { joints, type Pose } from "../../src/templates/viral/rig";
 import {
   BEAT, CEIL, COLORS2, CRACK_W, CRACK_X, CROWN_REST, END, G, MOUTH_H, MOUTH_X, PANEL_H, PANEL_TOP,
-  changeK, discipline, exitLight, instinct, rubbleOf, RUBBLE_X, OBS_X, UI_MEET, laneColour, motivation, obsession, shadowOf, type Fig,
+  changeK, discipline, exitLight, instinct, OBS_X, UI_MEET, laneColour, motivation, obsession, shadowOf, type Fig,
 } from "../../src/templates/race/Cave";
 import { clamp, lerp, smooth } from "../../src/templates/race/spec";
 
 // Cave, full 3D (owner rule: every character and the whole set in 3D): the four passages (rock back walls, ceilings with
-// stalactites, floor slabs with the shared crack, the exit tunnel and the rubble of passage 4), the four figures, the shadows, the flame,
+// stalactites, floor slabs with the shared crack, the exit doorway and tunnel), the four figures, the shadows, the flame,
 // the crown, dust, smoke and daylight are Three.js geometry under ONE locked perspective camera (the fixed 1× wide; no zoom, no
 // cuts). The choreography is src/templates/race/Cave.tsx (the same pose functions and beats), so the flat labels / status
 // tags / HUD that production draws on top line up exactly: the camera's z = 0 plane maps 1:1 onto the 1080×1920 screen. WebGL
@@ -95,21 +95,6 @@ const TONES = ["#5C4430", "#2C3E60", "#5A2E48", "#28524F"];
 const STALACTITES = (() => { const R = rnd(17); return Array.from({ length: 16 }, (_, i) => ({ x: 40 + i * 64 + R() * 30, h: 18 + R() * 46, r: 7 + R() * 9, z: -110 + R() * 150 })); })();
 const WALL_ROCKS = [{ x: 330, y: 130, r: 38 }, { x: 610, y: 95, r: 30 }, { x: 180, y: 190, r: 26 }, { x: 760, y: 150, r: 26 }];
 const FLOOR_ROCKS = [{ x: 260, r: 9 }, { x: 545, r: 11 }, { x: 330, r: 7 }, { x: 700, r: 8 }, { x: 140, r: 10 }];
-// the rubble that the fight in passage 4 brings down over its own tunnel: falls from the lintel, then lies still for good
-const RUBBLE = [{ x: 790, y: 40, r: 48 }, { x: 860, y: 45, r: 55 }, { x: 935, y: 50, r: 60 }, { x: 777, y: 118, r: 40 }, { x: 838, y: 130, r: 50 }, { x: 905, y: 145, r: 55 },
-  { x: 800, y: 182, r: 34 }, { x: 870, y: 196, r: 40 }, { x: 950, y: 188, r: 45 }, { x: 1010, y: 70, r: 60 }, { x: 1010, y: 175, r: 50 }];
-const Rubble: React.FC<{ t: number; g: number }> = ({ t, g }) => {
-  const tx = useTextures();
-  if (t < BEAT.collapse[0]) return null;
-  return <group>{RUBBLE.map((r, i) => {
-    const t0 = BEAT.collapse[0] + 0.05 * (RUBBLE.length - 1 - i), u = clamp((t - t0) / 0.42);
-    const y0 = g - MOUTH_H - 20, y1 = g - r.y, y = lerp(y0, y1, u * u) - (u >= 1 ? 4 * Math.max(0, Math.sin(Math.PI * clamp((t - t0 - 0.42) / 0.18))) : 0);
-    const give = t > BEAT.uiPush[0] && t < BEAT.uiBack[0] && r.x < 820 ? 1.6 * Math.max(0, Math.sin(2 * Math.PI * 0.8 * (t - BEAT.uiPush[0]))) : 0;
-    return <mesh key={i} position={V(r.x + give + (r.x - 742) * 0, y, 10 + (i % 3) * 12)} rotation={[0.4 * i, 0.7 * i + 1.6 * u, 0.3 * i]} castShadow receiveShadow>
-      <dodecahedronGeometry args={[r.r, 0]} /><meshStandardMaterial color="#5E574F" map={tx.rock} roughness={0.95} flatShading />
-    </mesh>;
-  })}</group>;
-};
 const Passage: React.FC<{ k: number; t: number }> = ({ k, t }) => {
   const tx = useTextures();
   const top = PANEL_TOP[k], g = G(k), bot = top + PANEL_H;
@@ -138,13 +123,14 @@ const Passage: React.FC<{ k: number; t: number }> = ({ k, t }) => {
       {/* the exit: the passage narrows into a low tunnel under a rock lintel at x 830; daylight at its far end */}
       <Box x0={MOUTH_X} x1={1160} y0={top} y1={g - MOUTH_H} color="#202128" map={tx.rock} />
       <Box x0={MOUTH_X - 6} x1={1160} y0={g - MOUTH_H} y1={g} z0={ZB - 10} z1={ZB} color="#2B2C33" map={tx.rock} />
-      <Box x0={880} x1={1160} y0={g - MOUTH_H + 4} y1={g} z0={ZB + 1} z1={ZB + 3} color="#FFF4D8" map={tx.day} basic opacity={0.04 + 0.95 * day} />
+      <Box x0={MOUTH_X + 30} x1={1160} y0={g - MOUTH_H + 4} y1={g} z0={ZB + 1} z1={ZB + 3} color="#FFF4D8" map={tx.day} basic opacity={0.04 + 0.95 * day} />
+      {/* the doorway threshold (x 790, inside the frame's safe column): a dim rock jamb, a bright edge once the exit is lit */}
+      <Box x0={MOUTH_X - 4} x1={MOUTH_X + 6} y0={g - MOUTH_H} y1={g} z0={ZB} z1={-20} color={day > 0.01 ? "#FFE9B8" : "#1A1B21"} basic={day > 0.01} opacity={1} />
       {/* the thin line of daylight at the tunnel's far end (the same in all four passages) */}
       <Box x0={1046} x1={1054} y0={g - MOUTH_H + 30} y1={g - 6} z0={ZB + 2} z1={ZB + 4} color="#FFF3D0" basic opacity={0.75} />
       <mesh position={V(1050, g - 100, ZB + 5)}><planeGeometry args={[70, 220]} /><meshBasicMaterial map={tx.fog} color="#FFE3A8" transparent opacity={0.35} depthWrite={false} /></mesh>
       {day > 0.01 && <pointLight position={V(990, g - 110, 60)} intensity={4.5 * day} distance={900} decay={0.9} color="#FFE7B8" />}
       {day > 0.01 && <mesh position={V(760, g - 100, ZB + 6)}><planeGeometry args={[700, 260]} /><meshBasicMaterial map={tx.fog} color="#FFE9C2" transparent opacity={0.45 * day} depthWrite={false} /></mesh>}
-      {k === 3 && <Rubble t={t} g={g} />}
     </group>
   );
 };
@@ -282,7 +268,7 @@ const Scene3D: React.FC<{ t: number; f: number }> = ({ t, f }) => {
   const obsRim = new THREE.Color(rgbS(laneColour(2, t))).lerp(new THREE.Color("#FFD1E8"), 0.35 * k2 * (0.7 + 0.3 * Math.sin(t * 13)));
   const insRim = new THREE.Color(rgbS(laneColour(3, t))).lerp(new THREE.Color("#FFFFFF"), 0.4 * k3 * (0.7 + 0.3 * Math.sin(t * 9)));
   const flash3 = Math.max(0, 1 - Math.abs(t - BEAT.ui) / 0.25);
-  const shadowLook = (op: number): Look => ({ body: "#030304", head: "#030304", rim: "#4B5060", rimW: 1.8, op });
+  const shadowLook = (op: number): Look => ({ body: "#030304", head: "#030304", rim: "#A7B0CC", rimW: 2.6, op }); // a cold grey edge: the shadow reads against every lane, unlike any character
   const motInP2 = t >= BEAT.drop[0];
   const mj = joints(mot.pose), dj = joints(dis.pose);
   const day1 = exitLight(1, t);
@@ -318,8 +304,7 @@ const Scene3D: React.FC<{ t: number; f: number }> = ({ t, f }) => {
       {!sh2.hide && <Smoke x={chestOf(sh2.pose)[0]} y={G(1)} t={t} k={sh2.op} seed={7} />}
       <Smoke x={CRACK_X} y={G(1)} t={t} k={bumpK(t, BEAT.sh2[0] - 0.2, BEAT.glide[1])} seed={9} spread={30} />
       <Dust x={DIS_FALL_X} y={G(1)} at={BEAT.fall[1] - 0.05} t={t} seed={11} scale={0.8} />
-      <Ring x={CRACK_X + 40} y={G(1) - 120} at={BEAT.flare[0]} t={t} size={1.1} color="#FB923C" dur={0.6} />
-      <Ring x={CRACK_X + 40} y={G(1) - 120} at={BEAT.flare[0] + 0.12} t={t} size={0.8} color="#FDE68A" dur={0.5} />
+      <Ring x={CRACK_X + 30} y={G(1) - 120} at={BEAT.flare[0]} t={t} size={0.45} color="#FB923C" dur={0.4} />
       <Ring x={MOUTH_X + 40} y={G(1) - 100} at={BEAT.flash[0]} t={t} size={1.0} color="#FFE7B8" dur={0.6} />
       {day1 > 0.01 && <spotLight position={V(1100, G(1) - 120, 60)} angle={0.7} penumbra={0.9} intensity={3.5 * day1} distance={1200} decay={0.8} color="#FFE7B8"><object3D attach="target" position={V(500, G(1) - 60, 0)} /></spotLight>}
       {/* P3 — EGO → OBSESSION (crown, red aura, its lit exit) */}
@@ -343,10 +328,9 @@ const Scene3D: React.FC<{ t: number; f: number }> = ({ t, f }) => {
       {!ins.hide && (() => { const ij = joints(ins.pose); return <pointLight position={V(ij.sh[0], ij.sh[1] - 20, 90)} intensity={(0.9 + 0.9 * k3 + 4 * flash3)} distance={320} decay={1} color={k3 > 0.5 ? "#E2E8F0" : "#2DD4BF"} />; })()}
       <Ring x={joints(ins.pose).sh[0]} y={joints(ins.pose).sh[1] + 20} at={BEAT.ui - 0.1} t={t} size={0.8} color="#F8FAFC" />
       <Dust x={590} y={G(3)} at={33.2} t={t} seed={19} scale={0.5} />
-      <Dust x={RUBBLE_X + 60} y={G(3)} at={BEAT.collapse[0] + 0.3} t={t} seed={21} scale={1.3} />
-      <Dust x={RUBBLE_X + 140} y={G(3) - 60} at={BEAT.collapse[0] + 0.45} t={t} seed={23} scale={1.1} />
+
       {/* DETERMINATION's flame-light in P2 (after the drop) — the light that drives the shadow off */}
-      {motInP2 && !mot.hide && <pointLight position={V(mj.sh[0] + 20, mj.sh[1], 100)} intensity={2.2 * Math.max(1, mot.flame ?? 1) * (mot.dim ?? 1)} distance={420} decay={1} color="#FF9A4A" />}
+      {motInP2 && !mot.hide && <pointLight position={V(mj.sh[0] + 20, mj.sh[1], 100)} intensity={1.8 * Math.max(1, mot.flame ?? 1) * (mot.dim ?? 1)} distance={420} decay={1} color="#FF9A4A" />}
       {void COLORS2}
     </group>
   );

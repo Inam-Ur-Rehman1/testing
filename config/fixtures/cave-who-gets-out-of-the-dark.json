@@ -12,10 +12,10 @@
   },
   "race": {
     "layout": "cave",
-    "seconds": 62.05,
+    "seconds": 62.5,
     "header": "WHO GETS OUT OF THE DARK?",
-    "finish": 48.2,
-    "prompt_at": 60.5,
+    "finish": 48.35,
+    "prompt_at": 60.95,
     "end_prompt": "WHO WOULD YOU HELP?",
     "resets": [],
     "racers": [
@@ -210,7 +210,7 @@
       },
       {
         "file": "cave-v14.mp3",
-        "at": 43.45,
+        "at": 44.05,
         "dur": 1.75,
         "text": "Now they're back on their feet.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -221,7 +221,7 @@
       },
       {
         "file": "cave-v15.mp3",
-        "at": 45.5,
+        "at": 46.1,
         "dur": 1.9,
         "text": "Two head for the opening together.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -232,7 +232,7 @@
       },
       {
         "file": "cave-v16.mp3",
-        "at": 48.3,
+        "at": 48.6,
         "dur": 1.35,
         "text": "They make it out together.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -243,9 +243,9 @@
       },
       {
         "file": "cave-v17.mp3",
-        "at": 49.95,
-        "dur": 2.6,
-        "text": "Ultra Instinct finds no exit here.",
+        "at": 50.25,
+        "dur": 2.73,
+        "text": "Ultra Instinct still hasn't found a way out.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",
@@ -254,7 +254,7 @@
       },
       {
         "file": "cave-v18.mp3",
-        "at": 52.85,
+        "at": 53.28,
         "dur": 2.94,
         "text": "Ultra Instinct climbs into Obsession's passage.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -265,7 +265,7 @@
       },
       {
         "file": "cave-v19.mp3",
-        "at": 56.1,
+        "at": 56.55,
         "dur": 4.14,
         "text": "They clash beside the opening. Finding it isn't the same as leaving.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -276,7 +276,7 @@
       },
       {
         "file": "cave-v20.mp3",
-        "at": 60.54,
+        "at": 61.0,
         "dur": 0.99,
         "text": "Who would you help?",
         "voice": "pNInz6obpgDQGcFmaJgB",
