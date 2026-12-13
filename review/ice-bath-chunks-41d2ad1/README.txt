@@ -1,6 +1,0 @@
-Ice Bath private QA media for exact render commit 41d2ad1 (tree e53f9adc). Remove-before-merge: the next commit deletes this folder.
-Master: ice-bath-41d2ad1-master.mp4, 27121496 B, SHA-256 91e4702e5f30a7a7d2a5ec64b6d289bcb1b76857bf485eb559a07eb05aed097e (1080x1920, 60 fps, 3,294 frames, 54.90 s, h264 yuv420p bt709, -14.7 LUFS, peak -3.8 dBFS, no silence >= 1.5 s).
-Rebuild: python3 -c "import sys;sys.stdout.buffer.write(bytes.fromhex(open('ice-bath-41d2ad1-master.mp4.part00a.hex').read()))" > m.mp4; cat ice-bath-41d2ad1-master.mp4.part00b ice-bath-41d2ad1-master.mp4.part{01..09} >> m.mp4; sha256sum m.mp4
-Same pattern for the layer: ice-bath-3d-layer-41d2ad1.mp4 (parts 00b..12) = public/race/ice-bath-3d.mp4 at this head, 36482182 B, SHA-256 1f86355c7d9c59adbe6cd4e6ec6c2039a359c023e3003ca5f4be8ec881daf83e (3,294 frames).
-Proof frames (ice-bath-41d2ad1-proof-frames.png): F0 0.00 s equal start · F1596 26.6 s Day 100 (rain on every lane, MOTIVATION NO SHOW, three restart together) · F3030 50.5 s Day 365 consequence (OBSESSION folded onto its forearms on top of its rim, above the water, 9.4 STOPPED, its pill on the tub front; DISCIPLINE's hand on its back, arm unobstructed; EGO 0.0 GAVE UP; MOTIVATION NO SHOW).
-Slump strip (ice-bath-41d2ad1-slump-47.5-54.8.png, lane 2-3 crop): 47.5 / 47.7 / 47.85 / 48.0 / 48.1 / 48.2 / 48.3 / 48.6 / 49.0 / 49.6 / 50.2 / 54.8 s.
