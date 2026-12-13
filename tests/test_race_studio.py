@@ -4136,10 +4136,11 @@ class IceBathTests(unittest.TestCase):
     def test_metadata_follows_the_owner_variety_lock(self):
         m = json.loads(self.FIX.read_text())["upload_meta"]
         self.assertEqual(upload_meta.validate_race(m), [])
-        self.assertEqual(m["title"], "Same Start, Different Habits #shorts")
+        self.assertEqual(m["title"], "Same Start, Different Habits")  # owner lock Dec 13 7:45 PM: zero #shorts anywhere
         self.assertFalse(m["title"].startswith("Who"))
-        self.assertEqual(m["tags"], ["shorts", "habits", "consistency"])
-        self.assertTrue(m["description"].endswith("#shorts #habits #consistency"))
+        self.assertEqual(m["tags"], ["habits", "consistency", "selfimprovement", "routine"])
+        self.assertEqual(m["description"], "Four routines start on Day 1. By Day 365, only one is still standing. #habits #consistency #selfimprovement")
+        self.assertNotIn("shorts", json.dumps(m).lower())
         self.assertNotIn("#stickman", m["description"])
         for claim in ("health", "immune", "recovery", "minutes", "degrees", "burn fat", "doctor"):
             self.assertNotIn(claim, json.dumps(m).lower())  # a habit metaphor, never cold-exposure advice
@@ -4182,7 +4183,7 @@ class IceBathTests(unittest.TestCase):
                ("Motivation gets out", "Ego follows", "Discipline stops", "Obsession stays.", "doesn't get in", "Ego is back out", "builds on",
                 "Rain arrives", "quits sooner", "Obsession stays longer", "Two tubs", "Discipline steps out", "pushes too far", "at any cost")}
         res = run_bundled(f"""
-import {{ END, DAYS, PLAN, CARD_LEN, CARD_TEXT, LANES, TUB, CLOCK, PILL, DAYCARD, DECLINE_AT, HELP, SLUMP, TAGS, bodyAt, cardAt, clockAt, freezeAt, inWater, segAt, pillY, project, rainK, snowK, hudDay }} from "{D}/IceBath.tsx";
+import {{ END, DAYS, PLAN, CARD_LEN, CARD_TEXT, LANES, TUB, CLOCK, PILL, DAYCARD, DECLINE_AT, HELP, SLUMP, TAGS, bodyAt, cardAt, clockAt, freezeAt, inWater, segAt, pillY, pillRect, project, rainK, snowK, hudDay }} from "{D}/IceBath.tsx";
 const N = Math.round(END * 60);
 const J = ["head", "shL", "shR", "elL", "elR", "haL", "haR", "hip", "knL", "knR", "ftL", "ftR"] as const;
 let pops: any[] = [], out: any[] = [], wall: any[] = [], pillHit: any[] = [], underWater: any[] = [], oOut: any[] = [], cardLeak: any[] = [], cardHit: any[] = [];
@@ -4204,10 +4205,22 @@ for (let i = 0; i < 4; i++) {{
 for (let f = 0; f < N; f += 2) {{ const t = f / 60; const ys = [0, 1, 2, 3].map((i) => pillY(i, t)); if (ys.some((y) => y < PILL.minY - 0.01)) pillHit.push(t);
   const c = cardAt(t); if (c.k > 0) {{ if (t < DAYS[c.d].card || t >= DAYS[c.d].card + CARD_LEN) cardLeak.push(t);
     for (let i = 0; i < 4; i++) {{ const b = bodyAt(i, t); if (b.vis > 0.05 && project(b.head).y - 40 < DAYCARD.y + DAYCARD.h) cardHit.push([i, t]); }} }} }}
+// OBSESSION's arms during and after the slump: every point along both arms is above the rim or inside the tub wall (never through
+// the staves); DISCIPLINE's reaching arm and the contact on OBSESSION's back are never under any name pill
+let armWall: any[] = [], pillOverArm: any[] = [];
+const along = (a: any, b: any) => [0, 0.25, 0.5, 0.75, 1].map((u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]);
+for (let f = Math.floor((freezeAt(3, 3)! - SLUMP - 0.2) * 60); f < N; f++) {{
+  const t = f / 60, o = bodyAt(3, t);
+  for (const [s, e, h] of [[o.shL, o.elL, o.haL], [o.shR, o.elR, o.haR]] as any) for (const p of [...along(s, e), ...along(e, h)])
+    if (p[1] > TUB.rim - 2 && Math.hypot(p[0] - LANES[3], p[2]) > TUB.r - 2) armWall.push([t, p.map(Math.round)]);
+  if (t >= HELP) {{ const d = bodyAt(2, t);
+    for (const [a, b] of [[d.shR, d.elR], [d.elR, d.haR]] as any) for (const p of along(a, b)) {{ const q = project(p as any);
+      for (let i = 0; i < 4; i++) {{ const r = pillRect(i, t); if (q.x > r.x - 6 && q.x < r.x + r.w + 6 && q.y > r.y - 6 && q.y < r.y + r.h + 6) pillOverArm.push([i, t]); }} }} }}
+}}
 const quiet = DAYS.slice(1).map((d) => [0.5, 0.3, 0.1, 0.01].map((x) => cardAt(d.card - x).k));
 const st = (i: number, t: number) => clockAt(i, t).status;
 console.log(JSON.stringify({{ pops: pops.slice(0, 6), out: out.slice(0, 6), wall: wall.slice(0, 6), pillHit: pillHit.slice(0, 3), underWater: underWater.slice(0, 3),
-  oOut: oOut.slice(0, 3), cardLeak: cardLeak.slice(0, 3), cardHit: cardHit.slice(0, 3), quiet, cardBox: [DAYCARD.y, DAYCARD.y + DAYCARD.h, PILL.minY],
+  oOut: oOut.slice(0, 3), armWall: armWall.slice(0, 3), pillOverArm: pillOverArm.slice(0, 3), cardLeak: cardLeak.slice(0, 3), cardHit: cardHit.slice(0, 3), quiet, cardBox: [DAYCARD.y, DAYCARD.y + DAYCARD.h, PILL.minY],
   f0: [0, 1, 2, 3].map((i) => [clockAt(i, 0).value, clockAt(i, 0).running, inWater(i, 0)]),
   freeze: [0, 1, 2].map((i) => DAYS.map((_, d) => {{ const f = freezeAt(i, d); if (f === null) return null; const b = bodyAt(i, f + 1 / 120); return [clockAt(i, f - 0.02).running, clockAt(i, f + 0.02).value, clockAt(i, d + 1 < DAYS.length ? DAYS[d + 1].card + 0.9 : END - 0.05).value, b.hip[1] < TUB.rim, inWater(i, f + 0.02)]; }})),
   oCards: DAYS.slice(1).map((d) => [inWater(3, d.card - 0.05), clockAt(3, d.card - 0.05).running, clockAt(3, d.card + 0.5).value, clockAt(3, d.card + 0.5).status, inWater(3, d.card + CARD_LEN + 0.5), clockAt(3, d.start + 0.5).running]),
@@ -4248,6 +4261,8 @@ console.log(JSON.stringify({{ pops: pops.slice(0, 6), out: out.slice(0, 6), wall
         self.assertTrue(running and mid == "slump")
         self.assertEqual((at_f, at_end, s_f, s_end), ("9.4", "9.4", "STOPPED", "STOPPED"))
         self.assertEqual(res["underWater"], [])
+        self.assertEqual(res["armWall"], [], res["armWall"])  # forearms rest on top of the rim, never through the staves
+        self.assertEqual(res["pillOverArm"], [], res["pillOverArm"])  # nothing hides DISCIPLINE's hand on OBSESSION's back
         self.assertEqual(res["tags"], [{"i": 2, "text": "EVERY DAY"}])
         # EGO comes on Day 365, never gets in: 0.0, GAVE UP from DECLINE_AT, distinct from MOTIVATION's NO SHOW
         self.assertEqual(res["ego365"], ["in", "decline", False, "0.0", "", "0.0", "GAVE UP", "GAVE UP", 1])

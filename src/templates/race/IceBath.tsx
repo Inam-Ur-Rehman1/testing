@@ -262,15 +262,20 @@ const exitBody = (i: number, t: number, u: number, flip = false): Body => {
   o.towel = i === HERO && !flip ? smooth(win(u, 0.75, 1)) : 0;
   return o;
 };
-// OBSESSION pushes too far (Day 365): it sags forward until its chest rests on the front rim, arms draped over it, head down on
-// them, held above the water the whole time (no submersion, nothing graphic); the clock stops when the chest lands (u = 1)
-const slumpBody = (i: number, t: number, u: number): Body => {
-  const lx = LANES[i], a = sitBody(i, t);
+// OBSESSION pushes too far (Day 365): it folds forward onto its own forearms, crossed and resting ON TOP of the front rim, head down
+// on them, kneeling, held above the water the whole time (no submersion, nothing graphic; no limb ever passes through the staves).
+// The clock stops when the forearms land (u = 1). Codex QA on 741ee35: arms over the rim, never through it.
+export const slumpPose = (i: number, t: number): Body => {
+  const lx = LANES[i];
   const br = Math.sin(((t - 48) / 3.2) * Math.PI * 2) * 2; // a slow, shallow breath: resting, not hurt
-  const hip: V3 = [lx, HIP_SIT - k_(8), k_(4)], sh: V3 = [lx, TUB.rim - k_(14) - br, TUB.r * 0.62];
-  const haL: V3 = [lx - k_(24), TUB.rim + k_(118), TUB.r + k_(16)], haR: V3 = [lx + k_(16), TUB.rim + k_(118), TUB.r + k_(16)];
+  const sh: V3 = [lx, TUB.rim - k_(66) - br, k_(6)], hip: V3 = [lx, TUB.rim - k_(66) + L.torso * 0.94, -k_(24)];
+  // the forearms cross on the front rim (left hand to the right, right hand to the left), elbows out over the rim to the sides
+  const haL: V3 = [lx + k_(16), TUB.rim - 7, TUB.r - 10], haR: V3 = [lx - k_(16), TUB.rim - 11, TUB.r - 16];
   const ftL: V3 = [lx - k_(18), TUB.floor - 6, -k_(40)], ftR: V3 = [lx + k_(18), TUB.floor - 6, -k_(40)];
-  const b = build(sh, hip, haL, haR, ftL, ftR, { trem: 0.08, elOut: 0.45, knee: [0, 0.4, 1], knOut: 0.3, wet: 1, headFwd: 0.6, headDown: 0.9 });
+  return build(sh, hip, haL, haR, ftL, ftR, { trem: 0.06, elOut: 1.7, knee: [0, 0.4, 1], knOut: 0.3, wet: 1, headFwd: 1.1, headDown: 0.7 });
+};
+const slumpBody = (i: number, t: number, u: number): Body => {
+  const a = sitBody(i, t), b = slumpPose(i, t);
   const e = smooth(Math.pow(u, 0.8));
   return lerpBody(a, b, e);
 };
@@ -304,7 +309,17 @@ const keepIn = (i: number, b: Body): Body => {
     const dx = p[0] - lx, dz = p[2], r = Math.hypot(dx, dz), k = r > R ? R / r : 1;
     return [lx + dx * k, Math.min(p[1], TUB.floor - 4), dz * k];
   };
-  return { ...b, knL: fix(b.knL), knR: fix(b.knR), ftL: fix(b.ftL), ftR: fix(b.ftR) };
+  // elbows and hands at or below the rim stay inside the staves too (no red tips through the wood); above the rim they are free
+  // (OBSESSION's arms: pulled in smoothly with depth, so nothing pops; the others' arms never reach the staves)
+  const fixArm = (p: V3): V3 => {
+    const w = smooth(clamp((p[1] - (TUB.rim - 34)) / 30)), R2 = TUB.r - 12;
+    const dx = p[0] - lx, dz = p[2], r = Math.hypot(dx, dz);
+    if (w <= 0 || r <= R2) return p;
+    const k = lerp(r, R2, w) / r;
+    return [lx + dx * k, p[1], dz * k];
+  };
+  const arms = i === 3 ? { elL: fixArm(b.elL), elR: fixArm(b.elR), haL: fixArm(b.haL), haR: fixArm(b.haR) } : {};
+  return { ...b, knL: fix(b.knL), knR: fix(b.knR), ftL: fix(b.ftL), ftR: fix(b.ftR), ...arms };
 };
 export const bodyAt = (i: number, t: number): Body => {
   const s = segAt(i, t), u = clamp((t - s.t0) / (s.t1 - s.t0));
@@ -342,16 +357,24 @@ export const STATUS = { y: 1442, h: 46 } as const; // the status pill under each
 export const PILL = { h: 40, gap: 26, size: 24, minY: 452 } as const;
 // the name pill rides just above the head (projected through the camera), eased so it never jitters; an empty lane keeps it over
 // its tub at the seated height
+// Once OBSESSION has slumped, its pill eases down onto the front of its own tub (below the rim and the forearms), so nothing covers
+// DISCIPLINE's reaching arm or the contact on its back (Codex QA on 741ee35)
+export const PILL_LOW = 1112;
 export const pillY = (i: number, t: number) => {
   const sample = (tt: number) => { const b = bodyAt(i, tt); if (b.vis < 0.5) return project([LANES[i], SH_SIT - L.neck - L.head, -k_(36)]).y; return project(b.head).y - L.head * project(b.head).k; };
+  const s = segAt(i, t);
+  if (s.k === "slump") { const above = Math.max(PILL.minY, sample(s.t0) - PILL.gap - PILL.h); return lerp(above, PILL_LOW, smooth(win(t, s.t0, s.t0 + SLUMP))); }
   let acc = 0, w = 0;
   for (let k = -6; k <= 6; k++) { const ww = 7 - Math.abs(k); acc += sample(Math.max(0, t + k / 30)) * ww; w += ww; }
   return Math.max(PILL.minY, acc / w - PILL.gap - PILL.h);
 };
-const NamePill: React.FC<{ i: number; t: number }> = ({ i, t }) => {
-  const b = bodyAt(i, t), c = COLORS[i], hero = i === HERO, y = pillY(i, t);
-  const away = b.vis < 0.5 && clockAt(i, t).status === "NO SHOW";
+export const pillRect = (i: number, t: number) => {
   const size = fit(NAMES[i], PILL.size, 18, CLOCK.w - 24), w = Math.min(CLOCK.w, measure(NAMES[i], size) + 28);
+  return { x: LANES[i] - w / 2, y: pillY(i, t), w, h: PILL.h, size };
+};
+const NamePill: React.FC<{ i: number; t: number }> = ({ i, t }) => {
+  const b = bodyAt(i, t), c = COLORS[i], hero = i === HERO, r = pillRect(i, t), y = r.y, size = r.size, w = r.w;
+  const away = b.vis < 0.5 && clockAt(i, t).status === "NO SHOW";
   return (
     <g opacity={P1((away ? 0.55 : 1) * (1 - 0.75 * cardK(t)) * 100) / 100} fontFamily={sans} fontWeight={800}>
       <rect x={P1(LANES[i] - w / 2)} y={P1(y)} width={P1(w)} height={PILL.h} rx={20} fill="rgba(6,8,14,0.84)" stroke={`rgb(${c})`} strokeWidth={hero ? 3.5 : 2.5}
