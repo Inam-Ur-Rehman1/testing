@@ -3532,7 +3532,7 @@ class TrustBoulderTests(unittest.TestCase):
     def test_music_is_the_new_heavy_phonk_pool_in_one_pass(self):
         # owner via Gemini, Dec 11 11:18 PM PKT: audio-only follow-up — phonk-heavy-5 replaces race-track-6
         v = json.loads((ROOT / "config/fixtures/trust-boulder-who-would-you-trust.json").read_text())
-        self.assertEqual((v["audio"], v["race"]["music"]["track"]), ("phonk-heavy-3.mp3", "phonk-heavy-3.mp3"))
+        self.assertEqual((v["audio"], v["race"]["music"]["track"]), ("phonk-heavy-5.mp3", "phonk-heavy-5.mp3"))
         self.assertTrue(rs.is_cached_track(v["audio"]))
         self.assertGreaterEqual(v["race"]["music"]["loop_s"], v["race"]["seconds"])  # one pass, no seam
         self.assertEqual(rs.music_loop_failures(v), [])
