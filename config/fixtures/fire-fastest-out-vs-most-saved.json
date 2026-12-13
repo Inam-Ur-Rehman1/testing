@@ -1,0 +1,308 @@
+{
+  "id": "fire-fastest-out-vs-most-saved",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "crimson",
+  "audio": "phonk-heavy-3.mp3",
+  "title": "FIRST OUT, OR MOST SAVED?",
+  "reference": {
+    "id": "pA3OAR7Aee8",
+    "seconds": 48.5
+  },
+  "race": {
+    "layout": "fire",
+    "seconds": 51.5,
+    "header": "FIRST OUT, OR MOST SAVED?",
+    "finish": 46.4,
+    "prompt_at": 49.15,
+    "end_prompt": "SPEED OR PURPOSE?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "MADNESS",
+        "role": "surge",
+        "color": "163, 230, 53"
+      },
+      {
+        "name": "OBSESSION",
+        "role": "burnout",
+        "color": "239, 68, 68"
+      },
+      {
+        "name": "DISCIPLINE",
+        "role": "steady",
+        "color": "56, 189, 248"
+      },
+      {
+        "name": "MOTIVATION",
+        "role": "comeback",
+        "color": "250, 204, 21",
+        "winner": true
+      }
+    ],
+    "music": {
+      "seed": 5131,
+      "track": "phonk-heavy-3.mp3",
+      "loop_s": 48.0
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "tap",
+        "rep",
+        "soft-pop"
+      ]
+    },
+    "voiceover": [
+      {
+        "file": "fire-v1.mp3",
+        "at": 0.06,
+        "dur": 3.396,
+        "text": "Four runners. The halls are already burning.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v2.mp3",
+        "at": 3.86,
+        "dur": 2.299,
+        "text": "Obsession meets a wall of debris.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v3.mp3",
+        "at": 6.47,
+        "dur": 2.168,
+        "text": "Madness jumps right over someone.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v4.mp3",
+        "at": 8.95,
+        "dur": 2.325,
+        "text": "Discipline keeps moving with the crowd.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v5.mp3",
+        "at": 11.58,
+        "dur": 2.116,
+        "text": "Obsession turns into Mania.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v6.mp3",
+        "at": 14.55,
+        "dur": 2.168,
+        "text": "Motivation sees someone pinned.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v7.mp3",
+        "at": 17.03,
+        "dur": 1.75,
+        "text": "Madness hits the floor.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v8.mp3",
+        "at": 19.09,
+        "dur": 2.325,
+        "text": "Discipline stops at the fallen runner.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v9.mp3",
+        "at": 21.72,
+        "dur": 2.194,
+        "text": "Discipline levers the beam off.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v10.mp3",
+        "at": 24.55,
+        "dur": 1.62,
+        "text": "Mania gets out first.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v11.mp3",
+        "at": 26.48,
+        "dur": 2.011,
+        "text": "Discipline takes someone with him.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v12.mp3",
+        "at": 28.8,
+        "dur": 2.116,
+        "text": "Madness crawls for the door.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v13.mp3",
+        "at": 32.25,
+        "dur": 2.011,
+        "text": "Motivation becomes Purpose.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v14.mp3",
+        "at": 34.57,
+        "dur": 2.482,
+        "text": "Purpose lifts the beam to make a way.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v15.mp3",
+        "at": 37.36,
+        "dur": 1.541,
+        "text": "Madness is second.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v16.mp3",
+        "at": 39.21,
+        "dur": 1.724,
+        "text": "Mania can't dig him out.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v17.mp3",
+        "at": 41.24,
+        "dur": 1.907,
+        "text": "Purpose holds the way open.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v18.mp3",
+        "at": 43.46,
+        "dur": 2.769,
+        "text": "Discipline is third, with one saved.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v19.mp3",
+        "at": 46.54,
+        "dur": 2.116,
+        "text": "Purpose makes room for six.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "fire-v20.mp3",
+        "at": 49.1,
+        "dur": 1.881,
+        "text": "Speed or purpose?",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      }
+    ],
+    "open_hit": 0.6
+  },
+  "seo_title": "Fastest Out vs Most Saved",
+  "pinned_comment": "Be honest: would you run for the door, or hold it open?",
+  "scenes": [],
+  "hashtags": [
+    "#purpose",
+    "#teamwork",
+    "#mindsetshift"
+  ],
+  "upload_meta": {
+    "title": "Fastest Out vs Most Saved",
+    "description": "Being first out and getting others out aren't the same win. #purpose #teamwork #mindsetshift",
+    "tags": [
+      "purpose",
+      "teamwork",
+      "mindset shift",
+      "fire escape",
+      "helping others"
+    ],
+    "pinned_comment": "Be honest: would you run for the door, or hold it open?"
+  },
+  "description": "Being first out and getting others out aren't the same win. #purpose #teamwork #mindsetshift"
+}

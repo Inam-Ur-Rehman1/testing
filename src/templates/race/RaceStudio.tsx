@@ -26,6 +26,7 @@ import { lifeBoulder } from "./LifeBoulder";
 import { crushingRoom } from "./CrushingRoom";
 import { oneBar } from "./OneBar";
 import { cave } from "./Cave";
+import { fire } from "./Fire";
 import { studyHaters } from "./Study";
 import { iceBath } from "./IceBath";
 
@@ -50,6 +51,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "crushing-room": crushingRoom,
   "one-bar": oneBar,
   "cave": cave,
+  "fire": fire,
   "study-haters": studyHaters,
   "ice-bath": iceBath,
 };
