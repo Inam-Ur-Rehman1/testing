@@ -1,6 +1,0 @@
-Ice Bath private QA media for exact render commit ca05181 (tree 38f8ca95). Remove-before-merge: the next commit deletes this folder.
-Master: ice-bath-ca05181-master.mp4, 27398254 B, SHA-256 7689e2575738fb9d81aef3a490154a1e6c564317fdd59000348ee9ae762f4227 (1080x1920, 60 fps, 3,294 frames, 54.90 s, h264 yuv420p bt709, -14.8 LUFS, peak -3.8 dBFS).
-Rebuild: python3 -c "import sys;sys.stdout.buffer.write(bytes.fromhex(open('ice-bath-ca05181-master.mp4.part00a.hex').read()))" > m.mp4; cat ice-bath-ca05181-master.mp4.part00b ice-bath-ca05181-master.mp4.part{01..09} >> m.mp4; sha256sum m.mp4
-Same pattern for the layer: ice-bath-3d-layer-ca05181.mp4 (parts 00b..12) = public/race/ice-bath-3d.mp4 at this head, 36578294 B, SHA-256 38daa7ec0d6f7fd82a5dc2140f5a2ba3830b63975fef92aec28e4b84aad510aa (3,294 frames).
-Proof frames (ice-bath-ca05181-proof-frames.png): F0 0.00 s equal start (four identical tubs, all four in, every clock 0.0 and running) · F1596 26.6 s Day 100 (rain on every lane; MOTIVATION NO SHOW, the other three restarted together at 0.0) · F2814 46.9 s Day 365 (snow; DISCIPLINE out at 7.6 after showing up all four days, OBSESSION still in, MOTIVATION + EGO NO SHOW).
-Contact sheets: 24 frames at 0 / 2.7 / 5.6 / 10.5 / 12.6 / 13.5 / 15.5 / 16.7 / 21.6 / 23.1 / 25.0 / 27.4 / 31.45 / 33.9 / 36.3 / 37.2 / 39.0 / 44.0 / 46.4 / 48.0 / 51.6 / 52.5 / 53.5 / 54.8 s.
