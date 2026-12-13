@@ -17,7 +17,7 @@ import type { LayoutKit, Sfx } from "./kit";
 //   every finished DISCIPLINE book is closed and set on the floor stack beside its chair; from 5 books on, the cards hit the
 //           stack and drop at its foot instead of its back (cause → effect on mute)
 //   18.6   OBSESSION walls itself in with its own books (crooked, unfinished) and keeps writing, trembling
-//   10.8   MOTIVATION gets up and walks off frame-right in front of the crowd with one back-row figure (empty chair by 13.4,
+//   11.9   MOTIVATION gets up and walks off frame-right in front of the crowd with one back-row figure (empty chair by 14.4,
 //           untouched pile) · F at 22.9
 //   24.8   DISCIPLINE places its 10th (last) book · A+ 25.3 · OBSESSION's identical A+ 28.3 · ANGER's D 31.2
 //   33.95  ANGER → EGO (pill, colour, crown, chest out) · 35.0–39.6 EGO flings its own books at the crowd; they pile up at the
@@ -75,9 +75,9 @@ export const EGO_FLING = Array.from({ length: 10 }, (_, m) => 35.0 + 0.46 * m);
 export const EGO_WALK: [number, number] = [34.05, 34.68]; // EGO steps to the front of its desk
 export const ANGER_UP: [number, number] = [4.6, 5.3];
 export const MOT_TURN: [number, number] = [7.6, 8.1];
-export const MOT_UP: [number, number] = [10.8, 11.3]; // Codex 11:34: two figures leave frame-right in the top lane at ~12 s
-export const MOT_OUT: [number, number] = [11.3, 13.4];
-export const LEAVER = { lane: 0, j: 7, at: [11.7, 13.4] as [number, number] }; // the back-row figure that walks off at the same time
+export const MOT_UP: [number, number] = [11.9, 12.4]; // Codex 11:34: two figures leave frame-right in the top lane at ~12 s
+export const MOT_OUT: [number, number] = [12.4, 14.4];
+export const LEAVER = { lane: 0, j: 7, at: [12.6, 14.4] as [number, number] }; // the back-row figure that walks off at the same time
 export const egoK = (t: number) => smooth(win(t, 33.6, EGO_AT));
 
 // ── the skeleton ─────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -425,6 +425,17 @@ const Grade: React.FC<{ g: (typeof GRADES)[number]; t: number }> = ({ g, t }) =>
     </g>
   );
 };
+// During a reframe (Codex QA 12:40 PM): the HUD band masks everything above the floor of the lane over the focal one, so a
+// non-focal lane is either fully visible or cleanly hidden, never a half-cut label or grade card (scene y; null = HUD band only)
+export const maskY = (t: number): number | null => {
+  if (t >= 24.9 && t < 27.0) return FLOORS[0];
+  if (t >= 27.0 && t < 27.5) return FLOORS[0]; // + the DISCIPLINE lane dips out under maskDip as the camera moves down
+  if ((t >= 27.5 && t < 29.4) || (t >= 31.5 && t < 35.1)) return FLOORS[1];
+  return null;
+};
+// the DISCIPLINE → OBSESSION reframe (27.0–27.5): the DISCIPLINE lane dips to the band colour over 0.2 s before the camera
+// moves, so no half-masked A+ card slides under the HUD
+export const maskDip = (t: number) => (t >= 27.0 && t < 27.5 ? smooth(clamp((t - 27.0) / 0.2)) : 0);
 // HUD and prompt are counter-transformed against the camera so a push-in never moves or scales the text
 const Hud: React.FC<{ t: number }> = ({ t }) => {
   const cam = useContext(CamContext);
@@ -435,8 +446,13 @@ const Hud: React.FC<{ t: number }> = ({ t }) => {
   return (
     <g transform={`scale(${1 / z}) translate(${P1(-tx)} ${P1(-ty)})`} fontFamily={sans} fontWeight={800}>
       {/* a dark band behind the HUD (y 0–430): during a push-in the magnified lanes never show through behind the text */}
-      <defs><linearGradient id="hudband" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#05070D" stopOpacity={1} /><stop offset="0.9" stopColor="#05070D" stopOpacity={1} /><stop offset="1" stopColor="#05070D" stopOpacity={0} /></linearGradient></defs>
-      <rect x={0} y={0} width={1080} height={404} fill="url(#hudband)" opacity={P1(clamp((z - 1) / 0.08) * 100) / 100} />
+      <defs><linearGradient id="hudband" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#05070D" stopOpacity={1} /><stop offset="1" stopColor="#05070D" stopOpacity={0} /></linearGradient></defs>
+      {z > 1.001 && (() => {
+        const my = maskY(t), bot = Math.max(404, my === null ? 404 : STAGE_MID + (my - (cam?.y ?? 850)) * z + (cam?.sy ?? 0)), o = P1(clamp((z - 1) / 0.08) * 100) / 100;
+        const dip = maskDip(t), bot2 = STAGE_MID + (FLOORS[1] - (cam?.y ?? 850)) * z + (cam?.sy ?? 0);
+        return <g opacity={o}><rect x={0} y={0} width={1080} height={P1(bot + 2)} fill="#05070D" /><rect x={0} y={P1(bot + 2)} width={1080} height={14} fill="url(#hudband)" />
+          {dip > 0 && bot2 > bot && <rect x={0} y={P1(bot)} width={1080} height={P1(bot2 - bot + 2)} fill="#05070D" opacity={P1(dip * 100) / 100} />}</g>;
+      })()}
       {hide < 1 && (
         <g opacity={P1((1 - hide) * 100) / 100}>
           <rect x={110} y={222} width={760} height={136} rx={24} fill="rgba(4,5,8,0.7)" />
@@ -470,7 +486,7 @@ const Scene: React.FC<{ race: RaceSpec }> = () => {
 };
 
 // the Adam lines (fixture race.voiceover): SFX inside a line stay quiet so nothing competes with the words
-export const VO_WINDOWS: [number, number][] = [[0.15, 2.76], [3.07, 4.79], [5.1, 6.75], [8.2, 10.26], [11.9, 14.2], [15.6, 18.26], [18.57, 21.1], [21.41, 24.91], [25.22, 28.56], [28.87, 31.27], [31.58, 34.04], [34.35, 36.34], [36.65, 39.45], [39.9, 42.98], [44.1, 47.08]];
+export const VO_WINDOWS: [number, number][] = [[0.15, 2.89], [4.6, 6.25], [8.2, 10.26], [10.65, 12.95], [13.26, 15.06], [15.37, 18.03], [18.34, 20.87], [21.18, 24.68], [24.99, 28.33], [28.64, 32.22], [32.53, 34.99], [35.3, 37.29], [37.6, 40.4], [40.71, 43.79], [44.1, 47.08]];
 const inVO = (t: number) => VO_WINDOWS.some(([a, b]) => t > a - 0.1 && t < b + 0.1);
 const q = (name: string, t: number, v: number): Sfx => ({ name, at: fr(t), volume: inVO(t) ? Math.min(v, 0.2) : v });
 export const studyHaters: LayoutKit = {

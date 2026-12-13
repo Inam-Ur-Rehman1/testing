@@ -51,13 +51,13 @@
       [
         22.9,
         1.4,
-        480,
+        400,
         690
       ],
       [
         24.2,
         1.4,
-        480,
+        400,
         690
       ],
       [
@@ -75,26 +75,26 @@
       [
         25.4,
         1.4,
-        480,
-        840
+        400,
+        1006
       ],
       [
         27.0,
         1.4,
-        480,
-        840
+        400,
+        1006
       ],
       [
         27.5,
-        1.4,
-        480,
-        1115
+        1.59,
+        345,
+        1246
       ],
       [
         28.8,
-        1.4,
-        480,
-        1115
+        1.59,
+        345,
+        1246
       ],
       [
         29.3,
@@ -110,15 +110,15 @@
       ],
       [
         32.1,
-        1.4,
-        480,
-        1156
+        1.59,
+        345,
+        1246
       ],
       [
         34.5,
-        1.4,
-        480,
-        1156
+        1.59,
+        345,
+        1246
       ],
       [
         35.0,
@@ -154,8 +154,8 @@
       {
         "file": "study-v1.mp3",
         "at": 0.15,
-        "dur": 2.61,
-        "text": "Four desks. Same distractions.",
+        "dur": 2.74,
+        "text": "They're throwing cards at all four desks.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",
@@ -164,18 +164,7 @@
       },
       {
         "file": "study-v2.mp3",
-        "at": 3.07,
-        "dur": 1.72,
-        "text": "They start throwing things.",
-        "voice": "pNInz6obpgDQGcFmaJgB",
-        "voice_name": "Adam",
-        "model": "eleven_v4",
-        "licence": "commercial:starter",
-        "gain": 3.2
-      },
-      {
-        "file": "study-v3.mp3",
-        "at": 5.1,
+        "at": 4.6,
         "dur": 1.65,
         "text": "Anger gets up to answer.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -185,7 +174,7 @@
         "gain": 3.2
       },
       {
-        "file": "study-v4.mp3",
+        "file": "study-v3.mp3",
         "at": 8.2,
         "dur": 2.06,
         "text": "Motivation keeps looking over.",
@@ -196,8 +185,8 @@
         "gain": 3.2
       },
       {
-        "file": "study-v5.mp3",
-        "at": 11.9,
+        "file": "study-v4.mp3",
+        "at": 10.65,
         "dur": 2.3,
         "text": "Discipline goes back to the page.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -207,8 +196,19 @@
         "gain": 3.2
       },
       {
+        "file": "study-v5.mp3",
+        "at": 13.26,
+        "dur": 1.8,
+        "text": "Motivation walks out.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
         "file": "study-v6.mp3",
-        "at": 15.6,
+        "at": 15.37,
         "dur": 2.66,
         "text": "Every finished book adds to that stack.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -219,7 +219,7 @@
       },
       {
         "file": "study-v7.mp3",
-        "at": 18.57,
+        "at": 18.34,
         "dur": 2.53,
         "text": "Obsession makes a wall of books.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -230,7 +230,7 @@
       },
       {
         "file": "study-v8.mp3",
-        "at": 21.41,
+        "at": 21.18,
         "dur": 3.5,
         "text": "Motivation's seat is empty. That's an F.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -241,7 +241,7 @@
       },
       {
         "file": "study-v9.mp3",
-        "at": 25.22,
+        "at": 24.99,
         "dur": 3.34,
         "text": "Discipline finishes. The stack shows the work.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -252,9 +252,9 @@
       },
       {
         "file": "study-v10.mp3",
-        "at": 28.87,
-        "dur": 2.4,
-        "text": "Obsession is still working behind the pile.",
+        "at": 28.64,
+        "dur": 3.58,
+        "text": "Obsession gets the same A plus, behind a wall of books.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",
@@ -263,7 +263,7 @@
       },
       {
         "file": "study-v11.mp3",
-        "at": 31.58,
+        "at": 32.53,
         "dur": 2.46,
         "text": "Anger sees the grade: a D.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -274,7 +274,7 @@
       },
       {
         "file": "study-v12.mp3",
-        "at": 34.35,
+        "at": 35.3,
         "dur": 1.99,
         "text": "Anger turns into Ego.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -285,7 +285,7 @@
       },
       {
         "file": "study-v13.mp3",
-        "at": 36.65,
+        "at": 37.6,
         "dur": 2.8,
         "text": "Ego flings books back instead of studying.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -296,7 +296,7 @@
       },
       {
         "file": "study-v14.mp3",
-        "at": 39.9,
+        "at": 40.71,
         "dur": 3.08,
         "text": "The books pile up, but they aren't finished work.",
         "voice": "pNInz6obpgDQGcFmaJgB",

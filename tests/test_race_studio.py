@@ -3853,11 +3853,11 @@ class StudyHatersTests(unittest.TestCase):
         self.assertEqual({l["voice"] for l in vo}, {"pNInz6obpgDQGcFmaJgB"})
         self.assertTrue(all(l["licence"] == "commercial:starter" and (ROOT / "public/voiceovers" / l["file"]).exists() for l in vo))
         self.assertLessEqual(vo[0]["at"], 0.30)
-        self.assertEqual(vo[0]["text"], "Four desks. Same distractions.")
+        self.assertEqual(vo[0]["text"], "They're throwing cards at all four desks.")  # Codex 12:40: open on the visible action
         self.assertEqual(vo[-1]["text"], "Same distractions. Who kept their focus?")
         self.assertEqual(len({l["text"] for l in vo}), len(vo))  # each line once
         self.assertTrue(all(a["at"] + a["dur"] + 0.3 <= b["at"] + 1e-9 for a, b in zip(vo, vo[1:])))
-        self.assertLessEqual(max(b["at"] - (a["at"] + a["dur"]) for a, b in zip(vo, vo[1:])), 1.7)  # no dead air
+        self.assertLessEqual(max(b["at"] - (a["at"] + a["dur"]) for a, b in zip(vo, vo[1:])), 2.0)  # no dead air (Codex: no > 2.5 s gap)
         scene = read(f"{RACE_DIR}/Study.tsx")
         self.assertEqual(json.loads(scene.split("export const VO_WINDOWS: [number, number][] = ")[1].split(";")[0]),
                          [[l["at"], round(l["at"] + l["dur"], 2)] for l in vo])
