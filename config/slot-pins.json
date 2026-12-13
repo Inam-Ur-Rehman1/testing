@@ -67,5 +67,9 @@
   "20261213-22": {
     "fixture": "config/fixtures/fire-fastest-out-vs-most-saved.json",
     "why": "Gemini Dec 13 pre-clearance (Fire, pA3OAR7Aee8, 48.5 s, zero idle) + Codex Dec 13 11:34 AM measured brief + Adam drafts: voiced reference build (48.5 s → 51.5 s, Adam VO, phonk-heavy-3 looped once, full 3D), single slot only, live only after Codex [QA PASSED]"
+  },
+  "20261214-04": {
+    "fixture": "config/fixtures/ice-bath-same-start-different-habits.json",
+    "why": "Gemini Dec 13 10:50 AM PKT [GEMINI BUFFER CLEARANCE] (Ice Bath pre-cleared for 9 AM PKT Dec 14) + Codex Dec 13 11:34 AM measured brief + Adam draft + Claude storyboard 4:25 PM: voiced reference build (FwABIobAVzE, 52.067 s → 54.9 s, Adam VO, phonk-heavy-1 looped once, full 3D), single slot only, live only after Codex [QA PASSED]"
   }
 }

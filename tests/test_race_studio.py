@@ -4287,3 +4287,225 @@ console.log(JSON.stringify({{ pops: pops.slice(0, 5), left: left.slice(0, 5),
                                   "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
             st = json.loads(out.stdout)["streams"][0]
             self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", round(51.5 * 60)))
+
+class IceBathTests(unittest.TestCase):
+    """Motivation vs Ego vs Discipline vs Obsession: 365 Days Ice Bath (FwABIobAVzE, 52.067 s) — Gemini Dec 13 10:50 AM / 4:15 PM PKT
+    [SCRIPT APPROVED FOR CLAUDE CODE: ICE BATH], Codex Dec 13 11:34 AM PKT measured brief + Adam draft, Claude storyboard 4:25 PM,
+    owner locks Dec 13 (equal start, an earned win visible on mute, topic hashtags, phonk only, full 3D, hero good / others bad):
+    four identical tubs and one clock rule, live day cards instead of blackouts, weather on every lane, NO SHOW / OUT / GAVE UP,
+    Adam by 0.30 s, phonk-heavy-1 looped once, a stylized habit metaphor (no exposure advice). Codex QA Dec 13 on 1054f3e: the source's
+    states 1-to-1 (OBSESSION never climbs out and ends STOPPED, EGO GAVE UP at 0.0 on Day 365, cards in their own windows)."""
+    FIX = ROOT / "config/fixtures/ice-bath-same-start-different-habits.json"
+    SCRIPT = ["Same four tubs. The clock starts together.", "Motivation gets out first.", "Ego follows.", "Discipline stops, and plans to come back.",
+              "Obsession stays.", "Thirty days later.", "Motivation doesn't get in this time.", "Ego is back out. Discipline and Obsession keep going.",
+              "Discipline builds on the last day.", "A hundred days later.", "Rain arrives; Motivation sits it out.", "Ego quits sooner again.",
+              "Discipline is still showing up.", "Obsession stays longer.", "One year later.", "Snow falls. Two tubs are empty.",
+              "Discipline and Obsession are still here.", "Discipline steps out.", "Obsession pushes too far.",
+              "Consistency isn't staying in at any cost."]
+
+    def test_the_fixture_matches_the_reference_runtime_and_passes_its_checks(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["race"]["layout"], v["reference"]), ("ice-bath", {"id": "FwABIobAVzE", "seconds": 52.067}))
+        self.assertLessEqual(abs(v["race"]["seconds"] - 52.067), 3.0)
+        self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v) + rs.music_pool_failures(v), [])
+        self.assertEqual([r["name"] for r in v["race"]["racers"]], ["MOTIVATION", "EGO", "DISCIPLINE", "OBSESSION"])  # source order, left → right
+        self.assertEqual(v["race"]["end_prompt"], "WHICH HABIT LASTED?")
+
+    def test_metadata_follows_the_owner_variety_lock(self):
+        m = json.loads(self.FIX.read_text())["upload_meta"]
+        self.assertEqual(upload_meta.validate_race(m), [])
+        self.assertEqual(m["title"], "Same Start, Different Habits")  # owner lock Dec 13 7:45 PM: zero #shorts anywhere
+        self.assertFalse(m["title"].startswith("Who"))
+        self.assertEqual(m["tags"], ["habits", "consistency", "selfimprovement", "routine"])
+        self.assertEqual(m["description"], "Four routines start on Day 1. By Day 365, only one is still standing. #habits #consistency #selfimprovement")
+        self.assertNotIn("shorts", json.dumps(m).lower())
+        self.assertNotIn("#stickman", m["description"])
+        for claim in ("health", "immune", "recovery", "minutes", "degrees", "burn fat", "doctor"):
+            self.assertNotIn(claim, json.dumps(m).lower())  # a habit metaphor, never cold-exposure advice
+
+    def test_adam_speaks_the_script_from_frame_zero_without_overlaps_or_dead_air(self):
+        v = json.loads(self.FIX.read_text())
+        vo = v["race"]["voiceover"]
+        self.assertEqual([l["text"] for l in vo], self.SCRIPT)
+        self.assertEqual({l["voice"] for l in vo}, {"pNInz6obpgDQGcFmaJgB"})
+        self.assertTrue(all(l["licence"] == "commercial:starter" and (ROOT / "public/voiceovers" / l["file"]).exists() for l in vo))
+        self.assertLessEqual(vo[0]["at"], 0.30)
+        self.assertTrue(all(a["at"] + a["dur"] + 0.3 <= b["at"] + 1e-9 for a, b in zip(vo, vo[1:])))
+        self.assertLessEqual(max(b["at"] - (a["at"] + a["dur"]) for a, b in zip(vo, vo[1:])), 2.4)  # no dead air > 2.5 s
+        scene = read(f"{RACE_DIR}/IceBath.tsx")
+        self.assertEqual(json.loads(scene.split("export const VO_WINDOWS: [number, number][] = ")[1].split(";")[0]),
+                         [[l["at"], round(l["at"] + l["dur"], 2)] for l in vo])
+
+    def test_music_is_a_heavy_pool_track_looped_once(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["audio"], v["race"]["music"]["track"]), ("phonk-heavy-1.mp3", "phonk-heavy-1.mp3"))
+        self.assertLess(v["race"]["music"]["loop_s"], v["race"]["seconds"])
+        short = json.loads(json.dumps(v)); short["race"]["music"].pop("loop_s")
+        self.assertTrue(rs.music_pool_failures(short))
+
+    def test_layout_is_registered_and_pinned_to_one_slot(self):
+        self.assertIn('"ice-bath": iceBath', read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertIn('"ice-bath": FIXED_WIDE', read(f"{RACE_DIR}/spec.ts"))
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        self.assertEqual([k for k, v in pins.items() if v.get("fixture", "").endswith("ice-bath-same-start-different-habits.json")], ["20261214-04"])
+        video, res, _ = gen.fixture_video(pins["20261214-04"], "20261214-04")
+        self.assertTrue(gen.passed(res), res)
+
+    def test_equal_rules_one_clock_source_states_and_continuity(self):
+        """Codex QA on 1054f3e: OBSESSION never climbs out (still in at every card, then the Day 365 slump: STOPPED, held above the
+        water); EGO comes on Day 365 but won't get in (GAVE UP at 0.0, not NO SHOW); each card owns its window and sits above the
+        pills; no trophy for staying in."""
+        D = (ROOT / RACE_DIR).as_posix()
+        v = json.loads(self.FIX.read_text())
+        cue = {k: next(l["at"] for l in v["race"]["voiceover"] if k in l["text"]) for k in
+               ("Motivation gets out", "Ego follows", "Discipline stops", "Obsession stays.", "doesn't get in", "Ego is back out", "builds on",
+                "Rain arrives", "quits sooner", "Obsession stays longer", "Two tubs", "Discipline steps out", "pushes too far", "at any cost")}
+        res = run_bundled(f"""
+import {{ END, DAYS, PLAN, CARD_LEN, CARD_TEXT, LANES, TUB, CLOCK, PILL, DAYCARD, DECLINE_AT, HELP, SLUMP, TAGS, bodyAt, cardAt, clockAt, freezeAt, inWater, segAt, pillY, pillRect, pillAnchors, project, rainK, snowK, hudDay }} from "{D}/IceBath.tsx";
+const N = Math.round(END * 60);
+const J = ["head", "shL", "shR", "elL", "elR", "haL", "haR", "hip", "knL", "knR", "ftL", "ftR"] as const;
+let pops: any[] = [], out: any[] = [], wall: any[] = [], pillHit: any[] = [], underWater: any[] = [], oOut: any[] = [], cardLeak: any[] = [], cardHit: any[] = [];
+for (let i = 0; i < 4; i++) {{
+  let prev: any = null;
+  for (let f = 0; f < N; f++) {{
+    const t = f / 60, b = bodyAt(i, t);
+    if (b.vis < 0.05) {{ prev = null; continue; }}
+    const cur = J.map((k) => project(b[k]));
+    if (prev) {{ const m = Math.max(...cur.map((q: any, n: number) => Math.hypot(q.x - prev[n].x, q.y - prev[n].y))); if (m > 40) pops.push([i, t, Math.round(m)]); }}
+    if (cur.some((q: any) => q.x < 100 || q.x > 880)) out.push([i, t]);
+    const s = segAt(i, t).k;
+    if (s === "sit" || s === "exit" || s === "enter" || s === "slump") for (const k of ["knL", "knR", "ftL", "ftR"] as const) {{ const p = b[k]; if (p[1] > TUB.rim + 6 && Math.hypot(p[0] - LANES[i], p[2]) > TUB.r) wall.push([i, t, k]); }}
+    if (i === 3 && s !== "sit" && s !== "slump") oOut.push([t, s]);
+    if (i === 3 && s === "slump" && (b.head[1] > TUB.water - 10 || b.shL[1] > TUB.water - 10)) underWater.push(t);
+    prev = cur;
+  }}
+}}
+for (let f = 0; f < N; f += 2) {{ const t = f / 60; const ys = [0, 1, 2, 3].map((i) => pillY(i, t)); if (ys.some((y) => y < PILL.minY - 0.01)) pillHit.push(t);
+  const c = cardAt(t); if (c.k > 0) {{ if (t < DAYS[c.d].card || t >= DAYS[c.d].card + CARD_LEN) cardLeak.push(t);
+    for (let i = 0; i < 4; i++) {{ const b = bodyAt(i, t); if (b.vis > 0.05 && project(b.head).y - 40 < DAYCARD.y + DAYCARD.h) cardHit.push([i, t]); }} }} }}
+// OBSESSION's arms during and after the slump: every point along both arms is above the rim or inside the tub wall (never through
+// the staves); DISCIPLINE's reaching arm and the contact on OBSESSION's back are never under any name pill
+let armWall: any[] = [], pillOverArm: any[] = [], pillOverBody: any[] = []; const anchorYs = new Set<number>();
+const along = (a: any, b: any) => [0, 0.25, 0.5, 0.75, 1].map((u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]);
+for (let f = Math.floor((freezeAt(3, 3)! - SLUMP - 0.2) * 60); f < N; f++) {{
+  const t = f / 60, o = bodyAt(3, t);
+  for (const [s, e, h] of [[o.shL, o.elL, o.haL], [o.shR, o.elR, o.haR]] as any) for (const p of [...along(s, e), ...along(e, h)])
+    if (p[1] > TUB.rim - 2 && Math.hypot(p[0] - LANES[3], p[2]) > TUB.r - 2) armWall.push([t, p.map(Math.round)]);
+  if (t >= HELP) {{ const d = bodyAt(2, t);
+    for (const [a, b] of [[d.shR, d.elR], [d.elR, d.haR]] as any) for (const p of along(a, b)) {{ const q = project(p as any);
+      for (let i = 0; i < 4; i++) {{ const r = pillRect(i, t); for (const an of pillAnchors(i, t)) if (an.a > 0.02 && q.x > r.x - 6 && q.x < r.x + r.w + 6 && q.y > an.y - 6 && q.y < an.y + r.h + 6) pillOverArm.push([i, t]); }} }} }}
+  // OBSESSION's own pill never crosses its head or arms while it slumps and swaps anchors (no travelling path), and each anchor
+  // holds still
+  {{ const r = pillRect(3, t), hq = project(o.head), hr = 23 * 1.9 * hq.k;
+    for (const an of pillAnchors(3, t)) {{ if (an.a <= 0.02) continue;
+      const hit = (x: number, y: number, m: number) => x > r.x - m && x < r.x + r.w + m && y > an.y - m && y < an.y + r.h + m;
+      if (hit(hq.x, hq.y, hr)) pillOverBody.push([t, "head", Math.round(an.y)]);
+      for (const [s, e, h] of [[o.shL, o.elL, o.haL], [o.shR, o.elR, o.haR]] as any) for (const p of [...along(s, e), ...along(e, h)]) {{ const q = project(p as any); if (hit(q.x, q.y, 4)) pillOverBody.push([t, "arm", Math.round(an.y)]); }}
+      anchorYs.add(Math.round(an.y)); }} }}
+}}
+const quiet = DAYS.slice(1).map((d) => [0.5, 0.3, 0.1, 0.01].map((x) => cardAt(d.card - x).k));
+const st = (i: number, t: number) => clockAt(i, t).status;
+console.log(JSON.stringify({{ pops: pops.slice(0, 6), out: out.slice(0, 6), wall: wall.slice(0, 6), pillHit: pillHit.slice(0, 3), underWater: underWater.slice(0, 3),
+  oOut: oOut.slice(0, 3), armWall: armWall.slice(0, 3), pillOverArm: pillOverArm.slice(0, 3), pillOverBody: pillOverBody.slice(0, 3), anchorYs: [...anchorYs], cardLeak: cardLeak.slice(0, 3), cardHit: cardHit.slice(0, 3), quiet, cardBox: [DAYCARD.y, DAYCARD.y + DAYCARD.h, PILL.minY],
+  f0: [0, 1, 2, 3].map((i) => [clockAt(i, 0).value, clockAt(i, 0).running, inWater(i, 0)]),
+  freeze: [0, 1, 2].map((i) => DAYS.map((_, d) => {{ const f = freezeAt(i, d); if (f === null) return null; const b = bodyAt(i, f + 1 / 120); return [clockAt(i, f - 0.02).running, clockAt(i, f + 0.02).value, clockAt(i, d + 1 < DAYS.length ? DAYS[d + 1].card + 0.9 : END - 0.05).value, b.hip[1] < TUB.rim, inWater(i, f + 0.02)]; }})),
+  oCards: DAYS.slice(1).map((d) => [inWater(3, d.card - 0.05), clockAt(3, d.card - 0.05).running, clockAt(3, d.card + 0.5).value, clockAt(3, d.card + 0.5).status, inWater(3, d.card + CARD_LEN + 0.5), clockAt(3, d.start + 0.5).running]),
+  slump: (() => {{ const f = freezeAt(3, 3) as number; return [f, clockAt(3, f - 0.03).running, clockAt(3, f + 0.03).value, clockAt(3, END - 0.05).value, st(3, f + 0.03), st(3, END - 0.05), segAt(3, f - SLUMP / 2).k]; }})(),
+  ego365: [segAt(1, 37.6).k, segAt(1, 40.0).k, inWater(1, 40.3), clockAt(1, 39.5).value, st(1, 39.5), clockAt(1, DECLINE_AT + 0.05).value, st(1, DECLINE_AT + 0.05), st(1, END - 0.05), bodyAt(1, 39.5).vis],
+  help: [HELP, segAt(2, HELP + 0.5).k, (() => {{ const b = bodyAt(2, HELP + 2), o = bodyAt(3, HELP + 2); return Math.round(Math.hypot(b.haR[0] - o.neck[0], b.haR[1] - o.neck[1], b.haR[2] - o.neck[2])); }})()],
+  status: [[st(0, 3.0), st(1, 5.0), st(2, 6.0), st(3, 12.7)], [st(0, 15.5), st(1, 17.0), st(2, 22.0), st(3, 23.5)], [st(0, 27), st(1, 28), st(2, 34.2), st(3, 36.5)], [st(0, 47), st(1, 47), st(2, 47), st(3, 49)]],
+  starts: DAYS.map((d) => [d.start, [0, 1, 2, 3].map((i) => segAt(i, d.start + 0.01).k)]),
+  plan: PLAN, freezes: [0, 1, 2, 3].map((i) => DAYS.map((_, d) => freezeAt(i, d))), cards: DAYS.map((d) => d.card), cardLen: CARD_LEN, tags: TAGS, cardText: CARD_TEXT,
+  weather: [rainK(20), rainK(30), snowK(30), snowK(45), rainK(45)], hud: [hudDay(DAYS[1].card + 0.5), hudDay(DAYS[1].card + CARD_LEN + 0.01)],
+  clockBoxes: LANES.map((x) => [x - CLOCK.w / 2, x + CLOCK.w / 2]) }}));
+""")
+        self.assertEqual(res["pops"], [], res["pops"])
+        self.assertEqual(res["out"], [], res["out"])  # every character stays inside the x 100–880 column
+        self.assertEqual(res["wall"], [], res["wall"])  # legs never poke through a tub wall
+        self.assertEqual(res["pillHit"], [])
+        # equal start: all four in identical tubs, every clock at 0.0 and running from frame 0
+        self.assertEqual(res["f0"], [["0.0", True, True]] * 4)
+        for row in res["starts"][1:]:  # a new day starts with everyone who came in the water (EGO on Day 365 stands outside)
+            self.assertTrue(all(k in ("sit", "hidden", "decline") for k in row[1]), row)
+        # one clock rule for the ones who climb out: runs in the water, freezes as the hips clear the rim, holds until the next card
+        for i, days in enumerate(res["freeze"]):
+            for d, fz in enumerate(days):
+                if fz is None:
+                    continue
+                running_before, at_freeze, later, hips_over_rim, still_in = fz
+                self.assertTrue(running_before and hips_over_rim and not still_in, (i, d, fz))
+                if d < 3:
+                    self.assertEqual(at_freeze, later, (i, d))
+                self.assertEqual(float(at_freeze), res["plan"][i][d]["c"])
+        # OBSESSION never climbs out: in the water with its clock running right up to each card, the clock stops under the card
+        # (no status), it is still in the water after the card and starts again with the others
+        self.assertEqual(res["oOut"], [], res["oOut"])
+        for row in res["oCards"]:
+            self.assertEqual((row[0], row[1], row[3], row[4], row[5]), (True, True, "", True, True), row)
+        # Day 365: the slump stops its clock (STOPPED) and holds; it stays above the water; no trophy for staying in
+        f, running, at_f, at_end, s_f, s_end, mid = res["slump"]
+        self.assertTrue(running and mid == "slump")
+        self.assertEqual((at_f, at_end, s_f, s_end), ("9.4", "9.4", "STOPPED", "STOPPED"))
+        self.assertEqual(res["underWater"], [])
+        self.assertEqual(res["armWall"], [], res["armWall"])  # forearms rest on top of the rim, never through the staves
+        self.assertEqual(res["pillOverArm"], [], res["pillOverArm"])  # nothing hides DISCIPLINE's hand on OBSESSION's back
+        self.assertEqual(res["pillOverBody"], [], res["pillOverBody"])  # OBSESSION's pill never crosses its own head or arms
+        self.assertEqual(len(res["anchorYs"]), 2, res["anchorYs"])  # two fixed spots (above-head, tub front), no path between
+        self.assertEqual(res["tags"], [{"i": 2, "text": "EVERY DAY"}])
+        # EGO comes on Day 365, never gets in: 0.0, GAVE UP from DECLINE_AT, distinct from MOTIVATION's NO SHOW
+        self.assertEqual(res["ego365"], ["in", "decline", False, "0.0", "", "0.0", "GAVE UP", "GAVE UP", 1])
+        # DISCIPLINE notices: it walks over after the slump and rests a hand on OBSESSION's back
+        self.assertGreater(res["help"][0], f)
+        self.assertEqual(res["help"][1], "help")
+        self.assertLess(res["help"][2], 70)
+        self.assertEqual(res["status"], [["GAVE UP", "GAVE UP", "OUT", ""], ["NO SHOW", "GAVE UP", "OUT", ""],
+                                         ["NO SHOW", "GAVE UP", "OUT", ""], ["NO SHOW", "GAVE UP", "OUT", "STOPPED"]])
+        self.assertEqual(res["hud"], [0, 1])  # the header / clocks switch only once the card has cleared
+        # each card owns its own window: nothing of any card in the half-second before the next one, never another card's text,
+        # and the card sits in the band between the HUD and the highest name pill, clear of every head
+        self.assertEqual(res["cardLeak"], [])
+        self.assertTrue(all(k == 0 for row in res["quiet"] for k in row), res["quiet"])
+        self.assertTrue(res["cardBox"][0] >= 360 and res["cardBox"][1] <= res["cardBox"][2] - 6, res["cardBox"])
+        self.assertEqual(res["cardHit"], [])
+        self.assertEqual(res["cardText"][1:], ["30 DAYS LATER", "100 DAYS LATER", "365 DAYS LATER"])
+        P = res["plan"]
+        # the earned outcome, on mute: DISCIPLINE shows up all four days and builds a little each time; EGO quits sooner each time
+        # and finally won't get in; MOTIVATION never comes back; OBSESSION never gets out and finally pushes too far
+        T2 = [p["c"] for p in P[2]]
+        self.assertTrue(all(p["k"] == "OUT" for p in P[2]) and T2 == sorted(T2) and len(set(T2)) == 4)
+        self.assertEqual([p["k"] for p in P[0]], ["GAVE UP", "NO SHOW", "NO SHOW", "NO SHOW"])
+        self.assertTrue(P[1][0]["c"] > P[1][1]["c"] > P[1][2]["c"] and P[1][3]["k"] == "DECLINE")
+        self.assertEqual([p["k"] for p in P[3]], ["STAY", "STAY", "STAY", "STOPPED"])
+        # weather changes for every lane at once (one shared sky): rain on Day 100 only, snow from Day 365
+        self.assertEqual([round(x, 2) for x in res["weather"]], [0, 1, 0, 1, 0])
+        self.assertTrue(all(b[1] + 20 <= a[0] for b, a in zip(res["clockBoxes"], res["clockBoxes"][1:])))  # ≥ 20 px between cards
+        self.assertTrue(res["clockBoxes"][0][0] >= 100 and res["clockBoxes"][-1][1] <= 880)
+        # Adam describes what is already on screen
+        F = res["freezes"]
+        for key, at in (("Motivation gets out", F[0][0]), ("Ego follows", F[1][0]), ("Discipline stops", F[2][0]), ("Ego is back out", F[1][1]),
+                        ("builds on", F[2][1]), ("quits sooner", F[1][2]), ("Discipline steps out", F[2][3]), ("pushes too far", F[3][3])):
+            self.assertLess(at, cue[key], key)
+        self.assertLess(cue["Obsession stays."], res["cards"][1] - 1.0)
+        self.assertLess(cue["Obsession stays longer"], res["cards"][3] - 1.0)
+        self.assertGreater(cue["at any cost"], F[3][3])
+        self.assertGreaterEqual(cue["doesn't get in"], res["cards"][1] + res["cardLen"])
+        self.assertGreaterEqual(cue["Rain arrives"], res["cards"][2] + res["cardLen"])
+        self.assertGreaterEqual(cue["Two tubs"], res["cards"][3] + res["cardLen"])
+
+    def test_the_whole_scene_is_the_baked_full_3d_layer(self):
+        scene = read(f"{RACE_DIR}/IceBath.tsx")
+        self.assertIn('export const SCENE_3D = "race/ice-bath-3d.mp4"', scene)
+        self.assertIn("<OffthreadVideo src={staticFile(SCENE_3D)}", scene)
+        for flat in ("<Racer", "<Stickman", "<circle"):
+            self.assertNotIn(flat, scene)
+        three = read("rnd/tooling-benchmark/IceBath3D.tsx")
+        self.assertIn('id="rnd-ice-bath"', read("rnd/tooling-benchmark/Root.tsx"))
+        for bad in ("blood", "wound", "hypotherm", "faint", "drown"):
+            self.assertNotIn(bad, three.lower() + scene.lower())
+        layer = ROOT / "public/race/ice-bath-3d.mp4"
+        self.assertTrue(layer.exists())
+        if shutil.which("ffprobe"):
+            out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                                  "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
+            st = json.loads(out.stdout)["streams"][0]
+            self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", round(54.9 * 60)))

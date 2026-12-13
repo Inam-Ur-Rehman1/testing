@@ -1,0 +1,311 @@
+{
+  "id": "ice-bath-same-start-different-habits",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "phonk-heavy-1.mp3",
+  "title": "SAME TUBS, SAME CLOCK",
+  "reference": {
+    "id": "FwABIobAVzE",
+    "seconds": 52.067
+  },
+  "race": {
+    "layout": "ice-bath",
+    "seconds": 54.9,
+    "header": "SAME TUBS, SAME CLOCK",
+    "finish": 46.4,
+    "prompt_at": 53.0,
+    "end_prompt": "WHICH HABIT LASTED?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "MOTIVATION",
+        "role": "quitter",
+        "color": "250, 204, 21"
+      },
+      {
+        "name": "EGO",
+        "role": "surge",
+        "color": "249, 115, 22"
+      },
+      {
+        "name": "DISCIPLINE",
+        "role": "steady",
+        "color": "56, 189, 248",
+        "winner": true
+      },
+      {
+        "name": "OBSESSION",
+        "role": "burnout",
+        "color": "239, 68, 68"
+      }
+    ],
+    "music": {
+      "seed": 5214,
+      "track": "phonk-heavy-1.mp3",
+      "loop_s": 49.0
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "day100-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "rep",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "file": "icebath-v1.mp3",
+        "at": 0.15,
+        "dur": 2.9,
+        "text": "Same four tubs. The clock starts together.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v2.mp3",
+        "at": 3.37,
+        "dur": 1.85,
+        "text": "Motivation gets out first.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v3.mp3",
+        "at": 5.55,
+        "dur": 1.33,
+        "text": "Ego follows.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v4.mp3",
+        "at": 7.21,
+        "dur": 3.0,
+        "text": "Discipline stops, and plans to come back.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v5.mp3",
+        "at": 10.54,
+        "dur": 1.62,
+        "text": "Obsession stays.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v6.mp3",
+        "at": 13.15,
+        "dur": 1.33,
+        "text": "Thirty days later.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v7.mp3",
+        "at": 14.81,
+        "dur": 2.25,
+        "text": "Motivation doesn't get in this time.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v8.mp3",
+        "at": 17.39,
+        "dur": 3.92,
+        "text": "Ego is back out. Discipline and Obsession keep going.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v9.mp3",
+        "at": 21.7,
+        "dur": 2.46,
+        "text": "Discipline builds on the last day.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v10.mp3",
+        "at": 24.48,
+        "dur": 1.62,
+        "text": "A hundred days later.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v11.mp3",
+        "at": 26.45,
+        "dur": 2.9,
+        "text": "Rain arrives; Motivation sits it out.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v12.mp3",
+        "at": 29.67,
+        "dur": 1.78,
+        "text": "Ego quits sooner again.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v13.mp3",
+        "at": 31.78,
+        "dur": 2.01,
+        "text": "Discipline is still showing up.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v14.mp3",
+        "at": 34.12,
+        "dur": 1.85,
+        "text": "Obsession stays longer.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v15.mp3",
+        "at": 36.85,
+        "dur": 1.15,
+        "text": "One year later.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v16.mp3",
+        "at": 38.33,
+        "dur": 2.85,
+        "text": "Snow falls. Two tubs are empty.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v17.mp3",
+        "at": 41.8,
+        "dur": 2.61,
+        "text": "Discipline and Obsession are still here.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v18.mp3",
+        "at": 46.6,
+        "dur": 1.49,
+        "text": "Discipline steps out.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v19.mp3",
+        "at": 48.45,
+        "dur": 2.09,
+        "text": "Obsession pushes too far.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      },
+      {
+        "file": "icebath-v20.mp3",
+        "at": 50.87,
+        "dur": 2.93,
+        "text": "Consistency isn't staying in at any cost.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "gain": 3.2
+      }
+    ],
+    "open_hit": 0.6
+  },
+  "seo_title": "Same Start, Different Habits",
+  "pinned_comment": "Be honest: which habit would still be showing up on day 365?",
+  "scenes": [],
+  "hashtags": [
+    "#habits",
+    "#consistency",
+    "#selfimprovement"
+  ],
+  "upload_meta": {
+    "title": "Same Start, Different Habits",
+    "description": "Four routines start on Day 1. By Day 365, only one is still standing. #habits #consistency #selfimprovement",
+    "tags": [
+      "habits",
+      "consistency",
+      "selfimprovement",
+      "routine"
+    ],
+    "pinned_comment": "Be honest: which habit would still be showing up on day 365?"
+  },
+  "description": "Four routines start on Day 1. By Day 365, only one is still standing. #habits #consistency #selfimprovement"
+}

@@ -9,6 +9,7 @@ import { OneBar3D, OB3D } from "./OneBar3D";
 import { Cave3D, CAVE3D } from "./Cave3D";
 import { Study3D, SH3D } from "./Study3D";
 import { Fire3D, FIRE3D } from "./Fire3D";
+import { IceBath3D, IB3D } from "./IceBath3D";
 
 // Same canvas as production: 1080×1920, constant 60 fps. 3 s each = 180 frames.
 export const W = 1080;
@@ -33,5 +34,7 @@ export const BenchmarkRoot: React.FC = () => (
     <Composition id="rnd-study-haters" component={Study3D} width={SH3D.w} height={SH3D.h} fps={FPS} durationInFrames={SH3D.frames} />
     {/* Fire's baked full-3D scene layer (51.5 s, opaque): see Fire3D.tsx and bake-fire.sh */}
     <Composition id="rnd-fire" component={Fire3D} width={FIRE3D.w} height={FIRE3D.h} fps={FPS} durationInFrames={FIRE3D.frames} />
+    {/* Ice Bath's baked full-3D scene layer (54.9 s, opaque): see IceBath3D.tsx and bake-ice-bath.sh */}
+    <Composition id="rnd-ice-bath" component={IceBath3D} width={IB3D.w} height={IB3D.h} fps={FPS} durationInFrames={IB3D.frames} />
   </>
 );
