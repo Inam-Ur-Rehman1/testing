@@ -59,5 +59,9 @@
   "20261213-10": {
     "fixture": "config/fixtures/study-who-studies-through-noise.json",
     "why": "Gemini Dec 13 10:50 AM PKT [BUFFER CLEARANCE: 3 PM Study with Haters (vWl3W1dCtuc, 47.60 s)] + Codex Dec 13 11:05 AM measured brief + VO script: voiced reference build (47.6 s, Adam VO, phonk-heavy-4, full 3D), single slot only, live only after Codex [QA PASSED]"
+  },
+  "20261213-16": {
+    "fixture": "config/fixtures/cave-who-gets-out-of-the-dark.json",
+    "why": "Gemini Dec 13 10:50 AM PKT [GEMINI BUFFER CLEARANCE] (Cave cleared for 9 PM) + Codex Dec 13 11:05 AM measured brief + Adam script: voiced reference build (Ap66pvG1avI, 59.693 s → 62.5 s, Adam VO, phonk-heavy-2 looped once, full 3D), single slot only, live only after Codex [QA PASSED]"
   }
 }

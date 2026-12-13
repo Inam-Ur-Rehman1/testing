@@ -3831,6 +3831,155 @@ console.log(JSON.stringify({{ bad, dis: dis.lines.join(" "), obs: obs.lines.join
             self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", 2994))
 
 
+class CaveTests(unittest.TestCase):
+    """Who Escapes the Cave? (Ap66pvG1avI, 59.693 s) — Gemini Dec 13 10:50 / 11:26 AM PKT clearance, Codex 11:05 AM brief +
+    Adam script and Codex 11:34 AM decoded-frame corrections (no boulder rule; the rescue earns the exit; ULTRA INSTINCT climbs
+    UP into OBSESSION's passage and they clash; new 53–58 s lines; new title + topic hashtags), owner standing lock 10:27 AM
+    (equal starting rules, an earned win): four identical passages, Adam by 0.30 s, each rename on screen before Adam says it,
+    phonk-heavy-2 looped once, full 3D, gore-free."""
+    FIX = ROOT / "config/fixtures/cave-who-gets-out-of-the-dark.json"
+    SCRIPT = ["Four ways through the dark.", "Same cave. No clear exit.", "Motivation stumbles.", "Then gets back up.",
+              "That's Determination now.", "Determination keeps moving.", "Ego pushes on alone.", "Ego turns into Obsession.",
+              "Obsession presses ahead.", "Instinct spots what's coming.", "Ultra Instinct.", "Discipline keeps looking for a way.",
+              "Discipline goes down. Determination turns to help.", "Now they're back on their feet.", "Two head for the opening together.",
+              "They make it out together.", "Ultra Instinct still hasn't found a way out.", "Ultra Instinct climbs into Obsession's passage.",
+              "They clash beside the opening. Finding it isn't the same as leaving.", "Who would you help?"]
+
+    def test_the_fixture_matches_the_reference_runtime_and_passes_its_checks(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["race"]["layout"], v["reference"]), ("cave", {"id": "Ap66pvG1avI", "seconds": 59.693}))
+        self.assertLessEqual(abs(v["race"]["seconds"] - 59.693), 3.0)
+        self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v) + rs.music_pool_failures(v), [])
+        self.assertEqual([r["name"] for r in v["race"]["racers"]], ["MOTIVATION", "DISCIPLINE", "EGO", "INSTINCT"])  # source order, top → bottom
+        self.assertEqual(v["race"]["end_prompt"], "WHO WOULD YOU HELP?")
+
+    def test_metadata_follows_the_owner_variety_lock(self):
+        m = json.loads(self.FIX.read_text())["upload_meta"]
+        self.assertEqual(upload_meta.validate_race(m), [])
+        self.assertEqual(m["title"], "The Cave: Two Got Out Together #shorts")  # not a "Who ...?" title after "Who Keeps Showing Up?"
+        self.assertEqual(m["tags"], ["shorts", "teamwork", "persistence"])
+        self.assertTrue(m["description"].endswith("#shorts #teamwork #persistence"))
+        self.assertNotIn("#stickman", m["description"])
+        bad = dict(m, tags=["shorts", "teamwork"])
+        self.assertTrue(upload_meta.validate_race(bad))  # the tags must match the description's own hashtags
+
+    def test_adam_speaks_the_script_from_frame_zero_without_overlaps_or_dead_air(self):
+        v = json.loads(self.FIX.read_text())
+        vo = v["race"]["voiceover"]
+        self.assertEqual([l["text"] for l in vo], self.SCRIPT)
+        self.assertEqual({l["voice"] for l in vo}, {"pNInz6obpgDQGcFmaJgB"})
+        self.assertTrue(all(l["licence"] == "commercial:starter" and (ROOT / "public/voiceovers" / l["file"]).exists() for l in vo))
+        self.assertLessEqual(vo[0]["at"], 0.30)
+        self.assertTrue(all(a["at"] + a["dur"] + 0.3 <= b["at"] + 1e-9 for a, b in zip(vo, vo[1:])))
+        self.assertLessEqual(max(b["at"] - (a["at"] + a["dur"]) for a, b in zip(vo, vo[1:])), 2.4)  # no dead air > 2.5 s
+        scene = read(f"{RACE_DIR}/Cave.tsx")
+        self.assertEqual(json.loads(scene.split("export const VO_WINDOWS: [number, number][] = ")[1].split(";")[0]),
+                         [[l["at"], round(l["at"] + l["dur"], 2)] for l in vo])
+
+    def test_music_is_a_heavy_pool_track_looped_once(self):
+        v = json.loads(self.FIX.read_text())
+        self.assertEqual((v["audio"], v["race"]["music"]["track"]), ("phonk-heavy-2.mp3", "phonk-heavy-2.mp3"))
+        self.assertLess(v["race"]["music"]["loop_s"], v["race"]["seconds"])
+        short = json.loads(json.dumps(v)); short["race"]["music"].pop("loop_s")
+        self.assertTrue(rs.music_pool_failures(short))  # without a valid loop a 62 s video on a 48 s track is still refused
+
+    def test_layout_is_registered_and_pinned_to_one_slot(self):
+        self.assertIn('"cave": cave', read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertIn('"cave": FIXED_WIDE', read(f"{RACE_DIR}/spec.ts"))
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text())
+        self.assertEqual([k for k, v in pins.items() if v.get("fixture", "").endswith("cave-who-gets-out-of-the-dark.json")], ["20261213-16"])
+        video, res, _ = gen.fixture_video(pins["20261213-16"], "20261213-16")
+        self.assertTrue(gen.passed(res), res)
+
+    def test_equal_rules_earned_outcomes_renames_and_continuity(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        v = json.loads(self.FIX.read_text())
+        vo = v["race"]["voiceover"]
+        said = {name: next(l["at"] for l in vo if name.lower() in l["text"].lower()) for name in ("Determination", "Obsession", "Ultra Instinct")}
+        cue = {key: next(l["at"] for l in vo if key in l["text"]) for key in ("back on their feet", "make it out", "found a way out", "climbs into", "They clash")}
+        res = run_bundled(f"""
+import {{ FIGS, END, BEAT, exitLight, labelOf, statusAt, G, MOUTH_X }} from "{D}/Cave.tsx";
+import {{ joints }} from "{D}/../viral/rig.tsx";
+const N = Math.round(END * 60);
+let pops: any[] = [], left: any[] = [], early: any[] = [];
+const js = (p: any) => {{ const j = joints(p); return [j.head, j.sh, j.hip, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft]; }};
+for (let i = 0; i < 4; i++) {{
+  let prev: any = null;
+  for (let f = 0; f < N; f++) {{
+    const t = f / 60, fig = FIGS[i](t);
+    if (fig.hide) {{ prev = null; continue; }}
+    const cur = js(fig.pose);
+    if (prev) {{ const m = Math.max(...cur.map((q: any, n: number) => Math.hypot(q[0] - prev[n][0], q[1] - prev[n][1]))); if (m > 32) pops.push([i, t, m]); }}
+    if (cur.some((q: any) => q[0] < 95)) left.push([i, t]);
+    prev = cur;
+  }}
+}}
+for (let f = 0; f < N; f++) {{ const t = f / 60; if (exitLight(1, t) > 0.01 && Math.max(...js(FIGS[1](t).pose).map((q: any) => q[0])) < MOUTH_X - 20) early.push(t); }}
+const hipX = (i: number, t: number) => joints(FIGS[i](t).pose).hip[0];
+console.log(JSON.stringify({{ pops: pops.slice(0, 5), left: left.slice(0, 5), early: early.slice(0, 3),
+  f0: [0, 1, 2, 3].map((k) => exitLight(k, 0)), mouth: MOUTH_X, uiMax: Math.max(...Array.from({{ length: N }}, (_, f) => f / 60).filter((t) => t < BEAT.climb[0]).map((t) => Math.max(...js(FIGS[3](t).pose).map((q: any) => q[0])))),
+  crossed: [0, 1].map((i) => Math.min(...js(FIGS[i](BEAT.outTag).pose).map((q: any) => q[0]))), upAt: BEAT.disRise[1],
+  lit: [0, 1, 2, 3].map((k) => exitLight(k, END)), obsAt: hipX(2, BEAT.found), obsLate: hipX(2, 57.5), detTurn: hipX(0, BEAT.hear),
+  disDown: joints(FIGS[1](40.5).pose).head[1] - G(1), disUpHead: joints(FIGS[1](BEAT.disRise[1]).pose).head[1] - G(1),
+  outHide: [FIGS[0](BEAT.fade[1] + 0.01).hide, FIGS[1](BEAT.fade[1] + 0.01).hide, !!FIGS[2](END - 0.01).hide],
+  uiLane: [FIGS[3](40.0).lane, FIGS[3](BEAT.approach[0]).lane], uiFoot: (() => {{ const j = joints(FIGS[3](53.0).pose); return Math.max(j.lF.ft[1], j.lB.ft[1]) - G(2); }})(),
+  names: [labelOf(0, 13), labelOf(2, 25), labelOf(3, 32), labelOf(0, 12.0), labelOf(2, 22.0), labelOf(3, 31.0)],
+  status: [statusAt(1, BEAT.outTag)?.text, statusAt(3, BEAT.noWay)?.text, statusAt(3, BEAT.leftTag)?.text, statusAt(2, END)?.text, statusAt(0, BEAT.help)?.text],
+  at: {{ out: BEAT.outTag, noWay: BEAT.noWay, climbed: BEAT.climb[1], clash: BEAT.clash }},
+  switch: [BEAT.ignite[1], BEAT.egoTf, BEAT.ui] }}));
+""")
+        self.assertEqual(res["pops"], [], res)
+        self.assertEqual(res["left"], [], res)
+        # equal start: every exit identical and dark at frame 0, the doorway threshold inside the x ≤ 880 column
+        self.assertEqual(res["f0"], [0, 0, 0, 0])
+        self.assertLessEqual(res["mouth"], 880)
+        # Codex 12:40: no obstacle in the bottom lane — it searches its open passage and simply never reaches its doorway
+        self.assertLess(res["uiMax"], res["mouth"])
+        # both bodies are fully across the threshold before OUT TOGETHER
+        self.assertTrue(all(x > res["mouth"] for x in res["crossed"]), res["crossed"])
+        # one rule on mute: an exit lights only when someone reaches it — OBSESSION's when it gets there, DISCIPLINE's only
+        # when the two of them arrive together; DETERMINATION turned back short of its own; INSTINCT never found its own
+        self.assertEqual(res["early"], [], res)
+        self.assertEqual([round(x, 2) for x in res["lit"]], [0, 1, 0.75, 0])
+        self.assertGreater(res["obsAt"], 700)
+        self.assertGreater(res["detTurn"], 700)  # it was a few steps from its own exit when it turned back to help
+        self.assertGreater(res["disDown"], -60)  # DISCIPLINE is down (head near the floor) …
+        self.assertLess(res["disUpHead"], -140)  # … and upright again on its own (no invented handshake)
+        self.assertEqual(res["outHide"], [True, True, False])  # the two leave; OBSESSION never does
+        self.assertGreater(res["obsLate"], 680)  # still beside its lit exit at the end
+        self.assertEqual(res["uiLane"], [3, 2])  # ULTRA INSTINCT climbs UP into OBSESSION's passage
+        self.assertLessEqual(abs(res["uiFoot"]), 2)
+        self.assertEqual(res["status"], ["OUT TOGETHER", "NO WAY YET", "LEFT HIS PASSAGE", "FOUND THE EXIT", "WENT TO HELP"])
+        # Adam describes what is already on screen
+        self.assertLessEqual(res["upAt"], cue["back on their feet"])
+        self.assertLess(res["at"]["out"], cue["make it out"])
+        self.assertLess(res["at"]["noWay"], cue["found a way out"])
+        self.assertLess(res["at"]["climbed"], cue["climbs into"])
+        self.assertLess(res["at"]["clash"], cue["They clash"])
+        # renames: on screen by Codex's sampled times, never before, and always before Adam says the new name
+        self.assertEqual(res["names"], ["DETERMINATION", "OBSESSION", "ULTRA INSTINCT", "MOTIVATION", "EGO", "INSTINCT"])
+        for at, name in zip(res["switch"], ("Determination", "Obsession", "Ultra Instinct")):
+            self.assertLess(at, said[name], name)
+
+    def test_the_whole_scene_is_the_baked_full_3d_layer(self):
+        scene = read(f"{RACE_DIR}/Cave.tsx")
+        self.assertIn('export const SCENE_3D = "race/cave-3d.mp4"', scene)
+        self.assertIn("<OffthreadVideo src={staticFile(SCENE_3D)}", scene)
+        for flat in ("<Racer", "<Stickman", "<circle"):
+            self.assertNotIn(flat, scene)
+        three = read("rnd/tooling-benchmark/Cave3D.tsx")
+        self.assertIn('id="rnd-cave"', read("rnd/tooling-benchmark/Root.tsx"))
+        for gore in ("blood", "wound", "sever", "boulder", "rubble"):
+            self.assertNotIn(gore, three.lower() + scene.lower().replace("no boulder", ""))
+        layer = ROOT / "public/race/cave-3d.mp4"
+        self.assertTrue(layer.exists())
+        if shutil.which("ffprobe"):
+            out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                                  "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
+            st = json.loads(out.stdout)["streams"][0]
+            self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", round(62.5 * 60)))
+
+
 class StudyHatersTests(unittest.TestCase):
     """Study with Haters (vWl3W1dCtuc, 47.600 s) — Gemini Dec 13 10:50 AM PKT clearance + Codex Dec 13 11:05 AM measured brief and
     VO script + the owner's Dec 13 10:27 AM standing lock (equal starting rules, an earned win visible on mute): four identical

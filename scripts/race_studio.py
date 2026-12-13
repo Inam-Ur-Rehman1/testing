@@ -272,7 +272,12 @@ def music_pool_failures(video, root=ROOT, fixture=None):
     if track not in cached_tracks(root):
         return [f"new builds need a licensed, cached phonk-heavy track (got {track!r}) — fail closed, no fallback"]
     usable, sec = track_usable_s(track, root), _duration(r.get("seconds"))
-    if usable is None or (sec is not None and sec > usable):
+    # a video longer than one pass loops it (race.music.loop_s ≤ usable_s, a second pass cross-faded over TRACK_XFADE_S,
+    # RaceStudio's musicSegments) — allowed only when music_loop_failures passes for exactly that loop (Cave, Dec 13: 61.45 s
+    # on a ~48 s heavy-pool track)
+    loop = _duration((r.get("music") or {}).get("loop_s"))
+    looped = usable is not None and sec is not None and loop is not None and loop < sec and loop <= usable + 1e-9 and not music_loop_failures(video, root)
+    if usable is None or (sec is not None and sec > usable and not looped):
         return [f"{track} has no measured usable_s covering the {sec} s video"]
     return []
 

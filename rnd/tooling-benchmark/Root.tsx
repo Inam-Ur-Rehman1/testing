@@ -6,6 +6,7 @@ import { ThreeBench } from "./ThreeBench";
 import { TrustRock3D, TRUST_ROCK } from "./TrustRock3D";
 import { CrushingRoom3D, CR3D } from "./CrushingRoom3D";
 import { OneBar3D, OB3D } from "./OneBar3D";
+import { Cave3D, CAVE3D } from "./Cave3D";
 import { Study3D, SH3D } from "./Study3D";
 
 // Same canvas as production: 1080×1920, constant 60 fps. 3 s each = 180 frames.
@@ -25,6 +26,8 @@ export const BenchmarkRoot: React.FC = () => (
     <Composition id="rnd-crushing-room" component={CrushingRoom3D} width={CR3D.w} height={CR3D.h} fps={FPS} durationInFrames={CR3D.frames} />
     {/* One Bar's baked full-3D scene layer (50.0 s, opaque): see OneBar3D.tsx and bake-one-bar.sh */}
     <Composition id="rnd-one-bar" component={OneBar3D} width={OB3D.w} height={OB3D.h} fps={FPS} durationInFrames={OB3D.frames} />
+    {/* Cave's baked full-3D scene layer (62.5 s, opaque): see Cave3D.tsx and bake-cave.sh */}
+    <Composition id="rnd-cave" component={Cave3D} width={CAVE3D.w} height={CAVE3D.h} fps={FPS} durationInFrames={CAVE3D.frames} />
     {/* Study with Haters' baked full-3D scene layer (47.6 s, opaque): see Study3D.tsx and bake-study-haters.sh */}
     <Composition id="rnd-study-haters" component={Study3D} width={SH3D.w} height={SH3D.h} fps={FPS} durationInFrames={SH3D.frames} />
   </>
