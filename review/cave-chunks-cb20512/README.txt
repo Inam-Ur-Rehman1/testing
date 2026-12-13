@@ -1,0 +1,8 @@
+Cave private QA media for exact render commit cb20512 (tree 085d3bda). Remove-before-merge: the next commit deletes this folder.
+Master: cave-cb20512-master.mp4, 11987065 B, SHA-256 92f8b52237f39d924a3ee241482a812a675bd0dfff0fc7db2041bca2333bb7b6 (1080x1920, 60 fps, 3,750 frames, 62.50 s, -14.5 LUFS, peak -3.6 dBFS).
+Rebuild: xxd -r -p cave-cb20512-master.mp4.part00a.hex > m.mp4; cat cave-cb20512-master.mp4.part00b cave-cb20512-master.mp4.part{01..03} >> m.mp4; sha256sum m.mp4
+Same pattern for the layers: cave-3d-layer-cb20512.mp4 (parts 00b..05) = public/race/cave-3d.mp4 at this head, 16371255 B, SHA-256 0e114006b4b74dde1298b8afb742718f9b53075cf3f2f84d95738027b9262763 (3,750 frames).
+one-bar-3d-layer.mp4 (parts 00b..14) = public/race/one-bar-3d.mp4 (unchanged from main), 43525443 B, SHA-256 5f0c3e1b6e8a6d815ffcbaef374081e4192bb64f93e1ff6e1ba0be223a50d769.
+crushing-room-3d-layer.mp4 (parts 00b..06) = public/race/crushing-room-3d.mp4 (unchanged from main), 20286080 B, SHA-256 0118441fd27d035003f36f4118dc2fdd462b8dbbd31badeeb5979e8730fbb452.
+Proof frames (cave-cb20512-proof-frames.png): F0 0.00 s equal start (four identical passages, every exit dark) · F2388 39.8 s the cause (the shadow shoves DISCIPLINE down, DETERMINATION turns back from its own passage end: WENT TO HELP) · F2910 48.5 s the result (DETERMINATION + DISCIPLINE cross the doorway together; it lit only when they reached it; OBSESSION still guards its lit exit, ULTRA INSTINCT still searching).
+Rescue strip (cave-cb20512-rescue-41.5-44.0.png, lane 2 every 0.5 s): drop beside the shadow · stand · raise the flare · shadow recoils and dissolves · step in · DISCIPLINE back on his feet.
