@@ -4165,7 +4165,7 @@ class FireTests(unittest.TestCase):
         said = {key: next(l["at"] for l in vo if key in l["text"]) for key in
                 ("into Mania", "becomes Purpose", "gets out first", "is second", "third, with one saved", "room for six", "levers the beam")}
         res = run_bundled(f"""
-import {{ FIGS, PINNED, END, BEAT, G, X_EXIT, camX, labelOf, tagOf, crowd }} from "{D}/Fire.tsx";
+import {{ FIGS, PINNED, END, BEAT, G, X_EXIT, SLAB, camX, labelOf, tagOf, crowd }} from "{D}/Fire.tsx";
 import {{ joints }} from "{D}/../viral/rig.tsx";
 const N = Math.round(END * 60);
 let pops: any[] = [], left: any[] = [];
@@ -4189,20 +4189,37 @@ console.log(JSON.stringify({{ pops: pops.slice(0, 5), left: left.slice(0, 5),
   tags: [tagOf(0, END - 0.01), tagOf(1, END - 0.01), tagOf(2, END - 0.01), tagOf(3, END - 0.01)],
   names: [labelOf(1, BEAT.mania - 0.05), labelOf(1, BEAT.mania + 0.05), labelOf(1, BEAT.obsBack + 0.05), labelOf(3, BEAT.purpose - 0.05), labelOf(3, BEAT.purpose + 0.05)],
   at: {{ mania: BEAT.mania, purpose: BEAT.purpose, maniaOut: BEAT.maniaOut, madOut: BEAT.madOut, disOut: BEAT.disOut, six: BEAT.saves[5], lever: BEAT.lever[0] }},
-  order: [BEAT.maniaOut, BEAT.madOut, BEAT.disOut] }}));
+  order: [BEAT.maniaOut, BEAT.madOut, BEAT.disOut],
+  p4: (() => {{ // PURPOSE's tally: the pinned man + the five P4 workers established at frame 0, each crossing once, on screen throughout
+    const cross: number[] = [], seen: number[] = []; let prev = crowd(3, 0).map((q: any) => joints(q.pose).hip[0]);
+    let pw = joints(PINNED[3](BEAT.saves[0] - 0.5).pose).hip[0];
+    for (let f = 1; f < N; f++) {{ const t = f / 60, cur = crowd(3, t).map((q: any) => joints(q.pose).hip[0]);
+      if (t < BEAT.saves[0] + 2 && t > BEAT.saves[0] - 0.5) {{ const x = joints(PINNED[3](t).pose).hip[0]; if (pw < SLAB.x && x >= SLAB.x) cross.push(+t.toFixed(2)); pw = x; }}
+      if (cur.length === prev.length) cur.forEach((x: number, i: number) => {{ if (prev[i] < SLAB.x && x >= SLAB.x) cross.push(+t.toFixed(2)); }});
+      if (t > 9 && t < BEAT.saves[1]) seen.push(Math.min(...cur.map((x: number) => x - camX(3, t))));
+      prev = cur; }}
+    return {{ n: crowd(3, 20).length, cross: cross.sort((a, b) => a - b), minScreen: Math.min(...seen), saves: BEAT.saves }}; }})(),
+  carry: [joints(PINNED[2](BEAT.disOut).pose).hip[0] > X_EXIT, joints(FIGS[2](BEAT.disOut).pose).hip[0] > X_EXIT] }}));
 """)
         self.assertEqual(res["pops"], [], res)
         self.assertEqual(res["left"], [], res)
         # equal start: same x, same footing, same crowd of five, same camera in all four hallways at frame 0
         self.assertEqual(len({(r[0], r[2], r[3]) for r in res["f0"]}), 1, res["f0"])
         self.assertTrue(all(abs(r[1] - res["f0"][0][1]) <= 8 for r in res["f0"]), res["f0"])  # same footing (gait bob only)
-        self.assertEqual(res["f0"][0][2], 5)
+        self.assertEqual(res["f0"][0][2], 6)  # the same six workers beside every runner at frame 0
         # arrival order on screen: MANIA 1ST, MADNESS 2ND, DISCIPLINE 3RD with one saved; PURPOSE stays and holds the way open
         self.assertEqual(res["order"], sorted(res["order"]))
         self.assertTrue(all(o[0] for o in res["out"]), res["out"])
         self.assertTrue(res["purposeStays"])
         self.assertEqual(res["tags"], ["2ND", "1ST", "3RD · 1 SAVED", "6 SAVED"])
         self.assertEqual(res["names"], ["OBSESSION", "MANIA", "OBSESSION", "MOTIVATION", "PURPOSE"])
+        # Codex 6:10 PM QA: six distinct, established people make up PURPOSE's six — no new bodies, each crosses once, in
+        # step with the counter; DISCIPLINE's tag only once both it and the man on its back are past the threshold
+        p4 = res["p4"]
+        self.assertEqual(p4["n"], 5)
+        self.assertEqual([round(c, 1) for c in p4["cross"]], [round(s, 1) for s in p4["saves"]])
+        self.assertGreater(p4["minScreen"], 60)
+        self.assertEqual(res["carry"], [True, True])
         # Adam describes what is already on screen
         a = res["at"]
         self.assertLessEqual(a["mania"], said["into Mania"])

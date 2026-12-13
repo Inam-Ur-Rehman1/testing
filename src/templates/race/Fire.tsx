@@ -38,7 +38,7 @@ export const END = 51.5;
 export const PANEL_TOP = [430, 761, 1092, 1423] as const;
 export const PANEL_H = 315, FLOOR = 285, CEIL = 26, S = 0.6;
 export const G = (k: number) => PANEL_TOP[k] + FLOOR; // floor line of hallway k (screen y)
-export const X_EXIT = 2600, DOOR_H = 196; // the EXIT doorway threshold (world x), the same in every hallway
+export const X_EXIT = 2600, DOOR_H = 236; // the EXIT doorway threshold (world x), the same in every hallway
 export const SCREEN_RUN = 440; // where the camera holds a moving runner (screen x, Codex's F0 measure)
 export const CAM_MAX = X_EXIT - 600; // the camera stops with the doorway at screen x 600 (the outside stays in frame)
 export const PLANKS = [660, 1300, 1940] as const, DESKS = [320, 960, 1600, 2240] as const, FIRES = [560, 1420, 2290] as const;
@@ -49,10 +49,10 @@ export const BEAT = {
   madPin: 6.2, leap: [6.3, 6.85] as [number, number], madHit: [16.0, 16.8] as [number, number], crawl: [17.5, 37.3] as [number, number], madOut: 37.3, madLie: [37.9, 38.6] as [number, number],
   // P2 OBSESSION → MANIA → OBSESSION
   wall: [3.6, 4.0] as [number, number], dark: [10.8, 12.2] as [number, number], mania: 11.5, smash: [11.6, 12.2] as [number, number], obsPin: 14.7,
-  maniaOut: 24.5, cavein: [25.3, 25.7] as [number, number], dig: [27.0, 39.6] as [number, number], slump: [39.6, 40.1] as [number, number], obsBack: 40.6, turnAway: [40.8, 41.6] as [number, number],
+  maniaOut: 24.5, cavein: [25.3, 25.7] as [number, number], dig: [27.0, 39.0] as [number, number], slump: [39.0, 39.5] as [number, number], obsBack: 40.6, turnAway: [40.8, 41.6] as [number, number],
   // P3 DISCIPLINE
   disPin: 17.5, disStop: 18.6, plank: [19.4, 20.0] as [number, number], lever: [20.6, 22.6] as [number, number], helpUp: [23.6, 25.6] as [number, number],
-  onBack: [25.6, 26.4] as [number, number], carry: [26.4, 43.3] as [number, number], disOut: 43.3, setDown: [44.2, 45.6] as [number, number],
+  onBack: [25.6, 26.4] as [number, number], carry: [26.4, 42.0] as [number, number], disOut: 42.9, setDown: [42.9, 44.3] as [number, number],
   // P4 MOTIVATION → PURPOSE
   slow: [3.0, 8.5] as [number, number], sit: [9.0, 9.8] as [number, number], motPin: 14.5, plea: 15.3, colour: [16.0, 16.4] as [number, number], stand: [16.4, 17.0] as [number, number],
   toBeam: [17.0, 17.8] as [number, number], heave: [18.0, 31.0] as [number, number], despair: [27.6, 29.0] as [number, number], glow: [31.0, 32.2] as [number, number],
@@ -399,27 +399,35 @@ const motivationRaw = (t: number): Fig => {
 };
 
 // ── the workers (grey, the same five in every hallway at frame 0) ──────────────────────────────────────────────────────
-export const W0 = [170, 280, 560, 680, 820] as const;
-type Worker = { keys: K; z?: number; from?: number; until?: number; run?: number };
+export const W0 = [170, 280, 560, 680, 820, 60] as const; // six in every hallway at frame 0
+type Worker = { keys: K; z?: number; from?: number; until?: number; run?: number; huddle?: [number, number][] };
 const off = X_EXIT + 220; // they leave the frame past the exit
+// P4's five (W1..W5 by frame-0 order): they huddle low in the smoke behind MOTIVATION, shuffle up into a line behind PURPOSE
+// once it frees the pinned man, then each gets through under the slab it holds (rightmost first) — on screen the whole time
+const HUDDLE_AT: [number, number, number, number][] = [[820, 980, 1110, 1], [680, 910, 1050, 2], [560, 840, 990, 3], [280, 770, 930, 4], [60, 700, 870, 5]]; // [F0 x, spot, line, save #]
+const LINE_UP: [number, number] = [33.6, 35.0];
+const HUDDLE: Worker[] = HUDDLE_AT.map(([x0, spot, line, n], j) => {
+  const at = BEAT.saves[n], go = at - 2.4, stop = 3.2 + (spot - x0) / 140, up = LINE_UP[1] + 0.12 * j;
+  return { keys: [[0, x0], [stop, spot], [LINE_UP[0] + 0.1 * j, spot], [up, line], [go, line], [at, SLAB.x], [at + 1.6, SLAB.x + 360], [at + 1.6 + (off - SLAB.x - 360) / 230, off]] as K,
+    huddle: [[stop + 0.3, LINE_UP[0] + 0.1 * j], [up + 0.3, go]] };
+});
 // lane-specific evacuation paths (the start is identical; what happens next follows the source)
 const CROWD: Worker[][] = [
   // P1: W2 is the one the beam pins at 6.2 (MADNESS leaps him); the others run on out of frame
   [{ keys: [[0, 170], [16, 2500], [17.5, off]] }, { keys: [[0, 280], [14, 2400], [16, off]] }, { keys: [[0, 560], [BEAT.madPin - 0.05, 1150]], until: BEAT.madPin - 0.05 },
-    { keys: [[0, 680], [13, 2600], [14.4, off]] }, { keys: [[0, 820], [12, 2600], [13.2, off]] }],
+    { keys: [[0, 680], [13, 2600], [14.4, off]] }, { keys: [[0, 820], [12, 2600], [13.2, off]] }, { keys: [[0, 60], [16.5, 2500], [18, off]] }],
   // P2: W0 turns back when the ceiling caves in; W1 waits behind OBSESSION, follows MANIA through and is the one trapped at
   // the exit; W2 staggers on through the smoke and is pinned at 14.7; W3 / W4 get out ahead
   [{ keys: [[0, 170], [3.6, 590], [4.4, 600], [6.6, 120]] }, { keys: [[0, 280], [3.6, 690], [4.0, 730], [12.4, 730], [25.0, 2468]] },
-    { keys: [[0, 560], [3.6, 1010], [6.0, 1180], [BEAT.obsPin - 0.05, 1300]], until: BEAT.obsPin - 0.05 }, { keys: [[0, 680], [12, 2600], [13.4, off]] }, { keys: [[0, 820], [11, 2600], [12.2, off]] }],
+    { keys: [[0, 560], [3.6, 1010], [6.0, 1180], [BEAT.obsPin - 0.05, 1300]], until: BEAT.obsPin - 0.05 }, { keys: [[0, 680], [12, 2600], [13.4, off]] }, { keys: [[0, 820], [11, 2600], [12.2, off]] },
+    { keys: [[0, 60], [3.6, 470], [4.4, 480], [6.8, 20]] }],
   // P3: W2 runs just ahead of DISCIPLINE (the same pace) until the beam pins him at 17.5
   [{ keys: [[0, 170], [15, 2560], [16.4, off]] }, { keys: [[0, 280], [14, 2500], [15.4, off]] }, { keys: [[0, 560], [BEAT.disPin - 0.05, PIN3]], until: BEAT.disPin - 0.05 },
-    { keys: [[0, 680], [12.5, 2600], [13.8, off]] }, { keys: [[0, 820], [11.5, 2600], [12.8, off]] }],
-  // P4: W0 limps along behind MOTIVATION and is pinned beside it at 14.5; the rest pass it while it slows
-  [{ keys: [[0, 170], [BEAT.motPin - 0.05, PIN4]], until: BEAT.motPin - 0.05 }, { keys: [[0, 280], [11, 2200], [13, off]] },
-    { keys: [[0, 560], [10, 2300], [12, off]] }, { keys: [[0, 680], [9.5, 2400], [11, off]] }, { keys: [[0, 820], [9, 2400], [10.5, off]] }],
+    { keys: [[0, 680], [12.5, 2600], [13.8, off]] }, { keys: [[0, 820], [11.5, 2600], [12.8, off]] }, { keys: [[0, 60], [15.5, 2560], [16.9, off]] }],
+  // P4: W0 limps along behind MOTIVATION and is pinned beside it at 14.5 (save 1); the other five slow in the thick smoke and
+  // huddle low behind MOTIVATION (on screen the whole time), then each gets through under the slab PURPOSE holds (saves 2–6)
+  [{ keys: [[0, 170], [BEAT.motPin - 0.05, PIN4]], until: BEAT.motPin - 0.05 }, ...HUDDLE],
 ];
-// the five who come up behind PURPOSE and get through under the slab it holds (crossing x = SLAB.x at BEAT.saves[1..5])
-const LATE = BEAT.saves.slice(1).map((at, i) => ({ keys: [[at - 3.2, 470], [at, SLAB.x], [at + 1.6, SLAB.x + 360], [at + 1.6 + (off - SLAB.x - 360) / 230, off]] as K, from: at - 3.2, i }));
 export const crowd = (k: number, t: number): Fig[] => {
   const g = G(k), out: Fig[] = [];
   CROWD[k].forEach((w, i) => {
@@ -428,14 +436,17 @@ export const crowd = (k: number, t: number): Fig[] => {
     if (x > off - 1) return;
     if (k === 1 && i === 1 && t >= 25.0) return; // drawn as the trapped worker
     const dir: 1 | -1 = v < -1 ? -1 : 1, moving = Math.abs(v) > 3;
-    const p = moving ? runPose(x, dir, g, 10, Math.abs(v) > 90 ? 100 : 72, 26, -4 + (k === 1 && i === 2 && t > 6 ? 24 : 0), 18, 5) : stand(x, g, dir, 10, -6, 10 + 6 * Math.sin(t * 5 + i));
-    out.push({ pose: p, z: -46 + (i % 2) * 12 });
+    const under = k === 3 && t > BEAT.slab[1] && Math.abs(x - SLAB.x) < 170; // ducking under the held slab
+    let p = moving ? runPose(x, dir, g, under ? 38 : 10, under ? 84 : Math.abs(v) > 90 ? 100 : 72, 26, under ? 20 : -4 + (k === 1 && i === 2 && t > 6 ? 24 : 0), 18, 5) : stand(x, g, dir, 10, -6, 10 + 6 * Math.sin(t * 5 + i));
+    if (w.huddle) { // crouched low in the smoke, head down, arm over the head, swaying; eased in and out
+      const h = Math.max(...w.huddle.map(([a, b]) => smooth(Math.min(1, win(t, a - 0.5, a), 1 - win(t, b, b + 0.5)))));
+      if (h > 0) {
+        const sway = 4 * Math.sin(t * 2.1 + i);
+        p = mixPose(p, crouch(x + sway * 0.3, g, 1, 0.95, 34 + sway), h);
+      }
+    }
+    out.push({ pose: p, z: w.huddle ? -58 + (i % 2) * 8 : -46 + (i % 2) * 12 });
   });
-  if (k === 3) for (const w of LATE) {
-    if (t < w.from || t > w.keys[3][0]) continue;
-    const x = kf(w.keys, t), under = Math.abs(x - SLAB.x) < 170;
-    out.push({ pose: runPose(x, 1, g, under ? 38 : 14, under ? 84 : 104, 20, under ? 20 : -4, 14, 4), z: -40 });
-  }
   return out;
 };
 // the pinned worker of each hallway: under its beam, then (P3 / P4) helped up; P3 rides DISCIPLINE's back; P4 runs off under the slab
@@ -637,7 +648,7 @@ const Hud: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // the Adam lines (fixture race.voiceover): SFX inside a line stay quiet so nothing competes with the words
-export const VO_WINDOWS: [number, number][] = [[0.15, 3.55], [3.86, 6.16], [6.47, 8.64], [8.95, 11.27], [11.58, 13.7], [14.55, 16.72], [17.03, 18.78], [19.09, 21.41], [21.72, 23.91], [24.55, 26.17], [26.48, 28.49], [28.8, 30.92], [32.25, 34.26], [34.57, 37.05], [37.36, 38.9], [39.21, 40.93], [41.24, 43.15], [43.46, 46.23], [46.54, 48.66], [49.1, 50.98]];
+export const VO_WINDOWS: [number, number][] = [[0.06, 3.46], [3.86, 6.16], [6.47, 8.64], [8.95, 11.27], [11.58, 13.7], [14.55, 16.72], [17.03, 18.78], [19.09, 21.41], [21.72, 23.91], [24.55, 26.17], [26.48, 28.49], [28.8, 30.92], [32.25, 34.26], [34.57, 37.05], [37.36, 38.9], [39.21, 40.93], [41.24, 43.15], [43.46, 46.23], [46.54, 48.66], [49.1, 50.98]];
 const inVO = (t: number) => VO_WINDOWS.some(([a, b]) => t > a - 0.1 && t < b + 0.1);
 const q = (name: string, t: number, v: number): Sfx => ({ name, at: fr(t), volume: inVO(t) ? Math.min(v, 0.22) : v });
 export const fire: LayoutKit = {

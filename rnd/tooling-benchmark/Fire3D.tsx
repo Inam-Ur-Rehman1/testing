@@ -197,9 +197,10 @@ const Hallway: React.FC<{ k: number; t: number; cam: number; tx: Tex }> = ({ k, 
       {/* fires: on the floor against the wall and on two desks, growing through the video */}
       {FIRES.filter((x) => vis(x)).map((x, i) => <group key={x}><Flame x={x} y={g} z={ZB + 40} t={t} s={0.9 * grow} seed={k * 10 + i} tx={tx} /><Smoke x={x} y={g - 60} t={t} k={0.8} seed={k * 10 + i + 50} /><Embers x={x} y={g - 40} t={t} seed={k * 10 + i + 90} /></group>)}
       {[DESKS[0], DESKS[2]].filter((x) => vis(x)).map((x, i) => <Flame key={x} x={x - 10} y={g - 62} z={-80} t={t} s={0.6 * grow} seed={k * 10 + i + 5} tx={tx} />)}
-      {/* the EXIT doorway: jambs, lintel, the green sign — the same distance in every hallway */}
+      {/* the EXIT doorway: jambs, lintel, the green sign — the same distance in every hallway; all of it sits behind the
+          figures' plane, so nobody crossing (or carried across) is ever hidden by the frame */}
       <Box x0={X_EXIT - 40} x1={X_EXIT} y0={top} y1={bot} z0={ZB - 10} z1={-60} color="#2B211B" />
-      <Box x0={X_EXIT - 40} x1={X_EXIT + 50} y0={top} y1={g - DOOR_H} z0={ZB - 10} z1={ZF} color="#2B211B" />
+      <Box x0={X_EXIT - 40} x1={X_EXIT + 50} y0={top} y1={g - DOOR_H} z0={ZB - 10} z1={-60} color="#2B211B" />
       <Box x0={X_EXIT + 40} x1={X_EXIT + 50} y0={g - DOOR_H} y1={g} z0={ZB - 10} z1={ZB + 30} color="#2B211B" />
       <Box x0={X_EXIT - 120} x1={X_EXIT - 44} y0={top + 34} y1={top + 62} z0={ZB + 2} z1={ZB + 12} color="#FFFFFF" map={tx.exit} basic />
       <mesh position={V(X_EXIT - 82, top + 48, ZB + 14)}><planeGeometry args={[150, 70]} /><meshBasicMaterial map={tx.glow} color="#22C55E" transparent opacity={0.4} depthWrite={false} clippingPlanes={useClip()} /></mesh>
