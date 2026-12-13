@@ -1597,6 +1597,8 @@ class LifeDoesntGetEasierTests(unittest.TestCase):
         """The actual release path (release_block → fixture_video) on a temporary new pin: one valid fixture, then a retired
         track, an absent asset, a missing / mismatched track field and no eligible pool are each refused before any write."""
         slot, good = "20991231-10", json.loads(self.FIX.read_text())
+        self.addCleanup(setattr, gen, "METADATA_LOCK_FROM", gen.METADATA_LOCK_FROM)
+        gen.METADATA_LOCK_FROM = "99991231-22"  # a legacy (#shorts) fixture on a 2099 slot: this test covers the music gate only
         cases = {"valid": lambda v: v}
         def retired(v): v["audio"] = v["race"]["music"]["track"] = "race-track-5.mp3"; return v
         def absent(v): v["audio"] = v["race"]["music"]["track"] = "phonk-heavy-9.mp3"; return v
@@ -2375,6 +2377,8 @@ class PinnedFixtureGateTests(unittest.TestCase):
     def setUp(self):
         spec = importlib.util.spec_from_file_location("agd_gate", ROOT / "scripts/auto-generate-daily.py")
         self.agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(self.agd)
+        # these gates are exercised with legacy (#shorts) fixtures on 2099 slots; the owner metadata lock has its own tests (FireTests)
+        self.agd.METADATA_LOCK_FROM = "99991231-22"
         self.tmp = Path(tempfile.mkdtemp())
         self.hist = json.loads((ROOT / "history/used-topics.json").read_text())
         self.written = []
@@ -2426,6 +2430,8 @@ class SlotHoldTests(unittest.TestCase):
     def setUp(self):
         spec = importlib.util.spec_from_file_location("agd_hold", ROOT / "scripts/auto-generate-daily.py")
         self.agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(self.agd)
+        # these gates are exercised with legacy (#shorts) fixtures on 2099 slots; the owner metadata lock has its own tests (FireTests)
+        self.agd.METADATA_LOCK_FROM = "99991231-22"
         self.tmp = Path(tempfile.mkdtemp())
         pins = self.tmp / "pins.json"
         pins.write_text(json.dumps({"20991231-20": {"hold": True, "why": "test"}}))
@@ -2479,6 +2485,8 @@ class VoiceLockTests(unittest.TestCase):
     def setUp(self):
         spec = importlib.util.spec_from_file_location("agd_lock", ROOT / "scripts/auto-generate-daily.py")
         self.agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(self.agd)
+        # these gates are exercised with legacy (#shorts) fixtures on 2099 slots; the owner metadata lock has its own tests (FireTests)
+        self.agd.METADATA_LOCK_FROM = "99991231-22"
         self.assertEqual(self.agd.VOICE_LOCK_FROM, "20261210-20")  # 1:00 AM PKT Dec 11
         self.tmp = Path(tempfile.mkdtemp())
         self.pins = self.tmp / "pins.json"; self.pins.write_text("{}")
@@ -4136,6 +4144,28 @@ class FireTests(unittest.TestCase):
         for bad in (dict(m, title=m["title"] + " #shorts"), dict(m, tags=["shorts"] + m["tags"][:3]),
                     dict(m, description="Same win. #motivation #discipline #mindset"), dict(m, tags=["purpose", "teamwork"])):
             self.assertTrue(upload_meta.validate_race(bad), bad)
+        self.assertEqual(upload_meta.validate_race_clean(m), [])
+        # the sidecar actually emitted for the upload (upload_meta.write, as write-upload-meta.py runs it) is the clean one
+        with tempfile.TemporaryDirectory() as d:
+            side = json.loads(upload_meta.write(json.loads(self.FIX.read_text()), d).read_text())
+        self.assertEqual(side, m)
+        self.assertEqual(upload_meta.validate_race_clean(side), [])
+        # the release gate on this slot never falls through to the legacy #shorts rules, even for a fully legacy shape
+        pin = json.loads(read("config/slot-pins.json"))["20261213-22"]
+        video, res, _ = gen.fixture_video(pin, "20261213-22")
+        self.assertTrue(gen.passed(res), res)
+        legacy = dict(m, title=m["title"] + " #shorts", description="Being first out and getting others out aren't the same win.\n"
+                      "Speed or purpose? #shorts #purpose #teamwork", tags=["shorts", "purpose", "teamwork"])
+        self.assertEqual(upload_meta.validate_race(legacy), [])  # what the legacy branch would still accept
+        fix = json.loads(self.FIX.read_text())
+        for bad in (legacy, dict(m, title=m["title"] + " #shorts"), dict(m, tags=m["tags"][:4] + ["shorts"]),
+                    dict(m, description=m["description"] + " #shorts")):
+            with tempfile.TemporaryDirectory() as d:
+                root = Path(d); (root / "fx.json").write_text(json.dumps(dict(fix, upload_meta=bad)))
+                with mock.patch.object(gen, "ROOT", root):
+                    _, res, _ = gen.fixture_video({"fixture": "fx.json"}, "20261213-22")
+            self.assertTrue(res["honest_metadata"], bad)
+            self.assertFalse(gen.passed(res), bad)
 
     def test_adam_speaks_from_frame_zero_without_overlaps_or_dead_air(self):
         vo = json.loads(self.FIX.read_text())["race"]["voiceover"]
