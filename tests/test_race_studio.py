@@ -3832,28 +3832,38 @@ console.log(JSON.stringify({{ bad, dis: dis.lines.join(" "), obs: obs.lines.join
 
 
 class CaveTests(unittest.TestCase):
-    """Who Escapes the Cave? (Ap66pvG1avI, 59.693 s) — Gemini Dec 13 10:50 AM PKT clearance + Codex Dec 13 11:05 AM measured
-    brief and Adam script + owner standing lock 10:27 AM (equal starting rules, an earned win): four passages with the same
-    crack and the same boulder at every exit, Adam by 0.30 s, each rename on screen before Adam says it, phonk-heavy-2 looped
-    once, full 3D, gore-free."""
+    """Who Escapes the Cave? (Ap66pvG1avI, 59.693 s) — Gemini Dec 13 10:50 / 11:26 AM PKT clearance, Codex 11:05 AM brief +
+    Adam script and Codex 11:34 AM decoded-frame corrections (no boulder rule; the rescue earns the exit; ULTRA INSTINCT climbs
+    UP into OBSESSION's passage and they clash; new 53–58 s lines; new title + topic hashtags), owner standing lock 10:27 AM
+    (equal starting rules, an earned win): four identical passages, Adam by 0.30 s, each rename on screen before Adam says it,
+    phonk-heavy-2 looped once, full 3D, gore-free."""
     FIX = ROOT / "config/fixtures/cave-who-gets-out-of-the-dark.json"
     SCRIPT = ["Four ways through the dark.", "Same cave. No clear exit.", "Motivation stumbles.", "Then gets back up.",
               "That's Determination now.", "Determination keeps moving.", "Ego pushes on alone.", "Ego turns into Obsession.",
               "Obsession presses ahead.", "Instinct spots what's coming.", "Ultra Instinct.", "Discipline keeps looking for a way.",
               "Discipline goes down. Determination turns to help.", "Now they're back on their feet.", "Two head for the opening together.",
-              "They make it out together.", "Ultra Instinct finds no exit here.", "So Ultra Instinct leaves his own passage.",
-              "Obsession found the exit. Finding it isn't the same as leaving.", "Who would you help?"]
+              "They make it out together.", "Ultra Instinct finds no exit here.", "Ultra Instinct climbs into Obsession's passage.",
+              "They clash beside the opening. Finding it isn't the same as leaving.", "Who would you help?"]
 
     def test_the_fixture_matches_the_reference_runtime_and_passes_its_checks(self):
         v = json.loads(self.FIX.read_text())
         self.assertEqual((v["race"]["layout"], v["reference"]), ("cave", {"id": "Ap66pvG1avI", "seconds": 59.693}))
         self.assertLessEqual(abs(v["race"]["seconds"] - 59.693), 3.0)
         self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v) + rs.music_pool_failures(v), [])
-        self.assertEqual(upload_meta.validate_race(v["upload_meta"]), [])
-        self.assertEqual((v["race"]["end_prompt"], v["upload_meta"]["title"]), ("WHO WOULD YOU HELP?", "Who Gets Out of the Dark? #shorts"))
         self.assertEqual([r["name"] for r in v["race"]["racers"]], ["MOTIVATION", "DISCIPLINE", "EGO", "INSTINCT"])  # source order, top → bottom
+        self.assertEqual(v["race"]["end_prompt"], "WHO WOULD YOU HELP?")
 
-    def test_adam_speaks_codex_script_from_frame_zero_without_overlaps_or_dead_air(self):
+    def test_metadata_follows_the_owner_variety_lock(self):
+        m = json.loads(self.FIX.read_text())["upload_meta"]
+        self.assertEqual(upload_meta.validate_race(m), [])
+        self.assertEqual(m["title"], "The Cave: Two Got Out Together #shorts")  # not a "Who ...?" title after "Who Keeps Showing Up?"
+        self.assertEqual(m["tags"], ["shorts", "teamwork", "persistence"])
+        self.assertTrue(m["description"].endswith("#shorts #teamwork #persistence"))
+        self.assertNotIn("#stickman", m["description"])
+        bad = dict(m, tags=["shorts", "teamwork"])
+        self.assertTrue(upload_meta.validate_race(bad))  # the tags must match the description's own hashtags
+
+    def test_adam_speaks_the_script_from_frame_zero_without_overlaps_or_dead_air(self):
         v = json.loads(self.FIX.read_text())
         vo = v["race"]["voiceover"]
         self.assertEqual([l["text"] for l in vo], self.SCRIPT)
@@ -3869,11 +3879,9 @@ class CaveTests(unittest.TestCase):
     def test_music_is_a_heavy_pool_track_looped_once(self):
         v = json.loads(self.FIX.read_text())
         self.assertEqual((v["audio"], v["race"]["music"]["track"]), ("phonk-heavy-2.mp3", "phonk-heavy-2.mp3"))
-        self.assertNotIn(v["audio"], rs.RETIRED_TRACKS)
         self.assertLess(v["race"]["music"]["loop_s"], v["race"]["seconds"])
-        self.assertLessEqual(v["race"]["music"]["loop_s"], rs.track_usable_s("phonk-heavy-2.mp3"))
         short = json.loads(json.dumps(v)); short["race"]["music"].pop("loop_s")
-        self.assertTrue(rs.music_pool_failures(short))  # without a valid loop a 61 s video on a 48 s track is still refused
+        self.assertTrue(rs.music_pool_failures(short))  # without a valid loop a 62 s video on a 48 s track is still refused
 
     def test_layout_is_registered_and_pinned_to_one_slot(self):
         self.assertIn('"cave": cave', read(f"{RACE_DIR}/RaceStudio.tsx"))
@@ -3883,15 +3891,17 @@ class CaveTests(unittest.TestCase):
         video, res, _ = gen.fixture_video(pins["20261213-16"], "20261213-16")
         self.assertTrue(gen.passed(res), res)
 
-    def test_equal_rules_earned_win_renames_and_continuity(self):
+    def test_equal_rules_earned_outcomes_renames_and_continuity(self):
         D = (ROOT / RACE_DIR).as_posix()
         v = json.loads(self.FIX.read_text())
-        said = {name: next(l["at"] for l in v["race"]["voiceover"] if name.lower() in l["text"].lower()) for name in ("Determination", "Obsession", "Ultra Instinct")}
+        vo = v["race"]["voiceover"]
+        said = {name: next(l["at"] for l in vo if name.lower() in l["text"].lower()) for name in ("Determination", "Obsession", "Ultra Instinct")}
+        cue = {key: next(l["at"] for l in vo if key in l["text"]) for key in ("make it out", "finds no exit", "climbs into", "They clash")}
         res = run_bundled(f"""
-import {{ FIGS, END, BEAT, boulderOf, labelOf, CRACK_X, CRACK_W, G }} from "{D}/Cave.tsx";
+import {{ FIGS, END, BEAT, exitLight, rubbleOf, labelOf, statusAt, G }} from "{D}/Cave.tsx";
 import {{ joints }} from "{D}/../viral/rig.tsx";
 const N = Math.round(END * 60);
-let pops: any[] = [], lone = 0, early: any[] = [], left: any[] = [];
+let pops: any[] = [], left: any[] = [], early: any[] = [];
 const js = (p: any) => {{ const j = joints(p); return [j.head, j.sh, j.hip, j.aF.e, j.aF.h, j.aB.e, j.aB.h, j.lF.k, j.lF.ft, j.lB.k, j.lB.ft]; }};
 for (let i = 0; i < 4; i++) {{
   let prev: any = null;
@@ -3904,23 +3914,42 @@ for (let i = 0; i < 4; i++) {{
     prev = cur;
   }}
 }}
-for (let f = 0; f < N; f++) {{
-  const t = f / 60;
-  for (let k = 0; k < 4; k++) {{ const b = boulderOf(k, t); if (k !== 1) lone = Math.max(lone, b.dx); if (k === 1 && b.dx > 6 && t < BEAT.push) early.push(t); }}
-}}
-const f0 = [0, 1, 2, 3].map((k) => boulderOf(k, 0));
-console.log(JSON.stringify({{ pops: pops.slice(0, 5), left: left.slice(0, 5), lone, early: early.slice(0, 3), f0,
-  out: boulderOf(1, BEAT.roll[1]).dx, names: [labelOf(0, 13), labelOf(2, 25), labelOf(3, 32), labelOf(0, 12.0), labelOf(2, 22.0), labelOf(3, 31.0)],
-  switch: [BEAT.ignite[1], BEAT.egoTf, BEAT.ui], crack: [CRACK_X, CRACK_W] }}));
+for (let f = 0; f < N; f++) {{ const t = f / 60; if (exitLight(1, t) > 0.01 && t < BEAT.walkOut[1] - 0.2) early.push(t); }}
+const hipX = (i: number, t: number) => joints(FIGS[i](t).pose).hip[0];
+console.log(JSON.stringify({{ pops: pops.slice(0, 5), left: left.slice(0, 5), early: early.slice(0, 3),
+  f0: [0, 1, 2, 3].map((k) => exitLight(k, 0)), rubble0: rubbleOf(BEAT.lunge[0]), rubbleEnd: rubbleOf(END),
+  lit: [0, 1, 2, 3].map((k) => exitLight(k, END)), obsAt: hipX(2, BEAT.found), obsLate: hipX(2, 57.5), detTurn: hipX(0, BEAT.hear),
+  disUp: FIGS[1](44.6).pose, disDown: joints(FIGS[1](40.5).pose).head[1] - G(1), disUpHead: joints(FIGS[1](44.6).pose).head[1] - G(1),
+  outHide: [FIGS[0](BEAT.fade[1] + 0.01).hide, FIGS[1](BEAT.fade[1] + 0.01).hide, !!FIGS[2](END - 0.01).hide],
+  uiLane: [FIGS[3](BEAT.uiPush[0]).lane, FIGS[3](BEAT.approach[0]).lane], uiFoot: (() => {{ const j = joints(FIGS[3](53.0).pose); return Math.max(j.lF.ft[1], j.lB.ft[1]) - G(2); }})(),
+  names: [labelOf(0, 13), labelOf(2, 25), labelOf(3, 32), labelOf(0, 12.0), labelOf(2, 22.0), labelOf(3, 31.0)],
+  status: [statusAt(1, BEAT.outTag)?.text, statusAt(3, BEAT.noExit)?.text, statusAt(3, BEAT.leftTag)?.text, statusAt(2, END)?.text, statusAt(0, BEAT.help)?.text],
+  at: {{ out: BEAT.outTag, noExit: BEAT.noExit, climbed: BEAT.climb[1], clash: BEAT.clash }},
+  switch: [BEAT.ignite[1], BEAT.egoTf, BEAT.ui] }}));
 """)
         self.assertEqual(res["pops"], [], res)
         self.assertEqual(res["left"], [], res)
-        # equal start: every boulder identical and still at frame 0; alone, nobody moves one more than OBSESSION's 12 px slit
-        self.assertTrue(all(b == res["f0"][0] for b in res["f0"]) and res["f0"][0]["dx"] == 0, res["f0"])
-        self.assertLessEqual(res["lone"], 16, res)
-        # earned: DISCIPLINE's boulder only leaves the mouth once both are pushing, and it leaves for good
+        # equal start: every exit identical and dark at frame 0; no rubble until INSTINCT's own fight brings the roof down
+        self.assertEqual(res["f0"], [0, 0, 0, 0])
+        self.assertEqual((res["rubble0"], res["rubbleEnd"]), (0, 1))
+        # one rule on mute: an exit lights only when someone reaches it — OBSESSION's when it gets there, DISCIPLINE's only
+        # when the two of them arrive together; DETERMINATION turned back short of its own, INSTINCT's is sealed
         self.assertEqual(res["early"], [], res)
-        self.assertGreater(res["out"], 300, res)
+        self.assertEqual([round(x, 2) for x in res["lit"]], [0, 1, 0.75, 0])
+        self.assertGreater(res["obsAt"], 740)
+        self.assertGreater(res["detTurn"], 740)  # it was a few steps from its own exit when it turned back to help
+        self.assertGreater(res["disDown"], -60)  # DISCIPLINE is down (head near the floor) …
+        self.assertLess(res["disUpHead"], -140)  # … and upright again by 44.6 s, on its own (no invented handshake)
+        self.assertEqual(res["outHide"], [True, True, False])  # the two leave; OBSESSION never does
+        self.assertGreater(res["obsLate"], 700)  # still beside its lit exit at the end
+        self.assertEqual(res["uiLane"], [3, 2])  # ULTRA INSTINCT climbs UP into OBSESSION's passage
+        self.assertLessEqual(abs(res["uiFoot"]), 2)
+        self.assertEqual(res["status"], ["OUT TOGETHER", "NO EXIT HERE", "LEFT HIS PASSAGE", "FOUND THE EXIT", "WENT TO HELP"])
+        # Adam describes what is already on screen
+        self.assertLess(res["at"]["out"], cue["make it out"])
+        self.assertLess(res["at"]["noExit"], cue["finds no exit"])
+        self.assertLess(res["at"]["climbed"], cue["climbs into"])
+        self.assertLess(res["at"]["clash"], cue["They clash"])
         # renames: on screen by Codex's sampled times, never before, and always before Adam says the new name
         self.assertEqual(res["names"], ["DETERMINATION", "OBSESSION", "ULTRA INSTINCT", "MOTIVATION", "EGO", "INSTINCT"])
         for at, name in zip(res["switch"], ("Determination", "Obsession", "Ultra Instinct")):
@@ -3934,12 +3963,12 @@ console.log(JSON.stringify({{ pops: pops.slice(0, 5), left: left.slice(0, 5), lo
             self.assertNotIn(flat, scene)
         three = read("rnd/tooling-benchmark/Cave3D.tsx")
         self.assertIn('id="rnd-cave"', read("rnd/tooling-benchmark/Root.tsx"))
-        for gore in ("blood", "wound", "sever"):
-            self.assertNotIn(gore, three.lower())
+        for gore in ("blood", "wound", "sever", "boulder"):
+            self.assertNotIn(gore, three.lower() + scene.lower().replace("no boulder", ""))
         layer = ROOT / "public/race/cave-3d.mp4"
         self.assertTrue(layer.exists())
         if shutil.which("ffprobe"):
             out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
                                   "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
             st = json.loads(out.stdout)["streams"][0]
-            self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", 3687))
+            self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", round(62.05 * 60)))

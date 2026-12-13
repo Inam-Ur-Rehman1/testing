@@ -6,13 +6,13 @@ import * as THREE from "three";
 import { noise2D } from "@remotion/noise";
 import { joints, type Pose } from "../../src/templates/viral/rig";
 import {
-  BEAT, BR, BX, CEIL, COLORS2, CRACK_W, CRACK_X, CROWN_REST, END, G, MOUTH_H, MOUTH_X, PANEL_H, PANEL_TOP,
-  boulderOf, changeK, discipline, disHand, instinct, laneColour, motivation, obsession, shadowOf, type Fig,
+  BEAT, CEIL, COLORS2, CRACK_W, CRACK_X, CROWN_REST, END, G, MOUTH_H, MOUTH_X, PANEL_H, PANEL_TOP,
+  changeK, discipline, exitLight, instinct, rubbleOf, RUBBLE_X, OBS_X, UI_MEET, laneColour, motivation, obsession, shadowOf, type Fig,
 } from "../../src/templates/race/Cave";
 import { clamp, lerp, smooth } from "../../src/templates/race/spec";
 
 // Cave, full 3D (owner rule: every character and the whole set in 3D): the four passages (rock back walls, ceilings with
-// stalactites, floor slabs with the shared crack, the exit tunnel and its boulder), the four figures, the shadows, the flame,
+// stalactites, floor slabs with the shared crack, the exit tunnel and the rubble of passage 4), the four figures, the shadows, the flame,
 // the crown, dust, smoke and daylight are Three.js geometry under ONE locked perspective camera (the fixed 1× wide; no zoom, no
 // cuts). The choreography is src/templates/race/Cave.tsx (the same pose functions and beats), so the flat labels / status
 // tags / HUD that production draws on top line up exactly: the camera's z = 0 plane maps 1:1 onto the 1080×1920 screen. WebGL
@@ -95,13 +95,27 @@ const TONES = ["#5C4430", "#2C3E60", "#5A2E48", "#28524F"];
 const STALACTITES = (() => { const R = rnd(17); return Array.from({ length: 16 }, (_, i) => ({ x: 40 + i * 64 + R() * 30, h: 18 + R() * 46, r: 7 + R() * 9, z: -110 + R() * 150 })); })();
 const WALL_ROCKS = [{ x: 330, y: 130, r: 38 }, { x: 610, y: 95, r: 30 }, { x: 180, y: 190, r: 26 }, { x: 760, y: 150, r: 26 }];
 const FLOOR_ROCKS = [{ x: 260, r: 9 }, { x: 545, r: 11 }, { x: 330, r: 7 }, { x: 700, r: 8 }, { x: 140, r: 10 }];
+// the rubble that the fight in passage 4 brings down over its own tunnel: falls from the lintel, then lies still for good
+const RUBBLE = [{ x: 790, y: 40, r: 48 }, { x: 860, y: 45, r: 55 }, { x: 935, y: 50, r: 60 }, { x: 777, y: 118, r: 40 }, { x: 838, y: 130, r: 50 }, { x: 905, y: 145, r: 55 },
+  { x: 800, y: 182, r: 34 }, { x: 870, y: 196, r: 40 }, { x: 950, y: 188, r: 45 }, { x: 1010, y: 70, r: 60 }, { x: 1010, y: 175, r: 50 }];
+const Rubble: React.FC<{ t: number; g: number }> = ({ t, g }) => {
+  const tx = useTextures();
+  if (t < BEAT.collapse[0]) return null;
+  return <group>{RUBBLE.map((r, i) => {
+    const t0 = BEAT.collapse[0] + 0.05 * (RUBBLE.length - 1 - i), u = clamp((t - t0) / 0.42);
+    const y0 = g - MOUTH_H - 20, y1 = g - r.y, y = lerp(y0, y1, u * u) - (u >= 1 ? 4 * Math.max(0, Math.sin(Math.PI * clamp((t - t0 - 0.42) / 0.18))) : 0);
+    const give = t > BEAT.uiPush[0] && t < BEAT.uiBack[0] && r.x < 820 ? 1.6 * Math.max(0, Math.sin(2 * Math.PI * 0.8 * (t - BEAT.uiPush[0]))) : 0;
+    return <mesh key={i} position={V(r.x + give + (r.x - 742) * 0, y, 10 + (i % 3) * 12)} rotation={[0.4 * i, 0.7 * i + 1.6 * u, 0.3 * i]} castShadow receiveShadow>
+      <dodecahedronGeometry args={[r.r, 0]} /><meshStandardMaterial color="#5E574F" map={tx.rock} roughness={0.95} flatShading />
+    </mesh>;
+  })}</group>;
+};
 const Passage: React.FC<{ k: number; t: number }> = ({ k, t }) => {
   const tx = useTextures();
   const top = PANEL_TOP[k], g = G(k), bot = top + PANEL_H;
   const c0 = CRACK_X - CRACK_W / 2, c1 = CRACK_X + CRACK_W / 2;
-  const b = boulderOf(k, t);
   const lane = new THREE.Color(`rgb(${laneColour(k, t)})`);
-  const day = b.light;
+  const day = exitLight(k, t);
   return (
     <group>
       {/* back wall: rock, tinted by the lane's glow; dark round rocks set into it */}
@@ -130,11 +144,7 @@ const Passage: React.FC<{ k: number; t: number }> = ({ k, t }) => {
       <mesh position={V(1050, g - 100, ZB + 5)}><planeGeometry args={[70, 220]} /><meshBasicMaterial map={tx.fog} color="#FFE3A8" transparent opacity={0.35} depthWrite={false} /></mesh>
       {day > 0.01 && <pointLight position={V(990, g - 110, 60)} intensity={4.5 * day} distance={900} decay={0.9} color="#FFE7B8" />}
       {day > 0.01 && <mesh position={V(760, g - 100, ZB + 6)}><planeGeometry args={[700, 260]} /><meshBasicMaterial map={tx.fog} color="#FFE9C2" transparent opacity={0.45 * day} depthWrite={false} /></mesh>}
-      {/* the boulder, plugging the tunnel mouth */}
-      <mesh position={V(BX + b.dx, g - BR, 0)} rotation={[0.3, 0.2, b.rot]} castShadow receiveShadow>
-        <icosahedronGeometry args={[BR, 1]} />
-        <meshStandardMaterial color="#6A6258" map={tx.rock} roughness={0.95} flatShading />
-      </mesh>
+      {k === 3 && <Rubble t={t} g={g} />}
     </group>
   );
 };
@@ -261,6 +271,7 @@ const Scene3D: React.FC<{ t: number; f: number }> = ({ t, f }) => {
   const mot = motivation(t), dis = discipline(t), obs = obsession(t), ins = instinct(t);
   const sh2 = shadowOf(1, t), sh4 = shadowOf(3, t);
   const clip3 = useMemo(() => band(PANEL_TOP[3], PANEL_TOP[3] + PANEL_H), []);
+  const clip34 = useMemo(() => band(PANEL_TOP[2], PANEL_TOP[3] + PANEL_H), []);
   const trem = (fig: Fig) => 4.5 * Math.max(fig.strain ?? 0, (fig.rage ?? 0) ** 2 * 0.7);
   // DETERMINATION: dark + yellow rim → bright warm-white with an orange flame rim (the hero side of the change)
   const k0 = changeK(0, t);
@@ -274,7 +285,7 @@ const Scene3D: React.FC<{ t: number; f: number }> = ({ t, f }) => {
   const shadowLook = (op: number): Look => ({ body: "#030304", head: "#030304", rim: "#4B5060", rimW: 1.8, op });
   const motInP2 = t >= BEAT.drop[0];
   const mj = joints(mot.pose), dj = joints(dis.pose);
-  const day1 = boulderOf(1, t).light;
+  const day1 = exitLight(1, t);
   return (
     <group>
       <ambientLight intensity={0.36} color="#9AA6C0" />
@@ -300,7 +311,7 @@ const Scene3D: React.FC<{ t: number; f: number }> = ({ t, f }) => {
       {!mot.hide && <pointLight position={V(mj.sh[0], mj.sh[1] - 20, 90)} intensity={(0.7 + 1.6 * k0 + 1.2 * Math.max(0, (mot.flame ?? 0) - 1)) * (0.9 + 0.1 * noise2D("cvfl", 1, t * 8)) * (mot.dim ?? 1)} distance={360} decay={1} color={k0 > 0.5 ? "#FF9A4A" : "#E8C14A"} />}
       <Ring x={mj.sh[0]} y={mj.sh[1] + 10} at={BEAT.ignite[1] - 0.1} t={t} size={0.7} color="#FDBA74" />
       <Dust x={500} y={G(0)} at={BEAT.trip + 0.35} t={t} seed={5} scale={0.6} />
-      {/* P2 — DISCIPLINE (the hero), the shadow, DETERMINATION's arrival, the joint push, daylight */}
+      {/* P2 — DISCIPLINE (the hero), the shadow, DETERMINATION's arrival, their exit lighting */}
       {!dis.hide && <Figure3D pose={dis.pose} f={f} look={{ ...HERO, op: dis.dim ?? 1 }} z={dis.z ?? 0} />}
       {!dis.hide && <pointLight position={V(dj.sh[0] + 20, dj.sh[1] - 40, 120)} intensity={1.5 * (dis.dim ?? 1)} distance={320} decay={1} color="#BDE9FF" />}
       {!sh2.hide && <Figure3D pose={sh2.pose} f={f} look={shadowLook(sh2.op)} />}
@@ -309,18 +320,22 @@ const Scene3D: React.FC<{ t: number; f: number }> = ({ t, f }) => {
       <Dust x={DIS_FALL_X} y={G(1)} at={BEAT.fall[1] - 0.05} t={t} seed={11} scale={0.8} />
       <Ring x={CRACK_X + 40} y={G(1) - 120} at={BEAT.flare[0]} t={t} size={1.1} color="#FB923C" dur={0.6} />
       <Ring x={CRACK_X + 40} y={G(1) - 120} at={BEAT.flare[0] + 0.12} t={t} size={0.8} color="#FDE68A" dur={0.5} />
-      {t >= BEAT.clasp && t < BEAT.pull[1] && (() => { const h = disHand(t); return <mesh position={V(h[0], h[1], 10)}><torusGeometry args={[14 + 6 * Math.sin(t * 10), 2.4, 8, 32]} /><meshBasicMaterial color="#FDE68A" transparent opacity={1 - win(t, 44.2, BEAT.pull[1])} depthWrite={false} /></mesh>; })()}
-      <Ring x={disHand(BEAT.clasp)[0]} y={disHand(BEAT.clasp)[1]} at={BEAT.clasp} t={t} size={0.35} color="#FFFFFF" />
-      <Dust x={BX - 60} y={G(1)} at={BEAT.roll[0]} t={t} seed={13} scale={1} />
+      <Ring x={MOUTH_X + 40} y={G(1) - 100} at={BEAT.flash[0]} t={t} size={1.0} color="#FFE7B8" dur={0.6} />
       {day1 > 0.01 && <spotLight position={V(1100, G(1) - 120, 60)} angle={0.7} penumbra={0.9} intensity={3.5 * day1} distance={1200} decay={0.8} color="#FFE7B8"><object3D attach="target" position={V(500, G(1) - 60, 0)} /></spotLight>}
-      {/* P3 — EGO → OBSESSION (crown, red aura, the daylight slit) */}
+      {/* P3 — EGO → OBSESSION (crown, red aura, its lit exit) */}
       <Figure3D pose={obs.pose} f={f} tremble={trem(obs)} look={dark(obsRim.getStyle(), { rimW: 2.4 + 1.4 * k2 })} />
       {(() => { const oj = joints(obs.pose); return <pointLight position={V(oj.sh[0], oj.sh[1], 80)} intensity={(0.8 + 2.0 * (obs.rage ?? 0)) * (0.85 + 0.15 * Math.sin(f / 2.4))} distance={320} decay={1} color={k2 > 0.5 ? "#FF2E7E" : "#FF4824"} />; })()}
       <Crown t={t} head={headOf(obs.pose)} />
       <Ring x={headOf(obs.pose)[0]} y={headOf(obs.pose)[1] + 40} at={BEAT.egoTf - 0.15} t={t} size={0.7} color="#F472B6" />
-      <Dust x={BX - BR} y={G(2)} at={BEAT.slit} t={t} seed={15} scale={0.6} />
+      <Ring x={MOUTH_X + 40} y={G(2) - 100} at={BEAT.found} t={t} size={0.9} color="#FBCFE8" dur={0.6} />
+      {/* the clash beside OBSESSION's lit opening: a bright / dark burst between the two, both knocked back a step (no contact injury) */}
+      <Ring x={(OBS_X + UI_MEET) / 2} y={G(2) - 120} at={BEAT.clash} t={t} size={1.1} color="#F8FAFC" dur={0.55} />
+      <Ring x={(OBS_X + UI_MEET) / 2} y={G(2) - 120} at={BEAT.clash + 0.06} t={t} size={0.85} color="#14060C" dur={0.6} />
+      <Ring x={(OBS_X + UI_MEET) / 2} y={G(2) - 120} at={BEAT.clash + 0.12} t={t} size={0.6} color="#F472B6" dur={0.5} />
+      <Dust x={(OBS_X + UI_MEET) / 2} y={G(2)} at={BEAT.clash} t={t} seed={15} scale={0.8} />
+      {t > BEAT.clash - 0.05 && t < BEAT.clash + 0.5 && <pointLight position={V((OBS_X + UI_MEET) / 2, G(2) - 130, 120)} intensity={6 * (1 - win(t, BEAT.clash, BEAT.clash + 0.5))} distance={600} decay={1} color="#FFFFFF" />}
       {/* P4 — INSTINCT → ULTRA INSTINCT, its shadow; clipped to its passage so the drop into the crack leaves the frame cleanly */}
-      <Clip.Provider value={clip3}>
+      <Clip.Provider value={t >= BEAT.climb[0] ? clip34 : clip3}>
         {!ins.hide && <Figure3D pose={ins.pose} f={f} look={dark(insRim.getStyle(), { rimW: 2.4 + 1.2 * k3, emissive: k3 > 0.5 ? "#CBD5E1" : "#000000", ei: 0.12 * k3 })} />}
         {!sh4.hide && <Figure3D pose={sh4.pose} f={f} look={shadowLook(sh4.op)} />}
         {!sh4.hide && <Smoke x={chestOf(sh4.pose)[0]} y={G(3)} t={t} k={sh4.op} seed={17} />}
@@ -328,13 +343,15 @@ const Scene3D: React.FC<{ t: number; f: number }> = ({ t, f }) => {
       {!ins.hide && (() => { const ij = joints(ins.pose); return <pointLight position={V(ij.sh[0], ij.sh[1] - 20, 90)} intensity={(0.9 + 0.9 * k3 + 4 * flash3)} distance={320} decay={1} color={k3 > 0.5 ? "#E2E8F0" : "#2DD4BF"} />; })()}
       <Ring x={joints(ins.pose).sh[0]} y={joints(ins.pose).sh[1] + 20} at={BEAT.ui - 0.1} t={t} size={0.8} color="#F8FAFC" />
       <Dust x={590} y={G(3)} at={33.2} t={t} seed={19} scale={0.5} />
+      <Dust x={RUBBLE_X + 60} y={G(3)} at={BEAT.collapse[0] + 0.3} t={t} seed={21} scale={1.3} />
+      <Dust x={RUBBLE_X + 140} y={G(3) - 60} at={BEAT.collapse[0] + 0.45} t={t} seed={23} scale={1.1} />
       {/* DETERMINATION's flame-light in P2 (after the drop) — the light that drives the shadow off */}
       {motInP2 && !mot.hide && <pointLight position={V(mj.sh[0] + 20, mj.sh[1], 100)} intensity={2.2 * Math.max(1, mot.flame ?? 1) * (mot.dim ?? 1)} distance={420} decay={1} color="#FF9A4A" />}
       {void COLORS2}
     </group>
   );
 };
-const DIS_FALL_X = 700;
+const DIS_FALL_X = 662;
 const bumpK = (t: number, a: number, b: number) => Math.sin(Math.PI * win(t, a, b));
 
 export const Cave3D: React.FC = () => {

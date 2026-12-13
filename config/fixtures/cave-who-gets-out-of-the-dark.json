@@ -12,10 +12,10 @@
   },
   "race": {
     "layout": "cave",
-    "seconds": 61.45,
+    "seconds": 62.05,
     "header": "WHO GETS OUT OF THE DARK?",
-    "finish": 49.6,
-    "prompt_at": 59.6,
+    "finish": 48.2,
+    "prompt_at": 60.5,
     "end_prompt": "WHO WOULD YOU HELP?",
     "resets": [],
     "racers": [
@@ -232,7 +232,7 @@
       },
       {
         "file": "cave-v16.mp3",
-        "at": 47.7,
+        "at": 48.3,
         "dur": 1.35,
         "text": "They make it out together.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -243,7 +243,7 @@
       },
       {
         "file": "cave-v17.mp3",
-        "at": 49.35,
+        "at": 49.95,
         "dur": 2.6,
         "text": "Ultra Instinct finds no exit here.",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -254,9 +254,9 @@
       },
       {
         "file": "cave-v18.mp3",
-        "at": 52.25,
-        "dur": 3.02,
-        "text": "So Ultra Instinct leaves his own passage.",
+        "at": 52.85,
+        "dur": 2.94,
+        "text": "Ultra Instinct climbs into Obsession's passage.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",
@@ -265,9 +265,9 @@
       },
       {
         "file": "cave-v19.mp3",
-        "at": 55.57,
-        "dur": 4.05,
-        "text": "Obsession found the exit. Finding it isn't the same as leaving.",
+        "at": 56.1,
+        "dur": 4.14,
+        "text": "They clash beside the opening. Finding it isn't the same as leaving.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "model": "eleven_v4",
@@ -276,7 +276,7 @@
       },
       {
         "file": "cave-v20.mp3",
-        "at": 59.92,
+        "at": 60.54,
         "dur": 0.99,
         "text": "Who would you help?",
         "voice": "pNInz6obpgDQGcFmaJgB",
@@ -288,27 +288,23 @@
     ],
     "open_hit": 0.6
   },
-  "seo_title": "Who Gets Out of the Dark?",
+  "seo_title": "The Cave: Two Got Out Together",
   "pinned_comment": "Be honest: would you have gone back to help?",
   "scenes": [],
   "hashtags": [
     "#shorts",
-    "#motivation",
-    "#discipline",
-    "#mindset",
-    "#stickman"
+    "#teamwork",
+    "#persistence"
   ],
   "upload_meta": {
-    "title": "Who Gets Out of the Dark? #shorts",
-    "description": "Same cave, same dark, the same boulder at every exit. One pushed alone, one left, one went back to help.\nWho would you help? #shorts #motivation #discipline #mindset #stickman",
+    "title": "The Cave: Two Got Out Together #shorts",
+    "description": "When Discipline goes down, Determination stops looking for his own exit and goes back to help.\nWould you have gone back? #shorts #teamwork #persistence",
     "tags": [
       "shorts",
-      "motivation",
-      "discipline",
-      "mindset",
-      "stickman"
+      "teamwork",
+      "persistence"
     ],
     "pinned_comment": "Be honest: would you have gone back to help?"
   },
-  "description": "Same cave, same dark, the same boulder at every exit. One pushed alone, one left, one went back to help.\nWho would you help? #shorts #motivation #discipline #mindset #stickman"
+  "description": "When Discipline goes down, Determination stops looking for his own exit and goes back to help.\nWould you have gone back? #shorts #teamwork #persistence"
 }
