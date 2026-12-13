@@ -78,10 +78,14 @@ def validate_race(meta):
     if len(text.split()) < 3 or "!" in text or re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", text) or re.search(r"\b[A-Z]{4,}\b", text):
         f.append("title: ≥ 3 words, no '!', no emoji, no ALL-CAPS words")
     lines = meta["description"].split("\n")
-    if len(lines) != 2 or not lines[1].endswith(RACE_HASHTAGS) or not lines[0].strip():
-        f.append(f"description must be 2 lines: the hook, then the comment CTA + '{RACE_HASHTAGS}'")
-    if meta["tags"] != RACE_TAGS:
-        f.append(f"tags must be exactly {RACE_TAGS}")
+    # owner metadata lock (Dec 13 11:29 AM PKT): a story-specific line + '#shorts' and 2–3 topic hashtags that match the tags
+    # one-for-one ("#shorts #teamwork #persistence" ↔ ["shorts", "teamwork", "persistence"]); the old fixed 5-tag stamp stays valid
+    topic = re.search(r"(?:^|\s)(#shorts(?: #[a-z0-9]+){2,3})$", lines[1]) if len(lines) == 2 else None
+    topic_tags = topic.group(1).replace("#", "").split(" ") if topic else None
+    if len(lines) != 2 or not lines[0].strip() or not (lines[1].endswith(RACE_HASHTAGS) or topic):
+        f.append(f"description must be 2 lines: the hook, then the comment CTA + '{RACE_HASHTAGS}' or '#shorts' + 2–3 topic hashtags")
+    if meta["tags"] != RACE_TAGS and meta["tags"] != topic_tags:
+        f.append(f"tags must be exactly {RACE_TAGS} or the description's own topic hashtags")
     p = meta["pinned_comment"]
     if not p.endswith("?") or not 4 <= len(p.split()) <= 16 or "\n" in p or re.search(r"@|https?://|www\.", p):
         f.append("pinned_comment: one short question (4–16 words, ends with ?) asking who they picked, no links / @")
