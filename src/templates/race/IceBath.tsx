@@ -11,13 +11,16 @@ import type { LayoutKit, Sfx } from "./kit";
 // full 3D, hero good / others bad). Four identical round ice tubs on a night deck, left → right MOTIVATION · EGO · DISCIPLINE ·
 // OBSESSION, all four seated in the water from frame 0 with their clocks running:
 //    DAY 1    2.7 MOTIVATION scrambles out (GAVE UP) · 4.4 EGO (GAVE UP) · 5.6 DISCIPLINE steps out calmly (OUT)
-//             · OBSESSION stays, trembling, frost building · 12.6 drags itself out
-//   13.1      30 DAYS LATER (a band over the sky; the deck stays visible) · everyone walks back into the dark · the ones who show up
-//             walk forward and step in; the clocks reset when the card clears and start together when everyone is seated (15.1)
-//   DAY 30    MOTIVATION NO SHOW · EGO out sooner · DISCIPLINE a little longer than last time · OBSESSION last
-//   DAY 100   rain on every lane · EGO quits sooner again · lightning 31.4 · DISCIPLINE · OBSESSION
-//   DAY 365   snow on every lane, two tubs empty · DISCIPLINE out on its routine 7.6 · OBSESSION stays the longest (12.8)
-//   51.8 EVERY DAY / LONGEST · 53.0 "WHICH HABIT LASTED?"
+//             · OBSESSION stays, trembling, frost building, still in the water when the card cuts (no exit, as in the source)
+//   13.1      30 DAYS LATER (a band just under the HUD; the deck stays visible) · the ones who got out walk back into the dark ·
+//             the ones who show up walk forward and step in; OBSESSION never left; the clocks reset when the card clears and
+//             start together when everyone is seated (15.1)
+//   DAY 30    MOTIVATION NO SHOW · EGO out sooner · DISCIPLINE a little longer than last time · OBSESSION still in at the card
+//   DAY 100   rain on every lane · EGO quits sooner again · lightning 31.4 · DISCIPLINE · OBSESSION still in at the card
+//   DAY 365   snow on every lane, two tubs empty · EGO walks up but won't get in (GAVE UP at 0.0) · DISCIPLINE out on its routine
+//             7.6 · 47.5 OBSESSION slumps forward onto its rim, held above the water (no submersion): its clock STOPPED ·
+//             DISCIPLINE goes over and puts a hand on its back · 51.8 EVERY DAY · 53.0 "WHICH HABIT LASTED?"
+// (Codex QA Dec 13 on 1054f3e: no invented OBSESSION exits, EGO present on Day 365, the consequence instead of a trophy.)
 // The clock is a fictional stopwatch (a habit metaphor, never advice): it runs only while a character is in the water, freezes on
 // the frame the hips clear the rim, resets together when a day card clears and starts again when everyone who showed up is seated.
 // Full 3D: the whole scene is the baked layer drawn by the isolated R&D bench (IceBath3D.tsx) from the skeletons below; this file
@@ -52,18 +55,29 @@ export const DAYS = [
   { day: 365, card: 36.8, start: 38.8 },
 ] as const;
 export const CARD_TEXT = ["", "30 DAYS LATER", "100 DAYS LATER", "365 DAYS LATER"] as const;
-// the clock reading at each exit (s on the fictional stopwatch); null = NO SHOW that day
-export const TIMES: (number | null)[][] = [
-  [2.7, null, null, null], // MOTIVATION
-  [4.4, 1.6, 1.0, null], // EGO: sooner every time, then gone
-  [5.6, 6.5, 7.5, 7.6], // DISCIPLINE: the same routine, a little more each time
-  [12.6, 8.0, 9.9, 12.8], // OBSESSION: always the last one out, its longest at Day 365
+// each lane's day: how it ends and the clock reading when it does (s on the fictional stopwatch)
+//   OUT / GAVE UP = climbs out (calm / scramble) at c · STAY = still in the water when the day card cuts (the clock stops under the
+//   card) · STOPPED = slumps against the rim at c, the clock stops · NO SHOW = never comes · DECLINE = comes, won't get in (0.0)
+export type PlanK = "OUT" | "GAVE UP" | "STAY" | "STOPPED" | "NO SHOW" | "DECLINE";
+export const PLAN: { k: PlanK; c?: number }[][] = [
+  [{ k: "GAVE UP", c: 2.7 }, { k: "NO SHOW" }, { k: "NO SHOW" }, { k: "NO SHOW" }], // MOTIVATION: never comes back
+  [{ k: "GAVE UP", c: 4.4 }, { k: "GAVE UP", c: 1.6 }, { k: "GAVE UP", c: 1.0 }, { k: "DECLINE" }], // EGO: sooner every time
+  [{ k: "OUT", c: 5.6 }, { k: "OUT", c: 6.5 }, { k: "OUT", c: 7.5 }, { k: "OUT", c: 7.6 }], // DISCIPLINE: the same routine, a little more
+  [{ k: "STAY" }, { k: "STAY" }, { k: "STAY" }, { k: "STOPPED", c: 9.4 }], // OBSESSION: never gets out; pushes too far on Day 365
 ];
 export const KIND = ["GAVE UP", "GAVE UP", "OUT", "OUT"] as const; // how each one leaves the water (scramble vs calm)
-export const freezeAt = (i: number, d: number) => { const c = TIMES[i][d]; return c === null ? null : DAYS[d].start + c; };
+export const SLUMP = 0.7; // OBSESSION's slump; the clock stops the frame its chest lands on the rim (the end of the slump)
+export const DECLINE_AT = 40.9; // EGO's hand touches the water, it recoils: GAVE UP at 0.0
+export const HELP = 48.3; // DISCIPLINE turns to OBSESSION and goes over
+export const freezeAt = (i: number, d: number) => {
+  const p = PLAN[i][d];
+  if (p.k === "NO SHOW" || p.k === "DECLINE") return null;
+  if (p.k === "STAY") return DAYS[d + 1].card;
+  return DAYS[d].start + (p.c as number);
+};
 export const PROMPT_AT = 53.0, PROMPT = "WHICH HABIT LASTED?", BET = "SAME TUBS, SAME CLOCK";
 export const TAG_AT = 51.8;
-export const TAGS: { i: number; text: string }[] = [{ i: 2, text: "EVERY DAY" }, { i: 3, text: "LONGEST" }];
+export const TAGS: { i: number; text: string }[] = [{ i: 2, text: "EVERY DAY" }];
 export const LIGHTNING = 31.42, SHIVER = 45.0;
 const win = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
 export const dayIdx = (t: number) => { let d = 0; for (let k = 1; k < DAYS.length; k++) if (t >= DAYS[k].card) d = k; return d; };
@@ -74,51 +88,64 @@ export const snowK = (t: number) => smooth(win(t, 36.9, 37.8));
 export const flashK = (t: number) => (t > LIGHTNING && t < LIGHTNING + 0.5 ? Math.max(0, 1 - (t - LIGHTNING) / 0.18) + (t > LIGHTNING + 0.24 ? 0.7 * Math.max(0, 1 - (t - LIGHTNING - 0.24) / 0.2) : 0) : 0);
 
 // the phase list of one lane: sit → exit → stand → walk back → (hidden | walk in → enter → sit) …
-type Seg = { k: "sit" | "exit" | "enter" | "stand" | "back" | "in" | "hidden"; t0: number; t1: number; d: number };
+type Seg = { k: "sit" | "exit" | "enter" | "stand" | "back" | "in" | "hidden" | "slump" | "decline" | "help"; t0: number; t1: number; d: number };
 export const SCHEDULE: Seg[][] = [0, 1, 2, 3].map((i) => {
   const out: Seg[] = [];
   let t = 0;
   for (let d = 0; d < DAYS.length; d++) {
-    const f = freezeAt(i, d), next = DAYS[d + 1];
-    if (d > 0) {
+    const p = PLAN[i][d], next = DAYS[d + 1];
+    if (d > 0 && PLAN[i][d - 1].k !== "STAY") { // walk in from the dark (a lane that stayed in the water just keeps sitting)
       const c = DAYS[d].card;
-      if (f === null) { out.push({ k: "hidden", t0: t, t1: next ? next.card : END + 1, d }); t = next ? next.card : END + 1; continue; }
-      out.push({ k: "in", t0: c + WALK, t1: c + CARD_LEN, d }, { k: "enter", t0: c + CARD_LEN, t1: c + CARD_LEN + ENTER, d });
+      out.push({ k: "in", t0: c + WALK, t1: c + CARD_LEN, d });
+      if (p.k === "DECLINE") { out.push({ k: "decline", t0: c + CARD_LEN, t1: END + 1, d }); break; }
+      out.push({ k: "enter", t0: c + CARD_LEN, t1: c + CARD_LEN + ENTER, d });
       t = c + CARD_LEN + ENTER;
     }
-    if (f === null) continue;
+    if (p.k === "STAY") continue;
+    const f = freezeAt(i, d) as number;
+    if (p.k === "STOPPED") { out.push({ k: "sit", t0: t, t1: f - SLUMP, d }, { k: "slump", t0: f - SLUMP, t1: END + 1, d }); break; }
     out.push({ k: "sit", t0: t, t1: f - EXIT / 2, d }, { k: "exit", t0: f - EXIT / 2, t1: f + EXIT / 2, d });
     t = f + EXIT / 2;
-    if (!next) { out.push({ k: "stand", t0: t, t1: END + 1, d }); break; }
+    if (!next) { // the last day: DISCIPLINE goes over to OBSESSION once it has slumped
+      if (i === HERO) out.push({ k: "stand", t0: t, t1: HELP, d }, { k: "help", t0: HELP, t1: END + 1, d });
+      else out.push({ k: "stand", t0: t, t1: END + 1, d });
+      break;
+    }
     out.push({ k: "stand", t0: t, t1: next.card, d }, { k: "back", t0: next.card, t1: next.card + WALK, d });
     t = next.card + WALK;
-    if (freezeAt(i, d + 1) === null) { out.push({ k: "hidden", t0: t, t1: END + 1, d }); break; }
+    if (PLAN[i][d + 1].k === "NO SHOW") { out.push({ k: "hidden", t0: t, t1: END + 1, d }); break; }
   }
   return out.filter((s) => s.t1 > s.t0);
 });
 export const segAt = (i: number, t: number) => SCHEDULE[i].find((s) => t >= s.t0 && t < s.t1) ?? SCHEDULE[i][SCHEDULE[i].length - 1];
 // is lane i in the water at t (its clock running)?
-export const inWater = (i: number, t: number) => { const s = segAt(i, t); return s.k === "sit" || (s.k === "exit" && t < s.t0 + EXIT / 2); };
+export const inWater = (i: number, t: number) => {
+  const s = segAt(i, t);
+  return s.k === "sit" || (s.k === "exit" && t < s.t0 + EXIT / 2) || (s.k === "slump" && t < s.t0 + SLUMP);
+};
 
 // ── the clock cards ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 export type ClockState = { value: string; status: string; frozen: boolean; running: boolean };
 const fmt = (c: number) => (Math.floor(c * 10 + 1e-6) / 10).toFixed(1);
 export const clockAt = (i: number, t: number): ClockState => {
-  const d = hudDay(t), day = DAYS[d], f = freezeAt(i, d);
-  if (f === null) return { value: "--.-", status: "NO SHOW", frozen: true, running: false };
+  const d = hudDay(t), day = DAYS[d], p = PLAN[i][d], f = freezeAt(i, d);
+  if (p.k === "NO SHOW") return { value: "--.-", status: "NO SHOW", frozen: true, running: false };
+  if (p.k === "DECLINE") return { value: "0.0", status: t >= DECLINE_AT ? "GAVE UP" : "", frozen: t >= DECLINE_AT, running: false };
   if (t < day.start) return { value: "0.0", status: "", frozen: false, running: false };
-  if (t >= f) return { value: fmt(f - day.start), status: KIND[i], frozen: true, running: false };
+  if (t >= (f as number)) return { value: fmt((f as number) - day.start), status: p.k === "STAY" ? "" : p.k, frozen: true, running: false };
   return { value: fmt(t - day.start), status: "", frozen: false, running: true };
 };
-// a day card covers the previous day's frozen clocks; they reset only on the first frame after the card
-export const CARD_OUT = 0.3;
-export const cardK = (t: number) => {
+// a day card covers the previous day's clocks; they reset only on the first frame after the card. Each card owns its own window
+// (fade in over CARD_IN from its start, out over CARD_OUT before its end), so no other card's text can show inside it.
+export const CARD_IN = 0.2, CARD_OUT = 0.3;
+export const cardAt = (t: number): { k: number; d: number } => {
   for (let d = 1; d < DAYS.length; d++) {
     const a = DAYS[d].card, b = a + CARD_LEN;
-    if (t > a - 0.25 && t < b) return smooth(clamp((t - a + 0.25) / 0.25)) * (1 - smooth(clamp((t - b + CARD_OUT) / CARD_OUT)));
+    if (t >= a && t < b) return { k: smooth(clamp((t - a) / CARD_IN)) * (1 - smooth(clamp((t - b + CARD_OUT) / CARD_OUT))), d };
   }
-  return 0;
+  return { k: 0, d: 0 };
 };
+export const cardK = (t: number) => cardAt(t).k;
 
 // ── the skeleton (screen x / y at z = 0, plus z toward the camera) ────────────────────────────────────────────────────────────
 export type Body = { head: V3; neck: V3; shL: V3; shR: V3; elL: V3; elR: V3; haL: V3; haR: V3; hip: V3; hiL: V3; hiR: V3; knL: V3; knR: V3; ftL: V3; ftR: V3; tilt: number; trem: number; vis: number; towel: number; wet: number };
@@ -134,7 +161,7 @@ const ik3 = (a: V3, c: V3, l1: number, l2: number, hint: V3): V3 => {
   const x = (l1 * l1 - l2 * l2 + dist * dist) / (2 * dist), y = Math.sqrt(Math.max(0, l1 * l1 - x * x));
   return [a[0] + u[0] * x + w[0] * y, a[1] + u[1] * x + w[1] * y, a[2] + u[2] * x + w[2] * y];
 };
-type BuildOpts = { tilt?: number; trem?: number; elOut?: number; knee?: V3; knOut?: number; vis?: number; towel?: number; wet?: number; headFwd?: number };
+type BuildOpts = { tilt?: number; trem?: number; elOut?: number; knee?: V3; knOut?: number; vis?: number; towel?: number; wet?: number; headFwd?: number; headDown?: number };
 // sh / hip = the shoulder and hip centres; hands and feet are the end effectors; elbows and knees come from IK
 const build = (sh: V3, hip: V3, haL: V3, haR: V3, ftL: V3, ftR: V3, o: BuildOpts = {}): Body => {
   const shL = add(sh, [-L.sh, 4, 0]), shR = add(sh, [L.sh, 4, 0]);
@@ -145,7 +172,7 @@ const build = (sh: V3, hip: V3, haL: V3, haR: V3, ftL: V3, ftR: V3, o: BuildOpts
   const knL = ik3(hiL, ftL, L.thigh, L.shin, [kh[0] - ko, kh[1], kh[2]]), knR = ik3(hiR, ftR, L.thigh, L.shin, [kh[0] + ko, kh[1], kh[2]]);
   const up: V3 = [sh[0] - hip[0], sh[1] - hip[1], sh[2] - hip[2]], ul = Math.hypot(...up) || 1;
   const tilt = o.tilt ?? 0;
-  const dir: V3 = [up[0] / ul + Math.sin(tilt), up[1] / ul, up[2] / ul + (o.headFwd ?? 0)];
+  const dir: V3 = [up[0] / ul + Math.sin(tilt), up[1] / ul + (o.headDown ?? 0), up[2] / ul + (o.headFwd ?? 0)];
   const dl = Math.hypot(...dir) || 1;
   const neck = add(sh, [(dir[0] / dl) * 10, (dir[1] / dl) * 10, (dir[2] / dl) * 10]);
   const head = add(sh, [(dir[0] / dl) * L.neck, (dir[1] / dl) * L.neck, (dir[2] / dl) * L.neck]);
@@ -190,8 +217,8 @@ const sitBody = (i: number, t: number): Body => {
   return build(sh, hip, haL, haR, ftL, ftR, { tilt, trem: tremOf(i, t), elOut: i === 1 ? 1.6 : i === 3 ? 0.25 : 0.8, knee: [0, 0.4, 1], knOut: 0.3, wet: 1, headFwd: i === 3 ? 0.15 : 0 });
 };
 // standing on the deck behind the tub (dx / z: walking), each in its own way
-const standBody = (i: number, t: number, z: number, walk = 0, ph = 0, towel = 0): Body => {
-  const lx = LANES[i];
+const standBody = (i: number, t: number, z: number, walk = 0, ph = 0, towel = 0, x: number = LANES[i], reach?: { L?: V3; R?: V3; k: number }): Body => {
+  const lx = x;
   const hipY = GROUND - (L.thigh + L.shin) * 0.97 - Math.abs(Math.sin(ph * Math.PI)) * walk * k_(6);
   const hunch = i === 0 ? 0.6 : 0;
   const hip: V3 = [lx, hipY + hunch * k_(16), z];
@@ -206,6 +233,7 @@ const standBody = (i: number, t: number, z: number, walk = 0, ph = 0, towel = 0)
     const hold: V3[] = [[lx - k_(16), sh[1] + k_(50), z + k_(34)], [lx + k_(16), sh[1] + k_(50), z + k_(34)]];
     haL = mix(down[0], hold[0], towel); haR = mix(down[1], hold[1], towel);
   } else { haL = [lx - k_(30), sh[1] + k_(120), z + k_(24)]; haR = [lx + k_(30), sh[1] + k_(120), z + k_(24)]; } // stiff, fists at its sides
+  if (reach) { if (reach.L) haL = mix(haL, reach.L, reach.k); if (reach.R) haR = mix(haR, reach.R, reach.k); }
   return build(sh, hip, haL, haR, ftL, ftR, { tilt, trem: i === HERO ? 0 : i === 3 ? 0.8 : i === 0 ? 0.7 : 0.15, elOut: i === 1 ? 0.4 : 0.6, towel: i === HERO ? towel : 0 });
 };
 // half-way over the back rim: hands on the rim behind, hips above the rim (the clock has just frozen), one foot on the rim
@@ -234,6 +262,39 @@ const exitBody = (i: number, t: number, u: number, flip = false): Body => {
   o.towel = i === HERO && !flip ? smooth(win(u, 0.75, 1)) : 0;
   return o;
 };
+// OBSESSION pushes too far (Day 365): it sags forward until its chest rests on the front rim, arms draped over it, head down on
+// them, held above the water the whole time (no submersion, nothing graphic); the clock stops when the chest lands (u = 1)
+const slumpBody = (i: number, t: number, u: number): Body => {
+  const lx = LANES[i], a = sitBody(i, t);
+  const br = Math.sin(((t - 48) / 3.2) * Math.PI * 2) * 2; // a slow, shallow breath: resting, not hurt
+  const hip: V3 = [lx, HIP_SIT - k_(8), k_(4)], sh: V3 = [lx, TUB.rim - k_(14) - br, TUB.r * 0.62];
+  const haL: V3 = [lx - k_(24), TUB.rim + k_(118), TUB.r + k_(16)], haR: V3 = [lx + k_(16), TUB.rim + k_(118), TUB.r + k_(16)];
+  const ftL: V3 = [lx - k_(18), TUB.floor - 6, -k_(40)], ftR: V3 = [lx + k_(18), TUB.floor - 6, -k_(40)];
+  const b = build(sh, hip, haL, haR, ftL, ftR, { trem: 0.08, elOut: 0.45, knee: [0, 0.4, 1], knOut: 0.3, wet: 1, headFwd: 0.6, headDown: 0.9 });
+  const e = smooth(Math.pow(u, 0.8));
+  return lerpBody(a, b, e);
+};
+// EGO on Day 365: walks up behind its tub, steps to the rim, dips a hand, recoils and crosses its arms (GAVE UP at 0.0)
+const declineBody = (i: number, t: number): Body => {
+  const lx = LANES[i];
+  const step = smooth(win(t, 39.3, 39.9)) * (1 - smooth(win(t, 41.0, 41.6)));
+  const dip = smooth(win(t, 39.9, 40.5)) * (1 - smooth(win(t, 40.6, 40.95)));
+  const z = lerp(BACK_Z, -TUB.r - k_(26), step);
+  const b = standBody(i, t, z, step > 0 && step < 1 ? 0.6 : 0, (t - 39.3) * 3, 0, lx, { R: [lx + k_(8), TUB.water - 6, -TUB.r * 0.45], k: dip });
+  if (dip > 0) b.head = add(b.head, [0, dip * k_(10), dip * k_(12)]);
+  const recoil = Math.sin(Math.PI * win(t, 40.6, 41.0)); b.head = add(b.head, [0, -recoil * 6, -recoil * 10]);
+  return b;
+};
+// DISCIPLINE sees OBSESSION slump: turns, walks over behind the tubs and rests one hand on its back (the towel stays round its
+// shoulders in the other hand)
+export const HELP_X = 688, HELP_Z = -112;
+const helpBody = (i: number, t: number): Body => {
+  const u = smooth(win(t, HELP, HELP + 1.0)), x = lerp(LANES[i], HELP_X, u), z = lerp(BACK_Z, HELP_Z, u);
+  const o = bodyAt(3, t), target: V3 = [o.neck[0] - k_(4), o.neck[1] + k_(16), o.neck[2] - k_(22)];
+  const walking = t > HELP && t < HELP + 1.0;
+  const b = standBody(i, t, z, walking ? 1 : 0, (t - HELP) * 3, 1, x, { R: target, k: smooth(win(t, HELP + 0.9, HELP + 1.5)) });
+  return b;
+};
 // legs inside the tub stay inside it: a knee or foot below the rim is pulled back within the staves and above the floor (under
 // the water they only need to read as submerged; they never poke through the wall)
 const keepIn = (i: number, b: Body): Body => {
@@ -257,6 +318,9 @@ export const bodyAt = (i: number, t: number): Body => {
       b.wet = 0.4;
       return b;
     }
+    case "slump": return keepIn(i, slumpBody(i, t, clamp((t - s.t0) / SLUMP)));
+    case "decline": return declineBody(i, t);
+    case "help": return helpBody(i, t);
     case "back": { const b = standBody(i, t, lerp(BACK_Z, DARK_Z, smooth(u)), 1, u * 3, i === HERO ? 1 : 0); b.vis = 1 - smooth(win(u, 0.35, 1)); return b; }
     case "in": { const b = standBody(i, t, lerp(DARK_Z, BACK_Z, smooth(u)), 1, u * 3, 0); b.vis = smooth(win(u, 0, 0.6)); return b; }
     default: { const b = standBody(i, t, DARK_Z, 0); b.vis = 0; return b; }
@@ -265,7 +329,7 @@ export const bodyAt = (i: number, t: number): Body => {
 // frost on OBSESSION (grows with its clock, heavier each day); none on anyone else
 export const frostOf = (i: number, t: number) => {
   if (i !== 3) return 0;
-  const d = dayIdx(t), s = DAYS[d].start, f = freezeAt(3, d) ?? s;
+  const d = dayIdx(t), s = DAYS[d].start, f = freezeAt(3, d) ?? s; // (STAY: the clock stops under the next card)
   const c = clamp((Math.min(t, f) - s) / 12);
   return clamp(0.15 * d + 0.55 * c + (d === 3 ? 0.2 : 0), 0, 1) * (segAt(3, t).k === "hidden" ? 0 : 1);
 };
@@ -296,10 +360,10 @@ const NamePill: React.FC<{ i: number; t: number }> = ({ i, t }) => {
     </g>
   );
 };
-const STATUS_INK: Record<string, string> = { "GAVE UP": "239,68,68", OUT: "244,244,246", "NO SHOW": "148,156,170" };
+const STATUS_INK: Record<string, string> = { "GAVE UP": "239,68,68", OUT: "244,244,246", "NO SHOW": "148,156,170", STOPPED: "239,68,68" };
 const ClockCard: React.FC<{ i: number; t: number }> = ({ i, t }) => {
   const s = clockAt(i, t), c = COLORS[i], hero = i === HERO, x0 = LANES[i] - CLOCK.w / 2;
-  const d = hudDay(t), f = freezeAt(i, d), age = f !== null && t >= f ? (t - f) * TICK : 99;
+  const d = hudDay(t), f = PLAN[i][d].k === "STAY" ? null : freezeAt(i, d), age = f !== null && t >= f ? (t - f) * TICK : PLAN[i][d].k === "DECLINE" && t >= DECLINE_AT ? (t - DECLINE_AT) * TICK : 99;
   const sc = age < 12 && t < PROMPT_AT ? 1 + 0.14 * (1 - pop(age)) : 1; // the freeze pops
   const tag = t >= TAG_AT ? TAGS.find((g) => g.i === i) : undefined;
   const tk = tag ? smooth(clamp((t - TAG_AT) * TICK / 6)) : 0;
@@ -323,17 +387,18 @@ const ClockCard: React.FC<{ i: number; t: number }> = ({ i, t }) => {
     </g>
   );
 };
-export const DAYCARD = { y: 620, h: 116, w: 740 } as const; // over the sky, clear of every head and the HUD
+// in the empty band between the HUD (ends y 358) and the highest name pill (PILL.minY 452): it never crosses a head or a pill
+export const DAYCARD = { y: 368, h: 76, w: 620 } as const;
 const DayCard: React.FC<{ t: number }> = ({ t }) => {
-  const d = dayIdx(t), k = cardK(t);
+  const { k, d } = cardAt(t);
   if (d === 0 || k <= 0) return null;
-  const text = CARD_TEXT[d], s = 0.86 + 0.14 * Math.min(1, pop((t - DAYS[d].card + 0.25) * TICK)), size = fit(text, 72, 48, DAYCARD.w - 40), cy = DAYCARD.y + DAYCARD.h / 2;
+  const text = CARD_TEXT[d], s = 0.9 + 0.1 * Math.min(1, pop((t - DAYS[d].card) * TICK)), size = fit(text, 52, 40, DAYCARD.w - 40), cy = DAYCARD.y + DAYCARD.h / 2;
   return (
     <g opacity={P1(k * 100) / 100} fontFamily={sans} fontWeight={800}>
       <rect x={0} y={0} width={1080} height={1920} fill="rgba(2,3,6,0.3)" />
       <g transform={`translate(490 ${cy}) scale(${P1(s * 1000) / 1000}) translate(-490 ${-cy})`}>
-        <rect x={490 - DAYCARD.w / 2} y={DAYCARD.y} width={DAYCARD.w} height={DAYCARD.h} rx={26} fill="rgba(4,5,8,0.84)" stroke="rgba(244,244,246,0.85)" strokeWidth={3} />
-        <text x={490} y={DAYCARD.y + 82} textAnchor="middle" fontSize={size} fill="#FFFFFF" letterSpacing={3}>{text}</text>
+        <rect x={490 - DAYCARD.w / 2} y={DAYCARD.y} width={DAYCARD.w} height={DAYCARD.h} rx={22} fill="rgba(4,5,8,0.88)" stroke="rgba(244,244,246,0.85)" strokeWidth={3} />
+        <text x={490} y={DAYCARD.y + 55} textAnchor="middle" fontSize={size} fill="#FFFFFF" letterSpacing={3}>{text}</text>
       </g>
     </g>
   );
@@ -378,7 +443,7 @@ const Scene: React.FC<{ race: RaceSpec }> = () => {
 };
 
 // the Adam lines (fixture race.voiceover): SFX inside a line stay quiet so nothing competes with the words
-export const VO_WINDOWS: [number, number][] = [[0.15, 3.05], [3.37, 5.22], [5.55, 6.88], [7.21, 10.21], [10.54, 12.16], [13.15, 14.48], [14.81, 17.06], [17.39, 21.31], [21.7, 24.16], [24.48, 26.1], [26.45, 29.35], [29.67, 31.45], [31.78, 33.79], [34.12, 35.97], [36.85, 38.0], [38.33, 41.18], [41.8, 44.41], [46.55, 50.39], [50.72, 54.4]];
+export const VO_WINDOWS: [number, number][] = [[0.15, 3.05], [3.37, 5.22], [5.55, 6.88], [7.21, 10.21], [10.54, 12.16], [13.15, 14.48], [14.81, 17.06], [17.39, 21.31], [21.7, 24.16], [24.48, 26.1], [26.45, 29.35], [29.67, 31.45], [31.78, 33.79], [34.12, 35.97], [36.85, 38.0], [38.33, 41.18], [41.8, 44.41], [46.6, 48.09], [48.45, 50.54], [50.87, 53.8]];
 const inVO = (t: number) => VO_WINDOWS.some(([a, b]) => t > a - 0.1 && t < b + 0.1);
 const q = (name: string, t: number, v: number): Sfx => ({ name, at: fr(t), volume: inVO(t) ? Math.min(v, 0.22) : v });
 export const iceBath: LayoutKit = {
@@ -390,13 +455,15 @@ export const iceBath: LayoutKit = {
   sfx: (): Sfx[] => [
     // every exit: a splash as the body leaves the water, a tick + pop on the freeze frame
     ...[0, 1, 2, 3].flatMap((i) => DAYS.flatMap((_, d) => {
-      const f = freezeAt(i, d);
-      if (f === null) return [];
+      const f = freezeAt(i, d), k = PLAN[i][d].k;
+      if (f === null || k === "STAY") return [];
+      if (k === "STOPPED") return [q("sub-drop", f - 0.2, 0.22), q("tick", f, 0.3)]; // the slump: a low thud, the clock stops
       return KIND[i] === "GAVE UP" ? [q("crash", f - 0.3, 0.16), q("air-whoosh", f - 0.2, 0.22), q("tick", f, 0.3)] : [q("air-whoosh", f - 0.15, 0.14), q("tick", f, 0.28), q("soft-pop", f + 0.05, 0.18)];
     })),
     // every entry: a soft step + water
-    ...[0, 1, 2, 3].flatMap((i) => DAYS.slice(1).flatMap((x, d) => (freezeAt(i, d + 1) === null ? [] : [q("tap", x.card + CARD_LEN + 0.3, 0.18)]))),
-    ...DAYS.slice(1).flatMap((x) => [q("whoosh", x.card - 0.2, 0.3), q("sub-drop", x.card, 0.32), q("deep-hit", x.card + CARD_LEN, 0.28), q("chime", x.start, 0.16)]),
+    ...[0, 1, 2, 3].flatMap((i) => DAYS.slice(1).flatMap((x, d) => (segAt(i, x.card + CARD_LEN + 0.3).k === "enter" ? [q("tap", x.card + CARD_LEN + 0.3, 0.18)] : []))),
+    q("air-whoosh", 40.62, 0.16), q("tick", DECLINE_AT, 0.24), // EGO pulls its hand back: GAVE UP at 0.0
+    ...DAYS.slice(1).flatMap((x) => [q("whoosh", x.card - 0.15, 0.3), q("sub-drop", x.card, 0.32), q("deep-hit", x.card + CARD_LEN, 0.28), q("chime", x.start, 0.16)]),
     q("thunder", 24.45, 0.28), q("thunder", LIGHTNING, 0.42), // the rain arrives; the lightning
     q("chime", TAG_AT, 0.24),
     q("soft-pop", PROMPT_AT, 0.25),

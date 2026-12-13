@@ -140,7 +140,9 @@ const Figure: React.FC<{ b: Body; look: Look; f: number }> = ({ b, look, f }) =>
       {b.towel > 0.02 && (() => { // DISCIPLINE's towel round its shoulders, the ends in its hands
         const tw: MatP = { color: "#5FA8D8", emissive: "#1E5A86", ei: 0.25, opacity: op * clamp(b.towel * 2), rough: 0.95 };
         const back = (p: V3): V3 => [p[0], p[1] + 6, p[2] - 4];
-        return (<group><Seg a={back(sL)} b={back(sR)} r={LIMB * 1.7} {...tw} /><Seg a={back(sL)} b={hL} r={LIMB * 1.45} {...tw} /><Seg a={back(sR)} b={hR} r={LIMB * 1.45} {...tw} /></group>);
+        // an end follows its hand while the hand holds it near the chest; a hand that reaches away lets that end hang from the shoulder
+        const end = (h: V3, s: V3): V3 => { const k = clamp((Math.hypot(h[0] - s[0], h[1] - s[1], h[2] - s[2]) - L.upper * 0.95) / (L.upper * 0.35)); return [lerp(h[0], s[0] + 2, k), lerp(h[1], s[1] + L.upper * 0.8, k), lerp(h[2], s[2] + 8, k)]; };
+        return (<group><Seg a={back(sL)} b={back(sR)} r={LIMB * 1.7} {...tw} /><Seg a={back(sL)} b={end(hL, sL)} r={LIMB * 1.45} {...tw} /><Seg a={back(sR)} b={end(hR, sR)} r={LIMB * 1.45} {...tw} /></group>);
       })()}
     </group>
   );
