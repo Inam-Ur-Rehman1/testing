@@ -4509,3 +4509,125 @@ console.log(JSON.stringify({{ pops: pops.slice(0, 6), out: out.slice(0, 6), wall
                                   "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
             st = json.loads(out.stdout)["streams"][0]
             self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", round(54.9 * 60)))
+
+
+class FakeFriendTests(unittest.TestCase):
+    """Fake Friend vs Real Friend (unihdJSBYCk, 62.254 s) — owner Dec 14 4:12 PM PKT Claude Code green light (this video ONLY), Codex
+    Dec 14 measured map + two-actor script, Gemini 11:25 AM script lock and 4:32 PM Take 2 correction (laugh → slip → muddy landing →
+    recovery, a bare muddy forearm in front of the friend's face, 7.60 "His friend can't stop laughing."). Ten matched takes, always
+    FAKE then REAL, two actors max, full 3D, Adam by 0.30 s, #shorts-free metadata."""
+    FIX = ROOT / "config/fixtures/fake-friend-beyond-the-easy-moments.json"
+    SCRIPT = ["The mess is bad. Feeling alone is worse.", "He means well.", "His friend can't stop laughing.", "Now they're in it together.",
+              "Then comes a message he can't undo.", "For a moment, he can lean on someone.", "But what about the morning after?",
+              "He won't have to face that alone either.", "A tiny loss can feel huge.", "Especially when everyone else looks fine.",
+              "No advice this time.", "Just someone willing to look silly too.", "Now he's dreading the comparison.",
+              "He's already measuring himself against his friend.", "He expects to be the disappointment.", "Then the comparison loses its sting.",
+              "The last moment isn't about bad luck.", "It's about who gets left outside.", "He could keep the comfortable spot.",
+              "He chooses company over comfort."]
+
+    def test_the_fixture_matches_the_reference_runtime_and_passes_its_checks(self):
+        v = json.loads(self.FIX.read_text(encoding="utf-8"))
+        self.assertEqual((v["race"]["layout"], v["reference"]), ("fake-friend", {"id": "unihdJSBYCk", "seconds": 62.254}))
+        self.assertEqual(v["race"]["seconds"], 61.0)
+        self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v) + rs.music_pool_failures(v), [])
+        self.assertEqual([r["name"] for r in v["race"]["racers"]], ["FAKE FRIEND", "REAL FRIEND"])  # two labels, never a third actor
+        self.assertEqual(v["race"]["end_prompt"], "WHO STAYS BESIDE YOU?")
+
+    def test_metadata_is_the_locked_shorts_free_set(self):
+        m = json.loads(self.FIX.read_text(encoding="utf-8"))["upload_meta"]
+        self.assertEqual(upload_meta.validate_race_clean(m), [])
+        self.assertEqual(m["title"], "Friendship Beyond the Easy Moments")
+        self.assertEqual(m["tags"], ["friendship", "companionship", "loyalty", "shared moments"])
+        self.assertEqual(m["pinned_comment"], "Which response felt most familiar?")
+        self.assertNotIn("shorts", json.dumps(m).lower())
+
+    def test_adam_speaks_the_locked_script_from_frame_zero_without_overlaps_or_dead_air(self):
+        vo = json.loads(self.FIX.read_text(encoding="utf-8"))["race"]["voiceover"]
+        self.assertEqual([l["text"] for l in vo], self.SCRIPT)
+        self.assertNotIn("This one doesn't mind looking ridiculous.", [l["text"] for l in vo])  # retired by the 4:32 PM lock
+        self.assertEqual(next(l["at"] for l in vo if l["text"].startswith("His friend")), 7.55)
+        self.assertEqual({l["voice"] for l in vo}, {"pNInz6obpgDQGcFmaJgB"})
+        self.assertTrue(all(l["licence"] == "commercial:starter" and (ROOT / "public/voiceovers" / l["file"]).exists() for l in vo))
+        self.assertLessEqual(vo[0]["at"], 0.30)
+        self.assertTrue(all(a["at"] + a["dur"] + 0.3 <= b["at"] + 1e-9 for a, b in zip(vo, vo[1:])))
+        self.assertLessEqual(max(b["at"] - (a["at"] + a["dur"]) for a, b in zip(vo, vo[1:])), 2.4)
+        self.assertLessEqual(vo[-1]["at"] + vo[-1]["dur"], 61.0 - 0.5)
+        scene = read(f"{RACE_DIR}/FakeFriend.tsx")
+        self.assertEqual(json.loads(scene.split("export const VO_WINDOWS: [number, number][] = ")[1].split(";")[0]),
+                         [[l["at"], round(l["at"] + l["dur"], 2)] for l in vo])
+
+    def test_layout_is_registered_and_pinned_to_one_slot(self):
+        self.assertIn('"fake-friend": fakeFriend', read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertIn('"fake-friend": FIXED_WIDE', read(f"{RACE_DIR}/spec.ts"))
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text(encoding="utf-8"))
+        keys = [k for k, v in pins.items() if v.get("fixture", "").endswith("fake-friend-beyond-the-easy-moments.json")]
+        self.assertEqual(keys, ["20261215-04"])
+        video, res, _ = gen.fixture_video(pins[keys[0]], keys[0])
+        self.assertTrue(gen.passed(res), res)
+
+    def test_choreography_is_continuous_in_frame_and_matches_the_locked_takes(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import {{ END, TAKES, B, GROUND, L, X, project, bodies, takeAt, cloth, cleanK, mudOn, scoops, papers, weights, WEIGHTS_DOWN, umbrella, pushZoom, PROMPT_AT, SFX_AT, VO_WINDOWS, tagRect, HUD }} from "{D}/FakeFriend.tsx";
+const N = Math.round(END * 60), J = ["head", "shL", "shR", "elL", "elR", "haL", "haR", "hip", "knL", "knR", "ftL", "ftR"] as const;
+let pops: any[] = [], out: any[] = [], sink: any[] = [], hud: any[] = [], prev: any = null, prevTake = -1;
+let pierce: any[] = [], clothReal = 0, cleanReal = 0, reachMin = 1e9, scoopLeft: any[] = [], weightsMoved: any[] = [], umbFriend: any[] = [], tagHud: any[] = [];
+for (let f = 0; f < N; f++) {{
+  const t = f / 60, T = takeAt(t), b = bodies(t);
+  const cur = b.flatMap((x: any) => J.map((k) => project(x[k])));
+  if (prev && T.i === prevTake) {{ const m = Math.max(...cur.map((q: any, n: number) => Math.hypot(q.x - prev[n].x, q.y - prev[n].y))); if (m > 40) pops.push([t, Math.round(m)]); }}
+  prev = cur; prevTake = T.i;
+  if (pushZoom(t) === 1 && cur.some((q: any) => q.x < 100 || q.x > 880)) out.push(t);
+  if (cur.some((q: any) => q.y < 430)) hud.push(t);
+  for (const x of b) for (const k of ["ftL", "ftR"] as const) if (x[k][1] > GROUND + 1) sink.push([t, k]);
+  const hd = b[1].head;
+  for (const k of ["haL", "haR", "elL", "elR"] as const) {{ const p = b[0][k]; if (Math.hypot(p[0] - hd[0], p[1] - hd[1], p[2] - hd[2]) < L.head) pierce.push([t, k]); }}
+  if (T.kind === "mud" && T.real) {{ if (cloth(t, b[0])) clothReal++; if (cleanK(t) > 0) cleanReal++; if (T.u > B.reach[1] && T.u < B.reach[2]) reachMin = Math.min(reachMin, Math.abs(b[0].haR[0] - hd[0]) + Math.abs(b[0].haR[1] - hd[1])); }}
+  const sc = scoops(t, b); if (sc && T.u > B.drop[1] + 0.01 && !("landed" in sc.scoop[1])) scoopLeft.push(t);
+  const w = weights(t, b[0]); if (w && T.u > B.carry[2] && (w[0] !== WEIGHTS_DOWN[0] || w[1] !== WEIGHTS_DOWN[1])) weightsMoved.push(t);
+  const u = umbrella(t, b[0]); if (u && u.open > 0.5 && u.flying === 0 && Math.abs(u.grip[0] - b[1].head[0]) < 150) umbFriend.push(t);
+  if (f % 6 === 0 && t < PROMPT_AT - 0.2) {{ const r = tagRect(t); if (r.y < HUD.y + HUD.h + 20) tagHud.push(t); }}
+}}
+const at = (t: number) => {{ const p = papers(t, bodies(t)); return p ? p.map((x: any) => [x.mark, Math.round(x.flip * 100) / 100]) : null; }};
+const sfxIn = SFX_AT.filter((s: any) => VO_WINDOWS.some(([a, b]: any) => s.at / 30 > a - 0.1 && s.at / 30 < b + 0.1) && s.volume > 0.22);
+const flyAt = umbrella(PROMPT_AT, bodies(PROMPT_AT)[0]);
+console.log(JSON.stringify({{ takes: TAKES.map((x: any) => [x.t0, x.kind, x.real]), pops, out: out.length, hud: hud.length, sink: sink.length, pierce, clothReal, cleanReal, reachMin,
+  scoopLeft: scoopLeft.length, weightsMoved: weightsMoved.length, umbFriend: umbFriend.length, tagHud: tagHud.length, sfxIn: sfxIn.length,
+  fakeGrades: at(39.0), realGrades: at(47.0), flyY: flyAt ? project(flyAt.grip).y : null, flyX: flyAt ? project(flyAt.grip).x : null,
+  push: [pushZoom(4.4), pushZoom(5.2), pushZoom(6.1)], seat: project(bodies(10.2)[0].hip).y }}));
+""")
+        self.assertEqual(res["takes"], [[0, "mud", False], [6, "mud", True], [12, "break", False], [18.25, "break", True], [24.5, "scoop", False],
+                                        [30.5, "scoop", True], [36.5, "grades", False], [42.5, "grades", True], [48.5, "rain", False], [55, "rain", True]])
+        self.assertEqual(res["pops"], [])  # continuous inside every take (only the matched resets cut)
+        self.assertEqual((res["out"], res["hud"], res["sink"]), (0, 0, 0))  # x 100–880, action under the HUD, feet on the pavement
+        self.assertEqual(res["pierce"], [])  # every contact stays in front of / beside the friend's head, never through it
+        self.assertEqual((res["clothReal"], res["cleanReal"]), (0, 0))  # REAL / MUD: no cloth, no clean-face wipe
+        self.assertLess(res["reachMin"], 2 * L_HEAD_PX)  # the bare muddy forearm is up at the friend's face region 11.25–11.75
+        self.assertEqual((res["scoopLeft"], res["weightsMoved"], res["umbFriend"]), (0, 0, 0))
+        self.assertEqual(res["tagHud"], 0)
+        self.assertEqual(res["sfxIn"], 0)
+        self.assertEqual(res["fakeGrades"], [["A", 1], ["F", 1]])
+        self.assertEqual(res["realGrades"], [["F", 1], ["F", 1]])
+        self.assertEqual(res["push"], [1, 1.35, 1])  # the only push-in: FAKE / MUD 4.5–6.0
+        self.assertGreater(res["seat"], 1100)  # REAL / MUD: he is down on the pavement after the back-fall
+        self.assertTrue(res["flyY"] < 220 or res["flyX"] > 1080, res)  # the umbrella has cleared the frame before the prompt
+
+    def test_the_whole_scene_is_the_baked_full_3d_layer(self):
+        scene = read(f"{RACE_DIR}/FakeFriend.tsx")
+        self.assertIn('export const SCENE_3D = "race/fake-friend-3d.mp4"', scene)
+        self.assertIn("<OffthreadVideo src={staticFile(SCENE_3D)}", scene)
+        self.assertIn('id="rnd-fake-friend"', read("rnd/tooling-benchmark/Root.tsx"))
+        three = read("rnd/tooling-benchmark/FakeFriend3D.tsx")
+        for bad in ("blood", "punch", "strike", "kneel", "roll in"):
+            self.assertNotIn(bad, three.lower())
+        layer = ROOT / "public/race/fake-friend-3d.mp4"
+        if not layer.exists():
+            self.skipTest("baked layer not checked out")
+        if shutil.which("ffprobe"):
+            out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                                  "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
+            st = json.loads(out.stdout)["streams"][0]
+            self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", 3660))
+
+
+L_HEAD_PX = 23 * 1.9

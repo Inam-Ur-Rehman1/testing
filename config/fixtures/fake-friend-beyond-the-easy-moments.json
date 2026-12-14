@@ -67,7 +67,7 @@
       },
       {
         "file": "fakefriend-v2.mp3",
-        "at": 3.4,
+        "at": 4.2,
         "text": "He means well.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
@@ -78,20 +78,20 @@
         "hash": "f7c5879c7d8b"
       },
       {
-        "file": "fakefriend-v3.mp3",
-        "at": 6.2,
-        "text": "This one doesn't mind looking ridiculous.",
+        "file": "fakefriend-v3-alt.mp3",
+        "at": 7.55,
+        "text": "His friend can't stop laughing.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "gain": 3.2,
-        "dur": 2.69,
+        "dur": 2.27,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "a7b28a86473c"
+        "hash": "7c38fc577e60"
       },
       {
         "file": "fakefriend-v4.mp3",
-        "at": 10.25,
+        "at": 10.13,
         "text": "Now they're in it together.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
@@ -103,7 +103,7 @@
       },
       {
         "file": "fakefriend-v5.mp3",
-        "at": 12.15,
+        "at": 12.4,
         "text": "Then comes a message he can't undo.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
@@ -115,7 +115,7 @@
       },
       {
         "file": "fakefriend-v6.mp3",
-        "at": 15.6,
+        "at": 15.5,
         "text": "For a moment, he can lean on someone.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
@@ -127,7 +127,7 @@
       },
       {
         "file": "fakefriend-v7.mp3",
-        "at": 18.45,
+        "at": 18.6,
         "text": "But what about the morning after?",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
@@ -163,7 +163,7 @@
       },
       {
         "file": "fakefriend-v10.mp3",
-        "at": 27.65,
+        "at": 27.8,
         "text": "Especially when everyone else looks fine.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
@@ -199,7 +199,7 @@
       },
       {
         "file": "fakefriend-v13.mp3",
-        "at": 36.65,
+        "at": 36.6,
         "text": "Now he's dreading the comparison.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
@@ -211,7 +211,7 @@
       },
       {
         "file": "fakefriend-v14.mp3",
-        "at": 39.5,
+        "at": 39.35,
         "text": "He's already measuring himself against his friend.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
@@ -223,7 +223,7 @@
       },
       {
         "file": "fakefriend-v15.mp3",
-        "at": 42.65,
+        "at": 42.85,
         "text": "He expects to be the disappointment.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
@@ -247,7 +247,7 @@
       },
       {
         "file": "fakefriend-v17.mp3",
-        "at": 48.6,
+        "at": 48.95,
         "text": "The last moment isn't about bad luck.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
@@ -283,7 +283,7 @@
       },
       {
         "file": "fakefriend-v20.mp3",
-        "at": 58.55,
+        "at": 58.1,
         "text": "He chooses company over comfort.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
