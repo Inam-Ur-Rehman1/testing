@@ -441,7 +441,7 @@ const Scene: React.FC<{ race: RaceSpec }> = () => {
 
 // the Adam lines (fixture race.voiceover): SFX inside a line stay quiet so nothing competes with the words. Filled from the
 // voiced clips' exact lengths (see tests: VO_WINDOWS must match the fixture).
-export const VO_WINDOWS: [number, number][] = [[0.15, 3.86], [4.2, 5.51], [7.6, 9.87], [10.25, 12.13], [12.45, 15.22], [15.55, 18.32], [18.65, 20.69], [22.0, 24.27], [24.7, 27.47], [27.8, 30.31], [30.65, 32.37], [33.5, 36.01], [36.6, 39.03], [39.35, 42.51], [42.85, 45.12], [46.1, 48.61], [48.95, 51.54], [52.05, 54.4], [55.15, 57.11], [58.1, 60.45]];
+export const VO_WINDOWS: [number, number][] = [[0.15, 3.86], [4.2, 5.51], [7.6, 9.87], [10.25, 11.995], [12.45, 15.22], [15.55, 18.32], [18.65, 20.69], [22.0, 24.27], [24.7, 27.47], [27.8, 30.31], [30.65, 32.37], [33.5, 36.01], [36.6, 39.03], [39.35, 42.51], [42.85, 45.12], [46.1, 48.61], [48.95, 51.54], [52.05, 54.4], [55.15, 57.11], [58.1, 60.45]];
 const inVO = (t: number) => VO_WINDOWS.some(([a, b]) => t > a - 0.1 && t < b + 0.1);
 const q = (name: string, t: number, v: number): Sfx => ({ name, at: fr(t), volume: inVO(fr(t) / TICK) ? Math.min(v, 0.22) : v }); // the cap uses the tick the sound really plays on
 // every sound sits on its visible contact (abs seconds)

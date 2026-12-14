@@ -4554,7 +4554,10 @@ class FakeFriendTests(unittest.TestCase):
         self.assertLessEqual(vo[-1]["at"] + vo[-1]["dur"], 61.0 - 0.5)
         scene = read(f"{RACE_DIR}/FakeFriend.tsx")
         self.assertEqual(json.loads(scene.split("export const VO_WINDOWS: [number, number][] = ")[1].split(";")[0]),
-                         [[l["at"], round(l["at"] + l["dur"], 2)] for l in vo])
+                         [[l["at"], round(l["at"] + l["dur"], 3)] for l in vo])
+        # Gemini 5:32 PM / Codex 5:43 PM: no Take 2 speech at or after the 12.00 s cut (v4 keeps 10.25, its silent padding trimmed)
+        take2 = [l for l in vo if 6.0 <= l["at"] < 12.0]
+        self.assertTrue(take2 and all(l["at"] + l["dur"] <= 12.0 for l in take2), take2)
 
     def test_layout_is_registered_and_pinned_to_one_slot(self):
         self.assertIn('"fake-friend": fakeFriend', read(f"{RACE_DIR}/RaceStudio.tsx"))
