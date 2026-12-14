@@ -1,0 +1,222 @@
+{
+  "id": "comfort-climb-what-keeps-you-climbing",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "phonk-heavy-4.mp3",
+  "title": "WHAT KEEPS YOU CLIMBING?",
+  "reference": {
+    "id": "-xJKW_K_KDA",
+    "seconds": 37.014
+  },
+  "race": {
+    "layout": "comfort-climb",
+    "seconds": 40.0,
+    "header": "",
+    "finish": 36.338,
+    "prompt_at": 37.3,
+    "end_prompt": "KEEP MOVING UP",
+    "resets": [],
+    "racers": [
+      {
+        "name": "COMFORT",
+        "role": "comfort",
+        "color": "236, 72, 153"
+      },
+      {
+        "name": "HERO",
+        "role": "steady",
+        "color": "56, 189, 248",
+        "winner": true
+      }
+    ],
+    "music": {
+      "seed": 4417,
+      "track": "phonk-heavy-4.mp3",
+      "loop_s": 49.6
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "file": "comfortclimb-v1.mp3",
+        "at": 0.15,
+        "text": "Comfort makes the first offer.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v2.mp3",
+        "at": 2.9,
+        "text": "He keeps climbing.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v3.mp3",
+        "at": 4.5,
+        "text": "The screen wants his attention.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v4.mp3",
+        "at": 6.8,
+        "text": "Now something pulls him back.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v5.mp3",
+        "at": 9.3,
+        "text": "His next step stays forward.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v6.mp3",
+        "at": 12.6,
+        "text": "A shortcut takes its place.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v7.mp3",
+        "at": 15.4,
+        "text": "Then comes one more screen.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v8.mp3",
+        "at": 17.65,
+        "text": "The doubts block his way.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v9.mp3",
+        "at": 20.15,
+        "text": "One obstacle gives way.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v10.mp3",
+        "at": 22.4,
+        "text": "He keeps his foot moving.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v11.mp3",
+        "at": 24.7,
+        "text": "The easy exit opens.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v12.mp3",
+        "at": 26.7,
+        "text": "He chooses the stairs.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v13.mp3",
+        "at": 28.6,
+        "text": "Another offer waits ahead.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v14.mp3",
+        "at": 30.8,
+        "text": "The landing is close now.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v15.mp3",
+        "at": 33.05,
+        "text": "It rolls away.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v16.mp3",
+        "at": 34.5,
+        "text": "Comfort blocks the way.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v17.mp3",
+        "at": 36.55,
+        "text": "Hero steps past him.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "comfortclimb-v18.mp3",
+        "at": 38.5,
+        "text": "Keep moving up.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      }
+    ],
+    "open_hit": 0.6
+  },
+  "seo_title": "What Keeps You Climbing?",
+  "pinned_comment": "What would make you pause on that staircase?",
+  "scenes": [],
+  "hashtags": [
+    "#focus",
+    "#followthrough",
+    "#consistency"
+  ],
+  "upload_meta": {
+    "title": "What Keeps You Climbing?",
+    "description": "Comfort keeps changing the offer. Hero keeps choosing the next step. #focus #followthrough #consistency",
+    "tags": [
+      "focus",
+      "followthrough",
+      "consistency"
+    ],
+    "pinned_comment": "What would make you pause on that staircase?"
+  },
+  "description": "Comfort keeps changing the offer. Hero keeps choosing the next step. #focus #followthrough #consistency"
+}
