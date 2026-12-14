@@ -4571,9 +4571,10 @@ class FakeFriendTests(unittest.TestCase):
     def test_choreography_is_continuous_in_frame_and_matches_the_locked_takes(self):
         D = (ROOT / RACE_DIR).as_posix()
         res = run_bundled(f"""
-import {{ END, TAKES, B, GROUND, L, X, project, bodies, takeAt, cloth, cleanK, mudOn, scoops, papers, weights, WEIGHTS_DOWN, umbrella, pushZoom, PROMPT_AT, SFX_AT, VO_WINDOWS, tagRect, HUD }} from "{D}/FakeFriend.tsx";
+import {{ carX, END, TAKES, B, GROUND, L, X, project, bodies, takeAt, cloth, cleanK, mudOn, scoops, papers, weights, WEIGHTS_DOWN, umbrella, pushZoom, PROMPT_AT, SFX_AT, VO_WINDOWS, tagRect, HUD }} from "{D}/FakeFriend.tsx";
 const N = Math.round(END * 60), J = ["head", "shL", "shR", "elL", "elR", "haL", "haR", "hip", "knL", "knR", "ftL", "ftR"] as const;
 let pops: any[] = [], out: any[] = [], sink: any[] = [], hud: any[] = [], prev: any = null, prevTake = -1;
+let gripGap = 0, wJump = 0, prevW: any = null, under: any[] = [];
 let pierce: any[] = [], clothReal = 0, cleanReal = 0, reachMin = 1e9, scoopLeft: any[] = [], weightsMoved: any[] = [], umbFriend: any[] = [], tagHud: any[] = [];
 for (let f = 0; f < N; f++) {{
   const t = f / 60, T = takeAt(t), b = bodies(t);
@@ -4587,7 +4588,11 @@ for (let f = 0; f < N; f++) {{
   for (const k of ["haL", "haR", "elL", "elR"] as const) {{ const p = b[0][k]; if (Math.hypot(p[0] - hd[0], p[1] - hd[1], p[2] - hd[2]) < L.head) pierce.push([t, k]); }}
   if (T.kind === "mud" && T.real) {{ if (cloth(t, b[0])) clothReal++; if (cleanK(t) > 0) cleanReal++; if (T.u > B.reach[1] && T.u < B.reach[2]) reachMin = Math.min(reachMin, Math.abs(b[0].haR[0] - hd[0]) + Math.abs(b[0].haR[1] - hd[1])); }}
   const sc = scoops(t, b); if (sc && T.u > B.drop[1] + 0.01 && !("landed" in sc.scoop[1])) scoopLeft.push(t);
-  const w = weights(t, b[0]); if (w && T.u > B.carry[2] && (w[0] !== WEIGHTS_DOWN[0] || w[1] !== WEIGHTS_DOWN[1])) weightsMoved.push(t);
+  const w = weights(t, b as any); if (w && T.u > B.carry[2] && T.u < B.lift[0] && (w[0] !== WEIGHTS_DOWN[0] || w[1] !== WEIGHTS_DOWN[1])) weightsMoved.push(t);
+  if (w && T.u >= B.lift[0]) gripGap = Math.max(gripGap, Math.hypot(w[0][0] - b[0].haL[0], w[0][1] - b[0].haL[1]), Math.hypot(w[1][0] - b[1].haL[0], w[1][1] - b[1].haL[1]));
+  if (w && prevW) wJump = Math.max(wJump, ...[0, 1].map((n) => Math.hypot(w[n][0] - prevW[n][0], w[n][1] - prevW[n][1])));
+  prevW = w;
+  for (const x of b) for (const k of J) if (x[k][1] > GROUND + 1) under.push([+t.toFixed(3), k]);
   const u = umbrella(t, b[0]); if (u && u.open > 0.5 && u.flying === 0 && Math.abs(u.grip[0] - b[1].head[0]) < 150) umbFriend.push(t);
   if (f % 6 === 0 && t < PROMPT_AT - 0.2) {{ const r = tagRect(t); if (r.y < HUD.y + HUD.h + 20) tagHud.push(t); }}
 }}
@@ -4597,7 +4602,8 @@ const flyAt = umbrella(PROMPT_AT, bodies(PROMPT_AT)[0]);
 console.log(JSON.stringify({{ takes: TAKES.map((x: any) => [x.t0, x.kind, x.real]), pops, out: out.length, hud: hud.length, sink: sink.length, pierce, clothReal, cleanReal, reachMin,
   scoopLeft: scoopLeft.length, weightsMoved: weightsMoved.length, umbFriend: umbFriend.length, tagHud: tagHud.length, sfxIn: sfxIn.length,
   fakeGrades: at(39.0), realGrades: at(47.0), flyY: flyAt ? project(flyAt.grip).y : null, flyX: flyAt ? project(flyAt.grip).x : null,
-  push: [pushZoom(4.4), pushZoom(5.2), pushZoom(6.1)], seat: project(bodies(10.2)[0].hip).y }}));
+  push: [pushZoom(4.4), pushZoom(5.2), pushZoom(6.1)], seat: project(bodies(10.2)[0].hip).y, gripGap, wJump, under: under.slice(0, 6), nUnder: under.length,
+  car0: [carX(0), carX(6)], armDown: Math.hypot(bodies(11.95)[0].haR[0] - bodies(11.95)[1].head[0], bodies(11.95)[0].haR[1] - bodies(11.95)[1].head[1]) }}));
 """)
         self.assertEqual(res["takes"], [[0, "mud", False], [6, "mud", True], [12, "break", False], [18.25, "break", True], [24.5, "scoop", False],
                                         [30.5, "scoop", True], [36.5, "grades", False], [42.5, "grades", True], [48.5, "rain", False], [55, "rain", True]])
@@ -4613,6 +4619,13 @@ console.log(JSON.stringify({{ takes: TAKES.map((x: any) => [x.t0, x.kind, x.real
         self.assertEqual(res["realGrades"], [["F", 1], ["F", 1]])
         self.assertEqual(res["push"], [1, 1.35, 1])  # the only push-in: FAKE / MUD 4.5–6.0
         self.assertGreater(res["seat"], 1100)  # REAL / MUD: he is down on the pavement after the back-fall
+        # Codex QA Dec 14 6:26 PM PKT: no joint ever below the pavement (grounded fall, legs clear); the car is in frame on F0 at the
+        # same spot at both mud resets; the forearm is released before the 12.00 cut; each weight stays in a hand from the lift
+        self.assertEqual(res["nUnder"], 0, res["under"])
+        self.assertEqual(res["car0"][0], res["car0"][1])
+        self.assertGreater(res["armDown"], 4 * L_HEAD_PX)
+        self.assertLess(res["gripGap"], 1)
+        self.assertLess(res["wJump"], 40)
         self.assertTrue(res["flyY"] < 220 or res["flyX"] > 1080, res)  # the umbrella has cleared the frame before the prompt
 
     def test_the_whole_scene_is_the_baked_full_3d_layer(self):

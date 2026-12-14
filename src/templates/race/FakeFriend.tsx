@@ -72,13 +72,21 @@ export const B = {
   walk: 1.3, // both arrive walking (moving from frame 0 of every take) and settle by 1.3 s
   splash: [1.5, 1.25], // FAKE / REAL mud: the car's wheel hits the puddle (abs 1.5 / 7.25)
   wipe: [3.2, 4.2], // FAKE mud: the cloth on the friend's cheek (contact from 3.2)
+  // REAL mud end (Codex QA): the muddy forearm comes up 11.0–11.25, the friend throws his head back laughing 11.3–11.6 (staggered,
+  // never a wipe), the arm drops 11.6–11.9 so the cut at 12.0 lands on two laughing, separate silhouettes
+  armDown: [5.6, 5.9],
   push: [4.5, 5.0, 1.35], // FAKE mud: the source's one push-in (4.5 → 5.0, ×1.35, held to the cut at 6.0)
   laugh: [1.5, 2.95], slip: 3.0, land: 3.5, rise: [4.5, 4.75], reach: [5.0, 5.25, 5.75], // REAL mud (Gemini lock 4:32 PM PKT)
   read: [0.45, 0.9, 2.0, 2.45], slump: [2.4, 3.0], hug: [3.0, 3.5, 5.4, 5.9], // breakup (hug: FAKE)
-  carry: [2.2, 2.75, 3.25, 3.6], look: [3.4, 3.9], straighten: [4.0, 4.8], // REAL breakup: weights down at 3.15 (abs 21.4)
+  // REAL breakup (Codex QA Dec 14 6:26 PM): he walks the weights in and squats them onto the pavement (21.0); the friend looks, steps
+  // in and squats beside him, both grip (21.75) and lift together (21.8–22.3, before Adam's 22.0 line), then three synchronized curls
+  carry: [1.7, 2.25, 2.75], look: [2.6, 3.0], grip: [2.95, 3.25, 3.5], lift: [3.55, 4.05], curl: [4.4, 5.9], straighten: [3.55, 4.3],
   drop: [1.5, 2.0], lean: [2.2, 3.0], tip: [2.5, 2.6, 3.0], scoopLaugh: 3.3, // scoops
+  lick: [[3.3, 3.6, 3.9, 4.2], [4.7, 4.95, 5.15, 5.4]], turnAway: [4.3, 4.9], floorLook: [3.0, 3.5], sigh: [5.0, 5.7], // FAKE scoop reactions
   showA: [0.4, 0.8], turnF: [1.0, 1.5], closeIn: [2.0, 2.8], step: [3.0, 3.8], ownF: [3.4, 3.9], relax: [4.2, 5.0], // grades
+  brag: [4.0, 4.5, 5.2, 5.7], hide: [4.4, 5.0], // FAKE grades: he holds his A up high; the friend lowers his F and turns away
   rain: [1.0, 0.5], open: [[1.5, 2.0], [1.0, 1.5]], shield: [1.2, 1.7], glance: [2.0, 2.5], release: 3.0, fly: 1.1, upLook: [3.4, 4.2], together: [4.4, 5.0], // rain
+  hugSelf: [2.9, 3.5], plead: [4.0, 4.5, 5.0, 5.4], sidestep: [4.6, 5.3], wipeFace: [5.6, 5.9, 6.1, 6.4], // FAKE rain reactions
 } as const;
 
 // ── the skeleton (screen x / y at z = 0, plus z toward the camera) ───────────────────────────────────────────────────────────
@@ -100,9 +108,9 @@ const reach = (sh: V3, h: V3, max = (L.upper + L.fore) * 0.97): V3 => {
   const d: V3 = [h[0] - sh[0], h[1] - sh[1], h[2] - sh[2]], n = Math.hypot(...d);
   return n <= max ? h : [sh[0] + (d[0] / n) * max, sh[1] + (d[1] / n) * max, sh[2] + (d[2] / n) * max];
 };
-type BuildOpts = { trem?: number; elOut?: number; knee?: V3; knOut?: number; wet?: number; headX?: number; headUp?: number; headDown?: number; headBack?: number };
+type BuildOpts = { shake?: number; trem?: number; elOut?: number; knee?: V3; knOut?: number; wet?: number; headX?: number; headUp?: number; headDown?: number; headBack?: number };
 const build = (sh: V3, hip: V3, haL: V3, haR: V3, ftL: V3, ftR: V3, o: BuildOpts = {}): Body => {
-  const shL = add(sh, [-L.sh, 4, 0]), shR = add(sh, [L.sh, 4, 0]);
+  const shL = add(sh, [-L.sh, 4 - (o.shake ?? 0), 0]), shR = add(sh, [L.sh, 4 + (o.shake ?? 0), 0]); // laughing: the shoulders rock alternately
   const hiL = add(hip, [-L.hipW, 0, 0]), hiR = add(hip, [L.hipW, 0, 0]);
   haL = reach(shL, haL); haR = reach(shR, haR);
   const eo = o.elOut ?? 1;
@@ -125,15 +133,17 @@ export const lerpBody = (a: Body, b: Body, k: number): Body => {
 
 // a standing / walking pose. slump: shoulders forward and down, head bowed · crouch: knees bend, hips drop · lean: the
 // shoulders shift (x) · laugh: shoulders bounce, head back · look: head turned toward x (−1 left … 1 right) · up: chin up
-type Stand = { x: number; z?: number; walk?: number; ph?: number; slump?: number; crouch?: number; lean?: number; laugh?: number; look?: number; up?: number; down?: number; t?: number; haL?: V3 | null; haR?: V3 | null; wet?: number; trem?: number; hunch?: number };
+type Stand = { squat?: number; x: number; z?: number; walk?: number; ph?: number; slump?: number; crouch?: number; lean?: number; laugh?: number; look?: number; up?: number; down?: number; t?: number; haL?: V3 | null; haR?: V3 | null; wet?: number; trem?: number; hunch?: number };
 export const HIP_STAND = GROUND - (L.thigh + L.shin) * 0.97;
 const standBody = (s: Stand): Body => {
   const z = s.z ?? 0, walk = s.walk ?? 0, ph = s.ph ?? 0, sl = s.slump ?? 0, cr = s.crouch ?? 0, t = s.t ?? 0;
   const bounce = (s.laugh ?? 0) * Math.abs(Math.sin(t * 11)) * k_(7);
-  const hipY = HIP_STAND - Math.abs(Math.sin(ph * Math.PI)) * walk * k_(6) + cr * k_(70) + sl * k_(6);
-  const hip: V3 = [s.x, hipY, z - cr * k_(24)];
+  const sq = s.squat ?? 0;
+  const hipY = HIP_STAND - Math.abs(Math.sin(ph * Math.PI)) * walk * k_(6) + cr * k_(70) + sl * k_(6) + sq * (GROUND - k_(80) - HIP_STAND);
+  const hip: V3 = [s.x, hipY, z - cr * k_(24) - sq * k_(30)];
   const hunch = Math.max(sl, s.hunch ?? 0);
-  const sh: V3 = [s.x + (s.lean ?? 0), hipY - L.torso + hunch * k_(26) + cr * k_(6) - bounce, z + hunch * k_(30) + cr * k_(46) - (s.laugh ?? 0) * k_(8)];
+  const sh0: V3 = [s.x + (s.lean ?? 0), hipY - L.torso + hunch * k_(26) + cr * k_(6) - bounce, z + hunch * k_(30) + cr * k_(46) - (s.laugh ?? 0) * k_(8)];
+  const sh = mix(sh0, [hip[0], hip[1] - L.torso * 0.5, hip[2] + L.torso * 0.8], sq);
   const st = k_(36) * walk * Math.sin(ph * Math.PI);
   const ftL: V3 = [s.x - k_(16), GROUND - Math.max(0, Math.sin(ph * Math.PI)) * walk * k_(18), z + st];
   const ftR: V3 = [s.x + k_(16), GROUND - Math.max(0, -Math.sin(ph * Math.PI)) * walk * k_(18), z - st];
@@ -141,7 +151,7 @@ const standBody = (s: Stand): Body => {
   const downL: V3 = [sh[0] - k_(34) - hunch * k_(4), sh[1] + k_(138) - hunch * k_(10), sh[2] + 8 - swing];
   const downR: V3 = [sh[0] + k_(34) + hunch * k_(4), sh[1] + k_(138) - hunch * k_(10), sh[2] + 8 + swing];
   return build(sh, hip, s.haL ?? downL, s.haR ?? downR, ftL, ftR, {
-    elOut: 0.18, knee: [0, -0.1, 1], knOut: 0.1 + cr * 0.2, wet: s.wet ?? 0, trem: s.trem ?? 0,
+    elOut: 0.18, knee: [0, -0.1, 1], knOut: 0.1 + cr * 0.2 + sq * 0.3, wet: s.wet ?? 0, trem: s.trem ?? 0, shake: (s.laugh ?? 0) * k_(5) * Math.sin(t * 13),
     headX: (s.look ?? 0) * 0.32, headUp: s.up ?? 0, headDown: sl * 0.9 + (s.down ?? 0), headBack: (s.laugh ?? 0) * 0.22 * (0.6 + 0.4 * Math.abs(Math.sin(t * 11))),
   });
 };
@@ -154,14 +164,31 @@ const seatedBody = (x: number, t: number, laugh: number): Body => {
   const ftL: V3 = [x - k_(30), GROUND - 2, k_(150)], ftR: V3 = [x + k_(30), GROUND - 2, k_(140)];
   return build(sh, hip, haL, haR, ftL, ftR, { elOut: 0.9, knee: [0, -1, 0.3], knOut: 0.2, headBack: 0.25 * laugh, wet: 0.6 });
 };
-// mid-air in the back-fall: hips dropping and going back, torso tipping back, feet kicked forward and up, arms thrown out
-const airBody = (x: number): Body => {
-  const hip: V3 = [x - k_(6), HIP_STAND + k_(70), -k_(60)], sh: V3 = [x - k_(30), HIP_STAND + k_(70) - L.torso * 0.82, -k_(150)];
-  const haL: V3 = [x - k_(120), sh[1] - k_(60), -k_(60)], haR: V3 = [x + k_(110), sh[1] - k_(70), -k_(50)];
-  const ftL: V3 = [x - k_(20), HIP_STAND + k_(10), k_(110)], ftR: V3 = [x + k_(22), HIP_STAND - k_(10), k_(120)];
-  return build(sh, hip, haL, haR, ftL, ftR, { elOut: 1.2, knee: [0, -1, 0.4], headBack: 0.4 });
+// the grounded back-fall (Codex QA Dec 14): the slipping right foot skids forward along the pavement while the left stays planted,
+// the hips drop back (accelerating) and the torso rotates backward, landing seated at B.land — never airborne, legs always above the
+// pavement. p: 0 at the slip → 1 at the contact (equals seatedBody at the contact frame); fling: the arms thrown out for balance.
+const fallBody = (x: number, p: number, fling: number, st: Body): Body => {
+  const d = Math.pow(p, 1.5), e = (smooth(p) + p) / 2;
+  const hip: V3 = [x, lerp(HIP_STAND, GROUND - k_(26), d), lerp(0, -k_(30), e)];
+  const off: V3 = [lerp(0, -k_(6), e), lerp(-L.torso, -L.torso * 0.93, e), lerp(0, -k_(34), e)];
+  const sh = add(hip, off);
+  const ftL: V3 = [lerp(x - k_(16), x - k_(30), e), lerp(GROUND, GROUND - 2, e), lerp(0, k_(150), smooth(clamp(p * 1.4 - 0.4)))];
+  const ftR: V3 = [lerp(x + k_(16), x + k_(30), e), lerp(GROUND, GROUND - 2, e), lerp(0, k_(140), smooth(clamp(p * 1.6)))];
+  const plant = smooth(clamp((p - 0.35) / 0.65));
+  const haL = mix([sh[0] - k_(90), sh[1] + k_(30), k_(20)], [x - k_(58), GROUND - 4, -k_(110)], plant);
+  const haR = mix([sh[0] + k_(90), sh[1] + k_(20), k_(20)], [x + k_(58), GROUND - 4, -k_(110)], plant);
+  const b = build(sh, hip, mix(st.haL, haL, fling), mix(st.haR, haR, fling), ftL, ftR,
+    { elOut: lerp(0.18, 0.9, e), knee: [0, lerp(-0.1, -1, e), lerp(1, 0.3, e)], knOut: lerp(0.1, 0.2, e), wet: 0.6 * e });
+  return b;
 };
 
+// REAL breakup: where each stands over the weights, and the synchronized curl (3 reps over B.curl), hand x given
+export const W_X = [410, 600] as const;
+const curlHand = (x: number, u: number, side: number): V3 => {
+  const v = win(u, B.curl[0], B.curl[1]), c = (1 - Math.cos(v * Math.PI * 6)) / 2 * (v > 0 && v < 1 ? 1 : 0);
+  const sh = HIP_STAND - L.torso;
+  return [x + side * k_(10) * c, sh + k_(132) - c * k_(96), 8 + c * k_(46)];
+};
 // both arrive walking at the start of every take (matched resets): from 120 px left, settled by B.walk
 const arrive = (i: number, u: number) => ({ x: X[i] - 120 * (1 - smooth(win(u, 0, B.walk))), walk: 1 - smooth(win(u, 0.85, B.walk)), ph: u * 2.3 });
 // the friend's head and cheek (the wipe / hug targets), from his own pose
@@ -173,37 +200,54 @@ const friendBody = (t: number): Body => {
   switch (T.kind) {
     case "mud": {
       const sp = B.splash[r], hit = bell(u, sp, sp + 0.15, sp + 0.55, sp + 1.1); // recoil from the splash
+      // from F0 he watches the car come (head left), and tries a late step-back dodge just before the wheel hits
+      const watch = -0.7 * (1 - smooth(win(u, sp + 0.15, sp + 0.6))), dodge = bell(u, sp - 0.5, sp - 0.15, sp + 0.05, sp + 0.4);
       const joinLaugh = T.real ? smooth(win(u, 4.3, 4.8)) : 0;
       const armsUp: V3 = [X[1] - k_(24), HIP_STAND - L.torso - k_(10), k_(60)], armsUp2: V3 = [X[1] + k_(30), HIP_STAND - L.torso - k_(20), k_(56)];
       const wiped = !T.real && u > B.wipe[0] ? bell(u, B.wipe[0] - 0.2, B.wipe[0], B.wipe[1], B.wipe[1] + 0.3) : 0;
-      return standBody({ ...base, lean: -hit * k_(14), slump: (1 - joinLaugh) * smooth(win(u, sp + 0.6, sp + 1.3)) * 0.55 - wiped * 0.2,
-        look: T.real ? -0.6 * smooth(win(u, sp + 0.9, sp + 1.6)) : -0.5 * wiped, laugh: joinLaugh,
+      return standBody({ ...base, lean: -hit * k_(14) - dodge * k_(16), slump: (1 - joinLaugh) * smooth(win(u, sp + 0.6, sp + 1.3)) * 0.55 - wiped * 0.2,
+        look: watch + (T.real ? -0.6 * smooth(win(u, sp + 0.9, sp + 1.6)) : -0.5 * wiped), laugh: joinLaugh, up: T.real ? 0.9 * bell(u, 5.3, 5.5, 5.7, 5.95) : 0,
         haL: hit > 0.02 ? mix([X[1] - k_(34), HIP_STAND - L.torso + k_(138), 8], armsUp, hit) : null, haR: hit > 0.02 ? mix([X[1] + k_(34), HIP_STAND - L.torso + k_(138), 8], armsUp2, hit) : null, wet: u > sp ? 0.7 : 0 });
     }
     case "break": {
       const raise = bell(u, B.read[0], B.read[1], B.read[2], B.read[3]), sl = smooth(win(u, B.slump[0], B.slump[1]));
-      const lookW = T.real ? bell(u, B.look[0], B.look[0] + 0.3, B.look[1], B.look[1] + 0.2) : 0, lookC = T.real ? smooth(win(u, B.look[1], B.look[1] + 0.3)) : 0;
+      const lookW = T.real ? bell(u, B.look[0], B.look[0] + 0.25, B.look[1], B.look[1] + 0.2) : 0, lookC = T.real ? smooth(win(u, B.look[1], B.look[1] + 0.3)) : 0;
       const up = T.real ? smooth(win(u, B.straighten[0], B.straighten[1])) : 0;
       const hugged = !T.real ? bell(u, B.hug[1] - 0.2, B.hug[1] + 0.2, B.hug[2], B.hug[3]) : 0;
       const sh: V3 = [X[1], HIP_STAND - L.torso, 0];
       // the phone in his right hand: hangs at his side, comes up in front of his chest to read, goes back down
-      const phoneHand: V3 = mix([X[1] + k_(36), sh[1] + k_(132), k_(10)], [X[1] + k_(8), sh[1] + k_(58), k_(70)], raise);
-      return standBody({ ...base, slump: sl * (1 - up * 0.85) * (1 - hugged * 0.3), haR: mix(phoneHand, [X[1] + k_(30), sh[1] + k_(132), k_(16)], sl * (1 - raise)),
-        down: raise * 0.35 + lookW * 0.5, look: -0.7 * Math.max(lookW, lookC * (1 - up * 0.3)) });
+      // Codex QA Dec 14: the phone comes up higher and squarer to the lens so IT'S OVER reads at phone size
+      const phoneHand: V3 = mix([X[1] + k_(36), sh[1] + k_(132), k_(10)], [X[1] + k_(2), sh[1] + k_(40), k_(96)], raise);
+      if (!T.real) return standBody({ ...base, slump: sl * (1 - hugged * 0.3), haR: mix(phoneHand, [X[1] + k_(30), sh[1] + k_(132), k_(16)], sl * (1 - raise)),
+        down: raise * 0.35, look: -0.4 * hugged, lean: -hugged * k_(6) });
+      // REAL: looks at the weights, steps in beside him, squats, grips weight 1 with his left hand, lifts with him, curls in sync
+      const step = smooth(win(u, B.grip[0], B.grip[1])), x = lerp(a.x, W_X[1], step);
+      const sq = smooth(win(u, B.grip[1], B.grip[2])) * (1 - smooth(win(u, B.lift[0], B.lift[1])));
+      const reachW = smooth(win(u, B.grip[1], B.grip[2])), lifted = smooth(win(u, B.lift[0], B.lift[1]));
+      const restL: V3 = [x - k_(34), sh[1] + k_(138), 8], pocket: V3 = [x + k_(30), sh[1] + k_(132), k_(16)];
+      const haL = mix(mix(restL, WEIGHTS_DOWN[1], reachW), curlHand(x - k_(34), u, 1), lifted);
+      const haR = mix(phoneHand, pocket, sl * (1 - raise));
+      const drop = sq * (GROUND - k_(80) - HIP_STAND); // the phone hand rides down with the squat
+      return standBody({ ...base, x, walk: Math.max(a.walk, step > 0.02 && step < 0.98 ? 0.6 : 0), ph: u * 2.3, squat: sq, haL, haR: [haR[0] - X[1] + x, haR[1] + drop * 0.8, haR[2] + sq * k_(110)],
+        slump: sl * (1 - up * 0.85) * (1 - reachW), down: raise * 0.35 + lookW * 0.5, look: -0.7 * Math.max(lookW, lookC * (1 - up * 0.3)), laugh: 0.4 * smooth(win(u, B.curl[0], B.curl[0] + 0.5)) });
     }
     case "scoop": {
       const sh: V3 = [X[1], HIP_STAND - L.torso, 0];
       const cone: V3 = [X[1] - k_(20), sh[1] + k_(70), k_(66)];
       const dropped = smooth(win(u, B.drop[0], B.drop[1])), laughK = T.real ? smooth(win(u, B.scoopLaugh, B.scoopLaugh + 0.4)) : 0;
-      return standBody({ ...base, haL: a.walk > 0.5 ? null : mix([X[1] - k_(34), sh[1] + k_(138), 8], cone, smooth(win(u, 0.9, 1.3))), slump: dropped * 0.55 * (1 - laughK),
-        down: dropped * 0.4 * (1 - laughK), look: T.real ? -0.6 * smooth(win(u, B.tip[0], B.tip[0] + 0.3)) : 0, laugh: laughK });
+      // FAKE: stares at the scoop on the pavement, looks over at the cone the companion keeps eating, then sighs and sags
+      const fl = T.real ? 0 : bell(u, B.floorLook[0], B.floorLook[1], 3.7, 4.0), envy = T.real ? 0 : bell(u, 3.9, 4.3, 4.8, 5.1), sigh = T.real ? 0 : smooth(win(u, B.sigh[0], B.sigh[1]));
+      return standBody({ ...base, haL: a.walk > 0.5 ? null : mix([X[1] - k_(34), sh[1] + k_(138), 8], cone, smooth(win(u, 0.9, 1.3)) * (1 - sigh * 0.5)), slump: dropped * 0.55 * (1 - laughK) + sigh * 0.3,
+        down: dropped * 0.4 * (1 - laughK) + fl * 0.6 - envy * 0.2, look: T.real ? -0.6 * smooth(win(u, B.tip[0], B.tip[0] + 0.3)) : -0.7 * envy, laugh: laughK });
     }
     case "grades": {
       const sh: V3 = [X[1], HIP_STAND - L.torso, 0];
       const held: V3 = [X[1] - k_(6), sh[1] + k_(66), k_(74)];
       const sl = smooth(win(u, T.real ? 1.8 : B.closeIn[0], T.real ? 2.4 : B.closeIn[1])), rel = T.real ? smooth(win(u, B.relax[0], B.relax[1])) : 0;
-      return standBody({ ...base, haL: held, haR: [held[0] + k_(28), held[1] + 4, held[2] - 4], slump: sl * 0.7 * (1 - rel), hunch: sl * 0.5 * (1 - rel),
-        look: T.real ? -0.6 * bell(u, B.ownF[1], B.ownF[1] + 0.3, 5.6, 6.0) : -0.4 * smooth(win(u, 0.3, 0.8)) * (1 - sl), laugh: rel * 0.5 });
+      const hide = T.real ? 0 : smooth(win(u, B.hide[0], B.hide[1])), glanceA = T.real ? 0 : bell(u, 4.0, 4.3, 4.5, 4.8);
+      const h2: V3 = [held[0] + hide * k_(10), held[1] + hide * k_(64), held[2] - hide * k_(30)];
+      return standBody({ ...base, haL: h2, haR: [h2[0] + k_(28), h2[1] + 4, h2[2] - 4], slump: sl * 0.7 * (1 - rel), hunch: sl * 0.5 * (1 - rel) + hide * 0.2,
+        look: T.real ? -0.6 * bell(u, B.ownF[1], B.ownF[1] + 0.3, 5.6, 6.0) : -0.4 * smooth(win(u, 0.3, 0.8)) * (1 - sl) - 0.6 * glanceA + 0.7 * hide * (1 - glanceA), laugh: rel * 0.5 });
     }
     case "rain": {
       const rs = B.rain[r], sh: V3 = [X[1], HIP_STAND - L.torso, 0];
@@ -211,6 +255,14 @@ const friendBody = (t: number): Body => {
       const free = T.real ? smooth(win(u, B.upLook[0], B.upLook[1])) : 0, tog = T.real ? smooth(win(u, B.together[0], B.together[1])) : 0;
       const armUp: V3 = [X[1] + k_(4), sh[1] - k_(24), k_(70)], palmL: V3 = [X[1] - k_(90), sh[1] + k_(70), k_(30)], palmR: V3 = [X[1] + k_(90), sh[1] + k_(70), k_(30)];
       const defL: V3 = [X[1] - k_(34), sh[1] + k_(138), 8], defR: V3 = [X[1] + k_(34), sh[1] + k_(138), 8];
+      if (!T.real) { // FAKE: shields, then wraps his arms round himself shivering, looks over to plead, wipes the rain off his face
+        const hs = smooth(win(u, B.hugSelf[0], B.hugSelf[1])), pl = bell(u, ...B.plead), wf = bell(u, ...B.wipeFace);
+        const crossR: V3 = [X[1] - k_(26), sh[1] + k_(40), k_(40)], crossL: V3 = [X[1] + k_(26), sh[1] + k_(46), k_(36)];
+        const faceR: V3 = [X[1] - k_(14), sh[1] - k_(24), k_(70)]; // straight up from the crossed arm (no elbow swing)
+        const r0 = mix(mix(defR, armUp, shield * (1 - hs)), crossR, hs);
+        return standBody({ ...base, haR: mix(r0, faceR, wf), haL: mix(defL, crossL, hs), hunch: Math.max(shield * 0.7, hs * 0.6), trem: hs * 0.8,
+          look: -0.7 * pl, down: wf * 0.3, wet: smooth(win(u, rs, rs + 1.5)), t });
+      }
       return standBody({ ...base, haR: mix(mix(defR, armUp, shield), palmR, free), haL: mix(defL, palmL, free * (1 - tog * 0.6)), hunch: shield * 0.7,
         up: free * 1.2, laugh: free * 0.8, look: -0.3 * tog, wet: smooth(win(u, rs, rs + 1.5)), t });
     }
@@ -227,45 +279,53 @@ const companionBody = (t: number, f: Body): Body => {
         const c = cheek(f), hand: V3 = [c[0] - k_(4), c[1] + scrub, c[2] + k_(10)];
         const at = bell(u, B.wipe[0] - 0.45, B.wipe[0], B.wipe[1] + 0.4, B.wipe[1] + 1.0);
         const rest: V3 = [x + k_(34), HIP_STAND - L.torso + k_(138), 8];
-        return standBody({ ...base, x, walk: Math.max(a.walk, u > B.wipe[0] - 0.7 && u < B.wipe[0] - 0.1 ? 0.6 : 0), ph: u * 2.3, haR: mix(rest, hand, at), look: 0.6 * step, lean: at * k_(10) });
+        return standBody({ ...base, x, walk: Math.max(a.walk, u > B.wipe[0] - 0.7 && u < B.wipe[0] - 0.1 ? 0.6 : 0), ph: u * 2.3, haR: mix(rest, hand, at), look: 0.6 * step - 0.4 * (1 - smooth(win(u, B.splash[0], B.splash[0] + 0.5))), lean: at * k_(10) });
       }
       // REAL: laughs at the splash, loses his balance, falls back into the mud, sits, gets up, laughs with him
       // the laughing hand eases up to his belly from the exact resting hand (no snap), and back down before the slip
       const lg = bell(u, B.laugh[0], B.laugh[0] + 0.3, B.laugh[1] - 0.25, B.slip);
       const restL: V3 = [a.x - k_(34), HIP_STAND - L.torso + k_(138), 8], belly: V3 = [a.x + k_(4), HIP_STAND - L.torso + k_(96), k_(44)];
-      const stand = standBody({ ...base, laugh: lg, look: 0.5 * lg, lean: -lg * k_(6), haL: u > B.laugh[0] && u < B.slip ? mix(restL, belly, lg) : null, t });
+      const stand = standBody({ ...base, laugh: lg, look: 0.5 * lg - 0.4 * (1 - smooth(win(u, B.splash[1], B.splash[1] + 0.5))), lean: -lg * k_(6), haL: u > B.laugh[0] && u < B.slip ? mix(restL, belly, lg) : null, t });
       if (u < B.slip) return stand;
       // slip (arms flung out, 9.00–9.25) → back-fall (9.25–9.50, hits the pavement at 9.50) → settles sitting (9.50–9.80)
       const x = X[0];
-      const flail = standBody({ ...base, look: -0.2, haL: [x - k_(90), HIP_STAND - L.torso + k_(30), k_(20)], haR: [x + k_(90), HIP_STAND - L.torso + k_(20), k_(20)], t });
-      if (u < B.slip + 0.25) return lerpBody(stand, flail, smooth(win(u, B.slip, B.slip + 0.25)));
-      if (u < B.land) return lerpBody(flail, airBody(x), smooth(win(u, B.slip + 0.25, B.land)));
+      if (u < B.land) return fallBody(x, win(u, B.slip, B.land), smooth(win(u, B.slip, B.slip + 0.22)), stand);
       const seat = seatedBody(x, t, smooth(win(u, B.land + 0.5, B.land + 0.9)));
-      if (u < B.rise[0]) return u < B.land + 0.3 ? lerpBody(airBody(x), seat, smooth(win(u, B.land, B.land + 0.3))) : seat;
+      if (u < B.rise[0]) return seat;
       const upB = standBody({ ...base, x, walk: 0, laugh: smooth(win(u, B.rise[1], B.rise[1] + 0.3)), look: 0.5, t, wet: 0.6 });
       if (u < B.rise[1]) return lerpBody(seat, upB, smooth(win(u, B.rise[0], B.rise[1])));
       // up and laughing, a step closer; at 11.00 the muddy right arm is bent across his own chest, by 11.25 the bare muddy forearm
       // rises in front of the friend's face region (in front of the head, never through it) and holds through 11.75 while both laugh
       const sx = lerp(x, x + 150, smooth(win(u, B.rise[1], B.reach[0])));
       const chest: V3 = [sx + k_(12), HIP_STAND - L.torso + k_(52), k_(44)];
-      const face: V3 = [f.head[0] - k_(10), f.head[1] + k_(16), f.head[2] + L.head + k_(22)];
-      const bent = smooth(win(u, B.rise[1], B.reach[0])), rk = smooth(win(u, B.reach[0], B.reach[1]));
+      // the bare muddy forearm held up beside / below the friend's chin (shown, never wiping); his own head turns to the camera
+      const face: V3 = [f.head[0] - k_(30), f.head[1] + k_(30), f.head[2] + L.head + k_(30)];
+      const bent = smooth(win(u, B.rise[1], B.reach[0])), rk = bell(u, B.reach[0], B.reach[1], B.armDown[0], B.armDown[1]);
       const rest: V3 = [sx + k_(34), HIP_STAND - L.torso + k_(138), 8];
-      return standBody({ ...base, x: sx, walk: u > B.rise[1] && u < B.reach[0] ? 0.5 : 0, ph: u * 2.3, laugh: 1, look: 0.6, haR: mix(mix(rest, chest, bent), face, rk), t, wet: 0.6 });
+      return standBody({ ...base, x: sx, walk: u > B.rise[1] && u < B.reach[0] ? 0.5 : 0, ph: u * 2.3, laugh: 1, look: 0.6 - 0.5 * rk, up: 0.5 * rk, haR: mix(mix(rest, chest, bent * (1 - smooth(win(u, B.armDown[0], B.armDown[1])) * 0.6)), face, rk), t, wet: 0.6 });
     }
     case "break": {
       if (!T.real) { // FAKE: steps over and gives a brief hug, then lets go
-        const k = bell(u, B.hug[0], B.hug[1], B.hug[2], B.hug[3]), x = lerp(a.x, X[1] - k_(64), smooth(win(u, B.hug[0], B.hug[1])) * (1 - smooth(win(u, B.hug[2] + 0.1, B.hug[3]))));
-        const far: V3 = [f.shR[0] + k_(4), f.shR[1] + k_(12), f.shR[2] - k_(30)], near: V3 = [f.shL[0] - k_(10), f.shL[1] + k_(60), f.shL[2] - k_(20)];
+        // Codex QA Dec 14: a side hug that reads at phone size — he stands shoulder to shoulder beside the friend (two separate
+        // silhouettes), his right arm across the friend's shoulders with the hand cupping the far shoulder, his left hand on the near arm
+        const k = bell(u, B.hug[0], B.hug[1], B.hug[2], B.hug[3]), x = lerp(a.x, X[1] - k_(112), smooth(win(u, B.hug[0], B.hug[1])) * (1 - smooth(win(u, B.hug[2] + 0.1, B.hug[3]))));
+        const far: V3 = [f.shR[0] - k_(2), f.shR[1] - k_(8), f.shR[2] + k_(6)], near: V3 = [f.shL[0] + k_(2), f.shL[1] + k_(46), f.shL[2] + k_(26)];
         const rest = standBody({ ...base, x, t });
         return standBody({ ...base, x, walk: Math.max(a.walk, (u > B.hug[0] && u < B.hug[1]) || (u > B.hug[2] && u < B.hug[3]) ? 0.6 : 0), ph: u * 2.3,
-          haR: mix(rest.haR, far, k), haL: mix(rest.haL, near, k), look: 0.7 * k, slump: 0.25 * k, lean: k * k_(16) });
+          haR: mix(rest.haR, far, k), haL: mix(rest.haL, near, k), look: 0.7 * k, slump: 0.15 * k, lean: k * k_(10) });
       }
       // REAL: the weights hang from both hands from the reset; he walks to the middle, crouches and sets them down, rises
-      const go = smooth(win(u, B.carry[0], B.carry[1])), x = lerp(a.x, X[0] + 120, go);
-      const cr = bell(u, B.carry[1], B.carry[1] + 0.25, B.carry[2], B.carry[3]);
-      const nod = Math.sin(Math.PI * win(u, 4.3, 4.8));
-      return standBody({ ...base, x, walk: Math.max(a.walk, u > B.carry[0] && u < B.carry[1] ? 0.6 : 0), ph: u * 2.3, crouch: cr, look: 0.5 * smooth(win(u, B.carry[3], B.carry[3] + 0.3)), down: nod * 0.25 + cr * 0.2, t });
+      const go = smooth(win(u, B.carry[0], B.carry[1])), x = lerp(a.x, W_X[0], go);
+      const sq = smooth(win(u, B.carry[1], B.carry[2])) * (1 - smooth(win(u, B.lift[0], B.lift[1])));
+      const sh = HIP_STAND - L.torso;
+      const restL: V3 = [x - k_(34), sh + k_(138), 8], restR: V3 = [x + k_(34), sh + k_(138), 8];
+      const down = smooth(win(u, B.carry[1], B.carry[2])), up = smooth(win(u, B.lift[0], B.lift[1]));
+      const letGo = smooth(win(u, B.carry[2] + 0.2, B.grip[2] - 0.1)); // his right hand leaves weight 1 for the friend
+      const knee: V3 = [x + k_(44), GROUND - k_(120), k_(100)];
+      const haL = mix(mix(restL, WEIGHTS_DOWN[0], down), curlHand(x - k_(34), u, -1), up);
+      const haR = mix(mix(restR, WEIGHTS_DOWN[1], down), knee, letGo * (1 - up)) as V3;
+      return standBody({ ...base, x, walk: Math.max(a.walk, u > B.carry[0] && u < B.carry[1] ? 0.6 : 0), ph: u * 2.3, squat: sq, haL, haR: up > 0 ? mix(haR, restR, up) : haR,
+        look: 0.5 * smooth(win(u, B.carry[2], B.carry[2] + 0.3)) * (1 - up * 0.4), laugh: 0.4 * smooth(win(u, B.curl[0], B.curl[0] + 0.5)), t });
     }
     case "scoop": {
       const sh: V3 = [a.x, HIP_STAND - L.torso, 0];
@@ -274,7 +334,11 @@ const companionBody = (t: number, f: Body): Body => {
       if (!T.real) { // FAKE: leans in close, his own cone lifted away and kept
         const ln = smooth(win(u, B.lean[0], B.lean[1]));
         const lifted: V3 = [a.x - k_(30), sh[1] + k_(30), k_(60)];
-        return standBody({ ...base, lean: ln * k_(40), look: 0.7 * ln, haR: hold && mix(hold, [a.x + k_(10), sh[1] + k_(96), 8], ln), haL: ln > 0.02 ? mix([a.x - k_(34), sh[1] + k_(138), 8], lifted, ln) : null });
+        const lk = Math.max(bell(u, ...B.lick[0]), bell(u, ...B.lick[1])), away = smooth(win(u, B.turnAway[0], B.turnAway[1]));
+        const mouth: V3 = [a.x + k_(16), sh[1] - k_(6), k_(70)];
+        const held = hold && mix(hold, [a.x + k_(10), sh[1] + k_(96), 8], ln);
+        return standBody({ ...base, lean: ln * k_(40) * (1 - away * 0.7), look: 0.7 * ln * (1 - away) - 0.5 * away, down: lk * 0.3, haR: held && mix(held, mouth, lk),
+          haL: ln > 0.02 ? mix([a.x - k_(34), sh[1] + k_(138), 8], lifted, ln * (1 - away)) : null });
       }
       // REAL: looks at the dropped scoop, then turns his wrist and tips his own off; laughs with him
       const lk = smooth(win(u, B.drop[1], B.drop[1] + 0.3)), tip = bell(u, B.tip[0], B.tip[1], B.tip[2] + 0.3, B.tip[2] + 0.8);
@@ -285,16 +349,21 @@ const companionBody = (t: number, f: Body): Body => {
       const sh: V3 = [a.x, HIP_STAND - L.torso, 0];
       const step = T.real ? 0 : smooth(win(u, B.step[0], B.step[1])), x = lerp(a.x, X[0] + 70, step);
       const shown = T.real ? 0 : smooth(win(u, B.showA[0], B.showA[1]));
-      const held: V3 = [x + k_(6), sh[1] + k_(66) - shown * k_(30), k_(74)];
+      const brag = T.real ? 0 : bell(u, ...B.brag);
+      const held: V3 = [x + k_(6), sh[1] + k_(66) - shown * k_(30) - brag * k_(110), k_(74) - brag * k_(10)];
       const rel = T.real ? smooth(win(u, B.relax[0], B.relax[1])) : 0;
       return standBody({ ...base, x, walk: Math.max(a.walk, step > 0 && step < 1 ? 0.5 : 0), ph: u * 2.3, haL: [held[0] - k_(28), held[1] + 4, held[2] - 4], haR: held,
-        up: shown * 0.5, look: T.real ? 0.6 * smooth(win(u, B.turnF[1], B.turnF[1] + 0.3)) : 0.4 * step, laugh: rel * 0.5 });
+        up: shown * 0.5 + brag * 0.6, look: T.real ? 0.6 * smooth(win(u, B.turnF[1], B.turnF[1] + 0.3)) : 0.4 * step * (1 - brag), laugh: rel * 0.5 + brag * 0.6 });
     }
     case "rain": {
       const op = smooth(win(u, B.open[r][0], B.open[r][1])), sh: V3 = [a.x, HIP_STAND - L.torso, 0];
       // the umbrella in his LEFT (outer) hand: closed at his side, then raised so the canopy covers him alone
       const low: V3 = [a.x - k_(36), sh[1] + k_(130), 10], high: V3 = [a.x - k_(26), sh[1] + k_(8), k_(34)];
-      if (!T.real) return standBody({ ...base, haL: a.walk > 0.5 ? null : mix(low, high, op), look: -0.15 * op });
+      if (!T.real) { // FAKE: glances at the pleading friend, turns his face away and side-steps further under his own umbrella
+        const ss = smooth(win(u, B.sidestep[0], B.sidestep[1])), x = a.x - ss * k_(44), gl = bell(u, 4.1, 4.4, 4.6, 4.9);
+        const lo: V3 = [x - k_(36), sh[1] + k_(130), 10], hi: V3 = [x - k_(26), sh[1] + k_(8), k_(34)];
+        return standBody({ ...base, x, walk: Math.max(a.walk, ss > 0.02 && ss < 0.98 ? 0.5 : 0), ph: u * 2.3, haL: a.walk > 0.5 ? null : mix(lo, hi, op), look: -0.15 * op + 0.5 * gl - 0.5 * ss });
+      }
       const rel = smooth(win(u, B.release, B.release + 0.25)), free = smooth(win(u, B.upLook[0], B.upLook[1])), tog = smooth(win(u, B.together[0], B.together[1]));
       const x = lerp(a.x, X[0] + 150, tog);
       const thrown: V3 = [x - k_(40), sh[1] - k_(70), k_(30)], palm: V3 = [x - k_(90), sh[1] + k_(70), k_(30)];
@@ -307,8 +376,11 @@ const companionBody = (t: number, f: Body): Body => {
 export const bodies = (t: number): [Body, Body] => { const f = friendBody(t); return [companionBody(t, f), f]; };
 
 // ── prop states (the 3D bench draws them; tests check their continuity) ──────────────────────────────────────────────────────
-export const CAR_SPEED = 1500; // px / s across the road, left → right
-export const carX = (t: number) => { const T = takeAt(t); if (T.kind !== "mud") return null; const x = PUDDLE[0] + (T.u - B.splash[T.real ? 1 : 0]) * CAR_SPEED; return x > -700 && x < 1900 ? x : null; };
+// Codex QA Dec 14: the car is already entering on F0, its nose in frame at the left edge, at the same spot at both mud resets
+// (matched geometry); it reaches the puddle at the splash, then keeps going at the same speed
+export const CAR_X0 = 20;
+export const carSpeed = (real: boolean) => (PUDDLE[0] - CAR_X0) / B.splash[real ? 1 : 0];
+export const carX = (t: number) => { const T = takeAt(t); if (T.kind !== "mud") return null; const x = CAR_X0 + T.u * carSpeed(T.real); return x < 1900 ? x : null; };
 // 0 before the splash, 0 → 1 while the spray flies (0.7 s); mud stays on the friend for the rest of the take
 export const splashK = (t: number) => { const T = takeAt(t); if (T.kind !== "mud") return -1; return (T.u - B.splash[T.real ? 1 : 0]) / 0.7; };
 export const mudOn = (i: number, t: number) => {
@@ -337,14 +409,16 @@ export const umbrella = (t: number, c: Body) => {
 // the phone (both breakup takes): in the friend's right hand from the reset; the screen reads IT'S OVER once it buzzes
 export const PHONE_MSG = "IT'S OVER";
 export const phoneLit = (t: number) => { const T = takeAt(t); return T.kind === "break" ? smooth(win(T.u, B.read[0] - 0.15, B.read[0])) : 0; };
-// the weights (REAL breakup): one in each of the companion's hands from the reset, set down between them (they stay put)
-export const WEIGHTS_DOWN: [V3, V3] = [[470, GROUND - 22, 40], [540, GROUND - 22, 50]];
-export const weights = (t: number, c: Body): [V3, V3] | null => {
+// the weights (REAL breakup): one in each of the companion's hands from the reset; he squats and sets them on the pavement (his
+// hands stay on them); the friend grips weight 1, and from the lift each carries one (the bar is in the hand)
+export const WEIGHTS_DOWN: [V3, V3] = [[W_X[0] - k_(34) + 3, GROUND - 19, 110], [W_X[0] + k_(34) + 46, GROUND - 19, 110]];
+export const weights = (t: number, b: [Body, Body]): [V3, V3] | null => {
   const T = takeAt(t);
   if (T.kind !== "break" || !T.real) return null;
-  const down = smooth(win(T.u, B.carry[2] - 0.15, B.carry[2]));
-  const inHand: [V3, V3] = [[c.haL[0], c.haL[1] + 18, c.haL[2]], [c.haR[0], c.haR[1] + 18, c.haR[2]]];
-  return T.u < B.carry[2] - 0.15 ? inHand : T.u < B.carry[2] ? [mix(inHand[0], WEIGHTS_DOWN[0], down), mix(inHand[1], WEIGHTS_DOWN[1], down)] : WEIGHTS_DOWN;
+  const [c, f] = b;
+  if (T.u < B.carry[2]) { const k = 18 * (1 - smooth(win(T.u, B.carry[1], B.carry[2]))); return [[c.haL[0], c.haL[1] + k, c.haL[2]], [c.haR[0], c.haR[1] + k, c.haR[2]]]; }
+  if (T.u < B.lift[0]) return WEIGHTS_DOWN;
+  return [c.haL, f.haL];
 };
 // the cones: each in one hand; a dropped scoop falls to the pavement and stays there for the rest of the take
 export const SCOOP_FLOOR: [V3, V3] = [[340, GROUND - 8, 120], [610, GROUND - 8, 130]];

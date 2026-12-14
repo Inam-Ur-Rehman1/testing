@@ -64,11 +64,14 @@ const useTextures = () => useMemo(() => {
         c.fillStyle = `rgb(${v + 30},${v - 10},${v - 18})`; c.fillRect(k * 52 + off - 26, r * 16 + 1, 49, 14);
       }
     }, 16, 4),
-    phone: canvasTex(128, 256, (c) => {
-      c.fillStyle = "#0B1020"; c.fillRect(0, 0, 128, 256);
-      c.fillStyle = "#1E2A44"; c.fillRect(10, 64, 108, 92);
-      c.fillStyle = "#FFFFFF"; c.font = "900 26px Inter, Arial, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(PHONE_MSG, 64, 110);
-      c.fillStyle = "#EF4444"; c.beginPath(); c.arc(64, 40, 9, 0, Math.PI * 2); c.fill();
+    // Codex QA Dec 14: IT'S OVER must read at phone size — two big lines in a bright message card with margins on every side
+    phone: canvasTex(256, 512, (c) => {
+      c.fillStyle = "#05070D"; c.fillRect(0, 0, 256, 512);
+      c.fillStyle = "#F4F6FA"; c.beginPath(); c.roundRect(18, 120, 220, 250, 26); c.fill();
+      c.fillStyle = "#0A0C12"; c.font = "900 76px Inter, Arial, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+      const [w1, w2] = PHONE_MSG.split(" ");
+      c.fillText(w1, 128, 200); c.fillText(w2, 128, 290);
+      c.fillStyle = "#EF4444"; c.beginPath(); c.arc(128, 66, 18, 0, Math.PI * 2); c.fill();
     }),
     gradeA: canvasTex(192, 256, mark("A", "#16A34A")),
     gradeF: canvasTex(192, 256, mark("F", "#DC2626")),
@@ -217,11 +220,11 @@ const Splash: React.FC<{ k: number; f: Body }> = ({ k, f }) => {
 const Cloth: React.FC<{ p: V3 }> = ({ p }) => <mesh position={V(...p)} rotation={[0.3, 0.2, 0.4]} castShadow><boxGeometry args={[46, 34, 7]} /><meshStandardMaterial color="#E9EEF4" roughness={0.95} /></mesh>;
 const Phone: React.FC<{ b: Body; lit: number }> = ({ b, lit }) => {
   const tx = useTextures();
-  const p: V3 = [b.haR[0] - 4, b.haR[1] - 30, b.haR[2] + 10];
+  const p: V3 = [b.haR[0] - 4, b.haR[1] - 48, b.haR[2] + 12];
   return (
-    <group position={V(...p)} rotation={[-0.25, 0, 0.05]}>
-      <mesh castShadow><boxGeometry args={[40, 76, 6]} /><meshStandardMaterial color="#0A0C12" metalness={0.5} roughness={0.3} /></mesh>
-      <mesh position={[0, 0, 3.2]}><planeGeometry args={[35, 70]} /><meshBasicMaterial map={tx.phone} color={new THREE.Color("#222").lerp(new THREE.Color("#FFFFFF"), lit)} /></mesh>
+    <group position={V(...p)} rotation={[0.04, -0.06, 0.02]}>
+      <mesh castShadow><boxGeometry args={[60, 116, 7]} /><meshStandardMaterial color="#0A0C12" metalness={0.5} roughness={0.3} /></mesh>
+      <mesh position={[0, 0, 3.8]}><planeGeometry args={[54, 108]} /><meshBasicMaterial map={tx.phone} color={new THREE.Color("#222").lerp(new THREE.Color("#FFFFFF"), lit)} toneMapped={false} /></mesh>
       {lit > 0.05 && <pointLight position={[0, 0, 30]} intensity={0.8 * lit} distance={200} decay={1} color="#AFC6FF" />}
     </group>
   );
@@ -293,7 +296,7 @@ const FRIEND_LOOK: Look = { body: "#E8E8EC", head: "#FFFFFF", emissive: "#8FA6C0
 
 const Scene3D: React.FC<{ t: number }> = ({ t }) => {
   const T = takeAt(t), b = bodies(t), [c, f] = b;
-  const rain = rainK(t), car = carX(t), sk = splashK(t), um = umbrella(t, c), w = weights(t, c), sc = scoops(t, b), pp = papers(t, b), cl = cloth(t, c);
+  const rain = rainK(t), car = carX(t), sk = splashK(t), um = umbrella(t, c), w = weights(t, b), sc = scoops(t, b), pp = papers(t, b), cl = cloth(t, c);
   const shelter: V3 | null = um && um.flying < 0.05 && um.open > 0.5 ? [um.grip[0] + 20, um.grip[1] - 150 * KS, um.grip[2]] : null;
   return (
     <group>
