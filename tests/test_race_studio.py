@@ -4545,7 +4545,7 @@ class FakeFriendTests(unittest.TestCase):
         vo = json.loads(self.FIX.read_text(encoding="utf-8"))["race"]["voiceover"]
         self.assertEqual([l["text"] for l in vo], self.SCRIPT)
         self.assertNotIn("This one doesn't mind looking ridiculous.", [l["text"] for l in vo])  # retired by the 4:32 PM lock
-        self.assertEqual(next(l["at"] for l in vo if l["text"].startswith("His friend")), 7.55)
+        self.assertEqual([next(l["at"] for l in vo if l["text"].startswith(k)) for k in ("His friend", "Now they")], [7.60, 10.25])  # Gemini 4:32 PM lock
         self.assertEqual({l["voice"] for l in vo}, {"pNInz6obpgDQGcFmaJgB"})
         self.assertTrue(all(l["licence"] == "commercial:starter" and (ROOT / "public/voiceovers" / l["file"]).exists() for l in vo))
         self.assertLessEqual(vo[0]["at"], 0.30)
