@@ -29,6 +29,7 @@ import { cave } from "./Cave";
 import { fire } from "./Fire";
 import { studyHaters } from "./Study";
 import { iceBath } from "./IceBath";
+import { comfortClimb } from "./ComfortClimb";
 
 export const KITS: Record<RaceLayout, LayoutKit> = {
   "barbell-elimination": barbell,
@@ -54,6 +55,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "fire": fire,
   "study-haters": studyHaters,
   "ice-bath": iceBath,
+  "comfort-climb": comfortClimb,
 };
 
 // Sound: the per-video synth track (scripts/generate-audio-assets.py --race, exactly as long as the video) hits at 0.00 s — a
