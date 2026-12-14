@@ -1,0 +1,239 @@
+{
+  "id": "fake-friend-beyond-the-easy-moments",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "phonk-heavy-5.mp3",
+  "title": "SAME MOMENT, TWO FRIENDS",
+  "reference": {
+    "id": "unihdJSBYCk",
+    "seconds": 62.254
+  },
+  "race": {
+    "layout": "fake-friend",
+    "seconds": 61.0,
+    "header": "SAME MOMENT, TWO FRIENDS",
+    "finish": 58.0,
+    "prompt_at": 59.2,
+    "end_prompt": "WHO STAYS BESIDE YOU?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "FAKE FRIEND",
+        "role": "comfort",
+        "color": "239, 68, 68"
+      },
+      {
+        "name": "REAL FRIEND",
+        "role": "steady",
+        "color": "34, 197, 94",
+        "winner": true
+      }
+    ],
+    "music": {
+      "seed": 6243,
+      "track": "phonk-heavy-5.mp3",
+      "loop_s": 49.6
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "file": "fakefriend-v1.mp3",
+        "at": 0.15,
+        "text": "The mess is bad. Feeling alone is worse.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v2.mp3",
+        "at": 3.4,
+        "text": "He means well.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v3.mp3",
+        "at": 6.2,
+        "text": "This one doesn't mind looking ridiculous.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v4.mp3",
+        "at": 10.25,
+        "text": "Now they're in it together.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v5.mp3",
+        "at": 12.15,
+        "text": "Then comes a message he can't undo.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v6.mp3",
+        "at": 15.6,
+        "text": "For a moment, he can lean on someone.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v7.mp3",
+        "at": 18.45,
+        "text": "But what about the morning after?",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v8.mp3",
+        "at": 22.0,
+        "text": "He won't have to face that alone either.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v9.mp3",
+        "at": 24.7,
+        "text": "A tiny loss can feel huge.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v10.mp3",
+        "at": 27.65,
+        "text": "Especially when everyone else looks fine.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v11.mp3",
+        "at": 30.65,
+        "text": "No advice this time.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v12.mp3",
+        "at": 33.5,
+        "text": "Just someone willing to look silly too.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v13.mp3",
+        "at": 36.65,
+        "text": "Now he's dreading the comparison.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v14.mp3",
+        "at": 39.5,
+        "text": "He's already measuring himself against his friend.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v15.mp3",
+        "at": 42.65,
+        "text": "He expects to be the disappointment.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v16.mp3",
+        "at": 46.1,
+        "text": "Then the comparison loses its sting.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v17.mp3",
+        "at": 48.6,
+        "text": "The last moment isn't about bad luck.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v18.mp3",
+        "at": 52.05,
+        "text": "It's about who gets left outside.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v19.mp3",
+        "at": 55.15,
+        "text": "He could keep the comfortable spot.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "fakefriend-v20.mp3",
+        "at": 58.55,
+        "text": "He chooses company over comfort.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      }
+    ],
+    "open_hit": 0.6
+  },
+  "seo_title": "Friendship Beyond the Easy Moments",
+  "pinned_comment": "Which response felt most familiar?",
+  "scenes": [],
+  "hashtags": [
+    "#friendship",
+    "#companionship",
+    "#loyalty"
+  ],
+  "upload_meta": {
+    "title": "Friendship Beyond the Easy Moments",
+    "description": "Five exaggerated moments compare comfort, embarrassment and showing up for someone. The rain leaves one final choice. #friendship #companionship #loyalty",
+    "tags": [
+      "friendship",
+      "companionship",
+      "loyalty",
+      "shared moments"
+    ],
+    "pinned_comment": "Which response felt most familiar?"
+  },
+  "description": "Five exaggerated moments compare comfort, embarrassment and showing up for someone. The rain leaves one final choice. #friendship #companionship #loyalty"
+}
