@@ -59,7 +59,11 @@
         "text": "Comfort makes the first offer.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.04,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "5787427304f1"
       },
       {
         "file": "comfortclimb-v2.mp3",
@@ -67,7 +71,11 @@
         "text": "He keeps climbing.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.49,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "1e8895b6adbe"
       },
       {
         "file": "comfortclimb-v3.mp3",
@@ -75,7 +83,11 @@
         "text": "The screen wants his attention.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.19,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "00fc0c8aaaac"
       },
       {
         "file": "comfortclimb-v4.mp3",
@@ -83,7 +95,11 @@
         "text": "Now something pulls him back.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.27,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "94c0ab46f170"
       },
       {
         "file": "comfortclimb-v5.mp3",
@@ -91,7 +107,11 @@
         "text": "His next step stays forward.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.12,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "be95984cef9e"
       },
       {
         "file": "comfortclimb-v6.mp3",
@@ -99,7 +119,11 @@
         "text": "A shortcut takes its place.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.04,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "952732074751"
       },
       {
         "file": "comfortclimb-v7.mp3",
@@ -107,7 +131,11 @@
         "text": "Then comes one more screen.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.12,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "8cc55b2c08fd"
       },
       {
         "file": "comfortclimb-v8.mp3",
@@ -115,7 +143,11 @@
         "text": "The doubts block his way.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.96,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "e6d2f7dd21b2"
       },
       {
         "file": "comfortclimb-v9.mp3",
@@ -123,7 +155,11 @@
         "text": "One obstacle gives way.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.96,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "3109835b628d"
       },
       {
         "file": "comfortclimb-v10.mp3",
@@ -131,7 +167,11 @@
         "text": "He keeps his foot moving.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.72,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "582d859a5aca"
       },
       {
         "file": "comfortclimb-v11.mp3",
@@ -139,7 +179,11 @@
         "text": "The easy exit opens.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.96,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "1c681992ef0c"
       },
       {
         "file": "comfortclimb-v12.mp3",
@@ -147,7 +191,11 @@
         "text": "He chooses the stairs.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.65,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "57065501ee48"
       },
       {
         "file": "comfortclimb-v13.mp3",
@@ -155,7 +203,11 @@
         "text": "Another offer waits ahead.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.88,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "151d2f1bf9ee"
       },
       {
         "file": "comfortclimb-v14.mp3",
@@ -163,7 +215,11 @@
         "text": "The landing is close now.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.8,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "cd90457a9ea6"
       },
       {
         "file": "comfortclimb-v15.mp3",
@@ -171,7 +227,11 @@
         "text": "It rolls away.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.49,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "0f8dd59bbb0d"
       },
       {
         "file": "comfortclimb-v16.mp3",
@@ -179,7 +239,11 @@
         "text": "Comfort blocks the way.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.8,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "a1b49da69ab1"
       },
       {
         "file": "comfortclimb-v17.mp3",
@@ -187,7 +251,11 @@
         "text": "Hero steps past him.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.72,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "3812f80362ea"
       },
       {
         "file": "comfortclimb-v18.mp3",
@@ -195,7 +263,11 @@
         "text": "Keep moving up.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.41,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "1f82b4ddaa5a"
       }
     ],
     "open_hit": 0.6
