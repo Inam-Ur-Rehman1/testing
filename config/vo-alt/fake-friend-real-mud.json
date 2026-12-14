@@ -10,7 +10,11 @@
         "text": "His friend can't stop laughing.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.27,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "7c38fc577e60"
       }
     ]
   }

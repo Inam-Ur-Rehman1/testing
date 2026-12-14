@@ -59,7 +59,11 @@
         "text": "The mess is bad. Feeling alone is worse.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 3.71,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "e9c48683bc92"
       },
       {
         "file": "fakefriend-v2.mp3",
@@ -67,7 +71,11 @@
         "text": "He means well.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.31,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "f7c5879c7d8b"
       },
       {
         "file": "fakefriend-v3.mp3",
@@ -75,7 +83,11 @@
         "text": "This one doesn't mind looking ridiculous.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.69,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "a7b28a86473c"
       },
       {
         "file": "fakefriend-v4.mp3",
@@ -83,7 +95,11 @@
         "text": "Now they're in it together.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.88,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "b3c13ad73f43"
       },
       {
         "file": "fakefriend-v5.mp3",
@@ -91,7 +107,11 @@
         "text": "Then comes a message he can't undo.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.77,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "6cb2c2db5bf1"
       },
       {
         "file": "fakefriend-v6.mp3",
@@ -99,7 +119,11 @@
         "text": "For a moment, he can lean on someone.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.77,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "dc4204fcff66"
       },
       {
         "file": "fakefriend-v7.mp3",
@@ -107,7 +131,11 @@
         "text": "But what about the morning after?",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.04,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "146546f79d51"
       },
       {
         "file": "fakefriend-v8.mp3",
@@ -115,7 +143,11 @@
         "text": "He won't have to face that alone either.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.27,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "7419e74b8e3c"
       },
       {
         "file": "fakefriend-v9.mp3",
@@ -123,7 +155,11 @@
         "text": "A tiny loss can feel huge.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.77,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "ced094ffe321"
       },
       {
         "file": "fakefriend-v10.mp3",
@@ -131,7 +167,11 @@
         "text": "Especially when everyone else looks fine.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.51,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "de887b08976d"
       },
       {
         "file": "fakefriend-v11.mp3",
@@ -139,7 +179,11 @@
         "text": "No advice this time.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.72,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "30dcdecf2005"
       },
       {
         "file": "fakefriend-v12.mp3",
@@ -147,7 +191,11 @@
         "text": "Just someone willing to look silly too.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.51,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "526112e2da0b"
       },
       {
         "file": "fakefriend-v13.mp3",
@@ -155,7 +203,11 @@
         "text": "Now he's dreading the comparison.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.43,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "714d96eb592e"
       },
       {
         "file": "fakefriend-v14.mp3",
@@ -163,7 +215,11 @@
         "text": "He's already measuring himself against his friend.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 3.16,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "4918a6b90d60"
       },
       {
         "file": "fakefriend-v15.mp3",
@@ -171,7 +227,11 @@
         "text": "He expects to be the disappointment.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.27,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "7f964f526b69"
       },
       {
         "file": "fakefriend-v16.mp3",
@@ -179,7 +239,11 @@
         "text": "Then the comparison loses its sting.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.51,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "b9706916348f"
       },
       {
         "file": "fakefriend-v17.mp3",
@@ -187,7 +251,11 @@
         "text": "The last moment isn't about bad luck.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.59,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "b22963f99d19"
       },
       {
         "file": "fakefriend-v18.mp3",
@@ -195,7 +263,11 @@
         "text": "It's about who gets left outside.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.35,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "0e9180b3ae1e"
       },
       {
         "file": "fakefriend-v19.mp3",
@@ -203,7 +275,11 @@
         "text": "He could keep the comfortable spot.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.96,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "1df42310b071"
       },
       {
         "file": "fakefriend-v20.mp3",
@@ -211,7 +287,11 @@
         "text": "He chooses company over comfort.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.35,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "b38c0733cc65"
       }
     ],
     "open_hit": 0.6
