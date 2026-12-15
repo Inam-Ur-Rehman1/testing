@@ -25,7 +25,7 @@
         "color": "236, 72, 153"
       },
       {
-        "name": "HERO",
+        "name": "DISCIPLINE",
         "role": "steady",
         "color": "56, 189, 248",
         "winner": true
@@ -282,7 +282,7 @@
   ],
   "upload_meta": {
     "title": "What Keeps You Climbing?",
-    "description": "Comfort keeps changing the offer. Hero keeps choosing the next step. #focus #followthrough #consistency",
+    "description": "Comfort keeps making offers. Discipline keeps climbing. #focus #followthrough #consistency",
     "tags": [
       "focus",
       "followthrough",
@@ -290,5 +290,5 @@
     ],
     "pinned_comment": "What would make you pause on that staircase?"
   },
-  "description": "Comfort keeps changing the offer. Hero keeps choosing the next step. #focus #followthrough #consistency"
+  "description": "Comfort keeps making offers. Discipline keeps climbing. #focus #followthrough #consistency"
 }

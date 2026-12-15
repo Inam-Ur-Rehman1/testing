@@ -370,7 +370,7 @@ export const project = (p: V3, t: number) => {
 };
 
 // ── overlays (screen space): actor labels over the heads, the lower callouts, the end stamp ─────────────────────────────────
-export const LABELS = ["HERO", "COMFORT"] as const;
+export const LABELS = ["DISCIPLINE", "COMFORT"] as const; // public name DISCIPLINE (owner, Dec 15); internal keys stay hero
 export const LABEL_RGB = ["56,189,248", "236,72,153"] as const;
 export const PROMPT_AT = 37.3, PROMPT = "KEEP MOVING UP";
 export const CALLOUTS: { t0: number; t1: number; text: string; who: 0 | 1 }[] = [

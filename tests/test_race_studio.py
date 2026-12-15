@@ -4528,7 +4528,7 @@ class ComfortClimbTests(unittest.TestCase):
         self.assertEqual((v["race"]["layout"], v["reference"]), ("comfort-climb", {"id": "-xJKW_K_KDA", "seconds": 37.014}))
         self.assertEqual(v["race"]["seconds"], 40.0)
         self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v) + rs.music_pool_failures(v), [])
-        self.assertEqual([r["name"] for r in v["race"]["racers"]], ["COMFORT", "HERO"])  # two actors, never a third
+        self.assertEqual([r["name"] for r in v["race"]["racers"]], ["COMFORT", "DISCIPLINE"])  # two actors, never a third
         self.assertEqual((v["race"]["end_prompt"], v["race"]["header"]), ("KEEP MOVING UP", ""))  # one-line stamp, no permanent header
         self.assertEqual(v["race"]["music"]["track"], "phonk-heavy-4.mp3")
 
@@ -4537,7 +4537,7 @@ class ComfortClimbTests(unittest.TestCase):
         m = v["upload_meta"]
         self.assertEqual(upload_meta.validate_race_clean(m), [])
         self.assertEqual((m["title"], m["tags"], m["pinned_comment"]), ("What Keeps You Climbing?", ["focus", "followthrough", "consistency"], "What would make you pause on that staircase?"))
-        self.assertEqual(m["description"], "Comfort keeps changing the offer. Hero keeps choosing the next step. #focus #followthrough #consistency")
+        self.assertEqual(m["description"], "Comfort keeps making offers. Discipline keeps climbing. #focus #followthrough #consistency")
         self.assertNotIn("shorts", json.dumps(v).lower())
 
     def test_adam_speaks_the_script_from_frame_zero_without_overlaps_or_dead_air(self):
@@ -4612,7 +4612,7 @@ console.log(JSON.stringify({{ ...Object.fromEntries(Object.entries(R).map(([k, v
 """)
         self.assertEqual(res["counts"], {k: 0 for k in res["counts"]}, {k: v for k, v in res.items() if k in res["counts"] and v})
         self.assertEqual(res["bodies"], 2)
-        self.assertEqual(res["labels"], ["HERO", "COMFORT"])
+        self.assertEqual(res["labels"], ["DISCIPLINE", "COMFORT"])
         self.assertTrue(all(res["staged"]), res["staged"])
         self.assertTrue(all(res["kept"]), res["kept"])
         self.assertGreater(res["f0"]["hero"], 2)
