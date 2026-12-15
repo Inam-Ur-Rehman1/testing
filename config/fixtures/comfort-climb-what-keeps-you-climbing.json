@@ -252,10 +252,10 @@
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
         "gain": 3.2,
-        "dur": 1.72,
+        "dur": 1.88,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "3812f80362ea"
+        "hash": "76a875a2c21d"
       },
       {
         "file": "comfortclimb-v18.mp3",
