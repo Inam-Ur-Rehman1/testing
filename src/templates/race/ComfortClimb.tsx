@@ -385,7 +385,7 @@ const P1 = (x: number) => Math.round(x * 10) / 10;
 const fit = (text: string, size: number, min: number, w: number) => { let s = size; while (s > min && measure(text, s) > w) s--; return s; };
 export const TAG = { h: 40, size: 22, gap: 18 } as const;
 // a label rides above its actor's head (eased over ±0.2 s so it never jitters); Comfort's hides while he is off screen
-export const tagRect = (t: number, who: 0 | 1) => {
+const baseTag = (t: number, who: 0 | 1) => {
   let ax = 0, ay = 0, w = 0;
   for (let k = -6; k <= 6; k++) {
     const tt = clamp(t + k / 30, 0, END - 1e-3), b = bodies(tt)[who], p = project(b.head, tt);
@@ -394,6 +394,15 @@ export const tagRect = (t: number, who: 0 | 1) => {
   const label = LABELS[who], size = TAG.size, tw = measure(label, size) + 30;
   const cx = clamp(ax / w, 100 + tw / 2, 880 - tw / 2);
   return { x: cx - tw / 2, y: Math.max(452, ay / w - TAG.gap - TAG.h), w: tw, h: TAG.h, size, label, rawX: ax / w, rawY: ay / w };
+};
+// the two labels never overlap: while they share x, COMFORT's lifts to sit TAG.h + 8 above HERO's (eased by the horizontal overlap,
+// so it never jumps); if the 452 floor stops it, HERO's drops by the remainder
+export const tagRect = (t: number, who: 0 | 1) => {
+  const h = baseTag(t, 0), c = baseTag(t, 1);
+  const ox = clamp((Math.min(h.x + h.w, c.x + c.w) - Math.max(h.x, c.x) + 48) / 40); // full push from 8 px before they touch
+  const push = ox * Math.max(0, TAG.h + 8 - (h.y - c.y));
+  const cy = Math.max(452, c.y - push), rest = push - (c.y - cy);
+  return who === 1 ? { ...c, y: cy } : { ...h, y: h.y + Math.max(0, rest) };
 };
 export const tagVisible = (t: number, who: 0 | 1) => {
   if (t >= PROMPT_AT - 0.2) return clamp(1 - (t - (PROMPT_AT - 0.2)) / 0.3);

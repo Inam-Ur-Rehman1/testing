@@ -4567,7 +4567,7 @@ class ComfortClimbTests(unittest.TestCase):
 import * as C from "{D}/ComfortClimb.tsx";
 const N = Math.round(C.END * 60), J = ["head", "shL", "shR", "elL", "elR", "haL", "haR", "hip", "knL", "knR", "ftL", "ftR"] as const;
 const on = (p: any) => p.x > 0 && p.x < 1080 && p.y > 0 && p.y < 1920;
-const R: any = {{ pops: [], heroOut: [], comfortClipped: [], insertLeak: [], pierce: [], hover: [], propJump: [], propGone: [], cordBad: [], tagOut: [], tagCallout: [], sfxLoud: [] }};
+const R: any = {{ pops: [], heroOut: [], comfortClipped: [], insertLeak: [], pierce: [], hover: [], propJump: [], propGone: [], cordBad: [], tagOut: [], tagCallout: [], tagTag: [], sfxLoud: [] }};
 let prev: any = null;
 const lastProp = C.PROPS.map((_: any, i: number) => C.propAt(i, 0).p);
 for (let f = 0; f < N; f++) {{
@@ -4595,6 +4595,8 @@ for (let f = 0; f < N; f++) {{
     if (r.x < 100 - 1e-6 || r.x + r.w > 880 + 1e-6 || r.y < 452 - 1e-6) R.tagOut.push([t, who]);
     const cb = C.CALLOUT_BOX; if (C.CALLOUTS.some((c: any) => t >= c.t0 && t < c.t1) && r.y + r.h + 10 > cb.y) R.tagCallout.push([t, who]);
   }}
+  if (C.tagVisible(t, 0) > 0.05 && C.tagVisible(t, 1) > 0.05) {{ const a = C.tagRect(t, 0), b = C.tagRect(t, 1);
+    if (a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) R.tagTag.push(+t.toFixed(3)); }}
 }}
 // every offer waits on the upper treads from frame 0 (dim), and stays where it was rejected to the end
 const staged = C.PROPS.map((d: any, i: number) => d.send - 0.4 > 0 ? C.propAt(i, 0).staged : true);
