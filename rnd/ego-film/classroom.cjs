@@ -3,6 +3,10 @@ const {lines,shape}=require('./performance.json');
 const {sin,cos,PI}=Math,ease=x=>(x=clamp(x),x*x*(3-2*x)),mix=(a,b,v)=>a.map((x,i)=>x+(b[i]-x)*v);
 const ink=0x283654,wood=0xcd8758;
 function room(t){
+ // Close desk cuts place a corner of the full floor behind the camera.
+ // A smaller coplanar tile keeps triangles in front of the near plane.
+ if((t>=10.48&&t<11.46)||(t>=15.97&&t<17.09)||(t>=23.6&&t<24.78))
+   box(world,0x2b4056,-.68,-.82,.74,3,.08,3.4);
  box(world,t>35?0x98705c:t>9.3?0x443551:0x547587,0,1,-2.12,14,8,.15);box(world,0x2b4056,0,-.82,2,15,.08,11);
  for(let i=-9;i<=9;i++){box(world,0x53697a,i*.52,-.773,0,.007,.003,5);box(world,0x375369,i*.52,-.215,-2,.51,1.11,.11)}
  box(world,wood,0,1.14,-1.98,3.6,1.82,.09);box(world,t>35?0x40574a:t>9.3?0x243344:0x214848,0,1.14,-1.919,3.52,1.74,.045);
