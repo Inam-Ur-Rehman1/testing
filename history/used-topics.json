@@ -1254,6 +1254,25 @@
       "slot": "20261214-04",
       "source": "daily",
       "pinned_fixture": "config/fixtures/ice-bath-same-start-different-habits.json"
+    },
+    {
+      "key": "fake-friend:FAKE FRIEND|REAL FRIEND",
+      "format": "race",
+      "layout": "fake-friend",
+      "racers": [
+        "FAKE FRIEND",
+        "REAL FRIEND"
+      ],
+      "winner": "REAL FRIEND",
+      "spotlight_palette": "cool-cyan",
+      "music": "phonk-heavy-5.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "fake-friend-beyond-the-easy-moments",
+      "date": "2026-12-15",
+      "slot": "20261215-10",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/fake-friend-beyond-the-easy-moments.json"
     }
   ]
 }
