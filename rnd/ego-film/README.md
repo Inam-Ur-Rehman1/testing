@@ -31,3 +31,19 @@ Without PIXELS the portable JavaScript path uses the same geometry with slightly
 - cast.cjs, heads.cjs and wardrobe.cjs construct the body and fitted 3D head, mouth and clothing meshes. cast-map.png and wardrobe.png are purpose-made texture atlases from the approved lineup. Regenerating the atlases requires refitting their pixel profiles. stage.cjs handles geometry and lettering. raster.cjs and pixels.cpp are the depth-buffer renderer.
 - performance.json contains 21 timed lines, actor indices 0/1 and the 60 Hz jaw envelope. dialogue.wav and mix.wav are full-length 24 kHz stems. For changes use voices.mjs with kokoro-js 1.2.1 and the local onnx-community/Kokoro-82M-v1.0-ONNX q8 files. Run python audio.py takes PATH_TO_FFMPEG with NumPy, SciPy and the repository audio library present. Match each new line to its cut and listen again. The phonk-heavy-3 track and short effects come from the existing project.
 - Test the grade, timer and card inserts on a phone. Check wrist positions, pen grip, crossed-out maths, book opening, sleepy posture, neck joins, mouth closures and the final two-person shot. This is a review build. The stylised hands, compressed card sweep, book motion and audio-driven mouth are approximations. No release or final continuity sign-off is implied.
+
+### Linux review build
+
+Use Node 24, FFmpeg with libx264, a C++17 compiler and a compatible sans-serif font.
+Run these commands from this directory.
+
+```sh
+npm ci
+npm test
+g++ -std=c++17 -O3 -march=native -fPIC -shared pixels.cpp -o /tmp/ego-pixels.so
+PIXELS=/tmp/ego-pixels.so JOBS=2 npm run build
+```
+
+The audio gain and oversampled limiter are calibrated for the checked-in mix.
+Measure the decoded AAC again after any sound change. The target is −14 LUFS
+integrated with true peak at or below −1.5 dBTP. The remixed file stays private.

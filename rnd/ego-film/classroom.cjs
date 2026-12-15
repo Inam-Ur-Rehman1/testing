@@ -3,7 +3,7 @@ const {lines,shape}=require('./performance.json');
 const {sin,cos,PI}=Math,ease=x=>(x=clamp(x),x*x*(3-2*x)),mix=(a,b,v)=>a.map((x,i)=>x+(b[i]-x)*v);
 const ink=0x283654,wood=0xcd8758;
 function room(t){
- box(world,t>35?0x98705c:t>9.3?0x443551:0x547587,0,1,-2.12,14,8,.15);box(world,0x2b4056,0,-.82,0,15,.08,7);
+ box(world,t>35?0x98705c:t>9.3?0x443551:0x547587,0,1,-2.12,14,8,.15);box(world,0x2b4056,0,-.82,2,15,.08,11);
  for(let i=-9;i<=9;i++){box(world,0x53697a,i*.52,-.773,0,.007,.003,5);box(world,0x375369,i*.52,-.215,-2,.51,1.11,.11)}
  box(world,wood,0,1.14,-1.98,3.6,1.82,.09);box(world,t>35?0x40574a:t>9.3?0x243344:0x214848,0,1.14,-1.919,3.52,1.74,.045);
  box(world,wood,0,.275,-1.866,3.79,.05,.14);
@@ -58,28 +58,34 @@ function scene(f){
  let hands=[[-.21,.058,.415],[.23,.059,.371]];
  if(id){
  let show=hold(5.56,9.02)+ram(36.82);
- let a=[.26,.103+show*.205,.507];
+ let a=[.21,.103+show*.205,.507];
  grade(p,a,-1.13+.995*show,'A+');
  hands[1]=mix([-.17,.056,.36],[a[0]-.17,a[1]-.139*show,a[2]+.021],awake);
  hands[0]=mix([.083,.061,.51],[-.249,.113+.105*hold(7.53,8.79),.423],awake);
  }else{
- let first=[-.195,.016+.281*lift,.43-.082*ram(-.2,1.92)],result=[-.166,.036+.276*end,.475];
+ let first=[-.195,.016+.281*lift,.43-.082*ram(-.2,1.92)],angle=-Math.PI/2+1.526*end;
+ // The retest cuts to a cleared workspace. Lift the page about its near edge,
+ // keeping the grips on the same two corners throughout the rotation.
+ const retest=t>=35.02, pivot=.529;
+ const result=[-.111,.025+.071*end+.214*cos(angle),pivot+.214*sin(angle)];
+ const gripY=result[1]-.149*cos(angle)-.024*sin(angle);
+ const gripZ=result[2]-.149*sin(angle)+.024*cos(angle);
  const crush=ram(9.01,.48);
  if(crush<1){let g=group(p,...first);g.scale.setScalar(1-.73*crush);grade(g,[0,0,0],-1.57+1.53*lift,'C')}
  if(crush>.45){for(let j=0;j<9;j++)ball(p,0xf6ddb7,-.205-.231*ram(9.55)+.034*sin(j*2.4),.05+.017*cos(j*1.25),.341+.031*cos(j*2.4),.038,.041,.042,true)}
- if(t<35.05)box(p,0xfff9d6,-.244,.008,.47,.342,.01,.42);
- else grade(p,result,-1.57+1.526*end,'A++');
+ if(!retest)box(p,0xfff9d6,-.244,.008,.47,.342,.01,.42);
+ else grade(p,result,angle,'A++');
  let grip=[first[0]-.167+.108*crush,first[1]+.046-.185*lift,first[2]+.033];
  hands[0]=mix(grip,[-.283,.063,.343],ram(9.38));
- hands[0]=mix(hands[0],[result[0]-.162,result[1]-.155,result[2]+.013],ram(34.66));
- hands[1]=mix(hands[1],[result[0]+.167,result[1]-.153,result[2]+.005],end);
+ if(retest)hands[0]=[result[0]-.162,gripY,gripZ];
+ if(retest)hands[1]=[result[0]+.167,gripY,gripZ];
  let q=[.328,.218,.38];
  box(p,wood,q[0],.123,.279,.038,.251,.046);
  let card=group(p,...q);card.rotation.x=-.2-1.22*Math.sin(PI*hold(19.78,20.15,.37));
  box(card,ink,0,0,-.012,.434,.277,.024);
  let txt=t<11.4?'?':t<14.56?'A+':t<20.15?'7 × 8':t<22.4?'√144':t<27.52?(k%8+2)+' × '+(k%7+3):t<32.71?'60 / 60':t<35?'A++':'✓';
  panel(card,0,0,.003,.409,.248,txt,'#ffefd0',t<14.56?'#bc3538':'#182a3c',t>12.32&&t<14.56?'wrong':'');
- let pad=group(p,.042,.059,.588);pad.rotation.x=-1.16;
+ let pad=group(p,retest ? .268 : .042,.059,retest ? .642 : .588);pad.rotation.x=-1.16;
  box(pad,0x27364b,0,0,-.01,.39,.233,.018);
  panel(pad,0,0,0,.367,.22,t<16.3?'':t<18.52?'54':t<22.42?'56 ✓':k+'/60','#fcf6de',t<18.52?'#c93337':'#13765a',t>=17.42&&t<18.52?'wrong':'');
  let write=hold(15.65,27.37,.29),mark=hold(11.94,12.48),tap=hold(19.51,19.86,.19);
@@ -97,7 +103,7 @@ function scene(f){
  let x=.347+.169*phase,y=.034+(.09-.0015*k)*(1-phase)+.0015*k*phase+.11*sin(PI*phase);
  box(p,0xfffcdb,x,y,.551,.14,.005,.174);
  hands[0]=[x-.068,y+.036,.527]}
- const bk=ram(30.69,.76),op=ram(31.48,.53),bx=-.44+bk*.337,bz=.183+bk*.171;
+ const bk=retest?0:ram(30.69,.76),op=retest?0:ram(31.48,.53),bx=-.44+bk*.337,bz=.183+bk*.171;
  for(let i=0;i<3;i++){
  let x=i===2?bx:-.44,z=i===2?bz:.183,y=.03+.051*i-(i===2?.094*bk:0);
  box(p,[0xd45e48,0x22697b,0x3a546b][i],x,y,z,.288,.05,.235);box(p,0xede2c0,x,y,z+.006,.269,.031,.235)}
@@ -114,7 +120,7 @@ function scene(f){
 module.exports={scene};
 function camera(t,e,a){
  // Focus point, vertical aperture, azimuth, elevation. Slow dolly within each cut.
- let wide=[0,.287,.13,4.02,0,.12];
+ let wide=[.052,.287,.13,5.18,0,.12];
  let shots=[
  [0,[e+.105,.557,.108,1.35,.25,.105]],[1.14,wide],
  [2.08,[e-.117,.474,.279,1.463,-.085,.133]],[3.35,[e,.645,.09,.96,.41,.05]],
@@ -124,10 +130,10 @@ function camera(t,e,a){
  [14.51,[e+.328,.246,.38,.978,.06,.204]],[15.97,[e+.042,.062,.588,.869,.025,1.115]],
  [17.09,[e,.637,.155,.999,-.16,.176]],[17.78,[e+.042,.067,.588,.899,.088,1.203]],
  [20.03,[e+.328,.246,.38,1.061,-.054,.17]],[22.38,[e,.31,.287,2.268,.05,.425]],
- [23.6,[e+.344,.144,.541,1.185,.24,.74]],[24.78,[e,.64,.145,.984,-.21,.145]],
+ [23.6,[e+.238,.144,.541,1.59,.19,.79]],[24.78,[e,.64,.145,.984,-.21,.145]],
  [25.61,[e-.433,.129,.586,.791,-.09,.26]],[27.45,[e+.328,.244,.38,1.032,.11,.225]],
- [29.19,[e,.43,.222,1.674,.36,.19]],[30.7,[e-.172,.13,.269,1.351,-.05,.999]],
- [32.49,[e+.132,.58,.286,1.851,.07,.09]],[35.02,[e-.101,.477,.288,1.46,-.125,.071]],
+ [29.19,[e,.43,.222,1.674,.36,.19]],[30.7,[e-.183,.091,.325,1.275,-.05,1.21]],
+ [32.49,[e+.132,.58,.286,1.851,.07,.09]],[35.02,[e-.06,.510,.288,1.52,-.125,.071]],
  [36.82,[a+.096,.498,.256,1.51,-.12,.105]],[38.29,[e,.649,.076,.924,.38,.041]],
  [39.44,wide]];
  let i=shots.findLastIndex(v=>t>=v[0]),[at,[x,y,z,h,az,el]]=shots[i],q=(t-at)/((shots[i+1]?.[0]||40.5)-at);

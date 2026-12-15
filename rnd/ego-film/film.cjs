@@ -27,7 +27,7 @@ function titles(t,p){
  let len=Math.round(576*F*(1-(t-14.6)/2.76));
  for(let y=Math.round(350*F);y<Math.round(359*F);y++)for(let x=0;x<len;x++){let a=(y*W+Math.round(252*F)+x)*3;p[a]=255;p[a+1]=190;p[a+2]=63}
  }
- if(live)paint(live.line,1483,55,'#ffdf55','#101a28d9');
+ if(live)paint(live.line,t>=35.02&&t<38.29?1580:1483,55,'#ffdf55','#101a28d9');
 }
 (async()=>{await require('./heads.cjs').load();await require('./wardrobe.cjs').load();let list=process.argv.slice(3),start=Date.now(),j=0,preview=list[0]!=='all';
  if(!preview){let a=+list[1],step=+list[2];list=[];for(let i=a;i<2430;i+=step)list.push(i)}
