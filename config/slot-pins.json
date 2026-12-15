@@ -79,5 +79,9 @@
   "20261215-10": {
     "fixture": "config/fixtures/fake-friend-beyond-the-easy-moments.json",
     "why": "owner one-time instruction Dec 15 12:48 PM PKT [ONE-TIME SLOT PIN CHECK: FAKE FRIEND (PR #80) → 3:00 PM PKT (20261215-10)]: owner accepted as is and merged at 348e808 (final master 48c6d0b, SHA-256 bc1db94d…); this single slot only, no rotation or schedule change"
+  },
+  "20261215-16": {
+    "fixture": "config/fixtures/comfort-climb-what-keeps-you-climbing.json",
+    "why": "Comfort Climb, PR #81, approved next slot after Fake Friend. Dec 15 21:00 PKT only. Preserve the reviewed 40 s fixture with Adam and phonk-heavy-4."
   }
 }
