@@ -524,7 +524,7 @@ export const SFX_AT = (() => {
   return [
     ...[0, 1].flatMap((i) => [q("whoosh", T(i, B.splash[i] - 0.45), 0.3), q("crash", T(i, B.splash[i]), 0.26), q("air-whoosh", T(i, B.splash[i] + 0.05), 0.22)]),
     q("scribble", T(0, B.wipe[0]), 0.2), q("scribble", T(0, B.wipe[0] + 0.5), 0.16),
-    q("air-whoosh", T(1, B.slip), 0.2), q("sub-drop", T(1, B.land), 0.3), q("tap", T(1, B.rise[1]), 0.16), q("soft-pop", T(1, B.reach[1]), 0.18), // slip · landing · recovery · contact
+    q("air-whoosh", T(1, B.slip), 0.2), q("deep-hit", T(1, B.land - 0.05), 0.3), /* the landing: an instant hit (peak at +0.05 s) on the 9.50 contact — the ElevenLabs sub-drop peaks 1.29 s late */ q("tap", T(1, B.rise[1]), 0.16), q("soft-pop", T(1, B.reach[1]), 0.18), // slip · landing · recovery · contact
     ...[2, 3].map((i) => q("chime", T(i, B.read[0] - 0.1), 0.24)),
     q("soft-pop", T(2, B.hug[1]), 0.16),
     q("clank", T(3, B.carry[2]), 0.3), q("tap", T(3, B.carry[2] + 0.06), 0.2),
