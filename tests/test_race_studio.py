@@ -38,7 +38,7 @@ def sample(layout, k=0, used=None):
 
 def camera(race, times, pos, wide=(540, 905)):
     """Evaluates the real TypeScript camera (src/templates/race/spec.ts) with Node's type stripping."""
-    js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(race)}; const P = {json.dumps(pos)};"
+    js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_uri()}').then((m) => {{ const r = {json.dumps(race)}; const P = {json.dumps(pos)};"
           f" const out = {json.dumps(times)}.map((t) => m.cameraAt(r, Math.round(t * 30), (i) => ({{ x: P[i][0], y: P[i][1] }}),"
           f" () => ({{ x: {wide[0]}, y: {wide[1]} }}))); console.log(JSON.stringify(out)); }});")
     r = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], capture_output=True, text=True)
@@ -337,7 +337,7 @@ class MicroDramaTests(unittest.TestCase):
         r = sample("barbell-elimination")[0]["race"]
         i = next(k for k, x in enumerate(r["racers"]) if "out" in x)
         out = round(r["racers"][i]["out"] * 30)
-        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(r)};"
+        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_uri()}').then((m) => {{ const r = {json.dumps(r)};"
               f" console.log(JSON.stringify([{out - 90}, {out - 30}, {out - 1}, {out + 5}].map((f) => m.strainOf(r, {i}, f)))); }});")
         res = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], capture_output=True, text=True)
         self.assertEqual(res.returncode, 0, res.stderr)
@@ -393,7 +393,7 @@ class MicroDramaTests(unittest.TestCase):
 def node(module, body):
     """Runs `body` (JS, with the TS module bound to m and an Inter-metrics text measure bound to measure) and returns its JSON."""
     metrics = (ROOT / "src" / "templates" / "viral" / "inter-metrics.json").as_posix()
-    js = (f"import('{(ROOT / RACE_DIR / module).as_posix()}').then(async (m) => {{ const fs = await import('node:fs');"
+    js = (f"import('{(ROOT / RACE_DIR / module).as_uri()}').then(async (m) => {{ const fs = await import('node:fs');"
           f" const M = JSON.parse(fs.readFileSync('{metrics}', 'utf8'));"
           f" const measure = (s, size, tr = 1) => {{ const c = Array.from(s); return c.reduce((a, ch) => a + (M.widths[ch] ?? M.fallback), 0) * size + tr * Math.max(0, c.length - 1); }};"
           f" const out = (() => {{ {body} }})(); console.log(JSON.stringify(out)); }});")
@@ -698,7 +698,7 @@ class CreativeDirectorTests(unittest.TestCase):
             self.assertEqual((cams[-2]["z"], cams[-1]["z"]), (1, 1))
         # the follow shot: the camera tracks a moving wide target (here a target that climbs 300 px)
         r = sample("rope-climb-race", 3)[0]["race"]
-        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(r)};"
+        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_uri()}').then((m) => {{ const r = {json.dumps(r)};"
               " const out = [15, 75].map((f) => m.cameraAt(r, f, () => ({ x: 540, y: 900 }), (t) => ({ x: 540, y: 1000 - t * 2 }), { w: 1080, h: 2500 }).y);"  # v3 full bleed: a tall world (the climbs)
               " const g = [90, 100, 110].map((f) => m.glide((t) => ({ x: 0, y: t > 100 ? 500 : 0 }), f).y); console.log(JSON.stringify([out, g])); });")
         res = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], capture_output=True, text=True)
@@ -711,7 +711,7 @@ class CreativeDirectorTests(unittest.TestCase):
         # live pose (l / r = the spin-rotated joints) on every blended frame, and the speed tumble tucks its arms inward.
         r = next(v["race"] for v in sample("rope-climb-race", 6) if any(x.get("out") for x in v["race"]["racers"]))
         i, t0 = min(((k, x["out"]) for k, x in enumerate(r["racers"]) if "out" in x), key=lambda p: p[1])
-        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(r)}; const out = [];"
+        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_uri()}').then((m) => {{ const r = {json.dumps(r)}; const out = [];"
               f" const pos = (k, f) => {{ const x = 300 + 160 * k, u = Math.max(0, Math.min(1, (f - {t0 * 30}) / 14));"
               f" return k === {i} ? {{ x, y: 900, l: x - 100 - 160 * Math.sin(Math.PI * u), r: x + 100 }} : {{ x, y: 900 }}; }};"
               f" for (let s = {t0 - 0.25}; s <= {t0 + 0.21}; s += 1 / 60) {{ const f = s * 30, c = m.cameraAt(r, f, pos, () => ({{ x: 540, y: 850 }}), {{ w: 1600, h: 2500 }});"
@@ -4567,7 +4567,7 @@ class ComfortClimbTests(unittest.TestCase):
 import * as C from "{D}/ComfortClimb.tsx";
 const N = Math.round(C.END * 60), J = ["head", "shL", "shR", "elL", "elR", "haL", "haR", "hip", "knL", "knR", "ftL", "ftR"] as const;
 const on = (p: any) => p.x > 0 && p.x < 1080 && p.y > 0 && p.y < 1920;
-const R: any = {{ pops: [], heroOut: [], comfortClipped: [], insertLeak: [], pierce: [], hover: [], propJump: [], propGone: [], cordBad: [], tagOut: [], tagCallout: [], tagTag: [], sfxLoud: [] }};
+const R: any = {{ pops: [], heroOut: [], comfortClipped: [], insertLeak: [], pierce: [], hover: [], propJump: [], propGone: [], cordBad: [], tagOut: [], tagCallout: [], tagTag: [], tagHead: [], tagSign: [], sfxLoud: [] }};
 let prev: any = null;
 const lastProp = C.PROPS.map((_: any, i: number) => C.propAt(i, 0).p);
 for (let f = 0; f < N; f++) {{
@@ -4592,6 +4592,11 @@ for (let f = 0; f < N; f++) {{
   for (const who of [0, 1] as const) {{
     if (C.tagVisible(t, who) <= 0) continue;
     const r = C.tagRect(t, who);
+    const overlaps = (p: any, rx: number, ry: number) =>
+      r.x < p.x + rx * p.k && r.x + r.w > p.x - rx * p.k && r.y < p.y + ry * p.k && r.y + r.h > p.y - ry * p.k;
+    for (const actor of b) if (overlaps(C.project(actor.head, t), C.HEAD_RADIUS, C.HEAD_RADIUS)) R.tagHead.push([t, who]);
+    const door = C.propAt(6, t);
+    if (door.open === 1 && overlaps(C.project([door.p[0], door.p[1] - 266, door.p[2] + 2], t), 56, 20)) R.tagSign.push([t, who]);
     if (r.x < 100 - 1e-6 || r.x + r.w > 880 + 1e-6 || r.y < 452 - 1e-6) R.tagOut.push([t, who]);
     const cb = C.CALLOUT_BOX; if (C.CALLOUTS.some((c: any) => t >= c.t0 && t < c.t1) && r.y + r.h + 10 > cb.y) R.tagCallout.push([t, who]);
   }}
@@ -4608,8 +4613,12 @@ const f0 = {{ hero: Math.hypot(h6.ftR[0] - h0.ftR[0], h6.ftR[1] - h0.ftR[1]) + M
 const words = C.CALLOUTS.map((c: any) => c.text.split(" ").length);
 console.log(JSON.stringify({{ ...Object.fromEntries(Object.entries(R).map(([k, v]: any) => [k, v.slice(0, 6).concat(v.length > 6 ? [["…", v.length]] : [])])),
   counts: Object.fromEntries(Object.entries(R).map(([k, v]: any) => [k, v.length])), staged, kept, f0, words, bodies: C.bodies(5).length, labels: C.LABELS,
+  landing: [C.heroS(C.LANDING_AT), C.LAST + 1, C.LANDING_AT, C.PROMPT_AT],
   stamp: [C.PROMPT, C.STAMP_Y], callouts: C.CALLOUTS.map((c: any) => c.text) }}));
 """)
+        step, lip, contact, reveal = res["landing"]
+        self.assertEqual(step, lip)
+        self.assertLess(contact, reveal)
         self.assertEqual(res["counts"], {k: 0 for k in res["counts"]}, {k: v for k, v in res.items() if k in res["counts"] and v})
         self.assertEqual(res["bodies"], 2)
         self.assertEqual(res["labels"], ["DISCIPLINE", "COMFORT"])
@@ -4626,7 +4635,10 @@ console.log(JSON.stringify({{ ...Object.fromEntries(Object.entries(R).map(([k, v
         code = re.sub(r"//[^\n]*|\{/\*.*?\*/\}", "", src).lower()  # the code itself, not the comments that name what is banned
         for banned in ("bottle", "beer", "wine", "cocktail", "casino", "slot", "jackpot", "sevens", "soda", "drink", "cup"):
             self.assertNotIn(banned, code, banned)
-        self.assertEqual(src.count("<Figure "), 2)  # HERO and COMFORT only
+        self.assertIn("SignatureActor as Figure", src)
+        self.assertEqual(src.count("<Figure "), 2)
+        for actor in ("hero", "comfort"):
+            self.assertIn(f"<Figure body={{{actor}}} rig={{cast.{actor}}}", src)
 
     def test_the_baked_layer_matches_the_runtime(self):
         layer = ROOT / "public/race/comfort-climb-3d.mp4"

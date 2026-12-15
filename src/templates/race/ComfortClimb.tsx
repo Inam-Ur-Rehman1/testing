@@ -73,6 +73,7 @@ const track = (keys: Key[], t: number) => {
   return keys[keys.length - 1][1];
 };
 // Hero: tread under the lead foot. Moving from frame 0 (lift knee → plant on the first offer).
+export const LANDING_AT = 37.25;
 export const HERO_KEYS: Key[] = [
   [-0.35, 3], [0.8, 4], [2.1, 4], [2.95, 6], // OFFER: already mid-step at frame 0 (knee up), plant, palm, step past
   [4.65, 6], [5.6, 8], // PHONE
@@ -83,12 +84,13 @@ export const HERO_KEYS: Key[] = [
   [26.45, 18], [27.25, 20], // DOOR
   [28.95, 20], [29.9, 22], // FOOD
   [32.5, 22], [32.95, 23], // BED
-  [35.85, 23], [36.6, 25], [37.7, 29], [38.2, 29], [38.85, 30], // BLOCK → LANDING (29 = the landing lip; 30 = one forward step on it)
+  [35.75, 23], [LANDING_AT, 29], [37.65, 29], [38.45, 30], // plant on the lip, then take one more step
 ];
 // Comfort: stays about six treads above Hero, climbs away during the DRAG insert, steps down into the way for the BLOCK
 export const COMFORT_KEYS: Key[] = [
   [0, 11], [6.1, 11], [7.95, 17], [13.95, 17], [14.6, 19], [16.9, 19], [17.7, 21],
   [22.2, 21], [23.1, 24], [26.5, 24], [27.2, 26], [29.0, 26], [29.8, 28], [32.95, 28], [33.6, 25],
+  [35.45, 25], [36.08, 24], // back down one step while making room for the pass
 ];
 export const heroS = (t: number) => track(HERO_KEYS, t);
 export const comfortS = (t: number) => track(COMFORT_KEYS, t);
@@ -219,7 +221,7 @@ export const heroBody = (t: number): Body => {
   const drag = bell(t, 6.7, 7.4, 10.2, 10.9), strap = bell(t, 20.3, 20.9, 22.2, 22.8), teth = bell(t, 33.75, 34.1, 34.3, 34.8);
   const lean = 0.15 + 0.55 * Math.max(drag, strap, teth * 0.6) + 0.08 * Math.sin(t * 5) * Math.max(drag, strap);
   const crouch = Math.max(bell(t, 31.9, 32.1, 32.5, 32.75) * 0.75, bell(t, 13.3, 13.5, 13.8, 14.0) * 0.15);
-  const open = smooth(win(t, 37.65, 38.15)); // shoulders open on the landing
+  const open = smooth(win(t, LANDING_AT, LANDING_AT + 0.5)); // shoulders open on the landing
   const base = poseBody({ s, face: 1, lean: lean * (1 - open), crouch, t, up: open * 0.6, trem: Math.max(drag, strap) * 0.3 });
   let { haL, haR } = base;
   const hook = packOf(base).hook;
@@ -347,8 +349,11 @@ export const spoolAt = (t: number): V3 => {
   if (u < 1) return [lerp(held[0], land[0], u), lerp(held[1], land[1], u) - Math.sin(Math.PI * u) * 260, lerp(held[2], land[2], u)];
   return land;
 };
-// the alarm (BED): on the tread beside the mat; rings from arrival until Hero taps it (32.25), stays there
-export const alarmAt = (t: number) => ({ p: onStep(PROPS[8].target + 1, -8, 0, 60), ring: t > PROPS[8].arrive + 0.3 && t < 32.25 ? 1 : 0, on: t >= PROPS[8].send });
+// The alarm sits beside the mat and slides into the rear catch as the mat rolls away.
+export const alarmAt = (t: number) => {
+  const away = smooth(win(t, 32.25, 32.95));
+  return { p: onStep(PROPS[8].target, -6, 0, lerp(64, -86, away)), ring: t > PROPS[8].arrive + 0.3 && t < 32.25 ? 1 : 0, on: t >= PROPS[8].send };
+};
 
 // ── the camera ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 // a locked lens (focal = 1700 px; the z = 0 plane maps 1:1 at zoom 1) that tracks Hero up the flight: Hero's feet held at about
@@ -383,22 +388,40 @@ export const CALLOUTS: { t0: number; t1: number; text: string; who: 0 | 1 }[] = 
 export const CALLOUT_BOX = { x: 295, y: 1360, w: 450, h: 80 } as const;
 const P1 = (x: number) => Math.round(x * 10) / 10;
 const fit = (text: string, size: number, min: number, w: number) => { let s = size; while (s > min && measure(text, s) > w) s--; return s; };
-export const TAG = { h: 40, size: 22, gap: 18 } as const;
+export const TAG = { h: 40, size: 22, gap: 21 } as const;
+// Half-width of the swept v02 head, including its crest, in scene units.
+export const HEAD_RADIUS = 33;
 // a label rides above its actor's head (eased over ±0.2 s so it never jitters); Comfort's hides while he is off screen
 const baseTag = (t: number, who: 0 | 1) => {
   let ax = 0, ay = 0, w = 0;
   for (let k = -6; k <= 6; k++) {
     const tt = clamp(t + k / 30, 0, END - 1e-3), b = bodies(tt)[who], p = project(b.head, tt);
-    const ww = 7 - Math.abs(k); ax += p.x * ww; ay += (p.y - L.head * p.k) * ww; w += ww;
+    const ww = 7 - Math.abs(k); ax += p.x * ww; ay += (p.y - HEAD_RADIUS * p.k) * ww; w += ww;
   }
-  const label = LABELS[who], size = TAG.size, tw = measure(label, size) + 30;
-  const cx = clamp(ax / w, 100 + tw / 2, 880 - tw / 2);
-  return { x: cx - tw / 2, y: Math.max(452, ay / w - TAG.gap - TAG.h), w: tw, h: TAG.h, size, label, rawX: ax / w, rawY: ay / w };
+  const label = LABELS[who], size = TAG.size, tw = measure(label, size) + 30 + 1.5 * (label.length - 1);
+  // Move to the clear side before the LATER sign or the other climber passes under the label.
+  const door = who === 0 ? bell(t, 25.9, 26.5, 28.95, 29.62) : 0;
+  const spool = who === 0 ? bell(t, 4.62, 5.23, 6.16, 6.65) : 0;
+  const pass = bell(t, 32.85, 33.46, 35.83, 36.65);
+  const shift = -door * 172 - spool * 62 + pass * (who ? 95 : -155);
+  const cx = clamp(ax / w + shift, 100 + tw / 2, 880 - tw / 2);
+  const head = project(bodies(t)[who].head, t);
+  let top = Math.min(ay / w, head.y - HEAD_RADIUS * head.k);
+  if (door > 0) {
+    const sign = project(add(propAt(6, t).p, [0, -266, 2]), t);
+    top = lerp(top, Math.min(top, sign.y - 22), door);
+  }
+  return { x: cx - tw / 2, y: Math.max(452, top - TAG.gap - TAG.h), w: tw, h: TAG.h, size, label, rawX: ax / w, rawY: ay / w };
 };
 // the two labels never overlap: while they share x, COMFORT's lifts to sit TAG.h + 8 above HERO's (eased by the horizontal overlap,
 // so it never jumps); if the 452 floor stops it, HERO's drops by the remainder
 export const tagRect = (t: number, who: 0 | 1) => {
   const h = baseTag(t, 0), c = baseTag(t, 1);
+  // When the actors cross, raise both tags above the higher head before they slide back.
+  const crossing = bell(t, 35.48, 35.8, 36.35, 37.12);
+  const top = Math.min(c.y, h.y);
+  c.y = lerp(c.y, top, crossing);
+  h.y = lerp(h.y, top, crossing);
   const ox = clamp((Math.min(h.x + h.w, c.x + c.w) - Math.max(h.x, c.x) + 48) / 40); // full push from 8 px before they touch
   const push = ox * Math.max(0, TAG.h + 8 - (h.y - c.y));
   const cy = Math.max(452, c.y - push), rest = push - (c.y - cy);
@@ -422,7 +445,7 @@ const Tag: React.FC<{ t: number; who: 0 | 1 }> = ({ t, who }) => {
     <g opacity={P1(k * 100) / 100} fontFamily={sans} fontWeight={800}>
       <rect x={P1(r.x)} y={P1(r.y)} width={P1(r.w)} height={r.h} rx={20} fill="rgba(6,8,14,0.86)" stroke={`rgb(${c})`} strokeWidth={3} style={{ filter: `drop-shadow(0 0 8px rgba(${c},0.8))` }} />
       <text x={P1(cx)} y={P1(r.y + 28)} textAnchor="middle" fontSize={r.size} fill="#FFFFFF" letterSpacing={1.5}>{r.label}</text>
-      <path d={`M ${P1(cx - 8)} ${P1(r.y + r.h)} L ${P1(cx)} ${P1(r.y + r.h + 10)} L ${P1(cx + 8)} ${P1(r.y + r.h)} Z`} fill={`rgb(${c})`} />
+      <line x1={P1(clamp(r.rawX, r.x + 18, r.x + r.w - 18))} y1={P1(r.y + r.h)} x2={P1(r.rawX)} y2={P1(r.rawY - 5)} stroke={`rgb(${c})`} strokeWidth={3} strokeLinecap="round" />
     </g>
   );
 };
@@ -503,7 +526,7 @@ export const SFX_AT = (() => {
   list.push(q("clank", PROPS[6].arrive + 0.75, 0.2), q("clank", PROPS[6].r1, 0.28)); // the door opens / latches shut
   list.push(q("chime", PROPS[8].arrive + 0.3, 0.2), q("tick", 32.25, 0.22), q("soft-pop", PROPS[8].r1, 0.22)); // alarm · stop · mat rolled
   list.push(q("air-whoosh", TETHER.on, 0.24), q("whoosh", TETHER.unhook[1], 0.28), q("soft-pop", TETHER.palm[1], 0.2));
-  list.push(q("deep-hit", 37.7, 0.3)); // the final footfall on the landing
+  list.push(q("deep-hit", LANDING_AT - 0.05, 0.3)); // 50 ms attack to the impact peak
   list.push(q("soft-pop", PROMPT_AT, 0.25));
   return list.sort((a, b) => a.at - b.at);
 })();
