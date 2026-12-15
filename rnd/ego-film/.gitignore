@@ -1,0 +1,7 @@
+cache/
+takes/
+onnx-community/
+*.dll
+*.obj
+*.exp
+*.lib
