@@ -382,6 +382,8 @@ export const CALLOUTS: { t0: number; t1: number; text: string; who: 0 | 1 }[] = 
   { t0: 0.7, t1: 2.55, text: "TAKE A SEAT", who: 1 },
   { t0: 4.3, t1: 5.6, text: "STILL CLIMBING", who: 0 },
   { t0: 9.6, t1: 11.7, text: "KEEP MOVING", who: 0 },
+  // The climber crosses the sign while it drags up a step.
+  { t0: 18.5, t1: 20.85, text: "SELF DOUBT", who: 1 },
   { t0: 21.0, t1: 23.3, text: "NOT TODAY", who: 0 },
   { t0: 34.7, t1: 36.25, text: "MAKE ROOM", who: 0 },
 ];

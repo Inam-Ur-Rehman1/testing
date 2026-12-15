@@ -4627,7 +4627,7 @@ console.log(JSON.stringify({{ ...Object.fromEntries(Object.entries(R).map(([k, v
         self.assertGreater(res["f0"]["hero"], 2)
         self.assertGreater(res["f0"]["offer"], 2)
         self.assertTrue(all(2 <= w <= 3 for w in res["words"]), res["callouts"])
-        self.assertEqual(res["callouts"], ["TAKE A SEAT", "STILL CLIMBING", "KEEP MOVING", "NOT TODAY", "MAKE ROOM"])
+        self.assertEqual(res["callouts"], ["TAKE A SEAT", "STILL CLIMBING", "KEEP MOVING", "SELF DOUBT", "NOT TODAY", "MAKE ROOM"])
         self.assertEqual(res["stamp"], ["KEEP MOVING UP", [310, 360]])
 
     def test_the_scene_has_no_banned_props_or_extra_people(self):
