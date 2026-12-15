@@ -463,7 +463,35 @@ export const tagRect = (t: number) => {
   }
   const b = bodies(t)[0], label = LABELS[takeAt(t).real ? 1 : 0], size = fit(label, TAG.size, 20, 300), tw = measure(label, size) + 34;
   const cx = clamp(project(b.head).x, 100 + tw / 2, 880 - tw / 2);
-  return { x: cx - tw / 2, y: Math.max(452, acc / w - TAG.gap - TAG.h), w: tw, h: TAG.h, size, label };
+  // FAKE grades: while he holds his A up high the tag rises 100 px on the same eased bell, so it never covers the page
+  const T = takeAt(t), lift = T.kind === "grades" && !T.real ? TAG_LIFT * bell(T.u, ...B.brag) : 0;
+  return { x: cx - tw / 2, y: Math.max(452, acc / w - TAG.gap - TAG.h) - lift, w: tw, h: TAG.h, size, label };
+};
+export const TAG_LIFT = 100;
+// Codex QA Dec 15: IT'S OVER must read at phone width. The 3D screen stays as it is; while he reads, a message bubble pops out of
+// the phone (screen space, tail on the phone) with the same words at 50 px
+export const phoneBubble = (t: number) => {
+  const T = takeAt(t);
+  if (T.kind !== "break") return null;
+  const k = bell(T.u, B.read[0] + 0.05, B.read[1] - 0.1, B.read[2], B.read[3] - 0.15);
+  if (k <= 0.01) return null;
+  const h = bodies(t)[1], p = project([h.haR[0] - 4, h.haR[1] - 48, h.haR[2] + 12]);
+  const size = 50, w = measure(PHONE_MSG, size) + 48, H = 80;
+  const x = clamp(p.x + 52, 100, 1040 - w), y = p.y - 64 * p.k - H - 18;
+  return { x, y, w, h: H, size, k, ax: p.x + 18 * p.k, ay: p.y - 50 * p.k };
+};
+const PhoneBubble: React.FC<{ t: number }> = ({ t }) => {
+  const r = phoneBubble(t);
+  if (!r) return null;
+  const s = 0.8 + 0.2 * r.k, ox = r.x + 26, oy = r.y + r.h;
+  return (
+    <g opacity={P1(r.k * 100) / 100} fontFamily={sans} fontWeight={900} transform={`translate(${P1(ox)} ${P1(oy)}) scale(${P1(s * 1000) / 1000}) translate(${P1(-ox)} ${P1(-oy)})`}
+      style={{ filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.6))" }}>
+      <path d={`M ${P1(r.x + 18)} ${P1(oy - 2)} L ${P1(r.ax)} ${P1(r.ay)} L ${P1(r.x + 54)} ${P1(oy - 2)} Z`} fill="#FFFFFF" />
+      <rect x={P1(r.x)} y={P1(r.y)} width={P1(r.w)} height={r.h} rx={26} fill="#FFFFFF" />
+      <text x={P1(r.x + r.w / 2)} y={P1(r.y + 58)} textAnchor="middle" fontSize={r.size} fill="#0A0C12" letterSpacing={1}>{PHONE_MSG}</text>
+    </g>
+  );
 };
 const Tag: React.FC<{ t: number }> = ({ t }) => {
   const T = takeAt(t), hide = smooth(win(T.i === 0 ? T.u : -1, B.push[0] - 0.25, B.push[0])) + smooth(win(t, PROMPT_AT - 0.2, PROMPT_AT + 0.1));
@@ -510,6 +538,7 @@ const Scene: React.FC<{ race: RaceSpec }> = () => {
       <OffthreadVideo src={staticFile(SCENE_3D)} muted style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 }} />
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
         <Tag t={t} />
+        <PhoneBubble t={t} />
         <Hud t={t} />
       </svg>
     </>

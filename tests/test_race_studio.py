@@ -4571,7 +4571,7 @@ class FakeFriendTests(unittest.TestCase):
     def test_choreography_is_continuous_in_frame_and_matches_the_locked_takes(self):
         D = (ROOT / RACE_DIR).as_posix()
         res = run_bundled(f"""
-import {{ UMB_R, carX, END, TAKES, B, GROUND, L, X, project, bodies, takeAt, cloth, cleanK, mudOn, scoops, papers, weights, WEIGHTS_DOWN, umbrella, pushZoom, PROMPT_AT, SFX_AT, VO_WINDOWS, tagRect, HUD }} from "{D}/FakeFriend.tsx";
+import {{ UMB_R, carX, END, TAKES, B, GROUND, L, X, project, bodies, takeAt, cloth, cleanK, mudOn, scoops, papers, weights, WEIGHTS_DOWN, umbrella, pushZoom, PROMPT_AT, SFX_AT, VO_WINDOWS, tagRect, HUD, phoneBubble }} from "{D}/FakeFriend.tsx";
 const N = Math.round(END * 60), J = ["head", "shL", "shR", "elL", "elR", "haL", "haR", "hip", "knL", "knR", "ftL", "ftR"] as const;
 let pops: any[] = [], out: any[] = [], sink: any[] = [], hud: any[] = [], prev: any = null, prevTake = -1;
 let gripGap = 0, wJump = 0, prevW: any = null, under: any[] = [];
@@ -4599,10 +4599,23 @@ for (let f = 0; f < N; f++) {{
 const at = (t: number) => {{ const p = papers(t, bodies(t)); return p ? p.map((x: any) => [x.mark, Math.round(x.flip * 100) / 100]) : null; }};
 const sfxIn = SFX_AT.filter((s: any) => VO_WINDOWS.some(([a, b]: any) => s.at / 30 > a - 0.1 && s.at / 30 < b + 0.1) && s.volume > 0.22);
 const flyAt = umbrella(PROMPT_AT, bodies(PROMPT_AT)[0]);
+// Codex QA Dec 15: the FAKE FRIEND tag never covers the companion's page in FAKE grades (every frame: >= 25 px clear, top >= 430, no jump)
+let tagClear = 1e9, tagTop = 1e9, tagJump = 0, tagLiftMax = 0, prevTy: number | null = null;
+for (let f = Math.round(36.5 * 60); f < Math.round(42.5 * 60); f++) {{ const t = f / 60, pp = papers(t, bodies(t) as any)!, q = pp[0].p, fl = Math.PI * (1 - pp[0].flip);
+  const cs = [-1, 1].flatMap((a) => [-1, 1].map((b) => project([q[0] + a * 48 * Math.cos(fl), q[1] + b * 64, q[2] - a * 48 * Math.sin(fl)] as any)));
+  const r = tagRect(t), px0 = Math.min(...cs.map((c) => c.x)), px1 = Math.max(...cs.map((c) => c.x)), py0 = Math.min(...cs.map((c) => c.y));
+  if (r.x < px1 && px0 < r.x + r.w) tagClear = Math.min(tagClear, py0 - (r.y + r.h));
+  tagTop = Math.min(tagTop, r.y); if (prevTy !== null) tagJump = Math.max(tagJump, Math.abs(r.y - prevTy)); prevTy = r.y; }}
+const tagRaise = tagRect(38.5).y - tagRect(41.5).y;
+// Codex QA Dec 15: IT'S OVER reads at phone width — the bubble shows at 12.9 / 19.6, >= 44 px type, inside the frame, clear of tag and HUD
+let bubbleBad = 0; const bubbleAt = [12.9, 19.6].map((tt) => {{ const r = phoneBubble(tt); return !!r && r.k > 0.9 && r.size >= 44; }});
+for (let f = 12 * 60; f < 24 * 60; f++) {{ const t = f / 60, r = phoneBubble(t); if (!r) continue; const g = tagRect(t);
+  const hit = (a: any, b: any) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  if (r.x < 100 || r.x + r.w > 1040 || r.y < HUD.y + HUD.h + 20 || hit(r, g) || hit(r, HUD)) bubbleBad++; }}
 const umbGone = [59.1, 59.2, 59.4, 60.9].map((tt) => {{ const u = umbrella(tt, bodies(tt)[0]); if (!u) return true; const p = project(u.grip), r = UMB_R * p.k; return p.x - r > 1080 || p.y + r < 0 || p.x + r < 0; }});
 console.log(JSON.stringify({{ takes: TAKES.map((x: any) => [x.t0, x.kind, x.real]), pops, out: out.length, hud: hud.length, sink: sink.length, pierce, clothReal, cleanReal, reachMin,
   scoopLeft: scoopLeft.length, weightsMoved: weightsMoved.length, umbFriend: umbFriend.length, tagHud: tagHud.length, sfxIn: sfxIn.length,
-  fakeGrades: at(39.0), realGrades: at(47.0), flyY: flyAt ? project(flyAt.grip).y : null, flyX: flyAt ? project(flyAt.grip).x : null, umbGone,
+  tagClear, tagTop, tagJump, tagRaise, bubbleAt, bubbleBad, fakeGrades: at(39.0), realGrades: at(47.0), flyY: flyAt ? project(flyAt.grip).y : null, flyX: flyAt ? project(flyAt.grip).x : null, umbGone,
   push: [pushZoom(4.4), pushZoom(5.2), pushZoom(6.1)], seat: project(bodies(10.2)[0].hip).y, gripGap, wJump, under: under.slice(0, 6), nUnder: under.length,
   car0: [carX(0), carX(6)], armDown: Math.hypot(bodies(11.95)[0].haR[0] - bodies(11.95)[1].head[0], bodies(11.95)[0].haR[1] - bodies(11.95)[1].head[1]) }}));
 """)
@@ -4628,6 +4641,11 @@ console.log(JSON.stringify({{ takes: TAKES.map((x: any) => [x.t0, x.kind, x.real
         self.assertLess(res["gripGap"], 1)
         self.assertLess(res["wJump"], 40)
         self.assertTrue(res["flyY"] < 220 or res["flyX"] > 1080, res)  # the umbrella has cleared the frame before the prompt
+        self.assertGreaterEqual(res["tagClear"], 25)  # Codex QA Dec 15: FAKE FRIEND pill clear of the raised A
+        self.assertGreaterEqual(res["tagTop"], 430)
+        self.assertLess(res["tagJump"], 8)
+        self.assertTrue(90 <= res["tagRaise"] <= 110, res["tagRaise"])
+        self.assertEqual(res["bubbleAt"], [True, True]); self.assertEqual(res["bubbleBad"], 0)
         self.assertEqual(res["umbGone"], [True] * 4)  # Codex QA Dec 15: the whole umbrella (incl. hook/shaft) is off the canvas from 59.10
 
     def test_the_whole_scene_is_the_baked_full_3d_layer(self):
