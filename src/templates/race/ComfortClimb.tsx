@@ -26,7 +26,7 @@ import type { LayoutKit, Sfx } from "./kit";
 //   32.961  BLOCK     Comfort himself steps down into the way and tethers him; he frees the strap, open palm,
 //                     guides him aside (both upright) and steps past                                         MAKE ROOM
 //   36.338  LANDING   the last treads, the lip, shoulders open, one forward step; warm light; KEEP MOVING UP (37.3)
-// Full 3D: the scene is the baked layer from the isolated R&D bench (rnd/tooling-benchmark/ComfortClimb3D.tsx) drawn from the
+// Full 3D: the scene is the baked layer from the isolated R&D bench (ComfortClimb3D.tsx) drawn from the
 // skeletons, prop states and camera below; this file keeps the choreography, the projection and the flat overlays.
 export const END = 40.0; // 2,400 frames (reference 37.014 s × 1.080672)
 export const FPS = 60;
