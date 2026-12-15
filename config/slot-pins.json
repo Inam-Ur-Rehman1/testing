@@ -75,5 +75,9 @@
   "20261215-04": {
     "fixture": "config/fixtures/fake-friend-beyond-the-easy-moments.json",
     "why": "owner Dec 14 4:12 PM PKT scoped green light (Fake Friend vs Real Friend ONLY) + Gemini 4:32 PM PKT Take 2 script lock + Codex Dec 14 measured map; candidate slot 9 AM PKT Dec 15, release only after Codex full AV QA on the exact head and the owner's two-video audit"
+  },
+  "20261215-10": {
+    "fixture": "config/fixtures/fake-friend-beyond-the-easy-moments.json",
+    "why": "owner one-time instruction Dec 15 12:48 PM PKT [ONE-TIME SLOT PIN CHECK: FAKE FRIEND (PR #80) → 3:00 PM PKT (20261215-10)]: owner accepted as is and merged at 348e808 (final master 48c6d0b, SHA-256 bc1db94d…); this single slot only, no rotation or schedule change"
   }
 }
