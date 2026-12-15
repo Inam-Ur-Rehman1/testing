@@ -4571,7 +4571,7 @@ class FakeFriendTests(unittest.TestCase):
     def test_choreography_is_continuous_in_frame_and_matches_the_locked_takes(self):
         D = (ROOT / RACE_DIR).as_posix()
         res = run_bundled(f"""
-import {{ carX, END, TAKES, B, GROUND, L, X, project, bodies, takeAt, cloth, cleanK, mudOn, scoops, papers, weights, WEIGHTS_DOWN, umbrella, pushZoom, PROMPT_AT, SFX_AT, VO_WINDOWS, tagRect, HUD }} from "{D}/FakeFriend.tsx";
+import {{ UMB_R, carX, END, TAKES, B, GROUND, L, X, project, bodies, takeAt, cloth, cleanK, mudOn, scoops, papers, weights, WEIGHTS_DOWN, umbrella, pushZoom, PROMPT_AT, SFX_AT, VO_WINDOWS, tagRect, HUD }} from "{D}/FakeFriend.tsx";
 const N = Math.round(END * 60), J = ["head", "shL", "shR", "elL", "elR", "haL", "haR", "hip", "knL", "knR", "ftL", "ftR"] as const;
 let pops: any[] = [], out: any[] = [], sink: any[] = [], hud: any[] = [], prev: any = null, prevTake = -1;
 let gripGap = 0, wJump = 0, prevW: any = null, under: any[] = [];
@@ -4599,9 +4599,10 @@ for (let f = 0; f < N; f++) {{
 const at = (t: number) => {{ const p = papers(t, bodies(t)); return p ? p.map((x: any) => [x.mark, Math.round(x.flip * 100) / 100]) : null; }};
 const sfxIn = SFX_AT.filter((s: any) => VO_WINDOWS.some(([a, b]: any) => s.at / 30 > a - 0.1 && s.at / 30 < b + 0.1) && s.volume > 0.22);
 const flyAt = umbrella(PROMPT_AT, bodies(PROMPT_AT)[0]);
+const umbGone = [59.1, 59.2, 59.4, 60.9].map((tt) => {{ const u = umbrella(tt, bodies(tt)[0]); if (!u) return true; const p = project(u.grip), r = UMB_R * p.k; return p.x - r > 1080 || p.y + r < 0 || p.x + r < 0; }});
 console.log(JSON.stringify({{ takes: TAKES.map((x: any) => [x.t0, x.kind, x.real]), pops, out: out.length, hud: hud.length, sink: sink.length, pierce, clothReal, cleanReal, reachMin,
   scoopLeft: scoopLeft.length, weightsMoved: weightsMoved.length, umbFriend: umbFriend.length, tagHud: tagHud.length, sfxIn: sfxIn.length,
-  fakeGrades: at(39.0), realGrades: at(47.0), flyY: flyAt ? project(flyAt.grip).y : null, flyX: flyAt ? project(flyAt.grip).x : null,
+  fakeGrades: at(39.0), realGrades: at(47.0), flyY: flyAt ? project(flyAt.grip).y : null, flyX: flyAt ? project(flyAt.grip).x : null, umbGone,
   push: [pushZoom(4.4), pushZoom(5.2), pushZoom(6.1)], seat: project(bodies(10.2)[0].hip).y, gripGap, wJump, under: under.slice(0, 6), nUnder: under.length,
   car0: [carX(0), carX(6)], armDown: Math.hypot(bodies(11.95)[0].haR[0] - bodies(11.95)[1].head[0], bodies(11.95)[0].haR[1] - bodies(11.95)[1].head[1]) }}));
 """)
@@ -4627,6 +4628,7 @@ console.log(JSON.stringify({{ takes: TAKES.map((x: any) => [x.t0, x.kind, x.real
         self.assertLess(res["gripGap"], 1)
         self.assertLess(res["wJump"], 40)
         self.assertTrue(res["flyY"] < 220 or res["flyX"] > 1080, res)  # the umbrella has cleared the frame before the prompt
+        self.assertEqual(res["umbGone"], [True] * 4)  # Codex QA Dec 15: the whole umbrella (incl. hook/shaft) is off the canvas from 59.10
 
     def test_the_whole_scene_is_the_baked_full_3d_layer(self):
         scene = read(f"{RACE_DIR}/FakeFriend.tsx")

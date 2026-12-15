@@ -396,6 +396,7 @@ export const sidewalkMud = (t: number) => { const T = takeAt(t); return T.kind =
 export const pushZoom = (t: number) => { const T = takeAt(t); return T.i === 0 ? lerp(1, B.push[2], smooth(win(T.u, B.push[0], B.push[1]))) : 1; };
 export const PUSH_C = { x: 480, y: 830 } as const; // the push-in centre: both faces and the cloth stay in shot
 export const rainK = (t: number) => { const T = takeAt(t); return T.kind === "rain" ? smooth(win(T.u, B.rain[T.real ? 1 : 0], B.rain[T.real ? 1 : 0] + 0.5)) : 0; };
+export const UMB_R = 430; // world px from the grip to the farthest point of the open umbrella (shaft 150·KS + canopy 150·KS, with margin)
 // the umbrella: closed in his left hand → open over him → (REAL) let go, the wind carries it up and away to the right
 export const umbrella = (t: number, c: Body) => {
   const T = takeAt(t);
@@ -403,8 +404,10 @@ export const umbrella = (t: number, c: Body) => {
   const op = smooth(win(T.u, B.open[T.real ? 1 : 0][0], B.open[T.real ? 1 : 0][1]));
   const held = { grip: c.haL, open: op, tilt: 0.12, flying: 0 };
   if (!T.real || T.u < B.release) return held;
-  const v = clamp((T.u - B.release) / B.fly), arc: V3 = [c.haL[0] + 900 * Math.pow(v, 1.3), c.haL[1] - 1100 * v + 260 * v * v, c.haL[2] - 200 * v];
-  return { grip: T.u < B.release + 0.12 ? c.haL : arc, open: 1, tilt: 0.12 + 1.6 * v, flying: v };
+  // Codex QA Dec 15: the WHOLE umbrella (grip, shaft, hook and canopy, ≤ UMB_R from the grip) is off the canvas by 59.10 s; the wind
+  // keeps carrying it (v is not clamped), so nothing of it hangs at the frame edge under the prompt
+  const v = Math.max(0, (T.u - B.release) / B.fly), arc: V3 = [c.haL[0] + 1500 * Math.pow(v, 1.3), c.haL[1] - 1300 * v + 260 * v * v, c.haL[2] - 200 * Math.min(v, 1)];
+  return { grip: T.u < B.release + 0.12 ? c.haL : arc, open: 1, tilt: 0.12 + 1.6 * Math.min(v, 1), flying: Math.min(v, 1) };
 };
 // the phone (both breakup takes): in the friend's right hand from the reset; the screen reads IT'S OVER once it buzzes
 export const PHONE_MSG = "IT'S OVER";
