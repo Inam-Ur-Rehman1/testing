@@ -4614,9 +4614,16 @@ const words = C.CALLOUTS.map((c: any) => c.text.split(" ").length);
 console.log(JSON.stringify({{ ...Object.fromEntries(Object.entries(R).map(([k, v]: any) => [k, v.slice(0, 6).concat(v.length > 6 ? [["…", v.length]] : [])])),
   counts: Object.fromEntries(Object.entries(R).map(([k, v]: any) => [k, v.length])), staged, kept, f0, words, bodies: C.bodies(5).length, labels: C.LABELS,
   landing: [C.heroS(C.LANDING_AT), C.LAST + 1, C.LANDING_AT, C.PROMPT_AT],
+  // The leg crosses the sign. Count only fully visible frames, excluding the callout fades.
+  // The strap finishes pulling the sign at 20.5 s, at the end of step 16.
+  doubtGaps: Array.from({{length: 1230 - 1122 + 1}}, (_, i) => (1122 + i) / 60).filter(t => {{
+    const active = C.CALLOUTS.find(c => t >= c.t0 && t < c.t1);
+    return active?.text !== "SELF DOUBT" || t < active.t0 + 0.15 || t > active.t1 - 0.2;
+  }}),
   stamp: [C.PROMPT, C.STAMP_Y], callouts: C.CALLOUTS.map((c: any) => c.text) }}));
 """)
         step, lip, contact, reveal = res["landing"]
+        self.assertEqual(res["doubtGaps"], [], "SELF DOUBT must remain readable at 18.70–20.50 s")
         self.assertEqual(step, lip)
         self.assertLess(contact, reveal)
         self.assertEqual(res["counts"], {k: 0 for k in res["counts"]}, {k: v for k, v in res.items() if k in res["counts"] and v})
