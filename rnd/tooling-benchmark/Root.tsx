@@ -1,3 +1,4 @@
+import { EgoTalent3D } from "./EgoTalent3D";
 import React from "react";
 import { Composition } from "remotion";
 import { NoiseBench } from "./NoiseBench";
@@ -42,5 +43,6 @@ export const BenchmarkRoot: React.FC = () => (
     <Composition id="rnd-fake-friend" component={FakeFriend3D} width={FF3D.w} height={FF3D.h} fps={FPS} durationInFrames={FF3D.frames} />
     {/* Comfort Climb's baked full-3D scene layer (40.0 s, opaque): see ComfortClimb3D.tsx and bake-comfort-climb.sh */}
     <Composition id="rnd-comfort-climb" component={ComfortClimb3D} width={CC3D.w} height={CC3D.h} fps={FPS} durationInFrames={CC3D.frames} />
+    <Composition id="rnd-ego-talent" component={EgoTalent3D} width={1080} height={1920} fps={60} durationInFrames={2430} />
   </>
 );
