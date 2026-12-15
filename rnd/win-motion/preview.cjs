@@ -6,7 +6,7 @@ const {sin,cos,PI,sqrt,exp}=Math, tau=2*PI
 let seed=48,rand=()=>((seed=seed*16807%2147483647)/2147483647)
 let motes=Array.from({length:180},()=>[rand(),rand(),rand(),rand()])
 const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>(x=clamp(x),x*x*(3-2*x)),lerp=(a,b,u)=>a+(b-a)*u
-const mod=(x,n)=>((x%n)+n)%n
+const {runner,trackSpeed,stride,mod}=require('./stride.cjs')
 function gradient(x,y,X,Y,...cols){let m=g.createLinearGradient(x,y,X,Y);cols.forEach((s,i)=>m.addColorStop(i/(cols.length-1),s));return m}
 function box(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
 function disk(x,y,r,color,ry=r){g.beginPath();g.ellipse(x,y,r,ry,0,0,tau);g.fillStyle=color;g.fill()}
@@ -36,10 +36,10 @@ function stadium(t){
  box(0,439,540,530,gradient(0,439,0,960,'#223950','#14273b','#060f1f','#050811'))
  for(let [y,h] of [[452,2],[555,3],[691,4],[880,7]]){
    box(0,y,540,h,'#a5c4d0a1')
-   let x=mod(30-t*(920+1.03*(y-450)),825)-105
+   let x=mod(30-t*(trackSpeed(y)),825)-105
    poly([[x,y+4],[x+17,y+4],[x+6,y+32],[x-11,y+32]],'#c6e2e585')
  }
- for(let [a,b,z,v] of motes)box(mod(a*660-t*(530+1380*b),660)-110,447+506*b,90*z,.35+v,'#95cbf522')
+ for(let [a,b,z,v] of motes)box(mod(a*660-t*(trackSpeed(447+506*b)),660)-110,447+506*b,90*z,.35+v,'#95cbf522')
  for(let [a,b,z,v] of motes.slice(0,53))disk(mod(670*a-t*105*z,670)-65,240+390*b-23*sin(t+a*7),.3+v*1.1,'#ffe7bc88')
 }
 function type(t){
@@ -52,8 +52,8 @@ function type(t){
 const near={y:830,z:0,c:'#ff9c17',hi:'#ffdf65',rgb:'255,118,18',low:'#c94705'}
 const far={y:516,z:1.12,c:'#07dfec',hi:'#9cfcff',rgb:'0,217,255',low:'#007cb0'}
 function pose(t,front){
- const a=front?near:far, push=ease((t-1.15)/2.27),x=front?158+178*push:354-214*push
- const phase=mod(t*1.68+(front?.02:.34),1),lean=(front?.43:.34)+.08*sin(push*PI)
+ const a=front?near:far, {push,x,cycles}=runner(t,front)
+ const phase=mod(cycles,1),lean=(front?.43:.34)+.08*sin(push*PI)
  const lift=.056*cos(4*PI*(phase-.202)),hip=[0,.88+lift,a.z],shoulder=[.455*sin(lean),hip[1]+.455*cos(lean),a.z]
  const head=[shoulder[0]+.107,shoulder[1]+.261,a.z],legs=[],arms=[]
  for(let sign of [-1,1]){
@@ -63,8 +63,14 @@ function pose(t,front){
    let j=knots.findIndex(k=>k[0]>u)-1,p=knots[j],q=knots[j+1],v=(u-p[0])/(q[0]-p[0])
    function val(i){let prev=knots[j-1]||knots[9],next=knots[j+2]||knots[1]
     return lerp(p[i],q[i],ease(v))+.5*v*(1-v)*((1-v)*(q[i]-prev[i])-v*(next[i]-p[i]))}
-   let foot=[val(1),Math.max(val(2),.063+.16*Math.max(0,-sin(val(3)))),z],dx=foot[0],dy=foot[1]-hip[1],dist=Math.hypot(dx,dy),k=sqrt(Math.max(.0004,.475**2-dist**2/4))/dist
-   legs.push([hip,[dx*.5-dy*k,hip[1]+dy*.5+dx*k,z],foot,val(3)])
+   // Keep the sole planted against lane markings until toe-off.
+   const ankleX=.237-stride*(u>.9?u-1:u)
+   const lock=1-ease((u-.11)/.084)+ease((u-.937)/.063)
+   const angle=val(3)*(1-ease((u-.94)/.06))
+   const ground=.063*cos(angle)+Math.max(-.16*sin(angle),.059*sin(angle))
+   const heel=Math.max(ground,lerp(val(2),.063,lock))
+   let foot=[lerp(val(1),ankleX,lock),heel,z],dx=foot[0],dy=foot[1]-hip[1],dist=Math.hypot(dx,dy),k=sqrt(Math.max(.0004,.475**2-dist**2/4))/dist
+   legs.push([hip,[dx*.5-dy*k,hip[1]+dy*.5+dx*k,z],foot,angle])
    let swing=sin(tau*(u-.018)),s=[shoulder[0]+swing*.036,shoulder[1],a.z+sign*.087]
    let elbow=[s[0]+.326*sin(.04+swing*1.19),s[1]-.326*cos(.04+swing*1.19),s[2]],th=1.36+swing*1.05
    let hand=[elbow[0]+.323*sin(th),elbow[1]-.323*cos(th),s[2]+.024*sign]
@@ -78,9 +84,9 @@ function athlete(t,front,shadow=false){
  if(shadow){
   halo(x,y,sc*.84,'0,0,0',.93,.105);halo(x,y+3,sc*.67,a.rgb,.23,.05)
   for(let leg of legs){
-   let [u,v]=P(leg[2]),power=clamp(1-(leg[2][1]-.067)*4)
-   halo(u,y,sc*.24,'0,0,0',power*.8,.17)
-   for(let i=0;i<10;i++){let b=motes[i],f=mod(1.68*t+(front?.02:.34)+(leg===legs[1]?0:.5)-.15,1)*4
+   let [u,v]=P(leg[2]),power=clamp(1-(leg[2][1]-.063)*4)
+   halo(u+sc*.04,P([0,0,leg[2][2]])[1],sc*.24,'0,0,0',power*.8,.17)
+   for(let i=0;i<10;i++){let b=motes[i],f=mod(runner(t,front).cycles+(leg===legs[1]?0:.5)-.15,1)*4
     if(f<1){let ex=x-sc*(.38+f*(.49+b[0])),ey=y-sc*(f*(1-f)*b[1]*.58)
      g.globalAlpha=(1-f)*.93;line(ex,ey,ex+3+b[2]*7,ey-2,a.hi,1+b[3]);g.globalAlpha=1}}
   }
@@ -135,4 +141,5 @@ async function run(){
   for(let i=0;i<240;i++){draw(i/60);if(!process.stdout.write(c.data()))await new Promise(r=>process.stdout.once('drain',r))}
  }else{for(let k of process.argv.slice(3)){draw(+k);fs.writeFileSync('/tmp/win-'+k+'.png',c.toBuffer('image/png'))}}
 }
-run()
+if(require.main===module)run()
+module.exports={pose}
