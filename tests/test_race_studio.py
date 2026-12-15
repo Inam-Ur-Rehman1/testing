@@ -4564,7 +4564,7 @@ class FakeFriendTests(unittest.TestCase):
         self.assertIn('"fake-friend": FIXED_WIDE', read(f"{RACE_DIR}/spec.ts"))
         pins = json.loads((ROOT / "config/slot-pins.json").read_text(encoding="utf-8"))
         keys = [k for k, v in pins.items() if v.get("fixture", "").endswith("fake-friend-beyond-the-easy-moments.json")]
-        self.assertEqual(keys, ["20261215-04"])
+        self.assertEqual(keys, ["20261215-04", "20261215-10"])  # 9 AM candidate + owner one-time 3 PM pin (Dec 15 12:48 PM PKT)
         video, res, _ = gen.fixture_video(pins[keys[0]], keys[0])
         self.assertTrue(gen.passed(res), res)
 
