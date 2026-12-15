@@ -4521,7 +4521,7 @@ class ComfortClimbTests(unittest.TestCase):
               "His next step stays forward.", "A shortcut takes its place.", "Then comes one more screen.", "The doubts block his way.",
               "One obstacle gives way.", "He keeps his foot moving.", "The easy exit opens.", "He chooses the stairs.",
               "Another offer waits ahead.", "The landing is close now.", "It rolls away.", "Comfort blocks the way.",
-              "Hero steps past him.", "Keep moving up."]
+              "Discipline steps past him.", "Keep moving up."]
 
     def test_the_fixture_matches_the_measured_runtime_and_passes_its_checks(self):
         v = json.loads(self.FIX.read_text(encoding="utf-8"))
