@@ -76,7 +76,19 @@ export function EgoTalent3D(){
   const phase=drill-done, sweep=Math.sin(phase*Math.PI);
   const bookX=-121+94*ramp(31.3,.75),bookY=106-126*ramp(31.3,.75)-26*Math.sin(Math.PI*ramp(31.3,.75));
   const hand:V3=[30+write*(18+wave*10)+page*34,-8-12*write+rest*2-page*38,86+write*37-page*17];
-  const other:V3=[-28-53*reach-4*final,-8-46*(lift+final)-12*reach,84+40*final];
+  // The near edge stays between the fingers, including while the page turns.
+  const slide=14*ease((t+.28)/2.36);
+  const sheet:V3=[-52,-5-lift*50,101-slide];
+  const result:V3=[-57,-4-final*70,137];
+  const takeResult=ramp(34.65,.45);
+  const pinch=1-ramp(9.68,.32);
+  const other:V3=[-28-53*reach,-8-12*reach,84];
+  for(const axis of [0,1,2] as const) {
+    const edge=sheet[axis]+[25.5-15*crush,-3,0][axis];
+    other[axis]+=pinch*(edge-other[axis]);
+    const grip=result[axis]+[29,-3,0][axis];
+    other[axis]+=takeResult*(grip-other[axis]);
+  }
   if(carry>0){
     other[0]+=carry*(bookX+25-other[0]);
     other[1]+=carry*(bookY-other[1]);
@@ -85,15 +97,17 @@ export function EgoTalent3D(){
   const ego=pupil(rest,stand,hand,other,.55-.67*hold(8.8,35));
   ego.head[1]+=3*Math.sin(t*3)+8*hold(2.45,4.2)+6*write;
   ego.head[0]+=9*hold(4.6,8.5)-8*final;
-  const talent=pupil(1,0,[-18,-9,83],[16,-10,78],-.22);
+  const awake=hold(4.85,7.55);
+  const talent=pupil(1-awake,0,[-18+61*awake,-9-20*awake,83],[16-39*awake,-10,78],-.22);
   talent.head[1]+=1.6*Math.sin(t*2);
   const warm=ramp(35.1,.5), red=ramp(9.9,.6)-warm;
   const wall="#"+new Color("#294563").lerp(new Color("#642339"),red).lerp(new Color("#c58246"),warm).getHexString();
-  const push=hold(2.1,4.4), rival=hold(4.8,7.6), solo=hold(8.78,34.7);
+  // Cut directly into each insert. A pan across the desks clips the other pupil.
+  const push=Number(t>=2.1&&t<4.8), rival=Number(t>=4.8&&t<8), solo=Number(t>=8.8&&t<35.1);
   const close=hold(14.4,22.1),timer=hold(25,27.2),score=hold(27.5,29.4);
-  const reveal=hold(35.1,36.7)+hold(38.2,39);
+  const reveal=Number((t>=35.1&&t<37.1)||(t>=38.2&&t<39.4));
   const zoom=1+.69*push+.85*rival+.89*solo+1.04*close+.42*timer+.84*score+1.3*reveal;
-  const cx=540-225*push+195*rival-249*solo+52*close+7*timer+42*score-286*reveal;
+  const cx=540-261*push+213*rival-249*solo+52*close+7*timer+42*score-286*reveal;
   const cy=960+182*push+274*rival+189*solo+17*(close+timer+score)+190*reveal-144*stand;
   const answer=t<16.3||t>22.6?"":t<16.94?"54":t<18.5?"54 ×":t<20.35?"56 ✓":"12";
   const question=t<14.6||t>29.8?"":t<20.15?"7 × 8":t<22.6?"√144":(2+done%8)+" × "+(3+done%7);
@@ -120,8 +134,8 @@ export function EgoTalent3D(){
           <pointLight position={[-70,95,8]} color="#ff3025" intensity={9000+red*20000}/>
           {cast&&<SignatureActor rig={cast.hero} body={ego} t={t}/>}
           <Card at={[0,-161-stand*39,0]} w={88} h={26} label="EGO" paper="#a32835" ink="white"/>
-          <Card at={[-52,-5-lift*50,87]} w={51-30*crush} h={62-42*crush} label={lift>.2?"C":""} tilt={-1.53*(1-lift)} ink="#c02036"/>
-          <Card at={[-57,-4-final*54,125]} w={58} h={63} label={final>.1?"A++":""} tilt={-1.53*(1-final)} ink="#147551"/>
+          <Card at={sheet} w={51-30*crush} h={62-42*crush} label="C" tilt={-Math.PI/2*(1-lift)} ink="#c02036"/>
+          <Card at={result} w={58} h={63} label="A++" tilt={-Math.PI/2*(1-final)} ink="#147551"/>
           <Card at={[-89,-18,107]} w={48} h={29} label={String(60-done).padStart(2,"0")} paper="#101c2d" ink="#ffb149"/>
           {block(86,-24,53,5,50,6,"#674631")}
           <Card at={[79,-51,64]} w={61} h={39} label={question} tilt={-Math.PI*Math.sin(Math.PI*page)*.46}/>
@@ -139,13 +153,13 @@ export function EgoTalent3D(){
         </group>
         <group position={[730,-1345,0]} scale={1.48}>
           <Desk/>
-          {cast&&<SignatureActor rig={cast.comfort} body={talent} t={t} rival asleep/>}
-          <Card at={[0,-116,0]} w={118} h={25} label="TALENT" paper="#46536c" ink="white"/>
+          {cast&&<SignatureActor rig={cast.comfort} body={talent} t={t} rival asleep={awake<.35}/>}
+          <Card at={[0,-116-45*awake,0]} w={118} h={25} label="TALENT" paper="#46536c" ink="white"/>
           <Card at={[74,-35,88]} w={58} h={66} label="A+" ink="#147551" tilt={-.19}/>
         </group>
       </group>
     </ThreeCanvas>
     <div style={{...hud,top:230,background:"#091120",padding:"12px 0",fontSize:70,lineHeight:1,color:"#fff3c4"}}>{t>=END_PROMPT.at?END_PROMPT.text:HEADER.join(" ")}</div>
-    {shot.callout&&shot.n!==14&&<div style={{...hud,top:1610,fontSize:40,background:"#091120ed",padding:"12px 0"}}>{shot.callout}</div>}
+    {shot.callout&&shot.n!==14&&<div style={{...hud,top:330,fontSize:40,background:"#091120ed",padding:"6px 0"}}>{shot.callout}</div>}
   </AbsoluteFill>;
 }
