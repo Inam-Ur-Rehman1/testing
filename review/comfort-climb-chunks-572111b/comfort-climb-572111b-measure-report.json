@@ -1,0 +1,355 @@
+{
+ "streams": [
+  {
+   "index": 0,
+   "codec_name": "h264",
+   "profile": "High",
+   "codec_type": "video",
+   "width": 1080,
+   "height": 1920,
+   "pix_fmt": "yuv420p",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "color_primaries": "bt709",
+   "r_frame_rate": "60/1",
+   "avg_frame_rate": "60/1",
+   "duration": "40.000000",
+   "bit_rate": "5218818",
+   "nb_read_frames": "2400"
+  },
+  {
+   "index": 1,
+   "codec_name": "aac",
+   "profile": "LC",
+   "codec_type": "audio",
+   "sample_rate": "48000",
+   "channels": 2,
+   "r_frame_rate": "0/0",
+   "avg_frame_rate": "0/0",
+   "duration": "40.000000",
+   "bit_rate": "191901",
+   "nb_read_frames": "1875"
+  }
+ ],
+ "format": {
+  "duration": "40.000000",
+  "size": "27119388",
+  "bit_rate": "5423877"
+ },
+ "loudness": {
+  "integrated": "",
+  "lra": "2.1 LU",
+  "true_peak": "-3.7 dBFS"
+ },
+ "audio_decoded_s": 40.0,
+ "sample_peak_dbfs": -3.7899999618530273,
+ "clipped_samples_ge_0dbfs": 0,
+ "silences_ge_1s_below_-45dB": [],
+ "first_audio_above_-45dB_s": 0.0,
+ "vo_placement": [
+  {
+   "clip": "comfortclimb-v1.mp3",
+   "measured_start_s": 0.151,
+   "clip_decoded_s": 2.0,
+   "measured_end_s": 2.151,
+   "last_signal_above_-60dBFS_global_s": 2.0518,
+   "norm_corr": 0.74,
+   "fixture_at": 0.15,
+   "text": "Comfort makes the first offer."
+  },
+  {
+   "clip": "comfortclimb-v2.mp3",
+   "measured_start_s": 2.901,
+   "clip_decoded_s": 1.44,
+   "measured_end_s": 4.341,
+   "last_signal_above_-60dBFS_global_s": 4.2537,
+   "norm_corr": 0.931,
+   "fixture_at": 2.9,
+   "text": "He keeps climbing."
+  },
+  {
+   "clip": "comfortclimb-v3.mp3",
+   "measured_start_s": 4.701,
+   "clip_decoded_s": 2.16,
+   "measured_end_s": 6.861,
+   "last_signal_above_-60dBFS_global_s": 6.7258,
+   "norm_corr": 0.914,
+   "fixture_at": 4.7,
+   "text": "The screen wants his attention."
+  },
+  {
+   "clip": "comfortclimb-v4.mp3",
+   "measured_start_s": 7.201,
+   "clip_decoded_s": 2.24,
+   "measured_end_s": 9.441,
+   "last_signal_above_-60dBFS_global_s": 9.295,
+   "norm_corr": 0.81,
+   "fixture_at": 7.2,
+   "text": "Now something pulls him back."
+  },
+  {
+   "clip": "comfortclimb-v5.mp3",
+   "measured_start_s": 9.7843,
+   "clip_decoded_s": 2.08,
+   "measured_end_s": 11.8643,
+   "last_signal_above_-60dBFS_global_s": 11.7201,
+   "norm_corr": 0.912,
+   "fixture_at": 9.78,
+   "text": "His next step stays forward."
+  },
+  {
+   "clip": "comfortclimb-v6.mp3",
+   "measured_start_s": 12.2677,
+   "clip_decoded_s": 2.0,
+   "measured_end_s": 14.2677,
+   "last_signal_above_-60dBFS_global_s": 14.0959,
+   "norm_corr": 0.902,
+   "fixture_at": 12.27,
+   "text": "A shortcut takes its place."
+  },
+  {
+   "clip": "comfortclimb-v7.mp3",
+   "measured_start_s": 14.6177,
+   "clip_decoded_s": 2.08,
+   "measured_end_s": 16.6977,
+   "last_signal_above_-60dBFS_global_s": 16.6151,
+   "norm_corr": 0.954,
+   "fixture_at": 14.62,
+   "text": "Then comes one more screen."
+  },
+  {
+   "clip": "comfortclimb-v8.mp3",
+   "measured_start_s": 17.051,
+   "clip_decoded_s": 1.92,
+   "measured_end_s": 18.971,
+   "last_signal_above_-60dBFS_global_s": 18.8841,
+   "norm_corr": 0.92,
+   "fixture_at": 17.05,
+   "text": "The doubts block his way."
+  },
+  {
+   "clip": "comfortclimb-v9.mp3",
+   "measured_start_s": 19.3177,
+   "clip_decoded_s": 1.92,
+   "measured_end_s": 21.2377,
+   "last_signal_above_-60dBFS_global_s": 21.1195,
+   "norm_corr": 0.903,
+   "fixture_at": 19.32,
+   "text": "One obstacle gives way."
+  },
+  {
+   "clip": "comfortclimb-v10.mp3",
+   "measured_start_s": 21.5843,
+   "clip_decoded_s": 1.68,
+   "measured_end_s": 23.2643,
+   "last_signal_above_-60dBFS_global_s": 23.1311,
+   "norm_corr": 0.908,
+   "fixture_at": 21.59,
+   "text": "He keeps his foot moving."
+  },
+  {
+   "clip": "comfortclimb-v11.mp3",
+   "measured_start_s": 23.6177,
+   "clip_decoded_s": 1.92,
+   "measured_end_s": 25.5377,
+   "last_signal_above_-60dBFS_global_s": 25.3639,
+   "norm_corr": 0.933,
+   "fixture_at": 23.62,
+   "text": "The easy exit opens."
+  },
+  {
+   "clip": "comfortclimb-v12.mp3",
+   "measured_start_s": 25.8843,
+   "clip_decoded_s": 1.6,
+   "measured_end_s": 27.4843,
+   "last_signal_above_-60dBFS_global_s": 27.4843,
+   "norm_corr": 0.945,
+   "fixture_at": 25.89,
+   "text": "He chooses the stairs."
+  },
+  {
+   "clip": "comfortclimb-v13.mp3",
+   "measured_start_s": 27.851,
+   "clip_decoded_s": 1.84,
+   "measured_end_s": 29.691,
+   "last_signal_above_-60dBFS_global_s": 29.691,
+   "norm_corr": 0.947,
+   "fixture_at": 27.85,
+   "text": "Another offer waits ahead."
+  },
+  {
+   "clip": "comfortclimb-v14.mp3",
+   "measured_start_s": 30.0343,
+   "clip_decoded_s": 1.76,
+   "measured_end_s": 31.7943,
+   "last_signal_above_-60dBFS_global_s": 31.6903,
+   "norm_corr": 0.91,
+   "fixture_at": 30.04,
+   "text": "The landing is close now."
+  },
+  {
+   "clip": "comfortclimb-v15.mp3",
+   "measured_start_s": 32.151,
+   "clip_decoded_s": 1.44,
+   "measured_end_s": 33.591,
+   "last_signal_above_-60dBFS_global_s": 33.487,
+   "norm_corr": 0.971,
+   "fixture_at": 32.15,
+   "text": "It rolls away."
+  },
+  {
+   "clip": "comfortclimb-v16.mp3",
+   "measured_start_s": 33.951,
+   "clip_decoded_s": 1.76,
+   "measured_end_s": 35.711,
+   "last_signal_above_-60dBFS_global_s": 35.5933,
+   "norm_corr": 0.904,
+   "fixture_at": 33.95,
+   "text": "Comfort blocks the way."
+  },
+  {
+   "clip": "comfortclimb-v17.mp3",
+   "measured_start_s": 36.0677,
+   "clip_decoded_s": 1.68,
+   "measured_end_s": 37.7477,
+   "last_signal_above_-60dBFS_global_s": 37.5997,
+   "norm_corr": 0.869,
+   "fixture_at": 36.06,
+   "text": "Hero steps past him."
+  },
+  {
+   "clip": "comfortclimb-v18.mp3",
+   "measured_start_s": 38.0843,
+   "clip_decoded_s": 1.36,
+   "measured_end_s": 39.4443,
+   "last_signal_above_-60dBFS_global_s": 39.2247,
+   "norm_corr": 0.956,
+   "fixture_at": 38.09,
+   "text": "Keep moving up."
+  }
+ ],
+ "first_audible_adam_word_s": 0.241,
+ "vo_gaps_s": [
+  0.849,
+  0.447,
+  0.475,
+  0.489,
+  0.548,
+  0.522,
+  0.436,
+  0.434,
+  0.465,
+  0.487,
+  0.52,
+  0.367,
+  0.343,
+  0.461,
+  0.464,
+  0.474,
+  0.485
+ ],
+ "max_vo_gap_s": 0.849,
+ "last_word_end_s": 39.2247,
+ "max_placement_error_s": 0.0077,
+ "frame0": {
+  "mean_luma_f0": 25.4,
+  "mean_luma_0.5s": 25.4,
+  "f0_vs_0.5s_brightness": 1.001,
+  "zoneB_pixels_changed_0_to_0.1s_pct": 5.02
+ },
+ "beats": [
+  [
+   0.0,
+   "F0 OFFER stool"
+  ],
+  [
+   1.6,
+   "TAKE A SEAT"
+  ],
+  [
+   3.3,
+   "PHONE"
+  ],
+  [
+   4.8,
+   "STILL CLIMBING"
+  ],
+  [
+   6.6,
+   "spool lands"
+  ],
+  [
+   8.5,
+   "loops on pack"
+  ],
+  [
+   9.0,
+   "insert hold"
+  ],
+  [
+   10.6,
+   "KEEP MOVING release"
+  ],
+  [
+   12.6,
+   "LATER clock"
+  ],
+  [
+   16.3,
+   "SCREEN folded"
+  ],
+  [
+   18.7,
+   "EXCUSES / DOUBT"
+  ],
+  [
+   20.2,
+   "strap drag"
+  ],
+  [
+   22.4,
+   "NOT TODAY unhook"
+  ],
+  [
+   24.6,
+   "DOOR alcove"
+  ],
+  [
+   26.0,
+   "door closed"
+  ],
+  [
+   28.6,
+   "FOOD tray"
+  ],
+  [
+   31.6,
+   "BED mat + alarm"
+  ],
+  [
+   32.9,
+   "mat away"
+  ],
+  [
+   34.2,
+   "tether"
+  ],
+  [
+   35.3,
+   "open palm / aside"
+  ],
+  [
+   36.6,
+   "LANDING"
+  ],
+  [
+   37.9,
+   "KEEP MOVING UP"
+  ],
+  [
+   39.98,
+   "last frame"
+  ]
+ ]
+}
