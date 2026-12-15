@@ -29,6 +29,7 @@ import { cave } from "./Cave";
 import { fire } from "./Fire";
 import { studyHaters } from "./Study";
 import { iceBath } from "./IceBath";
+import { fakeFriend } from "./FakeFriend";
 import { comfortClimb } from "./ComfortClimb";
 
 export const KITS: Record<RaceLayout, LayoutKit> = {
@@ -55,6 +56,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "fire": fire,
   "study-haters": studyHaters,
   "ice-bath": iceBath,
+  "fake-friend": fakeFriend,
   "comfort-climb": comfortClimb,
 };
 
