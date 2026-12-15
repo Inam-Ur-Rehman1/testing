@@ -38,7 +38,7 @@ def sample(layout, k=0, used=None):
 
 def camera(race, times, pos, wide=(540, 905)):
     """Evaluates the real TypeScript camera (src/templates/race/spec.ts) with Node's type stripping."""
-    js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(race)}; const P = {json.dumps(pos)};"
+    js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_uri()}').then((m) => {{ const r = {json.dumps(race)}; const P = {json.dumps(pos)};"
           f" const out = {json.dumps(times)}.map((t) => m.cameraAt(r, Math.round(t * 30), (i) => ({{ x: P[i][0], y: P[i][1] }}),"
           f" () => ({{ x: {wide[0]}, y: {wide[1]} }}))); console.log(JSON.stringify(out)); }});")
     r = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], capture_output=True, text=True)
@@ -337,7 +337,7 @@ class MicroDramaTests(unittest.TestCase):
         r = sample("barbell-elimination")[0]["race"]
         i = next(k for k, x in enumerate(r["racers"]) if "out" in x)
         out = round(r["racers"][i]["out"] * 30)
-        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(r)};"
+        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_uri()}').then((m) => {{ const r = {json.dumps(r)};"
               f" console.log(JSON.stringify([{out - 90}, {out - 30}, {out - 1}, {out + 5}].map((f) => m.strainOf(r, {i}, f)))); }});")
         res = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], capture_output=True, text=True)
         self.assertEqual(res.returncode, 0, res.stderr)
@@ -393,7 +393,7 @@ class MicroDramaTests(unittest.TestCase):
 def node(module, body):
     """Runs `body` (JS, with the TS module bound to m and an Inter-metrics text measure bound to measure) and returns its JSON."""
     metrics = (ROOT / "src" / "templates" / "viral" / "inter-metrics.json").as_posix()
-    js = (f"import('{(ROOT / RACE_DIR / module).as_posix()}').then(async (m) => {{ const fs = await import('node:fs');"
+    js = (f"import('{(ROOT / RACE_DIR / module).as_uri()}').then(async (m) => {{ const fs = await import('node:fs');"
           f" const M = JSON.parse(fs.readFileSync('{metrics}', 'utf8'));"
           f" const measure = (s, size, tr = 1) => {{ const c = Array.from(s); return c.reduce((a, ch) => a + (M.widths[ch] ?? M.fallback), 0) * size + tr * Math.max(0, c.length - 1); }};"
           f" const out = (() => {{ {body} }})(); console.log(JSON.stringify(out)); }});")
@@ -698,7 +698,7 @@ class CreativeDirectorTests(unittest.TestCase):
             self.assertEqual((cams[-2]["z"], cams[-1]["z"]), (1, 1))
         # the follow shot: the camera tracks a moving wide target (here a target that climbs 300 px)
         r = sample("rope-climb-race", 3)[0]["race"]
-        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(r)};"
+        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_uri()}').then((m) => {{ const r = {json.dumps(r)};"
               " const out = [15, 75].map((f) => m.cameraAt(r, f, () => ({ x: 540, y: 900 }), (t) => ({ x: 540, y: 1000 - t * 2 }), { w: 1080, h: 2500 }).y);"  # v3 full bleed: a tall world (the climbs)
               " const g = [90, 100, 110].map((f) => m.glide((t) => ({ x: 0, y: t > 100 ? 500 : 0 }), f).y); console.log(JSON.stringify([out, g])); });")
         res = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "-e", js], capture_output=True, text=True)
@@ -711,7 +711,7 @@ class CreativeDirectorTests(unittest.TestCase):
         # live pose (l / r = the spin-rotated joints) on every blended frame, and the speed tumble tucks its arms inward.
         r = next(v["race"] for v in sample("rope-climb-race", 6) if any(x.get("out") for x in v["race"]["racers"]))
         i, t0 = min(((k, x["out"]) for k, x in enumerate(r["racers"]) if "out" in x), key=lambda p: p[1])
-        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_posix()}').then((m) => {{ const r = {json.dumps(r)}; const out = [];"
+        js = (f"import('{(ROOT / RACE_DIR / 'spec.ts').as_uri()}').then((m) => {{ const r = {json.dumps(r)}; const out = [];"
               f" const pos = (k, f) => {{ const x = 300 + 160 * k, u = Math.max(0, Math.min(1, (f - {t0 * 30}) / 14));"
               f" return k === {i} ? {{ x, y: 900, l: x - 100 - 160 * Math.sin(Math.PI * u), r: x + 100 }} : {{ x, y: 900 }}; }};"
               f" for (let s = {t0 - 0.25}; s <= {t0 + 0.21}; s += 1 / 60) {{ const f = s * 30, c = m.cameraAt(r, f, pos, () => ({{ x: 540, y: 850 }}), {{ w: 1600, h: 2500 }});"
@@ -4509,6 +4509,149 @@ console.log(JSON.stringify({{ pops: pops.slice(0, 6), out: out.slice(0, 6), wall
                                   "stream=width,height,r_frame_rate,nb_read_packets", "-of", "json", str(layer)], capture_output=True, text=True, check=True)
             st = json.loads(out.stdout)["streams"][0]
             self.assertEqual((st["width"], st["height"], st["r_frame_rate"], int(st["nb_read_packets"])), (1080, 1920, "60/1", round(54.9 * 60)))
+
+
+class ComfortClimbTests(unittest.TestCase):
+    """Comfort Climb (-xJKW_K_KDA, 37.014 s → 40.000 s) — owner + Gemini pre-approval Dec 14 6:15 PM PKT, Codex's measured
+    [READY FOR CLAUDE CODE: COMFORT CLIMB] map: exactly two actors (HERO, COMFORT), the source trap order with policy-safe physical
+    substitutes that wait on the upper treads from frame 0 and stay on the stairs once rejected, elastic cords with both endpoints
+    on something, a clean Hero insert with Comfort fully off screen, Adam by 0.30 s, one-line end stamp, #shorts-free metadata."""
+    FIX = ROOT / "config/fixtures/comfort-climb-what-keeps-you-climbing.json"
+    SCRIPT = ["Comfort makes the first offer.", "He keeps climbing.", "The screen wants his attention.", "Now something pulls him back.",
+              "His next step stays forward.", "A shortcut takes its place.", "Then comes one more screen.", "The doubts block his way.",
+              "One obstacle gives way.", "He keeps his foot moving.", "The easy exit opens.", "He chooses the stairs.",
+              "Another offer waits ahead.", "The landing is close now.", "It rolls away.", "Comfort blocks the way.",
+              "Discipline steps past him.", "Keep moving up."]
+
+    def test_the_fixture_matches_the_measured_runtime_and_passes_its_checks(self):
+        v = json.loads(self.FIX.read_text(encoding="utf-8"))
+        self.assertEqual((v["race"]["layout"], v["reference"]), ("comfort-climb", {"id": "-xJKW_K_KDA", "seconds": 37.014}))
+        self.assertEqual(v["race"]["seconds"], 40.0)
+        self.assertEqual(rs.runtime_failures(v) + rs.music_loop_failures(v) + rs.voiceover_failures(v) + rs.camera_key_failures(v) + rs.music_pool_failures(v), [])
+        self.assertEqual([r["name"] for r in v["race"]["racers"]], ["COMFORT", "DISCIPLINE"])  # two actors, never a third
+        self.assertEqual((v["race"]["end_prompt"], v["race"]["header"]), ("KEEP MOVING UP", ""))  # one-line stamp, no permanent header
+        self.assertEqual(v["race"]["music"]["track"], "phonk-heavy-4.mp3")
+
+    def test_metadata_is_codexs_shorts_free_set(self):
+        v = json.loads(self.FIX.read_text(encoding="utf-8"))
+        m = v["upload_meta"]
+        self.assertEqual(upload_meta.validate_race_clean(m), [])
+        self.assertEqual((m["title"], m["tags"], m["pinned_comment"]), ("What Keeps You Climbing?", ["focus", "followthrough", "consistency"], "What would make you pause on that staircase?"))
+        self.assertEqual(m["description"], "Comfort keeps making offers. Discipline keeps climbing. #focus #followthrough #consistency")
+        self.assertNotIn("shorts", json.dumps(v).lower())
+
+    def test_adam_speaks_the_script_from_frame_zero_without_overlaps_or_dead_air(self):
+        vo = json.loads(self.FIX.read_text(encoding="utf-8"))["race"]["voiceover"]
+        self.assertEqual([l["text"] for l in vo], self.SCRIPT)
+        self.assertEqual({l["voice"] for l in vo}, {"pNInz6obpgDQGcFmaJgB"})
+        self.assertTrue(all(l["licence"] == "commercial:starter" and l["model"] == "eleven_v4" and (ROOT / "public/voiceovers" / l["file"]).exists() for l in vo))
+        self.assertLessEqual(vo[0]["at"], 0.30)
+        self.assertTrue(all(a["at"] + a["dur"] + 0.3 <= b["at"] + 1e-9 for a, b in zip(vo, vo[1:])))
+        self.assertLessEqual(max(b["at"] - (a["at"] + a["dur"]) for a, b in zip(vo, vo[1:])), 2.4)
+        self.assertLessEqual(vo[-1]["at"] + vo[-1]["dur"], 40.0 - 0.5 + 1e-9)
+        scene = read(f"{RACE_DIR}/ComfortClimb.tsx")
+        self.assertEqual(json.loads(scene.split("export const VO_WINDOWS: [number, number][] = ")[1].split(";")[0]),
+                         [[l["at"], round(l["at"] + l["dur"], 3)] for l in vo])
+
+    def test_layout_is_registered_and_the_fixture_passes_the_publish_checks_without_a_slot_pin(self):
+        self.assertIn('"comfort-climb": comfortClimb', read(f"{RACE_DIR}/RaceStudio.tsx"))
+        self.assertIn('"comfort-climb": FIXED_WIDE', read(f"{RACE_DIR}/spec.ts"))
+        pins = json.loads((ROOT / "config/slot-pins.json").read_text(encoding="utf-8"))
+        self.assertEqual([k for k, v in pins.items() if "comfort-climb" in json.dumps(v)], [])  # no slot is confirmed here
+        video, res, _ = gen.fixture_video({"fixture": "config/fixtures/comfort-climb-what-keeps-you-climbing.json"}, "20991231-04")
+        self.assertTrue(gen.passed(res), res)
+
+    def test_choreography_props_cords_and_overlays_hold_every_frame(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        res = run_bundled(f"""
+import * as C from "{D}/ComfortClimb.tsx";
+const N = Math.round(C.END * 60), J = ["head", "shL", "shR", "elL", "elR", "haL", "haR", "hip", "knL", "knR", "ftL", "ftR"] as const;
+const on = (p: any) => p.x > 0 && p.x < 1080 && p.y > 0 && p.y < 1920;
+const R: any = {{ pops: [], heroOut: [], comfortClipped: [], insertLeak: [], pierce: [], hover: [], propJump: [], propGone: [], cordBad: [], tagOut: [], tagCallout: [], tagTag: [], tagHead: [], tagSign: [], sfxLoud: [] }};
+let prev: any = null;
+const lastProp = C.PROPS.map((_: any, i: number) => C.propAt(i, 0).p);
+for (let f = 0; f < N; f++) {{
+  const t = f / 60, b = C.bodies(t), cam = C.camAt(t);
+  const cur = b.map((x: any) => J.map((k) => C.project(x[k], t)));
+  if (prev) cur.forEach((list: any, w: number) => list.forEach((q: any, n: number) => {{ const p = prev[w][n]; if (on(p) && on(q)) {{ const d = Math.hypot(q.x - p.x, q.y - p.y); if (d > 40) R.pops.push([t, w, J[n], Math.round(d)]); }} }}));
+  prev = cur;
+  if (cur[0].some((q: any) => q.x < 100 || q.x > 880 || q.y < 430)) R.heroOut.push(t);
+  const ramp = (t > C.INSERT[0] && t < C.INSERT[1]) || (t > C.INSERT[2] && t < C.INSERT[3]);
+  const cin = cur[1].filter(on).length;
+  if (!ramp && cin > 0 && cin < J.length) R.comfortClipped.push(t);
+  if (!ramp && cin === J.length && cur[1].some((q: any) => q.x < 100 || q.x > 880 || q.y < 430)) R.comfortClipped.push(t);
+  if (t >= C.INSERT[1] && t <= C.INSERT[2] && cin > 0) R.insertLeak.push(t);
+  for (const x of b) for (const k of ["ftL", "ftR"] as const) {{
+    const p = x[k], kk = Math.floor(p[0] / C.RUN), top = kk > C.LAST ? C.treadTop(C.LAST + 1) : C.treadTop(Math.max(0, kk));
+    if (p[1] > top + 1) R.pierce.push([t, k, Math.round(p[1] - top)]);
+  }}
+  const hs = C.heroS(t);
+  if (Math.abs(hs - Math.round(hs)) < 1e-6) for (const k of ["ftL", "ftR"] as const) {{ const p = b[0][k], kk = Math.floor(p[0] / C.RUN); if (kk <= C.LAST + 1 && Math.abs(p[1] - C.treadTop(Math.min(kk, C.LAST + 1))) > 1) R.hover.push([t, k]); }}
+  C.PROPS.forEach((_: any, i: number) => {{ const s = C.propAt(i, t), q = lastProp[i]; const d = Math.hypot(s.p[0] - q[0], s.p[1] - q[1], s.p[2] - q[2]); if (d > 45) R.propJump.push([t, s.kind, Math.round(d)]); lastProp[i] = s.p; }});
+  for (const c of C.cords(t)) if (![...c.a, ...c.b].every(Number.isFinite)) R.cordBad.push(t);
+  for (const who of [0, 1] as const) {{
+    if (C.tagVisible(t, who) <= 0) continue;
+    const r = C.tagRect(t, who);
+    const overlaps = (p: any, rx: number, ry: number) =>
+      r.x < p.x + rx * p.k && r.x + r.w > p.x - rx * p.k && r.y < p.y + ry * p.k && r.y + r.h > p.y - ry * p.k;
+    for (const actor of b) if (overlaps(C.project(actor.head, t), C.HEAD_RADIUS, C.HEAD_RADIUS)) R.tagHead.push([t, who]);
+    const door = C.propAt(6, t);
+    if (door.open === 1 && overlaps(C.project([door.p[0], door.p[1] - 266, door.p[2] + 2], t), 56, 20)) R.tagSign.push([t, who]);
+    if (r.x < 100 - 1e-6 || r.x + r.w > 880 + 1e-6 || r.y < 452 - 1e-6) R.tagOut.push([t, who]);
+    const cb = C.CALLOUT_BOX; if (C.CALLOUTS.some((c: any) => t >= c.t0 && t < c.t1) && r.y + r.h + 10 > cb.y) R.tagCallout.push([t, who]);
+  }}
+  if (C.tagVisible(t, 0) > 0.05 && C.tagVisible(t, 1) > 0.05) {{ const a = C.tagRect(t, 0), b = C.tagRect(t, 1);
+    if (a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) R.tagTag.push(+t.toFixed(3)); }}
+}}
+// every offer waits on the upper treads from frame 0 (dim), and stays where it was rejected to the end
+const staged = C.PROPS.map((d: any, i: number) => d.send - 0.4 > 0 ? C.propAt(i, 0).staged : true);
+const kept = C.PROPS.map((d: any, i: number) => {{ const a = C.propAt(i, d.r1 + 0.8).p, z = C.propAt(i, C.END - 1 / 60).p; return Math.hypot(a[0] - z[0], a[1] - z[1], a[2] - z[2]) < 1; }});
+for (const s of C.SFX_AT) {{ const tt = s.at / 60; if (C.VO_WINDOWS.some(([a, b]: any) => tt > a - 0.1 && tt < b + 0.1) && s.volume > 0.22 + 1e-9) R.sfxLoud.push([tt, s.name]); }}
+// frame 0: Hero is already climbing and the first offer is already moving
+const h0 = C.bodies(0)[0], h6 = C.bodies(0.1)[0], st0 = C.propAt(0, 0).p, st6 = C.propAt(0, 0.1).p;
+const f0 = {{ hero: Math.hypot(h6.ftR[0] - h0.ftR[0], h6.ftR[1] - h0.ftR[1]) + Math.hypot(h6.ftL[0] - h0.ftL[0], h6.ftL[1] - h0.ftL[1]), offer: Math.hypot(st6[0] - st0[0], st6[1] - st0[1]) }};
+const words = C.CALLOUTS.map((c: any) => c.text.split(" ").length);
+console.log(JSON.stringify({{ ...Object.fromEntries(Object.entries(R).map(([k, v]: any) => [k, v.slice(0, 6).concat(v.length > 6 ? [["…", v.length]] : [])])),
+  counts: Object.fromEntries(Object.entries(R).map(([k, v]: any) => [k, v.length])), staged, kept, f0, words, bodies: C.bodies(5).length, labels: C.LABELS,
+  landing: [C.heroS(C.LANDING_AT), C.LAST + 1, C.LANDING_AT, C.PROMPT_AT],
+  // The leg crosses the sign. Count only fully visible frames, excluding the callout fades.
+  // The strap finishes pulling the sign at 20.5 s, at the end of step 16.
+  doubtGaps: Array.from({{length: 1230 - 1122 + 1}}, (_, i) => (1122 + i) / 60).filter(t => {{
+    const active = C.CALLOUTS.find(c => t >= c.t0 && t < c.t1);
+    return active?.text !== "SELF DOUBT" || t < active.t0 + 0.15 || t > active.t1 - 0.2;
+  }}),
+  stamp: [C.PROMPT, C.STAMP_Y], callouts: C.CALLOUTS.map((c: any) => c.text) }}));
+""")
+        step, lip, contact, reveal = res["landing"]
+        self.assertEqual(res["doubtGaps"], [], "SELF DOUBT must remain readable at 18.70–20.50 s")
+        self.assertEqual(step, lip)
+        self.assertLess(contact, reveal)
+        self.assertEqual(res["counts"], {k: 0 for k in res["counts"]}, {k: v for k, v in res.items() if k in res["counts"] and v})
+        self.assertEqual(res["bodies"], 2)
+        self.assertEqual(res["labels"], ["DISCIPLINE", "COMFORT"])
+        self.assertTrue(all(res["staged"]), res["staged"])
+        self.assertTrue(all(res["kept"]), res["kept"])
+        self.assertGreater(res["f0"]["hero"], 2)
+        self.assertGreater(res["f0"]["offer"], 2)
+        self.assertTrue(all(2 <= w <= 3 for w in res["words"]), res["callouts"])
+        self.assertEqual(res["callouts"], ["TAKE A SEAT", "STILL CLIMBING", "KEEP MOVING", "SELF DOUBT", "NOT TODAY", "MAKE ROOM"])
+        self.assertEqual(res["stamp"], ["KEEP MOVING UP", [310, 360]])
+
+    def test_the_scene_has_no_banned_props_or_extra_people(self):
+        src = read(f"{RACE_DIR}/ComfortClimb.tsx") + (ROOT / "rnd/tooling-benchmark/ComfortClimb3D.tsx").read_text(encoding="utf-8")
+        code = re.sub(r"//[^\n]*|\{/\*.*?\*/\}", "", src).lower()  # the code itself, not the comments that name what is banned
+        for banned in ("bottle", "beer", "wine", "cocktail", "casino", "slot", "jackpot", "sevens", "soda", "drink", "cup"):
+            self.assertNotIn(banned, code, banned)
+        self.assertIn("SignatureActor as Figure", src)
+        self.assertEqual(src.count("<Figure "), 2)
+        for actor in ("hero", "comfort"):
+            self.assertIn(f"<Figure body={{{actor}}} rig={{cast.{actor}}}", src)
+
+    def test_the_baked_layer_matches_the_runtime(self):
+        layer = ROOT / "public/race/comfort-climb-3d.mp4"
+        self.assertTrue(layer.exists())
+        p = json.loads(subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-show_entries", "stream=width,height,r_frame_rate,nb_read_frames", "-of", "json", str(layer)], capture_output=True, text=True).stdout)["streams"][0]
+        self.assertEqual((p["width"], p["height"], p["r_frame_rate"], p["nb_read_frames"]), (1080, 1920, "60/1", "2400"))
 
 
 class FakeFriendTests(unittest.TestCase):

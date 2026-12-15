@@ -11,6 +11,7 @@ import { Study3D, SH3D } from "./Study3D";
 import { Fire3D, FIRE3D } from "./Fire3D";
 import { IceBath3D, IB3D } from "./IceBath3D";
 import { FakeFriend3D, FF3D } from "./FakeFriend3D";
+import { ComfortClimb3D, CC3D } from "./ComfortClimb3D";
 
 // Same canvas as production: 1080×1920, constant 60 fps. 3 s each = 180 frames.
 export const W = 1080;
@@ -39,5 +40,7 @@ export const BenchmarkRoot: React.FC = () => (
     <Composition id="rnd-ice-bath" component={IceBath3D} width={IB3D.w} height={IB3D.h} fps={FPS} durationInFrames={IB3D.frames} />
     {/* Fake Friend vs Real Friend's baked full-3D scene layer (61.0 s, opaque): see FakeFriend3D.tsx and bake-fake-friend.sh */}
     <Composition id="rnd-fake-friend" component={FakeFriend3D} width={FF3D.w} height={FF3D.h} fps={FPS} durationInFrames={FF3D.frames} />
+    {/* Comfort Climb's baked full-3D scene layer (40.0 s, opaque): see ComfortClimb3D.tsx and bake-comfort-climb.sh */}
+    <Composition id="rnd-comfort-climb" component={ComfortClimb3D} width={CC3D.w} height={CC3D.h} fps={FPS} durationInFrames={CC3D.frames} />
   </>
 );
