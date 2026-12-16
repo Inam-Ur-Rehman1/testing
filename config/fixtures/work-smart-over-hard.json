@@ -1,0 +1,108 @@
+{
+  "voiceover": [
+    {
+      "at": 0.12,
+      "text": "One keeps working the ice.",
+      "file": "worksmart-v1.mp3",
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB",
+      "gain": 3.2
+    },
+    {
+      "at": 2.52,
+      "text": "The other lets two lines fish.",
+      "file": "worksmart-v2.mp3",
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB",
+      "gain": 3.2
+    },
+    {
+      "at": 5.24,
+      "text": "Split your attention five ways.",
+      "file": "worksmart-v3.mp3",
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB",
+      "gain": 3.2
+    },
+    {
+      "at": 7.85,
+      "text": "Or give one thing everything.",
+      "file": "worksmart-v4.mp3",
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB",
+      "gain": 3.2
+    },
+    {
+      "at": 10.66,
+      "text": "See that trophy up there?",
+      "file": "worksmart-v5.mp3",
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB",
+      "gain": 3.2
+    },
+    {
+      "at": 12.95,
+      "text": "Looks like luck.",
+      "file": "worksmart-v6.mp3",
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB",
+      "gain": 3.2
+    },
+    {
+      "at": 14.35,
+      "text": "Now look down those stairs.",
+      "file": "worksmart-v7.mp3",
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB",
+      "gain": 3.2
+    },
+    {
+      "at": 16.96,
+      "text": "Today, every corner catches.",
+      "file": "worksmart-v8.mp3",
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB",
+      "gain": 3.2
+    },
+    {
+      "at": 19.13,
+      "text": "A year in, it rolls.",
+      "file": "worksmart-v9.mp3",
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB",
+      "gain": 3.2
+    },
+    {
+      "at": 21.38,
+      "text": "The first rung feels impossible.",
+      "file": "worksmart-v10.mp3",
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB",
+      "gain": 3.2
+    },
+    {
+      "at": 23.95,
+      "text": "Build a step. Then another.",
+      "file": "worksmart-v11.mp3",
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB",
+      "gain": 3.2
+    },
+    {
+      "at": 26.84,
+      "text": "What if you had to fail a hundred times?",
+      "file": "worksmart-v12.mp3",
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB",
+      "gain": 3.2
+    },
+    {
+      "at": 30.36,
+      "text": "How fast would you try again?",
+      "file": "worksmart-v13.mp3",
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB",
+      "gain": 3.2
+    }
+  ]
+}
