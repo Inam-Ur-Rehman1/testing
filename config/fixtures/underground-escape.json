@@ -1,208 +1,270 @@
 {
-  "voiceover": [
-    {
-      "at": 0.08,
-      "text": "Two boxes. Same amount of air.",
-      "file": "underground-v1.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 2.59,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "79ebe286ce32"
+  "id": "underground-escape",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "phonk-heavy-4.mp3",
+  "title": "WHO GETS OUT?",
+  "reference": {
+    "id": "XvbceS2TMWs",
+    "seconds": 39
+  },
+  "race": {
+    "layout": "underground-escape",
+    "seconds": 38.5,
+    "header": "",
+    "finish": 33.65,
+    "prompt_at": 36.5,
+    "end_prompt": "WHICH ONE ARE YOU?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "DISCIPLINE",
+        "role": "steady",
+        "color": "80, 231, 255",
+        "winner": true
+      },
+      {
+        "name": "MOTIVATION",
+        "role": "steady",
+        "color": "255, 175, 73"
+      }
+    ],
+    "music": {
+      "seed": 4417,
+      "track": "phonk-heavy-4.mp3",
+      "loop_s": 49.6
     },
-    {
-      "at": 2.31,
-      "text": "Motivation comes out swinging.",
-      "file": "underground-v2.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 2.43,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "22801a54d725"
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "soft-pop",
+        "scribble"
+      ]
     },
-    {
-      "at": 4.54,
-      "text": "Discipline takes a breath.",
-      "file": "underground-v3.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 1.88,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "e5a62532b977"
-    },
-    {
-      "at": 6.77,
-      "text": "Three big swings. One tiny crack.",
-      "file": "underground-v4.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 3.71,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "3ea13e1087c9"
-    },
-    {
-      "at": 9.0,
-      "text": "Now every breath costs more.",
-      "file": "underground-v5.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 2.85,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "bba932cfe4dd"
-    },
-    {
-      "at": 11.23,
-      "text": "Watch the corner of that lid.",
-      "file": "underground-v6.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 2.04,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "c1222e7d3ffe"
-    },
-    {
-      "at": 13.46,
-      "text": "One tap. Same spot.",
-      "file": "underground-v7.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 2.12,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "eb00986dfe18"
-    },
-    {
-      "at": 15.69,
-      "text": "The board comes loose.",
-      "file": "underground-v8.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 1.65,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "8fc5f0622bba"
-    },
-    {
-      "at": 17.92,
-      "text": "One handful at a time.",
-      "file": "underground-v9.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 1.96,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "611fb0c63128"
-    },
-    {
-      "at": 20.15,
-      "text": "Motivation has one percent left.",
-      "file": "underground-v10.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 2.59,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "396925669885"
-    },
-    {
-      "at": 22.38,
-      "text": "Daylight. He made it.",
-      "file": "underground-v11.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 2.19,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "620c2adac3bb"
-    },
-    {
-      "at": 24.61,
-      "text": "But look across.",
-      "file": "underground-v12.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 1.31,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "ee861fb21118"
-    },
-    {
-      "at": 26.84,
-      "text": "He goes right back down.",
-      "file": "underground-v13.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 1.72,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "e45254101955"
-    },
-    {
-      "at": 29.07,
-      "text": "This time he digs for two.",
-      "file": "underground-v14.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 2.12,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "18a589c0a706"
-    },
-    {
-      "at": 31.3,
-      "text": "One hand reaches up.",
-      "file": "underground-v15.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 1.72,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "ed9c8ff86e7b"
-    },
-    {
-      "at": 33.53,
-      "text": "Discipline pulls them both through.",
-      "file": "underground-v16.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 2.35,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "b354f019637f"
-    },
-    {
-      "at": 35.76,
-      "text": "Who would you go back for?",
-      "file": "underground-v17.mp3",
-      "gain": 3.2,
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "dur": 1.57,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "c7953993659f"
-    }
-  ]
+    "voiceover": [
+      {
+        "at": 0.08,
+        "text": "Two boxes. Same amount of air.",
+        "file": "underground-v1.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.27,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "79ebe286ce32"
+      },
+      {
+        "at": 2.68,
+        "text": "Motivation comes out swinging.",
+        "file": "underground-v2.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.12,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "22801a54d725"
+      },
+      {
+        "at": 5.13,
+        "text": "Discipline takes a breath.",
+        "file": "underground-v3.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.62,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "e5a62532b977"
+      },
+      {
+        "at": 7.08,
+        "text": "Three big swings. One tiny crack.",
+        "file": "underground-v4.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 3.21,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "3ea13e1087c9"
+      },
+      {
+        "at": 10.7,
+        "text": "Watch the corner of that lid.",
+        "file": "underground-v6.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.78,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "c1222e7d3ffe"
+      },
+      {
+        "at": 12.84,
+        "text": "One tap. Same spot.",
+        "file": "underground-v7.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.85,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "eb00986dfe18"
+      },
+      {
+        "at": 15.05,
+        "text": "The board comes loose.",
+        "file": "underground-v8.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.44,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "8fc5f0622bba"
+      },
+      {
+        "at": 17.6,
+        "text": "One handful at a time.",
+        "file": "underground-v9.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.7,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "611fb0c63128"
+      },
+      {
+        "at": 20.15,
+        "text": "Motivation has one percent left.",
+        "file": "underground-v10.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.25,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "396925669885"
+      },
+      {
+        "at": 24.5,
+        "text": "Daylight. He made it.",
+        "file": "underground-v11.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.91,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "620c2adac3bb"
+      },
+      {
+        "at": 26.8,
+        "text": "But look across.",
+        "file": "underground-v12.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.15,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "ee861fb21118"
+      },
+      {
+        "at": 28.31,
+        "text": "He goes right back down.",
+        "file": "underground-v13.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.49,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "e45254101955"
+      },
+      {
+        "at": 30.15,
+        "text": "This time he digs for two.",
+        "file": "underground-v14.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.83,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "18a589c0a706"
+      },
+      {
+        "at": 32.32,
+        "text": "One hand reaches up.",
+        "file": "underground-v15.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.49,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "ed9c8ff86e7b"
+      },
+      {
+        "at": 34.15,
+        "text": "Discipline pulls them both through.",
+        "file": "underground-v16.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.04,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "b354f019637f"
+      },
+      {
+        "at": 36.54,
+        "text": "Who would you go back for?",
+        "file": "underground-v17.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.36,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "c7953993659f"
+      }
+    ],
+    "open_hit": 0.6
+  },
+  "seo_title": "When Motivation Runs Out",
+  "pinned_comment": "Who would you go back for?",
+  "scenes": [],
+  "hashtags": [
+    "#discipline",
+    "#motivation",
+    "#teamwork"
+  ],
+  "upload_meta": {
+    "title": "When Motivation Runs Out",
+    "description": "Two boxes. One way up. Discipline makes it out and sees the other air meter. #discipline #motivation #teamwork",
+    "tags": [
+      "discipline",
+      "motivation",
+      "teamwork"
+    ],
+    "pinned_comment": "Who would you go back for?"
+  },
+  "description": "Two boxes. One way up. Discipline makes it out and sees the other air meter. #discipline #motivation #teamwork"
 }
