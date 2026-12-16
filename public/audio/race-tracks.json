@@ -246,8 +246,10 @@
       "licence": "commercial:starter",
       "attribution_required": false,
       "generated": "2026-12-16",
-      "sha256": "b5402702ffcc5dbdf0b3575d9193df9966984c1eee05c3c836a958cc7e014e9a",
-      "loudness_lufs": -10.5
+      "sha256": "a9fd9c929bb2976971d554fe30fc9274933f46251efffc86b031eb35827f4f49",
+      "loudness_lufs": -11.5,
+      "pre_arrangement_sha256": "b5402702ffcc5dbdf0b3575d9193df9966984c1eee05c3c836a958cc7e014e9a",
+      "arrangement": "Generated score with a 39.88–40.36 s break and a filtered reprise of its opening pulse on release."
     }
   ],
   "sfx": [

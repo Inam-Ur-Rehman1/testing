@@ -36,6 +36,7 @@
       "track": "score-cg-drop-the-rope.mp3"
     },
     "open_hit": 0.17,
+    "master_trim_db": 0.6,
     "voiceover": [
       {
         "file": "drop-rope-v01.mp3",
@@ -171,7 +172,7 @@
       },
       {
         "file": "drop-rope-v12.mp3",
-        "at": 35.65,
+        "at": 35.89,
         "text": "You only have to open your hands.",
         "gain": 2.2,
         "dur": 2.19,

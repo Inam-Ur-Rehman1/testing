@@ -21,6 +21,7 @@ const STAIRS_YAW = -Math.PI / 2;
 const GOLD = "#f6bb6c";
 const CYAN = "#72e5e3";
 const FIRST_TREAD_APPROACH = 44.7;
+const FALL_CATCH = 41.08;
 
 function Block({ p, size, color, emissive = 0 }: {
   p: Point; size: Point; color: string; emissive?: number;
@@ -62,6 +63,7 @@ function stance(t: number, hero: boolean): Actor {
   const letGo = ramp(t, OPEN_HANDS - 0.16, OPEN_HANDS + 0.19);
   const giveWay = ramp(t, OPEN_HANDS + 0.04, SETTLE);
   const sit = hero ? 0 : giveWay;
+  const flat = sit * ramp(t, OPEN_HANDS + 0.19, FALL_CATCH) * (1 - ramp(t, 41.25, 43.15));
   const away = hero ? ramp(t, 42.3, CLIMB_START) : 0;
   const x = hero ? mix(-1.55 + 0.42 * give + 0.19 * force * (1 - letGo), STAIR_X, away)
     : 1.45 + 0.14 * give + 0.11 * force + 0.58 * giveWay;
@@ -69,19 +71,20 @@ function stance(t: number, hero: boolean): Actor {
   const breath = Math.sin(t * (hero ? 3.4 : 4.4)) * 0.016;
   const walk = hero ? ramp(t, 42.37, 42.65) * (1 - ramp(t, 44.9, CLIMB_START)) : 0;
   const lean = hero ? (-0.28 - 0.11 * force) * (1 - 0.9 * calm) * (1 - letGo) + 0.11 * walk
-    : mix(-0.25 - calm * 0.31 - force * 0.09, -0.48, sit);
+    : mix(mix(-0.25 - calm * 0.31 - force * 0.09, -0.48, sit), -1.5, flat);
   const gripDepth = hero ? 0.41 + 0.095 * force : 0.47 + 0.06 * force;
-  const hip = vec(0, 0.83 + breath + 0.06 * calm * (hero ? 1 : 0) - 0.58 * sit, -0.065 * force);
+  const hip = vec(0, 0.83 + breath + 0.06 * calm * (hero ? 1 : 0) - 0.58 * sit - 0.035 * flat, -0.065 * force);
   const limb = (sign: number) => {
     const cycle = Math.sin((t - 42.4) * Math.PI * 3.2 + (sign === 1 ? 0 : Math.PI));
     const airborne = Math.max(0, cycle) * walk;
     const armOpen = hero ? letGo : 0;
+    const skid = hero && sign === 1 ? 0.15 * force * (1 - calm) : 0;
     return {
       hand: vec(sign * mix(0.05, 0.21, armOpen),
         mix(1.06 - 0.05 * force - sit * 0.51, 0.89 + 0.055 * cycle * walk, armOpen),
         mix(gripDepth + (sign > 0 ? 0.02 : -0.115), 0.045 - 0.15 * cycle * walk, armOpen)),
       ankle: vec(sign * (0.14 + 0.05 * sit), ANKLE_HEIGHT + airborne * 0.13,
-        sign * 0.17 * (1 - walk) + 0.4 * sit + cycle * 0.23 * walk),
+        sign * 0.17 * (1 - walk) + 0.4 * sit + cycle * 0.23 * walk + skid),
       kneePole: vec(sign * 0.12, 0.05, 1),
       elbowPole: vec(sign * 0.45, -0.5, -1),
     };
@@ -139,7 +142,15 @@ function Rope({ left, right, t }: { left: Vector3; right: Vector3; t: number }) 
       p.z += released * Math.sin(u * Math.PI * 3) * 0.13;
       return p;
     });
-    return new TubeGeometry(new CatmullRomCurve3(track), 24, 0.036, 7, false);
+    const wrap = ramp(t, 27.3, 29.0) * (1 - ramp(t, 40.14, 40.92));
+    // The short free end winds around the gripping wrist, then unwinds as the line goes slack.
+    for (let i = 1; i <= 12; i++) {
+      const u = i / 12;
+      const turn = u * Math.PI * 2 * wrap;
+      track.push(right.clone().add(vec(u * 0.19, 0.11 * wrap * Math.sin(turn) - 0.09 * u * (1 - wrap),
+        0.11 * wrap * (Math.cos(turn) - 1))));
+    }
+    return new TubeGeometry(new CatmullRomCurve3(track), 46, 0.036, 7, false);
   }, [left, right, t]);
   useEffect(() => () => shape.dispose(), [shape]);
   return <mesh geometry={shape}>
@@ -150,14 +161,16 @@ function Rope({ left, right, t }: { left: Vector3; right: Vector3; t: number }) 
 function Eyes({ t }: { t: number }) {
   const camera = useThree((s) => s.camera) as OrthographicCamera;
   const follow = ramp(t, 41.4, 52.9);
-  const hands = ramp(t, 33.5, 37.3) * (1 - ramp(t, 39.65, 41.18));
+  const gripStudy = ramp(t, 19.6, 21.3) * (1 - ramp(t, 25.3, 27.6));
+  const leverage = ramp(t, 26.6, 29.4) * (1 - ramp(t, 32, 34.4));
+  const hands = ramp(t, 33.5, 37.3) * (1 - ramp(t, 39.65, 40.64));
   const pullback = ramp(t, 52.2, 55.9);
-  const centerX = mix(0.01, -3.31, follow) + 0.48 * pullback;
-  const centerY = 1.32 + 0.39 * follow - hands * 0.2;
-  camera.position.set(centerX + mix(1.65, 0.08, ramp(t, 0, 13)) - follow * 0.95,
-    centerY + 3.30 - hands * 0.91, 9.8);
+  const centerX = mix(0.01, -3.31, follow) + 0.85 * pullback - 0.58 * gripStudy + 0.57 * leverage - 0.59 * hands;
+  const centerY = 1.32 + 0.39 * follow - 0.18 * gripStudy - hands * 0.2;
+  camera.position.set(centerX + mix(1.65, 0.08, ramp(t, 0, 13)) - follow * 0.95 + 2.57 * leverage,
+    centerY + 3.30 - 1.85 * leverage - hands * 0.91, 9.8);
   camera.lookAt(centerX, centerY, 0);
-  camera.zoom = mix(1.0, 1.23, hands) + 0.09 * follow - 0.11 * pullback;
+  camera.zoom = 1 + 0.37 * gripStudy + 0.15 * leverage + 0.72 * hands + 0.09 * follow - 0.14 * pullback;
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld(true);
   return null;
