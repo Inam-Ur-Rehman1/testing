@@ -42,97 +42,193 @@
         "file": "axe-sharpen-v01.mp3",
         "at": 0.1,
         "text": "They started chopping at sunrise.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.35,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "0cf194fb3ccb"
       },
       {
         "file": "axe-sharpen-v02.mp3",
         "at": 2.65,
         "text": "Two axes. The same start.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.69,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "fe2ef29e6a25"
       },
       {
         "file": "axe-sharpen-v03.mp3",
         "at": 5.09,
         "text": "Then one left for an hour.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 1.96,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "f843afc98d42"
       },
       {
         "file": "axe-sharpen-v04.mp3",
         "at": 7.75,
         "text": "The other kept swinging.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 1.8,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "c40aac9b9151"
       },
       {
         "file": "axe-sharpen-v05.mp3",
         "at": 10.05,
         "text": "He made every minute count.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.27,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "2b65ded870d3"
       },
       {
         "file": "axe-sharpen-v06.mp3",
         "at": 12.55,
         "text": "His partner came back and joined him.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.19,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "471d63a30ff5"
       },
       {
         "file": "axe-sharpen-v07.mp3",
         "at": 16.05,
         "text": "By sunset, look at the stacks.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.51,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "031cb6f67579"
       },
       {
         "file": "axe-sharpen-v08.mp3",
         "at": 18.32,
         "text": "The longer shift cut less.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.12,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "2ca2765e56ee"
       },
       {
         "file": "axe-sharpen-v09.mp3",
         "at": 20.58,
         "text": "Next time he swung even harder.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.51,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "256d22819d38"
       },
       {
         "file": "axe-sharpen-v10.mp3",
         "at": 23.25,
         "text": "He worked right into the night.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.04,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "9408675df0c3"
       },
       {
         "file": "axe-sharpen-v11.mp3",
         "at": 25.52,
         "text": "His stack still came up short.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.19,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "9ea627b72e7f"
       },
       {
         "file": "axe-sharpen-v12.mp3",
         "at": 27.65,
         "text": "Finally, he asked where his partner went.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.59,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "fe256154f012"
       },
       {
         "file": "axe-sharpen-v13.mp3",
         "at": 30.7,
         "text": "What took a whole hour?",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 1.8,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "235948728839"
       },
       {
         "file": "axe-sharpen-v14.mp3",
         "at": 32.65,
         "text": "I go home to sharpen this.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 1.8,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "64a7281cf16d"
       },
       {
         "file": "axe-sharpen-v15.mp3",
         "at": 35.2,
         "text": "That break puts the edge back on.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.27,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "d204d9106acf"
       },
       {
         "file": "axe-sharpen-v16.mp3",
         "at": 38.0,
         "text": "See what one sharp strike can do.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.51,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "4c4090e4e0e5"
       }
     ]
   },
