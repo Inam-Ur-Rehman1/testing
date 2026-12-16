@@ -1,0 +1,140 @@
+{
+  "voiceover": [
+    {
+      "at": 0.08,
+      "text": "Two boxes. Same amount of air.",
+      "file": "underground-v1.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    },
+    {
+      "at": 2.31,
+      "text": "Motivation comes out swinging.",
+      "file": "underground-v2.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    },
+    {
+      "at": 4.54,
+      "text": "Discipline takes a breath.",
+      "file": "underground-v3.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    },
+    {
+      "at": 6.77,
+      "text": "Three big swings. One tiny crack.",
+      "file": "underground-v4.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    },
+    {
+      "at": 9.0,
+      "text": "Now every breath costs more.",
+      "file": "underground-v5.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    },
+    {
+      "at": 11.23,
+      "text": "Watch the corner of that lid.",
+      "file": "underground-v6.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    },
+    {
+      "at": 13.46,
+      "text": "One tap. Same spot.",
+      "file": "underground-v7.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    },
+    {
+      "at": 15.69,
+      "text": "The board comes loose.",
+      "file": "underground-v8.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    },
+    {
+      "at": 17.92,
+      "text": "One handful at a time.",
+      "file": "underground-v9.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    },
+    {
+      "at": 20.15,
+      "text": "Motivation has one percent left.",
+      "file": "underground-v10.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    },
+    {
+      "at": 22.38,
+      "text": "Daylight. He made it.",
+      "file": "underground-v11.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    },
+    {
+      "at": 24.61,
+      "text": "But look across.",
+      "file": "underground-v12.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    },
+    {
+      "at": 26.84,
+      "text": "He goes right back down.",
+      "file": "underground-v13.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    },
+    {
+      "at": 29.07,
+      "text": "This time he digs for two.",
+      "file": "underground-v14.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    },
+    {
+      "at": 31.3,
+      "text": "One hand reaches up.",
+      "file": "underground-v15.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    },
+    {
+      "at": 33.53,
+      "text": "Discipline pulls them both through.",
+      "file": "underground-v16.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    },
+    {
+      "at": 35.76,
+      "text": "Who would you go back for?",
+      "file": "underground-v17.mp3",
+      "gain": 3.2,
+      "voice_name": "Adam",
+      "voice": "pNInz6obpgDQGcFmaJgB"
+    }
+  ]
+}
