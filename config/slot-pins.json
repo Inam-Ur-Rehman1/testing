@@ -111,5 +111,9 @@
   "20261218-04": {
     "fixture": "config/fixtures/escalator-vs-stairs.json",
     "why": "Account 2 Escalator vs Staircase, fully reviewed two-stickman adaptation for Dec 18 09:00 PKT only."
+  },
+  "20261218-10": {
+    "fixture": "config/fixtures/cg-heavy-reps.json",
+    "why": "Account 4 Invisible Mastery Ep. 1, The Boring Rep. Reviewed 56 s master for Dec 18 at 15:00 PKT only."
   }
 }

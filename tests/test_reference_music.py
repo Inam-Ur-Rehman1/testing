@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -64,6 +64,10 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(music.check(self.root), [])
         self.assertEqual(race_studio.music_pool_failures(video, self.root), [])
         self.assertNotIn(score, race_studio.cached_tracks(self.root))
+        cached = self.legacy["normalize_cached"]
+        with patch.dict(cached.__globals__, AUDIO=self.folder, MANIFEST=self.manifest):
+            cached()
+        self.assertEqual(music.check(self.root), [])
         video["race"]["seconds"] = 5
         self.assertTrue(race_studio.music_pool_failures(video, self.root))
         data = json.loads(self.manifest.read_text())

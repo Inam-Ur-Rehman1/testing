@@ -164,6 +164,9 @@ def normalize_cached():
     done = []
     for x in m.get("tracks", []):
         f = AUDIO / x["file"]
+        # Per-video scores are already normalized and bound to their licensed digest.
+        if x["file"].startswith("score-"):
+            continue
         if x.get("loudness_lufs") is None and f.exists():
             audio, ok = normalize(f.read_bytes())
             if ok:

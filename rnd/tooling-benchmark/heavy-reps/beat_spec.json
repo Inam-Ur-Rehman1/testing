@@ -1,0 +1,33 @@
+{
+  "episode_id": "S01E01_THE_BORING_REP",
+  "pillar": "CROSS_GENRE",
+  "slot_id": "20261218-10",
+  "assigned_account": "Account 4",
+  "rig_baseline": "c91626e+ (PR #93 rig + PR #96 ElevenLabs music)",
+  "series_tag": "Season 1: Invisible Mastery — Ep. 1",
+  "duration_sec": 56,
+  "fps": 60,
+  "policy_check": "PASS (no politics/religion/alcohol/gambling/gore)",
+  "realism_audit": "4/4 PASS (Mute Test, Physical Logic: real iron mass vs hollow crates + overhead girder gravity, Metaphor Clarity, Emotional Payoff)",
+  "reference_source": {
+    "source_format": "Cinema Perseverance (Karate Kid Jacket On/Off)",
+    "verified_url": "https://www.youtube.com/watch?v=Zs9Tu34Qc-s",
+    "verified_views": 1600000,
+    "drive_mp4_id": "NONE_SANDBOX_SELF_CONTAINED",
+    "extracted_pacing_curve": "0-5s boring rep hook -> 5-20s Foil mocks & stacks fast hollow tower -> 20-40s 3x heavier reps vs taller hollow tower -> 40-52s overhead steel girder drops, Hero braces clean while Foil tower shatters -> 52-56s Hero resets stance into Frame 0"
+  },
+  "stage": {
+    "environment": "two_lane_steel_training_bays_concrete_floor",
+    "lighting": "cool_cyan_gold_rim_hero_vs_harsh_amber_rim_foil",
+    "music_prompt": "Dark minimal cinematic percussion and deep sub-bass pulse, 94 BPM, steady metallic rhythm 0-20s, rising tense strings and snare build 20-40s, heavy bass drop with resonant triumph chord 40-52s, clean seamless loop tail 52-56s, instrumental only, no vocals"
+  },
+  "beats": [
+    {"t_start": 0.0, "t_end": 5.0, "phase": "FRAME_0_HOOK", "hero_action": "Mid-motion lifting a heavy solid iron beam with strict two-hand form onto a low steel rack; CF headband visible.", "foil_action": "Points and laughs while effortlessly tossing a light hollow wooden crate onto a fast-growing stack.", "camera": "Wide two-bay split pushing gently toward Hero's braced shoulders.", "emotional_subtext": "Boring daily reps look foolish next to fast shortcuts.", "sfx_cue": "Heavy iron clank + dry hollow wood tap; 94 BPM pulse starts."},
+    {"t_start": 5.0, "t_end": 20.0, "phase": "THE_RELATABLE_TRAP", "hero_action": "Repeats the exact same slow lift-brace-lock sequence three times; height stays low, posture rock-solid.", "foil_action": "Stacks 5 hollow crates rapidly, climbs onto them, and gestures down mockingly from a much higher elevation.", "camera": "Slow tilt up Foil's tall crate tower, contrasting Hero staying grounded.", "emotional_subtext": "Everyone claps for fast height, nobody respects silent foundation.", "sfx_cue": "Fast hollow clatter + smug crowd-like resonance vs steady heavy iron thuds."},
+    {"t_start": 20.0, "t_end": 27.0, "phase": "ESCALATION_1", "hero_action": "Adds a second iron beam; knees bend deep under real weight, arms lock cleanly onto the rack.", "foil_action": "Adds two more hollow crates; tower wobbles slightly as Foil ignores the sway to pose.", "camera": "Tight medium shots alternating Hero's planted boots and Foil's swaying crate seams.", "emotional_subtext": "Weight builds real bone and grip; speed hides cracks.", "sfx_cue": "Wood creak + rising tense strings."},
+    {"t_start": 27.0, "t_end": 34.0, "phase": "ESCALATION_2", "hero_action": "Wipes brow, resets feet shoulder-width, repeats the exact brace motion without rushing.", "foil_action": "Reaches peak height on a leaning 8-crate tower; warning red beacon flashes overhead above both bays.", "camera": "Low-angle crane shot revealing massive overhead steel girders lowering above both lanes.", "emotional_subtext": "Real life never announces when the test drops.", "sfx_cue": "Heavy industrial chain descent + snare build."},
+    {"t_start": 34.0, "t_end": 40.0, "phase": "ESCALATION_3", "hero_action": "Eyes locked upward; steps smoothly into the exact braced stance he just drilled.", "foil_action": "Freezes in panic as the steel girder nears; arms flail with no stable footing.", "camera": "Rapid cut between Hero's calm planted stance and Foil's wobbling crates.", "emotional_subtext": "Under pressure you never rise to your ego—you fall to your reps.", "sfx_cue": "Sub-bass swell tightening into impact."},
+    {"t_start": 40.0, "t_end": 52.0, "phase": "GUT_PUNCH_PAYOFF", "hero_action": "Steel girder lands onto Hero's braced grip and iron rack; Hero absorbs the load cleanly and holds upright in bright gold rim light.", "foil_action": "Steel girder hits Foil's hollow tower; crates splinter and collapse straight down under real gravity, leaving Foil slumped on the floor.", "camera": "Impact shake on collapse, then slow heroic push-in on Hero holding steady.", "emotional_subtext": "Every boring rep was armor for this exact second.", "sfx_cue": "Massive wood splinter crash + deep bass drop & clean triumph chord."},
+    {"t_start": 52.0, "t_end": 56.0, "phase": "LOOP_TRIGGER", "hero_action": "Sets the girder safely onto the locked rack, exhales once, and bends to grip the next iron beam in the exact Frame-0 pose.", "foil_action": "Stares up from broken wood in dim amber shadow.", "camera": "Smooth pull-back to Frame-0 two-bay framing for seamless looping VO.", "emotional_subtext": "And tomorrow, he starts the exact same rep again.", "sfx_cue": "Clean iron clank matching 0.0s."}
+  ]
+}
