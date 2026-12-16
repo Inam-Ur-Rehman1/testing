@@ -12,6 +12,7 @@
   },
   "race": {
     "layout": "cycling",
+    "master_trim_db": 0.4,
     "seconds": 41.666667,
     "header": "",
     "finish": 33.2,

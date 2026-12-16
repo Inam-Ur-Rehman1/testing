@@ -40,14 +40,14 @@ function figure(t,role,x,z,d,o){
 }
 function garage(t){
  room()
- const k=ramp(t,7.84,8.38)
+ const k=ramp(t,7.84,8.38),ask=ramp(t,6,6.8)-ramp(t,7.26,7.93),push=(t-6)/3
  let m=group(p,-.633,0,.491);m.scale.setScalar(.552);m.rotation.z=.027
  bike(m,0,false,true);shade(p,-.687,.521,.54,.245)
- figure(t,'child',-.285,-.063,1,{mood:'sad',tilt:.174-.216*k,lean:.044,hands:[[.372,1.05,-.143],[-.436+.521*k,.966-.166*k,.18]]})
- figure(t,'dad',.505-.135*k,-.062,-1,{hip:.86-.466*k,tilt:-.186+.172*k,lean:-.11,
+ figure(t,'child',-.285,-.063,1,{mood:'sad',tilt:.115-.146*k+.148*ask,lean:.044+.04*ask,hands:[[.372,1.05,-.143],[-.306+.401*k-.112*ask,.795-.12*k+.197*ask,.18]]})
+ figure(t,'dad',.505-.135*k,-.062,-1,{hip:.86-.466*k,tilt:-.206+.172*k+.111*ask,lean:-.11,
  feet:[[-.312,.06,-.15],[.246+.055*k,.062,.149]],knees:k>.8?[[-.414,.447,-.138],[.032,.07,.129]]:undefined,
  hands:[[-.14-.416*k,.817+.093*k,-.134],[-.042-.513*k,.787+.135*k,.115]],mood:k>.6?'happy':'sad'})
- camera(-.017+.079*k,.856-.094*k,0,4.04-1.37*k,-.166+.273*k,.151)
+ camera(-.017+.079*k,.856-.094*k,0,4.18-1.22*k-.31*push,-.166+.205*k+.102*push,.151)
 }
 function wallet(t){
  state.cast.push("dad") // Hands only, then the camera follows the coin.
@@ -90,8 +90,8 @@ function gift(t){
  shade(p,0,.249,.756,.211)
  const jump=Math.max(0,1-((t-13.362)/.292)**2)
  figure(t,'child',x,-.05,-1,{y:jump*.282,lean:-.146*k,tilt:.153*k,hands:[[-.414,1.587-.61*k,.431*k-.113*(1-k)],[.364-.751*k,1.735-.71*k,.158+.454*k]],mood:'happy'})
- figure(t,'dad',-.557,-.214,1,{lean:.157,tilt:-.143,mood:'happy',hands:[[.025,.797,-.15],[.275+.287*k,.921+.295*k+.027*sin(t*17),.174]]})
- camera(0,.914,0,3.964-.364*k,.124,.145)
+ figure(t,'dad',-.557,-.214,1,{lean:.157,tilt:-.143+.048*sin(t*6),mood:'happy',hands:[[.025,.797,-.15],[.275+.287*k,.921+.26*k+.012*sin(t*17),.174]]})
+ camera(0,.914,0,4.014-.306*k-.207*(t-13),.161-.08*(t-13),.145)
 }
 function dinner(t){
  room(true)
@@ -101,14 +101,14 @@ function dinner(t){
  box(p,wood,-.543,.34,-.119,.469,.071,.413)
  box(p,wood,-.765,.496,-.174,.096,.935,.34)
  figure(t,'child',-.532,-.104,1,{hip:.614,scale:.77,lean:.081,tilt:.14+.181*v,feet:[[.39,.083,-.063],[.446,.083,.051]],hands:[[.411,.934,.161],[.364,.907,.348]]})
- figure(t,'mom',.613,-.086,-1,{lean:-.148+.107*v,tilt:-.14,mood:v>.38?'happy':'calm',
- hands:[mix([x-.111,y,.142],[-.128,.833,-.041],v),mix([x-.369,y,.409],[-.194,.93,.124],v)]})
+ figure(t,'mom',.613,-.086,-1,{lean:-.148+.107*v,tilt:-.14+.085*sin(7*t)*v,mood:v>.38?'happy':'calm',
+ hands:[mix([x-.111,y,.142],[-.128,.833,-.041],v),mix([x-.369,y,.409],[-.147,1.045+.05*sin(t*6),.124],v)]})
  ball(p,C.white,x,y,.227,.239,.048,.189);ball(p,0xffc471,x,y+.059,.227,.171,.066,.156)
  for(let j=0;j<3;j++)for(let i=0;i<6;i++){
    let z=((t*1.2+i/6)%1)
    ball(p,0xffeeca,x-.089+j*.082+.023*sin(z*7+t*6),y+.13+z*.231,.227,.009*(1-z),.024*(1-z),.008,true)
  }
- camera(-.018,.914,0,3.53-.34*v,.094,.125)
+ camera(-.018,.914,0,3.62-.211*v-.099*(t-15),.137-.042*(t-15),.125)
 }
 function hall(t){
  room(true)
@@ -120,12 +120,12 @@ function hall(t){
   box(p,wood,x,1,.351,1.368,2.473,.063)
   box(p,0x452327,x-.592,1,.396,.042,2.416,.041)
   ball(p,gold,x-.571,.795,.49,.063,.063,.071)
-  camera(.121,1.022,0,1.443,.018,.064)
+  camera(.121,1.022,0,1.55-.28*(t-19),.018,.064)
  }else{
   let v=ramp(t,18.01,18.63)
-  for(let dir of [1,-1])figure(t,dir===1?'dad':'mom',dir*(-.38+.137*v),dir*.11,dir,{tilt:-dir*.227,mood:'eyes',lean:.016*dir,hands:[[.405*dir,1.26,-.224],[.459*dir,1.149,.148]]})
+  for(let dir of [1,-1])figure(t,dir===1?'dad':'mom',dir*(-.38+.137*v),dir*.11,dir,{tilt:-dir*(.171+.074*v+.022*sin(t*5)),mood:'eyes',lean:.016*dir,hands:[[.405*dir,1.26,-.224],[.459*dir,1.149,.148]]})
   if(t>=20)for(let d of [-1,1])box(p,0x291b24,d*1.14,1,1.758,1.327,3,.164)
-  camera(0,1.116,0,t>=20?3.278:3.114-.29*v,.033,.123)
+  camera(0,1.116,0,t>=20?3.398-.306*(t-20):3.224-.24*v-.142*(t-18),.033,.123)
  }
 }
 module.exports=t=>t<9?garage(t):t<11?wallet(t):t<13?sale(t):t<15?gift(t):t<18?dinner(t):hall(t)
