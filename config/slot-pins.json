@@ -115,5 +115,9 @@
   "20261218-10": {
     "fixture": "config/fixtures/cg-heavy-reps.json",
     "why": "Account 4 Invisible Mastery Ep. 1, The Boring Rep. Reviewed 56 s master for Dec 18 at 15:00 PKT only."
+  },
+  "20261218-16": {
+    "fixture": "config/fixtures/cg-drop-the-rope.json",
+    "why": "Account 2 Drop the Rope, QA-passed 56-second Season 1 Quiet Power episode, Dec 18 21:00 PKT only."
   }
 }
