@@ -1273,6 +1273,25 @@
       "slot": "20261215-10",
       "source": "daily",
       "pinned_fixture": "config/fixtures/fake-friend-beyond-the-easy-moments.json"
+    },
+    {
+      "key": "comfort-climb:COMFORT|DISCIPLINE",
+      "format": "race",
+      "layout": "comfort-climb",
+      "racers": [
+        "COMFORT",
+        "DISCIPLINE"
+      ],
+      "winner": "DISCIPLINE",
+      "spotlight_palette": "cool-cyan",
+      "music": "phonk-heavy-4.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "comfort-climb-what-keeps-you-climbing",
+      "date": "2026-12-16",
+      "slot": "20261216-10",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/comfort-climb-what-keeps-you-climbing.json"
     }
   ]
 }
