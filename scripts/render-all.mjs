@@ -43,15 +43,15 @@ for (const [i, video] of list.entries()) {
   const out = path.join(root, "output", `${video.id}.mp4`);
   const raw = path.join(root, "output", `${video.id}.raw.mp4`);
   // H.264, BT.709, yuv420p (user, 2026-12-03) — the colour space phones and YouTube expect; race videos come out at 60 fps
-  const baked = video.id === "work-smart-over-hard";
-  if (baked) {
-    // The reviewed AAC mix measures -15.24 LUFS and -3.64 dBTP after limiting.
-    if (!FULL_FFMPEG) throw new Error("Work Smart requires full FFmpeg for its reviewed master");
-    audioFilter = MASTER + ",volume=1.24dB";
-    // The 3D layer includes every label and camera move. Keep its exact frames and mix the Studio audio separately.
+  const picture = { "work-smart-over-hard": "work-smart-3d.mp4", "axe-sharpening": "axe-sharpening-3d.mp4" }[video.id];
+  if (picture) {
+    if (!FULL_FFMPEG) throw new Error(`${video.id} requires full FFmpeg for its reviewed master`);
+    // Keep the reviewed Work Smart gain for its approved AAC mix.
+    if (video.id === "work-smart-over-hard") audioFilter = MASTER + ",volume=1.24dB";
+    // Both bakes include the labels and camera moves. Keep their frames and mix the Studio audio separately.
     const mix = path.join(root, "output", video.id + ".wav");
     await renderMedia({ composition, serveUrl, codec: "wav", outputLocation: mix, inputProps });
-    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(root, "public/race/work-smart-3d.mp4"),
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(root, "public", "race", picture),
       "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", raw]);
     fs.rmSync(mix);
   } else {
