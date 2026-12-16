@@ -1,7 +1,7 @@
 import React from "react";
 import { OffthreadVideo, staticFile } from "remotion";
 import type { LayoutKit, Sfx } from "./kit";
-import { fr } from "./spec";
+import { fr, STAGE_MID } from "./spec";
 
 const Scene: React.FC = () => (
   <OffthreadVideo muted src={staticFile("race/work-smart-3d.mp4")} style={{ width: 1080, height: 1920 }} />
@@ -29,8 +29,8 @@ function contacts(): Sfx[] {
 export const workSmart: LayoutKit = {
   Scene,
   ownHud: true,
-  pos: () => ({ x: 540, y: 960 }),
-  wide: () => ({ x: 540, y: 960 }),
+  pos: () => ({ x: 540, y: STAGE_MID }),
+  wide: () => ({ x: 540, y: STAGE_MID }),
   impacts: () => [],
   sfx: contacts,
 };

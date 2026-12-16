@@ -260,7 +260,7 @@ def stage(i):
         box(740, 575, 65, 12, gold, 28)
         if 11.65 < t < 13.45:
             label(346, 996, "“LUCKY.”", 47)
-        if t > 14:
+        if t > 14.95:
             label(540, 415, "THE “LUCK”", 56, gold)
     elif i < 1272:
         for j, x in enumerate([215, 528, 835]):
