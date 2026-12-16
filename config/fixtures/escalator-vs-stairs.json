@@ -133,7 +133,8 @@
         "licence": "commercial:starter",
         "hash": "0d759dc5b290"
       }
-    ]
+    ],
+    "master_trim_db": 0.6
   },
   "scenes": [],
   "caption": "Two paths lead to the same landing. One moves for you.",
