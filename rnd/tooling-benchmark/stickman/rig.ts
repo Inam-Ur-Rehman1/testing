@@ -43,6 +43,7 @@ export type Pose = {
   headYaw?: number;
   headPitch?: number;
   blink?: number;
+  browAngle?: number;
 };
 
 export function solve(pose: Pose) {
