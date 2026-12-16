@@ -35,11 +35,20 @@ function shirt(p,id){
 }
 function sleeve(p,id,s,a,b,lower){
  let u=id?1331:446,rows=[];
- let v=lower?[445,467,518,628,710,767,805]:[95,134,191,258,312,362,418];
+ let v=lower?[445,467,518,628,710,767,805]:[168,179,191,258,312,362,418];
  for(let i=0;i<7;i++){
- let width=lower?[.07,.076,.078,.069,.059,.055,.054][i]:[.04,.082,.094,.09,.079,.074,.069][i];
- let delta=(id?[245,280,302,311,315,316,320,313,310,313,324,337,345,348]:[248,276,292,295,310,319,326,325,337,347,365,370,374,370])[i+(lower?7:0)];
+ let width=lower?[.07,.076,.078,.069,.059,.055,.054][i]:[.078,.085,.087,.084,.078,.074,.071][i];
+ let delta=(id?[275,280,290,311,315,316,320,313,310,313,324,337,345,348]:[288,290,292,295,310,319,326,325,337,347,365,370,374,370])[i+(lower?7:0)];
  rows.unshift([-.16666667*i,width,width,u+s*delta,v[i],i===0?22:lower?42:50]);
+ }
+ // Keep the outer sleeve samples inside the garment silhouette at the shoulder and cuff.
+ if(!id)for(const row of rows){row[5]=Math.min(row[5],row[4]<135?15:26)}
+ else for(const row of rows){row[5]=Math.min(row[5],row[4]<140?16:30)}
+ // Round the cap with the same atlas patch so the underlying joint never cuts a ring.
+ if(!lower){
+   const [, , ,u,v,w]=rows.at(-1);
+   for(const [height,radius] of [[.09,.077],[.18,.06],[.235,.03],[.252,.001]])
+     rows.push([height,radius,radius,u,v,w*radius/.078]);
  }
  let o=lathe(p,'arm'+[id,s,lower].join(','),rows,false);
  let p1=V(...a),p2=V(...b);o.position.copy(p1);o.scale.y=p1.distanceTo(p2);o.quaternion.setFromUnitVectors(V(0,-1,0),p2.sub(p1).normalize());

@@ -29,7 +29,7 @@ function panel(p,x,y,z,w,h,label,bg='#fff7e3',fg='#13293e',mode=''){
  }
  if(mode==='book'){q.fillStyle='#777566';for(let i=0;i<11;i++)q.fillRect(35,53+i*H/13,345-i%3*20,6)}
  q.fillStyle=fg;q.font='900 '+Math.round(size)+'px Arial';q.fillText(label,W/2,H*.525,W*.80);
- if(mode==='wrong'){q.strokeStyle='#e43736';q.lineWidth=15;q.beginPath();q.moveTo(30,H*.81);q.lineTo(400,H*.18);q.stroke()}
+ if(mode.startsWith('strike')){let f=Number(mode.slice(6))/20;q.strokeStyle='#e43736';q.lineWidth=15;q.beginPath();q.moveTo(30,H*.81);q.lineTo(30+370*f,H*(.81-.63*f));q.stroke()}
  tex=q.getImageData(0,0,W,H);cache.set(key,tex)}
  let o=mesh(p,plane,0xffffff,x,y,z,w,h,1);o.tex=tex;return o
 }

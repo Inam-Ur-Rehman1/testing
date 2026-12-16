@@ -5,3 +5,6 @@ onnx-community/
 *.obj
 *.exp
 *.lib
+
+*.so
+work/

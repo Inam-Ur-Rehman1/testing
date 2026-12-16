@@ -55,7 +55,7 @@ function face(p,id,open,jaw,smile,gaze,brow,round){
  let scale=.000682,lip=id?511:535,span=jaw*(1-Math.min(.47,round));
  for(let i=0;i<points.length;i++){
  let {x,y,z,tx,ty,lower,M,smile:S,lid,eyebrow,mouth,eye,front}=points[i];
- let sy=338-y+(lower?-41:9)*M*span+smile*S*15+brow*eyebrow*13;
+ let sy=338-y+(lower?-41:9)*M*span+smile*S*18+brow*eyebrow*(x>0?17:11);
  let sx=x*(1+M*(smile*.058-round*.28));
  xyz.setXYZ(i,sx*scale,sy*scale,(z-8-(lower?span*M*8:0))*scale);
  if(lid>.04){
@@ -72,7 +72,7 @@ function face(p,id,open,jaw,smile,gaze,brow,round){
  let q=group(p,0,(338-lip-13*span)*scale,id?.122:.122);
  let h=.002+span*.019;
  ball(q,0x3a1421,0,0,-.007,.048,h,.012);
- if(span>.24){ball(q,0xffedda,0,h*.37,.005,.037,h*.27,.002);ball(q,0xb6464a,0,-h*.46,.002,.034,h*.29,.002)}
+ if(span>.24){ball(q,0xf5dfcd,0,h*.37,.005,.033,h*.21,.002);ball(q,0x9d3f43,0,-h*.46,.002,.034,h*.29,.002)}
  for(let s of [-1,1]){
  let sc=id?0xaf6540:0xd98b6d;
  ball(p,sc,s*.125,-.037,.001,.026,.051,.019);
