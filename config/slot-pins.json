@@ -88,6 +88,10 @@
     "fixture": "config/fixtures/comfort-climb-what-keeps-you-climbing.json",
     "why": "Owner Dec 16 roll-forward of missed Comfort Climb (PR #83) to 15:00 PKT only. Existing 40 s fixture, Adam and phonk-heavy-4."
   },
+  "20261216-16": {
+    "fixture": "config/fixtures/cycling-who-was-he-racing-for.json",
+    "why": "Owner Account 1 assignment for Dec 16 at 21:00 PKT only. I Need To Win, PLfveHG66m8, 2500 frames, Adam, phonk-heavy-7. Reviewed master ef96fce."
+  },
   "20261216-22": {
     "fixture": "config/fixtures/axe-sharpening.json",
     "why": "Owner Account 2 assignment and Gemini PvdQxEoN1ZQ handoff. Reviewed The Sharper Axe for Dec 17 03:00 PKT only."
