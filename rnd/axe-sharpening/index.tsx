@@ -148,7 +148,7 @@ function Clearing({ t, porch }: { t: number; porch: boolean }) {
   const sky = night ? "#1c3152" : sunset ? "#a25b5c" : "#779db4";
   return <>
     <color attach="background" args={[sky]} />
-    <fog attach="fog" args={[sky, 14, 38]} />
+    <fog attach="fog" args={[sky, 21, 45]} />
     <ambientLight intensity={night ? 0.7 : 1.05} color={night ? "#b6d7ff" : "#e1efff"} />
     <directionalLight position={[-4, 7, 5]} intensity={night ? 1.6 : 2.65} color={night ? "#a7caff" : "#ffe5be"} />
     <directionalLight position={[3, 4, -5]} intensity={1.4} color={sunset ? "#ffa158" : "#a3dcff"} />
@@ -237,9 +237,11 @@ function Camera({ t }: { t: number }) {
   const blade = t >= CUT.blade && t < CUT.payoff;
   const payoff = t >= CUT.payoff;
   const struggle = t >= CUT.struggle && t < CUT.nightPiles;
-  const x = close || struggle ? 1.73 : piles ? mix(1.62, -1.58, ramp(t, 16.15, 19.20)) : porch ? 0.05 : blade ? 0 : payoff ? -0.9 : 0;
+  const x = close || struggle ? 1.73 : piles ? mix(1.62, -1.58, ramp(t, 16.15, 19.20)) : porch ? 0.05 : blade ? 0 : payoff ? -0.36 : 0;
   const y = blade ? 1.00 : porch ? 1.55 : piles ? 1.17 : close || struggle ? 1.50 : 1.65;
-  camera.position.set(x + (porch ? -0.9 : 0), y + (blade ? 0.8 : 4.12), 12);
+  // Move farther along the same orthographic sight line so its lowest ray
+  // still begins above the ground at wide zoom.
+  camera.position.set(x + (porch ? -1.43 : 0), y + (blade ? 1.27 : 6.53), 19);
   camera.lookAt(x, y, 0);
   camera.zoom = blade ? 3.6 : close ? 1.92 : porch ? 1.58 : struggle ? 1.49 : piles ? 1.25 : payoff ? 1.06 : 1;
   camera.updateProjectionMatrix();
@@ -249,6 +251,11 @@ function Camera({ t }: { t: number }) {
 
 function Caption({ t }: { t: number }) {
   const marker = t >= CUT.piles && t < CUT.struggle;
+  const markerHard = t < 17.9;
+  const showMarker = marker && (t <= 17.35 || t >= 18.42);
+  const cameraX = mix(1.62, -1.58, ramp(t, 16.15, 19.20));
+  const pileX = 540 + ((markerHard ? 2.62 : -2.62) - cameraX) * 1.25 * 1080 / 7.9;
+  const barLeft = Math.max(120, Math.min(861, pileX + (markerHard ? 137 : -142)));
   const night = t >= CUT.nightPiles && t < CUT.question;
   const flash = t >= 29.75 && t < CUT.reply;
   const label = t < 5 ? "THE SHARPER AXE" : t >= 39.25 ? "A SHARPER TOOL CUTS MORE" :
@@ -257,13 +264,15 @@ function Caption({ t }: { t: number }) {
     {label && <div style={{ position: "absolute", top: 240, left: 112, width: 760, textAlign: "center",
       background: "#182333e8", border: "2px solid #edb66a", borderRadius: 20, padding: "19px 0",
       fontSize: 43, fontWeight: 900, letterSpacing: 1.0 }}>{label}</div>}
-    {marker && <div style={{ position: "absolute", left: 144, top: 916, width: 790, height: 540 }}>
-      <div style={{ position: "absolute", top: 22, left: 90, color: t < 17.9 ? GOLD : CYAN,
-        background: "#152132ef", borderRadius: 13, padding: "10px 18px", fontWeight: 900, fontSize: 31 }}>
-        {t < 17.9 ? "HARD WORK" : "SMART"}</div>
-      <div style={{ position: "absolute", left: 44, bottom: 95, width: 14, height: t < 17.9 ? 123 : 260,
-        background: t < 17.9 ? GOLD : CYAN, boxShadow: "0 0 0 4px #192536", borderRadius: 8 }} />
-    </div>}
+    {showMarker && <>
+      <div style={{ position: "absolute", top: markerHard ? 941 : 802, left: Math.max(112, Math.min(648, pileX - 97)),
+        width: 190, textAlign: "center", color: markerHard ? GOLD : CYAN,
+        background: "#152132ef", borderRadius: 13, padding: "10px 0", fontWeight: 900, fontSize: 27 }}>
+        {markerHard ? "HARD WORK" : "SMART"}</div>
+      <div style={{ position: "absolute", left: barLeft, top: markerHard ? 1078 : 925, width: 14,
+        height: markerHard ? 105 : 258, background: markerHard ? GOLD : CYAN,
+        boxShadow: "0 0 0 4px #192536", borderRadius: 8 }} />
+    </>}
     {flash && <>
       <div style={{ position: "absolute", left: 88, top: 410, width: 800, height: 980,
         border: "9px solid #e4edff", borderRadius: "48%", boxShadow: "0 0 0 300px #17273955" }} />
@@ -297,7 +306,7 @@ function AxeSharpening() {
   return <AbsoluteFill>
     <ThreeCanvas orthographic width={width} height={height}
       camera={{ left: -HALF_WIDTH, right: HALF_WIDTH, top: HALF_HEIGHT, bottom: -HALF_HEIGHT, near: 0.1, far: 70 }}
-      gl={{ antialias: true }}>
+      gl={{ antialias: false }}>
       <Camera t={t} />
       <Clearing t={t} porch={porch} />
       {porch ? <Stickman who="smart" t={t} x={-0.27} z={0.16} direction={1} mode="porch" /> : blade ?
