@@ -100,6 +100,31 @@ npx remotion render rnd/tooling-benchmark/stickman/ascent.tsx NightClimb out/cli
 
 Check the first lifted shoe at frame 18 and the six landings at frames 34, 70, 106, 142, 178 and 214. The camera follows the rise and the Hero looks toward the viewer at the finish.
 
+## Push and pull
+
+<img src="./resistance.jpg" alt="The CF Hero presses a sliding handle on a rooftop resistance station." width="360" />
+
+`pushPull(cycles, {lead, effort})` returns the actor pose and the matching carriage position. One cycle presses out along local +Z and rows back to the start. The knees bend before the hands move. Both shoes stay fixed. The handle travels 0.48 m at a height of 1.10 m.
+
+```tsx
+const motion = pushPull(frame / 120, {lead: 1, effort: 0.8});
+return <group>
+  <ResistanceStation motion={motion} />
+  <NightActor role="hero" pose={motion.pose} hands="fist" seconds={frame / 60} />
+</group>;
+```
+
+Import the motion from `./pushPull` and the station from `./ResistanceStation`. Move or rotate their common parent. For a different prop, center the crossbar at `[0, gripHeight, motion.barZ]` and place the two grips at `±gripOffset` on X. The `drive` value ranges from 0 at the near stop to 1 at full extension. The station uses it for the rotor angle and seven lights.
+
+Use `lead: 1` for left foot forward or `-1` for right foot forward. Effort from 0 to 1 changes the knee bend and expression while preserving handle travel. For two roles, start both at the same cycle and effort in separate lanes.
+
+The isolated rooftop study runs for four seconds. Cyan signals the press and gold signals the row. Check the grip at frames 0 and 60, the return at 95, the deeper bend at 139 and the loop at 239.
+
+```sh
+npx remotion still rnd/tooling-benchmark/stickman/resistance.tsx NightResistance out/resistance.jpg --frame=35 --jpeg-quality=94 --gl=swangle --browser-executable="$(command -v chromium)"
+npx remotion render rnd/tooling-benchmark/stickman/resistance.tsx NightResistance out/resistance.mp4 --gl=swangle --browser-executable="$(command -v chromium)" --concurrency=2 --crf=14 --image-format=png
+```
+
 ## Verify the isolated studies
 
 From the repository root with Node 22.18+ and Chromium installed, run
