@@ -65,7 +65,9 @@ function Ribbon({ t, lower, color }: { t: number; lower: boolean; color: string 
   );
 }
 
-function Head({ look, t, knot, blink }: { look: Look; t: number; knot: number; blink: number }) {
+function Head({ look, t, knot, blink, browAngle = 0.25 }: {
+  look: Look; t: number; knot: number; blink: number; browAngle?: number;
+}) {
   return (
     <>
       <mesh castShadow>
@@ -95,7 +97,7 @@ function Head({ look, t, knot, blink }: { look: Look; t: number; knot: number; b
             <sphereGeometry args={[0.015, 16, 12]} />
             <meshBasicMaterial color={look.ink} toneMapped={false} />
           </mesh>
-          <mesh position={[0, 0.001, 0.177]} rotation-z={Math.PI / 2 + side * 0.25}>
+          <mesh position={[0, 0.001, 0.177]} rotation-z={Math.PI / 2 + side * browAngle}>
             <capsuleGeometry args={[0.011, 0.066, 4, 12]} />
             <meshBasicMaterial color={look.ink} toneMapped={false} />
           </mesh>
@@ -122,7 +124,7 @@ export function Stickman({ role, pose, seconds, knotSide = -1 }: StickmanProps) 
       <Bone a={sides[0].arm.root} b={sides[1].arm.root} r={0.035} look={look} />
       <Bone a={sides[0].leg.root} b={sides[1].leg.root} r={0.039} look={look} />
       <group position={head} rotation={[pose.headPitch ?? 0, pose.headYaw ?? 0, 0, "YXZ"]}>
-        <Head look={look} t={seconds} knot={knotSide} blink={pose.blink ?? 0} />
+        <Head look={look} t={seconds} knot={knotSide} blink={pose.blink ?? 0} browAngle={pose.browAngle} />
       </group>
       {sides.map(({ arm, leg, footYaw, footPitch }, i) => (
         <group key={i}>
