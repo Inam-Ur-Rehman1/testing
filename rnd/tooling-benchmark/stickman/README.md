@@ -53,6 +53,29 @@ Use `lead: 1` for left foot first or `-1` for right foot first. Set `fatigue` be
 
 For a fixed camera, keep the actor in place and move the ground by `-distance` along the actor's local Z axis. See `run.tsx` for a four-second example. The Hero holds a steady pace while the Rival surges and slows. Both start level and finish six full cycles. The sample loops, so use the unwrapped `runningStride` distance for continuous travel.
 
+## Night Shift
+
+<img src="./night.jpg" alt="Two CF stick figures exchange a glance on wet paving below a neon CoachFlow sign, in front of illuminated steps and a wall display." width="360" />
+
+The night look uses the same cyan light on the left and pink light on the right across the actors, steps, rails, pipes and wall display. The eyes and headbands identify the two roles. Both have dark round faces, with an ivory body for the Hero and charcoal for the Rival.
+
+Use the components inside a perspective `ThreeCanvas`. See `night.tsx` for the camera settings and the two-actor walkthrough.
+
+- `NightActor` accepts the shared `Pose`, a role and elapsed seconds. Place the parent group at the returned X and Z coordinates and rotate it by `yaw` to keep planted shoes still.
+- `NightAlley` includes the signs, lights, weather, distant buildings, set pieces and one `WetPavement`. The pavement uses an additional reflected camera pass. Keep one mirror per set. Check render cost before using it in a long shot.
+- `NightStairs`, `AxeDisplay` and `CoachFlowSign` work independently. Translate a parent group to move an entire piece together with its fixtures.
+- For new objects, use `Box` and `Pipe` for dark structural surfaces, `LightStrip` for inset lights, and `Glow` for soft spill. Use the shared cyan, pink, steel and amber colors from `NightMaterials`. Reserve gold for the CF marks and small trim.
+- `GroundContact` follows the walking pose and step count. Its shadows and brief splashes belong in the actor's parent group.
+
+Render the isolated night study with Chromium and SwiftShader. The full-resolution still and all video frames come from the 3D scene. Textures and signs are generated in code.
+
+```sh
+npx remotion still rnd/tooling-benchmark/stickman/night.tsx NightWalk out/night.jpg --frame=178 --jpeg-quality=94 --gl=swangle --browser-executable="$(command -v chromium)"
+npx remotion render rnd/tooling-benchmark/stickman/night.tsx NightWalk out/night.mp4 --gl=swangle --browser-executable="$(command -v chromium)" --concurrency=2 --crf=14 --image-format=png
+```
+
+Check frame 5 for the foot splash, 103 and 129 for separate blinks, 178 for the glance and 239 for the settled stance. The sign belongs in the upper safe zone. Keep the wall display clear of both heads.
+
 ## Verify the isolated studies
 
 From the repository root with Node 22.18+ and Chromium installed, run
