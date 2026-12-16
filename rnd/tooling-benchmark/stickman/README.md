@@ -125,6 +125,36 @@ npx remotion still rnd/tooling-benchmark/stickman/resistance.tsx NightResistance
 npx remotion render rnd/tooling-benchmark/stickman/resistance.tsx NightResistance out/resistance.mp4 --gl=swangle --browser-executable="$(command -v chromium)" --concurrency=2 --crf=14 --image-format=png
 ```
 
+## Dig deeper
+
+<img src="./dig.jpg" alt="The CF Hero lifts the first scoop of earth in a cyan and pink service tunnel." width="360" />
+
+`digCycle` returns a two-handed digging pose, the scoop edge position and its rotation. The hands follow a rigid shaft. The feet stay planted as the knees bend for the cut and straighten through the lift.
+
+```tsx
+const cycles = frame / (60 * scoopSeconds);
+const motion = digCycle(cycles, {lead: 1, effort: 0.6});
+return <group>
+  <NightActor role="hero" pose={motion.pose} hands="fist" seconds={frame / 60} />
+  <DigShovel motion={motion} />
+</group>;
+```
+
+Import `digCycle` and `scoopSeconds` from `./dig` and the shovel from `./DigShovel`. Move the parent group to position the actor and shovel together. For a pair, start both at the same phase in separate lanes.
+
+- One cycle takes two seconds in the study. Set `lead` to 1 for left foot forward or −1 for right. Effort from 0 to 1 changes the bend and facial tension without moving the grips.
+- For a replacement prop, put its edge at `motion.tip`, apply `motion.rotation` and align its shaft to local +Y. Grips sit 0.74 m and 1.06 m along the shaft. Use `motion.loaded` for contact lighting.
+- `digSoil(cycles, {lead})` models two scoops at the study cadence. Pass the cumulative cycle count to keep landed soil in place. The first 16 clods form the top layer and the other 16 form the lower layer. Each reports its position, radius, spin and landing state. The study turns a progress mark gold once every clod in that layer has landed.
+
+Render the isolated four-second study from the repository root.
+
+```sh
+npx remotion still rnd/tooling-benchmark/stickman/excavation.tsx NightDig out/dig.jpg --frame=64 --jpeg-quality=94 --gl=swangle --browser-executable="$(command -v chromium)"
+npx remotion render rnd/tooling-benchmark/stickman/excavation.tsx NightDig out/dig.mp4 --gl=swangle --browser-executable="$(command -v chromium)" --concurrency=2 --crf=14 --image-format=png
+```
+
+Check grip clearance at frame 38, the first loaded lift at 64, the releases at 66 and 186, and the transferred pile at 239.
+
 ## Verify the isolated studies
 
 From the repository root with Node 22.18+ and Chromium installed, run
