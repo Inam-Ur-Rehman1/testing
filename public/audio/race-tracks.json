@@ -246,7 +246,8 @@
       "licence": "commercial:starter",
       "attribution_required": false,
       "generated": "2026-12-16",
-      "sha256": "b5402702ffcc5dbdf0b3575d9193df9966984c1eee05c3c836a958cc7e014e9a"
+      "sha256": "b5402702ffcc5dbdf0b3575d9193df9966984c1eee05c3c836a958cc7e014e9a",
+      "loudness_lufs": -10.5
     }
   ],
   "sfx": [

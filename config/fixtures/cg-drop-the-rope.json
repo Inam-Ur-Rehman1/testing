@@ -15,8 +15,8 @@
     "seconds": 56,
     "header": "DROP THE ROPE",
     "finish": 40.7,
-    "prompt_at": 53,
-    "end_prompt": "WHAT WOULD YOU LET GO?",
+    "prompt_at": 52.8,
+    "end_prompt": "CHOOSE WHERE YOU STAND",
     "resets": [],
     "racers": [
       {
@@ -51,7 +51,7 @@
       },
       {
         "file": "drop-rope-v02.mp3",
-        "at": 3.5,
+        "at": 3.6,
         "text": "It feels like you have to win.",
         "gain": 2.2,
         "dur": 2.35,

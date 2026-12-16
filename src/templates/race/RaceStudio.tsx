@@ -39,6 +39,8 @@ import { axeSharpening } from "./AxeSharpening";
 
 import { escalatorStairs } from "./EscalatorStairs";
 
+import { dropRope } from "./DropRope";
+
 export const KITS: Record<RaceLayout, LayoutKit> = {
   "barbell-elimination": barbell,
   "pullup-bar-endurance": pullup,
@@ -69,6 +71,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "work-smart": workSmart,
   "axe-sharpening": axeSharpening,
   "escalator-vs-stairs": escalatorStairs,
+  "cg-drop-the-rope": dropRope,
   "underground-escape": undergroundEscape,
   "cg-heavy-reps": heavyReps,
 };
