@@ -1311,6 +1311,25 @@
       "slot": "20261217-04",
       "source": "daily",
       "pinned_fixture": "config/fixtures/pushup-500-who-finishes.json"
+    },
+    {
+      "key": "work-smart:HARD|SMART",
+      "format": "race",
+      "layout": "work-smart",
+      "racers": [
+        "HARD",
+        "SMART"
+      ],
+      "winner": "SMART",
+      "spotlight_palette": "cool-cyan",
+      "music": "phonk-heavy-4.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "work-smart-over-hard",
+      "date": "2026-12-17",
+      "slot": "20261217-10",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/work-smart-over-hard.json"
     }
   ]
 }
