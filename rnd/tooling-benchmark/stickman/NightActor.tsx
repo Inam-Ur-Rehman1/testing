@@ -1,0 +1,117 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { CatmullRomCurve3, DoubleSide, TubeGeometry, Vector3 } from "three";
+import { solve, type Pose } from "./rig";
+import { amber, cyan, Glow, paint, pink, Satin } from "./NightMaterials";
+
+type Point = [number, number, number];
+const v = (x: number, y: number, z: number) => new Vector3(x, y, z);
+
+// A continuous contour around each bent chain avoids separate ball joints.
+function Curve({ points, width, ivory, color }: {
+  points: Vector3[]; width: number; ivory?: boolean; color?: string;
+}) {
+  const shape = useMemo(() => {
+    const path = new CatmullRomCurve3(points);
+    const tube = new TubeGeometry(path, 24, width, 12, false);
+    if (!color) {
+      const pos = tube.attributes.position;
+      for (let i = 0; i <= 24; i++) {
+        const center = path.getPointAt(i / 24);
+        const scale = 1 - 0.23 * Math.sin(Math.PI * i / 24);
+        for (let j = 0; j <= 12; j++) {
+          const k = i * 13 + j;
+          const p = new Vector3().fromBufferAttribute(pos, k).lerp(center, 1 - scale);
+          pos.setXYZ(k, p.x, p.y, p.z);
+        }
+      }
+    }
+    return tube;
+  }, [points, width, color]);
+  useEffect(() => () => shape.dispose(), [shape]);
+  return (
+    <mesh geometry={shape}>
+      {color ? <meshStandardMaterial color={color} roughness={0.43} /> : <Satin ivory={ivory} />}
+    </mesh>
+  );
+}
+
+function Round({ at, scale, ivory }: { at: Vector3; scale: Point; ivory?: boolean }) {
+  return <mesh position={at} scale={scale}>
+    <sphereGeometry args={[1, 32, 24]} />
+    <Satin ivory={ivory} />
+  </mesh>;
+}
+
+function Headband({ accent, sign, seconds }: { accent: string; sign: number; seconds: number }) {
+  const [map] = useState(() => paint(384, 192, (ctx) => {
+    ctx.textAlign = "center";
+    ctx.font = "italic 900 164px sans-serif";
+    ctx.fillStyle = amber;
+    ctx.fillText("CF", 192, 156);
+  }));
+  useEffect(() => () => map.dispose(), [map]);
+  return <group rotation-z={sign * 0.075}>
+    <mesh>
+      <sphereGeometry args={[0.195, 64, 10, 0, Math.PI * 2, 0.85, 0.345]} />
+      <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={0.18} roughness={0.32} />
+    </mesh>
+    <mesh>
+      <sphereGeometry args={[0.196, 28, 8, Math.PI / 2 - 0.29, 0.58, 0.855, 0.319]} />
+      <meshBasicMaterial map={map} transparent depthWrite={false} toneMapped={false} />
+    </mesh>
+    <group position={[sign * 0.145, 0.089, -0.063]}>
+      {[0, 1].map((i) => {
+        const wave = Math.sin(seconds * 6 + i) * 0.018;
+        const tip = v(sign * (0.128 - i * 0.045), -0.138 - 0.044 * i + wave, -0.074);
+        const mid = v(sign * (0.07 - i * 0.016), -0.045 - i * 0.015 - wave, -0.06);
+        return <group key={i}>
+          <Curve points={[v(0, 0, 0), mid, tip]} width={0.013} color={accent} />
+          <Curve points={[mid.clone().lerp(tip, 0.79), tip.clone()]} width={0.014} color={amber} />
+        </group>;
+      })}
+      <mesh><sphereGeometry args={[0.029, 16, 12]} /><meshStandardMaterial color={accent} /></mesh>
+    </group>
+  </group>;
+}
+
+export function NightActor({ pose, role, seconds }: {
+  pose: Pose; role: "hero" | "rival"; seconds: number;
+}) {
+  const ivory = role === "hero";
+  const accent = ivory ? cyan : pink;
+  const { hip, head, chest, sides } = solve(pose);
+  return <group>
+    <Curve points={[hip, chest, head]} width={0.033} ivory={ivory} />
+    <Round at={hip} scale={[0.042, 0.065, 0.037]} ivory={ivory} />
+    <group position={head} rotation={[pose.headPitch ?? 0, pose.headYaw ?? 0, 0, "YXZ"]}>
+      <Round at={v(0, 0, 0)} scale={[0.191, 0.195, 0.191]} />
+      <Headband sign={ivory ? -1 : 1} accent={accent} seconds={seconds} />
+      {[-1, 1].map((s) => (
+        <group key={s} rotation-y={s * 0.323}>
+          <group position={[0, -0.013, 0.19]} scale-y={1 - (pose.blink ?? 0) * 0.91}>
+            <mesh scale={[0.019, 0.05, 0.01]}>
+              <sphereGeometry args={[1, 24, 16]} />
+              <meshBasicMaterial color={ivory ? "#49fbff" : "#ff49ae"} toneMapped={false} side={DoubleSide} />
+            </mesh>
+            <Glow at={[0, 0, 0.013]} color={accent} w={0.154} h={0.215} opacity={0.89} />
+          </group>
+        </group>
+      ))}
+    </group>
+    {sides.map(({ arm, leg, footPitch, footYaw }, i) => {
+      const sign = i ? -1 : 1;
+      const tip = arm.end.clone().add(v(sign * 0.004, -0.073, 0.024));
+      const thumb = arm.end.clone().add(v(-sign * 0.046, -0.042, 0.026));
+      return <group key={sign}>
+        <Curve points={[chest, arm.root.clone().lerp(arm.joint, 0.32), arm.joint, arm.end, arm.end.clone().add(v(sign * 0.009, -0.045, 0)), tip]} width={0.027} ivory={ivory} />
+        <Curve points={[hip, leg.root.clone().lerp(leg.joint, 0.43), leg.joint, leg.end]} width={0.034} ivory={ivory} />
+        <Round at={tip} scale={[0.026, 0.025, 0.026]} ivory={ivory} />
+        <Curve points={[arm.end, thumb]} width={0.016} ivory={ivory} />
+        <Round at={thumb} scale={[0.016, 0.019, 0.016]} ivory={ivory} />
+        <group position={leg.end} rotation={[footPitch, footYaw, 0, "YXZ"]}>
+          <Round at={v(0, -0.001, 0.047)} scale={[0.059, 0.06, 0.125]} ivory={ivory} />
+        </group>
+      </group>;
+    })}
+  </group>;
+}
