@@ -37,7 +37,7 @@ function bricks() {
   return map;
 }
 
-function skyline() {
+export function skyline() {
   const random = sequence(619);
   return paint(1024, 1024, (ctx) => {
     const sky = ctx.createLinearGradient(0, 0, 0, 1024);

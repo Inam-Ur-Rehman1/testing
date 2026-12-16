@@ -28,7 +28,7 @@ export function LightStrip({ at, size, tint }: { at: Point; size: Point; tint: s
   </>;
 }
 
-function metal() {
+export function metal() {
   const random = sequence(347);
   const map = paint(512, 128, (ctx) => {
     ctx.fillStyle = "#1c2639";

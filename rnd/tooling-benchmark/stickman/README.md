@@ -76,6 +76,30 @@ npx remotion render rnd/tooling-benchmark/stickman/night.tsx NightWalk out/night
 
 Check frame 5 for the foot splash, 103 and 129 for separate blinks, 178 for the glance and 239 for the settled stance. The sign belongs in the upper safe zone. Keep the wall display clear of both heads.
 
+## Keep Climbing
+
+<img src="./climb.jpg" alt="The CF Hero climbs a metal staircase. Landed steps glow cyan and the next step glows pink." width="360" />
+
+Use `stairClimb` for either role. The first foot starts on tread zero, centered at the origin. The other starts one tread up. The staircase rises 0.154 m and advances 0.272 m along local +Z per step. For a pair, give both actors the same starting progress and place each in its own lane.
+
+```tsx
+const {pose, completed, treads} = stairClimb(frame / 36, {lead: 1, effort: 0.6});
+return <NightActor pose={pose} role="hero" hands="fist" seconds={frame / 60} />;
+```
+
+- Pass cumulative steps, including fractions. Each whole step moves the trailing shoe past the supporting foot. Set `lead` to 1 for left first or −1 for right first. Increase `effort` from 0 to 1 to deepen the lean and knee bend.
+- Read `treads.left` and `treads.right` for the contact indices. A lifted foot returns `null`. Use `completed` for progress marks so they light up when the foot lands. The pose already includes forward travel and elevation.
+- `NightActor` defaults to open hands. Choose `hands="fist"` for closed hands with wristbands aligned to the forearms.
+
+Render the four-second study from the repository root.
+
+```sh
+npx remotion still rnd/tooling-benchmark/stickman/ascent.tsx NightClimb out/climb.jpg --frame=174 --jpeg-quality=94 --gl=swangle --browser-executable="$(command -v chromium)"
+npx remotion render rnd/tooling-benchmark/stickman/ascent.tsx NightClimb out/climb.mp4 --gl=swangle --browser-executable="$(command -v chromium)" --concurrency=2 --crf=14 --image-format=png
+```
+
+Check the first lifted shoe at frame 18 and the six landings at frames 34, 70, 106, 142, 178 and 214. The camera follows the rise and the Hero looks toward the viewer at the finish.
+
 ## Verify the isolated studies
 
 From the repository root with Node 22.18+ and Chromium installed, run
