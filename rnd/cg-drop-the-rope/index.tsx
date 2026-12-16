@@ -165,12 +165,12 @@ function Eyes({ t }: { t: number }) {
   const leverage = ramp(t, 26.6, 29.4) * (1 - ramp(t, 32, 34.4));
   const hands = ramp(t, 33.5, 37.3) * (1 - ramp(t, 39.65, 40.64));
   const pullback = ramp(t, 52.2, 55.9);
-  const centerX = mix(0.01, -3.31, follow) + 0.85 * pullback - 0.58 * gripStudy + 0.57 * leverage - 0.59 * hands;
+  const centerX = mix(0.01, -3.31, follow) + 2.05 * pullback - 0.58 * gripStudy + 0.57 * leverage - 0.59 * hands;
   const centerY = 1.32 + 0.39 * follow - 0.18 * gripStudy - hands * 0.2;
   camera.position.set(centerX + mix(1.65, 0.08, ramp(t, 0, 13)) - follow * 0.95 + 2.57 * leverage,
     centerY + 3.30 - 1.85 * leverage - hands * 0.91, 9.8);
   camera.lookAt(centerX, centerY, 0);
-  camera.zoom = 1 + 0.37 * gripStudy + 0.15 * leverage + 0.72 * hands + 0.09 * follow - 0.14 * pullback;
+  camera.zoom = 1 + 0.37 * gripStudy + 0.15 * leverage + 0.72 * hands + 0.09 * follow - 0.37 * pullback;
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld(true);
   return null;
