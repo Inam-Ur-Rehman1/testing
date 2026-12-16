@@ -1,0 +1,246 @@
+{
+  "id": "cg-heavy-reps",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "score-cg-heavy-reps.mp3",
+  "title": "THE BORING REP",
+  "reference": {
+    "id": "Zs9Tu34Qc-s",
+    "seconds": 56
+  },
+  "race": {
+    "layout": "cg-heavy-reps",
+    "seconds": 56,
+    "header": "",
+    "finish": 44,
+    "prompt_at": 53,
+    "end_prompt": "WHAT ARE YOU PRACTICING?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "PRACTICE",
+        "role": "steady",
+        "color": "80, 231, 255",
+        "winner": true
+      },
+      {
+        "name": "SHORTCUT",
+        "role": "steady",
+        "color": "255, 175, 73"
+      }
+    ],
+    "music": {
+      "seed": 9441,
+      "track": "score-cg-heavy-reps.mp3",
+      "loop_s": 56
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "at": 0.06,
+        "text": "He picked the heaviest job in the room.",
+        "file": "heavy-reps-1.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 3.0,
+        "text": "And got absolutely nowhere.",
+        "file": "heavy-reps-2.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 5.65,
+        "text": "His friend picked an empty crate.",
+        "file": "heavy-reps-3.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 8.0,
+        "text": "One toss, and he was already ahead.",
+        "file": "heavy-reps-4.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 11.0,
+        "text": "Another box. Another step up.",
+        "file": "heavy-reps-5.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 13.8,
+        "text": "He looked down and laughed.",
+        "file": "heavy-reps-6.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 16.0,
+        "text": "Still lifting that same piece of iron?",
+        "file": "heavy-reps-7.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 19.0,
+        "text": "Watch what happens to his knees.",
+        "file": "heavy-reps-8.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 21.8,
+        "text": "Twice the weight now.",
+        "file": "heavy-reps-9.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 24.0,
+        "text": "He bends, plants his feet, and drives up.",
+        "file": "heavy-reps-10.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 27.0,
+        "text": "Across the room, eight boxes high.",
+        "file": "heavy-reps-11.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 30.0,
+        "text": "The top one starts to rock.",
+        "file": "heavy-reps-12.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 32.7,
+        "text": "Then both chains start moving.",
+        "file": "heavy-reps-13.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 35.3,
+        "text": "Same load. Two very different foundations.",
+        "file": "heavy-reps-14.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 38.4,
+        "text": "Look at his feet.",
+        "file": "heavy-reps-15.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 40.5,
+        "text": "The first box folds.",
+        "file": "heavy-reps-16.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 42.6,
+        "text": "Then every box beneath it.",
+        "file": "heavy-reps-17.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 45.0,
+        "text": "His friend barely moves.",
+        "file": "heavy-reps-18.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 47.3,
+        "text": "He knew exactly where to put that weight.",
+        "file": "heavy-reps-19.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 50.6,
+        "text": "He'd practiced the catch all day.",
+        "file": "heavy-reps-20.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 53.3,
+        "text": "And tomorrow? Same boring rep.",
+        "file": "heavy-reps-21.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      }
+    ],
+    "open_hit": 0.6
+  },
+  "seo_title": "Why He Kept Lifting the Same Piece of Iron",
+  "pinned_comment": "Which skill are you still practicing?",
+  "scenes": [],
+  "hashtags": [
+    "#discipline",
+    "#practice",
+    "#consistency"
+  ],
+  "upload_meta": {
+    "title": "Why He Kept Lifting the Same Piece of Iron",
+    "description": "Season 1: Invisible Mastery — Ep. 1. One stacks empty crates. One practices the same lift. Then the chains move. #discipline #practice #consistency",
+    "tags": [
+      "discipline",
+      "practice",
+      "consistency"
+    ],
+    "pinned_comment": "Which skill are you still practicing?"
+  },
+  "description": "Season 1: Invisible Mastery — Ep. 1. One stacks empty crates. One practices the same lift. Then the chains move. #discipline #practice #consistency"
+}
