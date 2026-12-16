@@ -60,22 +60,24 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.43,
+        "dur": 2.28,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "934a63ed2bcf"
+        "hash": "934a63ed2bcf",
+        "tempo": 1.08
       },
       {
-        "at": 3.0,
+        "at": 2.96,
         "text": "And got absolutely nowhere.",
         "file": "heavy-reps-2.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.51,
+        "dur": 2.36,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "b4ac539f25bb"
+        "hash": "b4ac539f25bb",
+        "tempo": 1.08
       },
       {
         "at": 5.65,
@@ -84,10 +86,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.12,
+        "dur": 1.99,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "a409f6d26041"
+        "hash": "a409f6d26041",
+        "tempo": 1.08
       },
       {
         "at": 8.0,
@@ -96,10 +99,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.69,
+        "dur": 2.49,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "5fd6dfd838b6"
+        "hash": "5fd6dfd838b6",
+        "tempo": 1.08
       },
       {
         "at": 11.0,
@@ -108,10 +112,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.59,
+        "dur": 2.43,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "848be42445e5"
+        "hash": "848be42445e5",
+        "tempo": 1.08
       },
       {
         "at": 13.8,
@@ -120,10 +125,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 1.96,
+        "dur": 1.83,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "b59880ea2729"
+        "hash": "b59880ea2729",
+        "tempo": 1.08
       },
       {
         "at": 16.0,
@@ -132,10 +138,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.35,
+        "dur": 2.2,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "239d892cc327"
+        "hash": "239d892cc327",
+        "tempo": 1.08
       },
       {
         "at": 19.0,
@@ -144,10 +151,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.12,
+        "dur": 1.99,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "c301fe2d0b79"
+        "hash": "c301fe2d0b79",
+        "tempo": 1.08
       },
       {
         "at": 21.8,
@@ -156,22 +164,24 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 1.65,
+        "dur": 1.57,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "a3d79f5317c9"
+        "hash": "a3d79f5317c9",
+        "tempo": 1.08
       },
       {
-        "at": 24.0,
+        "at": 23.87,
         "text": "He bends, plants his feet, and drives up.",
         "file": "heavy-reps-10.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 3.16,
+        "dur": 2.8,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "0f7bf8ac434d"
+        "hash": "0f7bf8ac434d",
+        "tempo": 1.14
       },
       {
         "at": 27.0,
@@ -180,10 +190,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.85,
+        "dur": 2.67,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "26f7e9f3e1f9"
+        "hash": "26f7e9f3e1f9",
+        "tempo": 1.08
       },
       {
         "at": 30.0,
@@ -192,34 +203,37 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.04,
+        "dur": 1.91,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "35b1f53be6dd"
+        "hash": "35b1f53be6dd",
+        "tempo": 1.08
       },
       {
-        "at": 32.7,
+        "at": 32.32,
         "text": "Then both chains start moving.",
         "file": "heavy-reps-13.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.35,
+        "dur": 2.2,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "6aa55e5ad32b"
+        "hash": "6aa55e5ad32b",
+        "tempo": 1.08
       },
       {
-        "at": 35.3,
+        "at": 34.85,
         "text": "Same load. Two very different foundations.",
         "file": "heavy-reps-14.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 3.63,
+        "dur": 3.22,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "cf4bc42a42a3"
+        "hash": "cf4bc42a42a3",
+        "tempo": 1.14
       },
       {
         "at": 38.4,
@@ -228,22 +242,24 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 1.31,
+        "dur": 1.26,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "326476acf26c"
+        "hash": "326476acf26c",
+        "tempo": 1.08
       },
       {
-        "at": 40.5,
+        "at": 40.36,
         "text": "The first box folds.",
         "file": "heavy-reps-16.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.04,
+        "dur": 1.91,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "c5fa38d41be6"
+        "hash": "c5fa38d41be6",
+        "tempo": 1.08
       },
       {
         "at": 42.6,
@@ -252,10 +268,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.19,
+        "dur": 2.07,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "1af39dfdd215"
+        "hash": "1af39dfdd215",
+        "tempo": 1.08
       },
       {
         "at": 45.0,
@@ -264,10 +281,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.04,
+        "dur": 1.94,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "a71c039cd2c3"
+        "hash": "a71c039cd2c3",
+        "tempo": 1.08
       },
       {
         "at": 47.3,
@@ -276,34 +294,37 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.59,
+        "dur": 2.41,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "c01de76bbb6a"
+        "hash": "c01de76bbb6a",
+        "tempo": 1.08
       },
       {
-        "at": 50.6,
+        "at": 50.34,
         "text": "He'd practiced the catch all day.",
         "file": "heavy-reps-20.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.43,
+        "dur": 2.28,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "83ff06edc7cf"
+        "hash": "83ff06edc7cf",
+        "tempo": 1.08
       },
       {
-        "at": 53.3,
+        "at": 52.95,
         "text": "And tomorrow? Same boring rep.",
         "file": "heavy-reps-21.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.85,
+        "dur": 2.51,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "ade47369c7fc"
+        "hash": "ade47369c7fc",
+        "tempo": 1.14
       }
     ],
     "open_hit": 0.6

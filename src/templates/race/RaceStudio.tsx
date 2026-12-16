@@ -32,6 +32,7 @@ import { iceBath } from "./IceBath";
 import { fakeFriend } from "./FakeFriend";
 import { comfortClimb } from "./ComfortClimb";
 import { undergroundEscape } from "./UndergroundEscape";
+import { heavyReps } from "./HeavyReps";
 import { workSmart } from "./WorkSmart";
 import { pushup500 } from "./Pushup500";
 import { axeSharpening } from "./AxeSharpening";
@@ -69,6 +70,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "axe-sharpening": axeSharpening,
   "escalator-vs-stairs": escalatorStairs,
   "underground-escape": undergroundEscape,
+  "cg-heavy-reps": heavyReps,
 };
 
 // Sound: the per-video synth track (scripts/generate-audio-assets.py --race, exactly as long as the video) hits at 0.00 s — a
