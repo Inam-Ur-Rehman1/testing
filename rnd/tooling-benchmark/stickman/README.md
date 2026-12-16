@@ -31,4 +31,4 @@ npx remotion still rnd/tooling-benchmark/stickman/preview.tsx StickmanStudy out/
 npx remotion render rnd/tooling-benchmark/stickman/preview.tsx StickmanStudy out/study.mp4 --gl=swangle --browser-executable="$(command -v chromium)" --concurrency=2 --crf=14 --image-format=png
 ```
 
-Review the start, turn, deepest bend, blink and recovery at frames 0, 30, 60, 83 and 119. Check at 1080×1920 and 360×640. Keep both silhouettes inside x 100–880 and the labels inside y 220–360 at full size. The study has its own entry point and no production registration.
+Review the start, turn, deepest bend, blink, recovery, hand-to-heart nod and loop at frames 0, 30, 60, 83, 119, 180 and 239. Check the four-second sample at 1080×1920 and 360×640. Keep both silhouettes inside x 100–880 and the labels inside y 220–360 at full size. The study has its own entry point and no production registration.
