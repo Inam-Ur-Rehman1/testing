@@ -3,7 +3,7 @@
 import type { VideoSpec } from "../../types";
 
 export const RACE_LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine",
-  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes", "snake-pit", "trust-boulder", "life-boulder", "crushing-room", "one-bar", "cave", "study-haters", "fire", "ice-bath", "fake-friend", "comfort-climb", "pushup-500"] as const;
+  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes", "snake-pit", "trust-boulder", "life-boulder", "crushing-room", "one-bar", "cave", "study-haters", "fire", "ice-bath", "fake-friend", "comfort-climb", "pushup-500", "work-smart"] as const;
 // moving races: the camera follows the race, labels ride above the heads; stationary challenges: the Zone A scoreboard
 export type RaceLayout = (typeof RACE_LAYOUTS)[number];
 export const MOVING: readonly RaceLayout[] = ["rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine", "build-with-haters"];
@@ -144,6 +144,7 @@ export const CAM_STYLE: Record<RaceLayout, CamStyle> = {
   "fake-friend": FIXED_WIDE,
   "comfort-climb": FIXED_WIDE,
   "pushup-500": FIXED_WIDE,
+  "work-smart": FIXED_WIDE,
 };
 export const camStyle = (r: RaceSpec): CamStyle => CAM_STYLE[r.layout] ?? CAM_STYLE["barbell-elimination"];
 // key offsets in ticks — scripts/race_studio.py (attention_moments) mirrors these numbers

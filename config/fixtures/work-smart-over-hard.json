@@ -1,160 +1,234 @@
 {
-  "voiceover": [
-    {
-      "at": 0.12,
-      "text": "One keeps working the ice.",
-      "file": "worksmart-v1.mp3",
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "gain": 3.2,
-      "dur": 1.96,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "4a99c45612ec"
+  "id": "work-smart-over-hard",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "phonk-heavy-4.mp3",
+  "title": "WORK SMART OVER HARD",
+  "reference": {
+    "id": "jL9-mTsGsJE",
+    "seconds": 33.5
+  },
+  "race": {
+    "layout": "work-smart",
+    "seconds": 33.5,
+    "header": "",
+    "finish": 32.93,
+    "prompt_at": 28.24,
+    "end_prompt": "HOW FAST WOULD YOU TRY?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "HARD",
+        "role": "steady",
+        "color": "255, 88, 106"
+      },
+      {
+        "name": "SMART",
+        "role": "steady",
+        "color": "57, 218, 250",
+        "winner": true
+      }
+    ],
+    "music": {
+      "seed": 4417,
+      "track": "phonk-heavy-4.mp3",
+      "loop_s": 49.6
     },
-    {
-      "at": 2.52,
-      "text": "The other lets two lines fish.",
-      "file": "worksmart-v2.mp3",
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "gain": 3.2,
-      "dur": 2.35,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "ff0f94b87e7a"
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "soft-pop",
+        "scribble"
+      ]
     },
-    {
-      "at": 5.24,
-      "text": "Split your attention five ways.",
-      "file": "worksmart-v3.mp3",
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "gain": 3.2,
-      "dur": 2.43,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "882ec3ca3e09"
-    },
-    {
-      "at": 7.85,
-      "text": "Or give one thing everything.",
-      "file": "worksmart-v4.mp3",
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "gain": 3.2,
-      "dur": 2.51,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "26adaa15e43c"
-    },
-    {
-      "at": 10.66,
-      "text": "See that trophy up there?",
-      "file": "worksmart-v5.mp3",
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "gain": 3.2,
-      "dur": 1.57,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "f4f7ccbf44a8"
-    },
-    {
-      "at": 12.95,
-      "text": "Looks like luck.",
-      "file": "worksmart-v6.mp3",
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "gain": 3.2,
-      "dur": 1.41,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "8b835b8e9a56"
-    },
-    {
-      "at": 14.35,
-      "text": "Now look down those stairs.",
-      "file": "worksmart-v7.mp3",
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "gain": 3.2,
-      "dur": 1.96,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "c43211f8eb31"
-    },
-    {
-      "at": 16.96,
-      "text": "Today, every corner catches.",
-      "file": "worksmart-v8.mp3",
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "gain": 3.2,
-      "dur": 2.59,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "c08e1c7dbb3d"
-    },
-    {
-      "at": 19.13,
-      "text": "A year in, it rolls.",
-      "file": "worksmart-v9.mp3",
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "gain": 3.2,
-      "dur": 2.19,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "567072b7083f"
-    },
-    {
-      "at": 21.38,
-      "text": "The first rung feels impossible.",
-      "file": "worksmart-v10.mp3",
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "gain": 3.2,
-      "dur": 2.69,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "813dc5dab275"
-    },
-    {
-      "at": 23.95,
-      "text": "Build a step. Then another.",
-      "file": "worksmart-v11.mp3",
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "gain": 3.2,
-      "dur": 2.51,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "3715d623546e"
-    },
-    {
-      "at": 26.84,
-      "text": "What if you had to fail a hundred times?",
-      "file": "worksmart-v12.mp3",
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "gain": 3.2,
-      "dur": 2.85,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "b7673758b9f2"
-    },
-    {
-      "at": 30.36,
-      "text": "How fast would you try again?",
-      "file": "worksmart-v13.mp3",
-      "voice_name": "Adam",
-      "voice": "pNInz6obpgDQGcFmaJgB",
-      "gain": 3.2,
-      "dur": 2.04,
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "7dbc52d36d17"
-    }
-  ]
+    "voiceover": [
+      {
+        "at": 0.07,
+        "text": "One keeps working the ice.",
+        "file": "worksmart-v1.mp3",
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "gain": 3.2,
+        "dur": 1.96,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "4a99c45612ec"
+      },
+      {
+        "at": 2.34,
+        "text": "The other lets two lines fish.",
+        "file": "worksmart-v2.mp3",
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "gain": 3.2,
+        "dur": 2.35,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "ff0f94b87e7a"
+      },
+      {
+        "at": 5.01,
+        "text": "Split your attention five ways.",
+        "file": "worksmart-v3.mp3",
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "gain": 3.2,
+        "dur": 2.43,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "882ec3ca3e09"
+      },
+      {
+        "at": 7.75,
+        "text": "Or give one thing everything.",
+        "file": "worksmart-v4.mp3",
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "gain": 3.2,
+        "dur": 2.51,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "26adaa15e43c"
+      },
+      {
+        "at": 10.58,
+        "text": "See that trophy up there?",
+        "file": "worksmart-v5.mp3",
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "gain": 3.2,
+        "dur": 1.57,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "f4f7ccbf44a8"
+      },
+      {
+        "at": 12.46,
+        "text": "Looks like luck.",
+        "file": "worksmart-v6.mp3",
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "gain": 3.2,
+        "dur": 1.41,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "8b835b8e9a56"
+      },
+      {
+        "at": 14.19,
+        "text": "Now look down those stairs.",
+        "file": "worksmart-v7.mp3",
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "gain": 3.2,
+        "dur": 1.96,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "c43211f8eb31"
+      },
+      {
+        "at": 16.46,
+        "text": "Today, every corner catches.",
+        "file": "worksmart-v8.mp3",
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "gain": 3.2,
+        "dur": 2.59,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "c08e1c7dbb3d"
+      },
+      {
+        "at": 19.37,
+        "text": "A year in, it rolls.",
+        "file": "worksmart-v9.mp3",
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "gain": 3.2,
+        "dur": 2.19,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "567072b7083f"
+      },
+      {
+        "at": 21.88,
+        "text": "The first rung feels impossible.",
+        "file": "worksmart-v10.mp3",
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "gain": 3.2,
+        "dur": 2.69,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "813dc5dab275"
+      },
+      {
+        "at": 24.88,
+        "text": "Build a step. Then another.",
+        "file": "worksmart-v11.mp3",
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "gain": 3.2,
+        "dur": 2.51,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "3715d623546e"
+      },
+      {
+        "at": 27.7,
+        "text": "What if you had to fail a hundred times?",
+        "file": "worksmart-v12.mp3",
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "gain": 3.2,
+        "dur": 2.85,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "b7673758b9f2"
+      },
+      {
+        "at": 30.87,
+        "text": "How fast would you try again?",
+        "file": "worksmart-v13.mp3",
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "gain": 3.2,
+        "dur": 2.04,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "7dbc52d36d17"
+      }
+    ],
+    "open_hit": 0.6
+  },
+  "seo_title": "Work Smart Over Hard",
+  "pinned_comment": "Which step would you build first?",
+  "scenes": [],
+  "hashtags": [
+    "#focus",
+    "#practice",
+    "#persistence"
+  ],
+  "upload_meta": {
+    "title": "Work Smart Over Hard",
+    "description": "Two ways to fish, one long staircase and a hundred tries. Where would you change your approach? #focus #practice #persistence",
+    "tags": [
+      "focus",
+      "practice",
+      "persistence"
+    ],
+    "pinned_comment": "Which step would you build first?"
+  },
+  "description": "Two ways to fish, one long staircase and a hundred tries. Where would you change your approach? #focus #practice #persistence"
 }
