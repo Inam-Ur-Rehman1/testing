@@ -87,5 +87,9 @@
   "20261216-10": {
     "fixture": "config/fixtures/comfort-climb-what-keeps-you-climbing.json",
     "why": "Owner Dec 16 roll-forward of missed Comfort Climb (PR #83) to 15:00 PKT only. Existing 40 s fixture, Adam and phonk-heavy-4."
+  },
+  "20261217-04": {
+    "fixture": "config/fixtures/pushup-500-who-finishes.json",
+    "why": "Owner Dec 16 Account 3 assignment. QA-passed 35 s adaptation of uBo-kTv41Eg for Dec 17 at 09:00 PKT only."
   }
 }
