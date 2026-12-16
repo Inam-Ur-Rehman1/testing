@@ -1292,6 +1292,25 @@
       "slot": "20261216-10",
       "source": "daily",
       "pinned_fixture": "config/fixtures/comfort-climb-what-keeps-you-climbing.json"
+    },
+    {
+      "key": "pushup-500:EGO|DISCIPLINE",
+      "format": "race",
+      "layout": "pushup-500",
+      "racers": [
+        "EGO",
+        "DISCIPLINE"
+      ],
+      "winner": "DISCIPLINE",
+      "spotlight_palette": "cool-cyan",
+      "music": "phonk-heavy-3.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "pushup-500-who-finishes",
+      "date": "2026-12-17",
+      "slot": "20261217-04",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/pushup-500-who-finishes.json"
     }
   ]
 }
