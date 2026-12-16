@@ -1,0 +1,157 @@
+{
+  "id": "axe-sharpening",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "phonk-heavy-5.mp3",
+  "title": "THE SHARPER AXE",
+  "reference": {
+    "id": "PvdQxEoN1ZQ",
+    "seconds": 41.21
+  },
+  "race": {
+    "layout": "axe-sharpening",
+    "seconds": 41.21666666666667,
+    "header": "THE SHARPER AXE",
+    "finish": 38.4,
+    "prompt_at": 40,
+    "end_prompt": "WHAT WOULD YOU SHARPEN?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "SMART",
+        "role": "steady",
+        "color": "55,218,244",
+        "winner": true
+      },
+      {
+        "name": "HARD WORK",
+        "role": "surge",
+        "color": "255,159,55"
+      }
+    ],
+    "music": {
+      "seed": 42183,
+      "track": "phonk-heavy-5.mp3",
+      "loop_s": 47
+    },
+    "open_hit": 0.28,
+    "voiceover": [
+      {
+        "file": "axe-sharpen-v01.mp3",
+        "at": 0.1,
+        "text": "They started chopping at sunrise.",
+        "gain": 2.2
+      },
+      {
+        "file": "axe-sharpen-v02.mp3",
+        "at": 2.65,
+        "text": "Two axes. The same start.",
+        "gain": 2.2
+      },
+      {
+        "file": "axe-sharpen-v03.mp3",
+        "at": 5.09,
+        "text": "Then one left for an hour.",
+        "gain": 2.2
+      },
+      {
+        "file": "axe-sharpen-v04.mp3",
+        "at": 7.75,
+        "text": "The other kept swinging.",
+        "gain": 2.2
+      },
+      {
+        "file": "axe-sharpen-v05.mp3",
+        "at": 10.05,
+        "text": "He made every minute count.",
+        "gain": 2.2
+      },
+      {
+        "file": "axe-sharpen-v06.mp3",
+        "at": 12.55,
+        "text": "His partner came back and joined him.",
+        "gain": 2.2
+      },
+      {
+        "file": "axe-sharpen-v07.mp3",
+        "at": 16.05,
+        "text": "By sunset, look at the stacks.",
+        "gain": 2.2
+      },
+      {
+        "file": "axe-sharpen-v08.mp3",
+        "at": 18.32,
+        "text": "The longer shift cut less.",
+        "gain": 2.2
+      },
+      {
+        "file": "axe-sharpen-v09.mp3",
+        "at": 20.58,
+        "text": "Next time he swung even harder.",
+        "gain": 2.2
+      },
+      {
+        "file": "axe-sharpen-v10.mp3",
+        "at": 23.25,
+        "text": "He worked right into the night.",
+        "gain": 2.2
+      },
+      {
+        "file": "axe-sharpen-v11.mp3",
+        "at": 25.52,
+        "text": "His stack still came up short.",
+        "gain": 2.2
+      },
+      {
+        "file": "axe-sharpen-v12.mp3",
+        "at": 27.65,
+        "text": "Finally, he asked where his partner went.",
+        "gain": 2.2
+      },
+      {
+        "file": "axe-sharpen-v13.mp3",
+        "at": 30.7,
+        "text": "What took a whole hour?",
+        "gain": 2.2
+      },
+      {
+        "file": "axe-sharpen-v14.mp3",
+        "at": 32.65,
+        "text": "I go home to sharpen this.",
+        "gain": 2.2
+      },
+      {
+        "file": "axe-sharpen-v15.mp3",
+        "at": 35.2,
+        "text": "That break puts the edge back on.",
+        "gain": 2.2
+      },
+      {
+        "file": "axe-sharpen-v16.mp3",
+        "at": 38.0,
+        "text": "See what one sharp strike can do.",
+        "gain": 2.2
+      }
+    ]
+  },
+  "scenes": [],
+  "caption": "Two lumberjacks start at sunrise. One takes an hour away.",
+  "hashtags": [
+    "#mindset",
+    "#smartwork",
+    "#stickman"
+  ],
+  "upload_meta": {
+    "title": "Why the Sharper Axe Wins",
+    "description": "Two stickman lumberjacks start at sunrise. One takes an hour away and still cuts more wood. A short animated parable about sharpening the tools you work with.",
+    "tags": [
+      "stickman animation",
+      "smart work",
+      "lumberjack parable",
+      "mindset"
+    ],
+    "pinned_comment": "What tool would you sharpen before your next shift?"
+  }
+}
