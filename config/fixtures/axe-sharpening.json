@@ -230,7 +230,8 @@
         "licence": "commercial:starter",
         "hash": "4c4090e4e0e5"
       }
-    ]
+    ],
+    "master_trim_db": 0.9
   },
   "scenes": [],
   "caption": "Two lumberjacks start at sunrise. One takes an hour away.",
