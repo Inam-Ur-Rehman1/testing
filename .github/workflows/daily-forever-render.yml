@@ -1,14 +1,16 @@
 name: Daily forever render
 
-# One video every 6 hours (4 a day at 03:00 / 09:00 / 15:00 / 21:00 PKT, owner Dec 11 2026; was 6 a day): race pick + checks (4 layouts,
-# never the same one twice in a row; a cast is never repeated) → per-video synth track → render → artifact with the MP4,
-# a matching <video-id>.json (title / description / tags for the owner's Apps Script uploader) and voice-licence.txt
-# (<id> commercial:no-voice — all audio is synthesized here), picked up within the hour by the "CoachFlow Drive delivery"
-# Apps Script → save the history. No ElevenLabs key needed for race videos; no YouTube upload from GitHub.
-# ONE video per 6-hour slot (YYYYMMDD-HH, HH = 04 / 10 / 16 / 22 UTC): a small check job stops the run (before any
-# install or render) when the slot already has its video or is on owner hold. Tick "force" on a manual run to make another one anyway, or "remake" to re-render the slot's
-# video after a fix (same cast, look and file name). The Drive delivery skips a file name that is already in Drive.
+# One shared lock for merged pins, scheduled backups and explicit catch-ups.
+# The Drive bridge accepts daily-video-* with one licensed MP4/JSON pair.
 on:
+  workflow_call:
+    inputs:
+      slot:
+        type: string
+        required: true
+      digest:
+        type: string
+        required: true
   schedule:
     - cron: "0 4,10,16,22 * * *" # every 6 hours: 04, 10, 16, 22 UTC (09, 15, 21, 03 PKT)
     # backup inside the same 6-hour slot: GitHub can start top-of-the-hour runs late or drop them. If the :00 run made the
@@ -26,38 +28,74 @@ on:
         default: false
 
 permissions:
+  actions: read
   contents: write # only to commit history/used-topics.json
 
 concurrency:
   group: daily-forever-render
-  cancel-in-progress: false
+  queue: max # keep simultaneous releases pending instead of replacing older ones
 
 jobs:
   check:
+    if: github.repository == 'Inam-Ur-Rehman1/testing' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      go: ${{ steps.today.outputs.go }}
+      go: ${{ steps.ready.outputs.go }}
+      slot: ${{ steps.ready.outputs.slot }}
+      digest: ${{ steps.ready.outputs.digest }}
+      video: ${{ steps.ready.outputs.video }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }} # the latest history, even for a run that queued behind another
 
-      - name: This 6-hour slot already made? (skips everything below — no render)
+      - name: Resolve the slot once, including across clock boundaries
+        id: resolve
+        env:
+          SLOT: ${{ inputs.slot }}
+        run: python3 scripts/ready_release.py resolve
+
+      - name: Check the slot and voice lock before installing anything
         id: today
         env:
           FORCE: ${{ (inputs.force || inputs.remake) && 'true' || 'false' }}
-        run: python3 scripts/auto-generate-daily.py --made-slot-check
+          SLOT: ${{ steps.resolve.outputs.slot }}
+        run: python3 scripts/auto-generate-daily.py --made-slot-check --slot "$SLOT"
+
+      - name: Check latest fixture, history and prior artifacts
+        if: steps.today.outputs.go == 'true'
+        id: ready
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLOT: ${{ steps.resolve.outputs.slot }}
+          DIGEST: ${{ inputs.digest }}
+          FORCE: ${{ (inputs.force || inputs.remake) && 'true' || 'false' }}
+        run: python3 scripts/ready_release.py check
 
   daily:
     needs: check
     if: needs.check.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      SLOT: ${{ needs.check.outputs.slot }}
+      DIGEST: ${{ needs.check.outputs.digest }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
+
+      - name: Revalidate after checkout, including failed-job reruns
+        id: fresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ (inputs.force || inputs.remake) && 'true' || 'false' }}
+        run: python3 scripts/ready_release.py check
+
+      - name: Refuse a stale or duplicate retry
+        if: steps.fresh.outputs.go != 'true'
+        run: exit 1
 
       - uses: actions/setup-node@v4
         with:
@@ -90,7 +128,7 @@ jobs:
 
       - name: Pick this slot's race + checks (stops the run if nothing passes)
         id: pick
-        run: python scripts/auto-generate-daily.py ${{ inputs.remake && '--remake-today' || '' }}
+        run: python scripts/auto-generate-daily.py ${{ inputs.remake && '--remake-today' || '' }} --slot "$SLOT"
 
       - name: Race music (cached ElevenLabs track, or the procedural synth if missing — never calls ElevenLabs)
         run: python scripts/generate-audio-assets.py --race
@@ -109,18 +147,23 @@ jobs:
       - name: Render
         run: node scripts/render-all.mjs
 
-      - name: Upload metadata (output/<video-id>.json next to each .mp4)
+      - name: Write the matching upload metadata
         run: python scripts/write-upload-meta.py
+
+      - name: Require the current main pin, exact pair and licence before delivery
+        run: |
+          git fetch origin main
+          python scripts/ready_release.py final
 
       - name: Save the video + its matching .json + the voice licence record (for the Drive delivery)
         uses: actions/upload-artifact@v4
         with:
-          name: daily-video-${{ github.run_number }}
+          name: daily-video-${{ needs.check.outputs.video }}
+          if-no-files-found: error
           path: |
-            output/*.mp4
-            output/*.json
+            output/${{ needs.check.outputs.video }}.mp4
+            output/${{ needs.check.outputs.video }}.json
             output/voice-licence.txt
-            !output/compliance.json
           retention-days: 30
 
 
@@ -129,6 +172,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add history/used-topics.json
-          git commit -m "Race video: $(python -c "import json;print(json.load(open('scripts.json'))['videos'][0]['id'])")" || echo "nothing to commit"
+          git diff --cached --quiet || git commit -m "Race video: ${{ needs.check.outputs.video }}"
           git pull --rebase --autostash -q origin "$GITHUB_REF_NAME" # a merge during the run must not lose the history
           git push
