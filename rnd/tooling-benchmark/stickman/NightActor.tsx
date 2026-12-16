@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { CatmullRomCurve3, DoubleSide, TubeGeometry, Vector3 } from "three";
+import { CatmullRomCurve3, DoubleSide, Quaternion, TubeGeometry, Vector3 } from "three";
 import { solve, type Pose } from "./rig";
+import { CoachFlowCuff } from "./CoachFlow";
 import { amber, cyan, Glow, paint, pink, Satin } from "./NightMaterials";
 
 type Point = [number, number, number];
@@ -74,8 +75,8 @@ function Headband({ accent, sign, seconds }: { accent: string; sign: number; sec
   </group>;
 }
 
-export function NightActor({ pose, role, seconds }: {
-  pose: Pose; role: "hero" | "rival"; seconds: number;
+export function NightActor({ pose, role, seconds, hands = "open" }: {
+  pose: Pose; role: "hero" | "rival"; seconds: number; hands?: "open" | "fist";
 }) {
   const ivory = role === "hero";
   const accent = ivory ? cyan : pink;
@@ -102,12 +103,23 @@ export function NightActor({ pose, role, seconds }: {
       const sign = i ? -1 : 1;
       const tip = arm.end.clone().add(v(sign * 0.004, -0.073, 0.024));
       const thumb = arm.end.clone().add(v(-sign * 0.046, -0.042, 0.026));
+      const path = [chest, arm.root.clone().lerp(arm.joint, 0.32), arm.joint, arm.end];
+      if (hands === "open") path.push(arm.end.clone().add(v(sign * 0.009, -0.045, 0)), tip);
       return <group key={sign}>
-        <Curve points={[chest, arm.root.clone().lerp(arm.joint, 0.32), arm.joint, arm.end, arm.end.clone().add(v(sign * 0.009, -0.045, 0)), tip]} width={0.027} ivory={ivory} />
+        <Curve points={path} width={0.027} ivory={ivory} />
         <Curve points={[hip, leg.root.clone().lerp(leg.joint, 0.43), leg.joint, leg.end]} width={0.034} ivory={ivory} />
-        <Round at={tip} scale={[0.026, 0.025, 0.026]} ivory={ivory} />
-        <Curve points={[arm.end, thumb]} width={0.016} ivory={ivory} />
-        <Round at={thumb} scale={[0.016, 0.019, 0.016]} ivory={ivory} />
+        {hands === "fist" ? (
+          <group position={arm.end}
+            quaternion={new Quaternion().setFromUnitVectors(v(0, 1, 0), arm.end.clone().sub(arm.joint).normalize())}>
+            <Round at={v(0, 0, 0)} scale={[0.047, 0.053, 0.044]} ivory={ivory} />
+            <Round at={v(-sign * 0.034, -0.005, 0.01)} scale={[0.021, 0.031, 0.023]} ivory={ivory} />
+            <group position-y={-0.071} scale={0.78}><CoachFlowCuff color={accent} /></group>
+          </group>
+        ) : <>
+          <Round at={tip} scale={[0.026, 0.025, 0.026]} ivory={ivory} />
+          <Curve points={[arm.end, thumb]} width={0.016} ivory={ivory} />
+          <Round at={thumb} scale={[0.016, 0.019, 0.016]} ivory={ivory} />
+        </>}
         <group position={leg.end} rotation={[footPitch, footYaw, 0, "YXZ"]}>
           <Round at={v(0, -0.001, 0.047)} scale={[0.059, 0.06, 0.125]} ivory={ivory} />
         </group>
