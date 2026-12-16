@@ -59,7 +59,11 @@
         "text": "Two riders. One finish line.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.85,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "ddb1abe2612a"
       },
       {
         "file": "cycling261-02.mp3",
@@ -67,7 +71,11 @@
         "text": "Blue pulls ahead.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.41,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "3ab06dc2fe4f"
       },
       {
         "file": "cycling261-03.mp3",
@@ -75,7 +83,11 @@
         "text": "Then he remembers.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.72,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "cedb1f0d36c6"
       },
       {
         "file": "cycling261-04.mp3",
@@ -83,7 +95,11 @@
         "text": "Dad, my bike broke.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.19,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "5d47e8a59ce2"
       },
       {
         "file": "cycling261-05.mp3",
@@ -91,7 +107,11 @@
         "text": "Don't worry, son.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.41,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "69cf75fb118e"
       },
       {
         "file": "cycling261-06.mp3",
@@ -99,7 +119,11 @@
         "text": "One coin left.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.57,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "d6ff85e8bd66"
       },
       {
         "file": "cycling261-07.mp3",
@@ -107,7 +131,11 @@
         "text": "Dad sold his motorcycle.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.96,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "0e045155ce80"
       },
       {
         "file": "cycling261-08.mp3",
@@ -115,7 +143,11 @@
         "text": "And bought him this.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.49,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "60d8d1e8efa0"
       },
       {
         "file": "cycling261-09.mp3",
@@ -123,7 +155,11 @@
         "text": "Mom, aren't you eating?",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.8,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "d40fd6b96d8f"
       },
       {
         "file": "cycling261-10.mp3",
@@ -131,7 +167,11 @@
         "text": "I'm not hungry.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.41,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "6c6cc88d8a34"
       },
       {
         "file": "cycling261-11.mp3",
@@ -139,7 +179,11 @@
         "text": "He saw them that night.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.65,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "fc6ea03e33ea"
       },
       {
         "file": "cycling261-12.mp3",
@@ -147,7 +191,11 @@
         "text": "Rain or shine, he trained.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.59,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "97c3e3f6da20"
       },
       {
         "file": "cycling261-13.mp3",
@@ -155,7 +203,11 @@
         "text": "Now every turn counts.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 2.35,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "4169758a930f"
       },
       {
         "file": "cycling261-14.mp3",
@@ -163,7 +215,11 @@
         "text": "Blue wants to win.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.8,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "a32b4480a3e7"
       },
       {
         "file": "cycling261-15.mp3",
@@ -171,7 +227,11 @@
         "text": "He needs to.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.23,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "72773a6e769a"
       },
       {
         "file": "cycling261-16.mp3",
@@ -179,7 +239,11 @@
         "text": "Wheel to wheel.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.41,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "2758647b58eb"
       },
       {
         "file": "cycling261-17.mp3",
@@ -187,7 +251,11 @@
         "text": "One last push.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.72,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "1a60da4bdb13"
       },
       {
         "file": "cycling261-18.mp3",
@@ -195,7 +263,11 @@
         "text": "His legs give out.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.65,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "ff7ed453b185"
       },
       {
         "file": "cycling261-19.mp3",
@@ -203,7 +275,11 @@
         "text": "He did it.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 0.99,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "75158541ced7"
       },
       {
         "file": "cycling261-20.mp3",
@@ -211,7 +287,11 @@
         "text": "That win was theirs.",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "voice_name": "Adam",
-        "gain": 3.2
+        "gain": 3.2,
+        "dur": 1.8,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "af4f2e6419bc"
       }
     ],
     "open_hit": 0.6
