@@ -1,0 +1,239 @@
+{
+  "id": "cycling-who-was-he-racing-for",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "phonk-heavy-7.mp3",
+  "title": "I NEED TO WIN",
+  "reference": {
+    "id": "PLfveHG66m8",
+    "seconds": 41.667
+  },
+  "race": {
+    "layout": "cycling",
+    "seconds": 41.666667,
+    "header": "",
+    "finish": 33.2,
+    "prompt_at": 40.5,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "WANT",
+        "role": "rival",
+        "color": "0, 215, 242"
+      },
+      {
+        "name": "NEED",
+        "role": "comeback",
+        "color": "255, 147, 33",
+        "winner": true
+      }
+    ],
+    "music": {
+      "seed": 261,
+      "track": "phonk-heavy-7.mp3",
+      "loop_s": 49.6
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "file": "cycling261-01.mp3",
+        "at": 0.09,
+        "text": "Two riders. One finish line.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-02.mp3",
+        "at": 2.38,
+        "text": "Blue pulls ahead.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-03.mp3",
+        "at": 4.12,
+        "text": "Then he remembers.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-04.mp3",
+        "at": 6.02,
+        "text": "Dad, my bike broke.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-05.mp3",
+        "at": 7.92,
+        "text": "Don't worry, son.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-06.mp3",
+        "at": 9.48,
+        "text": "One coin left.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-07.mp3",
+        "at": 11.1,
+        "text": "Dad sold his motorcycle.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-08.mp3",
+        "at": 13.2,
+        "text": "And bought him this.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-09.mp3",
+        "at": 15.04,
+        "text": "Mom, aren't you eating?",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-10.mp3",
+        "at": 16.87,
+        "text": "I'm not hungry.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-11.mp3",
+        "at": 18.43,
+        "text": "He saw them that night.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-12.mp3",
+        "at": 21.05,
+        "text": "Rain or shine, he trained.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-13.mp3",
+        "at": 23.93,
+        "text": "Now every turn counts.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-14.mp3",
+        "at": 26.1,
+        "text": "Blue wants to win.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-15.mp3",
+        "at": 28.18,
+        "text": "He needs to.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-16.mp3",
+        "at": 30.12,
+        "text": "Wheel to wheel.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-17.mp3",
+        "at": 32.06,
+        "text": "One last push.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-18.mp3",
+        "at": 34.18,
+        "text": "His legs give out.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-19.mp3",
+        "at": 36.31,
+        "text": "He did it.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      },
+      {
+        "file": "cycling261-20.mp3",
+        "at": 38.25,
+        "text": "That win was theirs.",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "gain": 3.2
+      }
+    ],
+    "open_hit": 0.6
+  },
+  "seo_title": "Who Was He Racing For?",
+  "pinned_comment": "Who would you look for at the finish line?",
+  "scenes": [],
+  "hashtags": [
+    "#cycling",
+    "#family",
+    "#sacrifice"
+  ],
+  "upload_meta": {
+    "title": "Who Was He Racing For?",
+    "description": "His dad sold a motorcycle to buy him a bike. Years later, the last few metres come down to what he remembers. #cycling #family #sacrifice",
+    "tags": [
+      "cycling",
+      "family",
+      "sacrifice",
+      "road race"
+    ],
+    "pinned_comment": "Who would you look for at the finish line?"
+  },
+  "description": "His dad sold a motorcycle to buy him a bike. Years later, the last few metres come down to what he remembers. #cycling #family #sacrifice"
+}
