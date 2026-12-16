@@ -1,0 +1,140 @@
+{
+  "id": "pushup-500-who-finishes",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "phonk-heavy-3.mp3",
+  "title": "500 PUSH-UPS",
+  "reference": {
+    "id": "uBo-kTv41Eg",
+    "seconds": 34.899
+  },
+  "race": {
+    "layout": "pushup-500",
+    "seconds": 35,
+    "header": "500 PUSH-UPS",
+    "finish": 31,
+    "prompt_at": 32,
+    "end_prompt": "WHAT KEPT YOU GOING?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "EGO",
+        "role": "ego",
+        "color": "255,159,55"
+      },
+      {
+        "name": "DISCIPLINE",
+        "role": "discipline",
+        "color": "55,218,244",
+        "winner": true
+      }
+    ],
+    "music": {
+      "seed": 8173,
+      "track": "phonk-heavy-3.mp3",
+      "loop_s": 47
+    },
+    "open_hit": 0.37,
+    "voiceover": [
+      {
+        "file": "pushup500-v01.mp3",
+        "at": 0.1,
+        "text": "Five hundred. Same start.",
+        "gain": 2.2
+      },
+      {
+        "file": "pushup500-v02.mp3",
+        "at": 2.75,
+        "text": "Ego takes off.",
+        "gain": 2.2
+      },
+      {
+        "file": "pushup500-v03.mp3",
+        "at": 4.65,
+        "text": "He checks who's watching.",
+        "gain": 2.2
+      },
+      {
+        "file": "pushup500-v04.mp3",
+        "at": 7.3,
+        "text": "Discipline keeps his rhythm.",
+        "gain": 2.2
+      },
+      {
+        "file": "pushup500-v05.mp3",
+        "at": 9.55,
+        "text": "Then he hits the mat.",
+        "gain": 2.2
+      },
+      {
+        "file": "pushup500-v06.mp3",
+        "at": 11.75,
+        "text": "He starts again.",
+        "gain": 2.2
+      },
+      {
+        "file": "pushup500-v07.mp3",
+        "at": 14.1,
+        "text": "Ego's wrist starts to shake.",
+        "gain": 2.2
+      },
+      {
+        "file": "pushup500-v08.mp3",
+        "at": 17.5,
+        "text": "Discipline keeps moving.",
+        "gain": 2.2
+      },
+      {
+        "file": "pushup500-v09.mp3",
+        "at": 20.3,
+        "text": "Ego can't hold the pace.",
+        "gain": 2.2
+      },
+      {
+        "file": "pushup500-v10.mp3",
+        "at": 22.85,
+        "text": "He stops to wrap his wrist.",
+        "gain": 2.2
+      },
+      {
+        "file": "pushup500-v11.mp3",
+        "at": 25.3,
+        "text": "His lead is disappearing.",
+        "gain": 2.2
+      },
+      {
+        "file": "pushup500-v12.mp3",
+        "at": 27.75,
+        "text": "Discipline pulls ahead.",
+        "gain": 2.2
+      },
+      {
+        "file": "pushup500-v13.mp3",
+        "at": 30.7,
+        "text": "Five hundred.",
+        "gain": 2.2
+      },
+      {
+        "file": "pushup500-v14.mp3",
+        "at": 32.2,
+        "text": "Steady beats showy.",
+        "gain": 2.2
+      }
+    ]
+  },
+  "scenes": [],
+  "description": "Two stickmen take on the same 500-rep challenge. One races for the lead while the other learns to finish. #discipline #mindset #consistency",
+  "upload_meta": {
+    "title": "Ego vs Discipline | The 500 Push-Up Challenge",
+    "description": "Two stickmen take on the same 500-rep challenge. One races for the lead while the other learns to finish. #discipline #mindset #consistency",
+    "tags": [
+      "discipline",
+      "mindset",
+      "push-up challenge",
+      "consistency"
+    ],
+    "pinned_comment": "Which one would you be when the lead disappears?"
+  }
+}
