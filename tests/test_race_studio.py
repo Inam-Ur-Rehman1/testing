@@ -4559,15 +4559,18 @@ class ComfortClimbTests(unittest.TestCase):
         video, res, _ = gen.fixture_video({"fixture": "config/fixtures/comfort-climb-what-keeps-you-climbing.json"}, "20991231-04")
         self.assertTrue(gen.passed(res), res)
 
-    def test_only_the_approved_dec15_evening_slot_uses_comfort_climb(self):
+    def test_only_the_original_and_approved_recovery_slots_use_comfort_climb(self):
         pins = json.loads((ROOT / "config/slot-pins.json").read_text(encoding="utf-8"))
-        slot = "20261215-16"  # 21:00 PKT, after the one-time Fake Friend afternoon slot
-        self.assertEqual(pins[slot]["fixture"], self.FIX.relative_to(ROOT).as_posix())
-        self.assertEqual([k for k, v in pins.items() if k != slot and "comfort-climb" in json.dumps(v)], [])
-        video, res, _ = gen.fixture_video(pins[slot], slot)
-        self.assertTrue(gen.passed(res), res)
-        self.assertEqual(video["race"]["layout"], "comfort-climb")
-        self.assertEqual(video["audio"], "phonk-heavy-4.mp3")
+        # The original Dec 15 run skipped daily. Dec 16 at 15:00 PKT is its one recovery.
+        approved = {"20261215-16", "20261216-10"}
+        self.assertEqual({k for k, v in pins.items() if "comfort-climb" in json.dumps(v)}, approved)
+        for slot in sorted(approved):
+            with self.subTest(slot=slot):
+                self.assertEqual(pins[slot]["fixture"], self.FIX.relative_to(ROOT).as_posix())
+                video, res, _ = gen.fixture_video(pins[slot], slot)
+                self.assertTrue(gen.passed(res), res)
+                self.assertEqual(video["race"]["layout"], "comfort-climb")
+                self.assertEqual(video["audio"], "phonk-heavy-4.mp3")
 
     def test_choreography_props_cords_and_overlays_hold_every_frame(self):
         D = (ROOT / RACE_DIR).as_posix()
