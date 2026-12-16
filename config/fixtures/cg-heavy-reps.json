@@ -59,7 +59,11 @@
         "file": "heavy-reps-1.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.43,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "934a63ed2bcf"
       },
       {
         "at": 3.0,
@@ -67,7 +71,11 @@
         "file": "heavy-reps-2.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.51,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "b4ac539f25bb"
       },
       {
         "at": 5.65,
@@ -75,7 +83,11 @@
         "file": "heavy-reps-3.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.12,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "a409f6d26041"
       },
       {
         "at": 8.0,
@@ -83,7 +95,11 @@
         "file": "heavy-reps-4.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.69,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "5fd6dfd838b6"
       },
       {
         "at": 11.0,
@@ -91,7 +107,11 @@
         "file": "heavy-reps-5.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.59,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "848be42445e5"
       },
       {
         "at": 13.8,
@@ -99,7 +119,11 @@
         "file": "heavy-reps-6.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.96,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "b59880ea2729"
       },
       {
         "at": 16.0,
@@ -107,7 +131,11 @@
         "file": "heavy-reps-7.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.35,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "239d892cc327"
       },
       {
         "at": 19.0,
@@ -115,7 +143,11 @@
         "file": "heavy-reps-8.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.12,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "c301fe2d0b79"
       },
       {
         "at": 21.8,
@@ -123,7 +155,11 @@
         "file": "heavy-reps-9.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.65,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "a3d79f5317c9"
       },
       {
         "at": 24.0,
@@ -131,7 +167,11 @@
         "file": "heavy-reps-10.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 3.16,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "0f7bf8ac434d"
       },
       {
         "at": 27.0,
@@ -139,7 +179,11 @@
         "file": "heavy-reps-11.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.85,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "26f7e9f3e1f9"
       },
       {
         "at": 30.0,
@@ -147,7 +191,11 @@
         "file": "heavy-reps-12.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.04,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "35b1f53be6dd"
       },
       {
         "at": 32.7,
@@ -155,7 +203,11 @@
         "file": "heavy-reps-13.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.35,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "6aa55e5ad32b"
       },
       {
         "at": 35.3,
@@ -163,7 +215,11 @@
         "file": "heavy-reps-14.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 3.63,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "cf4bc42a42a3"
       },
       {
         "at": 38.4,
@@ -171,7 +227,11 @@
         "file": "heavy-reps-15.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.31,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "326476acf26c"
       },
       {
         "at": 40.5,
@@ -179,7 +239,11 @@
         "file": "heavy-reps-16.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.04,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "c5fa38d41be6"
       },
       {
         "at": 42.6,
@@ -187,7 +251,11 @@
         "file": "heavy-reps-17.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.19,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "1af39dfdd215"
       },
       {
         "at": 45.0,
@@ -195,7 +263,11 @@
         "file": "heavy-reps-18.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.04,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "a71c039cd2c3"
       },
       {
         "at": 47.3,
@@ -203,7 +275,11 @@
         "file": "heavy-reps-19.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.59,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "c01de76bbb6a"
       },
       {
         "at": 50.6,
@@ -211,7 +287,11 @@
         "file": "heavy-reps-20.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.43,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "83ff06edc7cf"
       },
       {
         "at": 53.3,
@@ -219,7 +299,11 @@
         "file": "heavy-reps-21.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.85,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "ade47369c7fc"
       }
     ],
     "open_hit": 0.6
