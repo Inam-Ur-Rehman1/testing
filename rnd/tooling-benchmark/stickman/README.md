@@ -33,15 +33,39 @@ Replace the example pose with your own `Pose` from `rig.ts`. Use actor-local met
 
 `studyMotion(frame, 1)` drives the reader and `studyMotion(frame, -1)` drives the scroller. Rotate each parent by its returned `turn` so the feet stay planted. Both start at the same height. After the turn, the Hero follows the page with their eyes while the Rival slouches and swipes. The book and phone use the same local positions as the hand targets.
 
-## Verify the isolated study
+## Run on a moving or fixed stage
+
+Use `runningStride(cycles, { lead, fatigue })` from `stride.ts`. One cycle is two steps and advances two metres. Pass the accumulated number of cycles as a fractional value. At a steady 180 steps per minute this is `frame / 40` at 60 fps. For changing speeds, derive cycles from the distance travelled divided by `strideLength`. Multiplying the current speed by the entire elapsed time will make the feet slide.
+
+```tsx
+import { runningStride } from "./stride";
+import { Stickman } from "./Stickman";
+
+const { pose, distance } = runningStride(frame / 40, { lead: 1, fatigue: 0 });
+return (
+  <group position-z={distance}>
+    <Stickman role="hero" pose={pose} seconds={frame / 60} />
+  </group>
+);
+```
+
+Use `lead: 1` for left foot first or `-1` for right foot first. Set `fatigue` between 0 and 1 to lower the head, relax the brows and shorten the arm swing. Each foot stays fixed during ground contact. Use the returned `planted.left` and `planted.right` to time contact effects. Both are false during flight.
+
+For a fixed camera, keep the actor in place and move the ground by `-distance` along the actor's local Z axis. See `run.tsx` for a four-second example. The Hero holds a steady pace while the Rival surges and slows. Both start level and finish six full cycles. The sample loops, so use the unwrapped `runningStride` distance for continuous travel.
+
+## Verify the isolated studies
 
 From the repository root with Node 22.18+ and Chromium installed, run
 
 ```sh
-node --test rnd/tooling-benchmark/stickman/rig.test.mjs
+node --test rnd/tooling-benchmark/stickman/*.test.mjs
 npx tsc --noEmit -p rnd/tooling-benchmark
 npx remotion still rnd/tooling-benchmark/stickman/preview.tsx StickmanStudy out/hero-rival.png --frame=0 --gl=swangle --browser-executable="$(command -v chromium)"
 npx remotion render rnd/tooling-benchmark/stickman/preview.tsx StickmanStudy out/study.mp4 --gl=swangle --browser-executable="$(command -v chromium)" --concurrency=2 --crf=14 --image-format=png
+npx remotion still rnd/tooling-benchmark/stickman/run.tsx RunningStudy out/run.png --frame=165 --gl=swangle --browser-executable="$(command -v chromium)"
+npx remotion render rnd/tooling-benchmark/stickman/run.tsx RunningStudy out/run.mp4 --gl=swangle --browser-executable="$(command -v chromium)" --concurrency=2 --crf=14 --image-format=png
 ```
 
 Review the start, dip, camera punch, settle, swipe, page turn and loop at frames 0, 7, 16, 31, 46, 94 and 239. Check the four-second sample at 1080×1920 and 360×640. Keep both silhouettes inside x 100–880 and the labels inside y 220–360 at full size. The study has its own entry point and no production registration.
+
+For the run, compare contact at frame 0, flight at 16, the early sprint at 65, fatigue at 165 and the transition from 239 to 0. Check that each contact ring stays with its shoe, that both hands clear the thighs and that the CF marks remain readable.
