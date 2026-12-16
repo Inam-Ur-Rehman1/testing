@@ -219,7 +219,8 @@
       "source_duration_seconds": 33.12325,
       "workflow_run": 49789749989,
       "edit": "Recovered original workflow response. Removed 8 beats from intro at matched phase, retained lift, faded to 21.400 s.",
-      "prompt": "Original instrumental at 108 BPM for two climbs. Sparse electronic percussion and warm sub-bass, downshift for speech, brief breath before a strong cinematic lift, no vocals."
+      "prompt": "Original instrumental at 108 BPM for two climbs. Sparse electronic percussion and warm sub-bass, downshift for speech, brief breath before a strong cinematic lift, no vocals.",
+      "loudness_lufs": -10.5
     }
   ],
   "sfx": [
