@@ -1,0 +1,15 @@
+{
+  "name": "coachflow-night-ride",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "bash bake.sh",
+    "test": "node verify.cjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "sharp": "0.34.5",
+    "three": "0.187.0",
+    "koffi": "3.5.0"
+  }
+}
