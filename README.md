@@ -1,6 +1,13 @@
 # CoachFlow Studio
 
-**Current direction (2026-12-03):** zero-voice multi-competitor stickman race & elimination Shorts — `barbell-elimination`, `pullup-bar-endurance`, `rope-climb-race`, `mountain-climb-race` — with live counters, a close-up zoom on every fail, a synthwave track per video and a debate prompt on the last frame (no brand end card). One new video renders every 4 hours (`.github/workflows/daily-forever-render.yml`, 6 a day) and is delivered automatically to Google Drive with a matching `.json` for the owner's YouTube uploader. The earlier voiced archetypes still render with `--format voiced`. See CLAUDE.md.
+## Production release queue (Dec 16, 2026)
+
+Only pin a voiced fixture in `config/slot-pins.json` after its full video QA passes. A merged Testing PR that adds or changes an active pin or updates the pinned fixture starts **Deliver ready videos**. Unpinned drafts, notes, tests, holds and expired slots do not release videos. Merge changes to separate videos together or independently. Each selected slot goes through the same serialized daily renderer as the six-hour backup schedule.
+
+For an already merged current or future pin, use **Deliver ready videos → Run workflow** on main with its exact UTC slot. The normal job skips both recorded slots and previously rendered video IDs. A conflicting artifact without a history entry requires reconciliation against the Actions artifact and Drive before retrying. Never use the daily force or remake overrides for catch-up.
+
+The renderer checks the pin again before handing one MP4, a matching JSON and a commercial licence to the existing Drive bridge as `daily-video-<video-id>`. The bridge polls every 15 minutes, checks Incoming and Uploaded for duplicates and writes JSON before MP4. YouTube publishing remains under the separate Apps Script trigger. Confirm the pair in Drive and the actual publication separately.
+
 
 Dark hand-drawn line-art psychology / healing videos (1080×1920, 30 fps) built with [Remotion](https://remotion.dev),
 with a licensed ElevenLabs narrator (paid plan only — free voices were removed), rendered in the cloud by GitHub Actions.
@@ -44,7 +51,7 @@ The daily video needs nothing from you: one video a day renders at 13:37 UTC, th
 | `scripts/render-all.mjs` | Renders all videos + writes `output/captions.md` |
 | `scripts/render-stills.mjs` | Renders preview PNGs: `node scripts/render-stills.mjs <id> 1 6 11` |
 | `.github/workflows/render-videos.yml` | Batch render of `scripts.json` — manual only (Actions → Render videos → Run workflow) |
-| `.github/workflows/daily-forever-render.yml` | One video a day (13:37 UTC). Manual run: tick **force** for an extra video, or **remake** to re-render today's after a fix (same topic and file name) |
+| `.github/workflows/daily-forever-render.yml` | Shared renderer with six-hour scheduled safety checks and manual recovery controls |
 | `CLAUDE.md` | The niche instructions Claude follows when writing new videos |
 
 ## Local commands (optional)
