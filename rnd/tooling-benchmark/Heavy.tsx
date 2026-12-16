@@ -111,7 +111,7 @@ function Heavy() {
   const brace = wave(36, 39.9, 52, 54.4),
     load = wave(20, 21, 32, 33.8);
   const shock = wave(39.94, 40.15, 40.2, 40.85);
-  const iron = 0.44 + lift * 0.86 + brace * 1.02 - shock * 0.09;
+  const iron = 0.44 + lift * 0.86 + brace * 0.86 - shock * 0.09;
   const heights = steps.map((a) => q(t, a + 0.14, a + 0.83));
   const height = heights.reduce((a, b) => a + b, 0) * 0.32;
   const wobble =
@@ -139,7 +139,7 @@ function Heavy() {
   const beam =
     5.02 -
     2.45 * q(t, 28, 38) -
-    0.88 * clamp((t - 38) / 2) ** 2 -
+    1.04 * clamp((t - 38) / 2) ** 2 -
     0.09 * shock -
     0.12 * q(t, 51, 52);
   const focus =
@@ -147,7 +147,7 @@ function Heavy() {
     wave(20, 22, 23.6, 25) * 0.13 +
     wave(30, 32, 32.8, 34) * 0.1 +
     wave(34, 35, 36, 37) * 0.12 +
-    wave(42, 50, 52, 56) * 0.24;
+    wave(42, 50, 52, 56) * 0.045;
   const bump = Math.sin(67 * t) * 0.045 * wave(39.98, 40.05, 40.08, 40.7);
   const flash = t > 28 && t < 40 && Math.sin(t * 7) > 0;
   const actors = [true, false].map((hero) => {
@@ -370,7 +370,7 @@ function Heavy() {
             const u = clamp((t - a + 1.1) / 1.1),
               feed = q(t, a - 1.9, a - 1.09);
             const base = i * 0.32 + 0.16;
-            const fall = clamp((t - 40 - i * 0.035) / 1.37);
+            const fall = clamp((t - 40 - (7 - i) * 0.045) / 1.05);
             const y = base + 1.05 * (1 - u * u) + 0.65 * u * (1 - u);
             const x =
               1 + (wobble * (i + 1)) / 8 + 3.1 * (1 - feed) + 0.31 * (1 - u);
@@ -389,7 +389,7 @@ function Heavy() {
                     w={0.43}
                     d={0.44}
                     h={0.105}
-                    x={1 + s * (0.225 + (0.14 + i * 0.071) * fall)}
+                    x={1 + s * (0.225 + (0.09 + i * 0.062) * fall)}
                     y={Math.max(
                       0.09 + 0.052 * (i % 3),
                       Math.min(press - 0.06, base - 3.8 * fall * fall),
