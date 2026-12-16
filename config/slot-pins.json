@@ -91,5 +91,9 @@
   "20261217-04": {
     "fixture": "config/fixtures/pushup-500-who-finishes.json",
     "why": "Owner Dec 16 Account 3 assignment. QA-passed 35 s adaptation of uBo-kTv41Eg for Dec 17 at 09:00 PKT only."
+  },
+  "20261217-10": {
+    "fixture": "config/fixtures/work-smart-over-hard.json",
+    "why": "Owner Account 4 assignment for Dec 17 at 15:00 PKT only. Work Smart Over Hard, jL9-mTsGsJE, 33.5 s with Adam and phonk-heavy-4."
   }
 }

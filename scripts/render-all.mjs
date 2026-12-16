@@ -37,13 +37,26 @@ const serveUrl = await bundle({ entryPoint: path.join(root, "src/index.ts") });
 
 for (const [i, video] of list.entries()) {
   const t0 = Date.now();
-  const audioFilter = masterFilter(video);
+  let audioFilter = masterFilter(video);
   const inputProps = { video };
   const composition = await selectComposition({ serveUrl, id: video.id, inputProps });
   const out = path.join(root, "output", `${video.id}.mp4`);
   const raw = path.join(root, "output", `${video.id}.raw.mp4`);
   // H.264, BT.709, yuv420p (user, 2026-12-03) — the colour space phones and YouTube expect; race videos come out at 60 fps
-  await renderMedia({ composition, serveUrl, codec: "h264", crf: 18, colorSpace: "bt709", pixelFormat: "yuv420p", outputLocation: raw, inputProps, audioBitrate: "192k" });
+  const baked = video.id === "work-smart-over-hard";
+  if (baked) {
+    // The reviewed AAC mix measures -15.24 LUFS and -3.64 dBTP after limiting.
+    if (!FULL_FFMPEG) throw new Error("Work Smart requires full FFmpeg for its reviewed master");
+    audioFilter = MASTER + ",volume=1.24dB";
+    // The 3D layer includes every label and camera move. Keep its exact frames and mix the Studio audio separately.
+    const mix = path.join(root, "output", video.id + ".wav");
+    await renderMedia({ composition, serveUrl, codec: "wav", outputLocation: mix, inputProps });
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(root, "public/race/work-smart-3d.mp4"),
+      "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", raw]);
+    fs.rmSync(mix);
+  } else {
+    await renderMedia({ composition, serveUrl, codec: "h264", crf: 18, colorSpace: "bt709", pixelFormat: "yuv420p", outputLocation: raw, inputProps, audioBitrate: "192k" });
+  }
   // Normalize loudness for TikTok/Reels (-14 LUFS); the video stream is copied untouched. With a full ffmpeg (the workflows
   // install one) the mix is also low-passed at 16 kHz and brick-wall limited at -4 dBFS after loudnorm: the AAC encoder
   // pushed bright synth hats up to +4.8 dBFS (2026-12-04 measurement), and this keeps every decoded peak ≤ -1 dBFS.
