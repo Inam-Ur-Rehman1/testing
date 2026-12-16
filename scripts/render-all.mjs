@@ -17,6 +17,16 @@ const FULL_FFMPEG = (() => {
     return false;
   }
 })();
+
+function masterFilter(video) {
+  const trim = video.race?.master_trim_db;
+  if (trim === undefined) return FULL_FFMPEG ? MASTER : "loudnorm=I=-14:TP=-1.5:LRA=11";
+  if (!FULL_FFMPEG || !Number.isFinite(trim) || Math.abs(trim) > 1) {
+    throw new Error(`${video.id}: master_trim_db needs full FFmpeg and a value between -1 and 1 dB`);
+  }
+  // A measured trim on a reviewed fixture compensates for the single-pass master and AAC round trip.
+  return `${MASTER},volume=${trim}dB`;
+}
 const { videos } = JSON.parse(fs.readFileSync(path.join(root, "scripts.json"), "utf8"));
 const only = process.argv.slice(2);
 const list = only.length ? videos.filter((v) => only.includes(v.id)) : videos;
@@ -27,6 +37,7 @@ const serveUrl = await bundle({ entryPoint: path.join(root, "src/index.ts") });
 
 for (const [i, video] of list.entries()) {
   const t0 = Date.now();
+  const audioFilter = masterFilter(video);
   const inputProps = { video };
   const composition = await selectComposition({ serveUrl, id: video.id, inputProps });
   const out = path.join(root, "output", `${video.id}.mp4`);
@@ -38,7 +49,7 @@ for (const [i, video] of list.entries()) {
   // pushed bright synth hats up to +4.8 dBFS (2026-12-04 measurement), and this keeps every decoded peak ≤ -1 dBFS.
   // Remotion's bundled ffmpeg has no lowpass / alimiter, so it keeps the plain loudnorm.
   const [bin, pre] = FULL_FFMPEG ? ["ffmpeg", []] : ["npx", ["remotion", "ffmpeg"]];
-  execFileSync(bin, [...pre, "-y", "-loglevel", "error", "-i", raw, "-c:v", "copy", "-af", FULL_FFMPEG ? MASTER : "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], { stdio: "inherit" });
+  execFileSync(bin, [...pre, "-y", "-loglevel", "error", "-i", raw, "-c:v", "copy", "-af", audioFilter, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], { stdio: "inherit" });
   fs.rmSync(raw);
   console.log(`[${i + 1}/${list.length}] ${video.id} → ${out} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
 }

@@ -21,12 +21,12 @@
     "racers": [
       {
         "name": "EGO",
-        "role": "ego",
+        "role": "surge",
         "color": "255,159,55"
       },
       {
         "name": "DISCIPLINE",
-        "role": "discipline",
+        "role": "steady",
         "color": "55,218,244",
         "winner": true
       }
@@ -37,6 +37,7 @@
       "loop_s": 47
     },
     "open_hit": 0.37,
+    "master_trim_db": 0.6,
     "voiceover": [
       {
         "file": "pushup500-v01.mp3",
@@ -209,6 +210,8 @@
     ]
   },
   "scenes": [],
+  "caption": "Same start. Two very different reasons to finish.",
+  "hashtags": ["#discipline", "#mindset", "#consistency"],
   "description": "Two stickmen take on the same 500-rep challenge. One races for the lead while the other learns to finish. #discipline #mindset #consistency",
   "upload_meta": {
     "title": "Ego vs Discipline | The 500 Push-Up Challenge",

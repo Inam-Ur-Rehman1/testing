@@ -51,18 +51,18 @@ const Scene: React.FC = () => {
           <>
             <rect x="122" y="221" width="736" height="109" rx="19" fill="#0a1626" stroke="#4a879a" strokeWidth="2" />
             <text x="490" y="287" textAnchor="middle" fill={DISCIPLINE} fontSize="43" fontWeight="900" letterSpacing="1">WHY DISCIPLINE WON</text>
-            <rect x="122" y="591" width="736" height="456" rx="30" fill="#07111e" fillOpacity=".97" stroke="#2c556c" strokeWidth="3" />
+            <rect x="122" y="353" width="736" height="456" rx="30" fill="#07111e" fillOpacity=".97" stroke="#2c556c" strokeWidth="3" />
             <g textAnchor="middle" fontWeight="800" letterSpacing=".6">
-              <text x="300" y="678" fill={EGO} fontSize="34">EGO</text>
-              <text x="674" y="678" fill={DISCIPLINE} fontSize="34">DISCIPLINE</text>
-              <path d="M490 704V922 M155 706H825" stroke="#4a6679" strokeWidth="2" />
-              <text x="300" y="767" fill="#f1e8dc" fontSize="29">Rushed</text>
-              <text x="674" y="767" fill="#e3f8ff" fontSize="29">Kept the pace</text>
-              <text x="300" y="832" fill="#f1e8dc" fontSize="29">Feared losing</text>
-              <text x="674" y="832" fill="#e3f8ff" fontSize="29">Learned from falling</text>
-              <text x="300" y="897" fill="#f1e8dc" fontSize="29">Sought applause</text>
-              <text x="674" y="897" fill="#e3f8ff" fontSize="29">Focused on progress</text>
-              <text x="490" y="998" fill="#fff0cc" fontSize="31">WHAT KEPT YOU GOING?</text>
+              <text x="300" y="440" fill={EGO} fontSize="34">EGO</text>
+              <text x="674" y="440" fill={DISCIPLINE} fontSize="34">DISCIPLINE</text>
+              <path d="M490 466V684 M155 468H825" stroke="#4a6679" strokeWidth="2" />
+              <text x="300" y="529" fill="#f1e8dc" fontSize="29">Rushed</text>
+              <text x="674" y="529" fill="#e3f8ff" fontSize="29">Kept the pace</text>
+              <text x="300" y="594" fill="#f1e8dc" fontSize="29">Feared losing</text>
+              <text x="674" y="594" fill="#e3f8ff" fontSize="29">Learned from falling</text>
+              <text x="300" y="659" fill="#f1e8dc" fontSize="29">Sought applause</text>
+              <text x="674" y="659" fill="#e3f8ff" fontSize="29">Focused on progress</text>
+              <text x="490" y="760" fill="#fff0cc" fontSize="31">WHAT KEPT YOU GOING?</text>
             </g>
           </>
         )}
