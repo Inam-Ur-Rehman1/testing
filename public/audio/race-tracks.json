@@ -221,6 +221,19 @@
       "edit": "Recovered original workflow response. Removed 8 beats from intro at matched phase, retained lift, faded to 21.400 s.",
       "prompt": "Original instrumental at 108 BPM for two climbs. Sparse electronic percussion and warm sub-bass, downshift for speech, brief breath before a strong cinematic lift, no vocals.",
       "loudness_lufs": -10.5
+    },
+    {
+      "file": "score-cg-heavy-reps.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 56.0,
+      "music_length_ms": 56000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. Dark minimal cinematic percussion and deep sub-bass pulse, 94 BPM, steady metallic rhythm 0-20s, rising tense strings and snare build 20-40s, heavy bass drop with resonant triumph chord 40-52s, clean seamless loop tail 52-56s, instrumental only, no vocals",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-16",
+      "sha256": "d622e05db13f601267de2e09c282fc12fef8cc808f5a628ea36bf6aeb409d470"
     }
   ],
   "sfx": [
