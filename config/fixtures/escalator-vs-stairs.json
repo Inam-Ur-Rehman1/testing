@@ -41,49 +41,97 @@
         "file": "escalator-stairs-v01.mp3",
         "at": 0.08,
         "text": "Two ways to the top.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 1.57,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "67832eb3c4d5"
       },
       {
         "file": "escalator-stairs-v02.mp3",
         "at": 2.5,
         "text": "Talent takes the moving steps.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.35,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "d28df5ef696a"
       },
       {
         "file": "escalator-stairs-v03.mp3",
         "at": 5.04,
         "text": "Discipline chooses the stairs.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.35,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "d745a98655fb"
       },
       {
         "file": "escalator-stairs-v04.mp3",
         "at": 8.02,
         "text": "For a while, waiting looks faster.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.77,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "394fa51d2eca"
       },
       {
         "file": "escalator-stairs-v05.mp3",
         "at": 11.06,
         "text": "Then the gap starts closing.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.19,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "efa284b03438"
       },
       {
         "file": "escalator-stairs-v06.mp3",
         "at": 14.02,
         "text": "Every step still counts.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.27,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "139d7b234d2b"
       },
       {
         "file": "escalator-stairs-v07.mp3",
         "at": 16.77,
         "text": "One last step.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 1.49,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "194c358eaeb8"
       },
       {
         "file": "escalator-stairs-v08.mp3",
         "at": 18.66,
         "text": "The work got there first.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 1.88,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "0d759dc5b290"
       }
     ]
   },
