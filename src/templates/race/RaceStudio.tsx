@@ -36,6 +36,8 @@ import { workSmart } from "./WorkSmart";
 import { pushup500 } from "./Pushup500";
 import { axeSharpening } from "./AxeSharpening";
 
+import { escalatorStairs } from "./EscalatorStairs";
+
 export const KITS: Record<RaceLayout, LayoutKit> = {
   "barbell-elimination": barbell,
   "pullup-bar-endurance": pullup,
@@ -65,6 +67,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "pushup-500": pushup500,
   "work-smart": workSmart,
   "axe-sharpening": axeSharpening,
+  "escalator-vs-stairs": escalatorStairs,
   "underground-escape": undergroundEscape,
 };
 

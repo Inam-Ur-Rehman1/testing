@@ -203,6 +203,24 @@
       "licence": "commercial:starter",
       "generated": "2026-12-07",
       "usable_s": 28.75
+    },
+    {
+      "file": "score-escalator-vs-stairs.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 21.4,
+      "music_length_ms": 21400,
+      "instrumental": true,
+      "attribution_required": false,
+      "licence": "commercial:starter",
+      "generated": "2026-12-16",
+      "sha256": "01995de976514567955d3926e9d9be822121f5f84a30865e1d1a1c494837542c",
+      "source_sha256": "b7db4a7e8cd05574c4796567290c8770d5ef766f30d051e5d372e4a3da4decc0",
+      "source_duration_seconds": 33.12325,
+      "workflow_run": 49789749989,
+      "edit": "Recovered original workflow response. Removed 8 beats from intro at matched phase, retained lift, faded to 21.400 s.",
+      "prompt": "Original instrumental at 108 BPM for two climbs. Sparse electronic percussion and warm sub-bass, downshift for speech, brief breath before a strong cinematic lift, no vocals.",
+      "loudness_lufs": -10.5
     }
   ],
   "sfx": [
