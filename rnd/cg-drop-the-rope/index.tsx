@@ -20,6 +20,7 @@ const START_YAW = Math.PI / 2;
 const STAIRS_YAW = -Math.PI / 2;
 const GOLD = "#f6bb6c";
 const CYAN = "#72e5e3";
+const FIRST_TREAD_APPROACH = 44.7;
 
 function Block({ p, size, color, emissive = 0 }: {
   p: Point; size: Point; color: string; emissive?: number;
@@ -93,11 +94,28 @@ function stance(t: number, hero: boolean): Actor {
     blink: Math.max(0, 1 - Math.abs(t % 4.4 - 2.1) * 20),
     browAngle: hero ? 0.28 * (1 - letGo) : 0.32 * (1 - sit),
   };
-  if (hero && t >= CLIMB_START) {
-    const progress = Math.min(6, 6 * (t - CLIMB_START) / (CLIMB_END - CLIMB_START));
-    pose = stairClimb(progress, { effort: 0.15 * (1 - ramp(t, 51, CLIMB_END)) }).pose;
-    pose.headYaw = -0.59 * ramp(t, 53.1, 55.1);
-    pose.browAngle = 0.1;
+  if (hero && t >= FIRST_TREAD_APPROACH) {
+    const stride = Math.max(0, Math.min(6, 6 * (t - CLIMB_START) / (CLIMB_END - CLIMB_START)));
+    const climb = stairClimb(stride, { effort: 0.15 * (1 - ramp(t, 51, CLIMB_END)) }).pose;
+    const blend = ramp(t, FIRST_TREAD_APPROACH, CLIMB_START);
+    const entryLift = ramp(t, FIRST_TREAD_APPROACH, 45.0);
+    climb.headYaw = -0.59 * ramp(t, 53.1, 55.1);
+    climb.browAngle = 0.1;
+    if (blend < 1) {
+      const blendLimb = (start: Pose["left"], end: Pose["left"], lift: number) => {
+        const ankle = start.ankle.clone().lerp(end.ankle, blend);
+        ankle.y = mix(start.ankle.y, end.ankle.y, lift);
+        return { ...end, ankle, hand: start.hand.clone().lerp(end.hand, blend),
+          elbowPole: end.elbowPole && start.elbowPole?.clone().lerp(end.elbowPole, blend),
+          kneePole: end.kneePole && start.kneePole?.clone().lerp(end.kneePole, blend) };
+      };
+      pose = { ...pose, hip: pose.hip.clone().lerp(climb.hip, blend), lean: mix(pose.lean, climb.lean, blend),
+        headPitch: mix(pose.headPitch ?? 0, climb.headPitch ?? 0, blend),
+        browAngle: mix(pose.browAngle ?? 0, climb.browAngle, blend),
+        left: blendLimb(pose.left, climb.left, blend), right: blendLimb(pose.right, climb.right, entryLift) };
+    } else {
+      pose = climb;
+    }
   }
   return { x, yaw, pose };
 }
