@@ -107,5 +107,9 @@
   "20261217-22": {
     "fixture": "config/fixtures/underground-escape.json",
     "why": "Account 4 Underground Box Escape XvbceS2TMWs, Dec 18 at 03:00 PKT only. Reviewed 38.5 s master."
+  },
+  "20261218-04": {
+    "fixture": "config/fixtures/escalator-vs-stairs.json",
+    "why": "Account 2 Escalator vs Staircase, fully reviewed two-stickman adaptation for Dec 18 09:00 PKT only."
   }
 }
