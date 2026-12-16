@@ -83,5 +83,9 @@
   "20261215-16": {
     "fixture": "config/fixtures/comfort-climb-what-keeps-you-climbing.json",
     "why": "Comfort Climb, PR #81, approved next slot after Fake Friend. Dec 15 21:00 PKT only. Preserve the reviewed 40 s fixture with Adam and phonk-heavy-4."
+  },
+  "20261216-10": {
+    "fixture": "config/fixtures/comfort-climb-what-keeps-you-climbing.json",
+    "why": "Owner Dec 16 roll-forward of missed Comfort Climb (PR #83) to 15:00 PKT only. Existing 40 s fixture, Adam and phonk-heavy-4."
   }
 }
