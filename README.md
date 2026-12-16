@@ -8,6 +8,7 @@ For an already merged current or future pin, use **Deliver ready videos → Run 
 
 The renderer checks the pin again before handing one MP4, a matching JSON and a commercial licence to the existing Drive bridge as `daily-video-<video-id>`. The bridge polls every 15 minutes, checks Incoming and Uploaded for duplicates and writes JSON before MP4. YouTube publishing remains under the separate Apps Script trigger. Confirm the pair in Drive and the actual publication separately.
 
+## Legacy batch templates
 
 Dark hand-drawn line-art psychology / healing videos (1080×1920, 30 fps) built with [Remotion](https://remotion.dev),
 with a licensed ElevenLabs narrator (paid plan only — free voices were removed), rendered in the cloud by GitHub Actions.
@@ -22,16 +23,13 @@ with a licensed ElevenLabs narrator (paid plan only — free voices were removed
 | `ELEVENLABS_VOICE_ID` | use a different ElevenLabs voice | Declan Sage `kqVT88a5QfII1HNAEPTJ` |
 | `POLLINATIONS_TOKEN` | Pollinations images without watermark (alternative to OpenAI) | not used |
 
-## Daily workflow (5 minutes, works from your phone)
+## Manual batch workflow
 1. Open **claude.ai/code** with this repo and type:
    > Generate 5 new videos about silent heartbreak, avoidant attachment and outgrowing old friends.
 2. Claude updates `scripts.json` and opens a pull request → **Merge** it.
 3. Start the batch: Actions → **Render videos** → **Run workflow** (manual only — it re-voices the batch with paid
    ElevenLabs credits, so it never starts by itself).
 4. Download the **rendered-videos** artifact (each `.mp4` with its matching `.json`) and post.
-
-The daily video needs nothing from you: one video a day renders at 13:37 UTC, the "CoachFlow Drive delivery" Apps Script
-(`apps-script/coachflow-drive-delivery.gs`) copies it into Google Drive within the hour, and the YouTube uploader posts it.
 
 ## What's inside
 | Path | What it is |
@@ -51,6 +49,7 @@ The daily video needs nothing from you: one video a day renders at 13:37 UTC, th
 | `scripts/render-all.mjs` | Renders all videos + writes `output/captions.md` |
 | `scripts/render-stills.mjs` | Renders preview PNGs: `node scripts/render-stills.mjs <id> 1 6 11` |
 | `.github/workflows/render-videos.yml` | Batch render of `scripts.json` — manual only (Actions → Render videos → Run workflow) |
+| `.github/workflows/ready-on-merge.yml` | Select approved pins from a merged PR or catch up one slot on main |
 | `.github/workflows/daily-forever-render.yml` | Shared renderer with six-hour scheduled safety checks and manual recovery controls |
 | `CLAUDE.md` | The niche instructions Claude follows when writing new videos |
 
