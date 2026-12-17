@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { motion, hits, frames, breach, gatePanel } from "./motion.ts";
@@ -74,4 +75,23 @@ test("all seven rails stay supported and clear the lane after the breach", () =>
       }
     }
   }
+});
+
+test("Gate fixture covers the full scene with spaced, licensed Adam lines", () => {
+  const path = new URL("../../config/fixtures/lift-the-gate.json", import.meta.url);
+  const { race, audio } = JSON.parse(readFileSync(path, "utf8"));
+  assert.equal(race.seconds * 60, frames);
+  assert.equal(race.music.track, audio);
+  assert.equal(race.racers.length, 2);
+  assert.ok(race.voiceover[0].at <= 0.3);
+  let end = 0;
+  for (const line of race.voiceover) {
+    assert.equal(line.voice_name, "Adam");
+    assert.match(line.licence, /^commercial:/);
+    assert.ok(line.dur > 0);
+    assert.ok(!end || line.at >= end + 0.3);
+    assert.ok(line.at - end <= 2.5);
+    end = line.at + line.dur;
+  }
+  assert.ok(race.seconds - end >= 0.5 && race.seconds - end <= 2.5);
 });

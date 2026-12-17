@@ -36,7 +36,7 @@
       "track": "score-lift-the-gate.mp3"
     },
     "open_hit": 0.17,
-    "master_trim_db": 0.6,
+    "master_trim_db": 0.3,
     "voiceover": [
       {
         "file": "gate-v01.mp3",
@@ -52,7 +52,7 @@
       },
       {
         "file": "gate-v02.mp3",
-        "at": 2.65,
+        "at": 2.82,
         "text": "He throws a punch.",
         "gain": 2.2,
         "dur": 1.41,

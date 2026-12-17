@@ -1,12 +1,9 @@
 import { Vector3 } from "three";
 import type { Pose } from "../tooling-benchmark/stickman/rig";
 
-export const frames = 2130;
-export const hits = [
-  2.32, 4.13, 6.25, 8.02, 9.54, 11.15, 12.4, 13.77, 15.01, 16.19, 17.28, 18.32,
-  19.26, 20.04, 20.79, 21.47, 22.35,
-];
-export const breach = hits[hits.length - 1];
+import { breach, hits } from "../../src/templates/race/liftTheGateTiming.ts";
+export { breach, hits, frames } from "../../src/templates/race/liftTheGateTiming.ts";
+
 export function ease(t: number, a: number, b: number) {
   const u = Math.min(1, Math.max(0, (t - a) / (b - a)));
   return u * u * (3 - 2 * u);

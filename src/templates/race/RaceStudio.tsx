@@ -39,6 +39,7 @@ import { axeSharpening } from "./AxeSharpening";
 
 import { escalatorStairs } from "./EscalatorStairs";
 
+import { liftTheGate } from "./LiftTheGate";
 import { dropRope } from "./DropRope";
 
 export const KITS: Record<RaceLayout, LayoutKit> = {
@@ -72,6 +73,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "axe-sharpening": axeSharpening,
   "escalator-vs-stairs": escalatorStairs,
   "cg-drop-the-rope": dropRope,
+  "lift-the-gate": liftTheGate,
   "underground-escape": undergroundEscape,
   "cg-heavy-reps": heavyReps,
 };

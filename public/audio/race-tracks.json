@@ -250,6 +250,22 @@
       "loudness_lufs": -11.5,
       "pre_arrangement_sha256": "b5402702ffcc5dbdf0b3575d9193df9966984c1eee05c3c836a958cc7e014e9a",
       "arrangement": "Generated score with a 39.88–40.36 s break and a filtered reprise of its opening pulse on release."
+    },
+    {
+      "file": "score-lift-the-gate.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 35.5,
+      "music_length_ms": 35500,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. Original cinematic heavy phonk, 140 BPM, dark industrial steel chamber, powerful saturated sliding 808, low clipped kick, sparse metallic cowbell motif, clear space for a male narrator, no chants or samples. Immediate tense pulse, tight hits at 2.3s, build from 9s to double-time percussion at 17s, cut to a breath at 21.5s, thunderous bass drop at 22.35s as steel shatters. Half-time exhausted descent at 25s with a brighter answering motif, resolve at 34.8s.",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-17",
+      "sha256": "7862104957b631bd72248b6cb6805b4113c1c67a09b5eeb7135afd97ac9bb305",
+      "source_run": 49991866145,
+      "source_sha256": "9abf483a4c1ec69f058aa237522f51a82f59f9c5a087f912ce319e9e97442bea",
+      "edit": "Trim from 5.10s for 35.5s, align bass drop to breach, balance intro and fade out."
     }
   ],
   "sfx": [
