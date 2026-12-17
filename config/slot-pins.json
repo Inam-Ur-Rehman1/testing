@@ -104,6 +104,10 @@
     "fixture": "config/fixtures/work-smart-over-hard.json",
     "why": "Owner Account 4 assignment for Dec 17 at 15:00 PKT only. Work Smart Over Hard, jL9-mTsGsJE, 33.5 s with Adam and phonk-heavy-4."
   },
+  "20261217-16": {
+    "fixture": "config/fixtures/lift-the-gate.json",
+    "why": "Account 3 Who Lifts the Gate First? Reviewed 35.5 s master for Dec 17 at 21:00 PKT only."
+  },
   "20261217-22": {
     "fixture": "config/fixtures/underground-escape.json",
     "why": "Account 4 Underground Box Escape XvbceS2TMWs, Dec 18 at 03:00 PKT only. Reviewed 38.5 s master."

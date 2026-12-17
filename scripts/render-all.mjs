@@ -43,7 +43,7 @@ for (const [i, video] of list.entries()) {
   const out = path.join(root, "output", `${video.id}.mp4`);
   const raw = path.join(root, "output", `${video.id}.raw.mp4`);
   // H.264, BT.709, yuv420p (user, 2026-12-03) — the colour space phones and YouTube expect; race videos come out at 60 fps
-  const picture = { "cg-heavy-reps": "cg-heavy-reps.mp4", "cycling-who-was-he-racing-for": "cycling261-3d.mp4", "work-smart-over-hard": "work-smart-3d.mp4", "axe-sharpening": "axe-sharpening-3d.mp4", "underground-escape": "underground-escape.mp4", "escalator-vs-stairs": "escalator-vs-stairs-3d.mp4", "cg-drop-the-rope": "cg-drop-the-rope-3d.mp4" }[video.id];
+  const picture = { "lift-the-gate": "lift-the-gate-3d.mp4", "cg-heavy-reps": "cg-heavy-reps.mp4", "cycling-who-was-he-racing-for": "cycling261-3d.mp4", "work-smart-over-hard": "work-smart-3d.mp4", "axe-sharpening": "axe-sharpening-3d.mp4", "underground-escape": "underground-escape.mp4", "escalator-vs-stairs": "escalator-vs-stairs-3d.mp4", "cg-drop-the-rope": "cg-drop-the-rope-3d.mp4" }[video.id];
   if (picture) {
     if (!FULL_FFMPEG) throw new Error(`${video.id} requires full FFmpeg for its reviewed master`);
     // Keep the reviewed Work Smart gain for its approved AAC mix.

@@ -1,0 +1,242 @@
+{
+  "id": "lift-the-gate",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "score-lift-the-gate.mp3",
+  "title": "WHO CAN LIFT THE GATE?",
+  "reference": {
+    "id": "O9dyrnjhzUQ",
+    "seconds": 35
+  },
+  "race": {
+    "layout": "lift-the-gate",
+    "seconds": 35.5,
+    "header": "WHO CAN LIFT THE GATE?",
+    "finish": 23.95,
+    "prompt_at": 32.7,
+    "end_prompt": "WHO PERFORMED BEST?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "DISCIPLINE",
+        "role": "steady",
+        "color": "80,237,255",
+        "winner": true
+      },
+      {
+        "name": "OBSESSION",
+        "role": "surge",
+        "color": "255,171,86"
+      }
+    ],
+    "music": {
+      "seed": 3517,
+      "track": "score-lift-the-gate.mp3"
+    },
+    "open_hit": 0.17,
+    "master_trim_db": 0.3,
+    "voiceover": [
+      {
+        "file": "gate-v01.mp3",
+        "at": 0.08,
+        "text": "Two gates. One way out.",
+        "gain": 2.2,
+        "dur": 2.35,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "8580bcd752a4"
+      },
+      {
+        "file": "gate-v02.mp3",
+        "at": 2.82,
+        "text": "He throws a punch.",
+        "gain": 2.2,
+        "dur": 1.41,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "c04ff11e3852"
+      },
+      {
+        "file": "gate-v03.mp3",
+        "at": 4.8,
+        "text": "Up top, he lifts.",
+        "gain": 2.2,
+        "dur": 1.88,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "c73098a1c370"
+      },
+      {
+        "file": "gate-v04.mp3",
+        "at": 7.2,
+        "text": "Another crack.",
+        "gain": 2.2,
+        "dur": 1.23,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "46d39f772ba5"
+      },
+      {
+        "file": "gate-v05.mp3",
+        "at": 9.35,
+        "text": "But watch that gap.",
+        "gain": 2.2,
+        "dur": 1.72,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "b02b27fb1322"
+      },
+      {
+        "file": "gate-v06.mp3",
+        "at": 11.7,
+        "text": "Every inch stays open.",
+        "gain": 2.2,
+        "dur": 2.12,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "79ede858556f"
+      },
+      {
+        "file": "gate-v07.mp3",
+        "at": 14.2,
+        "text": "The hits come faster.",
+        "gain": 2.2,
+        "dur": 1.72,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "e40cf3d09be0"
+      },
+      {
+        "file": "gate-v08.mp3",
+        "at": 16.7,
+        "text": "So does the wall.",
+        "gain": 2.2,
+        "dur": 1.31,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "f00679901998"
+      },
+      {
+        "file": "gate-v09.mp3",
+        "at": 19.1,
+        "text": "Just enough to duck.",
+        "gain": 2.2,
+        "dur": 1.65,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "380f8d942816"
+      },
+      {
+        "file": "gate-v10.mp3",
+        "at": 21.4,
+        "text": "One last hit.",
+        "gain": 2.2,
+        "dur": 1.49,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "e457f96f22ef"
+      },
+      {
+        "file": "gate-v11.mp3",
+        "at": 23.65,
+        "text": "Both got through.",
+        "gain": 2.2,
+        "dur": 1.41,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "0a0e22cecbc0"
+      },
+      {
+        "file": "gate-v12.mp3",
+        "at": 26.1,
+        "text": "One can barely stand.",
+        "gain": 2.2,
+        "dur": 2.04,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "4c1167fedc58"
+      },
+      {
+        "file": "gate-v13.mp3",
+        "at": 28.8,
+        "text": "One could go again.",
+        "gain": 2.2,
+        "dur": 1.57,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "b4ce2d8545a8"
+      },
+      {
+        "file": "gate-v14.mp3",
+        "at": 31.2,
+        "text": "Same finish.",
+        "gain": 2.2,
+        "dur": 1.15,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "26d9fc0ebaf6"
+      },
+      {
+        "file": "gate-v15.mp3",
+        "at": 33.0,
+        "text": "Who did it better?",
+        "gain": 2.2,
+        "dur": 1.23,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "532daecf68b9"
+      }
+    ]
+  },
+  "scenes": [],
+  "caption": "Which gate would you choose?",
+  "hashtags": [
+    "#discipline",
+    "#focus",
+    "#mindset"
+  ],
+  "description": "Two steel gates. Two closing walls. Discipline lifts while Obsession strikes. Who has the strength for another round? #discipline #focus #mindset",
+  "upload_meta": {
+    "title": "Who Lifts the Gate First? | Discipline vs Obsession",
+    "description": "Two steel gates. Two closing walls. Discipline lifts while Obsession strikes. Who has the strength for another round? #discipline #focus #mindset",
+    "tags": [
+      "discipline",
+      "obsession",
+      "gate challenge",
+      "stickman"
+    ],
+    "pinned_comment": "Which approach would you try first?"
+  }
+}
