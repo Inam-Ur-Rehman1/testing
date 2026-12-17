@@ -1,0 +1,295 @@
+{
+  "id": "cg-the-tiny-crack",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "score-cg-the-tiny-crack.mp3",
+  "title": "THE TINY CRACK",
+  "reference": {
+    "id": "S01E05_THE_TINY_CRACK",
+    "seconds": 56
+  },
+  "race": {
+    "layout": "cg-the-tiny-crack",
+    "seconds": 56,
+    "header": "",
+    "finish": 42,
+    "prompt_at": 52,
+    "end_prompt": "WHAT CRACK ARE YOU IGNORING?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "BRACED",
+        "role": "steady",
+        "color": "80, 231, 255",
+        "winner": true
+      },
+      {
+        "name": "COVERED",
+        "role": "steady",
+        "color": "255, 175, 73"
+      }
+    ],
+    "music": {
+      "seed": 9215,
+      "track": "score-cg-the-tiny-crack.mp3",
+      "loop_s": 56
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "at": 0.05,
+        "text": "Two walls. The same tiny crack.",
+        "file": "tinycrack-1.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.08,
+        "licence": "commercial:starter",
+        "hash": "f9464a931fd2"
+      },
+      {
+        "at": 3.43,
+        "text": "He stopped everything to fix his.",
+        "file": "tinycrack-2.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.27,
+        "licence": "commercial:starter",
+        "hash": "1f931788b37b"
+      },
+      {
+        "at": 6.0,
+        "text": "The other one just covered it.",
+        "file": "tinycrack-3.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.72,
+        "licence": "commercial:starter",
+        "hash": "866b5845c231"
+      },
+      {
+        "at": 8.02,
+        "text": "Thirty seconds. Looks brand new.",
+        "file": "tinycrack-4.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.69,
+        "licence": "commercial:starter",
+        "hash": "a17441defe1d"
+      },
+      {
+        "at": 11.01,
+        "text": "Why waste a whole day on a crack?",
+        "file": "tinycrack-5.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.43,
+        "licence": "commercial:starter",
+        "hash": "71e8cddff3e2"
+      },
+      {
+        "at": 13.74,
+        "text": "He cleaned it. Braced it. Bolted it.",
+        "file": "tinycrack-6.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.08,
+        "licence": "commercial:starter",
+        "hash": "f030f21363f2"
+      },
+      {
+        "at": 17.12,
+        "text": "Slow. Ugly. Boring.",
+        "file": "tinycrack-7.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.47,
+        "licence": "commercial:starter",
+        "hash": "20cf904adf48"
+      },
+      {
+        "at": 20.89,
+        "text": "Behind the shiny panel, nothing was fixed.",
+        "file": "tinycrack-8.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.08,
+        "licence": "commercial:starter",
+        "hash": "19530dd09967"
+      },
+      {
+        "at": 24.27,
+        "text": "He added a second brace anyway.",
+        "file": "tinycrack-9.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.19,
+        "licence": "commercial:starter",
+        "hash": "3b6fdb2c9872"
+      },
+      {
+        "at": 27.2,
+        "text": "Then the water behind the dam kept rising.",
+        "file": "tinycrack-10.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.08,
+        "licence": "commercial:starter",
+        "hash": "ce502ee66d42"
+      },
+      {
+        "at": 30.6,
+        "text": "Pressure finds every shortcut.",
+        "file": "tinycrack-11.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.27,
+        "licence": "commercial:starter",
+        "hash": "2402260ef818"
+      },
+      {
+        "at": 34.2,
+        "text": "Now he notices.",
+        "file": "tinycrack-12.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.72,
+        "licence": "commercial:starter",
+        "hash": "fceaba1ffe94"
+      },
+      {
+        "at": 36.3,
+        "text": "Too late to patch it now.",
+        "file": "tinycrack-13.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.88,
+        "licence": "commercial:starter",
+        "hash": "f5d3f3c775e3"
+      },
+      {
+        "at": 42.4,
+        "text": "His wall didn't move.",
+        "file": "tinycrack-14.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.8,
+        "licence": "commercial:starter",
+        "hash": "8bf2313b0594"
+      },
+      {
+        "at": 44.6,
+        "text": "Not a single drop.",
+        "file": "tinycrack-15.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.8,
+        "licence": "commercial:starter",
+        "hash": "e2015021e0f5"
+      },
+      {
+        "at": 47.2,
+        "text": "Fix it while it's quiet.",
+        "file": "tinycrack-16.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.8,
+        "licence": "commercial:starter",
+        "hash": "836b374b7a4b"
+      },
+      {
+        "at": 49.4,
+        "text": "Or pay for it when it breaks.",
+        "file": "tinycrack-17.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.12,
+        "licence": "commercial:starter",
+        "hash": "33be061be64d"
+      },
+      {
+        "at": 53.0,
+        "text": "What crack are you ignoring?",
+        "file": "tinycrack-18.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.8,
+        "licence": "commercial:starter",
+        "hash": "2681bb4a21ac"
+      }
+    ],
+    "open_hit": 0.6,
+    "master_trim_db": 0.6
+  },
+  "seo_title": "Why He Fixed the Tiny Crack Everyone Ignored",
+  "pinned_comment": "What small problem are you ignoring right now that could get louder later?",
+  "scenes": [],
+  "hashtags": [
+    "#discipline",
+    "#consistency",
+    "#mindset"
+  ],
+  "upload_meta": {
+    "title": "Why He Fixed the Tiny Crack Everyone Ignored",
+    "description": "Season 1: Invisible Mastery — Ep. 5. Two dam walls, the same tiny crack: one braced early, one painted over. #discipline #consistency #mindset",
+    "tags": [
+      "discipline",
+      "consistency",
+      "mindset"
+    ],
+    "pinned_comment": "What small problem are you ignoring right now that could get louder later?"
+  },
+  "description": "Season 1: Invisible Mastery — Ep. 5. Two dam walls, the same tiny crack: one braced early, one painted over. #discipline #consistency #mindset"
+}
