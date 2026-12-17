@@ -41,97 +41,193 @@
         "file": "who-clapped-v01.mp3",
         "at": 0.08,
         "text": "Pay attention when your luck runs out.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.51,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "f450b2ed4558"
       },
       {
         "file": "who-clapped-v02.mp3",
         "at": 3.42,
         "text": "That is when people show you who they are.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.69,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "9c34a11ee096"
       },
       {
         "file": "who-clapped-v03.mp3",
         "at": 7.1,
         "text": "Some people enjoy having the better seat.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.59,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "ea5dcef81b7d"
       },
       {
         "file": "who-clapped-v04.mp3",
         "at": 10.65,
         "text": "They can walk away without a second thought.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.51,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "8dfde629652e"
       },
       {
         "file": "who-clapped-v05.mp3",
         "at": 14.42,
         "text": "And you can take the time you need.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.04,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "5c957c78f1d4"
       },
       {
         "file": "who-clapped-v06.mp3",
         "at": 17.9,
         "text": "The floor does not get the last word.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.59,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "e1e1f7c53356"
       },
       {
         "file": "who-clapped-v07.mp3",
         "at": 21.2,
         "text": "Your next move belongs to you.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.35,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "9e23573cfc65"
       },
       {
         "file": "who-clapped-v08.mp3",
         "at": 24.55,
         "text": "One solid step is enough to begin.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.77,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "f6998294db2f"
       },
       {
         "file": "who-clapped-v09.mp3",
         "at": 28.02,
         "text": "Then make the next one count.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.12,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "dc89ff08ee49"
       },
       {
         "file": "who-clapped-v10.mp3",
         "at": 31.3,
         "text": "Keep the promises you made in the dark.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.59,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "1c43cd538eb5"
       },
       {
         "file": "who-clapped-v11.mp3",
         "at": 34.72,
         "text": "Everybody notices when the lights come on.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.51,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "6f210dc0bb8c"
       },
       {
         "file": "who-clapped-v12.mp3",
         "at": 38.08,
         "text": "A familiar face will come back smiling.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.69,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "b9064e443e25"
       },
       {
         "file": "who-clapped-v13.mp3",
         "at": 41.5,
         "text": "Before you reach out, remember that sound.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 3.08,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "b18bce3aeb1e"
       },
       {
         "file": "who-clapped-v14.mp3",
         "at": 45.02,
         "text": "You are allowed to keep walking.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.19,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "68384f0f577e"
       },
       {
         "file": "who-clapped-v15.mp3",
         "at": 48.2,
         "text": "Give your trust to the people who showed up.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.69,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "4c7006774bd4"
       },
       {
         "file": "who-clapped-v16.mp3",
         "at": 52.0,
         "text": "When it happens again, pay attention.",
-        "gain": 2.2
+        "gain": 2.2,
+        "dur": 2.59,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "6db91f785666"
       }
     ]
   },
