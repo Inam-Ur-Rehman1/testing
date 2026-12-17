@@ -15,7 +15,7 @@
     "seconds": 56,
     "header": "",
     "finish": 42,
-    "prompt_at": 52,
+    "prompt_at": 53.5,
     "end_prompt": "WHAT CRACK ARE YOU IGNORING?",
     "resets": [],
     "racers": [
@@ -210,7 +210,7 @@
         "hash": "f5d3f3c775e3"
       },
       {
-        "at": 42.4,
+        "at": 41.85,
         "text": "His wall didn't move.",
         "file": "tinycrack-14.mp3",
         "gain": 3.2,
@@ -222,19 +222,31 @@
         "hash": "8bf2313b0594"
       },
       {
-        "at": 44.6,
-        "text": "Not a single drop.",
-        "file": "tinycrack-15.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
         "model": "eleven_v4",
-        "dur": 1.8,
+        "at": 43.95,
+        "text": "Your brain grabs the quick fix today.",
+        "file": "tinycrack-19.mp3",
+        "dur": 2.51,
         "licence": "commercial:starter",
-        "hash": "e2015021e0f5"
+        "hash": "f5800c6ed43a"
       },
       {
-        "at": 47.2,
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "at": 46.76,
+        "text": "It's called present bias.",
+        "file": "tinycrack-20.mp3",
+        "dur": 2.04,
+        "licence": "commercial:starter",
+        "hash": "fd8b9edc50aa"
+      },
+      {
+        "at": 49.1,
         "text": "Fix it while it's quiet.",
         "file": "tinycrack-16.mp3",
         "gain": 3.2,
@@ -246,7 +258,7 @@
         "hash": "836b374b7a4b"
       },
       {
-        "at": 49.4,
+        "at": 51.2,
         "text": "Or pay for it when it breaks.",
         "file": "tinycrack-17.mp3",
         "gain": 3.2,
@@ -258,7 +270,7 @@
         "hash": "33be061be64d"
       },
       {
-        "at": 53.0,
+        "at": 53.62,
         "text": "What crack are you ignoring?",
         "file": "tinycrack-18.mp3",
         "gain": 3.2,

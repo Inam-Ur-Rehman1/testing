@@ -8,6 +8,8 @@ import {
 } from "remotion";
 import { Vector3 as V } from "three";
 import { NightActor } from "./stickman/NightActor";
+import { Garment } from "./stickman/Garment";
+import { solve } from "./stickman/rig";
 import type { Pose } from "./stickman/rig";
 import { crateLift } from "./stickman/lift";
 import { pushPull } from "./stickman/pushPull";
@@ -20,8 +22,11 @@ import { sans } from "../../src/fonts";
 // hairline leak: BRACED (left) cleans, braces and bolts it; COVERED (right)
 // snaps a glossy panel over it. Reservoir pressure climbs until the panel pops
 // at 40 s and water runs into the right bay's floor channel; the braced bay
-// stays dry. One locked orthographic camera; every prop is on screen from
-// frame 0 and every moved or broken part stays in shot.
+// stays dry. Every prop is on screen from frame 0 and every moved or broken
+// part stays in shot. v2 (owner directives Dec 17, 5:01-5:14 PM PKT): a camera
+// move on every beat with macro snap-zooms and impact shake, CF hoodie / ribbed
+// sweater garments, keyword pills, proof marks, a cross-section reveal and the
+// PRESENT BIAS card; the camera returns to the frame-0 wide shot for the loop.
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
@@ -35,8 +40,8 @@ const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 const blue = "#55edff",
   gold = "#ffaf36",
   steel = "#5d7088",
-  concrete = "#6b7486",
-  concreteDark = "#4a5266";
+  concrete = "#7f899c",
+  concreteDark = "#58617a";
 
 function box(
   x: number,
@@ -220,10 +225,10 @@ function Brace({ horizontal, bolts }: { horizontal?: boolean; bolts: number }) {
 }
 
 // Glossy gold cover panel.
-function Panel({ bow, shine }: { bow: number; shine: number }) {
+function Panel({ bow, shine, see = 1 }: { bow: number; shine: number; see?: number }) {
   return (
     <group scale={[1, 1, 1 + 6 * bow]}>
-      {box(0, 0, 0, 0.5, 1.16, 0.03, "#f2b544", 0, { metal: 0.85, rough: 0.18, emissive: gold, glow: 0.18 })}
+      {box(0, 0, 0, 0.5, 1.16, 0.03, "#f2b544", 0, { metal: 0.85, rough: 0.18, emissive: gold, glow: 0.18, opacity: see })}
       {box(-0.12 + 0.24 * shine, 0.1, 0.017, 0.05, 1.0, 0.003, "#fff4c8", 0.35, { emissive: "#fff4c8", glow: 0.9 })}
       {[-1, 1].map((s) => (
         <group key={s}>
@@ -325,6 +330,171 @@ function Water({ k, t }: { k: number; t: number }) {
   );
 }
 
+
+// ---------- camera (owner directive Dec 17, 5:01 PM: a move on every beat, macro snap-zooms, impact shake) ----------
+// S(): where a scene point lands in camera space before the camera move (mirrors the scene group transform)
+const S = (x: number, y: number, z: number) => ({ x: 1.18 * x - 0.2, y: 1.18 * (y * Math.cos(0.1) - z * Math.sin(0.1)) - 0.78 });
+const HC = S(-CRACK_X, FLOOR + 0.62, WALL_Z + 0.03);
+const FC = S(CRACK_X, FLOOR + 0.62, WALL_Z + 0.03);
+const GAUGE = S(0, CREST + 0.38, WALL_Z + 0.25);
+// [time, zoom, target x, target y]; a zoomed target sits just below centre, the wide shot is frame 0 exactly
+const KEYS: [number, number, number, number][] = [
+  [0, 1, 0, 0], [4.3, 1.12, -0.2, -0.9],
+  [4.75, 1.75, 1.25, -1.75], [8.45, 1.8, 1.25, -1.75],
+  [8.85, 1.6, -1.5, -1.75], [12.95, 1.66, -1.5, -1.75],
+  [13.3, 2.5, HC.x, HC.y], [16.85, 2.55, HC.x, HC.y],
+  [17.25, 1.25, -0.2, -1.5], [20.45, 1.32, 0.1, -1.5],
+  [20.85, 1.85, FC.x, FC.y + 0.05], [24.0, 1.9, FC.x, FC.y + 0.05],
+  [24.35, 2.3, HC.x, HC.y + 0.05], [26.95, 2.35, HC.x, HC.y + 0.05],
+  [27.35, 2.2, GAUGE.x, GAUGE.y - 0.25], [30.45, 2.3, GAUGE.x, GAUGE.y - 0.25],
+  [30.85, 1.12, -0.2, -0.6], [33.95, 1.2, -0.2, -0.6],
+  [34.3, 2.1, FC.x, FC.y + 0.05], [36.25, 2.15, FC.x, FC.y + 0.05],
+  [36.65, 1.5, 1.05, -1.6], [39.85, 1.68, 1.05, -1.6],
+  [40.05, 1.35, 0.95, -1.6], [42.0, 1.38, 0.95, -1.6],
+  [42.0, 1.7, -1.35, -1.7], [43.6, 1.75, -1.35, -1.7],
+  [43.95, 1, 0, 0], [48.95, 1, 0, 0],
+  [49.3, 1.5, -1.35, -1.5], [51.4, 1.6, -1.35, -1.5],
+  [51.8, 1.3, 0.8, -1.6], [53.7, 1.32, 0.8, -1.6],
+  [54.5, 1, 0, 0], [56, 1, 0, 0],
+];
+const focus = ([, z, x, y]: [number, number, number, number]) => (z <= 1.001 && x === 0 && y === 0 ? { z, x: 0, y: 0 } : { z, x, y: y + 0.4 / z });
+// screen-pixel impulses (time, px): every brace press and bolt, the panel slap, the burst
+const HITS: [number, number][] = [
+  [6.2, 5], [12.2, 6], [22.6, 6], [40, 14], [40.45, 7], [40.85, 5],
+  ...[0, 1, 2, 3].map((n): [number, number] => [13.4 + n * 1.4, 4]),
+  ...[0, 1, 2, 3].map((n): [number, number] => [23.6 + n * 0.8, 4]),
+];
+function camera(t: number) {
+  let i = 0;
+  while (i < KEYS.length - 2 && t >= KEYS[i + 1][0]) i++;
+  const a = focus(KEYS[i]), b = focus(KEYS[i + 1]);
+  const k = q(t, KEYS[i][0], KEYS[i + 1][0]);
+  let sx = 0, sy = 0;
+  for (const [at, px] of HITS) {
+    const d = t - at;
+    if (d < 0 || d > 0.07) continue;
+    const fall = 1 - d / 0.07;
+    sx += (px / 193) * fall * Math.sin(at * 13 + d * 95);
+    sy += (px / 193) * 0.75 * fall * Math.cos(at * 7 + d * 110);
+  }
+  return { z: mix(a.z, b.z, k), x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), sx, sy };
+}
+// a camera-space point → screen pixels
+const toPx = (c: ReturnType<typeof camera>, p: { x: number; y: number }) => ({
+  x: 540 + 193 * (c.z * (p.x - c.x) + c.sx),
+  y: 960 - 193 * (c.z * (p.y - c.y) + c.sy),
+});
+
+function Sweat({ head, t, k }: { head: V; t: number; k: number }) {
+  return (
+    <group position={head}>
+      {[0, 1, 2].map((i) => {
+        const life = (t * 1.4 + i / 3) % 1;
+        const side = i % 2 ? 1 : -1;
+        return (
+          <mesh key={i} position={[side * (0.2 + 0.03 * life), 0.06 - 0.32 * life * life, 0.06]} scale={[1, 1.5, 1]}>
+            <sphereGeometry args={[0.024, 10, 8]} />
+            <meshStandardMaterial color="#c8f3ff" transparent opacity={0.9 * k * (1 - life)} emissive="#7fd8ff" emissiveIntensity={0.5} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+}
+
+const PILLS: [number, string][] = [
+  [0, "SAME START"], [5, "FIX OR HIDE"], [20.8, "STILL THERE"], [27.2, "THE PRESSURE"], [34.2, "TOO LATE"],
+  [40, "THE RESULT"], [43.95, "WHY?"], [49.1, "YOUR LIFE"], [53.5, "WHAT ARE YOU IGNORING?"],
+];
+const CAPTIONS: [number, string][] = [
+  [0, "SAME CRACK"], [3.43, "FIX IT"], [6.0, "COVER IT"], [8.02, "LOOKS NEW"], [11.01, "WASTE?"], [13.74, "BOLTED"],
+  [17.12, "SLOW. UGLY."], [20.89, "NOT FIXED"], [24.27, "SECOND BRACE"], [27.2, "RISING"], [30.6, "SHORTCUTS"],
+  [34.2, "NOW?"], [36.3, "TOO LATE"], [40.0, "BURST"], [41.85, "BONE DRY"], [43.95, ""], [49.1, "FIX IT EARLY"],
+  [51.2, "OR PAY"], [53.5, ""],
+];
+const pick = (list: [number, string][], t: number) => {
+  let i = 0;
+  while (i < list.length - 1 && t >= list[i + 1][0]) i++;
+  return { text: list[i][1], since: t - list[i][0] };
+};
+const pop = (since: number) => 1 + 0.14 * (1 - q(since, 0, 0.22));
+
+function Mark({ at, r, kind, k }: { at: { x: number; y: number }; r: number; kind: "x" | "check"; k: number }) {
+  if (k <= 0.01) return null;
+  const color = kind === "x" ? "#ff3b4f" : "#3fe07a";
+  const sc = 0.7 + 0.3 * q(k, 0, 0.6);
+  return (
+    <svg style={{ position: "absolute", left: at.x - r - 70, top: at.y - r - 70, opacity: k, transform: `scale(${sc})`, transformOrigin: "center" }} width={2 * r + 140} height={2 * r + 140}>
+      <circle cx={r + 70} cy={r + 70} r={r} fill="none" stroke={color} strokeWidth={10} strokeDasharray={kind === "x" ? "26 14" : undefined} style={{ filter: "drop-shadow(0 0 10px rgba(0,0,0,.6))" }} />
+      <g transform={`translate(${2 * r + 70 - 18}, 52)`}>
+        <circle r={44} fill={color} stroke="#0b1222" strokeWidth={5} />
+        {kind === "x" ? (
+          <path d="M-18 -18 L18 18 M18 -18 L-18 18" stroke="white" strokeWidth={11} strokeLinecap="round" />
+        ) : (
+          <path d="M-20 0 L-6 15 L21 -16" stroke="white" strokeWidth={11} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        )}
+      </g>
+    </svg>
+  );
+}
+
+// Act 3 mechanism reveal: a side cut through both walls
+function CrossSection({ t }: { t: number }) {
+  const k = q(t, 43.95, 44.3) * (1 - q(t, 46.55, 46.76));
+  if (k <= 0.01) return null;
+  const flow = (t * 140) % 60;
+  const push = q(t, 44.7, 45.5);
+  const cut = (x: number, braced: boolean) => (
+    <g transform={`translate(${x},0)`}>
+      <rect x={0} y={60} width={120} height={360} fill="#2f8fe0" opacity={0.85} />
+      {[0, 1, 2].map((i) => <path key={i} d={`M10 ${130 + i * 110} h95`} stroke="#bfe9ff" strokeWidth={8} strokeDasharray="30 30" strokeDashoffset={-flow} markerEnd="url(#arrow)" />)}
+      <rect x={120} y={40} width={110} height={400} fill="#8a93a6" />
+      <path d="M120 230 l22 -10 l18 16 l20 -12 l22 18 l28 -8" stroke="#0b0f18" strokeWidth={12} fill="none" />
+      <path d="M120 230 h110" stroke="#5cc8ff" strokeWidth={6} strokeDasharray="14 10" strokeDashoffset={-flow} />
+      {braced ? (
+        <g>
+          <rect x={232} y={120} width={22} height={220} fill="#5d7088" stroke="#c9d3e0" strokeWidth={3} />
+          {[150, 200, 260, 310].map((y) => <rect key={y} x={250} y={y - 9} width={18} height={18} fill="#c9d3e0" />)}
+        </g>
+      ) : (
+        <g transform={`translate(${232 + 60 * push},${150 + 40 * push}) rotate(${50 * push})`}>
+          <rect x={0} y={0} width={14} height={170} fill="#f2b544" />
+          {push > 0.05 && [0, 1, 2, 3, 4].map((i) => <circle key={i} cx={-20 + 30 * i * push} cy={80 + 10 * Math.sin(i * 2 + t * 9)} r={8} fill="#7fd8ff" />)}
+        </g>
+      )}
+      <text x={175} y={490} textAnchor="middle" fill="white" fontSize={40} fontWeight={900} fontFamily={sans}>{braced ? "BRACED" : "COVERED"}</text>
+      <g transform="translate(300,80)">
+        <circle r={34} fill={braced ? "#3fe07a" : "#ff3b4f"} stroke="#0b1222" strokeWidth={4} />
+        {braced ? <path d="M-15 0 L-4 12 L16 -12" stroke="white" strokeWidth={9} fill="none" strokeLinecap="round" /> : <path d="M-13 -13 L13 13 M13 -13 L-13 13" stroke="white" strokeWidth={9} strokeLinecap="round" />}
+      </g>
+    </g>
+  );
+  return (
+    <div style={{ position: "absolute", left: 100, top: 500, width: 780, height: 700, opacity: k, transform: `scale(${0.92 + 0.08 * k})`, borderRadius: 36, background: "rgba(7,13,27,0.93)", border: "3px solid rgba(255,255,255,0.18)" }}>
+      <div style={{ position: "absolute", top: 34, width: "100%", textAlign: "center", color: "white", fontFamily: sans, fontWeight: 900, fontSize: 52, letterSpacing: 2 }}>WHY ONE BROKE</div>
+      <svg style={{ position: "absolute", left: 10, top: 110 }} width={760} height={560}>
+        <defs>
+          <marker id="arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#bfe9ff" /></marker>
+        </defs>
+        {cut(20, true)}
+        {cut(400, false)}
+      </svg>
+    </div>
+  );
+}
+
+function PrincipleCard({ t }: { t: number }) {
+  const k = q(t, 46.76, 47.0) * (1 - q(t, 48.85, 49.1));
+  if (k <= 0.01) return null;
+  return (
+    <div style={{ position: "absolute", left: 100, top: 640, width: 780, height: 420, opacity: k, transform: `scale(${0.85 + 0.15 * k})`, borderRadius: 36, background: "rgba(7,13,27,0.94)", border: "4px solid #ffc849", textAlign: "center", fontFamily: sans, color: "white" }}>
+      <div style={{ marginTop: 60, fontSize: 34, fontWeight: 800, letterSpacing: 8, color: "#55edff" }}>THE PSYCHOLOGY</div>
+      <div style={{ marginTop: 18, fontSize: 100, fontWeight: 900, color: "#ffc849", letterSpacing: 1, whiteSpace: "nowrap" }}>PRESENT BIAS</div>
+      <div style={{ marginTop: 22, fontSize: 38, fontWeight: 800, whiteSpace: "nowrap" }}>QUICK FIX NOW. BIG BILL LATER.</div>
+    </div>
+  );
+}
+
 function TinyCrack() {
   const f = useCurrentFrame(),
     time = f / 60,
@@ -396,11 +566,11 @@ function TinyCrack() {
     heroPose = lerpPose(stand(t, [new V(0.24, 0.85, 0.12), new V(-0.05, 0.95, 0.3)]), planted, q(t, 34, 35));
   } else if (t < 52) {
     const calm = stand(t, [new V(0.3, 0.78, 0.05), new V(-0.3, 0.78, 0.05)], { headPitch: 0.02, lean: 0.02 }, 0.26);
-    const win = triumphCycle((t - 44.5) / 4);
-    heroPose = t > 44.5 && t < 48.5 ? lerpPose(calm, win.pose, q(t, 44.5, 45) * (1 - q(t, 48, 48.5))) : calm;
+    const win = triumphCycle((t - 48.9) / 3);
+    heroPose = t > 48.9 && t < 51.9 ? lerpPose(calm, win.pose, q(t, 48.9, 49.4) * (1 - q(t, 51.4, 51.9))) : calm;
   } else {
     const calm = stand(t, [new V(0.3, 0.78, 0.05), new V(-0.3, 0.78, 0.05)], {}, 0.26);
-    heroPose = lerpPose(calm, kneel(t, reachCrack), q(t, 52.4, 55));
+    heroPose = lerpPose(calm, kneel(t, reachCrack), q(t, 52.6, 55));
   }
   // hero turns toward the camera for the payoff, then back for the loop
   const heroYaw = FACE - 1.75 * (q(t, 40.5, 42.5) - q(t, 52, 54.5));
@@ -451,31 +621,22 @@ function TinyCrack() {
   const bow = q(t, 27, 34) * 0.012 * (1 + 0.5 * Math.sin(t * 22)) + q(t, 34, 40) * 0.02 * (1 + Math.sin(t * 31));
   const rattle = (q(t, 27, 40) * 0.012) * Math.sin(t * 47);
   const fly = u(t, 40, 41.3);
+  const xray = 1 - 0.7 * (q(t, 21.2, 21.8) - q(t, 23.6, 24.1));
+  const sweat = q(t, 34.4, 35) * (1 - q(t, 40.2, 40.6));
+  const cam = camera(time);
 
   const zoom = 1.18;
-  const caption =
-    t < 5
-      ? "SAME TINY CRACK"
-      : t < 20
-        ? "FIX IT OR HIDE IT?"
-        : t < 27
-          ? "STILL THERE"
-          : t < 34
-            ? "PRESSURE RISING"
-            : t < 40
-              ? "TOO LATE TO PATCH"
-              : t < 44
-                ? ""
-                : t < 52
-                  ? "BRACED. BONE DRY."
-                  : "WHAT ARE YOU IGNORING?";
+  const pill = pick(PILLS, t);
+  const cap = pick(CAPTIONS, t);
+  const dim = 0.5 * (q(t, 43.95, 44.3) * (1 - q(t, 48.85, 49.1)));
+  const hc = toPx(cam, HC), fc = toPx(cam, FC), gz = toPx(cam, GAUGE);
 
   // world position of an actor-local point (yaw about Y, then actor offset)
   const heroBase = new V(-ACTOR_X, FLOOR, ACTOR_Z);
   const foilBase = new V(ACTOR_X, FLOOR, ACTOR_Z);
 
   return (
-    <AbsoluteFill style={{ background: "linear-gradient(#13203a,#2c3b57 52%,#121726)" }}>
+    <AbsoluteFill style={{ background: "linear-gradient(#35598a,#7d9fc4 48%,#26324a)" }}>
       <AbsoluteFill style={{ background: "linear-gradient(#3a1d12,#7a3d1a 55%,#1e1210)", opacity: 0.55 * warn }} />
       <AbsoluteFill style={{ background: "linear-gradient(#2e4a7a,#e7a85a 55%,#3a2a24)", opacity: 0.75 * golden }} />
       <ThreeCanvas
@@ -485,14 +646,15 @@ function TinyCrack() {
         camera={{ position: [0, 0, 14], zoom: 193 }}
         gl={{ antialias: true, alpha: true }}
       >
-        <hemisphereLight args={["#e6f0ff", "#4b5470", 1.35 - 0.3 * warn]} />
-        <directionalLight position={[-3, 6, 6]} intensity={1.9} color="#d8e7ff" />
+        <hemisphereLight args={["#f2f7ff", "#5b6582", 1.7 - 0.35 * warn]} />
+        <directionalLight position={[-3, 6, 6]} intensity={2.3} color="#eef4ff" />
         <directionalLight position={[3, 3, -4]} intensity={1.4} color={blue} />
         <pointLight position={[0.2, 1.5, 1.8]} intensity={5 * amberPulse} distance={6} color="#ff8a2a" />
         <pointLight position={[-1.3, 0.6, 1.6]} intensity={7 * golden} distance={4.5} color="#ffc15a" />
+        <group scale={cam.z} position={[-cam.x * cam.z + cam.sx, -cam.y * cam.z + cam.sy, 0]}>
         <group scale={zoom} position={[-0.2, -0.78, 0]} rotation-x={0.1}>
           {/* dam wall: two bays split by a centre pillar */}
-          {box(0, (CREST + FLOOR) / 2 - 0.4, WALL_Z - 0.3, 4.6, CREST - FLOOR + 0.8, 0.6, concrete)}
+          {box(0, (CREST + FLOOR) / 2 - 0.4, WALL_Z - 0.3, 9, CREST - FLOOR + 0.8, 0.6, concrete)}
           {range(7).map((i) => box(0, FLOOR + 0.55 * (i + 1), WALL_Z + 0.003, 4.4, 0.012, 0.004, concreteDark))}
           {[-2.05, 2.05].map((x) => box(x, (CREST + FLOOR) / 2, WALL_Z + 0.12, 0.3, CREST - FLOOR + 0.1, 0.36, "#59637a"))}
           {box(0, (CREST + FLOOR) / 2, WALL_Z + 0.16, 0.34, CREST - FLOOR + 0.1, 0.44, "#59637a")}
@@ -512,9 +674,9 @@ function TinyCrack() {
             </group>
           ))}
           {/* walkway, floor channel and base */}
-          {box(0, FLOOR - 0.06, -0.05, 4.7, 0.12, 1.1, "#8a93a6")}
+          {box(0, FLOOR - 0.06, -0.05, 9, 0.12, 1.1, "#8a93a6")}
           {[-1.05, 1.05].map((x) => box(x, FLOOR - 0.2, 0.86, 1.9, 0.24, 0.32, "#2a3040"))}
-          {box(0, FLOOR - 0.75, 0.6, 4.7, 1.0, 0.9, "#3a4152")}
+          {box(0, FLOOR - 2.2, 0.6, 9, 3.9, 0.9, "#3a4152")}
           {/* tool stand in the hero's bay: both braces wait here from frame 0 */}
           {box(-ACTOR_X - 0.05, FLOOR + 0.07, ACTOR_Z + 0.45, 0.7, 0.14, 0.35, "#2b3548")}
           <Crack side={-1} open={0} wet={t < 13 ? 1 : 0} />
@@ -568,7 +730,7 @@ function TinyCrack() {
             if (!popped)
               return (
                 <group position={[onWall.x + rattle, onWall.y, onWall.z]}>
-                  <Panel bow={bow} shine={u(t % 6, 0, 2)} />
+                  <Panel bow={bow} shine={u(t % 6, 0, 2)} see={xray} />
                 </group>
               );
             // fly forward, tumble, land flat in the floor channel (and stay there)
@@ -585,10 +747,13 @@ function TinyCrack() {
           {/* hero */}
           <group position={heroBase} rotation-y={heroYaw}>
             <NightActor role="hero" look="contrast" pose={heroPose} seconds={t} />
+            <Garment pose={heroPose} kind="hoodie" color="#2a3a52" trim="#19e6ff" />
           </group>
           {/* foil, pushed back by the surge */}
           <group position={[ACTOR_X + 0.25 * knock, FLOOR, ACTOR_Z + 0.35 * knock]} rotation-y={foilYaw}>
-            <NightActor role="rival" look="contrast" pose={foilPose} seconds={t} />
+            <NightActor role="rival" look="contrast" brand={false} pose={foilPose} seconds={t} />
+            <Garment pose={foilPose} kind="sweater" color="#9a4f24" trim="#5e2c12" />
+            {sweat > 0.01 && <Sweat head={solve(foilPose).head} t={t} k={sweat} />}
           </group>
           {golden > 0.01 && (
             <group position={[-1.05, FLOOR, 0.75]} scale={0.85}>
@@ -598,23 +763,35 @@ function TinyCrack() {
           {/* hero bay stays dry: a faint dry sheen on the walkway */}
           <Glow at={[-1.05, FLOOR + 0.02, 0.2]} color="#ffd27a" w={2.2} h={0.6} opacity={0.35 * golden} />
         </group>
+        </group>
       </ThreeCanvas>
-      <div
-        style={{
-          position: "absolute",
-          top: 236,
-          width: "100%",
-          textAlign: "center",
-          fontFamily: sans,
-          fontWeight: 900,
-          fontSize: caption.length > 18 ? 64 : 80,
-          color: "white",
-          textShadow: "0 6px 12px #0b1530",
-          letterSpacing: 1,
-        }}
-      >
-        {caption}
+      {/* Act 2 proof marks */}
+      <Mark at={fc} r={75 * cam.z} kind="x" k={q(t, 21.3, 21.6) * (1 - q(t, 23.7, 24))} />
+      <Mark at={hc} r={60 * cam.z} kind="check" k={q(t, 19.0, 19.25) * (1 - q(t, 20.3, 20.5))} />
+      <Mark at={hc} r={60 * cam.z} kind="check" k={q(t, 26.2, 26.45) * (1 - q(t, 26.8, 26.95))} />
+      <Mark at={fc} r={90 * cam.z} kind="x" k={q(t, 40.6, 40.85) * (1 - q(t, 41.75, 41.95))} />
+      <Mark at={hc} r={70 * cam.z} kind="check" k={q(t, 42.2, 42.45) * (1 - q(t, 43.6, 43.9))} />
+      {/* pressure counter under the gauge */}
+      {t > 27.3 && t < 34 && (
+        <div style={{ position: "absolute", left: gz.x - 350, width: 700, top: gz.y + 100 * cam.z, textAlign: "center", whiteSpace: "nowrap", fontFamily: sans, fontWeight: 900, fontSize: 56, color: pressure > 0.75 ? "#ff6a4f" : "#ffffff", WebkitTextStroke: "8px #0b1222", paintOrder: "stroke fill", textShadow: "0 4px 10px #000a" }}>
+          {`PRESSURE ${Math.round(pressure * 100)}%`}
+        </div>
+      )}
+      <AbsoluteFill style={{ background: "#050a16", opacity: dim }} />
+      <CrossSection t={t} />
+      <PrincipleCard t={t} />
+      {/* top-centre keyword pill */}
+      <div style={{ position: "absolute", top: 228, width: "100%", display: "flex", justifyContent: "center" }}>
+        <div style={{ transform: `scale(${pop(pill.since)})`, background: "rgba(8,14,28,0.86)", border: "3px solid rgba(255,255,255,0.22)", borderRadius: 999, padding: "14px 40px", fontFamily: sans, fontWeight: 900, fontSize: pill.text.length > 14 ? 44 : 52, color: "white", letterSpacing: 2 }}>
+          {pill.text}
+        </div>
       </div>
+      {/* 1–2 word lower-third caption */}
+      {cap.text && (
+        <div style={{ position: "absolute", top: 1490, width: "100%", textAlign: "center", fontFamily: sans, fontWeight: 900, fontSize: 92, color: "white", WebkitTextStroke: "10px #0b1222", paintOrder: "stroke fill", textShadow: "0 6px 14px rgba(0,0,0,.7)", transform: `scale(${pop(cap.since)})` }}>
+          {cap.text}
+        </div>
+      )}
       <AbsoluteFill style={{ background: "#eaf4ff", opacity: q(time, 55, 55.45) - q(time, 55.45, 55.99) }} />
     </AbsoluteFill>
   );

@@ -32,8 +32,18 @@ function contacts(): Sfx[] {
   add("sub-drop", 40);
   add("crash", 40.05, 0.16);
   for (let i = 0; i < 4; i++) add(i % 2 ? "deep-hit" : "crash", 40.5 + i * 0.35, 0.11);
-  add("chime", 44.5, 0.1);
-  add("whoosh", 55, 0.08);
+  // a whoosh on every camera move (push-ins, snap-zooms, whip-pans) baked into the picture
+  for (const at of [4.3, 8.85, 13.3, 17.25, 20.85, 24.35, 27.35, 30.85, 34.3, 36.65, 42.0, 43.95, 49.3, 51.8, 54.5]) add("whoosh", at - 0.3, 0.07);
+  for (let i = 0; i < 16; i++) add("tick", 27.4 + i * 0.4, 0.06); // pressure counter
+  add("crash", 21.3, 0.07); // red X on the hidden crack
+  add("chime", 19.0, 0.07); // green check, brace 1
+  add("chime", 26.2, 0.07); // green check, brace 2
+  add("deep-hit", 40.6, 0.1); // red X on the burst
+  add("chime", 42.2, 0.1); // green check, dry wall
+  add("soft-pop", 43.95, 0.12); // cross-section card
+  add("deep-hit", 46.76, 0.12); // PRESENT BIAS card
+  add("chime", 46.8, 0.08);
+  add("chime", 48.9, 0.09); // hero's calm triumph
   return sounds;
 }
 
