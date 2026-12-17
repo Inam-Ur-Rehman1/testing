@@ -1,0 +1,37 @@
+{
+  "episode_id": "S01E05_THE_TINY_CRACK",
+  "pillar": "CROSS_GENRE",
+  "slot_id": "20261219-16",
+  "assigned_account": "Claude Code",
+  "rig_baseline": "9a1c9b5+ (PR #109 contrast presets + PR #103 pushPull + PR #106 crateLift/LiftCrate + PR #108 TriumphLights + PR #96 ElevenLabs music)",
+  "series_tag": "Season 1: Invisible Mastery — Ep. 5",
+  "duration_sec": 56,
+  "fps": 60,
+  "policy_check": "PASS (zero politics/religion/alcohol/gambling/gore, zero #shorts, max 2 visible actors, 100% original 3D Remotion visuals + Adam VO + ElevenLabs instrumental)",
+  "realism_audit": "4/4 PASS (Mute Test: two adjacent concrete dam bays both develop a tiny hairline leak; Hero calmly chisels, seals, and braces the seam while Foil mocks and covers his leak with shiny gold paint/panels; pressure rises until Foil's covered crack bursts while Hero's braced wall holds completely dry; Physical Logic: hydrostatic pressure widens unsealed cracks, steel brace + concrete patch resists force, thin decorative panel fails under shear; Metaphor Clarity: fixing boring small problems early vs hiding them for appearances; Emotional Payoff: calm dry vindication after the surge)",
+  "reference_source": {
+    "source_format": "Preventive Engineering Parable (Reinforced Hairline Crack vs Painted-Over Leak)",
+    "verified_url": "NONE_ORIGINAL_CROSS_GENRE_PARABLE",
+    "drive_mp4_id": "NONE_SANDBOX_SELF_CONTAINED",
+    "extracted_pacing_curve": "0-5s identical tiny trickle hook in both bays -> 5-20s Hero patches & bolts steel brace while Foil hides his leak behind shiny cosmetic panel and mocks -> 20-34s reservoir pressure rises (bulging seam, rattling panel) as Hero adds a second brace -> 34-40s red pressure peak as Hero locks stance and Foil steps back admiring his smooth facade -> 40-52s Foil's panel pops off in clean stylized water surge flooding his lane while Hero's braced bay stays bone dry in warm TriumphLights -> 52-56s clean reset to Frame 0"
+  },
+  "stage": {
+    "environment": "split_two_bay_concrete_dam_walkway_with_reservoir_pressure_gauge_and_floor_channel",
+    "lighting": "cool_slate_industrial_bays_shifting_to_high_contrast_warning_amber_then_warm_golden_triumph_lights_on_hero",
+    "music_prompt": "Taut minimalist cinematic percussion and deep pulsing bass, 96 BPM, steady metallic tick-pulse 0-20s, rising bowed-string tension and subtle low rumble 20-38s, crisp pressure-release bass drop 40s shifting into warm resolved brass-and-piano chord 44-52s, clean seamless loop tail 52-56s, instrumental only, no vocals"
+  },
+  "metadata_draft": {
+    "title": "Why He Fixed the Tiny Crack Everyone Ignored",
+    "pinned_comment": "What small problem are you ignoring right now that could get louder later?",
+    "hashtags_max_3": ["#discipline", "#consistency", "#mindset"]
+  },
+  "beats": [
+    {"t_start": 0.0, "t_end": 5.0, "phase": "FRAME_0_HOOK", "hero_action": "Kneels calmly on the left dam walkway inspecting a thin hairline trickle in the concrete wall, CF headband clearly visible under cool rim light.", "foil_action": "Stands at the right bay looking at an identical tiny trickle, shrugs dismissively, and taps a gleaming flat cover panel in his hand.", "camera": "Wide symmetric two-bay split framing both matching leaks side by side.", "emotional_subtext": "Every big collapse starts as a tiny leak you told yourself could wait.", "sfx_cue": "Crisp echoing water drip + subtle metallic ping; 96 BPM pulse starts."},
+    {"t_start": 5.0, "t_end": 20.0, "phase": "THE_RELATABLE_TRAP", "hero_action": "Carefully cleans the seam, lifts a compact steel reinforcement brace (LiftCrate/crateLift feel), and bolts it firmly across the crack using weighted two-hand pushPull pressure.", "foil_action": "Snaps a glossy decorative panel flush over his leak in two seconds, wipes his hands proudly, and gestures mockingly at how slow and ugly Hero's steel bolts look.", "camera": "Alternating medium shots: Hero's bolted steel seam vs Foil's spotless shiny facade.", "emotional_subtext": "Hiding a flaw looks cleaner today than fixing it.", "sfx_cue": "Solid wrench ratchet & steel clank vs quick hollow panel snap."},
+    {"t_start": 20.0, "t_end": 27.0, "phase": "ESCALATION_1", "hero_action": "Checks the concrete seam closely and adds a second horizontal cross-brace, locking it tight.", "foil_action": "Stands with arms crossed admiring his smooth bay, ignoring a faint dark water bead sneaking out under the bottom rim of his shiny panel.", "camera": "Tight insert on the widening dark trickle behind Foil's panel edge contrasting Hero's dry bolted wall.", "emotional_subtext": "You can hide a problem from people, never from pressure.", "sfx_cue": "Low rising water hum + muffled structural creak."},
+    {"t_start": 27.0, "t_end": 34.0, "phase": "ESCALATION_2", "hero_action": "Steps back calmly checking both bolted braces as overhead lighting shifts into NightActor contrast warning tone.", "foil_action": "Still relaxed; the shiny panel begins subtly vibrating and bowing outward as the reservoir gauge climbs toward peak.", "camera": "Low-angle wide shot revealing the pressure gauge rising above both bays.", "emotional_subtext": "Time tests every shortcut you left behind.", "sfx_cue": "Rising bowed strings + pulsing low rumble."},
+    {"t_start": 34.0, "t_end": 40.0, "phase": "ESCALATION_3", "hero_action": "Plants boots firmly on the dry walkway facing his sealed, unmoving wall.", "foil_action": "Notices the bowing panel a second too late and lunges forward into frantic pushPull bracing trying to hold the loose cover shut.", "camera": "Quick tension cuts between Hero's steady stance and Foil's bulging rattling panel.", "emotional_subtext": "When pressure peaks, it is too late to patch.", "sfx_cue": "Sharp metallic pop + sub-bass swell into release."},
+    {"t_start": 40.0, "t_end": 52.0, "phase": "GUT_PUNCH_PAYOFF", "hero_action": "Steel-braced wall holds rock-solid and bone dry as warm golden TriumphLights illuminate Hero's calm, upright silhouette.", "foil_action": "The glossy cover panel pops cleanly off and a stylized blue-white surge gushes safely into Foil's recessed floor channel (non-violent, zero gore), soaking Foil's shoes and dropping him back in stunned defeat.", "camera": "Heroic wide reveal showing the flooded right bay contrasting sharply with Hero's dry, braced golden left bay.", "emotional_subtext": "Fix it while it is quiet, or pay for it when it breaks.", "sfx_cue": "Heavy stylized water rush + resonant bass drop -> warm triumphant brass-and-piano chord."},
+    {"t_start": 52.0, "t_end": 56.0, "phase": "LOOP_RESET", "hero_action": "Kneels smoothly back beside the wall seam in exact Frame 0 posture for a seamless loop.", "foil_action": "Stands back beside his wall resetting smoothly to Frame 0 position.", "camera": "Clean glide back to exact Frame 0 symmetric two-bay composition.", "emotional_subtext": "Never ignore the tiny crack.", "sfx_cue": "Clean music tail resolving seamlessly into 0.0 s drip and pulse."}
+  ]
+}
