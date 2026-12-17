@@ -1,0 +1,94 @@
+{
+  "episode_id": "S01E07_THE_20_SECOND_RULE",
+  "pillar": "CROSS_GENRE",
+  "slot_id": "20261220-04",
+  "assigned_account": "Account 4",
+  "rig_baseline": "9a1c9b5+ (PR #109 contrast presets + PR #102 stairClimb + PR #108 TriumphLights + PR #96 ElevenLabs music)",
+  "series_tag": "Season 1: Proven Mind Laws — Ep. 2",
+  "duration_sec": 56,
+  "fps": 60,
+  "policy_check": "PASS (zero politics/religion/alcohol/gambling/gore, zero #shorts, max 2 visible actors, 100% original 3D Remotion visuals + Adam VO + ElevenLabs instrumental)",
+  "realism_audit": "4/4 PASS (Mute Test: 5:00 AM alarm rings in split bedrooms; Foil grabs phone right on his pillow in 1 second while his gym shoes are buried in a latched closet 20 seconds away; Hero's shoes sit right under his bed while his phone is in a closed hallway box 20 seconds away; 90-day counter shows Hero running outside in sunlight while Foil still scrolls in bed; Physical Logic: real room distance, closet latch friction, stopwatch timing, grounded walking/running stride; Metaphor Clarity: 20 seconds of environmental friction beats raw willpower every morning; Emotional Payoff: effortless daily consistency)",
+  "reference_source": {
+    "source_format": "Proven Behavioral Psychology (Shawn Achor 20-Second Friction Rule) in @RicksClips3000 Kinetic 3D Style",
+    "verified_url": "https://youtube.com/shorts/fRiuArwaa5E?si=nj5GAfv7Irfhlc8n",
+    "drive_mp4_id": "fRiuArwaa5E_ricksclips3000_style_ref.mp4 (CoachFlow References once uploaded by Meta Muse)",
+    "extracted_pacing_curve": "0-4s macro snap-zoom on 5:00 AM digital alarm ringing -> 4-16s Foil grabs pillow-side phone in 1s while closet shoes require 20s dig -> 16-28s whip-pan to Hero setting phone in hallway box (20s stopwatch tick) & shoes at bedside (1s) -> 28-42s rapid Day 1 -> Day 30 -> Day 90 split counter as Hero exits door every morning while Foil scrolls -> 42-52s sunlit track victory vs 7:12 AM snooze -> 52-56s clean reset to Frame 0"
+  },
+  "stage": {
+    "environment": "split_modern_3d_bedrooms_with_hallway_lockbox_closet_and_sunny_morning_outdoor_track",
+    "lighting": "crisp_cool_dawn_bedroom_shifting_to_bright_golden_morning_sunlight_outdoors",
+    "music_prompt": "Crisp rhythmic modern ticking percussion, bright plucked acoustic guitar and warm driving bassline, 108 BPM, snappy morning-clock groove 0-20s, energetic building synth-strings momentum 20-40s, bright uplifting sunlit resolution 42-52s, clean seamless loop tail 52-56s, instrumental only, no vocals"
+  },
+  "metadata_draft": {
+    "title": "Moving One Thing 20 Seconds Away Beats Willpower",
+    "pinned_comment": "What is one bad habit you could make 20 seconds harder tonight?",
+    "hashtags_max_3": [
+      "#habits",
+      "#discipline",
+      "#psychology"
+    ]
+  },
+  "beats": [
+    {
+      "t_start": 0,
+      "t_end": 4.5,
+      "phase": "FRAME_0_HOOK",
+      "hero_action": "Sits up briskly in left dawn bedroom right as alarm hits '5:00'; CF headband visible.",
+      "foil_action": "Wakes in right bedroom reaching straight for a glowing phone resting 2 inches from his pillow.",
+      "camera": "Macro snap-zoom onto glowing '5:00' digital clock -> fast pull-out into crisp split-bedroom view.",
+      "emotional_subtext": "Moving one object 20 seconds away beats ten years of willpower.",
+      "sfx_cue": "Sharp digital alarm beep + crisp whoosh pull-out; 108 BPM ticking groove begins."
+    },
+    {
+      "t_start": 4.5,
+      "t_end": 16,
+      "phase": "THE_FRICTION_TRAP",
+      "hero_action": "Looks calmly at his clean empty nightstand.",
+      "foil_action": "Glances toward a shut closet across the room (red '20s' friction tag pops over the jammed door/boxes) -> sighs, drops back onto pillow, and grabs the 1-second glowing phone right beside him as scroll icons flood his face.",
+      "camera": "Whip-pan to the cluttered closet with a snappy '20s' timer pop, then snap-zoom back onto Foil's glowing phone screen.",
+      "emotional_subtext": "Your half-asleep brain always picks the path with zero friction.",
+      "sfx_cue": "Heavy sigh + rapid scroll-swipes + subtle buzzing phone pings."
+    },
+    {
+      "t_start": 16,
+      "t_end": 28,
+      "phase": "THE_20_SECOND_SWAP",
+      "hero_action": "Quick evening flashback beat: Hero walks his phone down the hall and drops it into a closed hallway box (crisp '20s' stopwatch graphic ticks 00->20), then lines his running shoes neatly right under the bed edge ('1s' green badge).",
+      "foil_action": "Plugs his phone in right on his pillow before sleep.",
+      "camera": "Dynamic tracking shot following Hero's hand locking the hallway box, then whip-pan down to the neatly aligned shoes.",
+      "emotional_subtext": "Make bad habits 20 seconds harder and good habits 20 seconds easier.",
+      "sfx_cue": "Crisp box latch click + mechanical stopwatch ticks + neat shoe-drop thud."
+    },
+    {
+      "t_start": 28,
+      "t_end": 42,
+      "phase": "THE_90_DAY_COMPOUND",
+      "hero_action": "5:00 AM hits across rapid 'DAY 1 -> DAY 30 -> DAY 60' flip-counter cuts: Hero steps straight into bedside shoes in 1 second and strides out the bright front door every single morning.",
+      "foil_action": "Every flip shows Foil's clock slipping '5:00 -> 6:15 -> 7:12' as he stays tangled in blankets scrolling.",
+      "camera": "Kinetic 2-second snap cuts synchronized with the giant overhead day counter.",
+      "emotional_subtext": "Twenty seconds decides your whole morning before willpower even wakes up.",
+      "sfx_cue": "Snappy flip-counter clacks + crisp front-door open + energetic morning strides."
+    },
+    {
+      "t_start": 42,
+      "t_end": 52,
+      "phase": "GUT_PUNCH_PAYOFF",
+      "hero_action": "'DAY 90' — Hero runs strong and steady down a bright golden-hour outdoor track with effortless posture and a calm smile.",
+      "foil_action": "Stares groggily at his '7:12 AM' bedside alarm slapping snooze in a dim messy room.",
+      "camera": "Sweeping low-angle sunlit tracking shot gliding ahead of Hero on the track.",
+      "emotional_subtext": "Stop trying to be stronger than your room—redesign the room.",
+      "sfx_cue": "Bright uplifting guitar-and-string chord swell + crisp morning breeze."
+    },
+    {
+      "t_start": 52,
+      "t_end": 56,
+      "phase": "LOOP_RESET",
+      "hero_action": "Smooth whip-zoom match-cut back to '4:59 -> 5:00' bedside clock.",
+      "foil_action": "Resets smoothly to Frame 0 pillow reach.",
+      "camera": "Clean snap transition back to Frame 0.",
+      "emotional_subtext": "Design the friction.",
+      "sfx_cue": "Clean music loop tail resolving into 0.0 s alarm pulse."
+    }
+  ]
+}

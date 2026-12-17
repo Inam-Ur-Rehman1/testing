@@ -312,6 +312,19 @@
       "arrangement": "The paid response ran 110 s (77 s of music, then silence). Kept 0-77 s and time-stretched it ×1.375 (pitch kept) to exactly 56 s, so its peak lands at ~43 s and the fade forms the loop tail."
     },
     {
+      "file": "score-cg-20-second-rule.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 56.0,
+      "music_length_ms": 56000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. Crisp rhythmic modern ticking percussion, bright plucked acoustic guitar and warm driving bassline, 108 BPM, snappy morning-clock groove 0-20s, energetic building synth-strings momentum 20-40s, bright uplifting sunlit resolution 42-52s, clean seamless loop tail 52-56s, instrumental only, no vocals",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-17",
+      "sha256": "aa179e0b57f6fdeaaa666f4955ec4fae7654592ef84048297b32a3e77a8c1a02"
+    },
+    {
       "file": "score-cg-biosphere-stress-wood.mp3",
       "source": "elevenlabs:music",
       "model": "music_v2",
