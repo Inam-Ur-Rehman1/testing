@@ -199,6 +199,26 @@ npx remotion still rnd/tooling-benchmark/stickman/recovery.tsx NightReset out/re
 npx remotion render rnd/tooling-benchmark/stickman/recovery.tsx NightReset out/reset.mp4 --gl=swangle --browser-executable="$(command -v chromium)" --concurrency=2 --crf=14 --image-format=png
 ```
 
+## I Showed Up · triumph
+
+<img src="./triumph.jpg" alt="The CF hero raises both fists between gold light columns in the wet neon alley." width="360" />
+
+```tsx
+const motion = triumphCycle(seconds / 4, { lead: 1, power: 1 });
+return <NightActor pose={motion.pose} role="hero" hands="fist" seconds={seconds} />;
+```
+
+Import `triumphCycle` from `./triumph`. Both feet stay on the ground. The actor dips, sweeps the fists out into a V, pumps the leading fist and settles back into the starting pose.
+
+- Set `lead` to 1 for left or −1 for right. Set `power` between 0 and 1 to control the second accent. Zero keeps both hands aloft. For a pair, give both lanes the same starting phase, lead, framing and ground height.
+- Use `motion.raised` for the gold interval. The optional `<TriumphLights phase={motion.phase} />` from `./TriumphLights` goes inside `NightStreet` at the actor’s origin. The two bursts start at `crestPhase` and `pumpPhase`. Keep the lights fixed in the world as the camera moves.
+- In the four-second study, inspect the dip at frame 23, wide arm sweep at 62, gold change at 94, fist pull at 125, second burst at 151 and return to ready at 239.
+
+```sh
+npx remotion still rnd/tooling-benchmark/stickman/victory.tsx NightTriumph out/triumph.jpg --frame=112 --jpeg-quality=94 --gl=swangle --browser-executable="$(command -v chromium)"
+npx remotion render rnd/tooling-benchmark/stickman/victory.tsx NightTriumph out/triumph.mp4 --gl=swangle --browser-executable="$(command -v chromium)" --concurrency=2 --crf=15 --image-format=png
+```
+
 ## Verify the isolated studies
 
 From the repository root with Node 22.18+ and Chromium installed, run
