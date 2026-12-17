@@ -1482,6 +1482,25 @@
       "slot": "20261219-10",
       "source": "daily",
       "pinned_fixture": "config/fixtures/cg-who-clapped-when-you-fell.json"
+    },
+    {
+      "key": "cg-deep-foundation:BEDROCK|SAND",
+      "format": "race",
+      "layout": "cg-deep-foundation",
+      "racers": [
+        "BEDROCK",
+        "SAND"
+      ],
+      "winner": "BEDROCK",
+      "spotlight_palette": "cool-cyan",
+      "music": "score-cg-deep-foundation.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-deep-foundation",
+      "date": "2026-12-19",
+      "slot": "20261219-04",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-deep-foundation.json"
     }
   ]
 }
