@@ -1520,6 +1520,25 @@
       "slot": "20261219-16",
       "source": "daily",
       "pinned_fixture": "config/fixtures/cg-the-tiny-crack.json"
+    },
+    {
+      "key": "cg-20-second-rule:SHOES|PHONE",
+      "format": "race",
+      "layout": "cg-20-second-rule",
+      "racers": [
+        "SHOES",
+        "PHONE"
+      ],
+      "winner": "SHOES",
+      "spotlight_palette": "cool-cyan",
+      "music": "score-cg-20-second-rule.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-20-second-rule",
+      "date": "2026-12-20",
+      "slot": "20261220-04",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-20-second-rule.json"
     }
   ]
 }
