@@ -119,7 +119,7 @@ function Rain({ frame }: { frame: number }) {
   </lineSegments>;
 }
 
-export function NightAlley({ frame }: { frame: number }) {
+export function NightStreet({ frame, children }: { frame: number; children?: React.ReactNode }) {
   const [city] = useState(skyline);
   useEffect(() => () => city.dispose(), [city]);
   return <>
@@ -144,9 +144,15 @@ export function NightAlley({ frame }: { frame: number }) {
     <Rain frame={frame} />
     <Glow at={[-0.64, 0.48, -1.29]} color="#009fff" w={1.97} h={1.19} opacity={0.137} />
     <Glow at={[0.64, 0.65, -1.29]} color="#ea287f" w={1.73} h={1.89} opacity={0.11} />
+    {children}
+    <WetPavement />
+  </>;
+}
+
+export function NightAlley({ frame }: { frame: number }) {
+  return <NightStreet frame={frame}>
     <NightStairs />
     <AxeDisplay />
     <CoachFlowSign />
-    <WetPavement />
-  </>;
+  </NightStreet>;
 }

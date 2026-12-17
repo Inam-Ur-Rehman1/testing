@@ -179,6 +179,26 @@ npx remotion still rnd/tooling-benchmark/stickman/cargo.tsx NightLift out/lift.j
 npx remotion render rnd/tooling-benchmark/stickman/cargo.tsx NightLift out/lift.mp4 --gl=swangle --browser-executable="$(command -v chromium)" --concurrency=2 --crf=14 --image-format=png
 ```
 
+## Get Back Up · collapse and reset
+
+<img src="./reset.jpg" alt="The CF hero begins to push up from the rain-covered pavement." width="360" />
+
+```tsx
+const motion = collapseReset(seconds / 4, { lead: 1, effort: 0.75 });
+return <NightActor pose={motion.pose} role="hero" hands="fist" seconds={seconds} />;
+```
+
+Import `collapseReset` from `./reset`. Keep the actor on a level surface at local Y = 0. The knuckles and feet stay in place as the elbows and hips absorb the drop. Use closed fists for this contact height. Mirror the weight shift with `lead: -1`. Effort from 0 to 1 slows the middle of the rise without changing the starting pose or contact times. For a pair, use the same phase, effort and ground height in separate lanes.
+
+- Use `motion.supported` for hand contact, `motion.down` for the drop from 0 to 1 and `motion.phase` for repeatable effects. Anchor splashes at the hands from `collapseReset(catchPhase)` so they stay on the pavement as the hands rise.
+- The four-second study catches the fall at frame 57, draws breath around 93, pushes off at 126 and stands upright at 198. The pose settles before the next repetition.
+- `NightStreet` in `./NightAlley` provides the wet pavement, city, pipes, lights and rain. It accepts optional set pieces as children. The existing `NightAlley` keeps the stairs, wall display and sign.
+
+```sh
+npx remotion still rnd/tooling-benchmark/stickman/recovery.tsx NightReset out/reset.jpg --frame=134 --jpeg-quality=94 --gl=swangle --browser-executable="$(command -v chromium)"
+npx remotion render rnd/tooling-benchmark/stickman/recovery.tsx NightReset out/reset.mp4 --gl=swangle --browser-executable="$(command -v chromium)" --concurrency=2 --crf=14 --image-format=png
+```
+
 ## Verify the isolated studies
 
 From the repository root with Node 22.18+ and Chromium installed, run
