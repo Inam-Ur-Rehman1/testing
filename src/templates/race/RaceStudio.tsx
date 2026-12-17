@@ -32,6 +32,7 @@ import { iceBath } from "./IceBath";
 import { fakeFriend } from "./FakeFriend";
 import { comfortClimb } from "./ComfortClimb";
 import { undergroundEscape } from "./UndergroundEscape";
+import { frictionRule } from "./FrictionRule";
 import { deepFoundation } from "./DeepFoundation";
 import { tinyCrack } from "./TinyCrack";
 import { heavyReps } from "./HeavyReps";
@@ -79,6 +80,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "cg-who-clapped-when-you-fell": whoClapped,
   "lift-the-gate": liftTheGate,
   "underground-escape": undergroundEscape,
+  "cg-20-second-rule": frictionRule,
   "cg-deep-foundation": deepFoundation,
   "cg-the-tiny-crack": tinyCrack,
   "cg-heavy-reps": heavyReps,
