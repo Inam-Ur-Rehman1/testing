@@ -203,6 +203,53 @@
       "licence": "commercial:starter",
       "generated": "2026-12-07",
       "usable_s": 28.75
+    },
+    {
+      "file": "score-escalator-vs-stairs.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 21.4,
+      "music_length_ms": 21400,
+      "instrumental": true,
+      "attribution_required": false,
+      "licence": "commercial:starter",
+      "generated": "2026-12-16",
+      "sha256": "01995de976514567955d3926e9d9be822121f5f84a30865e1d1a1c494837542c",
+      "source_sha256": "b7db4a7e8cd05574c4796567290c8770d5ef766f30d051e5d372e4a3da4decc0",
+      "source_duration_seconds": 33.12325,
+      "workflow_run": 49789749989,
+      "edit": "Recovered original workflow response. Removed 8 beats from intro at matched phase, retained lift, faded to 21.400 s.",
+      "prompt": "Original instrumental at 108 BPM for two climbs. Sparse electronic percussion and warm sub-bass, downshift for speech, brief breath before a strong cinematic lift, no vocals.",
+      "loudness_lufs": -10.5
+    },
+    {
+      "file": "score-cg-heavy-reps.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 56.0,
+      "music_length_ms": 56000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. Dark minimal cinematic percussion and deep sub-bass pulse, 94 BPM, steady metallic rhythm 0-20s, rising tense strings and snare build 20-40s, heavy bass drop with resonant triumph chord 40-52s, clean seamless loop tail 52-56s, instrumental only, no vocals",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-16",
+      "sha256": "d622e05db13f601267de2e09c282fc12fef8cc808f5a628ea36bf6aeb409d470"
+    },
+    {
+      "file": "score-cg-drop-the-rope.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 56.0,
+      "music_length_ms": 56000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. Original 56-second 88 BPM cold cyberpunk instrumental. At 0 seconds a dry tension hit and low analog pulse. 0 to 20 seconds sparse deep bass and ticking percussion with room for narration. 20 to 40 seconds rising synth pressure in three subtle stages, no big hit until the release. Brief half-second breath near 40 seconds, followed immediately by a calm low-end drop through 52 seconds. At 52 to 56 seconds return to the opening tone for a clean loop. No sung or spoken vocals, vocal chops, samples, lyrics, or imitation of any recording.",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-16",
+      "sha256": "a9fd9c929bb2976971d554fe30fc9274933f46251efffc86b031eb35827f4f49",
+      "loudness_lufs": -11.5,
+      "pre_arrangement_sha256": "b5402702ffcc5dbdf0b3575d9193df9966984c1eee05c3c836a958cc7e014e9a",
+      "arrangement": "Generated score with a 39.88–40.36 s break and a filtered reprise of its opening pulse on release."
     }
   ],
   "sfx": [

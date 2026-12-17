@@ -1272,6 +1272,11 @@ def main():
         sys.exit(cmd_made_slot(hist, slot))
     if a.made_today_check:
         sys.exit(cmd_made_today(hist, a.date))
+    if a.check:
+        import reference_music
+        errors = reference_music.check()
+        if errors:
+            sys.exit("\n".join(errors))
     if a.format == "race":
         if a.remake_today:
             sys.exit(cmd_race_remake(hist, slot, a.dry_run))

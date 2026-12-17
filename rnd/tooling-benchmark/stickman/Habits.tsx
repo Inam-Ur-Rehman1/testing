@@ -4,9 +4,9 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 import { gold } from "./CoachFlow";
 import type { StudyMotion } from "./study";
 
-const caseShape = new RoundedBoxGeometry(0.177, 0.316, 0.039, 3, 0.025);
-const faceShape = new RoundedBoxGeometry(0.158, 0.297, 0.012, 3, 0.016);
-const heart = new Shape();
+export const caseShape = new RoundedBoxGeometry(0.177, 0.316, 0.039, 3, 0.025);
+export const faceShape = new RoundedBoxGeometry(0.158, 0.297, 0.012, 3, 0.016);
+export const heart = new Shape();
 heart.moveTo(0, -0.044);
 heart.bezierCurveTo(-0.09, 0.012, -0.03, 0.07, 0, 0.027);
 heart.bezierCurveTo(0.03, 0.07, 0.09, 0.012, 0, -0.044);

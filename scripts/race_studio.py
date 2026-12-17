@@ -267,6 +267,9 @@ def music_pool_failures(video, root=ROOT, fixture=None):
     track, audio = (r.get("music") or {}).get("track"), video.get("audio")
     if track != audio:
         return [f"audio {audio!r} and race.music.track {track!r} must name the same heavy-pool track"]
+    if isinstance(track, str) and track.startswith("score-"):
+        import reference_music
+        return reference_music.check(root, track, video)
     if track in RETIRED_TRACKS:
         return [f"{track} is retired for new builds (owner Dec 11: only the phonk-heavy pool)"]
     if track not in cached_tracks(root):

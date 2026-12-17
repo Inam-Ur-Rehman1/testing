@@ -1,0 +1,265 @@
+{
+  "id": "cg-drop-the-rope",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "score-cg-drop-the-rope.mp3",
+  "title": "DROP THE ROPE",
+  "reference": {
+    "id": "t5ADEtmqCws",
+    "seconds": 56
+  },
+  "race": {
+    "layout": "cg-drop-the-rope",
+    "seconds": 56,
+    "header": "DROP THE ROPE",
+    "finish": 40.7,
+    "prompt_at": 52.8,
+    "end_prompt": "CHOOSE WHERE YOU STAND",
+    "resets": [],
+    "racers": [
+      {
+        "name": "CALM",
+        "role": "steady",
+        "color": "55,218,244",
+        "winner": true
+      },
+      {
+        "name": "PROVOKER",
+        "role": "surge",
+        "color": "255,159,55"
+      }
+    ],
+    "music": {
+      "seed": 56088,
+      "track": "score-cg-drop-the-rope.mp3"
+    },
+    "open_hit": 0.17,
+    "master_trim_db": 0.6,
+    "voiceover": [
+      {
+        "file": "drop-rope-v01.mp3",
+        "at": 0.09,
+        "text": "The moment you pull back, you give them leverage.",
+        "gain": 2.2,
+        "dur": 3.16,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "455ef920b504"
+      },
+      {
+        "file": "drop-rope-v02.mp3",
+        "at": 3.6,
+        "text": "It feels like you have to win.",
+        "gain": 2.2,
+        "dur": 2.35,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "bb5c5a87a21e"
+      },
+      {
+        "file": "drop-rope-v03.mp3",
+        "at": 6.5,
+        "text": "So you plant your feet and hold on.",
+        "gain": 2.2,
+        "dur": 2.59,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "02f5cdfbf413"
+      },
+      {
+        "file": "drop-rope-v04.mp3",
+        "at": 9.75,
+        "text": "They give a little, then take more.",
+        "gain": 2.2,
+        "dur": 2.51,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "e24f1683f610"
+      },
+      {
+        "file": "drop-rope-v05.mp3",
+        "at": 13.0,
+        "text": "Now their tug sets your pace.",
+        "gain": 2.2,
+        "dur": 2.43,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "c9f45d3c25fe"
+      },
+      {
+        "file": "drop-rope-v06.mp3",
+        "at": 16.1,
+        "text": "And every reaction costs you.",
+        "gain": 2.2,
+        "dur": 2.51,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "b5a43f90d6a0"
+      },
+      {
+        "file": "drop-rope-v07.mp3",
+        "at": 19.6,
+        "text": "Look at what keeps you in it.",
+        "gain": 2.2,
+        "dur": 1.88,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "436c06d66570"
+      },
+      {
+        "file": "drop-rope-v08.mp3",
+        "at": 22.88,
+        "text": "That grip feels like control.",
+        "gain": 2.2,
+        "dur": 2.35,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "891a28143db7"
+      },
+      {
+        "file": "drop-rope-v09.mp3",
+        "at": 25.95,
+        "text": "But it holds you in place.",
+        "gain": 2.2,
+        "dur": 1.96,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "72dc68474b92"
+      },
+      {
+        "file": "drop-rope-v10.mp3",
+        "at": 29.1,
+        "text": "You can leave without a verdict.",
+        "gain": 2.2,
+        "dur": 1.96,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "91aadc3f23e8"
+      },
+      {
+        "file": "drop-rope-v11.mp3",
+        "at": 32.3,
+        "text": "Let them put their weight into it.",
+        "gain": 2.2,
+        "dur": 2.12,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "83bb32e6f031"
+      },
+      {
+        "file": "drop-rope-v12.mp3",
+        "at": 35.89,
+        "text": "You only have to open your hands.",
+        "gain": 2.2,
+        "dur": 2.19,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "a306f98648f8"
+      },
+      {
+        "file": "drop-rope-v13.mp3",
+        "at": 40.15,
+        "text": "The rope drops. So does their leverage.",
+        "gain": 2.2,
+        "dur": 2.85,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "03757b8e9ee8"
+      },
+      {
+        "file": "drop-rope-v14.mp3",
+        "at": 43.55,
+        "text": "They can keep pulling on their own.",
+        "gain": 2.2,
+        "dur": 1.88,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "fa92a3d0188d"
+      },
+      {
+        "file": "drop-rope-v15.mp3",
+        "at": 47.05,
+        "text": "You have somewhere better to go.",
+        "gain": 2.2,
+        "dur": 1.8,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "f5e6cdcc19ff"
+      },
+      {
+        "file": "drop-rope-v16.mp3",
+        "at": 50.25,
+        "text": "Walk away with your balance.",
+        "gain": 2.2,
+        "dur": 2.12,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "d7a9f3085ebd"
+      },
+      {
+        "file": "drop-rope-v17.mp3",
+        "at": 53.25,
+        "text": "Remember what you can let go.",
+        "gain": 2.2,
+        "dur": 2.04,
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "voice_name": "Adam",
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "232f61439933"
+      }
+    ]
+  },
+  "scenes": [],
+  "caption": "When they keep pulling, you can let go.",
+  "hashtags": [
+    "#quietpower",
+    "#boundaries",
+    "#lettinggo"
+  ],
+  "upload_meta": {
+    "title": "Drop the Rope | Quiet Power",
+    "description": "Two stickmen pull the same rope until one opens their hands and walks away. #quietpower #boundaries #lettinggo",
+    "tags": [
+      "quiet power",
+      "boundaries",
+      "stickman parable",
+      "letting go"
+    ],
+    "pinned_comment": "What tug-of-war are you ready to walk away from?"
+  }
+}

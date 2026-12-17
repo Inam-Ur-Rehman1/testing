@@ -88,6 +88,10 @@
     "fixture": "config/fixtures/comfort-climb-what-keeps-you-climbing.json",
     "why": "Owner Dec 16 roll-forward of missed Comfort Climb (PR #83) to 15:00 PKT only. Existing 40 s fixture, Adam and phonk-heavy-4."
   },
+  "20261216-16": {
+    "fixture": "config/fixtures/cycling-who-was-he-racing-for.json",
+    "why": "Owner Account 1 assignment for Dec 16 at 21:00 PKT only. I Need To Win, PLfveHG66m8, 2500 frames, Adam, phonk-heavy-7. Reviewed master ef96fce."
+  },
   "20261216-22": {
     "fixture": "config/fixtures/axe-sharpening.json",
     "why": "Owner Account 2 assignment and Gemini PvdQxEoN1ZQ handoff. Reviewed The Sharper Axe for Dec 17 03:00 PKT only."
@@ -99,5 +103,21 @@
   "20261217-10": {
     "fixture": "config/fixtures/work-smart-over-hard.json",
     "why": "Owner Account 4 assignment for Dec 17 at 15:00 PKT only. Work Smart Over Hard, jL9-mTsGsJE, 33.5 s with Adam and phonk-heavy-4."
+  },
+  "20261217-22": {
+    "fixture": "config/fixtures/underground-escape.json",
+    "why": "Account 4 Underground Box Escape XvbceS2TMWs, Dec 18 at 03:00 PKT only. Reviewed 38.5 s master."
+  },
+  "20261218-04": {
+    "fixture": "config/fixtures/escalator-vs-stairs.json",
+    "why": "Account 2 Escalator vs Staircase, fully reviewed two-stickman adaptation for Dec 18 09:00 PKT only."
+  },
+  "20261218-10": {
+    "fixture": "config/fixtures/cg-heavy-reps.json",
+    "why": "Account 4 Invisible Mastery Ep. 1, The Boring Rep. Reviewed 56 s master for Dec 18 at 15:00 PKT only."
+  },
+  "20261218-16": {
+    "fixture": "config/fixtures/cg-drop-the-rope.json",
+    "why": "Account 2 Drop the Rope, QA-passed 56-second Season 1 Quiet Power episode, Dec 18 21:00 PKT only."
   }
 }
