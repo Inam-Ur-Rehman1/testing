@@ -278,7 +278,10 @@
       "licence": "commercial:starter",
       "attribution_required": false,
       "generated": "2026-12-17",
-      "sha256": "8207fd7a5f3ce143211401d5e2d2b07db6fea0c07283556afcf5bfe1866fc5af"
+      "sha256": "3b747d88d8b9cd95107982065d5ee6badc509d3557e417229c5ec75547f4e060",
+      "pre_arrangement_sha256": "8207fd7a5f3ce143211401d5e2d2b07db6fea0c07283556afcf5bfe1866fc5af",
+      "loudness_lufs": -11.2,
+      "arrangement": "Timed 39.84–40.34 s score breath and opening motif reprise from 52 s."
     }
   ],
   "sfx": [

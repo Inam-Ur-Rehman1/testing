@@ -1,0 +1,11 @@
+export const CLAPPED_FPS = 60;
+export const CLAPPED_SECONDS = 56;
+export const FALL = 0.16;
+export const RECOVER = 20;
+export const CLIMB = 27;
+export const SUMMIT = 34;
+export const FLASH = 42.2;
+export const FLASH_END = 43.7;
+export const COLD_CLAPS = [0.86, 2.05, 3.43, 4.82] as const;
+export const WARM_CLAPS = [36.8, 37.33, 37.86, 38.39, 38.92, 39.45] as const;
+export const FOOTFALLS = Array.from({ length: 6 }, (_, step) => CLIMB + (SUMMIT - CLIMB) * (step + 0.93) / 6);
