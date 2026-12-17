@@ -282,6 +282,19 @@
       "pre_arrangement_sha256": "8207fd7a5f3ce143211401d5e2d2b07db6fea0c07283556afcf5bfe1866fc5af",
       "loudness_lufs": -11.2,
       "arrangement": "Timed 39.84–40.34 s score breath and opening motif reprise from 52 s."
+    },
+    {
+      "file": "score-cg-deep-foundation.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 56.0,
+      "music_length_ms": 56000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. Minimalist cinematic piano and deep cello pulse, 92 BPM, earthy percussive rhythm 0-20s, building atmospheric wind-swept strings and low brass tension 20-40s, resonant sub-bass impact transitioning into triumphant warm orchestral swell 40-52s, clean seamless loop tail 52-56s, instrumental only, no vocals",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-17",
+      "sha256": "18dfc8fc3010c24d9b28edfc71c033e9515da7963253d90a07de6addb7bfcbd9"
     }
   ],
   "sfx": [
