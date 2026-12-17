@@ -33,3 +33,15 @@ Review frames 0, 139, 550, 1176, 1260, 1341, 1360, 1570 and 2030. Use the impact
 | 28.17 | The other could do it again. |
 | 30.75 | Same finish. Different cost. |
 | 33.07 | Who did it better? |
+
+## Production handoff
+
+Import `liftTheGate` from `./layout` for the studio layout registry. It supplies
+the two-lane scene, its own HUD and 17 contact cues including the breach.
+The isolated entry point registers a root and must stay out of the studio bundle.
+Use 2,130 frames at 60 fps. The adapter converts strike times to studio ticks.
+Review frames 1360, 1380, 1401 and 2030 for the two groups of fallen rails.
+
+Pending integration by the studio owner: register the layout and fixture,
+provide the timed Adam clips and score, master the mix, and run production QA
+before scheduling. No ready fixture or slot pin is included.

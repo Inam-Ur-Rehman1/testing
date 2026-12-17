@@ -90,3 +90,20 @@ export function motion(t: number, steady: boolean) {
     wall: -2.32 + 1.14 * ease(t, -1, 22.3),
   };
 }
+
+// Each rail keeps its full dimensions. Turn it lengthwise behind the runner
+// before the upper rails fall, so adjacent layers never pass through each other.
+export function gatePanel(i: number, t: number, steady: boolean, lift: number) {
+  const y0 = 0.154 + i * 0.304 + lift;
+  const age = t - breach;
+  if (steady || age <= 0) return { x: 0.565, y: y0, z: 0, yaw: 0 };
+  const turn = ease(age, 0, 0.37);
+  const yaw = turn * Math.PI / 2;
+  const rear = 0.44 * turn;
+  const upper = i >= 4;
+  const flight = ease(age, 0, upper ? 0.54 : 0.48);
+  const x = 0.565 + 0.58 * Math.sin(yaw) + (upper ? 1.34 : 0.16) * flight;
+  const floor = 0.148 + (i % 4) * 0.296;
+  const fall = Math.max(0, age - (upper ? 0.43 : 0));
+  return { x, y: Math.max(floor, y0 - 4.905 * fall ** 2), z: -rear, yaw };
+}
