@@ -219,6 +219,19 @@ npx remotion still rnd/tooling-benchmark/stickman/victory.tsx NightTriumph out/t
 npx remotion render rnd/tooling-benchmark/stickman/victory.tsx NightTriumph out/triumph.mp4 --gl=swangle --browser-executable="$(command -v chromium)" --concurrency=2 --crf=15 --image-format=png
 ```
 
+## Focus vs Scroll
+
+<img src="./contrast.jpg" alt="The Hero locks a phone while the Rival keeps scrolling under the neon alley lights." width="360" />
+
+Use `<NightActor look="contrast" role="hero" pose={pose} seconds={seconds} />` for the ivory body and cyan and gold edges. Set `role="rival"` for charcoal with crimson and amber edges. Both use the compact CF crest. Omitting `look` keeps the original alley finish. Compare the same walking pose by rendering `NightWalk` and `NightWalkContrast` from `night.tsx` at frame 178.
+
+The four-second `NightChoice` study mirrors the two actors’ stance, timing and phones through frame 16. The Hero then looks up and lowers a locked phone. The Rival leans in and swipes four times. `choicePose(frame, role)` returns the rig pose, lane placement, handset transform and notification position. The camera stays fixed. Check the opening at frame 0, the phone pivot at 33, the first swipe at 58 and the first heart at 73.
+
+```sh
+npx remotion still rnd/tooling-benchmark/stickman/choice.tsx NightChoice out/contrast.jpg --frame=73 --jpeg-quality=94 --gl=swangle --browser-executable="$(command -v chromium)"
+npx remotion render rnd/tooling-benchmark/stickman/choice.tsx NightChoice out/choice.mp4 --gl=swangle --browser-executable="$(command -v chromium)" --concurrency=2 --crf=15 --image-format=png
+```
+
 ## Verify the isolated studies
 
 From the repository root with Node 22.18+ and Chromium installed, run

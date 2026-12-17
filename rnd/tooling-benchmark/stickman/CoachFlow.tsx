@@ -25,12 +25,14 @@ function makeCrest() {
   return map;
 }
 
-export function CoachFlowCrest({ radius }: { radius: number }) {
+export function CoachFlowCrest({ radius, compact = false }: { radius: number; compact?: boolean }) {
   const [map] = useState(makeCrest);
   useEffect(() => () => map.dispose(), [map]);
   return (
     <mesh>
-      <sphereGeometry args={[radius, 32, 16, Math.PI / 2 - 0.65, 1.3, 0.752, 0.65]} />
+      <sphereGeometry args={compact
+        ? [radius, 32, 16, Math.PI / 2 - 0.54, 1.08, 0.765, 0.499]
+        : [radius, 32, 16, Math.PI / 2 - 0.65, 1.3, 0.752, 0.65]} />
       <meshBasicMaterial map={map} alphaTest={0.5} toneMapped={false} />
     </mesh>
   );
