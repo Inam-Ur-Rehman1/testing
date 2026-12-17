@@ -1,0 +1,307 @@
+{
+  "id": "cg-biosphere-stress-wood",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "emerald",
+  "audio": "score-cg-biosphere-stress-wood.mp3",
+  "title": "STRESS WOOD",
+  "reference": {
+    "id": "S01E08_BIOSPHERE_STRESS_WOOD",
+    "seconds": 56
+  },
+  "race": {
+    "layout": "cg-biosphere-stress-wood",
+    "seconds": 56,
+    "header": "",
+    "finish": 42,
+    "prompt_at": 53.1,
+    "end_prompt": "WHAT'S YOUR ONE HARD REP?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "TESTED",
+        "role": "steady",
+        "color": "80, 231, 255",
+        "winner": true
+      },
+      {
+        "name": "SHELTERED",
+        "role": "steady",
+        "color": "255, 175, 73"
+      }
+    ],
+    "music": {
+      "seed": 9308,
+      "track": "score-cg-biosphere-stress-wood.mp3",
+      "loop_s": 56
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "at": 0.05,
+        "text": "In 1991, scientists gave trees perfect comfort.",
+        "file": "biosphere-1.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 4.44,
+        "licence": "commercial:starter",
+        "hash": "79be1b52b228"
+      },
+      {
+        "at": 4.81,
+        "text": "It broke them.",
+        "file": "biosphere-2.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.31,
+        "licence": "commercial:starter",
+        "hash": "ea318f79858a"
+      },
+      {
+        "at": 6.44,
+        "text": "No wind. Perfect water. Perfect warmth.",
+        "file": "biosphere-4.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 4.05,
+        "licence": "commercial:starter",
+        "hash": "502737f55eee"
+      },
+      {
+        "at": 10.81,
+        "text": "It grew twice as fast.",
+        "file": "biosphere-5.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.88,
+        "licence": "commercial:starter",
+        "hash": "15cf83779100"
+      },
+      {
+        "at": 13.01,
+        "text": "The other grew on an open ridge.",
+        "file": "biosphere-6.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.43,
+        "licence": "commercial:starter",
+        "hash": "344bc3dea339"
+      },
+      {
+        "at": 15.76,
+        "text": "Every gust made it bend.",
+        "file": "biosphere-7.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.19,
+        "licence": "commercial:starter",
+        "hash": "c26d268ebb61"
+      },
+      {
+        "at": 18.27,
+        "text": "Slower. But thicker.",
+        "file": "biosphere-8.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.19,
+        "licence": "commercial:starter",
+        "hash": "046fac3afb4d"
+      },
+      {
+        "at": 20.78,
+        "text": "Then the glass came down.",
+        "file": "biosphere-9.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.96,
+        "licence": "commercial:starter",
+        "hash": "fa6d0a7a3dfe"
+      },
+      {
+        "at": 23.06,
+        "text": "And the real wind hit.",
+        "file": "biosphere-10.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.96,
+        "licence": "commercial:starter",
+        "hash": "3fbfb4e12bf1"
+      },
+      {
+        "at": 25.45,
+        "text": "It snapped under its own weight.",
+        "file": "biosphere-11.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.19,
+        "licence": "commercial:starter",
+        "hash": "7cd6d811ac86"
+      },
+      {
+        "at": 27.96,
+        "text": "The wind tree bent... and came back.",
+        "file": "biosphere-12.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.16,
+        "licence": "commercial:starter",
+        "hash": "4f9851a3673e"
+      },
+      {
+        "at": 31.75,
+        "text": "Wind makes a tree grow stress wood.",
+        "file": "biosphere-14.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.69,
+        "licence": "commercial:starter",
+        "hash": "62b2c7947eba"
+      },
+      {
+        "at": 34.76,
+        "text": "No wind... a weak core.",
+        "file": "biosphere-15.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.59,
+        "licence": "commercial:starter",
+        "hash": "74d3b7c01c28"
+      },
+      {
+        "at": 37.67,
+        "text": "Psychologists call the human version...",
+        "file": "biosphere-17.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.51,
+        "licence": "commercial:starter",
+        "hash": "9ffa6da9c628"
+      },
+      {
+        "at": 40.5,
+        "text": "Stress inoculation.",
+        "file": "biosphere-18.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.65,
+        "licence": "commercial:starter",
+        "hash": "3323fac4bc86"
+      },
+      {
+        "at": 42.47,
+        "text": "Stop removing every hard thing from your day.",
+        "file": "biosphere-19.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.47,
+        "licence": "commercial:starter",
+        "hash": "d3a2b7de0df7"
+      },
+      {
+        "at": 46.26,
+        "text": "Keep one hard rep. Every day.",
+        "file": "biosphere-20.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.0,
+        "licence": "commercial:starter",
+        "hash": "9dbb4e1faf12"
+      },
+      {
+        "at": 49.58,
+        "text": "Build your stress wood before the storm hits.",
+        "file": "biosphere-21.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.08,
+        "licence": "commercial:starter",
+        "hash": "4565fe5221b5"
+      },
+      {
+        "at": 53.1,
+        "text": "What's your one hard rep?",
+        "file": "biosphere-22.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.04,
+        "licence": "commercial:starter",
+        "hash": "56f8d9c42342"
+      }
+    ],
+    "open_hit": 0.6,
+    "master_trim_db": 0.9
+  },
+  "seo_title": "Why Perfect Comfort Made These Trees Snap in Half",
+  "pinned_comment": "What is one daily controlled struggle you refuse to skip?",
+  "scenes": [],
+  "hashtags": [
+    "#psychology",
+    "#antifragility",
+    "#discipline"
+  ],
+  "upload_meta": {
+    "title": "Why Perfect Comfort Made These Trees Snap in Half",
+    "description": "Season 1: Proven Mind Laws — Ep. 3. Biosphere 2, 1991: trees grown with zero wind never built stress wood. Keep one hard rep a day. #psychology #antifragility #discipline",
+    "tags": [
+      "psychology",
+      "antifragility",
+      "discipline"
+    ],
+    "pinned_comment": "What is one daily controlled struggle you refuse to skip?"
+  },
+  "description": "Season 1: Proven Mind Laws — Ep. 3. Biosphere 2, 1991: trees grown with zero wind never built stress wood. Keep one hard rep a day. #psychology #antifragility #discipline"
+}

@@ -34,6 +34,7 @@ import { comfortClimb } from "./ComfortClimb";
 import { undergroundEscape } from "./UndergroundEscape";
 import { deepFoundation } from "./DeepFoundation";
 import { tinyCrack } from "./TinyCrack";
+import { biosphere } from "./Biosphere";
 import { heavyReps } from "./HeavyReps";
 import { workSmart } from "./WorkSmart";
 import { pushup500 } from "./Pushup500";
@@ -81,6 +82,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "underground-escape": undergroundEscape,
   "cg-deep-foundation": deepFoundation,
   "cg-the-tiny-crack": tinyCrack,
+  "cg-biosphere-stress-wood": biosphere,
   "cg-heavy-reps": heavyReps,
 };
 

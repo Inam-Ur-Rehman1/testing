@@ -135,5 +135,9 @@
   "20261219-16": {
     "fixture": "config/fixtures/cg-the-tiny-crack.json",
     "why": "Claude Code S01E05 The Tiny Crack, owner-approved 56-second Season 1 Invisible Mastery episode, Dec 19 at 21:00 PKT only."
+  },
+  "20261220-10": {
+    "fixture": "config/fixtures/cg-biosphere-stress-wood.json",
+    "why": "Claude Code S01E08 Biosphere Stress Wood, owner-approved 56-second Season 1 Proven Mind Laws episode, Dec 20 at 15:00 PKT only."
   }
 }
