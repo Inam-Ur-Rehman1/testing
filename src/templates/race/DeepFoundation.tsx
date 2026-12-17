@@ -20,7 +20,7 @@ function contacts(): Sfx[] {
     add("tap", i * 2 + 0.12, 0.21);
     add("whoosh", i * 2 + 0.66, 0.055);
   }
-  for (const at of [2, 5.8, 21, 24]) add("impact", at, 0.18);
+  for (const at of [2, 5.8, 21, 24]) add("tap", at, 0.18);
   for (const at of [17, 18.6, 20, 24]) add("clank", at, 0.16);
   add("air-whoosh", 27);
   add("thunder", 31, 0.16);

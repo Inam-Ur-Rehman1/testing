@@ -340,7 +340,8 @@
         "tempo": 1.08
       }
     ],
-    "open_hit": 0.6
+    "open_hit": 0.6,
+    "master_trim_db": 0.91
   },
   "seo_title": "Why He Kept Digging While Everyone Built Higher",
   "pinned_comment": "What foundation are you building right now that nobody can see yet?",
