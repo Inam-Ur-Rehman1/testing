@@ -60,46 +60,50 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 1.8,
+        "dur": 1.7,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "db971c81bc1d"
+        "hash": "db971c81bc1d",
+        "tempo": 1.08
       },
       {
-        "at": 2.4,
+        "at": 2.16,
         "text": "Next door, the first floor is already finished.",
         "file": "foundation-2.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 3.16,
+        "dur": 2.83,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "37904478efc3"
+        "hash": "37904478efc3",
+        "tempo": 1.14
       },
       {
-        "at": 5.6,
+        "at": 5.32,
         "text": "By noon, it was two stories high.",
         "file": "foundation-3.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.93,
+        "dur": 2.59,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "a1504c2cd876"
+        "hash": "a1504c2cd876",
+        "tempo": 1.14
       },
       {
-        "at": 8.4,
+        "at": 8.24,
         "text": "By sunset, three.",
         "file": "foundation-4.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 1.96,
+        "dur": 1.83,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "79804323c2ed"
+        "hash": "79804323c2ed",
+        "tempo": 1.08
       },
       {
         "at": 10.4,
@@ -108,10 +112,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.93,
+        "dur": 2.59,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "5cb6877d7bca"
+        "hash": "5cb6877d7bca",
+        "tempo": 1.14
       },
       {
         "at": 13.5,
@@ -120,22 +125,24 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.04,
+        "dur": 1.91,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "15766e8f6b3f"
+        "hash": "15766e8f6b3f",
+        "tempo": 1.08
       },
       {
-        "at": 16.0,
+        "at": 15.82,
         "text": "Then his shovel hit rock.",
         "file": "foundation-7.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.43,
+        "dur": 2.15,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "261fcda57e63"
+        "hash": "261fcda57e63",
+        "tempo": 1.14
       },
       {
         "at": 18.3,
@@ -144,22 +151,24 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.59,
+        "dur": 2.3,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "d718390bdc33"
+        "hash": "d718390bdc33",
+        "tempo": 1.14
       },
       {
-        "at": 21.3,
+        "at": 21.25,
         "text": "Locked them together.",
         "file": "foundation-9.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 1.49,
+        "dur": 1.42,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "d3d28f358f65"
+        "hash": "d3d28f358f65",
+        "tempo": 1.08
       },
       {
         "at": 23.0,
@@ -168,10 +177,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 1.96,
+        "dur": 1.86,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "f0a0d3f962c9"
+        "hash": "f0a0d3f962c9",
+        "tempo": 1.08
       },
       {
         "at": 25.5,
@@ -180,10 +190,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 3.08,
+        "dur": 2.88,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "e94baa4fadfa"
+        "hash": "e94baa4fadfa",
+        "tempo": 1.08
       },
       {
         "at": 28.8,
@@ -192,22 +203,24 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 1.8,
+        "dur": 1.7,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "03383acdd76c"
+        "hash": "03383acdd76c",
+        "tempo": 1.08
       },
       {
-        "at": 31.2,
+        "at": 31.05,
         "text": "Rain swept in sideways.",
         "file": "foundation-13.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.27,
+        "dur": 2.12,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "619bba246f05"
+        "hash": "619bba246f05",
+        "tempo": 1.08
       },
       {
         "at": 33.5,
@@ -216,10 +229,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.51,
+        "dur": 2.23,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "ef98482e39a5"
+        "hash": "ef98482e39a5",
+        "tempo": 1.14
       },
       {
         "at": 36.5,
@@ -228,10 +242,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 1.65,
+        "dur": 1.55,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "8ca45485bc4a"
+        "hash": "8ca45485bc4a",
+        "tempo": 1.08
       },
       {
         "at": 38.4,
@@ -240,10 +255,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 1.88,
+        "dur": 1.76,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "cc56d3d1aa30"
+        "hash": "cc56d3d1aa30",
+        "tempo": 1.08
       },
       {
         "at": 40.7,
@@ -252,10 +268,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 1.15,
+        "dur": 1.1,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "2883b9e6263b"
+        "hash": "2883b9e6263b",
+        "tempo": 1.08
       },
       {
         "at": 42.4,
@@ -264,10 +281,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.85,
+        "dur": 2.67,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "3bc366fc6e23"
+        "hash": "3bc366fc6e23",
+        "tempo": 1.08
       },
       {
         "at": 45.6,
@@ -276,10 +294,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.35,
+        "dur": 2.2,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "f2a28d39e0aa"
+        "hash": "f2a28d39e0aa",
+        "tempo": 1.08
       },
       {
         "at": 48.2,
@@ -288,22 +307,24 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.35,
+        "dur": 2.2,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "033f7b3bce08"
+        "hash": "033f7b3bce08",
+        "tempo": 1.08
       },
       {
-        "at": 50.8,
+        "at": 50.78,
         "text": "The tallest part of his building",
         "file": "foundation-21.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 2.12,
+        "dur": 1.99,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "246d109e3c45"
+        "hash": "246d109e3c45",
+        "tempo": 1.08
       },
       {
         "at": 53.1,
@@ -312,10 +333,11 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "dur": 1.41,
+        "dur": 1.34,
         "model": "eleven_v4",
         "licence": "commercial:starter",
-        "hash": "153da125e8ee"
+        "hash": "153da125e8ee",
+        "tempo": 1.08
       }
     ],
     "open_hit": 0.6

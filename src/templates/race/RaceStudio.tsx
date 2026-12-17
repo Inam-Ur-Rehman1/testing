@@ -32,6 +32,7 @@ import { iceBath } from "./IceBath";
 import { fakeFriend } from "./FakeFriend";
 import { comfortClimb } from "./ComfortClimb";
 import { undergroundEscape } from "./UndergroundEscape";
+import { deepFoundation } from "./DeepFoundation";
 import { heavyReps } from "./HeavyReps";
 import { workSmart } from "./WorkSmart";
 import { pushup500 } from "./Pushup500";
@@ -77,6 +78,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "cg-who-clapped-when-you-fell": whoClapped,
   "lift-the-gate": liftTheGate,
   "underground-escape": undergroundEscape,
+  "cg-deep-foundation": deepFoundation,
   "cg-heavy-reps": heavyReps,
 };
 
