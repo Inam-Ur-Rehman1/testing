@@ -59,7 +59,11 @@
         "file": "friction-1.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.43,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "6411f1bf2878"
       },
       {
         "at": 2.1,
@@ -67,7 +71,11 @@
         "file": "friction-2.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.8,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "70260551ba64"
       },
       {
         "at": 4.5,
@@ -75,7 +83,11 @@
         "file": "friction-3.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.41,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "f64ad1789ebb"
       },
       {
         "at": 6.3,
@@ -83,7 +95,11 @@
         "file": "friction-4.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.96,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "05dab9bd74ab"
       },
       {
         "at": 8.6,
@@ -91,7 +107,11 @@
         "file": "friction-5.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.27,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "a6a4f472d8eb"
       },
       {
         "at": 10.8,
@@ -99,7 +119,11 @@
         "file": "friction-6.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.51,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "e009413edfb6"
       },
       {
         "at": 13.2,
@@ -107,7 +131,11 @@
         "file": "friction-7.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.12,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "61248574ca20"
       },
       {
         "at": 15.25,
@@ -115,7 +143,11 @@
         "file": "friction-8.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.12,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "9f0836fef0c3"
       },
       {
         "at": 17.15,
@@ -123,7 +155,11 @@
         "file": "friction-9.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.8,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "4c0954e532b6"
       },
       {
         "at": 18.95,
@@ -131,7 +167,11 @@
         "file": "friction-10.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.27,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "37cf0a25421a"
       },
       {
         "at": 21.1,
@@ -139,7 +179,11 @@
         "file": "friction-11.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.96,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "f19bdc43a7cc"
       },
       {
         "at": 23.5,
@@ -147,7 +191,11 @@
         "file": "friction-12.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.88,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "50586c2a03cb"
       },
       {
         "at": 25.7,
@@ -155,7 +203,11 @@
         "file": "friction-13.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.88,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "61961d630334"
       },
       {
         "at": 27.7,
@@ -163,7 +215,11 @@
         "file": "friction-14.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.96,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "4f0868947e16"
       },
       {
         "at": 30,
@@ -171,7 +227,11 @@
         "file": "friction-15.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 3.0,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "123a4e9e043a"
       },
       {
         "at": 32.6,
@@ -179,7 +239,11 @@
         "file": "friction-16.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.77,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "590fd26bf4d9"
       },
       {
         "at": 34.6,
@@ -187,7 +251,11 @@
         "file": "friction-17.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.51,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "94e3cf197553"
       },
       {
         "at": 36.35,
@@ -195,7 +263,11 @@
         "file": "friction-18.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.19,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "d846f1c07c9d"
       },
       {
         "at": 38.6,
@@ -203,7 +275,11 @@
         "file": "friction-19.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.93,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "d146569f65a4"
       },
       {
         "at": 41.6,
@@ -211,7 +287,11 @@
         "file": "friction-20.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.27,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "eb93f7938399"
       },
       {
         "at": 44,
@@ -219,7 +299,11 @@
         "file": "friction-21.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.35,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "c86d9dc221fb"
       },
       {
         "at": 46.2,
@@ -227,7 +311,11 @@
         "file": "friction-22.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 2.93,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "d994a94e8858"
       },
       {
         "at": 48.05,
@@ -235,7 +323,11 @@
         "file": "friction-23.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.88,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "a830db699595"
       },
       {
         "at": 49.85,
@@ -243,7 +335,11 @@
         "file": "friction-24.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.23,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "aa708c44a864"
       },
       {
         "at": 51.4,
@@ -251,7 +347,11 @@
         "file": "friction-25.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.88,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "1b2a719fefb0"
       },
       {
         "at": 53.55,
@@ -259,7 +359,11 @@
         "file": "friction-26.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
-        "voice": "pNInz6obpgDQGcFmaJgB"
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "dur": 1.96,
+        "model": "eleven_v4",
+        "licence": "commercial:starter",
+        "hash": "15dc12eb33ac"
       }
     ],
     "open_hit": 0.6
