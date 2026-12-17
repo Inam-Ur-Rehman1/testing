@@ -123,5 +123,9 @@
   "20261218-16": {
     "fixture": "config/fixtures/cg-drop-the-rope.json",
     "why": "Account 2 Drop the Rope, QA-passed 56-second Season 1 Quiet Power episode, Dec 18 21:00 PKT only."
+  },
+  "20261219-10": {
+    "fixture": "config/fixtures/cg-who-clapped-when-you-fell.json",
+    "why": "Account 2 Remember Who Clapped When You Fell, QA-passed 56-second Season 1 Invisible Mastery episode, Dec 19 15:00 PKT only."
   }
 }
