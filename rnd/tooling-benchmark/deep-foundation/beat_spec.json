@@ -1,0 +1,104 @@
+{
+  "episode_id": "S01E03_THE_DEEP_FOUNDATION",
+  "pillar": "CROSS_GENRE",
+  "slot_id": "20261219-04",
+  "assigned_account": "Account 4",
+  "rig_baseline": "649b102+ (PR #109 contrast presets + PR #105 digCycle + PR #108 TriumphLights + PR #96 ElevenLabs music)",
+  "series_tag": "Season 1: Invisible Mastery — Ep. 3",
+  "duration_sec": 56,
+  "fps": 60,
+  "policy_check": "PASS (zero politics/religion/alcohol/gambling/gore, zero #shorts, max 2 visible actors, 100% original 3D Remotion visuals + Adam VO + ElevenLabs instrumental)",
+  "realism_audit": "4/4 PASS (Mute Test: trench digging vs tall surface tower + storm collapse reads instantly; Physical Logic: deep bedrock pilings resist lateral gale shear while unanchored bricks on loose sand slide and topple; Metaphor Clarity: unseen depth looks like falling behind until the storm hits; Emotional Payoff: quiet vindication + underground bedrock cross-section reveal)",
+  "reference_source": {
+    "source_format": "Architectural Resilience Parable (Deep-Pile Foundation vs Surface Tower)",
+    "verified_url": "NONE_ORIGINAL_CROSS_GENRE_PARABLE",
+    "drive_mp4_id": "NONE_SANDBOX_SELF_CONTAINED",
+    "extracted_pacing_curve": "0-5s digging downward hook vs Foil stacking on sand -> 5-20s Hero disappears into trench setting bedrock piers while Foil mocks from tall pillar -> 20-34s Hero rises past ground level as storm horizon darkens -> 34-40s gale washes loose sand under Foil's leaning tower -> 40-52s Foil's tower topples while Hero's anchored structure holds + sunrise bedrock cutaway reveal -> 52-56s clean reset to Frame 0"
+  },
+  "stage": {
+    "environment": "split_earth_construction_plots_with_subsurface_bedrock_cutaway_and_storm_sky",
+    "lighting": "dusk_slate_with_cool_cyan_gold_rim_hero_shifting_to_storm_contrast_then_warm_golden_sunrise",
+    "music_prompt": "Minimalist cinematic piano and deep cello pulse, 92 BPM, earthy percussive rhythm 0-20s, building atmospheric wind-swept strings and low brass tension 20-40s, resonant sub-bass impact transitioning into triumphant warm orchestral swell 40-52s, clean seamless loop tail 52-56s, instrumental only, no vocals"
+  },
+  "metadata_draft": {
+    "title": "Why He Kept Digging While Everyone Built Higher",
+    "pinned_comment": "What foundation are you building right now that nobody can see yet?",
+    "hashtags_max_3": [
+      "#discipline",
+      "#mindset",
+      "#consistency"
+    ]
+  },
+  "beats": [
+    {
+      "t_start": 0,
+      "t_end": 5,
+      "phase": "FRAME_0_HOOK",
+      "hero_action": "Mid-motion digging downward into firm earth with DigShovel inside a neat trench; CF headband clearly visible.",
+      "foil_action": "Laughs and gestures dismissively while rapidly stacking bright surface blocks directly onto loose flat sand.",
+      "camera": "Wide two-plot split showing Hero below ground level and Foil already waist-high above ground.",
+      "emotional_subtext": "Going deep looks like going backward to people chasing fast height.",
+      "sfx_cue": "Crisp shovel earth-bite + hollow dry brick stack; 92 BPM pulse begins."
+    },
+    {
+      "t_start": 5,
+      "t_end": 20,
+      "phase": "THE_RELATABLE_TRAP",
+      "hero_action": "Continues digging down to dark bedrock, lowers steel anchor piers into the trench, and locks the base plate cleanly.",
+      "foil_action": "Builds a gleaming 3-tier tower effortlessly, climbs onto the ledge, and points down into Hero's pit mocking how invisible Hero's progress is.",
+      "camera": "Slow vertical pan up Foil's tall tower contrasting Hero working out of sight below the rim.",
+      "emotional_subtext": "Nobody applauds underground work because there is nothing to show yet.",
+      "sfx_cue": "Steady shovel/steel anchor locks vs rapid clacking blocks."
+    },
+    {
+      "t_start": 20,
+      "t_end": 27,
+      "phase": "ESCALATION_1",
+      "hero_action": "Backfills firmly around the anchored piers and sets the first solid low wall course just above ground level.",
+      "foil_action": "Adds tiers 4 and 5, striking a victory pose at peak height while ignoring thin cracks shifting in the loose sand beneath.",
+      "camera": "Tight alternating medium shots: Hero's bolted base seam vs Foil's shifting sand edge.",
+      "emotional_subtext": "Height without depth is borrowed time.",
+      "sfx_cue": "Low wind gust + rising cello tension."
+    },
+    {
+      "t_start": 27,
+      "t_end": 34,
+      "phase": "ESCALATION_2",
+      "hero_action": "Stands calmly behind his low, anchored wall as sky darkens into storm contrast (NightActor contrast lighting).",
+      "foil_action": "Looks up alarmed as heavy wind gusts and diagonal rain sweep across the exposed 5-tier tower.",
+      "camera": "Low-angle wide shot pulling back to reveal the approaching storm wall over both plots.",
+      "emotional_subtext": "Quiet seasons reward speed; storms only respect structure.",
+      "sfx_cue": "Swelling storm wind + deep brass build."
+    },
+    {
+      "t_start": 34,
+      "t_end": 40,
+      "phase": "ESCALATION_3",
+      "hero_action": "Plants boots firmly on the anchored slab, hands resting steady on the unmoving stone wall.",
+      "foil_action": "Drops into frantic pushPull bracing against the leaning tower as loose sand slides out from beneath the bottom blocks.",
+      "camera": "Quick cuts between Hero's still planted boots and Foil's sliding base blocks.",
+      "emotional_subtext": "You cannot build a foundation during the storm.",
+      "sfx_cue": "Grinding stone shear + sub-bass swell into peak gust."
+    },
+    {
+      "t_start": 40,
+      "t_end": 52,
+      "phase": "GUT_PUNCH_PAYOFF",
+      "hero_action": "Gale hits at full force—Hero's structure stays rock-solid; clouds part into golden sunrise (TriumphLights) as a clean front cross-section briefly illuminates Hero's deep bedrock piers anchored far below ground.",
+      "foil_action": "Foil's unanchored tower slides off the sand and collapses cleanly into scattered blocks while Foil scrambles clear unharmed.",
+      "camera": "Heroic wide reveal pulling slightly back to show both the golden intact structure above and the deep anchored bedrock piers below.",
+      "emotional_subtext": "What they could not see is the only reason he is still standing.",
+      "sfx_cue": "Heavy resonant collapse rumble -> warm triumphant orchestral chord."
+    },
+    {
+      "t_start": 52,
+      "t_end": 56,
+      "phase": "LOOP_RESET",
+      "hero_action": "Steps smoothly back into the trench rim, grips DigShovel in exact Frame 0 posture for a seamless loop.",
+      "foil_action": "Stands beside the fallen blocks looking across at Hero's deep foundation.",
+      "camera": "Smooth glide back to exact Frame 0 two-plot composition.",
+      "emotional_subtext": "Dig deep first.",
+      "sfx_cue": "Clean music tail resolving seamlessly into 0.0 s pulse."
+    }
+  ]
+}
