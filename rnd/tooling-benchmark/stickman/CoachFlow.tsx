@@ -6,7 +6,7 @@ export const gold = "#ffc849";
 
 // Original letterforms. The C curves into the F, whose two cut bars recur
 // on both wrists. Rasterize once per actor so no font or network can change it.
-export function makeCrest() {
+function makeCrest() {
   const canvas = document.createElement("canvas");
   canvas.width = 880;
   canvas.height = 528;

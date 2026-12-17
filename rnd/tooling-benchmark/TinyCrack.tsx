@@ -8,7 +8,6 @@ import {
 } from "remotion";
 import { Vector3 as V } from "three";
 import { NightActor } from "./stickman/NightActor";
-import { Garment } from "./stickman/Garment";
 import { solve } from "./stickman/rig";
 import type { Pose } from "./stickman/rig";
 import { crateLift } from "./stickman/lift";
@@ -24,8 +23,8 @@ import { sans } from "../../src/fonts";
 // at 40 s and water runs into the right bay's floor channel; the braced bay
 // stays dry. Every prop is on screen from frame 0 and every moved or broken
 // part stays in shot. v2 (owner directives Dec 17, 5:01-5:14 PM PKT): a camera
-// move on every beat with macro snap-zooms and impact shake, CF hoodie / ribbed
-// sweater garments, keyword pills, proof marks, a cross-section reveal and the
+// move on every beat with macro snap-zooms and impact shake (local to this scene),
+// the shared #113 wardrobe (CF hoodie / unbranded crew neck), keyword pills, proof marks, a cross-section reveal and the
 // PRESENT BIAS card; the camera returns to the frame-0 wide shot for the loop.
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -746,13 +745,11 @@ function TinyCrack() {
           <Water k={burst} t={t} />
           {/* hero */}
           <group position={heroBase} rotation-y={heroYaw}>
-            <NightActor role="hero" look="contrast" pose={heroPose} seconds={t} />
-            <Garment pose={heroPose} kind="hoodie" color="#2a3a52" trim="#19e6ff" />
+            <NightActor clothing role="hero" look="contrast" pose={heroPose} seconds={t} />
           </group>
           {/* foil, pushed back by the surge */}
           <group position={[ACTOR_X + 0.25 * knock, FLOOR, ACTOR_Z + 0.35 * knock]} rotation-y={foilYaw}>
-            <NightActor role="rival" look="contrast" brand={false} pose={foilPose} seconds={t} />
-            <Garment pose={foilPose} kind="sweater" color="#9a4f24" trim="#5e2c12" />
+            <NightActor clothing role="rival" look="contrast" pose={foilPose} seconds={t} />
             {sweat > 0.01 && <Sweat head={solve(foilPose).head} t={t} k={sweat} />}
           </group>
           {golden > 0.01 && (

@@ -58,15 +58,15 @@ function Initials() {
   </mesh>;
 }
 
-function Headband({ accent, sign, seconds, crest, brand }: {
-  accent: string; sign: number; seconds: number; crest: boolean; brand: boolean;
+function Headband({ accent, sign, seconds, crest }: {
+  accent: string; sign: number; seconds: number; crest: boolean;
 }) {
   return <group rotation-z={sign * 0.075}>
     <mesh>
       <sphereGeometry args={[0.195, 64, 10, 0, Math.PI * 2, 0.85, 0.345]} />
       <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={0.18} roughness={0.32} />
     </mesh>
-    {brand && (crest ? <CoachFlowCrest radius={0.197} compact /> : <Initials />)}
+    {crest ? <CoachFlowCrest radius={0.197} compact /> : <Initials />}
     <group position={[sign * 0.145, 0.089, -0.063]}>
       {[0, 1].map((i) => {
         const wave = Math.sin(seconds * 6 + i) * 0.018;
@@ -82,9 +82,8 @@ function Headband({ accent, sign, seconds, crest, brand }: {
   </group>;
 }
 
-// brand=false drops the CF mark from the headband (a foil with zero CoachFlow logo, owner directive Dec 17).
-export function NightActor({ pose, role, seconds, hands = "open", look = "alley", brand = true }: {
-  pose: Pose; role: Role; seconds: number; hands?: "open" | "fist"; look?: "alley" | "contrast"; brand?: boolean;
+export function NightActor({ pose, role, seconds, hands = "open", look = "alley" }: {
+  pose: Pose; role: Role; seconds: number; hands?: "open" | "fist"; look?: "alley" | "contrast";
 }) {
   const ivory = role === "hero";
   const palette = look === "contrast" ? contrastLooks[role] : undefined;
@@ -95,7 +94,7 @@ export function NightActor({ pose, role, seconds, hands = "open", look = "alley"
     <Round at={hip} scale={[0.042, 0.065, 0.037]} ivory={ivory} finish={palette?.body} />
     <group position={head} rotation={[pose.headPitch ?? 0, pose.headYaw ?? 0, 0, "YXZ"]}>
       <Round at={v(0, 0, 0)} scale={[0.191, 0.195, 0.191]} finish={palette?.face} />
-      <Headband sign={ivory ? -1 : 1} accent={accent} seconds={seconds} crest={!!palette} brand={brand} />
+      <Headband sign={ivory ? -1 : 1} accent={accent} seconds={seconds} crest={!!palette} />
       {[-1, 1].map((s) => (
         <group key={s} rotation-y={s * 0.323}>
           <group position={[0, -0.013, 0.19]} scale-y={1 - (pose.blink ?? 0) * 0.91}>
