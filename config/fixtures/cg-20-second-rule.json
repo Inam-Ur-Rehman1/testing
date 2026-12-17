@@ -392,7 +392,8 @@
         "tempo": 1.145
       }
     ],
-    "open_hit": 0.6
+    "open_hit": 0.6,
+    "master_trim_db": 1
   },
   "seo_title": "Moving One Thing 20 Seconds Away Beats Willpower",
   "pinned_comment": "What is one bad habit you could make 20 seconds harder tonight?",
