@@ -41,6 +41,7 @@ import { escalatorStairs } from "./EscalatorStairs";
 
 import { liftTheGate } from "./LiftTheGate";
 import { dropRope } from "./DropRope";
+import { whoClapped } from "./WhoClapped";
 
 export const KITS: Record<RaceLayout, LayoutKit> = {
   "barbell-elimination": barbell,
@@ -73,6 +74,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "axe-sharpening": axeSharpening,
   "escalator-vs-stairs": escalatorStairs,
   "cg-drop-the-rope": dropRope,
+  "cg-who-clapped-when-you-fell": whoClapped,
   "lift-the-gate": liftTheGate,
   "underground-escape": undergroundEscape,
   "cg-heavy-reps": heavyReps,

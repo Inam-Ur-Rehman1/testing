@@ -3,7 +3,7 @@
 import type { VideoSpec } from "../../types";
 
 export const RACE_LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine",
-  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes", "snake-pit", "trust-boulder", "life-boulder", "crushing-room", "one-bar", "cave", "study-haters", "fire", "ice-bath", "fake-friend", "comfort-climb", "pushup-500", "work-smart", "axe-sharpening", "underground-escape", "cg-heavy-reps", "escalator-vs-stairs", "cg-drop-the-rope", "lift-the-gate"] as const;
+  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes", "snake-pit", "trust-boulder", "life-boulder", "crushing-room", "one-bar", "cave", "study-haters", "fire", "ice-bath", "fake-friend", "comfort-climb", "pushup-500", "work-smart", "axe-sharpening", "underground-escape", "cg-heavy-reps", "escalator-vs-stairs", "cg-drop-the-rope", "cg-who-clapped-when-you-fell", "lift-the-gate"] as const;
 // moving races: the camera follows the race, labels ride above the heads; stationary challenges: the Zone A scoreboard
 export type RaceLayout = (typeof RACE_LAYOUTS)[number];
 export const MOVING: readonly RaceLayout[] = ["rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine", "build-with-haters"];
@@ -148,6 +148,7 @@ export const CAM_STYLE: Record<RaceLayout, CamStyle> = {
   "axe-sharpening": FIXED_WIDE,
   "escalator-vs-stairs": FIXED_WIDE,
   "cg-drop-the-rope": FIXED_WIDE,
+  "cg-who-clapped-when-you-fell": FIXED_WIDE,
   "lift-the-gate": FIXED_WIDE,
   "underground-escape": FIXED_WIDE,
   "cg-heavy-reps": FIXED_WIDE,
