@@ -11,7 +11,7 @@ import { catchPhase, collapseReset, pushPhase, standingPhase } from "../tooling-
 import { stairClimb, rise, run } from "../tooling-benchmark/stickman/climb";
 import { nightWalk } from "../tooling-benchmark/stickman/nightMotion";
 import { crestPhase, lowerPhase } from "../tooling-benchmark/stickman/triumph";
-import type { Pose } from "../tooling-benchmark/stickman/rig";
+import { LEG, type Pose } from "../tooling-benchmark/stickman/rig";
 import { CLAPPED_FPS, CLAPPED_SECONDS, CLIMB, COLD_CLAPS, FALL, FLASH, FLASH_END, RECOVER, SUMMIT, WARM_CLAPS } from "../../src/templates/race/whoClappedTiming";
 import { clamp01, mix, ramp } from "../../src/templates/race/dropRopeTiming";
 
@@ -58,6 +58,19 @@ function hero(t: number): Actor {
         : mix(pushPhase,standingPhase,ramp(t,RECOVER,25.9));
   const start = collapseReset(recover,{lead:-1,effort:0.76}).pose;
   start.headYaw = -0.22 + 0.35 * ramp(t,20,25.9);
+  const kneel = ramp(t,0,FALL)*(1-ramp(t,RECOVER,23.2));
+  if (kneel > 0) {
+    const root = start.hip.clone().add(v(-0.061,0,0));
+    const kneeHeight = 0.038;
+    const kneeDepth = Math.sqrt(Math.max(0,LEG**2-(root.y-kneeHeight)**2));
+    const knee = v(root.x,kneeHeight,root.z+kneeDepth);
+    const ankle = knee.clone().add(v(0,0.04,-Math.sqrt(LEG**2-0.04**2)));
+    const pole = knee.clone().sub(root.clone().lerp(ankle,0.5));
+    start.right.ankle.lerp(ankle,kneel);
+    start.right.kneePole?.lerp(pole,kneel);
+    start.left.hand.y += 0.038*kneel;
+    start.right.hand.y += 0.038*kneel;
+  }
   if (t < 26.1) return {x:BASE_X+0.63,z:0,yaw:mix(0.17,ASCEND,ramp(t,24.7,26.1)),pose:start};
   if (t < CLIMB) {
     const stride = stairClimb(0,{lead:-1,effort:0.24}).pose;

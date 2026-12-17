@@ -36,6 +36,7 @@
       "track": "score-cg-who-clapped-when-you-fell.mp3"
     },
     "open_hit": 0.17,
+    "master_trim_db": 0.5,
     "voiceover": [
       {
         "file": "who-clapped-v01.mp3",
