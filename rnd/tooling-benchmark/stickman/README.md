@@ -248,3 +248,26 @@ npx remotion render rnd/tooling-benchmark/stickman/run.tsx RunningStudy out/run.
 Review the start, dip, camera punch, settle, swipe, page turn and loop at frames 0, 7, 16, 31, 46, 94 and 239. Check the four-second sample at 1080×1920 and 360×640. Keep both silhouettes inside x 100–880 and the labels inside y 220–360 at full size. The study has its own entry point and no production registration.
 
 For the run, compare contact at frame 0, flight at 16, the early sprint at 65, fatigue at 165 and the transition from 239 to 0. Check that each contact ring stays with its shoe, that both hands clear the thighs and that the CF marks remain readable.
+
+## Optional clothing and explanation shots
+
+Use `<NightActor clothing role="hero" pose={motion.pose} seconds={frame / 60} look="contrast" />`
+for the teal hoodie and ivory CF band. Switch to `role="rival"` for the unbranded
+coral crew neck. Omitting `clothing` preserves the original costume. The torso
+rotates with the spine, sleeves follow the solved elbows, and the foot origin
+stays at the existing ankle. Keep the original grip and foot targets.
+
+For an orthographic scene, pass ordered focus points in world units to
+`kinetic(frame, shots, hits, pixelsPerUnit)`. Set the world group's position to
+`[x, y, 0]` and scale to `zoom` from the result. The destination shot selects
+the move. Use push for gradual focus, snap for a detail and whip for a rapid pan.
+A hit takes a frame, a maximum displacement in pixels and a duration of 2–4 frames.
+Sample the helper directly at any frame, including out of order.
+
+Place `Keyword`, `Callout` and `Principle` from Explain outside ThreeCanvas
+in a 1080 × 1920 AbsoluteFill. Callout positions are center coordinates in pixels.
+The at prop starts the entrance in local frames. Unmount at the end of the cue.
+
+Run `npx remotion studio rnd/tooling-benchmark/stickman/wardrobeStudy.tsx`.
+Wardrobe is a silent 4.5 s cutaway stair comparison. Fit shows both roles
+for one second each of lift, stairs, push/pull, digging, reset and victory.
