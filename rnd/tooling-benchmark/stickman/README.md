@@ -155,6 +155,30 @@ npx remotion render rnd/tooling-benchmark/stickman/excavation.tsx NightDig out/d
 
 Check grip clearance at frame 38, the first loaded lift at 64, the releases at 66 and 186, and the transferred pile at 239.
 
+## One More Rep · two-handed crate lift
+
+![CoachFlow hero holding a lit crate above the stand in the loading bay](./lift.jpg)
+
+```tsx
+const motion = crateLift(seconds / 2, { lead: 1, effort: 0.8 });
+return <group>
+  <CrateStand motion={motion} />
+  <LiftCrate motion={motion} />
+  <NightActor pose={motion.pose} role="hero" hands="fist" seconds={seconds} />
+</group>;
+```
+
+Import `crateLift` from `./lift` and the two props from `./LiftCrate`. Keep the actor, stand and crate in one group. Set `lead` to 1 for left foot forward or −1 for right. For two actors, give both lanes the same starting phase, stance and load.
+
+- Each cycle braces, lifts 0.692 m, holds level and sets the crate back on its stand. Effort from 0 to 1 slows the middle of the pull and adds facial tension. Both hands stay attached to the handles.
+- `motion.base` is the bottom center of the crate. For replacement props, place the two grips at ±0.211 m along X and 0.307 m above that point. The five lamps track `height`. The chevrons and platform turn gold during the hold.
+- Pass cumulative cycles to count completed lifts at full height. The study shows two reps in four seconds. Check the brace at frame 10, the first hold at 60, the harder pull at 152, the second hold at 180 and the return to rest at 239.
+
+```sh
+npx remotion still rnd/tooling-benchmark/stickman/cargo.tsx NightLift out/lift.jpg --frame=60 --jpeg-quality=94 --gl=swangle --browser-executable="$(command -v chromium)"
+npx remotion render rnd/tooling-benchmark/stickman/cargo.tsx NightLift out/lift.mp4 --gl=swangle --browser-executable="$(command -v chromium)" --concurrency=2 --crf=14 --image-format=png
+```
+
 ## Verify the isolated studies
 
 From the repository root with Node 22.18+ and Chromium installed, run
