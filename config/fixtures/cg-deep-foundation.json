@@ -1,0 +1,254 @@
+{
+  "id": "cg-deep-foundation",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "score-cg-deep-foundation.mp3",
+  "title": "THE DEEP FOUNDATION",
+  "reference": {
+    "id": "S01E03_THE_DEEP_FOUNDATION",
+    "seconds": 56
+  },
+  "race": {
+    "layout": "cg-deep-foundation",
+    "seconds": 56,
+    "header": "",
+    "finish": 46,
+    "prompt_at": 52,
+    "end_prompt": "WHAT ARE YOU BUILDING?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "BEDROCK",
+        "role": "steady",
+        "color": "80, 231, 255",
+        "winner": true
+      },
+      {
+        "name": "SAND",
+        "role": "steady",
+        "color": "255, 175, 73"
+      }
+    ],
+    "music": {
+      "seed": 9213,
+      "track": "score-cg-deep-foundation.mp3",
+      "loop_s": 56
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "at": 0.05,
+        "text": "Why is he digging down?",
+        "file": "foundation-1.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 2.4,
+        "text": "Next door, the first floor is already finished.",
+        "file": "foundation-2.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 5.6,
+        "text": "By noon, it was two stories high.",
+        "file": "foundation-3.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 8.4,
+        "text": "By sunset, three.",
+        "file": "foundation-4.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 10.4,
+        "text": "His neighbor leaned over the edge and laughed.",
+        "file": "foundation-5.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 13.5,
+        "text": "All that work for a hole?",
+        "file": "foundation-6.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 16.0,
+        "text": "Then his shovel hit rock.",
+        "file": "foundation-7.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 18.3,
+        "text": "He drove two steel posts into it.",
+        "file": "foundation-8.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 21.3,
+        "text": "Locked them together.",
+        "file": "foundation-9.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 23.0,
+        "text": "And packed the earth back in.",
+        "file": "foundation-10.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 25.5,
+        "text": "Five floors next door. One wall here.",
+        "file": "foundation-11.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 28.8,
+        "text": "Then the sky changed.",
+        "file": "foundation-12.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 31.2,
+        "text": "Rain swept in sideways.",
+        "file": "foundation-13.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 33.5,
+        "text": "Watch the sand under that first floor.",
+        "file": "foundation-14.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 36.5,
+        "text": "It's washing away.",
+        "file": "foundation-15.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 38.4,
+        "text": "He tried to hold it back.",
+        "file": "foundation-16.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 40.7,
+        "text": "Too late.",
+        "file": "foundation-17.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 42.4,
+        "text": "The whole tower slid out from under him.",
+        "file": "foundation-18.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 45.6,
+        "text": "That little wall barely moved.",
+        "file": "foundation-19.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 48.2,
+        "text": "Look how far those posts go.",
+        "file": "foundation-20.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 50.8,
+        "text": "The tallest part of his building",
+        "file": "foundation-21.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      },
+      {
+        "at": 53.1,
+        "text": "was underground.",
+        "file": "foundation-22.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB"
+      }
+    ],
+    "open_hit": 0.6
+  },
+  "seo_title": "Why He Kept Digging While Everyone Built Higher",
+  "pinned_comment": "What foundation are you building right now that nobody can see yet?",
+  "scenes": [],
+  "hashtags": [
+    "#discipline",
+    "#mindset",
+    "#consistency"
+  ],
+  "upload_meta": {
+    "title": "Why He Kept Digging While Everyone Built Higher",
+    "description": "Season 1: Invisible Mastery — Ep. 3. A storm tests a five-story tower on sand and a low wall anchored in rock. #discipline #mindset #consistency",
+    "tags": [
+      "discipline",
+      "mindset",
+      "consistency"
+    ],
+    "pinned_comment": "What foundation are you building right now that nobody can see yet?"
+  },
+  "description": "Season 1: Invisible Mastery — Ep. 3. A storm tests a five-story tower on sand and a low wall anchored in rock. #discipline #mindset #consistency"
+}
