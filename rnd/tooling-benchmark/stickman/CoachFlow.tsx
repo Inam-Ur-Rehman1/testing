@@ -54,3 +54,13 @@ export function CoachFlowCuff({ color }: { color: string }) {
     </group>
   );
 }
+
+// Curved chest patch follows the front panel without projecting through the back.
+export function ChestPatch() {
+  const [map] = useState(makeCrest);
+  useEffect(() => () => map.dispose(), [map]);
+  return <mesh position-y={0.29} scale-z={0.76}>
+    <cylinderGeometry args={[0.141, 0.132, 0.102, 32, 1, true, -0.65, 1.3]} />
+    <meshBasicMaterial map={map} alphaTest={0.5} toneMapped={false} />
+  </mesh>;
+}
