@@ -5,6 +5,8 @@ import { contrastLooks, type Finish, type Role } from "./contrast";
 import { CoachFlowCrest, CoachFlowCuff } from "./CoachFlow";
 import { amber, cyan, Glow, paint, pink, Satin } from "./NightMaterials";
 
+import { Top, Trainer, cloth } from "./Wardrobe";
+
 type Point = [number, number, number];
 const v = (x: number, y: number, z: number) => new Vector3(x, y, z);
 
@@ -82,21 +84,26 @@ function Headband({ accent, sign, seconds, crest }: {
   </group>;
 }
 
-export function NightActor({ pose, role, seconds, hands = "open", look = "alley" }: {
-  pose: Pose; role: Role; seconds: number; hands?: "open" | "fist"; look?: "alley" | "contrast";
+export function NightActor({ pose, role, seconds, hands = "open", look = "alley", clothing = false }: {
+  clothing?: boolean; pose: Pose; role: Role; seconds: number; hands?: "open" | "fist"; look?: "alley" | "contrast";
 }) {
   const ivory = role === "hero";
   const palette = look === "contrast" ? contrastLooks[role] : undefined;
-  const accent = palette?.band ?? (ivory ? cyan : pink);
+  const accent = clothing && ivory ? "#fff6db" : palette?.band ?? (ivory ? cyan : pink);
   const { hip, head, chest, sides } = solve(pose);
   return <group>
+    {clothing && <Top pose={pose} hero={ivory} />}
     <Curve points={[hip, chest, head]} width={0.033} ivory={ivory} finish={palette?.body} />
     <Round at={hip} scale={[0.042, 0.065, 0.037]} ivory={ivory} finish={palette?.body} />
     <group position={head} rotation={[pose.headPitch ?? 0, pose.headYaw ?? 0, 0, "YXZ"]}>
       <Round at={v(0, 0, 0)} scale={[0.191, 0.195, 0.191]} finish={palette?.face} />
-      <Headband sign={ivory ? -1 : 1} accent={accent} seconds={seconds} crest={!!palette} />
+      {(!clothing || ivory) && <Headband sign={ivory ? -1 : 1} accent={accent} seconds={seconds} crest={clothing || !!palette} />}
       {[-1, 1].map((s) => (
         <group key={s} rotation-y={s * 0.323}>
+          {clothing && <mesh position={[0,.041,.19]} rotation-z={s*(pose.browAngle ?? .18)}>
+            <boxGeometry args={[.078,.011,.009]} />
+            <meshBasicMaterial color={ivory?"#ffcb52":"#ff836e"} />
+          </mesh>}
           <group position={[0, -0.013, 0.19]} scale-y={1 - (pose.blink ?? 0) * 0.91}>
             <mesh scale={[0.019, 0.05, 0.01]}>
               <sphereGeometry args={[1, 24, 16]} />
@@ -113,15 +120,33 @@ export function NightActor({ pose, role, seconds, hands = "open", look = "alley"
       const thumb = arm.end.clone().add(v(-sign * 0.046, -0.042, 0.026));
       const path = [chest, arm.root.clone().lerp(arm.joint, 0.32), arm.joint, arm.end];
       if (hands === "open") path.push(arm.end.clone().add(v(sign * 0.009, -0.045, 0)), tip);
+      // In a deep tuck the thighs travel up beside the torso. Route the
+      // contour around the hem while leaving the knee and shoe targets fixed.
+      const thigh = leg.root.clone().lerp(leg.joint, 0.43);
+      if (clothing) {
+        const fold = leg.joint.clone().sub(hip).applyAxisAngle(v(1, 0, 0), -pose.lean);
+        const tuck = Math.min(1, Math.max(0, (fold.y - 0.04) / 0.24));
+        thigh.lerp(hip.clone().add(v(sign * 0.19, -0.014, 0)), tuck * tuck * (3 - 2 * tuck));
+      }
       return <group key={sign}>
+        {clothing && <>
+          <mesh position={arm.root}><sphereGeometry args={[.045, 16, 12]} /><meshStandardMaterial color={cloth(ivory)} /></mesh>
+          <mesh position={arm.joint.clone().lerp(arm.end,.84)}
+            quaternion={new Quaternion().setFromUnitVectors(v(0, 0, 1), arm.end.clone().sub(arm.joint).normalize())}>
+            <ringGeometry args={[.024,.045,24]} />
+            <meshStandardMaterial color={ivory?"#ffc849":"#731935"} side={DoubleSide} />
+          </mesh>
+          <Curve points={[arm.root, path[1], arm.joint, arm.joint.clone().lerp(arm.end,.78)]} width={.044} color={cloth(ivory)} />
+          <Curve points={[arm.joint.clone().lerp(arm.end,.74), arm.joint.clone().lerp(arm.end,.84)]} width={.045} color={ivory?"#ffc849":"#731935"} />
+        </>}
         <Curve points={path} width={0.027} ivory={ivory} finish={palette?.body} />
-        <Curve points={[hip, leg.root.clone().lerp(leg.joint, 0.43), leg.joint, leg.end]} width={0.034} ivory={ivory} finish={palette?.body} />
+        <Curve points={[hip, thigh, leg.joint, leg.end]} width={0.034} ivory={ivory} finish={palette?.body} />
         {hands === "fist" ? (
           <group position={arm.end}
             quaternion={new Quaternion().setFromUnitVectors(v(0, 1, 0), arm.end.clone().sub(arm.joint).normalize())}>
             <Round at={v(0, 0, 0)} scale={[0.047, 0.053, 0.044]} ivory={ivory} finish={palette?.body} />
             <Round at={v(-sign * 0.034, -0.005, 0.01)} scale={[0.021, 0.031, 0.023]} ivory={ivory} finish={palette?.body} />
-            <group position-y={-0.071} scale={0.78}><CoachFlowCuff color={accent} /></group>
+            {!clothing && <group position-y={-0.071} scale={0.78}><CoachFlowCuff color={accent} /></group>}
           </group>
         ) : <>
           <Round at={tip} scale={[0.026, 0.025, 0.026]} ivory={ivory} finish={palette?.body} />
@@ -129,7 +154,7 @@ export function NightActor({ pose, role, seconds, hands = "open", look = "alley"
           <Round at={thumb} scale={[0.016, 0.019, 0.016]} ivory={ivory} finish={palette?.body} />
         </>}
         <group position={leg.end} rotation={[footPitch, footYaw, 0, "YXZ"]}>
-          <Round at={v(0, -0.001, 0.047)} scale={[0.059, 0.06, 0.125]} ivory={ivory} finish={palette?.body} />
+          {clothing ? <Trainer hero={ivory} /> : <Round at={v(0, -0.001, 0.047)} scale={[0.059, 0.06, 0.125]} ivory={ivory} finish={palette?.body} />}
         </group>
       </group>;
     })}
