@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
+import type { Finish } from "./contrast";
 import { AdditiveBlending, CanvasTexture, Color, SRGBColorSpace } from "three";
 
 export const cyan = "#13efff";
@@ -48,11 +49,14 @@ export function Glow({ at, color, w, h, opacity = 0.5 }: {
 
 // Soft reflected key and grazing light from opposite sides of the alley.
 // View-space normals also give a readable silhouette in the wet floor.
-export function Satin({ ivory = false }: { ivory?: boolean }) {
-  const [uniforms] = useState(() => ({
-    base: { value: new Color(ivory ? "#e4dee3" : "#080b1b") },
-    left: { value: new Color(cyan) }, right: { value: new Color(pink) },
-  }));
+export function Satin({ ivory = false, finish }: { ivory?: boolean; finish?: Finish }) {
+  const uniforms = useMemo(() => ({
+    base: { value: new Color(finish?.base ?? (ivory ? "#e4dee3" : "#080b1b")) },
+    left: { value: new Color(finish?.left ?? cyan) },
+    right: { value: new Color(finish?.right ?? pink) },
+    fill: { value: finish?.fill ?? 0.15 },
+    rim: { value: finish?.rim ?? 0 },
+  }), [ivory, finish]);
   return <shaderMaterial uniforms={uniforms} toneMapped={false} vertexShader={`
     varying vec3 N, V;
     void main(){
@@ -64,6 +68,7 @@ export function Satin({ ivory = false }: { ivory?: boolean }) {
   `} fragmentShader={`
     varying vec3 N, V;
     uniform vec3 base, left, right;
+    uniform float fill, rim;
     void main(){
       vec3 n = normalize(N);
       float edge = 1. - max(0., dot(n, normalize(V)));
@@ -71,8 +76,9 @@ export function Satin({ ivory = false }: { ivory?: boolean }) {
       vec3 neon = mix(left, right, side);
       float key = clamp(dot(n, normalize(vec3(-.23, .76, .6))), 0., 1.);
       float gloss = pow(max(0., dot(n, normalize(vec3(-.57,.72,.36)))), 18.);
-      vec3 rgb = base * (.15 + .96 * key) * (1. - .74 * edge) + vec3(.014,.018,.035)*key*key;
+      vec3 rgb = base * (fill + .96 * key) * (1. - .74 * edge) + vec3(.014,.018,.035)*key*key;
       rgb += neon * (1.74 * pow(edge, 3.3) + .2 * pow(edge, 1.85));
+      rgb += neon * rim * smoothstep(.04, .56, edge);
       rgb += vec3(.24,.55,.66) * gloss * .55 + .36 * pow(edge, 9.);
       gl_FragColor = vec4(rgb, 1.);
       #include <colorspace_fragment>

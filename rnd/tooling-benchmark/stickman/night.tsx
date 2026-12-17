@@ -6,7 +6,7 @@ import { NightActor } from "./NightActor";
 import { GroundContact } from "./WetPavement";
 import { cameraZ, elevation, eyeHeight, fieldOfView, nightFrames, nightWalk } from "./nightMotion";
 
-function NightWalk() {
+function NightWalk({ contrast = false }: { contrast?: boolean }) {
   const frame = useCurrentFrame();
   return (
     <ThreeCanvas width={1080} height={1920} gl={{ antialias: true }}
@@ -16,7 +16,7 @@ function NightWalk() {
         const { x, z, yaw, pose, count } = nightWalk(frame, side);
         return <group key={side} position={[x, 0, z]} rotation-y={yaw}>
           <GroundContact pose={pose} count={count} facing={side} />
-          <NightActor role={side === 1 ? "hero" : "rival"} pose={pose} seconds={frame / 60} />
+          <NightActor look={contrast ? "contrast" : "alley"} role={side === 1 ? "hero" : "rival"} pose={pose} seconds={frame / 60} />
         </group>;
       })}
     </ThreeCanvas>
@@ -24,6 +24,10 @@ function NightWalk() {
 }
 
 function Root() {
-  return <Composition id="NightWalk" component={NightWalk} width={1080} height={1920} fps={60} durationInFrames={nightFrames} />;
+  const study = { width: 1080, height: 1920, fps: 60, durationInFrames: nightFrames, component: NightWalk };
+  return <>
+    <Composition id="NightWalk" {...study} defaultProps={{ contrast: false }} />
+    <Composition id="NightWalkContrast" {...study} defaultProps={{ contrast: true }} />
+  </>;
 }
 registerRoot(Root);
