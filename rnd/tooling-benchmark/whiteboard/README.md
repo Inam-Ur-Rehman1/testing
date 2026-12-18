@@ -1,4 +1,14 @@
-# How One Missed Day Becomes a Habit
+# Account 3 whiteboard handoff
+
+**Dot 3 · Ready for QC · The Hidden Cost of Almost**
+
+Use [the exact design revision](https://github.com/Inam-Ur-Rehman1/testing/tree/15aab1e358812359287b1a8343ed697efae0e327/rnd/tooling-benchmark/whiteboard/cost-of-almost) for the logo commission story. Follow the [render instructions and checksums](cost-of-almost/HANDOFF.md). Pair the CostOfAlmost composition with its [20-second master](cost-of-almost/master.wav) at time zero. The previous delivery is already recorded. Avoid a duplicate upload.
+
+---
+
+## Archived pilot
+
+### How One Missed Day Becomes a Habit
 
 Account 3 whiteboard pilot for review. Draft 6 uses Kokoro's synthesized British English bm_lewis voice with the original score. The earlier Piper guide voice is absent from this mix.
 
