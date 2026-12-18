@@ -1,37 +1,48 @@
 {
   "voiceover": [
     {
-      "text": "Three doghouses.",
+      "text": "Three logo jobs.",
       "frame": 5,
-      "file": "cg-almost-roof-5.mp3",
+      "file": "cg-almost-fee-5.mp3",
       "voice": "nPczCjzI2devNBz1zQrb",
       "dur": 1.57,
       "voice_name": "Brian",
       "model": "eleven_v4",
       "licence": "commercial:starter",
-      "hash": "8da16e0bbb9e"
+      "hash": "a6f1fb9c9810"
     },
     {
-      "text": "Each roof is one board short.",
-      "frame": 105,
-      "file": "cg-almost-roof-105.mp3",
+      "text": "Each one is ninety percent done.",
+      "frame": 96,
+      "file": "cg-almost-fee-96.mp3",
       "voice": "nPczCjzI2devNBz1zQrb",
-      "dur": 2.35,
+      "dur": 2.43,
       "voice_name": "Brian",
       "model": "eleven_v4",
       "licence": "commercial:starter",
-      "hash": "5e675cfccd8d"
+      "hash": "8f036f9173a4"
     },
     {
-      "text": "How many keep him dry?",
-      "frame": 269,
-      "file": "cg-almost-roof-269.mp3",
+      "text": "You get paid on delivery.",
+      "frame": 263,
+      "file": "cg-almost-fee-263.mp3",
       "voice": "nPczCjzI2devNBz1zQrb",
-      "dur": 1.72,
+      "dur": 1.88,
       "voice_name": "Brian",
       "model": "eleven_v4",
       "licence": "commercial:starter",
-      "hash": "3088d5537679"
+      "hash": "47941ce9a401"
+    },
+    {
+      "text": "So far, you’ve earned...",
+      "frame": 388,
+      "file": "cg-almost-fee-388.mp3",
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "dur": 1.88,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "d0688eaf688d"
     },
     {
       "text": "Zero.",
@@ -56,48 +67,37 @@
       "hash": "4b82e5a9b458"
     },
     {
-      "text": "Pick one project.",
+      "text": "Start another?",
+      "frame": 684,
+      "file": "cg-almost-fee-684.mp3",
       "voice": "nPczCjzI2devNBz1zQrb",
-      "file": "cg-cost-of-almost-05.mp3",
-      "frame": 685,
-      "dur": 1.65,
+      "dur": 1.07,
       "voice_name": "Brian",
       "model": "eleven_v4",
       "licence": "commercial:starter",
-      "hash": "7701a58e7b10"
+      "hash": "a019e83de269"
     },
     {
-      "text": "Close the gap.",
+      "text": "Finish one.",
+      "frame": 792,
+      "file": "cg-almost-fee-792.mp3",
       "voice": "nPczCjzI2devNBz1zQrb",
-      "file": "cg-cost-of-almost-06.mp3",
-      "frame": 801,
-      "dur": 1.31,
+      "dur": 1.07,
       "voice_name": "Brian",
       "model": "eleven_v4",
       "licence": "commercial:starter",
-      "hash": "77939185401d"
+      "hash": "e3c4d6542afb"
     },
     {
-      "text": "Finish it.",
+      "text": "That last ten percent unlocks the entire fee.",
+      "frame": 940,
+      "file": "cg-almost-fee-940.mp3",
       "voice": "nPczCjzI2devNBz1zQrb",
-      "file": "cg-cost-of-almost-07.mp3",
-      "frame": 871,
-      "dur": 0.91,
+      "dur": 3.32,
       "voice_name": "Brian",
       "model": "eleven_v4",
       "licence": "commercial:starter",
-      "hash": "a56644b1f499"
-    },
-    {
-      "text": "It’s still raining. He’s fast asleep.",
-      "frame": 958,
-      "file": "cg-almost-roof-958.mp3",
-      "voice": "nPczCjzI2devNBz1zQrb",
-      "dur": 3.08,
-      "voice_name": "Brian",
-      "model": "eleven_v4",
-      "licence": "commercial:starter",
-      "hash": "0cb7d0449bbc"
+      "hash": "49ac18a3ddab"
     }
   ]
 }

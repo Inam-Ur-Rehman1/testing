@@ -14,10 +14,23 @@ with sync_playwright() as pw:
       window.ctx=canvas.getContext('2d',{willReadFrequently:true})
       window.paint=createBoard(canvas)
     }""")
-    for i,t in enumerate([1.12,3.3,6.12,9.9,11,13.11,14.52,15.55,17.3,19.95]):
+    for i,t in enumerate([1.54,3.27,6.54,10,11.3,13.24,14.55,15.61,16.05,19.95]):
         data=page.evaluate("t=>{paint(t,draw);return canvas.toDataURL('image/jpeg',.96)}",t)
         Path(f"qa{i}.jpg").write_bytes(base64.b64decode(data.split(',')[1]))
     print(page.evaluate("""()=>{
+      // Compare the selected job with its two untouched neighbors.
+      const crop=(x,y,w,h)=>ctx.getImageData(2*x,2*y,2*w,2*h).data
+      const dark=area=>area.reduce((n,v,i)=>n+Number(i%4===0 && v<100),0)
+      paint(14.44,draw)
+      const open=dark(crop(222,222,14,15))
+      const pending=crop(286,245,178,132)
+      paint(16.52,draw)
+      if(dark(crop(222,222,14,15))<=open)throw Error('missing last stroke')
+      if(dark(crop(65,725,410,102)))throw Error('payment shown before delivery')
+      paint(19.2,draw)
+      if(dark(crop(65,725,410,102))<2000)throw Error('no payment')
+      const stillPending=crop(286,245,178,132)
+      if(pending.some((v,i)=>v!==stillPending[i]))throw Error('other jobs changed')
       let count=0,last,hold
       const preview=document.createElement("canvas")
       preview.width=54;preview.height=96
