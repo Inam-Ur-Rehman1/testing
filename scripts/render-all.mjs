@@ -21,8 +21,9 @@ const FULL_FFMPEG = (() => {
 function masterFilter(video) {
   const trim = video.race?.master_trim_db;
   if (trim === undefined) return FULL_FFMPEG ? MASTER : "loudnorm=I=-14:TP=-1.5:LRA=11";
-  if (!FULL_FFMPEG || !Number.isFinite(trim) || Math.abs(trim) > 1) {
-    throw new Error(`${video.id}: master_trim_db needs full FFmpeg and a value between -1 and 1 dB`);
+  // ±1.5 dB: the -4 dBFS limiter keeps a +1.5 dB trim at or under -2.5 dBFS sample peak (true peak still ≤ -2.0 dBTP)
+  if (!FULL_FFMPEG || !Number.isFinite(trim) || Math.abs(trim) > 1.5) {
+    throw new Error(`${video.id}: master_trim_db needs full FFmpeg and a value between -1.5 and 1.5 dB`);
   }
   // A measured trim on a reviewed fixture compensates for the single-pass master and AAC round trip.
   return `${MASTER},volume=${trim}dB`;
