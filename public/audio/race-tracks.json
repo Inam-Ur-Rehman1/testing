@@ -336,6 +336,19 @@
       "attribution_required": false,
       "generated": "2026-12-17",
       "sha256": "fad2f159eec57dd6849aeae9030ab47ded48376070677183e7d9269a927980c7"
+    },
+    {
+      "file": "score-cg-leaky-bucket.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 20.0,
+      "music_length_ms": 20000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. Original instrumental only, exactly 20 seconds, 120 BPM, for a playful editorial cartoon. 0–9 s: brisk pizzicato strings, muted marimba and light woodblock on a playful rhythmic plucked groove. At 9 s a crisp snapping turnaround opens into a rising piano and soft synth build through 16 s. At 16 s warm resolved major chord with a gentle sustained rhythmic tail audible through the final frame at 20 s. Leave space for tape pops, water and chimes. No voices, vocals, choir, lyrics, narration or spoken words.",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-18",
+      "sha256": "e224abf1f12689af08da0cc3cceb68e63d07572d6b233f40996d260066cf8a94"
     }
   ],
   "sfx": [
