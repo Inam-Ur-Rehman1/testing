@@ -12,15 +12,15 @@
       "hash": "6de7d8e14730"
     },
     {
-      "text": "Each one ninety percent finished.",
-      "voice": "nPczCjzI2devNBz1zQrb",
-      "file": "cg-cost-of-almost-01.mp3",
+      "text": "Every bridge is ninety percent done.",
       "frame": 83,
-      "dur": 2.51,
+      "file": "cg-cost-of-almost-01-us.mp3",
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "dur": 2.69,
       "voice_name": "Brian",
       "model": "eleven_v4",
       "licence": "commercial:starter",
-      "hash": "ceb039ea78ea"
+      "hash": "6ededd9051a2"
     },
     {
       "text": "How many trucks get across?",

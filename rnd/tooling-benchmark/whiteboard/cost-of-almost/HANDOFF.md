@@ -26,7 +26,7 @@ Use a deep, natural English documentary voice. Leave space around the question a
 | Frames | Narration | Picture and sound |
 |---|---|---|
 | 5–67 | Three bridges. | All three spans and trucks are visible on frame zero. Each truck stops at its own gap. The marker crosses out each failed route. |
-| 83–199 | Each one ninety percent finished. | Letter 90% EACH. Glide right at 204–269, leaving bridge ends on the left. |
+| 83–199 | Every bridge is ninety percent done. | Letter 90% EACH. Glide right at 204–269, leaving bridge ends on the left. |
 | 269–394 | How many trucks get across? | The truck brakes at the missing section. Glide down at 411–479. |
 | 480–517 | Zero. | Low impact on frame 480. A slashed zero fills the board. |
 | 543–626 | That’s the cost of almost. | Underline DELIVERIES and label the cause ALMOST. The only eraser pass clears the count at 632–684. |
@@ -37,13 +37,13 @@ Use a deep, natural English documentary voice. Leave space around the question a
 
 ## Audio ready for Dot 3
 
-Render the revised picture from this commit. It supersedes the first visual handoff at 2b1a475. Keep the existing audio master from 23aa671. Use master.wav from this directory, stereo PCM 24-bit, 48 kHz, 960,000 samples per channel, 20.000 s, −14.0 LUFS and −2.9 dBTP. SHA-256 16bf3a59368a4c7d057587eac0cb27d1ddb09121218b27be71a8999f85d7503d. Do not add music, narration or effects a second time. audio-review.mp4 is the half-size timing reference with the mastered soundtrack.
+Keep the existing c20fc42 picture. Replace the failed audio with the corrected master in this commit. Do not use the prior 23aa671 audio. Use master.wav from this directory, stereo PCM 24-bit, 48 kHz, 960,000 samples per channel, 20.000 s, −14.0 LUFS and −2.8 dBTP. SHA-256 f48df7dbce6f30a0c63587a99b0c8ea2afa662041999c238ee61bb0c4e8b9d02. Do not add music, narration or effects a second time. audio-review.mp4 is the half-size timing reference with the mastered soundtrack.
 
 ```sh
 ffmpeg -i /tmp/almost-picture.mp4 -i "$D/master.wav" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart /tmp/cg-cost-of-almost.mp4
 ```
 
-Account 3 used the [commercial Starter voice run](https://github.com/Inam-Ur-Rehman1/testing/actions/runs/50323458779) with Brian, American English, eleven_v4. Original clips are archived at commit 226a45f under public/voiceovers. The read uses natural speed with starts at 0.083, 1.49, 4.48, 8.00, 8.99, 11.40, 13.26, 14.60 and 16.74 seconds, superseding the guide starts above. The [music_v2 run](https://github.com/Inam-Ur-Rehman1/testing/actions/runs/50322931125) passed the paid-plan check and saved an original instrumental in artifact 17238925749. The duration validator rejected 20.558 s. Account 3 recovered that source, adjusted tempo by 1.027 without pitch shift and fitted the tail to 20 s. Source MP3 SHA-256 2e0235c9855c8c40b883f89616d0e2554b44e7708cdcefdbff6b5d6d2e497f8d.
+Account 3 used the [commercial Starter voice run](https://github.com/Inam-Ur-Rehman1/testing/actions/runs/50323458779) with Brian, American English, eleven_v4. The revised percentage line comes from [Brian correction](https://github.com/Inam-Ur-Rehman1/testing/actions/runs/50334686638) at 222a3c5 and runs from 1.490 to 3.972 seconds. Two Whisper base.en passes on each of the WAV and AAC review confirmed “Every bridge is 90% done.” FFmpeg loudnorm measured −13.99 LUFS on PCM and −14.01 LUFS on the 256 kb/s AAC review. Repeat full QC on the actual delivery file. Original clips are archived at commit 226a45f under public/voiceovers. The read uses natural speed with starts at 0.083, 1.49, 4.48, 8.00, 8.99, 11.40, 13.26, 14.60 and 16.74 seconds, superseding the guide starts above. The [music_v2 run](https://github.com/Inam-Ur-Rehman1/testing/actions/runs/50322931125) passed the paid-plan check and saved an original instrumental in artifact 17238925749. The duration validator rejected 20.558 s. Account 3 recovered that source, adjusted tempo by 1.027 without pitch shift and fitted the tail to 20 s. Source MP3 SHA-256 2e0235c9855c8c40b883f89616d0e2554b44e7708cdcefdbff6b5d6d2e497f8d.
 
 Review the complete cut and decoded sound for natural American speech, sync, transitions and readability. Verify 20.000 s, 1080×1920 at 60 fps, −14.0 LUFS, ≤−2.0 dBTP and policy compliance. Return defects to Account 3. After sign-off, deliver only cg-cost-of-almost.mp4 and cg-cost-of-almost.json to Drive Incoming. Log links and both verified hashes in Section 5.
 
