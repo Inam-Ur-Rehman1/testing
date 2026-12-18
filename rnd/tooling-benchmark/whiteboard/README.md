@@ -1,14 +1,14 @@
 # How One Missed Day Becomes a Habit
 
-Account 3 whiteboard pilot for timing review only. The 20-second review.mp4 uses a temporary synthesized voice and original guide score. Replace both before release. The [Piper Ryan voice card](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ryan/medium/MODEL_CARD) identifies the RyanSpeech training dataset as CC BY-NC-SA 4.0.
+Account 3 whiteboard pilot for review. Draft 6 uses Kokoro's synthesized British English bm_lewis voice with the original score. The earlier Piper guide voice is absent from this mix.
 
 | Start (s) | Narration | Picture |
 | --- | --- | --- |
-| 0.10 | You miss one run. No big deal. | A single X after seven checks |
-| 3.18 | The next day, you see your shoes and think, tomorrow. | Sneaker and storm cloud |
-| 7.46 | Say it often enough, and waiting becomes the habit. | Four consecutive misses |
-| 11.55 | So break the pattern. Lace up. Walk for two minutes. | Four steps in the sun |
-| 16.40 | Today, just put a check on the calendar. | Check and circle the next day |
+| 0.09 | You miss one run. No big deal. | A single X after seven checks |
+| 3.14 | The next day, you see your shoes and think, tomorrow. | Sneaker and storm cloud |
+| 7.32 | Say it often enough, and waiting becomes the habit. | Four consecutive misses |
+| 11.50 | So break the pattern. Lace up. Walk for two minutes. | Four steps in the sun |
+| 16.30 | Today, just put a check on the calendar. | Check and circle the next day |
 
 ## Clean handoff
 
@@ -31,3 +31,7 @@ Marker scratch dips another 3 dB under each guide narration line, with a 60 ms l
 ## Draft 5 connected board
 
 The camera travels across one board with cubic easing. The calendar remains on the left after the right glide (2.17–3.17 s). The sneaker remains above WAITING after the downward glide (6.31–7.41 s). Only the WAITING panel is erased (10.82–11.68 s). The down-left glide (15.10–16.33 s) leaves WALK 2 MIN above TODAY and footprints on the right. Quiet air movement replaces the three ordinary wipe sounds. The 48-frame ending hold and speech ducking remain in place.
+
+## Draft 6 narration
+
+The ten phrases use the speech intervals in sfx.py. Allow half a second before “Tomorrow” and 0.41 seconds after “Lace up.” The final word ends at 18.76 s. The picture stream is copied from 903ae82, including the 48-frame hold.

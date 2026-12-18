@@ -8,7 +8,8 @@ rng = np.random.default_rng(34)
 track = np.zeros(rate * 20)
 
 # Guide VO phrase boundaries. Ease the pen down before each line and back up after it.
-speech = [(.10, 2.22), (3.18, 6.31), (7.46, 10.35), (11.55, 15.04), (16.40, 18.59)]
+speech = [(.09, 1.32), (1.69, 2.79), (3.14, 5.59), (6.09, 6.79), (7.32, 8.55),
+          (8.88, 11.02), (11.50, 12.80), (13.09, 13.84), (14.25, 15.47), (16.30, 18.77)]
 
 def cue(at, duration, kind):
     i = round(at * rate)
