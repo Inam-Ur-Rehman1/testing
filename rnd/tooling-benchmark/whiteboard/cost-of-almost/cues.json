@@ -1,0 +1,60 @@
+{
+ "title": "The Hidden Cost of Almost",
+ "slug": "cg-cost-of-almost",
+ "fps": 60,
+ "frames": 1200,
+ "voice": [
+  [5, 68, "Three bridges."],
+  [83, 200, "Each one ninety percent finished."],
+  [269, 395, "How many trucks get across?"],
+  [480, 518, "Zero."],
+  [543, 627, "That’s the cost of almost."],
+  [685, 777, "Pick one project."],
+  [801, 852, "Close the gap."],
+  [871, 938, "Finish it."],
+  [1010, 1148, "Now the first delivery gets through."]
+ ],
+ "effects": {
+  "air": [
+   [0, 630]
+  ],
+  "pen": [
+   [16, 55],
+   [73, 112],
+   [134, 181],
+   [269, 373],
+   [404, 421],
+   [480, 517],
+   [519, 555],
+   [570, 583],
+   [685, 794],
+   [802, 835],
+   [853, 889],
+   [892, 907],
+   [1011, 1151]
+  ],
+  "glide": [
+   [204, 270],
+   [411, 480],
+   [939, 1011]
+  ],
+  "brake": [
+   [394, 414]
+  ],
+  "impact": [
+   [480, 526]
+  ],
+  "wipe": [
+   [632, 685]
+  ],
+  "click": [
+   [835, 848]
+  ],
+  "roll": [
+   [842, 933]
+  ],
+  "shimmer": [
+   [1093, 1195]
+  ]
+ }
+}
