@@ -4,55 +4,100 @@
       "text": "Three bridges.",
       "voice": "nPczCjzI2devNBz1zQrb",
       "file": "cg-cost-of-almost-00.mp3",
-      "frame": 5
+      "frame": 5,
+      "dur": 1.41,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "6de7d8e14730"
     },
     {
       "text": "Each one ninety percent finished.",
       "voice": "nPczCjzI2devNBz1zQrb",
       "file": "cg-cost-of-almost-01.mp3",
-      "frame": 83
+      "frame": 83,
+      "dur": 2.51,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "ceb039ea78ea"
     },
     {
       "text": "How many trucks get across?",
       "voice": "nPczCjzI2devNBz1zQrb",
       "file": "cg-cost-of-almost-02.mp3",
-      "frame": 269
+      "frame": 269,
+      "dur": 1.88,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "bc161137d4d2"
     },
     {
       "text": "Zero.",
       "voice": "nPczCjzI2devNBz1zQrb",
       "file": "cg-cost-of-almost-03.mp3",
-      "frame": 480
+      "frame": 480,
+      "dur": 0.84,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "e2a7e891b58c"
     },
     {
-      "text": "That\u2019s the cost of almost.",
+      "text": "That’s the cost of almost.",
       "voice": "nPczCjzI2devNBz1zQrb",
       "file": "cg-cost-of-almost-04.mp3",
-      "frame": 543
+      "frame": 543,
+      "dur": 2.12,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "4b82e5a9b458"
     },
     {
       "text": "Pick one project.",
       "voice": "nPczCjzI2devNBz1zQrb",
       "file": "cg-cost-of-almost-05.mp3",
-      "frame": 685
+      "frame": 685,
+      "dur": 1.65,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "7701a58e7b10"
     },
     {
       "text": "Close the gap.",
       "voice": "nPczCjzI2devNBz1zQrb",
       "file": "cg-cost-of-almost-06.mp3",
-      "frame": 801
+      "frame": 801,
+      "dur": 1.31,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "77939185401d"
     },
     {
       "text": "Finish it.",
       "voice": "nPczCjzI2devNBz1zQrb",
       "file": "cg-cost-of-almost-07.mp3",
-      "frame": 871
+      "frame": 871,
+      "dur": 0.91,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "a56644b1f499"
     },
     {
       "text": "Now the first delivery gets through.",
       "voice": "nPczCjzI2devNBz1zQrb",
       "file": "cg-cost-of-almost-08.mp3",
-      "frame": 1010
+      "frame": 1010,
+      "dur": 2.27,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "d5ee1b64911c"
     }
   ]
 }
