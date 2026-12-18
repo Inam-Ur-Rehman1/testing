@@ -9,6 +9,14 @@ with sync_playwright() as pw:
     page = browser.new_page()
     for file in ['board.js','pilot.js']:
         page.add_script_tag(path=root/file)
+    # Verify the 48-frame hold before video compression.
+    assert page.evaluate("""() => {
+      const end = frame(1199/60);
+      for (let i = 1152; i < 1200; i++) {
+        if (frame(i/60) !== end || pen) return false;
+      }
+      return frame(1151/60) !== end;
+    }""")
     result = page.evaluate("""()=>{
       let frames=0, shoes=0, tips=0, ankle;
       const orig=stroke, paint=fill;
@@ -35,7 +43,7 @@ with sync_playwright() as pw:
       };
       for(let i=0;i<1200;i++){
         frame(i/60);frames++;
-        if(pen&&[[2.28,3.14],[6.57,7.34],[10.8,11.67],[15.28,16.24],[19.55,20]].some(([a,b])=>a<t&&t<b))throw Error('idle '+t)
+        if(pen&&[[2.28,3.14],[6.57,7.34],[10.8,11.67],[15.28,16.24],[19.19,20]].some(([a,b])=>a<t&&t<b))throw Error('idle '+t)
       }
       return {frames,shoes,tips}
     }""")

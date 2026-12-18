@@ -105,7 +105,10 @@ function wipe(start,seconds=.52){
 function frame(time){
   t=time;pen=null;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,540,960);
   c.lineCap=c.lineJoin='round';
+  // Finish the last drawing before frame 1152, then hold for 48 frames.
+  if (time >= 16.25) t = 16.25 + (time - 16.25) * (19.54 - 16.25) / (19.195 - 16.25);
   scene(t);
+  t = time;
   if(pen)marker(pen.x,pen.y);
   c.save();c.globalCompositeOperation='destination-over';
   const bg=c.createRadialGradient(260,415,110,270,480,625);

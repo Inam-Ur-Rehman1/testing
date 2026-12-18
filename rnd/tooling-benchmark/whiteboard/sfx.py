@@ -23,6 +23,11 @@ def cue(at, duration, kind):
         x = .08*(np.sin(2*np.pi*880*t)+.56*np.sin(2*np.pi*1320*t))*np.exp(-5*u)
     else:
         x = (.18*np.sin(2*np.pi*(74*t-19*t*t))+.2*noise(120,900))*np.exp(-8*u)
+    if kind == "pen" and at in (7.35, 16.25):
+        x *= 10 ** (-6 / 20)
+        # Preserve the random sequence for the other effects.
+        if at == 16.25:
+            x *= np.clip((19.195 - at - t) / .015, 0, 1)
     track[i:i+len(t)] += x*np.minimum(1,t*400)*np.minimum(1,(duration-t)*150)
 
 for a,b in [(.06,.48),(.69,1.12),(1.25,2.27),(3.15,6.56),(7.35,10.79),
