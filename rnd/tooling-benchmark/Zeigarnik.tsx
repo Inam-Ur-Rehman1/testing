@@ -392,10 +392,10 @@ const SHOTS: [Shot, ...Shot[]] = [
   { frame: sec(29.6), x: FM.x, y: FM.y + 0.1, zoom: 1.8, move: "push" },
   { frame: sec(30.2), ...W, move: "push" },
   { frame: sec(42.0), ...W, zoom: 1.14, move: "push" },
-  { frame: sec(42.3), x: HM.x + 0.05, y: HM.y, zoom: 1.55, move: "snap" },
-  { frame: sec(46.7), x: HM.x + 0.05, y: HM.y, zoom: 1.6, move: "push" },
-  { frame: sec(47.2), x: HM.x * 0.45, y: -0.2, zoom: 1.3, move: "push" },
-  { frame: sec(50.2), x: HM.x * 0.45, y: -0.2, zoom: 1.33, move: "push" },
+  { frame: sec(42.3), x: HM.x + 0.05, y: HM.y - 0.3, zoom: 1.55, move: "snap" },
+  { frame: sec(46.7), x: HM.x + 0.05, y: HM.y - 0.3, zoom: 1.6, move: "push" },
+  { frame: sec(47.2), x: HM.x * 0.45, y: -0.45, zoom: 1.3, move: "push" },
+  { frame: sec(50.2), x: HM.x * 0.45, y: -0.45, zoom: 1.33, move: "push" },
   { frame: sec(50.55), x: FT.x + 0.15, y: FD.y + 0.3, zoom: 1.9, move: "whip" },
   { frame: sec(52.0), x: FT.x + 0.15, y: FD.y + 0.3, zoom: 1.94, move: "push" },
   { frame: sec(52.35), x: -0.08, y: -0.2, zoom: 1.4, move: "whip" },
@@ -443,7 +443,8 @@ function RedRing(p: { x: number; y: number; size: number; at: number }) {
 }
 
 // wall / timer labels stay out of the HUD band and the caption band
-const vis = (y: number) => (y > 380 && y < 1390 ? 1 : 0);
+// (critical text stays above the bottom 470 px: y ≤ 1450, owner's Dec 18 10:19 PM PKT standing lesson)
+const vis = (y: number) => (y > 380 && y < 1300 ? 1 : 0);
 const label = (size: number, color = "white"): React.CSSProperties => ({
   
   position: "absolute", textAlign: "center", whiteSpace: "nowrap", fontFamily: sans, fontWeight: 900, fontSize: size, color,
@@ -527,7 +528,7 @@ function RuleCard({ t }: { t: number }) {
   const k = q(t, 44.7, 45.0) * (1 - q(t, 50.3, 50.55));
   if (k <= 0.01) return null;
   return (
-    <div style={{ position: "absolute", left: 100, width: 740, top: 1300, opacity: k, transform: `scale(${0.88 + 0.12 * q(t, 44.7, 44.95)})`, background: "rgba(8,22,46,0.92)", border: "4px solid #ffca41", borderRadius: 30, padding: "22px 20px", textAlign: "center", fontFamily: sans, fontWeight: 900, color: "white" }}>
+    <div style={{ position: "absolute", left: 100, width: 740, top: 1255, opacity: k, transform: `scale(${0.88 + 0.12 * q(t, 44.7, 44.95)})`, background: "rgba(8,22,46,0.92)", border: "4px solid #ffca41", borderRadius: 30, padding: "22px 20px", textAlign: "center", fontFamily: sans, fontWeight: 900, color: "white" }}>
       <div style={{ fontSize: 66, lineHeight: 1.04 }}>START FOR<br /><span style={{ color: "#ffce52" }}>2 MINUTES ONLY</span></div>
     </div>
   );
@@ -747,7 +748,7 @@ function Zeigarnik() {
         <Keyword key={pill.text} at={pill.start === 0 ? -10 : sec(pill.start)}>{pill.text}</Keyword>
       </div>
       {cap.text && (
-        <div style={{ position: "absolute", top: 1480, left: 100, width: 780, textAlign: "center", whiteSpace: "nowrap", fontFamily: sans, fontWeight: 900, fontSize: Math.min(92, 1220 / cap.text.length), color: cap.text === "DING!" ? "#ffd84a" : cap.text === "STILL AT ZERO" ? "#ff8a7a" : "white", WebkitTextStroke: "10px #0b1222", paintOrder: "stroke fill", textShadow: "0 6px 14px rgba(0,0,0,.7)", transform: `scale(${pop(cap.since)})` }}>
+        <div style={{ position: "absolute", top: 1325, left: 100, width: 780, textAlign: "center", whiteSpace: "nowrap", fontFamily: sans, fontWeight: 900, fontSize: Math.min(92, 1220 / cap.text.length), color: cap.text === "DING!" ? "#ffd84a" : cap.text === "STILL AT ZERO" ? "#ff8a7a" : "white", WebkitTextStroke: "10px #0b1222", paintOrder: "stroke fill", textShadow: "0 6px 14px rgba(0,0,0,.7)", transform: `scale(${pop(cap.since)})` }}>
           {cap.text}
         </div>
       )}
