@@ -1,0 +1,28 @@
+{
+  "voiceover": [
+    {
+      "text": "Three doghouses.",
+      "frame": 5,
+      "file": "cg-almost-roof-5.mp3",
+      "voice": "nPczCjzI2devNBz1zQrb"
+    },
+    {
+      "text": "Each roof is one board short.",
+      "frame": 105,
+      "file": "cg-almost-roof-105.mp3",
+      "voice": "nPczCjzI2devNBz1zQrb"
+    },
+    {
+      "text": "How many keep him dry?",
+      "frame": 269,
+      "file": "cg-almost-roof-269.mp3",
+      "voice": "nPczCjzI2devNBz1zQrb"
+    },
+    {
+      "text": "It\u2019s still raining. He\u2019s fast asleep.",
+      "frame": 958,
+      "file": "cg-almost-roof-958.mp3",
+      "voice": "nPczCjzI2devNBz1zQrb"
+    }
+  ]
+}
