@@ -30,11 +30,13 @@ type Props = {
   glasses?: boolean;
   headphones?: boolean;
   cup?: boolean;
+  grip?: {x: number; y: number};
+  branded?: boolean;
 };
 
 export function EditorialCartoonActor({
   frame, outfit, stressed = false, expression, glasses = outfit === 'vest' || outfit === 'jacket',
-  headphones = outfit === 'navy', cup = outfit === 'vest',
+  grip, branded = true, headphones = outfit === 'navy', cup = outfit === 'vest',
 }: Props) {
   const p = pose(frame, stressed);
   const mood = expression ?? p.mood;
@@ -57,7 +59,7 @@ export function EditorialCartoonActor({
       <path d="M-89 269 Q-73 343 96 301 L94 344 Q0 365 -93 344Z" stroke="none" fill={ink} opacity=".23"/>
       {casual ? <>
         {outfit === 'hoodie' && <path d="M-79 159 Q-120 209 0 225 Q120 209 79 159 M-43 220 V253 M43 220 V253" fill={color}/>}
-        <text y="299" textAnchor="middle" stroke="none" fill="white" fontSize="56" fontFamily="sans-serif" fontWeight="900">CF</text>
+        {branded && <text y={grip ? 277 : 299} textAnchor="middle" stroke="none" fill="white" fontSize="56" fontFamily="sans-serif" fontWeight="900">CF</text>}
       </> : <>
         <path fill="#fff8df" d="M-63 157 L0 291 L63 157Z"/>
         <path fill={vintage ? '#287c7a' : '#e4433c'} d="M-19 172 H19 L10 201 L21 252 L0 288 L-21 252 L-10 201Z"/>
@@ -87,8 +89,8 @@ export function EditorialCartoonActor({
         <Mouth mood={mood} frame={frame}/>
       </g>
       {[-1, 1].map(side => {
-        const x = side === -1 && cup ? 128 : hand;
-        const y = side === 1 || stressed ? lift : 302;
+        const x = grip?.x ?? (side === -1 && cup ? 128 : hand);
+        const y = grip?.y ?? (side === 1 || stressed ? lift : 302);
         return <g key={side} transform={`scale(${side} 1)`}>
           <path d={`M86 193 L145 ${139 + y * .38} L${x} ${y}`} strokeWidth="20" fill="none"/>
           <circle cx={x} cy={y} r="23" fill={skin}/>
