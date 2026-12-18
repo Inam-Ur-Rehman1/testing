@@ -139,5 +139,9 @@
   "20261220-04": {
     "fixture": "config/fixtures/cg-20-second-rule.json",
     "why": "Account 4 S01E07 The 20 Second Rule. Reviewed 56-second master for Dec 20 at 09:00 PKT only."
+  },
+  "20261220-10": {
+    "fixture": "config/fixtures/cg-biosphere-stress-wood.json",
+    "why": "Claude Code S01E08 Biosphere Stress Wood, owner-approved 56-second Season 1 Proven Mind Laws episode, Dec 20 at 15:00 PKT only."
   }
 }

@@ -1,0 +1,100 @@
+{
+  "episode_id": "S01E08_BIOSPHERE_STRESS_WOOD",
+  "pillar": "CROSS_GENRE",
+  "slot_id": "20261220-10",
+  "assigned_account": "Claude Code",
+  "rig_baseline": "main AFTER Account 4's codex/upgrade-clothing-camera-overlays merge (CF hoodie/sweater + kinetic camera + pill/circle/title-card primitives + PR #109)",
+  "series_tag": "Season 1: Proven Mind Laws — Ep. 3",
+  "duration_sec": 56,
+  "fps": 60,
+  "policy_check": "PASS (zero politics/religion/alcohol/gambling/gore, zero #shorts, max 2 visible actors, 100% original 3D Remotion visuals + Adam VO + ElevenLabs instrumental)",
+  "realism_audit": "4/4 PASS (Mute Test: glass-dome sheltered tree grows fast under perfect watering while open-ridge tree bends in wind; dome opens / storm hits and sheltered tree snaps cleanly under its own weight while wind-tested tree stands; cross-section cutaway shows hollow pale core vs dense ringed stress wood; Physical Logic: real 1991 Biosphere 2 Arizona botanical reaction-wood physics; Metaphor Clarity: removing all resistance creates fragile comfort; Emotional Payoff: actionable daily resistance rule)",
+  "reference_source": {
+    "source_format": "Real Historical Science (Biosphere 2 Arizona 1991 Reaction-Wood Discovery + Stress Inoculation) in @RicksClips3000 Kinetic 3D + @TheIQBuilder 4-Act Explanation Style",
+    "verified_url": "https://youtube.com/shorts/enYBDNcP0CI?si=G6ocLnvc6uSWkgtO",
+    "drive_mp4_id": "fRiuArwaa5E_ricksclips3000_style_ref.mp4 & enYBDNcP0CI_iqbuilder_explanation_ref.mp4 (CoachFlow References once uploaded by Meta Muse)",
+    "extracted_pacing_curve": "0-4.5s drone swoop into split glass dome vs open windy ridge ('ARIZONA, 1991' pill) -> 4.5-18s Foil coddles dome tree with zero wind, grows giant fast; Hero stands in gusty wind tending lean tree -> 18-30s glass panels retract / storm wind surges; Foil's giant tree snaps cleanly (red circle callout on hollow break) while Hero's bends & holds -> 30-42s animated trunk cross-section cutaway ('HOLLOW CORE [X]' vs 'STRESS WOOD [CHECK]') + bold Title Card 'STRESS INOCULATION (BIOSPHERE 2, 1991)' -> 42-52s real-life actionable takeaway ('PICK ONE HARD REP DAILY') in golden dawn -> 52-56s clean whip-zoom reset to Frame 0"
+  },
+  "stage": {
+    "environment": "split_glass_biosphere_dome_plot_vs_open_windy_stone_ridge_with_cross_section_cutaway_stage",
+    "lighting": "bright_crisp_arizona_daylight_shifting_to_dramatic_storm_gust_then_warm_golden_sunrise_payoff",
+    "music_prompt": "Crisp cinematic marimba, warm cello and driving modern percussion, 102 BPM, intriguing rhythmic science groove 0-18s, swelling storm-wind strings and tense pulse 18-30s, sharp silence beat into authoritative piano-and-synth discovery theme 31-42s, uplifting warm brass-and-piano resolve 42-52s, clean seamless loop tail 52-56s, instrumental only, no vocals"
+  },
+  "metadata_draft": {
+    "title": "Why Perfect Comfort Made These Trees Snap in Half",
+    "pinned_comment": "What is one daily controlled struggle you refuse to skip?",
+    "hashtags_max_3": [
+      "#psychology",
+      "#antifragility",
+      "#discipline"
+    ]
+  },
+  "beats": [
+    {
+      "t_start": 0.0,
+      "t_end": 4.5,
+      "phase": "ACT1_HOOK",
+      "pill_badge": "ARIZONA, 1991",
+      "hero_action": "Stands in CF hoodie on an open windy ridge beside a lean sapling swaying in visible wind streaks.",
+      "foil_action": "Stands inside a sealed gleaming glass dome in contrasting sweater admiring a lush sapling with zero wind.",
+      "camera": "Fast drone push-in swooping down across the glass dome roof into the split landscape.",
+      "emotional_subtext": "In 1991, scientists gave trees perfect comfort—and it broke them in half.",
+      "sfx_cue": "Air whoosh + subtle wind rush vs sterile glass-dome hum; 102 BPM groove starts."
+    },
+    {
+      "t_start": 4.5,
+      "t_end": 18.0,
+      "phase": "ACT1_CONTRAST",
+      "pill_badge": "ZERO WIND",
+      "hero_action": "Braces calmly against steady gusts as his lean tree grows slower but visibly thicker at the base.",
+      "foil_action": "Adjusts a climate dial ('100% COMFORT') inside the dome; his tree shoots up twice as tall and lush as Foil grins smugly pointing across the glass.",
+      "camera": "Macro snap-zoom on the '100% COMFORT' dial -> whip-pan upward along Foil's towering tree -> cut to Hero's wind-bent trunk.",
+      "emotional_subtext": "No wind. Perfect water. Perfect warmth. The sheltered tree grew twice as fast.",
+      "sfx_cue": "Dial click + rapid lush growth chime vs steady wind-gust rustle."
+    },
+    {
+      "t_start": 18.0,
+      "t_end": 30.0,
+      "phase": "ACT2_TEST_AND_PROOF",
+      "pill_badge": "THE SNAP",
+      "hero_action": "Stands planted in his CF hoodie as heavy storm wind hits—his lean tree bends deep and springs straight back intact (animated green/gold highlight circle).",
+      "foil_action": "Before even reaching maturity, Foil's tall sheltered tree groans and snaps cleanly mid-trunk under its own weight (2-frame impact shake + animated red circle callout on the snapped pale break); Foil freezes jaw-dropped.",
+      "camera": "Snap-zoom onto the cracking trunk -> 2-frame impact shake -> animated red circle highlighting the snapped hollow-looking break.",
+      "emotional_subtext": "Then the tall dome trees started snapping under their own weight.",
+      "sfx_cue": "Wood groan + sharp crack impact + resonant bass thud."
+    },
+    {
+      "t_start": 30.0,
+      "t_end": 42.0,
+      "phase": "ACT3_MECHANISM_AND_CARD",
+      "pill_badge": "STRESS WOOD",
+      "hero_action": "Animated 3D trunk cutaway compares both cores side by side: sheltered core shows thin pale rings ('NO WIND = WEAK CORE [X]') vs Hero's tree showing dense reinforced rings ('REACTION WOOD [CHECK]'). Cuts cleanly to bold Psychology Principle Title Card: 'STRESS INOCULATION — BIOSPHERE 2, 1991'.",
+      "foil_action": "Off-frame during cutaway & title card.",
+      "camera": "Macro zoom straight into the cross-section rings -> crisp punch-in onto the bold Title Card.",
+      "emotional_subtext": "Without wind, trees never grow 'stress wood.' Psychologists call the human version Stress Inoculation.",
+      "sfx_cue": "Crisp slide-whoosh + red X buzz + clean green chime + authoritative piano hit on Title Card."
+    },
+    {
+      "t_start": 42.0,
+      "t_end": 52.0,
+      "phase": "ACT4_VALUE_PAYOFF",
+      "pill_badge": "USE THIS TODAY",
+      "hero_action": "Golden sunrise breaks across the ridge; Hero stands tall beside his rooted tree with calm half-smile as crisp overlay reads 'KEEP ONE HARD REP DAILY'.",
+      "foil_action": "Steps out of the glass dome looking across at the open ridge.",
+      "camera": "Sweeping warm sunrise crane pull-back framing Hero's tall grounded silhouette.",
+      "emotional_subtext": "Stop removing every hard thing from your day—keep one deliberate struggle daily so you build your stress wood before life's storm hits.",
+      "sfx_cue": "Warm uplifting brass-and-piano resolve + gentle morning wind."
+    },
+    {
+      "t_start": 52.0,
+      "t_end": 56.0,
+      "phase": "LOOP_RESET",
+      "pill_badge": "BUILD YOUR ROOTS",
+      "hero_action": "Smooth whip-zoom pulls cleanly back into Frame 0 split ridge/dome framing.",
+      "foil_action": "Resets smoothly inside dome frame.",
+      "camera": "Clean match-cut glide back to Frame 0.",
+      "emotional_subtext": "Resistance builds strength.",
+      "sfx_cue": "Clean music loop tail resolving into 0.0 s groove."
+    }
+  ]
+}

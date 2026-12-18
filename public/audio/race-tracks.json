@@ -323,6 +323,19 @@
       "attribution_required": false,
       "generated": "2026-12-17",
       "sha256": "aa179e0b57f6fdeaaa666f4955ec4fae7654592ef84048297b32a3e77a8c1a02"
+    },
+    {
+      "file": "score-cg-biosphere-stress-wood.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 56.0,
+      "music_length_ms": 56000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. Crisp cinematic marimba, warm cello and driving modern percussion, 102 BPM, intriguing rhythmic science groove 0-18s, swelling storm-wind strings and tense pulse 18-30s, sharp silence beat into authoritative piano-and-synth discovery theme 31-42s, uplifting warm brass-and-piano resolve 42-52s, clean seamless loop tail 52-56s, instrumental only, no vocals",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-17",
+      "sha256": "fad2f159eec57dd6849aeae9030ab47ded48376070677183e7d9269a927980c7"
     }
   ],
   "sfx": [
