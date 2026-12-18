@@ -142,6 +142,10 @@ return function paint(time,draw){
   c.lineCap=c.lineJoin='round';
   draw(tools,time)
   if(pen)marker(pen.x,pen.y);
+  else if(draw.travel){
+    const lifted=draw.travel(time);
+    if(lifted)marker(...lifted);
+  }
   c.save();c.globalCompositeOperation='destination-over';
   const bg=c.createRadialGradient(260,415,110,270,480,625);
   bg.addColorStop(0,'#fff');bg.addColorStop(1,'#e6e7e4');
