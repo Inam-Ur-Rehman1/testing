@@ -1,37 +1,37 @@
 {
   "voiceover": [
     {
-      "text": "Three bridges.",
-      "voice": "nPczCjzI2devNBz1zQrb",
-      "file": "cg-cost-of-almost-00.mp3",
+      "text": "Three doghouses.",
       "frame": 5,
-      "dur": 1.41,
+      "file": "cg-almost-roof-5.mp3",
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "dur": 1.57,
       "voice_name": "Brian",
       "model": "eleven_v4",
       "licence": "commercial:starter",
-      "hash": "6de7d8e14730"
+      "hash": "8da16e0bbb9e"
     },
     {
-      "text": "Every bridge is ninety percent done.",
-      "frame": 83,
-      "file": "cg-cost-of-almost-01-us.mp3",
+      "text": "Each roof is one board short.",
+      "frame": 105,
+      "file": "cg-almost-roof-105.mp3",
       "voice": "nPczCjzI2devNBz1zQrb",
-      "dur": 2.69,
+      "dur": 2.35,
       "voice_name": "Brian",
       "model": "eleven_v4",
       "licence": "commercial:starter",
-      "hash": "6ededd9051a2"
+      "hash": "5e675cfccd8d"
     },
     {
-      "text": "How many trucks get across?",
-      "voice": "nPczCjzI2devNBz1zQrb",
-      "file": "cg-cost-of-almost-02.mp3",
+      "text": "How many keep him dry?",
       "frame": 269,
-      "dur": 1.88,
+      "file": "cg-almost-roof-269.mp3",
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "dur": 1.72,
       "voice_name": "Brian",
       "model": "eleven_v4",
       "licence": "commercial:starter",
-      "hash": "bc161137d4d2"
+      "hash": "3088d5537679"
     },
     {
       "text": "Zero.",
@@ -89,15 +89,15 @@
       "hash": "a56644b1f499"
     },
     {
-      "text": "Now the first delivery gets through.",
+      "text": "It’s still raining. He’s fast asleep.",
+      "frame": 958,
+      "file": "cg-almost-roof-958.mp3",
       "voice": "nPczCjzI2devNBz1zQrb",
-      "file": "cg-cost-of-almost-08.mp3",
-      "frame": 1010,
-      "dur": 2.27,
+      "dur": 3.08,
       "voice_name": "Brian",
       "model": "eleven_v4",
       "licence": "commercial:starter",
-      "hash": "d5ee1b64911c"
+      "hash": "0cb7d0449bbc"
     }
   ]
 }

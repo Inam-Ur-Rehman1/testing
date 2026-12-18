@@ -1,60 +1,27 @@
 {
- "title": "The Hidden Cost of Almost",
- "slug": "cg-cost-of-almost",
- "fps": 60,
- "frames": 1200,
- "voice": [
-  [5, 68, "Three bridges."],
-  [83, 200, "Every bridge is ninety percent done."],
-  [269, 395, "How many trucks get across?"],
-  [480, 518, "Zero."],
-  [543, 627, "That’s the cost of almost."],
-  [685, 777, "Pick one project."],
-  [801, 852, "Close the gap."],
-  [871, 938, "Finish it."],
-  [1010, 1148, "Now the first delivery gets through."]
- ],
- "effects": {
-  "air": [
-   [0, 630]
+  "title": "The Hidden Cost of Almost",
+  "slug": "cg-cost-of-almost",
+  "fps": 60,
+  "frames": 1200,
+  "voice": [
+    [5, 87, "Three doghouses."],
+    [105, 240, "Each roof is one board short."],
+    [269, 357, "How many keep him dry?"],
+    [480, 522, "Zero."],
+    [539, 659, "That’s the cost of almost."],
+    [684, 770, "Pick one project."],
+    [796, 859, "Close the gap."],
+    [876, 920, "Finish it."],
+    [958, 1135, "It’s still raining. He’s fast asleep."]
   ],
-  "pen": [
-   [16, 55],
-   [73, 112],
-   [134, 181],
-   [269, 373],
-   [404, 421],
-   [480, 517],
-   [519, 555],
-   [570, 583],
-   [685, 794],
-   [802, 835],
-   [853, 889],
-   [892, 907],
-   [1011, 1151]
-  ],
-  "glide": [
-   [204, 270],
-   [411, 480],
-   [939, 1011]
-  ],
-  "brake": [
-   [394, 414]
-  ],
-  "impact": [
-   [480, 526]
-  ],
-  "wipe": [
-   [632, 685]
-  ],
-  "click": [
-   [835, 848]
-  ],
-  "roll": [
-   [842, 933]
-  ],
-  "shimmer": [
-   [1093, 1195]
-  ]
- }
+  "effects": {
+    "air": [[0, 416], [797, 1200]],
+    "pen": [[10, 62], [101, 122], [128, 149], [156, 177], [275, 308], [317, 347], [412, 463], [480, 509], [511, 553], [568, 592], [685, 758], [758, 787], [787, 830], [873, 914], [1049, 1087], [1089, 1151]],
+    "glide": [[209, 275], [411, 480], [787, 862]],
+    "impact": [[480, 526]],
+    "wipe": [[632, 685]],
+    "click": [[914, 927]],
+    "shimmer": [[1054, 1197]]
+  },
+  "drips": [6, 66, 126, 186, 306, 366, 906]
 }

@@ -14,7 +14,7 @@ with sync_playwright() as pw:
       window.ctx=canvas.getContext('2d',{willReadFrequently:true})
       window.paint=createBoard(canvas)
     }""")
-    for i,t in enumerate([0.9,3.3,6.84,9.9,11,13.29,15.55,16.8,18.4,19.95]):
+    for i,t in enumerate([1.12,3.3,6.12,9.9,11,13.11,14.52,15.55,17.3,19.95]):
         data=page.evaluate("t=>{paint(t,draw);return canvas.toDataURL('image/jpeg',.96)}",t)
         Path(f"qa{i}.jpg").write_bytes(base64.b64decode(data.split(',')[1]))
     print(page.evaluate("""()=>{

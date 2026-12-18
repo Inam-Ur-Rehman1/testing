@@ -1,53 +1,56 @@
-# The Hidden Cost of Almost
+# The Hidden Cost of Almost · One Board Short
 
 Account 3 → Dot 3 · Inam-Ur-Rehman1/testing · codex/design-account-3
 
-Use this folder at the commit linked in Section 5. The adjacent engine directory is required. The earlier pilot review.mp4 belongs to a different story. The local proof here is half resolution and effects only. Render the composition below for delivery.
+Use picture, sound and the adjacent engine from the same branch commit. This complete 20-second design replaces the truck cut. Review **audio-review.mp4** for picture with final sound. Both review files are half-size. **proof.mp4** has isolated effects for sync review.
 
-## Render from the repository root
+## Why the story changed
 
-Use the locked Node dependencies (npm ci on a clean checkout). Write output outside the branch. The composition is silent. Do not run the scheduled pipeline.
+The truck draft asked about three crossings and followed just one delivery. Two trucks disappeared from the argument. An unfinished novel hides the work inside pages. Three unconnected lamps show failure, but a dark room gives the viewer little reason to care. A wet puppy gives every missing board a consequence.
+
+The reference opens with a drawing the eye wants to complete. Its rightward moves build a sequence, a downward move opens a new question and a diagonal move connects the answer to an earlier image. Here the repeated drops give the viewer time to anticipate the next flinch. The viewer gets a full beat to answer the question before the zero lands. The single wipe separates counting from choosing. One black cap interrupts the pattern. We keep the storm and change the puppy's posture so the last image proves what changed.
+
+## Direction and timing
+
+Brian, natural American English, original speed. Times in seconds. The board moves continuously with eased starts and stops. No hand, cuts, lower captions, numbering or end card.
+
+| VO onset | Exact read | Camera, action and sound |
+|---|---|---|
+| 0.083 | Three doghouses. | Open on all three. A drop hits the puppy at 0.10. His eyes squeeze shut. Write ALMOST beneath him. |
+| 1.750 | Each roof is one board short. | Circle the gaps in reading order. Pan right from 3.48 to 4.58 with a soft glide, retaining the previous roof edge. |
+| 4.480 | How many keep him dry? | Hold close on the patched puppy under DRY? Two audible drips. His flinch at 6.10 answers first. Tilt down from 6.85 to 8.00. Leave his paws above the tally. |
+| 8.000 | Zero. | One low hit. Draw the slashed zero under 3 STARTED. |
+| 8.990 | That’s the cost of almost. | Underline FINISHED. One three-pass eraser sweep at 10.54–11.42 removes the tally. |
+| 11.400 | Pick one project. | Redraw three options. Circle just one. |
+| 13.260 | Close the gap. | Follow the curved arrow down-left from 13.12 to 14.37. The rain returns. |
+| 14.600 | Finish it. | Ink the cap. Last inside drip at 15.10. Click at frame 914 as the cap closes. Water now falls outside both eaves. |
+| 15.967 | It’s still raining. He’s fast asleep. | Hold the camera. His head settles onto his paws. Shimmer as his eyes close. Letter FINISH ONE by 19.18. Hold frames 1152–1199 with the marker gone. |
+
+## Sound and provenance
+
+Use **master.wav** alone from sample zero. The mix already contains the piano bed, voice, ducked marker, weather and Foley. The original [Brian session](https://github.com/Inam-Ur-Rehman1/testing/actions/runs/50323458779) supplied the middle five lines at 226a45f. The [roof session](https://github.com/Inam-Ur-Rehman1/testing/actions/runs/50336848121) supplied the opening three and ending at 80823e9. Source clips are under public/voiceovers at those revisions. See voice-record.json for original generation metadata and cues.json for revised edit frames.
+
+The [instrumental session](https://github.com/Inam-Ur-Rehman1/testing/actions/runs/50322931125) passed the paid-plan check. Its duration validator rejected the 20.558 s source in artifact 17238925749. The recovered instrumental uses a 1.027 tempo adjustment without pitch shift and a fitted tail. Source MP3 SHA-256 `2e0235c9855c8c40b883f89616d0e2554b44e7708cdcefdbff6b5d6d2e497f8d`.
+
+## Dot 3 render and verification
+
+Run from the repository root with locked dependencies installed. Use system Chromium flags if needed. Keep all renders outside the branch and leave scheduled workflows untouched.
 
 ```sh
 D=rnd/tooling-benchmark/whiteboard/cost-of-almost
 npx --no-install remotion render "$D/index.tsx" CostOfAlmost /tmp/almost-picture.mp4 --codec=h264 --muted --concurrency=3
-```
-
-The single composition is 1080×1920 at 60 fps with frames 0–1199. In Linux environments with system Chromium, add `--browser-executable=/usr/bin/chromium --chrome-mode=chrome-for-testing`. Use master.wav at time zero as the sole audio stream. It already includes effects.wav. The isolated effects stem is for reference only. It is 48 kHz mono PCM, 960,000 samples. cues.json is a timing sheet, separate from the delivery metadata. All ranges are start-inclusive and end-exclusive.
-
-## Creative review on mute
-
-The initial diagram delayed the first failed crossing until the middle. The last box was a label for success with no visible beneficiary. An unfinished book leaves progress invisible, and a missing stair can be jumped. A gap under a delivery truck makes the loss immediate. The horizontal move isolates the blocked route. The drop lands on zero deliveries. The eraser removes the count so the viewer can watch one missing section being drawn. Follow the truck's heart symbol down to the person holding that parcel. The last 48 frames hold the result and FINISH ONE together.
-
-## Read and picture timing
-
-Use a deep, natural English documentary voice. Leave space around the question and let “Zero” land alone. The short read should feel measured.
-
-| Frames | Narration | Picture and sound |
-|---|---|---|
-| 5–67 | Three bridges. | All three spans and trucks are visible on frame zero. Each truck stops at its own gap. The marker crosses out each failed route. |
-| 83–199 | Every bridge is ninety percent done. | Letter 90% EACH. Glide right at 204–269, leaving bridge ends on the left. |
-| 269–394 | How many trucks get across? | The truck brakes at the missing section. Glide down at 411–479. |
-| 480–517 | Zero. | Low impact on frame 480. A slashed zero fills the board. |
-| 543–626 | That’s the cost of almost. | Underline DELIVERIES and label the cause ALMOST. The only eraser pass clears the count at 632–684. |
-| 685–776 | Pick one project. | Draw a single bridge and truck. |
-| 801–851 | Close the gap. | Ink the last tenth. The deck clicks into place at 835. |
-| 871–937 | Finish it. | Truck crosses. Mark 100%. Glide down-left at 939–1010. |
-| 1010–1147 | Now the first delivery gets through. | The recipient holds the same heart-marked parcel. Check, shimmer at 1093, FINISH ONE. Hold frames 1152–1199. |
-
-## Audio ready for Dot 3
-
-Keep the existing c20fc42 picture. Replace the failed audio with the corrected master in this commit. Do not use the prior 23aa671 audio. Use master.wav from this directory, stereo PCM 24-bit, 48 kHz, 960,000 samples per channel, 20.000 s, −14.0 LUFS and −2.8 dBTP. SHA-256 f48df7dbce6f30a0c63587a99b0c8ea2afa662041999c238ee61bb0c4e8b9d02. Do not add music, narration or effects a second time. audio-review.mp4 is the half-size timing reference with the mastered soundtrack.
-
-```sh
 ffmpeg -i /tmp/almost-picture.mp4 -i "$D/master.wav" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart /tmp/cg-cost-of-almost.mp4
 ```
 
-Account 3 used the [commercial Starter voice run](https://github.com/Inam-Ur-Rehman1/testing/actions/runs/50323458779) with Brian, American English, eleven_v4. The revised percentage line comes from [Brian correction](https://github.com/Inam-Ur-Rehman1/testing/actions/runs/50334686638) at 222a3c5 and runs from 1.490 to 3.972 seconds. Two Whisper base.en passes on each of the WAV and AAC review confirmed “Every bridge is 90% done.” FFmpeg loudnorm measured −13.99 LUFS on PCM and −14.01 LUFS on the 256 kb/s AAC review. Repeat full QC on the actual delivery file. Original clips are archived at commit 226a45f under public/voiceovers. The read uses natural speed with starts at 0.083, 1.49, 4.48, 8.00, 8.99, 11.40, 13.26, 14.60 and 16.74 seconds, superseding the guide starts above. The [music_v2 run](https://github.com/Inam-Ur-Rehman1/testing/actions/runs/50322931125) passed the paid-plan check and saved an original instrumental in artifact 17238925749. The duration validator rejected 20.558 s. Account 3 recovered that source, adjusted tempo by 1.027 without pitch shift and fitted the tail to 20 s. Source MP3 SHA-256 2e0235c9855c8c40b883f89616d0e2554b44e7708cdcefdbff6b5d6d2e497f8d.
+Recheck full decode, 1080×1920, 60 fps, 1,200 frames, 20.000 seconds, −14.0 LUFS and true peak ≤ −2.0 dBTP on the final encode. Listen for intelligibility and check marker contact, the roof repair, sleep and the clean hold. Return defects to Account 3. Dot 3 owns final QC and Drive Incoming delivery of cg-cost-of-almost.mp4 and the matching delivery JSON. cues.json is a timing sheet only.
 
-Review the complete cut and decoded sound for natural American speech, sync, transitions and readability. Verify 20.000 s, 1080×1920 at 60 fps, −14.0 LUFS, ≤−2.0 dBTP and policy compliance. Return defects to Account 3. After sign-off, deliver only cg-cost-of-almost.mp4 and cg-cost-of-almost.json to Drive Incoming. Log links and both verified hashes in Section 5.
+## Design checks
 
-## Recheck
+The first mute pass exposed a dangling arrow and sleep lettering crossing the doorway. The revised arrow points to the cap and the sleep marks fit inside the arch. The repeat scan checked all 1,200 frames for blank boards, camera jumps, contact on 588 marker frames and a still final 48 frames. From scratch storage run this folder’s check.py with Playwright and Chromium for ten stills, and rain.py with NumPy and SciPy to reproduce effects.wav.
 
+Both 540×960 proofs decoded cleanly at 60 fps for 20.000 seconds. The 48 kHz stereo 24-bit master measured −13.99 LUFS and −2.69 dBTP. The 256 kb/s AAC review measured −14.01 LUFS and −2.78 dBTP. Two Whisper base.en passes per file recovered all nine lines on both the WAV and AAC, spelling doghouses as two words. These checks cover the design review only.
 
-From an empty scratch directory, run Python on this folder’s check.py using Playwright and system Chromium. It writes ten stills and checks the marker bounds, camera travel and clean end hold. To regenerate the stem, run Python on ../engine/foley.py with the absolute cues.json path using NumPy and SciPy. It writes effects.wav to the working directory.
+| File | SHA-256 |
+|---|---|
+| master.wav | ca7c69e4be11446dbc6faf769d51fa2a88962b7c32ae0382058519785aef48ae |
+| audio-review.mp4 | d2343dcc5762d83ad5004902129e0e0fc79c1667286fe187e28241ffb45fb86e |
