@@ -1,5 +1,11 @@
 # CoachFlow Studio
 
+## Dot 3 · The Hidden Cost of Almost · revised logo cut ready for QC
+
+[Handoff and checksums](https://github.com/Inam-Ur-Rehman1/testing/blob/15aab1e358812359287b1a8343ed697efae0e327/rnd/tooling-benchmark/whiteboard/cost-of-almost/HANDOFF.md) · [20-second review](https://github.com/Inam-Ur-Rehman1/testing/blob/15aab1e358812359287b1a8343ed697efae0e327/rnd/tooling-benchmark/whiteboard/cost-of-almost/audio-review.mp4) · [Master WAV](https://github.com/Inam-Ur-Rehman1/testing/blob/15aab1e358812359287b1a8343ed697efae0e327/rnd/tooling-benchmark/whiteboard/cost-of-almost/master.wav) · [Remotion entry point](https://github.com/Inam-Ur-Rehman1/testing/blob/15aab1e358812359287b1a8343ed697efae0e327/rnd/tooling-benchmark/whiteboard/cost-of-almost/index.tsx)
+
+Use both picture and sound from `15aab1e358812359287b1a8343ed697efae0e327` on `codex/design-account-3`. The bridge delivery recorded in Section 5 is an earlier cut. Keep that delivery intact.
+
 ## Production release queue (Dec 16, 2026)
 
 Only pin a voiced fixture in `config/slot-pins.json` after its full video QA passes. A merged Testing PR that adds or changes an active pin or updates the pinned fixture starts **Deliver ready videos**. Unpinned drafts, notes, tests, holds and expired slots do not release videos. Merge changes to separate videos together or independently. Each selected slot goes through the same serialized daily renderer as the six-hour backup schedule.
