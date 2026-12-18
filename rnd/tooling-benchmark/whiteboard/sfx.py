@@ -36,6 +36,19 @@ def cue(at, duration, kind):
         for start, end in speech:
             ramp = np.clip(np.minimum(1 + (clock-start)/.06, 1 + (end-clock)/.16), 0, 1)
             x *= 10 ** (-3 * ramp**2 * (3 - 2*ramp) / 20)
+    if kind == 'pen' and at in (1.25,14.42):
+        end = 2.16 if at == 1.25 else 15.10
+        x *= np.clip((end-at-t)/.015,0,1)
+    if kind == 'wipe':
+        # Reuse the seeded noise. Normal glides get a quiet low air sound only.
+        if at == 10.88:
+            at, duration = 10.82, .86
+        else:
+            at, duration = {2.63:(2.17,1.),6.83:(6.31,1.10),15.73:(15.10,1.23)}[at]
+            x = .17*sosfilt(butter(2, 850, fs=rate, output='sos'),x)
+        i = round(at*rate)
+        t = np.arange(round(duration*rate))/rate
+        x = np.interp(t/duration,u,x)
     track[i:i+len(t)] += x*np.minimum(1,t*400)*np.minimum(1,(duration-t)*150)
 
 for a,b in [(.06,.48),(.69,1.12),(1.25,2.27),(3.15,6.56),(7.35,10.79),

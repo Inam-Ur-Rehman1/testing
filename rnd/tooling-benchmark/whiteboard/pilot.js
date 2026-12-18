@@ -39,28 +39,27 @@ function sun(x,y,start){
  for(let i=0;i<12;i++)local(0,0,1,i*Math.PI/6,()=>stroke('M0 -57L1 -76',start+.25+i*.032,.032,4))
  })
 }
-function scene(t){
- if(t<3.15){
-  words('ONE MISSED',146,364,-1,0);words('RUN',213,119,-1,0);
+function missed(){
+  words('ONE MISSED',146,282,-1,0,242);words('RUN',213,119,-1,0,242);
   calendar(-1.6);
   stroke('M378 504L422 547M422 501L378 548',.06,.42,9);
   stroke('M391 573Q349 637 288 615L308 605M288 615L304 634',.69,.43,4);
-  words('NO BIG DEAL',722,305,1.25,1.02);
-  wipe(2.63)
- }else if(t<7.35){
-  words('TOMORROW?',145,400,3.15,.85);
+  words('NO BIG DEAL',722,282,1.25,.91,242);
+}
+function tomorrow(){
+  words('TOMORROW?',145,382,3.15,.85,290);
   stroke('M71 644Q234 638 469 643M132 656L300 654',4,.14,3);
   local(258,590,1.24,0,()=>shoe(4.14));
   stroke('M202 361Q196 331 220 316Q209 269 263 278Q311 245 328 295Q379 294 365 339Q359 375 322 365Q303 395 260 369Q225 387 202 361M236 394L227 410M273 397L263 418M310 396L303 411',5.46,.68,4);
   stroke('M233 339L273 299L247 344L293 296L264 349L315 296L287 346L333 311L314 343',6.14,.42,4);
-  wipe(6.83)
- }else if(t<11.68){
+}
+function waiting(){
   words('WAITING',145,318,7.35,.52);
   calendar(7.87);
   for(let i=7;i<11;i++)local(138+87*(i%4),438+87*Math.floor(i/4),1,0,()=>stroke('M-20 -22L19 21M21 -21L-19 22',9.42+.16*(i-7),.16,7));
   words('BECOMES A HABIT',720,423,10.07,.72);
-  wipe(10.82,.86)
- }else if(t<16.25){
+}
+function walking(){
   words('BREAK IT',147,338,11.68,.30);
   const q=clamp((t-13.6)/2.1),a=Math.sin(q*4*Math.PI);
   stroke('M62 655Q245 649 469 654',11.98,.13,4);
@@ -84,9 +83,9 @@ function scene(t){
     }
   });
   sun(397,303,13.65);
-  words('WALK 2 MIN',719,342,14.42,.85);
-  wipe(15.73)
- }else{
+  words('WALK 2 MIN',719,282,14.42,.68,179);
+}
+function today(){
   words('TODAY',144,259,16.25,.25);
   calendar(16.5,7);
   for(let i=7;i<11;i++)local(138+87*(i%4),438+87*Math.floor(i/4),1,0,()=>stroke('M-20 -22L19 21M21 -21L-19 22',18.03+.1*(i-7),.1,7));
@@ -94,4 +93,48 @@ function scene(t){
   local(261,0,1,0,()=>stroke('M88 621C78 540 197 555 188 620C183 682 90 671 88 621',18.68,.34,4));
   words('SHOW UP',730,240,19.02,.52)
  }
+
+// One world coordinate system. All camera coordinates denote the top left corner.
+function camera(time){
+  function glide(start,seconds){
+    const u=clamp((time-start)/seconds);
+    return u*u*(3-2*u);
+  }
+  const right=glide(2.17,1.00);
+  const down=glide(6.31,1.10);
+  const diagonal=glide(15.10,1.23);
+  return {x:390*right-190*diagonal,y:536*down+660*diagonal};
+}
+
+function trail(){
+  // Two staggered rows of tread marks link the walking ground to the calendar.
+  for(let i=0;i<7;i++){
+    if(t<14.125+i*.2625)continue;
+    local(308+16*(i%2 ? 1 : -1)+7*Math.sin(i),825+64*i,.84,.24*Math.cos(i),()=>{
+      stroke('M-9 8Q-20 32 0 33Q19 33 10 8ZM-9 1L-8 -11H9L10 1Z',0,0,3.8);
+      stroke('M-9 16L9 19M-8 24L7 27',0,0,2.6)
+    })
+  }
+}
+
+function scene(time){
+  const view=camera(time);
+  local(-view.x,-view.y,1,0,()=>{
+    if(view.y<790)missed();
+    if(time>=3.15 && view.y<660)local(390,0,1,0,tomorrow);
+    local(390,536,1,0,()=>{
+      if(time>=7.35 && time<11.68){
+        c.save();
+        c.beginPath();c.rect(0,130,540,810);c.clip();
+        waiting();
+        wipe(10.82,.86);
+        c.restore()
+      }
+      if(time>=11.68){
+        walking();
+        trail()
+      }
+    });
+    if(time>=16.25)local(200,1196,1,0,today);
+  });
 }

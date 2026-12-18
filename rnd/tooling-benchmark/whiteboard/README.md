@@ -27,3 +27,7 @@ SHOW UP holds without the marker from 19.20 s to the end (48 frames). The marker
 ## Draft 4 review
 
 Marker scratch dips another 3 dB under each guide narration line, with a 60 ms lead-in and 160 ms release. Update the speech timings in sfx.py if the final voice timing changes.
+
+## Draft 5 connected board
+
+The camera travels across one board with cubic easing. The calendar remains on the left after the right glide (2.17–3.17 s). The sneaker remains above WAITING after the downward glide (6.31–7.41 s). Only the WAITING panel is erased (10.82–11.68 s). The down-left glide (15.10–16.33 s) leaves WALK 2 MIN above TODAY and footprints on the right. Quiet air movement replaces the three ordinary wipe sounds. The 48-frame ending hold and speech ducking remain in place.

@@ -9,6 +9,26 @@ with sync_playwright() as pw:
     page = browser.new_page()
     for file in ['board.js','pilot.js']:
         page.add_script_tag(path=root/file)
+    # Check the camera path in board units and the visible ink at each landing.
+    assert page.evaluate("""() => {
+      let prev=camera(0);
+      for(let i=1;i<1200;i++){
+        const v=camera(i/60);
+        // Cubic smoothstep peaks at 1.5 times the mean speed.
+        const maxStep = 1.5 * Math.hypot(190,660) / (1.23*60);
+        if(Math.hypot(v.x-prev.x,v.y-prev.y)>maxStep) return false;
+        prev=v;
+      }
+      for(const [time,x,y,w,h] of [[5,0,280,65,390],[9,80,0,390,125],
+                                  [19.9,200,40,320,80],[19.9,466,155,74,450]]){
+        frame(time);
+        const pixels=c.getImageData(2*x,2*y,2*w,2*h).data;
+        let inkCount=0;
+        for(let i=0;i<pixels.length;i+=4) if(pixels[i]<100)inkCount++;
+        if(inkCount<1000) return false;
+      }
+      return true;
+    }""")
     # Verify the 48-frame hold before video compression.
     assert page.evaluate("""() => {
       const end = frame(1199/60);
@@ -47,5 +67,5 @@ with sync_playwright() as pw:
       }
       return {frames,shoes,tips}
     }""")
-    assert result["shoes"] == 358 and result["tips"] > 0, result
+    assert result["shoes"] == 808 and result["tips"] > 0, result
     print(result)
