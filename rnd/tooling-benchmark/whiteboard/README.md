@@ -15,3 +15,7 @@ Account 3 whiteboard pilot for timing review only. The 20-second review.mp4 uses
 Run python /path/to/render.py in an empty directory with Python Playwright, /usr/bin/chromium and FFmpeg installed. It writes six proof stills and silent board.mp4 at 1080×1920, 60 fps. Run python /path/to/sfx.py with NumPy and SciPy to regenerate effects.wav (48 kHz mono). Align that stem at frame zero with the silent render. Keep the check at 18.43 s and the chime at 18.60 s.
 
 Dot 3 handles final narration, score and mastering after review. Use a calm read with a pause before “tomorrow” and let the final check ring out. Target −14 LUFS integrated and true peak at or below −2 dBTP.
+
+## Draft 2 visual review
+
+The eraser crosses the calendar in three passes from 10.82 to 11.68 seconds. Run python verify.py to check marker contact and ankle anchors. The review retains the original audio from badb544 without re-encoding. Audio changes are deferred.

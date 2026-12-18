@@ -54,27 +54,36 @@ function scene(t){
   stroke('M202 361Q196 331 220 316Q209 269 263 278Q311 245 328 295Q379 294 365 339Q359 375 322 365Q303 395 260 369Q225 387 202 361M236 394L227 410M273 397L263 418M310 396L303 411',5.46,.68,4);
   stroke('M233 339L273 299L247 344L293 296L264 349L315 296L287 346L333 311L314 343',6.14,.42,4);
   wipe(6.83)
- }else if(t<11.4){
+ }else if(t<11.68){
   words('WAITING',145,318,7.35,.52);
   calendar(7.87);
   for(let i=7;i<11;i++)local(138+87*(i%4),438+87*Math.floor(i/4),1,0,()=>stroke('M-20 -22L19 21M21 -21L-19 22',9.42+.16*(i-7),.16,7));
   words('BECOMES A HABIT',720,423,10.07,.72);
-  wipe(10.88)
+  wipe(10.82,.86)
  }else if(t<16.25){
-  words('BREAK IT',147,338,11.4,.58);
+  words('BREAK IT',147,338,11.68,.30);
   const q=clamp((t-13.6)/2.1),a=Math.sin(q*4*Math.PI);
   stroke('M62 655Q245 649 469 654',11.98,.13,4);
   local(160+116*q,648-5*a*a,.76,0,()=>{
     stroke('M-33 -299C-135 -345 22 -469 54 -366Q72 -287 -33 -299M18 -359V-355M42 -353V-349M15 -333Q28 -318 40 -333',12.11,.43,7);
     stroke('M0 -292L-12 -143',12.54,.14,8);
     for(const k of [-1,1]){
-      local(-6,-248,1,-k*a*.68,()=>stroke(k===1?'M0 0L42 54L86 36':'M0 0L-63 44L-43 89',12.68+(k+1)*.08,.16,7));
-      const dx=68*k*Math.cos(q*4*Math.PI),dy=Math.max(0,k*a)*35;
-      stroke('M-12 -143L'+(dx*.45+dy)+' -82L'+dx+' '+(-dy),13+(k+1)*.065,.13,8);
-      if(t>=13.26)local(dx+12,-dy,.30,0,()=>shoe(0))
+      local(-6,-248,1,-k*a*.42,()=>stroke(k===1?'M0 0L42 54L86 36':'M0 0L-63 44L-43 89',12.68+(k+1)*.08,.16,7));
+      // Plant each sole for half a cycle, then lift it through the swing.
+      const phase=(q*2+(k===1 ? .5 : 0))%1;
+      const reach=116/(8*.76);
+      const dx=phase<.5?reach*(1-4*phase):-reach*Math.cos(2*Math.PI*(phase-.5));
+      const dy=phase<.5?0:30*Math.sin(2*Math.PI*(phase-.5));
+      const ankleY=5*a*a/.76-dy-5;
+      stroke('M-12 -143L'+(dx*.45+dy)+' -82L'+dx+' '+ankleY,13+(k+1)*.065,.13,8);
+      if(t>=13.26)local(dx,ankleY,1,0,()=>{
+        const outline='M-9 4L-8 -10Q-1 -6 6 -11L17 -4Q35 -4 33 4Z';
+        fill(outline,'#fff');stroke(outline,0,0,3.8);
+        stroke('M-8 0H32M8 -5L12 -10M14 -3L18 -7',0,0,2.2)
+      })
     }
   });
-  sun(383,283,13.65);
+  sun(397,303,13.65);
   words('WALK 2 MIN',719,342,14.42,.85);
   wipe(15.73)
  }else{
