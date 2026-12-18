@@ -13,7 +13,7 @@ D=rnd/tooling-benchmark/whiteboard/cost-of-almost
 npx --no-install remotion render "$D/index.tsx" CostOfAlmost /tmp/almost-picture.mp4 --codec=h264 --muted --concurrency=3
 ```
 
-The single composition is 1080×1920 at 60 fps with frames 0–1199. In Linux environments with system Chromium, add `--browser-executable=/usr/bin/chromium --chrome-mode=chrome-for-testing`. Use effects.wav at time zero exactly once. It is 48 kHz mono PCM, 960,000 samples. cues.json is a timing sheet, separate from the delivery metadata. All ranges are start-inclusive and end-exclusive.
+The single composition is 1080×1920 at 60 fps with frames 0–1199. In Linux environments with system Chromium, add `--browser-executable=/usr/bin/chromium --chrome-mode=chrome-for-testing`. Use master.wav at time zero as the sole audio stream. It already includes effects.wav. The isolated effects stem is for reference only. It is 48 kHz mono PCM, 960,000 samples. cues.json is a timing sheet, separate from the delivery metadata. All ranges are start-inclusive and end-exclusive.
 
 ## Read and picture timing
 
@@ -31,12 +31,19 @@ Use a deep, natural English documentary voice. Leave space around the question a
 | 871–937 | Finish it. | Truck crosses. Mark 100%. Glide down-left at 939–1010. |
 | 1010–1147 | Now the first delivery gets through. | Parcel, check, shimmer at 1093, FINISH ONE. Hold frames 1152–1199. |
 
-## Dot 3 finish
+## Audio ready for Dot 3
 
-Use licensed narration and an original 20-second ElevenLabs music_v2 instrumental. Start with sparse felt piano. Build tension across the zero and wipe. Let low strings warm the crossing, then leave space for the parcel chime. Keep the score below the words. Marker ducking is already in the stem.
+Use the existing full-resolution picture at 2b1a47577635243ae4a248cd551c72616fa84000. No visual change. Use master.wav from this directory, stereo PCM 24-bit, 48 kHz, 960,000 samples per channel, 20.000 s, −14.0 LUFS and −2.9 dBTP. SHA-256 16bf3a59368a4c7d057587eac0cb27d1ddb09121218b27be71a8999f85d7503d. Do not add music, narration or effects a second time. audio-review.mp4 is the half-size timing reference with the mastered soundtrack.
 
-Review the complete edit, check sync and mobile legibility, decode all frames and measure the encoded mix at −14 LUFS and no higher than −2 dBTP. Verify 20.000 seconds, 1080×1920 and 60 fps. No episode numbering, subtitle box, watermark or shorts hashtag. Deliver only cg-cost-of-almost.mp4 and cg-cost-of-almost.json to Drive Incoming after QC. Verify both hashes and log the links in Section 5.
+```sh
+ffmpeg -i /tmp/almost-picture.mp4 -i "$D/master.wav" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart /tmp/cg-cost-of-almost.mp4
+```
+
+Account 3 used the [commercial Starter voice run](https://github.com/Inam-Ur-Rehman1/testing/actions/runs/50323458779) with Brian, American English, eleven_v4. Original clips are archived at commit 226a45f under public/voiceovers. The read uses natural speed with starts at 0.083, 1.49, 4.48, 8.00, 8.99, 11.40, 13.26, 14.60 and 16.74 seconds, superseding the guide starts above. The [music_v2 run](https://github.com/Inam-Ur-Rehman1/testing/actions/runs/50322931125) passed the paid-plan check and saved an original instrumental in artifact 17238925749. The duration validator rejected 20.558 s. Account 3 recovered that source, adjusted tempo by 1.027 without pitch shift and fitted the tail to 20 s. Source MP3 SHA-256 2e0235c9855c8c40b883f89616d0e2554b44e7708cdcefdbff6b5d6d2e497f8d.
+
+Review the complete cut and decoded sound for natural American speech, sync, transitions and readability. Verify 20.000 s, 1080×1920 at 60 fps, −14.0 LUFS, ≤−2.0 dBTP and policy compliance. Return defects to Account 3. After sign-off, deliver only cg-cost-of-almost.mp4 and cg-cost-of-almost.json to Drive Incoming. Log links and both verified hashes in Section 5.
 
 ## Recheck
+
 
 From an empty scratch directory, run Python on this folder’s check.py using Playwright and system Chromium. It writes ten stills and checks the marker bounds, camera travel and clean end hold. To regenerate the stem, run Python on ../engine/foley.py with the absolute cues.json path using NumPy and SciPy. It writes effects.wav to the working directory.
