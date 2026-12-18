@@ -22,3 +22,16 @@ test('cue and sample ranges stay in bounds', () => {
   for (const [f,,n] of cues) assert.ok(f>=0 && f+n<=1200);
   assert.equal(new Set(Array.from({length:300},(_,i)=>sampleFrame(i))).size,300);
 });
+
+test('water is visible exactly during the matching sound, after jug anticipation', () => {
+  for (const repair of [false, true]) {
+    const spans = cues.filter(([, kind]) => kind === (repair ? 'pour' : 'glug'));
+    for (let f = 0; f < 1200; f++) {
+      const audible = spans.some(([start,, length]) => f >= start && f < start + length);
+      assert.equal(state(f, repair).input > 0, audible, 'frame ' + f);
+    }
+  }
+  assert.ok(state(569, true).tilt > 0);
+  assert.equal(state(569, true).input, 0);
+  assert.ok(state(570, true).input >= .5);
+});
