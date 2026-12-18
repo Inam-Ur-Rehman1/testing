@@ -143,5 +143,9 @@
   "20261220-10": {
     "fixture": "config/fixtures/cg-biosphere-stress-wood.json",
     "why": "Claude Code S01E08 Biosphere Stress Wood, owner-approved 56-second Season 1 Proven Mind Laws episode, Dec 20 at 15:00 PKT only."
+  },
+  "20261220-22": {
+    "fixture": "config/fixtures/cg-parkinsons-timer.json",
+    "why": "Claude Code S01E10 Parkinson's Timer, owner-approved 56-second Season 1 Proven Mind Laws episode, Dec 21 at 03:00 PKT only."
   }
 }

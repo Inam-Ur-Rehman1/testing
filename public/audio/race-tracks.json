@@ -336,6 +336,19 @@
       "attribution_required": false,
       "generated": "2026-12-17",
       "sha256": "fad2f159eec57dd6849aeae9030ab47ded48376070677183e7d9269a927980c7"
+    },
+    {
+      "file": "score-cg-parkinsons-timer.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 56.0,
+      "music_length_ms": 56000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. Driving cinematic marimba, crisp ticking woodblock percussion, and warm bass groove, 110 BPM, playful contrast 0-18s, urgent rhythmic sprint 18-30s, clean silence hit into authoritative piano-and-strings reveal 30-42s, confident uplifting resolve 42-52s, seamless loop tail 52-56s, instrumental only, no vocals",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-18",
+      "sha256": "461bc3697f5032a0f4eb34e40ee4736e82984981684399c509a6fe4449d7d790"
     }
   ],
   "sfx": [
