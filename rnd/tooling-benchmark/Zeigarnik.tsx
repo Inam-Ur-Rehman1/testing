@@ -513,10 +513,10 @@ function PrincipleCard({ t }: { t: number }) {
   if (t < 39.85 || k <= 0.01) return null;
   return (
     <div style={{ position: "absolute", inset: 0, opacity: k }}>
-      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1430 }}>
+      <div style={{ position: "absolute", left: 12, top: 0, width: 956, height: 1430 }}>
         <Principle at={sec(39.9)}>The Zeigarnik effect</Principle>
       </div>
-      <div style={{ position: "absolute", top: 1132, width: "100%", display: "flex", justifyContent: "center", opacity: q(t, 40.3, 40.6) }}>
+      <div style={{ position: "absolute", top: 1132, left: 100, width: 780, display: "flex", justifyContent: "center", opacity: q(t, 40.3, 40.6) }}>
         <div style={{ background: "#061532f2", borderRadius: 999, padding: "12px 30px", fontFamily: sans, fontWeight: 900, fontSize: 34, letterSpacing: 3, color: "#ffce52" }}>BLUMA ZEIGARNIK · BERLIN, 1927</div>
       </div>
     </div>
@@ -527,7 +527,7 @@ function RuleCard({ t }: { t: number }) {
   const k = q(t, 44.7, 45.0) * (1 - q(t, 50.3, 50.55));
   if (k <= 0.01) return null;
   return (
-    <div style={{ position: "absolute", left: 120, width: 840, top: 1300, opacity: k, transform: `scale(${0.88 + 0.12 * q(t, 44.7, 44.95)})`, background: "rgba(8,22,46,0.92)", border: "4px solid #ffca41", borderRadius: 30, padding: "22px 20px", textAlign: "center", fontFamily: sans, fontWeight: 900, color: "white" }}>
+    <div style={{ position: "absolute", left: 100, width: 740, top: 1300, opacity: k, transform: `scale(${0.88 + 0.12 * q(t, 44.7, 44.95)})`, background: "rgba(8,22,46,0.92)", border: "4px solid #ffca41", borderRadius: 30, padding: "22px 20px", textAlign: "center", fontFamily: sans, fontWeight: 900, color: "white" }}>
       <div style={{ fontSize: 66, lineHeight: 1.04 }}>START FOR<br /><span style={{ color: "#ffce52" }}>2 MINUTES ONLY</span></div>
     </div>
   );
@@ -742,11 +742,12 @@ function Zeigarnik() {
       <PrincipleCard t={t} />
       <RuleCard t={t} />
       {/* shared top-centre keyword pill, lowered into the HUD band (y 220-360) */}
-      <div style={{ position: "absolute", left: 0, top: 54, width: 1080, height: 400 }}>
+      {/* centred on the x 100-880 column; long pills scale down to stay inside it */}
+      <div style={{ position: "absolute", left: 100, top: 54, width: 780, height: 400, transform: `scale(${Math.min(1, 14.5 / pill.text.length)})`, transformOrigin: "50% 205px" }}>
         <Keyword key={pill.text} at={pill.start === 0 ? -10 : sec(pill.start)}>{pill.text}</Keyword>
       </div>
       {cap.text && (
-        <div style={{ position: "absolute", top: 1480, width: "100%", textAlign: "center", whiteSpace: "nowrap", fontFamily: sans, fontWeight: 900, fontSize: cap.text.length > 14 ? 76 : 92, color: cap.text === "DING!" ? "#ffd84a" : cap.text === "STILL AT ZERO" ? "#ff8a7a" : "white", WebkitTextStroke: "10px #0b1222", paintOrder: "stroke fill", textShadow: "0 6px 14px rgba(0,0,0,.7)", transform: `scale(${pop(cap.since)})` }}>
+        <div style={{ position: "absolute", top: 1480, left: 100, width: 780, textAlign: "center", whiteSpace: "nowrap", fontFamily: sans, fontWeight: 900, fontSize: Math.min(92, 1220 / cap.text.length), color: cap.text === "DING!" ? "#ffd84a" : cap.text === "STILL AT ZERO" ? "#ff8a7a" : "white", WebkitTextStroke: "10px #0b1222", paintOrder: "stroke fill", textShadow: "0 6px 14px rgba(0,0,0,.7)", transform: `scale(${pop(cap.since)})` }}>
           {cap.text}
         </div>
       )}
