@@ -15,25 +15,29 @@ npx --no-install remotion render "$D/index.tsx" CostOfAlmost /tmp/almost-picture
 
 The single composition is 1080×1920 at 60 fps with frames 0–1199. In Linux environments with system Chromium, add `--browser-executable=/usr/bin/chromium --chrome-mode=chrome-for-testing`. Use master.wav at time zero as the sole audio stream. It already includes effects.wav. The isolated effects stem is for reference only. It is 48 kHz mono PCM, 960,000 samples. cues.json is a timing sheet, separate from the delivery metadata. All ranges are start-inclusive and end-exclusive.
 
+## Creative review on mute
+
+The initial diagram delayed the first failed crossing until the middle. The last box was a label for success with no visible beneficiary. An unfinished book leaves progress invisible, and a missing stair can be jumped. A gap under a delivery truck makes the loss immediate. The horizontal move isolates the blocked route. The drop lands on zero deliveries. The eraser removes the count so the viewer can watch one missing section being drawn. Follow the truck's heart symbol down to the person holding that parcel. The last 48 frames hold the result and FINISH ONE together.
+
 ## Read and picture timing
 
 Use a deep, natural English documentary voice. Leave space around the question and let “Zero” land alone. The short read should feel measured.
 
 | Frames | Narration | Picture and sound |
 |---|---|---|
-| 5–67 | Three bridges. | One span is visible at the opening. Two more appear with matching gaps. |
+| 5–67 | Three bridges. | All three spans and trucks are visible on frame zero. Each truck stops at its own gap. The marker crosses out each failed route. |
 | 83–199 | Each one ninety percent finished. | Letter 90% EACH. Glide right at 204–269, leaving bridge ends on the left. |
 | 269–394 | How many trucks get across? | The truck brakes at the missing section. Glide down at 411–479. |
 | 480–517 | Zero. | Low impact on frame 480. A slashed zero fills the board. |
-| 543–626 | That’s the cost of almost. | Underline DELIVERIES. The only eraser pass clears the count at 632–684. |
+| 543–626 | That’s the cost of almost. | Underline DELIVERIES and label the cause ALMOST. The only eraser pass clears the count at 632–684. |
 | 685–776 | Pick one project. | Draw a single bridge and truck. |
 | 801–851 | Close the gap. | Ink the last tenth. The deck clicks into place at 835. |
 | 871–937 | Finish it. | Truck crosses. Mark 100%. Glide down-left at 939–1010. |
-| 1010–1147 | Now the first delivery gets through. | Parcel, check, shimmer at 1093, FINISH ONE. Hold frames 1152–1199. |
+| 1010–1147 | Now the first delivery gets through. | The recipient holds the same heart-marked parcel. Check, shimmer at 1093, FINISH ONE. Hold frames 1152–1199. |
 
 ## Audio ready for Dot 3
 
-Use the existing full-resolution picture at 2b1a47577635243ae4a248cd551c72616fa84000. No visual change. Use master.wav from this directory, stereo PCM 24-bit, 48 kHz, 960,000 samples per channel, 20.000 s, −14.0 LUFS and −2.9 dBTP. SHA-256 16bf3a59368a4c7d057587eac0cb27d1ddb09121218b27be71a8999f85d7503d. Do not add music, narration or effects a second time. audio-review.mp4 is the half-size timing reference with the mastered soundtrack.
+Render the revised picture from this commit. It supersedes the first visual handoff at 2b1a475. Keep the existing audio master from 23aa671. Use master.wav from this directory, stereo PCM 24-bit, 48 kHz, 960,000 samples per channel, 20.000 s, −14.0 LUFS and −2.9 dBTP. SHA-256 16bf3a59368a4c7d057587eac0cb27d1ddb09121218b27be71a8999f85d7503d. Do not add music, narration or effects a second time. audio-review.mp4 is the half-size timing reference with the mastered soundtrack.
 
 ```sh
 ffmpeg -i /tmp/almost-picture.mp4 -i "$D/master.wav" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart /tmp/cg-cost-of-almost.mp4

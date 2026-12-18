@@ -19,11 +19,19 @@ with sync_playwright() as pw:
         Path(f"qa{i}.jpg").write_bytes(base64.b64decode(data.split(',')[1]))
     print(page.evaluate("""()=>{
       let count=0,last,hold
+      const preview=document.createElement("canvas")
+      preview.width=54;preview.height=96
+      const small=preview.getContext("2d",{willReadFrequently:true})
       for(let i=0;i<1200;i++){
         const point=paint(i/60,draw)
+        small.drawImage(canvas,0,0,54,96)
+        const pixels=small.getImageData(0,0,54,96).data
+        if(!pixels.some((v,j)=>j%4===0 && v<160)) throw Error('empty board '+i)
         if(point){
           const [x,y]=point
           if(!Number.isFinite(x+y)||x<0||y<0||x>1080||y>1920)throw Error('tip '+i)
+          const ink=ctx.getImageData(x-3,y-3,7,7).data
+          if(!ink.some((v,j)=>j%4===0 && v<125)) throw Error('floating marker '+i)
           count++
         }
         const view=camera(i/60,moves)
