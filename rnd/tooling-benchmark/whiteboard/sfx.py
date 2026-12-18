@@ -7,6 +7,9 @@ rate = 48000
 rng = np.random.default_rng(34)
 track = np.zeros(rate * 20)
 
+# Guide VO phrase boundaries. Ease the pen down before each line and back up after it.
+speech = [(.10, 2.22), (3.18, 6.31), (7.46, 10.35), (11.55, 15.04), (16.40, 18.59)]
+
 def cue(at, duration, kind):
     i = round(at * rate)
     t = np.arange(round(duration * rate)) / rate
@@ -28,6 +31,11 @@ def cue(at, duration, kind):
         # Preserve the random sequence for the other effects.
         if at == 16.25:
             x *= np.clip((19.195 - at - t) / .015, 0, 1)
+    if kind == "pen":
+        clock = t + at
+        for start, end in speech:
+            ramp = np.clip(np.minimum(1 + (clock-start)/.06, 1 + (end-clock)/.16), 0, 1)
+            x *= 10 ** (-3 * ramp**2 * (3 - 2*ramp) / 20)
     track[i:i+len(t)] += x*np.minimum(1,t*400)*np.minimum(1,(duration-t)*150)
 
 for a,b in [(.06,.48),(.69,1.12),(1.25,2.27),(3.15,6.56),(7.35,10.79),

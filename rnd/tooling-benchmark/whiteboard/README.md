@@ -23,3 +23,7 @@ The eraser crosses the calendar in three passes from 10.82 to 11.68 seconds. Run
 ## Draft 3 review
 
 SHOW UP holds without the marker from 19.20 s to the end (48 frames). The marker scratch is 6 dB softer during WAITING and TODAY and stops before the hold. The guide narration and score are unchanged.
+
+## Draft 4 review
+
+Marker scratch dips another 3 dB under each guide narration line, with a 60 ms lead-in and 160 ms release. Update the speech timings in sfx.py if the final voice timing changes.
