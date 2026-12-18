@@ -1,0 +1,46 @@
+{
+  "voiceover": [
+    {
+      "text": "Three logo jobs.",
+      "frame": 5,
+      "file": "cg-almost-fee-5.mp3",
+      "voice": "nPczCjzI2devNBz1zQrb"
+    },
+    {
+      "text": "Each one is ninety percent done.",
+      "frame": 96,
+      "file": "cg-almost-fee-96.mp3",
+      "voice": "nPczCjzI2devNBz1zQrb"
+    },
+    {
+      "text": "You get paid on delivery.",
+      "frame": 263,
+      "file": "cg-almost-fee-263.mp3",
+      "voice": "nPczCjzI2devNBz1zQrb"
+    },
+    {
+      "text": "So far, you\u2019ve earned...",
+      "frame": 388,
+      "file": "cg-almost-fee-388.mp3",
+      "voice": "nPczCjzI2devNBz1zQrb"
+    },
+    {
+      "text": "Start another?",
+      "frame": 684,
+      "file": "cg-almost-fee-684.mp3",
+      "voice": "nPczCjzI2devNBz1zQrb"
+    },
+    {
+      "text": "Finish one.",
+      "frame": 792,
+      "file": "cg-almost-fee-792.mp3",
+      "voice": "nPczCjzI2devNBz1zQrb"
+    },
+    {
+      "text": "That last ten percent unlocks the entire fee.",
+      "frame": 940,
+      "file": "cg-almost-fee-940.mp3",
+      "voice": "nPczCjzI2devNBz1zQrb"
+    }
+  ]
+}
