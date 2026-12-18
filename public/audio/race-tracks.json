@@ -336,6 +336,19 @@
       "attribution_required": false,
       "generated": "2026-12-17",
       "sha256": "fad2f159eec57dd6849aeae9030ab47ded48376070677183e7d9269a927980c7"
+    },
+    {
+      "file": "score-cg-applause-trap.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 20.0,
+      "music_length_ms": 20000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. One original 20-second instrumental at 120 BPM for a playful editorial cartoon. Light pizzicato strings and muted woodblocks, bright opening, a brief rest at 7 seconds, building rhythm from 10 seconds, a warm resolving chord at 16 seconds with a short tail to 20. Leave space for paper, wrench and impact sound effects. No voices or lyrics.",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-18",
+      "sha256": "06185c26f699dcd01fed50db3ade45574395fc56270c98ffea6472279f332a27"
     }
   ],
   "sfx": [
