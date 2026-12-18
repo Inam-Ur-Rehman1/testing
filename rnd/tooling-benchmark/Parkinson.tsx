@@ -571,7 +571,8 @@ function RedRing(p: { x: number; y: number; size: number; at: number }) {
 }
 
 // wall / bench labels stay out of the HUD band and the caption band
-const vis = (y: number) => (y > 380 && y < 1390 ? 1 : 0);
+// (critical text stays above the bottom 470 px: y ≤ 1450, owner's Dec 18 10:19 PM PKT standing lesson)
+const vis = (y: number) => (y > 380 && y < 1300 ? 1 : 0);
 const label = (size: number, color = "white"): React.CSSProperties => ({
   position: "absolute", textAlign: "center", whiteSpace: "nowrap", fontFamily: sans, fontWeight: 900, fontSize: size, color,
   WebkitTextStroke: `${Math.max(4, size * 0.14)}px #0b1222`, paintOrder: "stroke fill", textShadow: "0 4px 10px #000a",
@@ -686,7 +687,7 @@ function RuleCard({ t }: { t: number }) {
   if (k <= 0.01) return null;
   const r = [...RULES].reverse().find(([s]) => t >= s) ?? RULES[0];
   return (
-    <div style={{ position: "absolute", left: 100, width: 740, top: 1345, opacity: k, transform: `scale(${(0.88 + 0.12 * q(t, 42.85, 43.1)) * pop(t - r[0])})`, background: "rgba(8,22,46,0.92)", border: "4px solid #ffca41", borderRadius: 30, padding: "22px 20px", textAlign: "center", fontFamily: sans, fontWeight: 900, color: "white" }}>
+    <div style={{ position: "absolute", left: 100, width: 740, top: 1262, opacity: k, transform: `scale(${(0.88 + 0.12 * q(t, 42.85, 43.1)) * pop(t - r[0])})`, background: "rgba(8,22,46,0.92)", border: "4px solid #ffca41", borderRadius: 30, padding: "22px 20px", textAlign: "center", fontFamily: sans, fontWeight: 900, color: "white" }}>
       <div style={{ fontSize: 60, lineHeight: 1.06 }}>{r[1]}<br /><span style={{ color: "#ffce52" }}>{r[2]}</span></div>
     </div>
   );
@@ -957,7 +958,7 @@ function Parkinson() {
         <Keyword key={pill.text} at={pill.start === 0 ? -10 : sec(pill.start)}>{pill.text}</Keyword>
       </div>
       {cap.text && (
-        <div style={{ position: "absolute", top: 1480, left: 100, width: 780, textAlign: "center", whiteSpace: "nowrap", fontFamily: sans, fontWeight: 900, fontSize: Math.min(92, 1220 / cap.text.length), color: BAD.has(cap.text) ? "#ff8a7a" : GOOD.has(cap.text) ? "#7dffc4" : cap.text === "45 MINUTES" ? "#ffd46a" : "white", WebkitTextStroke: "10px #0b1222", paintOrder: "stroke fill", textShadow: "0 6px 14px rgba(0,0,0,.7)", transform: `scale(${pop(cap.since)})` }}>
+        <div style={{ position: "absolute", top: 1325, left: 100, width: 780, textAlign: "center", whiteSpace: "nowrap", fontFamily: sans, fontWeight: 900, fontSize: Math.min(92, 1220 / cap.text.length), color: BAD.has(cap.text) ? "#ff8a7a" : GOOD.has(cap.text) ? "#7dffc4" : cap.text === "45 MINUTES" ? "#ffd46a" : "white", WebkitTextStroke: "10px #0b1222", paintOrder: "stroke fill", textShadow: "0 6px 14px rgba(0,0,0,.7)", transform: `scale(${pop(cap.since)})` }}>
           {cap.text}
         </div>
       )}
