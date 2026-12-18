@@ -64,15 +64,6 @@ function marker(x,y){
     box(-9,168,5,26,2,'#67696b');
     c.save();c.rotate(Math.PI/2);c.fillStyle=ink;c.font='bold 13px sans-serif';
     c.fillText('DRY ERASE',65,5);c.restore();
-    // Lightly outlined grip, leaving the nib visible.
-    c.lineWidth=2;c.strokeStyle='#52555a';
-    for(const d of [
-      'M14 47Q38 45 47 74L83 117L295 720L170 720L52 158L19 125Q9 118 14 103Z',
-      'M-15 46Q-39 30 -42 60Q-42 76 -22 102L-15 109Z',
-      'M47 119Q15 114 -1 85Q-17 57 1 54Q10 52 22 72L48 87']){
-      fill(d,'#faf9f6');c.stroke(path(d).p)
-    }
-    stroke('M0 62Q7 60 13 74Q4 81 -2 68M29 86L25 92',0,0,1.4,'#aaa6a0')
   })
 }
 function wipe(start,seconds=.52){

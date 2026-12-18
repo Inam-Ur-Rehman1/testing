@@ -35,3 +35,7 @@ The camera travels across one board with cubic easing. The calendar remains on t
 ## Draft 6 narration
 
 The ten phrases use the speech intervals in sfx.py. Allow half a second before “Tomorrow” and 0.41 seconds after “Lace up.” The final word ends at 18.76 s. The picture stream is copied from 903ae82, including the 48-frame hold.
+
+## Draft 7 marker only
+
+Removed the drawing hand and arm. Marker positions and visibility match Draft 6 on all 1,200 frames. The audio stream is unchanged.
