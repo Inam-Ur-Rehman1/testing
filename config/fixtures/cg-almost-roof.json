@@ -4,25 +4,45 @@
       "text": "Three doghouses.",
       "frame": 5,
       "file": "cg-almost-roof-5.mp3",
-      "voice": "nPczCjzI2devNBz1zQrb"
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "dur": 1.57,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "8da16e0bbb9e"
     },
     {
       "text": "Each roof is one board short.",
       "frame": 105,
       "file": "cg-almost-roof-105.mp3",
-      "voice": "nPczCjzI2devNBz1zQrb"
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "dur": 2.35,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "5e675cfccd8d"
     },
     {
       "text": "How many keep him dry?",
       "frame": 269,
       "file": "cg-almost-roof-269.mp3",
-      "voice": "nPczCjzI2devNBz1zQrb"
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "dur": 1.72,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "3088d5537679"
     },
     {
-      "text": "It\u2019s still raining. He\u2019s fast asleep.",
+      "text": "It’s still raining. He’s fast asleep.",
       "frame": 958,
       "file": "cg-almost-roof-958.mp3",
-      "voice": "nPczCjzI2devNBz1zQrb"
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "dur": 3.08,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "0cb7d0449bbc"
     }
   ]
 }
