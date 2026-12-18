@@ -18,9 +18,9 @@ Times are seconds. The ending of each interval starts the next beat.
 | 3–5.2 | POUR MORE versus SEAL IT. Left swings the jug up. The rising number falls back. Track the right hand down to the first hole with a slight push. | Glug 210, first tape pop 292 |
 | 5.2–7 | Keep the camera on both bases. A second surge escapes on the left. The second patch stops its own jet. | Glug 320, pop 390 |
 | 7–9 | Third frantic pour. Third patch. Hold the dry gap beneath the repaired vessel, then pull back. | Glug 430, pop 488 |
-| 9–12 | STILL LEAKS versus ONE POUR. Left slumps. Right tips the same jug once. The retained water reaches 50%. | Stream 570, rising chime 716 |
+| 9–12 | STILL LEAKS versus ONE POUR. Left slumps. Right tips the same jug once. Water starts at frame 570 with the sound. The retained water reaches 50%. | Stream 570, rising chime 716 |
 | 12–15.5 | Hold the split. Left drains to 5%. Right reaches 100% and stops pouring. | Stream tapers at 890, chime 900 |
-| 15.5–16.25 | Gold seal blooms over the full vessel. Leave the numbers visible. | Chord 930 |
+| 15.5–16.25 | Gold seal blooms beside FULL in the header, leaving GOALS clear. Leave the numbers visible. | Chord 930 |
 | 16.25–20 | Hold both outcomes. DON’T POUR HARDER. PLUG THE LEAK FIRST. Keep the music through the last frame. | Chord tail under the closing line |
 
 Mute review target — a viewer should see the same three leaks disappear one by one
@@ -29,8 +29,7 @@ before the winning pour. More effort leaves less water than one pour after repai
 ## Integration
 
 Use LeakyBucket from LeakyBucket.tsx with local frame 0 through 1199 in order.
-BucketStudy in entry.tsx shows the isolated composition. BucketReel is five
-one-second QA excerpts only. Keep DejaVu Sans available. The shared camera, PCM
+BucketStudy in entry.tsx shows the isolated composition. BucketReel shows frames 540–659, 900–1019 and 1140–1199 for QA only. Keep DejaVu Sans available. The shared camera, PCM
 writer, split stage and character live outside this topic directory.
 
 Run `node effects.mjs /tmp/leaky.wav` here with Node 24. Align the mono 48 kHz

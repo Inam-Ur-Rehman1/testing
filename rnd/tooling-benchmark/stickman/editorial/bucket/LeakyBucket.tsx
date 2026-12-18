@@ -34,7 +34,7 @@ function Jug({amount}: {amount:number}) {
 }
 
 function Lane({f,repair}: {f:number;repair:boolean}) {
-  const {patched,input,level,full}=state(f,repair);
+  const {patched,tilt,input,level,full}=state(f,repair);
   const accent = repair?'#53e2d1':'#ff7965';
   const surface = 1200 - level*2.45;
   const clip = repair?'rightTank':'leftTank';
@@ -46,7 +46,7 @@ function Lane({f,repair}: {f:number;repair:boolean}) {
   const pool = repair ? 1-ease(f,500,390)*.7 : 1+ease(f,210,420)*.25;
   const tx = 129+(rollX-129)*(ease(f,246,32)-ease(f,502,18));
   const ty = repair ? 867+(260+30*press)*tape : 907;
-  const angle = input*52*Math.PI/180;
+  const angle = tilt*52*Math.PI/180;
   const gripX = -27-123*Math.cos(angle)-20*Math.sin(angle);
   const gripY = 851-123*Math.sin(angle)+20*Math.cos(angle);
   const mood = repair ? f<180?'worried':'calm' : f<180||tired?'worried':'panic';
@@ -67,7 +67,7 @@ function Lane({f,repair}: {f:number;repair:boolean}) {
         <path d={`M${-67-32*tired} ${802+54*tired} Q-155 793 ${gripX} ${gripY}`}/>
         <path d={`M${67-32*tired} ${802+70*tired} Q145 807 159 ${ty}`}/>
       </g>
-      <Jug amount={input}/>
+      <Jug amount={tilt}/>
       <circle cx={gripX} cy={gripY} r="17" fill="#ec9e65" stroke={ink} strokeWidth="6"/>
       {!repair && <circle cx="159" cy={ty} r="18" fill="#ec9e65" stroke={ink} strokeWidth="6"/>}
       <clipPath id={clip}><path d={vessel}/></clipPath>
@@ -106,13 +106,13 @@ function Lane({f,repair}: {f:number;repair:boolean}) {
         <circle r="35" fill={gold} stroke={ink} strokeWidth="7"/>
         <circle r="15" fill="#fff9dc" stroke={ink} strokeWidth="5"/>
       </g>}
-      {full && <g transform={`translate(0 956) scale(${ease(f,929,19)})`}>
+    </Camera>
+    <rect x="-171" y="230" width="342" height="115" rx="17" fill={ink}/>
+    {full && <g transform={`translate(98 288) scale(${.72*ease(f,929,19)})`}>
         <circle r="59" fill={gold} stroke={ink} strokeWidth="9"/>
         <path d="M0 -44L12 -14L45 -12L20 9L27 40L0 22L-27 40L-20 9L-45 -12L-12 -14Z" fill={ink}/>
       </g>}
-    </Camera>
-    <rect x="-171" y="230" width="342" height="115" rx="17" fill={ink}/>
-    <text y="305" fontSize="44" fill={accent}>{f<180?'SAME LEAK':repair?f<540?'SEAL IT':full?'FULL':'ONE POUR':f<540?'POUR MORE':'STILL LEAKS'}</text>
+    <text x={full ? -46*ease(f,929,19) : 0} y="305" fontSize="44" fill={accent}>{f<180?'SAME LEAK':repair?f<540?'SEAL IT':full?'FULL':'ONE POUR':f<540?'POUR MORE':'STILL LEAKS'}</text>
   </>;
 }
 
