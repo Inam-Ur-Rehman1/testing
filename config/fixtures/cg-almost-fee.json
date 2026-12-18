@@ -4,43 +4,78 @@
       "text": "Three logo jobs.",
       "frame": 5,
       "file": "cg-almost-fee-5.mp3",
-      "voice": "nPczCjzI2devNBz1zQrb"
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "dur": 1.57,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "a6f1fb9c9810"
     },
     {
       "text": "Each one is ninety percent done.",
       "frame": 96,
       "file": "cg-almost-fee-96.mp3",
-      "voice": "nPczCjzI2devNBz1zQrb"
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "dur": 2.43,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "8f036f9173a4"
     },
     {
       "text": "You get paid on delivery.",
       "frame": 263,
       "file": "cg-almost-fee-263.mp3",
-      "voice": "nPczCjzI2devNBz1zQrb"
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "dur": 1.88,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "47941ce9a401"
     },
     {
-      "text": "So far, you\u2019ve earned...",
+      "text": "So far, you’ve earned...",
       "frame": 388,
       "file": "cg-almost-fee-388.mp3",
-      "voice": "nPczCjzI2devNBz1zQrb"
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "dur": 1.88,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "d0688eaf688d"
     },
     {
       "text": "Start another?",
       "frame": 684,
       "file": "cg-almost-fee-684.mp3",
-      "voice": "nPczCjzI2devNBz1zQrb"
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "dur": 1.07,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "a019e83de269"
     },
     {
       "text": "Finish one.",
       "frame": 792,
       "file": "cg-almost-fee-792.mp3",
-      "voice": "nPczCjzI2devNBz1zQrb"
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "dur": 1.07,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "e3c4d6542afb"
     },
     {
       "text": "That last ten percent unlocks the entire fee.",
       "frame": 940,
       "file": "cg-almost-fee-940.mp3",
-      "voice": "nPczCjzI2devNBz1zQrb"
+      "voice": "nPczCjzI2devNBz1zQrb",
+      "dur": 3.32,
+      "voice_name": "Brian",
+      "model": "eleven_v4",
+      "licence": "commercial:starter",
+      "hash": "49ac18a3ddab"
     }
   ]
 }
