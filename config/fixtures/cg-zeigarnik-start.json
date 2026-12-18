@@ -1,0 +1,283 @@
+{
+  "id": "cg-zeigarnik-start",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "score-cg-zeigarnik-start.mp3",
+  "title": "THE ZEIGARNIK START",
+  "reference": {
+    "id": "S01E09_THE_ZEIGARNIK_START",
+    "seconds": 56
+  },
+  "race": {
+    "layout": "cg-zeigarnik-start",
+    "seconds": 56,
+    "header": "",
+    "finish": 42,
+    "prompt_at": 53.0,
+    "end_prompt": "WHAT WILL YOU OPEN TODAY?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "STARTER",
+        "role": "steady",
+        "color": "80, 231, 255",
+        "winner": true
+      },
+      {
+        "name": "WAITER",
+        "role": "steady",
+        "color": "255, 175, 73"
+      }
+    ],
+    "music": {
+      "seed": 9309,
+      "track": "score-cg-zeigarnik-start.mp3",
+      "loop_s": 56
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "at": 0.05,
+        "text": "Two minutes can trick your brain into finishing.",
+        "file": "zeigarnik-1.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.0,
+        "licence": "commercial:starter",
+        "hash": "98a3dc4a7338"
+      },
+      {
+        "at": 4.55,
+        "text": "He's waiting to feel ready.",
+        "file": "zeigarnik-2.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.04,
+        "licence": "commercial:starter",
+        "hash": "dfaec39256f5"
+      },
+      {
+        "at": 6.9,
+        "text": "A hundred percent project. Zero percent started.",
+        "file": "zeigarnik-3.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.71,
+        "licence": "commercial:starter",
+        "hash": "0964c089dc3d"
+      },
+      {
+        "at": 10.95,
+        "text": "He sets a timer. Two minutes. Just step one.",
+        "file": "zeigarnik-4.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.79,
+        "licence": "commercial:starter",
+        "hash": "2903d8e28e35"
+      },
+      {
+        "at": 15.6,
+        "text": "Ding. Step one is done.",
+        "file": "zeigarnik-6.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.43,
+        "licence": "commercial:starter",
+        "hash": "3c061aba4273"
+      },
+      {
+        "at": 18.4,
+        "text": "Ten percent feels unfinished.",
+        "file": "zeigarnik-8.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.59,
+        "licence": "commercial:starter",
+        "hash": "4587410159d0"
+      },
+      {
+        "at": 21.4,
+        "text": "So his brain pulls him into step two... three... four.",
+        "file": "zeigarnik-9.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 4.52,
+        "licence": "commercial:starter",
+        "hash": "32b1e233f99e"
+      },
+      {
+        "at": 26.5,
+        "text": "His rival? Still at zero.",
+        "file": "zeigarnik-10.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.51,
+        "licence": "commercial:starter",
+        "hash": "120081a3f20c"
+      },
+      {
+        "at": 30.1,
+        "text": "A task you never start has no pull.",
+        "file": "zeigarnik-11.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.0,
+        "licence": "commercial:starter",
+        "hash": "a4b6b9cefa1d"
+      },
+      {
+        "at": 33.5,
+        "text": "A started one won't let you go.",
+        "file": "zeigarnik-12.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.69,
+        "licence": "commercial:starter",
+        "hash": "cde428924499"
+      },
+      {
+        "at": 36.6,
+        "text": "unfinished tasks stay stuck in your mind.",
+        "file": "zeigarnik-14.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.16,
+        "licence": "commercial:starter",
+        "hash": "e7c79c28bda8"
+      },
+      {
+        "at": 40.1,
+        "text": "The Zeigarnik effect.",
+        "file": "zeigarnik-15.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.65,
+        "licence": "commercial:starter",
+        "hash": "58a07dfe9b04"
+      },
+      {
+        "at": 42.3,
+        "text": "So don't wait for motivation.",
+        "file": "zeigarnik-16.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.12,
+        "licence": "commercial:starter",
+        "hash": "4ed1a8b8ef23"
+      },
+      {
+        "at": 44.8,
+        "text": "Start for two minutes.",
+        "file": "zeigarnik-17.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.65,
+        "licence": "commercial:starter",
+        "hash": "eea893e27664"
+      },
+      {
+        "at": 46.85,
+        "text": "Open the loop... and your brain will want to finish it.",
+        "file": "zeigarnik-18.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.32,
+        "licence": "commercial:starter",
+        "hash": "3afbe5b052df"
+      },
+      {
+        "at": 50.6,
+        "text": "Even he finally starts.",
+        "file": "zeigarnik-19.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.96,
+        "licence": "commercial:starter",
+        "hash": "46c707715c78"
+      },
+      {
+        "at": 53.0,
+        "text": "What will you open for two minutes today?",
+        "file": "zeigarnik-20.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.43,
+        "licence": "commercial:starter",
+        "hash": "56cdbfef4e73"
+      }
+    ],
+    "open_hit": 0.6,
+    "master_trim_db": 0.9
+  },
+  "seo_title": "Why 2 Minutes Tricks Your Brain Into Finishing",
+  "pinned_comment": "What task have you been putting off that you can open for 2 minutes today?",
+  "scenes": [],
+  "hashtags": [
+    "#psychology",
+    "#productivity",
+    "#habits"
+  ],
+  "upload_meta": {
+    "title": "Why 2 Minutes Tricks Your Brain Into Finishing",
+    "description": "Season 1: Proven Mind Laws — Ep. 4. Berlin, 1927: Bluma Zeigarnik found unfinished tasks stay stuck in your mind. Start for 2 minutes and let the open loop pull you to the finish. #psychology #productivity #habits",
+    "tags": [
+      "psychology",
+      "productivity",
+      "habits"
+    ],
+    "pinned_comment": "What task have you been putting off that you can open for 2 minutes today?"
+  },
+  "description": "Season 1: Proven Mind Laws — Ep. 4. Berlin, 1927: Bluma Zeigarnik found unfinished tasks stay stuck in your mind. Start for 2 minutes and let the open loop pull you to the finish. #psychology #productivity #habits"
+}

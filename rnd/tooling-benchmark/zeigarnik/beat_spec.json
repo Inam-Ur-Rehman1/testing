@@ -1,0 +1,67 @@
+{
+  "episode_id": "S01E09_THE_ZEIGARNIK_START",
+  "pillar": "CROSS_GENRE",
+  "slot_id": "20261220-16",
+  "assigned_account": "Claude Code (reassigned from Account 4, owner 3:18 PM PKT Dec 18)",
+  "series_tag": "Season 1: Proven Mind Laws — Ep. 4",
+  "duration_sec": 56,
+  "fps": 60,
+  "source": "Daily Brief, OWNER STANDING AUTONOMOUS APPROVAL & DEC 19 PKT QUEUE DROP (S01E09 & S01E10), Dec 18 2026 3:17 PM PKT",
+  "science_card": "THE ZEIGARNIK EFFECT (Bluma Zeigarnik, Berlin 1927) — unfinished tasks hold active mental tension until closed.",
+  "stage": {
+    "music_prompt": "Crisp modern marimba, rhythmic plucked strings, and ticking percussive groove, 108 BPM, curious tension 0-18s, momentum-building synth pulse 18-30s, sharp pause into authoritative piano discovery theme 30-42s, bright uplifting brass-and-piano resolve 42-52s, clean seamless loop tail 52-56s, instrumental only, no vocals"
+  },
+  "metadata_draft": {
+    "title": "Why 2 Minutes Tricks Your Brain Into Finishing",
+    "pinned_comment": "What task have you been putting off that you can open for 2 minutes today?",
+    "hashtags_max_3": [
+      "#psychology",
+      "#productivity",
+      "#habits"
+    ]
+  },
+  "beats": [
+    {
+      "t_start": 0,
+      "t_end": 4.5,
+      "phase": "ACT1_HOOK",
+      "pill_badge": "BERLIN, 1927",
+      "spec": "Fast push-in to split bright desk setups; Foil stares frozen at a giant '100% PROJECT' wall meter (0%), while Hero clicks a physical 2-minute desk timer ('02:00')."
+    },
+    {
+      "t_start": 4.5,
+      "t_end": 18,
+      "phase": "ACT1_CONTRAST",
+      "pill_badge": "FULL MOTIVATION vs 2 MINUTES (shown as 'MOTIVATION vs 2 MIN' to fit the 780 px column)",
+      "spec": "Foil paces waiting for a 'MOTIVATION' gauge to fill (stays stuck red at 12%); Hero calmly opens the blueprint and finishes just Step 1 before the 2-minute ding."
+    },
+    {
+      "t_start": 18,
+      "t_end": 30,
+      "phase": "ACT2_TEST_AND_PROOF",
+      "pill_badge": "OPEN LOOP",
+      "spec": "Macro snap-zoom on Hero's glowing open progress ring ('10% — UNFINISHED') pulling him straight into Step 2, 3, 4 smoothly (green check bursts); whip-pan to Foil still at 0% (red circle + X callout, 2-frame impact shake)."
+    },
+    {
+      "t_start": 30,
+      "t_end": 42,
+      "phase": "ACT3_MECHANISM_AND_CARD",
+      "pill_badge": "BRAIN TENSION",
+      "spec": "Head/loop cutaway: closed idle bar ('0% = ZERO PULL [X]') vs active glowing open ring ('STARTED = BRAIN PULLS TO FINISH [CHECK]'), punching into the Psychology Title Card 'THE ZEIGARNIK EFFECT — BERLIN, 1927'."
+    },
+    {
+      "t_start": 42,
+      "t_end": 52,
+      "phase": "ACT4_VALUE_PAYOFF",
+      "pill_badge": "USE THIS TODAY",
+      "spec": "Warm golden desk reveal as Hero's build hits 100% ('START FOR 2 MINUTES ONLY'); Foil finally clicks a 2-minute timer."
+    },
+    {
+      "t_start": 52,
+      "t_end": 56,
+      "phase": "LOOP_RESET",
+      "pill_badge": "OPEN THE LOOP",
+      "spec": "Crisp whip-zoom back to exact Frame 0 split."
+    }
+  ]
+}
