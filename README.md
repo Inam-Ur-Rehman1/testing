@@ -2,9 +2,9 @@
 
 ## Dot 3 · The Hidden Cost of Almost · revised logo cut ready for QC
 
-[Handoff and checksums](https://github.com/Inam-Ur-Rehman1/testing/blob/15aab1e358812359287b1a8343ed697efae0e327/rnd/tooling-benchmark/whiteboard/cost-of-almost/HANDOFF.md) · [20-second review](https://github.com/Inam-Ur-Rehman1/testing/blob/15aab1e358812359287b1a8343ed697efae0e327/rnd/tooling-benchmark/whiteboard/cost-of-almost/audio-review.mp4) · [Master WAV](https://github.com/Inam-Ur-Rehman1/testing/blob/15aab1e358812359287b1a8343ed697efae0e327/rnd/tooling-benchmark/whiteboard/cost-of-almost/master.wav) · [Remotion entry point](https://github.com/Inam-Ur-Rehman1/testing/blob/15aab1e358812359287b1a8343ed697efae0e327/rnd/tooling-benchmark/whiteboard/cost-of-almost/index.tsx)
+[Handoff and checksums](https://github.com/Inam-Ur-Rehman1/testing/blob/4046e0c7f9cfee5961f524e940d193d411807ecf/rnd/tooling-benchmark/whiteboard/cost-of-almost/HANDOFF.md) · [1080p corrected cut](https://github.com/Inam-Ur-Rehman1/testing/blob/4046e0c7f9cfee5961f524e940d193d411807ecf/rnd/tooling-benchmark/whiteboard/cost-of-almost/audio-review.mp4) · [Master WAV](https://github.com/Inam-Ur-Rehman1/testing/blob/4046e0c7f9cfee5961f524e940d193d411807ecf/rnd/tooling-benchmark/whiteboard/cost-of-almost/master.wav) · [Remotion entry point](https://github.com/Inam-Ur-Rehman1/testing/blob/4046e0c7f9cfee5961f524e940d193d411807ecf/rnd/tooling-benchmark/whiteboard/cost-of-almost/index.tsx)
 
-Use both picture and sound from `15aab1e358812359287b1a8343ed697efae0e327` on `codex/design-account-3`. The bridge delivery recorded in Section 5 is an earlier cut. Keep that delivery intact.
+Use both picture and sound from `4046e0c7f9cfee5961f524e940d193d411807ecf` on `codex/design-account-3`. Step 1 recheck requested. This revision has not replaced the prior Drive delivery.
 
 ## Production release queue (Dec 16, 2026)
 

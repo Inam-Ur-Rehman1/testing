@@ -2,7 +2,7 @@
 
 **Dot 3 · Ready for QC · The Hidden Cost of Almost**
 
-Use [the exact design revision](https://github.com/Inam-Ur-Rehman1/testing/tree/15aab1e358812359287b1a8343ed697efae0e327/rnd/tooling-benchmark/whiteboard/cost-of-almost) for the logo commission story. Follow the [render instructions and checksums](cost-of-almost/HANDOFF.md). Pair the CostOfAlmost composition with its [20-second master](cost-of-almost/master.wav) at time zero. The previous delivery is already recorded. Avoid a duplicate upload.
+Use [the exact design revision](https://github.com/Inam-Ur-Rehman1/testing/tree/4046e0c7f9cfee5961f524e940d193d411807ecf/rnd/tooling-benchmark/whiteboard/cost-of-almost) for the logo commission story. Follow the [render instructions and checksums](cost-of-almost/HANDOFF.md). Pair the CostOfAlmost composition with its [20-second master](cost-of-almost/master.wav) at time zero. The previous delivery is already recorded. Avoid a duplicate upload.
 
 ---
 
