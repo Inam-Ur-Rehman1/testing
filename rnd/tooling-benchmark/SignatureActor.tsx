@@ -65,7 +65,7 @@ export function useSignatureCast() {
   return cast;
 }
 
-export function poseActor(rig: Rig, body: Body, t: number, rival: boolean) {
+export function poseActor(rig: Rig, body: Body, t: number, rival: boolean, asleep = false) {
   const hip = world(body.hip), neck = world(body.neck), head = world(body.head);
   const transforms: Record<string, Matrix4> = {};
   const yaw = body.face * 0.68;
@@ -79,7 +79,7 @@ export function poseActor(rig: Rig, body: Body, t: number, rival: boolean) {
     .multiply(new Matrix4().makeTranslation(0, -1.65, 0));
   transforms.head = face;
   const effort = Math.min(1, body.trem * 3.3);
-  const blink = Math.max(0, 1 - Math.abs(((t + (rival ? .8 : .05)) % 3.7) - 2.2) / .085);
+  const blink = asleep ? 1 : Math.max(0, 1 - Math.abs(((t + (rival ? .8 : .05)) % 3.7) - 2.2) / .085);
   transforms.mouth = face.clone().multiply(around(vec(0, 1.535, .20), new Matrix4().makeScale(1, 1 - effort * 1.65, 1)));
   for (const side of ["L", "R"] as const) {
     const s = side === "L" ? 1 : -1;
@@ -110,7 +110,7 @@ export function poseActor(rig: Rig, body: Body, t: number, rival: boolean) {
   }
 }
 
-export const SignatureActor: React.FC<{ rig: Rig; body: Body; t: number; rival?: boolean }> = ({ rig, body, t, rival = false }) => {
-  poseActor(rig, body, t, rival);
+export const SignatureActor: React.FC<{ rig: Rig; body: Body; t: number; rival?: boolean; asleep?: boolean }> = ({ rig, body, t, rival = false, asleep }) => {
+  poseActor(rig, body, t, rival, asleep);
   return <primitive object={rig.scene} dispose={null} />;
 };
