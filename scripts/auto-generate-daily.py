@@ -882,7 +882,8 @@ def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pac
         rnd = random.Random(seed)
         track = race_studio.pick_track(races, tracks, phonk if layout in race_studio.PHONK_LAYOUTS else ())  # v3: every active layout prefers the slowed-phonk pool
         recent = [] if mode == "reuse" else [h.get("winner") for h in races[-race_studio.WINNER_WINDOW:]]
-        got = race_studio.build_race(layout, rnd, recent, race_studio.variety_casts(races, mode), race_studio.recent_variants(races, layout))
+        got = race_studio.build_race(layout, rnd, recent, race_studio.variety_casts(races, mode), race_studio.recent_variants(races, layout),
+                                     race_studio.pack_next(races, [h.get("winner") for h in races[-race_studio.WINNER_WINDOW:]]))
         if not got:
             continue
         spec, names, key, winner = got
@@ -904,6 +905,8 @@ def race_video(hist_used, slot, layout_order=None, extra=0, tracks=None, sfx_pac
         res["structure"] += race_studio.music_pool_failures(video)  # Codex QA on PR #69: no eligible heavy track = fail closed
         entry = {"key": key, "format": "race", "layout": layout, "racers": [x["name"] for x in spec["racers"]], "winner": winner,
                  "spotlight_palette": palette, "music": track or "procedural", "extra": extra, "variety": mode, "video_id": vid, "date": race_studio.slot_date(slot), "slot": slot, "source": "daily"}
+        if spec.get("script"):
+            entry["script"] = spec["script"]  # Experiment A: which approved variant aired (pack_next reads it)
         if passed(res):
             return video, res, entry
     return None

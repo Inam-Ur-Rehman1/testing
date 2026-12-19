@@ -6,6 +6,8 @@ import io
 import datetime as dt
 import importlib.util
 import json
+import random
+from unittest import mock
 import math
 import os
 import random
@@ -284,7 +286,8 @@ class RaceMetadataTests(unittest.TestCase):
                 self.assertTrue(lines[1].endswith("#shorts #motivation #discipline #mindset #stickman"))
                 self.assertEqual(m["tags"], ["shorts", "motivation", "discipline", "mindset", "stickman"])
                 self.assertTrue(m["pinned_comment"].endswith("?"))
-                self.assertRegex(m["pinned_comment"].lower(), r"pick|bet|win|which one|guess")
+                if not video["race"].get("script"):  # Experiment A's approved pins are reflection questions (ExperimentAPackTests)
+                    self.assertRegex(m["pinned_comment"].lower(), r"pick|bet|win|which one|guess")
 
     def test_licence_line_passes_the_drive_delivery(self):
         video, res, entry = sample("barbell-elimination")
@@ -1824,6 +1827,85 @@ class VThreeUpgradeTests(unittest.TestCase):
         self.assertEqual((z["HUD"]["top"], z["HUD"]["bottom"], z["B"]["top"]), (220, 360, 430))
         self.assertEqual((z["COL"]["left"], z["COL"]["right"], z["above"]), (100, 880, 75))
         self.assertIn("aboveHud", read(f"{RACE_DIR}/fx.tsx"))
+
+
+class ExperimentAPackTests(unittest.TestCase):
+    """Experiment A (Gemini [SCRIPT APPROVED FOR CLAUDE CODE], daily brief Dec 8 2026): the next build-with-haters videos run the
+    3 approved title / script variants in order on the unchanged v3 layout, each once, each through every gate."""
+
+    def test_the_three_variants_air_in_order_on_the_unchanged_layout(self):
+        spec = importlib.util.spec_from_file_location("agd", ROOT / "scripts" / "auto-generate-daily.py")
+        agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(agd)
+        hist, seen = [], []
+        for k in range(36):
+            v, res, e = agd.race_video(hist, f"209901{k // 6 + 1:02d}-{k % 6 * 4:02d}")
+            self.assertTrue(agd.passed(res), res)
+            if v.get("race", {}).get("script"):  # story slots carry no race spec
+                seen.append(v)
+            hist.append(e)
+        self.assertEqual([v["race"]["script"] for v in seen], [p["key"] for p in rs.HATERS_PACK])
+        for v, pk in zip(seen, rs.HATERS_PACK):
+            r = v["race"]
+            self.assertEqual(r["layout"], "build-with-haters")
+            self.assertEqual(v["upload_meta"]["title"], pk["title"] + " #shorts")
+            self.assertLess(len(v["upload_meta"]["title"]), 65)
+            self.assertEqual((r["header"], r["end_prompt"], v["pinned_comment"]), (pk["bet"], pk["end_prompt"], pk["pin"]))
+            self.assertEqual([x["name"] for x in r["racers"]], pk["cast"])
+            self.assertEqual([x.get("out", x.get("slip")) for x in r["racers"]], [4.2, 9.0, 16.6, 13.4])  # the v3 beats, exactly
+            self.assertEqual(r["finish"], 18.3)
+            self.assertAlmostEqual(r["seconds"], 19.3)
+            self.assertEqual([b for x in r["racers"][:3] for b in [(x["bubbles"][0]["at"], x["bubbles"][0]["text"])]], [tuple(b) for b in pk["bubbles"]])
+            self.assertEqual([r["racers"][i]["callout"] for i in (0, 1, 3, 2)], pk["callouts"])
+
+    def test_a_blocked_variant_falls_back_to_a_normal_cast_never_a_later_one(self):
+        # Codex QA of PR #38 (bf14dde): when the next unused variant is blocked, the slot gets a normal cast
+        first, second = rs.HATERS_PACK[0], rs.HATERS_PACK[1]
+        self.assertIs(rs.pack_next([]), first)
+        got = rs.build_race(rs.HATERS, random.Random(7), [first["cast"][3]], set(), (), rs.pack_next([]))  # winner on cooldown
+        spec, names = got[0], got[1]
+        self.assertNotIn("script", spec)
+        self.assertNotIn("PACK", names)
+        self.assertNotEqual([x["name"] for x in spec["racers"]], second["cast"])
+        self.assertIs(rs.pack_next([]), first)  # still next: nothing was consumed
+
+    def test_consumption_is_read_from_full_history_in_every_mode(self):
+        old = [{"format": "race", "key": f"x:{k}"} for k in range(rs.REPEAT_WINDOW + 5)]
+        aired = [{"format": "race", "layout": rs.HATERS, "key": rs.cast_key(rs.HATERS, rs.HATERS_PACK[0]["cast"]), "script": rs.HATERS_PACK[0]["key"]}]
+        self.assertIs(rs.pack_next(aired + old), rs.HATERS_PACK[1])  # aired long ago, outside the rotate window: still used
+        no_tag = [{"format": "race", "key": rs.cast_key(rs.HATERS, p["cast"])} for p in rs.HATERS_PACK[:2]]
+        self.assertIs(rs.pack_next(no_tag), rs.HATERS_PACK[2])  # matched by its exact cast too
+        self.assertIsNone(rs.pack_next(aired + no_tag + [{"script": rs.HATERS_PACK[2]["key"]}]))
+        for mode in rs.VARIETY_MODES:  # reuse ignores every used cast, but never re-picks a pack variant
+            got = rs.build_race(rs.HATERS, random.Random(3), [], rs.variety_casts(aired + old, mode), (), rs.pack_next(aired + no_tag + [{"script": rs.HATERS_PACK[2]["key"]}]))
+            self.assertNotIn("script", got[0], mode)
+
+    def test_the_scripted_winner_keeps_its_cooldown_even_in_reuse(self):
+        # Codex QA of 08370b2: forced through the generator's reuse path with haters-focus pending and FOCUS in the last 7
+        spec = importlib.util.spec_from_file_location("agd", ROOT / "scripts" / "auto-generate-daily.py")
+        agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(agd)
+        first = rs.HATERS_PACK[0]
+        hist = [{"format": "race", "layout": "rope-climb-race", "key": f"rope-climb-race:x{k}", "winner": first["cast"][3] if k == 5 else f"W{k}"} for k in range(6)]
+        with mock.patch.object(rs, "VARIETY_MODES", ("reuse",)):
+            v, res, e = agd.race_video(hist, "20990101-00", [rs.HATERS])
+        self.assertEqual(e["layout"], rs.HATERS)
+        self.assertNotIn("script", e)
+        self.assertNotEqual(e["winner"], first["cast"][3])
+        self.assertIsNone(rs.pack_next(hist, [first["cast"][3]]))
+        self.assertIs(rs.pack_next(hist + [e]), first)  # Focus stays next
+
+    def test_live_history_airs_each_variant_once_in_order(self):
+        live = json.loads((ROOT / "history" / "used-topics.json").read_text(encoding="utf-8"))
+        hist = live if isinstance(live, list) else live.get("used", live.get("history", []))
+        spec = importlib.util.spec_from_file_location("agd", ROOT / "scripts" / "auto-generate-daily.py")
+        agd = importlib.util.module_from_spec(spec); spec.loader.exec_module(agd)
+        hist, aired = list(hist), []
+        for k in range(48):
+            v, res, e = agd.race_video(hist, f"209901{k // 6 + 1:02d}-{k % 6 * 4:02d}")
+            self.assertTrue(agd.passed(res), res)
+            if e.get("script"):
+                aired.append(e["script"])
+            hist.append(e)
+        self.assertEqual(aired, [p["key"] for p in rs.HATERS_PACK])
 
 
 class StoryRotationTests(unittest.TestCase):
