@@ -65,7 +65,10 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "dur": 2.69,
+        "licence": "commercial:starter",
+        "hash": "71acc5295df2"
       },
       {
         "at": 11.9,
@@ -74,7 +77,10 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "dur": 2.19,
+        "licence": "commercial:starter",
+        "hash": "9296036a5af3"
       },
       {
         "at": 17.9,
@@ -83,7 +89,10 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "dur": 1.65,
+        "licence": "commercial:starter",
+        "hash": "ef4c8c4c1aee"
       },
       {
         "at": 21.9,
@@ -92,7 +101,10 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "dur": 1.88,
+        "licence": "commercial:starter",
+        "hash": "fdaefbc52024"
       },
       {
         "at": 28.0,
@@ -101,7 +113,10 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "dur": 2.77,
+        "licence": "commercial:starter",
+        "hash": "da244a5955a8"
       },
       {
         "at": 37.0,
@@ -110,7 +125,10 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "dur": 2.12,
+        "licence": "commercial:starter",
+        "hash": "41c4385549f5"
       },
       {
         "at": 42.6,
@@ -119,7 +137,10 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "dur": 2.43,
+        "licence": "commercial:starter",
+        "hash": "980afc43f7c7"
       },
       {
         "at": 47.6,
@@ -128,16 +149,22 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "dur": 2.04,
+        "licence": "commercial:starter",
+        "hash": "d33ec2066253"
       },
       {
-        "at": 50.6,
+        "at": 50.5,
         "text": "His wife. His three kids.",
         "file": "office-two-coins-9.mp3",
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "dur": 2.43,
+        "licence": "commercial:starter",
+        "hash": "4a3047ca4298"
       },
       {
         "at": 53.3,
@@ -146,11 +173,14 @@
         "gain": 3.2,
         "voice_name": "Adam",
         "voice": "pNInz6obpgDQGcFmaJgB",
-        "model": "eleven_v4"
+        "model": "eleven_v4",
+        "dur": 2.04,
+        "licence": "commercial:starter",
+        "hash": "1c0a34a5486d"
       }
     ],
     "open_hit": 0.17,
-    "master_trim_db": 0.5
+    "master_trim_db": 0.8
   },
   "seo_title": "Two Coins for a Lifetime of Hard Work",
   "pinned_comment": "Who are you really working so hard for?",
