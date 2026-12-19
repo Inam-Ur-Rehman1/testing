@@ -20,12 +20,12 @@ for at in [11.56,11.78,12,14.63,14.82,15.02]: hit(at,670,.038,.12,3)
 hit(16.85,109,.009,1.2,3)
 a[-48000:]*=np.linspace(1,0,48000)[:,None]
 a.tofile('bed.raw')
-gain=0
-for _ in range(5):
-    ff('-i','picture-final.mp4','-f','f32le','-ar','48000','-ac','2','-i','bed.raw','-af',f'volume={gain}dB,alimiter=limit=0.53:level=0:latency=1','-c:v','copy','-c:a','aac','-b:a','256k','-movflags','+faststart','cg-best-worker-a4.mp4')
+gain=4.05
+for _ in range(12):
+    ff('-i','picture-final.mp4','-f','f32le','-ar','48000','-ac','2','-i','bed.raw','-af',f'volume={gain}dB,alimiter=limit=0.53:level=0:latency=1','-c:v','copy','-bsf:v','h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1','-c:a','aac','-b:a','256k','-movflags','+faststart','cg-best-worker-a4.mp4')
     report=ff('-i','cg-best-worker-a4.mp4','-vn','-af','loudnorm=print_format=json','-f','null','-').stderr.decode()
     stats=json.loads(report[report.rindex('{'):report.rindex('}')+1])
     print(stats)
     if round(float(stats['input_i']),1)==-14 and float(stats['input_tp'])<=-2: break
-    gain+=-14-float(stats['input_i'])
+    gain+=2*(-14-float(stats["input_i"]))
 else: raise ValueError('Master outside limits')
