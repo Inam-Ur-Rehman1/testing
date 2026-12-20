@@ -37,6 +37,7 @@ import { deepFoundation } from "./DeepFoundation";
 import { tinyCrack } from "./TinyCrack";
 import { biosphere } from "./Biosphere";
 import { parkinson } from "./Parkinson";
+import { officeTwoCoins } from "./OfficeTwoCoins";
 import { heavyReps } from "./HeavyReps";
 import { workSmart } from "./WorkSmart";
 import { pushup500 } from "./Pushup500";
@@ -87,6 +88,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "cg-the-tiny-crack": tinyCrack,
   "cg-biosphere-stress-wood": biosphere,
   "cg-parkinsons-timer": parkinson,
+  "cg-office-two-coins": officeTwoCoins,
   "cg-heavy-reps": heavyReps,
 };
 

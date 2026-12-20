@@ -32,11 +32,12 @@ type Props = {
   cup?: boolean;
   grip?: {x: number; y: number};
   branded?: boolean;
+  hideArms?: boolean;
 };
 
 export function EditorialCartoonActor({
   frame, outfit, stressed = false, expression, glasses = outfit === 'vest' || outfit === 'jacket',
-  grip, branded = true, headphones = outfit === 'navy', cup = outfit === 'vest',
+  grip, hideArms = false, branded = true, headphones = outfit === 'navy', cup = outfit === 'vest',
 }: Props) {
   const p = pose(frame, stressed);
   const mood = expression ?? p.mood;
@@ -88,7 +89,7 @@ export function EditorialCartoonActor({
         <path d="M0 17 L-9 33 L6 33" fill="none" strokeWidth="5"/>
         <Mouth mood={mood} frame={frame}/>
       </g>
-      {[-1, 1].map(side => {
+      {!hideArms && [-1, 1].map(side => {
         const x = grip?.x ?? (side === -1 && cup ? 128 : hand);
         const y = grip?.y ?? (side === 1 || stressed ? lift : 302);
         return <g key={side} transform={`scale(${side} 1)`}>
