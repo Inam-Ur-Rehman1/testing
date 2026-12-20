@@ -1,0 +1,204 @@
+{
+  "id": "cg-office-two-coins",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "cool-cyan",
+  "audio": "score-cg-office-two-coins.mp3",
+  "title": "TWO COINS",
+  "reference": {
+    "id": "OWNER_EXACT_STORY_LOCK_DEC20_OFFICE",
+    "seconds": 56
+  },
+  "race": {
+    "layout": "cg-office-two-coins",
+    "seconds": 56,
+    "header": "",
+    "finish": 47.0,
+    "prompt_at": 53.3,
+    "end_prompt": "ALL THE YEARS HE MISSED",
+    "resets": [],
+    "racers": [
+      {
+        "name": "WORKER",
+        "role": "steady",
+        "color": "55,218,244",
+        "winner": true
+      },
+      {
+        "name": "MANAGER",
+        "role": "surge",
+        "color": "255,159,55"
+      },
+      {
+        "name": "BOSS",
+        "role": "surge",
+        "color": "239,68,68"
+      }
+    ],
+    "music": {
+      "seed": 2012,
+      "track": "score-cg-office-two-coins.mp3"
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "rep",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "at": 0.15,
+        "text": "Every key he pressed made them richer.",
+        "file": "office-two-coins-1.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.69,
+        "licence": "commercial:starter",
+        "hash": "71acc5295df2"
+      },
+      {
+        "at": 11.9,
+        "text": "His share? Two coins.",
+        "file": "office-two-coins-2.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.19,
+        "licence": "commercial:starter",
+        "hash": "9296036a5af3"
+      },
+      {
+        "at": 17.9,
+        "text": "So he worked harder.",
+        "file": "office-two-coins-3.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.65,
+        "licence": "commercial:starter",
+        "hash": "ef4c8c4c1aee"
+      },
+      {
+        "at": 21.9,
+        "text": "It only filled their bags.",
+        "file": "office-two-coins-4.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.88,
+        "licence": "commercial:starter",
+        "hash": "fdaefbc52024"
+      },
+      {
+        "at": 28.0,
+        "text": "Seasons passed. Then years.",
+        "file": "office-two-coins-5.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.77,
+        "licence": "commercial:starter",
+        "hash": "da244a5955a8"
+      },
+      {
+        "at": 37.0,
+        "text": "The manager got a luxury car.",
+        "file": "office-two-coins-6.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.12,
+        "licence": "commercial:starter",
+        "hash": "41c4385549f5"
+      },
+      {
+        "at": 42.6,
+        "text": "He got a trophy. And a clap.",
+        "file": "office-two-coins-7.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.43,
+        "licence": "commercial:starter",
+        "hash": "980afc43f7c7"
+      },
+      {
+        "at": 47.6,
+        "text": "Then he turned the photo around.",
+        "file": "office-two-coins-8.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.04,
+        "licence": "commercial:starter",
+        "hash": "d33ec2066253"
+      },
+      {
+        "at": 50.5,
+        "text": "His wife. His three kids.",
+        "file": "office-two-coins-9.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.43,
+        "licence": "commercial:starter",
+        "hash": "4a3047ca4298"
+      },
+      {
+        "at": 53.3,
+        "text": "All the years he missed.",
+        "file": "office-two-coins-10.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.04,
+        "licence": "commercial:starter",
+        "hash": "1c0a34a5486d"
+      }
+    ],
+    "open_hit": 0.17,
+    "master_trim_db": 0.8
+  },
+  "seo_title": "Two Coins for a Lifetime of Hard Work",
+  "pinned_comment": "Who are you really working so hard for?",
+  "scenes": [],
+  "hashtags": [
+    "#motivation",
+    "#worklifebalance",
+    "#family"
+  ],
+  "upload_meta": {
+    "title": "Two Coins for a Lifetime of Hard Work",
+    "description": "Every key he pressed made them richer. He got two coins, a trophy and a clap, and missed the years that mattered. #motivation #worklifebalance #family",
+    "tags": [
+      "motivation",
+      "work life balance",
+      "family"
+    ],
+    "pinned_comment": "Who are you really working so hard for?"
+  },
+  "description": "Every key he pressed made them richer. He got two coins, a trophy and a clap, and missed the years that mattered. #motivation #worklifebalance #family"
+}

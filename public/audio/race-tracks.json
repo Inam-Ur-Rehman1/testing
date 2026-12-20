@@ -338,6 +338,23 @@
       "sha256": "fad2f159eec57dd6849aeae9030ab47ded48376070677183e7d9269a927980c7"
     },
     {
+      "file": "score-cg-office-two-coins.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 56.0,
+      "music_length_ms": 56000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. Original dark emotional cinematic piano, 86 BPM, deep atmospheric cello. Sparse melancholic chords and quiet heartbeat sub bass from 0 to 20 seconds, measured rhythmic strings and percussion from 20 to 38 seconds, a cold half-second breathing space at 40 seconds, restrained low brass and assured piano resolution from 42 to 52 seconds, and a sparse piano tail from 52 to 56 seconds for the opening loop. Instrumental only. No sung or spoken vocals.",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-17",
+      "sha256": "3b747d88d8b9cd95107982065d5ee6badc509d3557e417229c5ec75547f4e060",
+      "pre_arrangement_sha256": "8207fd7a5f3ce143211401d5e2d2b07db6fea0c07283556afcf5bfe1866fc5af",
+      "loudness_lufs": -11.2,
+      "arrangement": "Byte-identical copy of the approved Dec 17 score (no new generation: 288 ElevenLabs credits left until Jan 2). Its 40 s breath lands under the car key, its 52 s motif reprise on the final close-up.",
+      "reused_from": "score-cg-who-clapped-when-you-fell.mp3"
+    },
+    {
       "file": "score-cg-zeigarnik-start.mp3",
       "source": "elevenlabs:music",
       "model": "music_v2",
