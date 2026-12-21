@@ -1,7 +1,7 @@
 import React from 'react';
 import { ramp } from './timeline';
 
-export function Figure({ f, left, open, tear, emotion, phone = 0 }: { f: number; left: boolean; open: number; tear: number; emotion?: number; phone?: number }) {
+export function Figure({ f, left, open, tear, emotion, phone = 0, smile = 0 }: { f: number; left: boolean; open: number; tear: number; emotion?: number; phone?: number; smile?: number }) {
   const id = left ? 'ash' : 'onyx';
   const breath = Math.sin(f * 0.032 + (left ? 0 : 1.7));
   const blink = Math.min(1, Math.abs(((f + (left ? 76 : 205)) % (left ? 246 : 288)) - 10) / 6);
@@ -97,7 +97,7 @@ export function Figure({ f, left, open, tear, emotion, phone = 0 }: { f: number;
           </g>
         ))}
         <path
-          d={`M7 71Q30 ${left ? 57 : 77} 56 68Q29 ${(left ? 57 : 77) + open * 54} 7 71Z`}
+          d={`M7 71Q30 ${left ? 57 + smile * 29 : 77} 56 68Q29 ${(left ? 57 + smile * 29 : 77) + open * 54} 7 71Z`}
           fill="#130e13"
           stroke={left ? '#161318' : '#b6a18b'}
           strokeWidth={left ? 5 : 3}
