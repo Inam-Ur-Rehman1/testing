@@ -1,0 +1,364 @@
+{
+  "seconds": 110,
+  "cup": "A",
+  "sips": [
+    4.3,
+    28,
+    81
+  ],
+  "setting": "Option 7. Two seated figures, green pendant, CoachFlow brass plaque, tiled wall, plain mug and folder.",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "start": 0.0,
+      "duration_sec": 3.8,
+      "speaker": "A",
+      "tts_text": "How come I always end up apologizing first?",
+      "caption_text": "How come I always end up apologizing first?",
+      "visual_cue": "A speaks at the desk. A's brows knit, a firmer open palm",
+      "acts": [
+        "protest"
+      ]
+    },
+    {
+      "scene_id": "02",
+      "start": 3.8,
+      "duration_sec": 4.2,
+      "speaker": "B",
+      "tts_text": "Because the silence scares you more than taking the blame.",
+      "caption_text": "Because the silence scares you more than taking the blame.",
+      "visual_cue": "B speaks at the desk.  A lifts mug at 4.3s and sips at 5.28s.",
+      "acts": []
+    },
+    {
+      "scene_id": "03",
+      "start": 8.0,
+      "duration_sec": 3.0,
+      "speaker": "A",
+      "tts_text": "I didn't do anything wrong.",
+      "caption_text": "I didn't do anything wrong.",
+      "visual_cue": "A speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "04",
+      "start": 11.0,
+      "duration_sec": 1.5,
+      "speaker": "B",
+      "tts_text": "I know that.",
+      "caption_text": "I know that.",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "05",
+      "start": 12.5,
+      "duration_sec": 3.0,
+      "speaker": "A",
+      "tts_text": "Then why do I feel like I lost?",
+      "caption_text": "Then why do I feel like I lost?",
+      "visual_cue": "A speaks at the desk. A's gesture hand sinks to the desk",
+      "acts": [
+        "lower"
+      ]
+    },
+    {
+      "scene_id": "06",
+      "start": 15.5,
+      "duration_sec": 4.5,
+      "speaker": "B",
+      "tts_text": "You gave up your side of the story so they'd speak to you again.",
+      "caption_text": "You gave up your side of the story so they'd speak to you again.",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "07",
+      "start": 20.0,
+      "duration_sec": 2.0,
+      "speaker": "A",
+      "tts_text": "Isn't that making peace?",
+      "caption_text": "Isn't that making peace?",
+      "visual_cue": "A speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "08",
+      "start": 22.0,
+      "duration_sec": 3.0,
+      "speaker": "B",
+      "tts_text": "It's making the room quiet.",
+      "caption_text": "It's making the room quiet.",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "09",
+      "start": 25.0,
+      "duration_sec": 2.0,
+      "speaker": "A",
+      "tts_text": "How are those different?",
+      "caption_text": "How are those different?",
+      "visual_cue": "A speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "10",
+      "start": 27.0,
+      "duration_sec": 6.0,
+      "speaker": "B",
+      "tts_text": "When there's peace, both of you feel safe. Silence only takes one person backing down.",
+      "caption_text": "When there's peace, both of you feel safe. Silence only takes one person backing down.",
+      "visual_cue": "B speaks at the desk.  A lifts mug at 28s and sips at 28.98s.",
+      "acts": []
+    },
+    {
+      "scene_id": "11",
+      "start": 33.0,
+      "duration_sec": 2.0,
+      "speaker": "A",
+      "tts_text": "Who felt safe this time?",
+      "caption_text": "Who felt safe this time?",
+      "visual_cue": "A speaks at the desk. A's sad face starts",
+      "acts": [
+        "sad"
+      ]
+    },
+    {
+      "scene_id": "12",
+      "start": 35.0,
+      "duration_sec": 1.5,
+      "speaker": "B",
+      "tts_text": "It wasn't you.",
+      "caption_text": "It wasn't you.",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "13",
+      "start": 36.5,
+      "duration_sec": 2.5,
+      "speaker": "A",
+      "tts_text": "I just wanted the argument to end.",
+      "caption_text": "I just wanted the argument to end.",
+      "visual_cue": "A speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "14",
+      "start": 39.0,
+      "duration_sec": 4.5,
+      "speaker": "B",
+      "tts_text": "Wanting peace is fine. Why should you pay for it alone?",
+      "caption_text": "Wanting peace is fine. Why should you pay for it alone?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "15",
+      "start": 43.5,
+      "duration_sec": 3.5,
+      "speaker": "A",
+      "tts_text": "If I quit saying sorry, they might walk away.",
+      "caption_text": "If I quit saying sorry, they might walk away.",
+      "visual_cue": "A speaks at the desk. A's open hand comes back up",
+      "acts": [
+        "raise"
+      ]
+    },
+    {
+      "scene_id": "16",
+      "start": 47.0,
+      "duration_sec": 3.0,
+      "speaker": "B",
+      "tts_text": "Then you'll know what was keeping them here.",
+      "caption_text": "Then you'll know what was keeping them here.",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "17",
+      "start": 50.0,
+      "duration_sec": 2.2,
+      "speaker": "A",
+      "tts_text": "That scares me.",
+      "caption_text": "That scares me.",
+      "visual_cue": "A speaks at the desk. A's shoulders drop",
+      "acts": [
+        "sigh"
+      ]
+    },
+    {
+      "scene_id": "18",
+      "start": 52.2,
+      "duration_sec": 4.1,
+      "speaker": "B",
+      "tts_text": "More than taking the blame for the rest of your life?",
+      "caption_text": "More than taking the blame for the rest of your life?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "19",
+      "start": 56.3,
+      "duration_sec": 2.2,
+      "speaker": "A",
+      "tts_text": "No. I guess not.",
+      "caption_text": "No. I guess not.",
+      "visual_cue": "A speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "20",
+      "start": 58.5,
+      "duration_sec": 6.5,
+      "speaker": "B",
+      "tts_text": "It's called people pleasing. You start out trying to be kind. Then you're doing it out of fear.",
+      "caption_text": "It's called people pleasing. You start out trying to be kind. Then you're doing it out of fear.",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "21",
+      "start": 65.0,
+      "duration_sec": 2.5,
+      "speaker": "A",
+      "tts_text": "What can I do instead?",
+      "caption_text": "What can I do instead?",
+      "visual_cue": "A speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "22",
+      "start": 67.5,
+      "duration_sec": 3.5,
+      "speaker": "B",
+      "tts_text": "Tell them what happened. Give them a moment to answer.",
+      "caption_text": "Tell them what happened. Give them a moment to answer.",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "23",
+      "start": 71.0,
+      "duration_sec": 2.0,
+      "speaker": "A",
+      "tts_text": "What if they're angry?",
+      "caption_text": "What if they're angry?",
+      "visual_cue": "A speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "24",
+      "start": 73.0,
+      "duration_sec": 5.0,
+      "speaker": "B",
+      "tts_text": "They can be upset. You don't have to rush in and fix it.",
+      "caption_text": "They can be upset. You don't have to rush in and fix it.",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "25",
+      "start": 78.0,
+      "duration_sec": 2.0,
+      "speaker": "A",
+      "tts_text": "Isn't that a little cold?",
+      "caption_text": "Isn't that a little cold?",
+      "visual_cue": "A speaks at the desk. A's brows knit, a firmer open palm",
+      "acts": [
+        "protest"
+      ]
+    },
+    {
+      "scene_id": "26",
+      "start": 80.0,
+      "duration_sec": 11.0,
+      "speaker": "B",
+      "tts_text": "It's honest. You're allowed to have limits. People who care will meet you halfway. Some people only liked it when you stayed quiet.",
+      "caption_text": "It's honest. You're allowed to have limits. People who care will meet you halfway. Some people only liked it when you stayed quiet.",
+      "visual_cue": "B speaks at the desk.  A lifts mug at 81s and sips at 81.98s.",
+      "acts": []
+    },
+    {
+      "scene_id": "27",
+      "start": 91.0,
+      "duration_sec": 3.0,
+      "speaker": "A",
+      "tts_text": "Will it ever feel easier?",
+      "caption_text": "Will it ever feel easier?",
+      "visual_cue": "A speaks at the desk. A settles",
+      "acts": [
+        "calm"
+      ]
+    },
+    {
+      "scene_id": "28",
+      "start": 94.0,
+      "duration_sec": 4.0,
+      "speaker": "B",
+      "tts_text": "Each time you stop making yourself smaller, you stand a little taller.",
+      "caption_text": "Each time you stop making yourself smaller, you stand a little taller.",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "29",
+      "start": 98.0,
+      "duration_sec": 2.0,
+      "speaker": "A",
+      "tts_text": "Wait. Who are you?",
+      "caption_text": "Wait. Who are you?",
+      "visual_cue": "A speaks at the desk. A looks up, puzzled",
+      "acts": [
+        "lookup"
+      ]
+    },
+    {
+      "scene_id": "30",
+      "start": 100.0,
+      "duration_sec": 2.0,
+      "speaker": "B",
+      "tts_text": "Look at your feet.",
+      "caption_text": "Look at your feet.",
+      "visual_cue": "B speaks at the desk. A looks down at the desk",
+      "acts": [
+        "lookdown"
+      ]
+    },
+    {
+      "scene_id": "31",
+      "start": 102.0,
+      "duration_sec": 2.0,
+      "speaker": "A",
+      "tts_text": "You're my shadow?",
+      "caption_text": "You're my shadow?",
+      "visual_cue": "A speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "32",
+      "start": 104.0,
+      "duration_sec": 3.0,
+      "speaker": "B",
+      "tts_text": "You can only see me when you're in the light.",
+      "caption_text": "You can only see me when you're in the light.",
+      "visual_cue": "B speaks at the desk. A looks up, puzzled",
+      "acts": [
+        "lookup"
+      ]
+    },
+    {
+      "scene_id": "33",
+      "start": 107.0,
+      "duration_sec": 3.0,
+      "speaker": "A",
+      "tts_text": "Then I'll stand here more often.",
+      "caption_text": "Then I'll stand here more often.",
+      "visual_cue": "A speaks at the desk. both smile, A's eyes soften",
+      "acts": [
+        "relief"
+      ]
+    }
+  ]
+}
