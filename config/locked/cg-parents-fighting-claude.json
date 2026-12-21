@@ -23,6 +23,20 @@
   "content_check": {
     "banned_hits": []
   },
+  "pronunciation_check": {
+    "map_entries": 3,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.78,
+    "fails": []
+  },
   "scenes": [
     {
       "scene_id": "01",
@@ -31,7 +45,8 @@
       "duration_sec": 3.37,
       "tts_text": "Last night I heard my parents fighting about me.",
       "caption_text": "Last night I heard my parents fighting about me",
-      "visual_cue": "A (grey hero, left) speaks with an open palm"
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "02",
@@ -40,7 +55,8 @@
       "duration_sec": 1.49,
       "tts_text": "About you?",
       "caption_text": "About you",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.3
     },
     {
       "scene_id": "03",
@@ -49,7 +65,8 @@
       "duration_sec": 3.0,
       "tts_text": "Through the wall. Just like when I was twelve.",
       "caption_text": "Through the wall Just like when I was twelve",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; A's sad face starts"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's sad face starts",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "04",
@@ -58,7 +75,8 @@
       "duration_sec": 1.52,
       "tts_text": "What happened?",
       "caption_text": "What happened",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.3
     },
     {
       "scene_id": "05",
@@ -67,7 +85,8 @@
       "duration_sec": 4.0,
       "tts_text": "I lost my job two weeks ago. I didn't tell anyone.",
       "caption_text": "I lost my job two weeks ago I didn't tell anyone",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; A's shoulders drop"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's shoulders drop",
+      "buffer_sec": 1.12
     },
     {
       "scene_id": "06",
@@ -76,7 +95,8 @@
       "duration_sec": 1.75,
       "tts_text": "And yesterday?",
       "caption_text": "And yesterday",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "07",
@@ -85,7 +105,8 @@
       "duration_sec": 5.51,
       "tts_text": "Yesterday I packed the car and drove four hours home. Didn't even call first.",
       "caption_text": "Yesterday I packed the car and drove four hours home Didn't even call first",
-      "visual_cue": "A (grey hero, left) speaks with an open palm"
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "08",
@@ -94,7 +115,8 @@
       "duration_sec": 1.93,
       "tts_text": "How did they take it?",
       "caption_text": "How did they take it",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "09",
@@ -103,7 +125,8 @@
       "duration_sec": 5.09,
       "tts_text": "Mom hugged me at the door. Dad just took my bag. Nobody said a word.",
       "caption_text": "Mom hugged me at the door Dad just took my bag Nobody said a word",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; B sips from the plain mug at 30.94 s (sip SFX 31.92 s)"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; B sips from the plain mug at 30.94 s (sip SFX 31.92 s)",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "10",
@@ -112,7 +135,8 @@
       "duration_sec": 2.17,
       "tts_text": "That sounds okay.",
       "caption_text": "That sounds okay",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.3
     },
     {
       "scene_id": "11",
@@ -121,7 +145,8 @@
       "duration_sec": 5.77,
       "tts_text": "That's what I thought. Then, around midnight... Mom's voice. Dad's voice. My name.",
       "caption_text": "That's what I thought Then around midnight Mom's voice Dad's voice My name",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "12",
@@ -130,7 +155,8 @@
       "duration_sec": 1.78,
       "tts_text": "What were they saying?",
       "caption_text": "What were they saying",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.3
     },
     {
       "scene_id": "13",
@@ -139,7 +165,8 @@
       "duration_sec": 6.03,
       "tts_text": "I didn't want to know. I put a pillow over my head. I'm twenty four, and I hid under a pillow.",
       "caption_text": "I didn't want to know I put a pillow over my head I'm twenty four and I hid under a pillow",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; a tear wells in A's eye and rolls"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a tear wells in A's eye and rolls",
+      "buffer_sec": 1.12
     },
     {
       "scene_id": "14",
@@ -148,7 +175,8 @@
       "duration_sec": 2.22,
       "tts_text": "So you never found out?",
       "caption_text": "So you never found out",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "15",
@@ -157,7 +185,8 @@
       "duration_sec": 4.15,
       "tts_text": "I did, this morning. Dad texted me... from downstairs.",
       "caption_text": "I did this morning Dad texted me from downstairs",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles; B sips from the plain mug at 60.06 s (sip SFX 61.04 s)"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles; B sips from the plain mug at 60.06 s (sip SFX 61.04 s)",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "16",
@@ -166,7 +195,8 @@
       "duration_sec": 2.77,
       "tts_text": "He texted you from downstairs?",
       "caption_text": "He texted you from downstairs",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "17",
@@ -175,7 +205,8 @@
       "duration_sec": 1.88,
       "tts_text": "Yeah. That's my dad.",
       "caption_text": "Yeah That's my dad",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "18",
@@ -184,7 +215,8 @@
       "duration_sec": 1.54,
       "tts_text": "What did it say?",
       "caption_text": "What did it say",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "19",
@@ -193,7 +225,8 @@
       "duration_sec": 8.05,
       "tts_text": "They were fighting about my sheets. Mom wanted to put fresh ones on. Dad said, leave them. He'll want the old ones.",
       "caption_text": "They were fighting about my sheets Mom wanted to put fresh ones on Dad said leave them He'll want the old ones",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; B sips from the plain mug at 73.52 s (sip SFX 74.50 s)"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; B sips from the plain mug at 73.52 s (sip SFX 74.50 s)",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "20",
@@ -202,7 +235,8 @@
       "duration_sec": 1.91,
       "tts_text": "That was the fight?",
       "caption_text": "That was the fight",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks up, puzzled"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks up, puzzled",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "21",
@@ -211,7 +245,8 @@
       "duration_sec": 1.85,
       "tts_text": "That was the whole fight.",
       "caption_text": "That was the whole fight",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "22",
@@ -220,7 +255,8 @@
       "duration_sec": 1.85,
       "tts_text": "What else did he write?",
       "caption_text": "What else did he write",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.3
     },
     {
       "scene_id": "23",
@@ -229,7 +265,8 @@
       "duration_sec": 11.15,
       "tts_text": "Losing a job isn't losing at life. Sleep as long as you need. I'm making eggs. You don't need a plan to come down for breakfast. I'm proud of you either way.",
       "caption_text": "Losing a job isn't losing at life Sleep as long as you need I'm making eggs You don't need a plan to come down for breakfast I'm proud of you either way",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; a tear wells in A's eye and rolls; A's sad face starts"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a tear wells in A's eye and rolls; A's sad face starts",
+      "buffer_sec": 1.12
     },
     {
       "scene_id": "24",
@@ -238,7 +275,8 @@
       "duration_sec": 1.78,
       "tts_text": "Did you go down?",
       "caption_text": "Did you go down",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "25",
@@ -247,7 +285,8 @@
       "duration_sec": 6.32,
       "tts_text": "Not yet. I'm sitting on the stairs. I can smell the eggs. I've been sitting here twenty minutes.",
       "caption_text": "Not yet I'm sitting on the stairs I can smell the eggs I've been sitting here twenty minutes",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; B sips from the plain mug at 105.65 s (sip SFX 106.63 s)"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; B sips from the plain mug at 105.65 s (sip SFX 106.63 s)",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "26",
@@ -256,7 +295,8 @@
       "duration_sec": 1.28,
       "tts_text": "Why not?",
       "caption_text": "Why not",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.3
     },
     {
       "scene_id": "27",
@@ -265,7 +305,8 @@
       "duration_sec": 4.81,
       "tts_text": "Because I left this house to become somebody... and I came back with nothing.",
       "caption_text": "Because I left this house to become somebody and I came back with nothing",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "28",
@@ -274,7 +315,8 @@
       "duration_sec": 6.77,
       "tts_text": "Man, your dad argued with your mom over bed sheets for you. You really think he cares about the job?",
       "caption_text": "Man your dad argued with your mom over bed sheets for you You really think he cares about the job",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's gesture hand sinks to the desk"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's gesture hand sinks to the desk",
+      "buffer_sec": 1.3
     },
     {
       "scene_id": "29",
@@ -283,7 +325,8 @@
       "duration_sec": 1.96,
       "tts_text": "He kept my old sheets.",
       "caption_text": "He kept my old sheets",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; A's open hand comes back up; both smile, A's eyes soften; A settles"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's open hand comes back up; both smile, A's eyes soften; A settles",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "30",
@@ -292,7 +335,8 @@
       "duration_sec": 3.21,
       "tts_text": "Go eat your eggs. They're getting cold.",
       "caption_text": "Go eat your eggs They're getting cold",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "31",
@@ -301,7 +345,8 @@
       "duration_sec": 0.94,
       "tts_text": "Yeah.",
       "caption_text": "Yeah",
-      "visual_cue": "A (grey hero, left) speaks with an open palm"
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.78
     },
     {
       "scene_id": "32",
@@ -310,7 +355,8 @@
       "duration_sec": 6.92,
       "tts_text": "Some of you just thought, that's my dad. And some of you thought, I'd give anything for that. Which one are you?",
       "caption_text": "Some of you just thought that's my dad And some of you thought I'd give anything for that Which one are you",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.99
     }
   ]
 }

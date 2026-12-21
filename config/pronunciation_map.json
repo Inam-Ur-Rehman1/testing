@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "about": "Shared Kokoro-82M pronunciation regression dictionary (owner repo upgrade, Dec 21 2026, 5:17 PM PKT). Every verified mispronunciation, homophone, brand name, acronym or number fix goes here once, so every builder and account catches it before voicing. scripts/dialogue-gates.py checks every tts_text against it at pre-TTS (`pretts`) and STAGE 2.5 (`lock`). scope: phrase = the words anywhere in a line (case-insensitive, word boundaries); line = the whole spoken line is exactly this. Add an entry with the fix you verified with Whisper (STAGE 3.5), the video it came from and the date.",
+  "entries": [
+    {
+      "id": "a-loan",
+      "match": "a loan",
+      "scope": "phrase",
+      "use": "a debt",
+      "why": "Kokoro runs 'a loan' together, and Whisper hears 'alone' ('like a loan' → 'like alone').",
+      "found_in": "cg-stopped-asking-help-claude (#6)",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "want-a-fight",
+      "match": "want a fight",
+      "scope": "phrase",
+      "use": "want to fight",
+      "why": "Kokoro swallows the article, and Whisper hears 'want to fight' or 'wanna fight'.",
+      "found_in": "cg-always-sorry-first-claude (#5)",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "bare-why",
+      "match": "why?",
+      "scope": "line",
+      "use": "Why not?",
+      "why": "A one-word 'Why?' line from bm_george / am_michael is clipped and heard as 'wise' or 'why'd'. Keep the line two words or longer (contextual watch-phrase).",
+      "found_in": "cg-parents-fighting-claude (#4)",
+      "date": "2026-12-21"
+    }
+  ]
+}

@@ -293,7 +293,13 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   for #6; any other id fails). `sip_lines` (1-based) pins the sips to the assigned lines; a row's 4th field `{"caption": …}`
   shows a Stage 2.5 caption_text that differs from the spoken tts_text (timed from the spoken words, `caption_words`);
   `{"pause_after": s}` adds room after a line. The Gemini-locked script lives in `config/dark-lamp/locked/<id>.json`.
-- **Option 7 set (owner, Dec 21 2026, 2:46–2:50 PM PKT) — mandatory for every new / not-yet-rendered dialogue:** script
+- **Setting + CoachFlow text (owner, Dec 21 2026, 5:11 PM PKT) — every future video:** the exact word "CoachFlow" legible
+  at phone size in every setting (plaque / sign / bench / wall, clear of characters and captions), and a minimal setting chosen
+  for the script's tone (2–3 prominent background elements, same stickmen, dark cinematic lighting; e.g. rainy window + dim
+  lamp for loneliness, dark living room for family tension, moonlit bench for friendship, bare bulb basement for overthinking,
+  rooftop for heartbreak, mountain campfire for hardship, Option 7 for deep confessions). This replaces "Option 7 every time";
+  the cup + 1–5 listener-only sips + sip SFX still apply to every two-figure dialogue. Record the setting in the storyboard.
+- **Option 7 set (owner, Dec 21 2026, 2:46–2:50 PM PKT) — deep confessions (was: every dialogue):** script
   `"set": "option7"` + `"cup": "A" | "B"` → `Basement.tsx` (seated side-on across a worn desk, green metal pendant, legible brass
   "CoachFlow" plaque below it, burgundy paint over aged cream tiles, pipes, a fan on a filing cabinet, a folder and a plain mug).
   The figure beside the mug takes 1–5 sips (`race.sips`, placed by `dark-lamp-fixture.py` only inside the other figure's calm
@@ -305,7 +311,11 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   `/tmp/kvenv/bin/python scripts/dialogue-gates.py diff config/fixtures/<id>.json` (STAGE 3.5: per-clip Whisper 3-way diff
   tts_text ↔ transcript ↔ caption_text; fix any dropped / misheard word by re-wording and re-voicing) BEFORE the full render,
   and again with `--master output/<id>.mp4` after it (ffprobe, -14.0 LUFS / ≤ -2.0 dBTP, no silence > 1.5 s). Report:
-  `docs/qa/<id>-stage35.md`. Never run the unit tests while a temporary `scripts.json` is in place (a voice test prunes
+  `docs/qa/<id>-stage35.md`. **Pronunciation map + buffer (owner, Dec 21 2026, 5:17 PM PKT):** every verified Kokoro
+  mispronunciation / homophone / acronym / number fix goes into `config/pronunciation_map.json` (`match`, `scope` phrase | line,
+  `use`, `why`, `found_in`, `date`); `dialogue-gates.py pretts config/dark-lamp/<id>.json` (also run by `dark-lamp-fixture.py`
+  before it writes a fixture) and `lock` fail on any known pitfall, and `lock` needs >= 0.3 s of air after every line
+  (`SCENE_BUFFER` 0.3–0.5 s target, `END_TAIL` 1.5 s after the last). Never run the unit tests while a temporary `scripts.json` is in place (a voice test prunes
   `public/voiceovers` against it). **CI:** `.github/workflows/dialogue-gates.yml` re-runs `lock` (the committed locked
   JSON must match) and the per-clip `diff` on every PR that touches a voiced dialogue fixture, its script, its locked JSON or one
   of its clips (no render, no artifact); the `--master` checks stay local because they need the rendered MP4.

@@ -19,6 +19,20 @@
   "content_check": {
     "banned_hits": []
   },
+  "pronunciation_check": {
+    "map_entries": 3,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 1.24,
+    "fails": []
+  },
   "scenes": [
     {
       "scene_id": "01",
@@ -27,7 +41,8 @@
       "duration_sec": 3.21,
       "tts_text": "Why do you never ask anybody for help?",
       "caption_text": "Why do you never ask anybody for help",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 2.3
     },
     {
       "scene_id": "02",
@@ -36,7 +51,8 @@
       "duration_sec": 2.48,
       "tts_text": "Because doing it alone is cheaper.",
       "caption_text": "Because doing it alone is cheaper",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 1.24
     },
     {
       "scene_id": "03",
@@ -45,7 +61,8 @@
       "duration_sec": 1.8,
       "tts_text": "Cheaper than what?",
       "caption_text": "Cheaper than what",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.24
     },
     {
       "scene_id": "04",
@@ -54,7 +71,8 @@
       "duration_sec": 4.62,
       "tts_text": "Than paying it back for six months with guilt every time they sigh.",
       "caption_text": "Than paying it back for six months with guilt every time they sigh",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; B sips from the plain mug at 13.02 s (sip SFX 14.00 s)"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; B sips from the plain mug at 13.02 s (sip SFX 14.00 s)",
+      "buffer_sec": 1.24
     },
     {
       "scene_id": "05",
@@ -63,7 +81,8 @@
       "duration_sec": 2.98,
       "tts_text": "When did help start feeling like a debt?",
       "caption_text": "When did help start feeling like a debt",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 2.3
     },
     {
       "scene_id": "06",
@@ -72,7 +91,8 @@
       "duration_sec": 5.12,
       "tts_text": "The first time someone used my worst week against me in an argument.",
       "caption_text": "The first time someone used my worst week against me in an argument",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; A's sad face starts; A looks down at the desk"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's sad face starts; A looks down at the desk",
+      "buffer_sec": 1.24
     },
     {
       "scene_id": "07",
@@ -81,7 +101,8 @@
       "duration_sec": 3.24,
       "tts_text": "So you built a wall and called it strength.",
       "caption_text": "So you built a wall and called it strength",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.24
     },
     {
       "scene_id": "08",
@@ -90,7 +111,8 @@
       "duration_sec": 4.7,
       "tts_text": "Yeah. Nobody can drop you if you never hand them anything to carry.",
       "caption_text": "Yeah Nobody can drop you if you never hand them anything to carry",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; B sips from the plain mug at 35.00 s (sip SFX 35.98 s)"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; B sips from the plain mug at 35.00 s (sip SFX 35.98 s)",
+      "buffer_sec": 1.24
     },
     {
       "scene_id": "09",
@@ -99,7 +121,8 @@
       "duration_sec": 4.57,
       "tts_text": "Wait. You helped three people move last year without keeping score.",
       "caption_text": "Wait You helped three people move last year without keeping score",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.24
     },
     {
       "scene_id": "10",
@@ -108,7 +131,8 @@
       "duration_sec": 3.32,
       "tts_text": "That is different. I wanted them to feel safe.",
       "caption_text": "That is different I wanted them to feel safe",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled; A settles"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled; A settles",
+      "buffer_sec": 1.24
     },
     {
       "scene_id": "11",
@@ -117,7 +141,8 @@
       "duration_sec": 5.49,
       "tts_text": "Then maybe help is not a debt. Maybe you were just borrowing from the wrong people.",
       "caption_text": "Then maybe help is not a debt Maybe you were just borrowing from the wrong people",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.24
     },
     {
       "scene_id": "12",
@@ -126,7 +151,8 @@
       "duration_sec": 2.8,
       "tts_text": "How do I even know who is safe to ask?",
       "caption_text": "How do I even know who is safe to ask",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; B sips from the plain mug at 58.04 s (sip SFX 59.02 s)"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; B sips from the plain mug at 58.04 s (sip SFX 59.02 s)",
+      "buffer_sec": 1.24
     },
     {
       "scene_id": "13",
@@ -135,7 +161,8 @@
       "duration_sec": 7.03,
       "tts_text": "Watch what happens after you say no once. Safe people stay calm. Scorekeepers keep receipts.",
       "caption_text": "Watch what happens after you say no once Safe people stay calm Scorekeepers keep receipts",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 2.3
     },
     {
       "scene_id": "14",
@@ -144,7 +171,8 @@
       "duration_sec": 3.06,
       "tts_text": "So I do not have to carry all of this tonight?",
       "caption_text": "So I don't have to carry all of this tonight?",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; both smile, A's eyes soften; A looks up, puzzled"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; both smile, A's eyes soften; A looks up, puzzled",
+      "buffer_sec": 1.24
     },
     {
       "scene_id": "15",
@@ -153,7 +181,8 @@
       "duration_sec": 4.99,
       "tts_text": "Not tonight. Start with one honest text and let someone show up.",
       "caption_text": "Not tonight Start with one honest text and let someone show up",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.24
     },
     {
       "scene_id": "16",
@@ -162,7 +191,8 @@
       "duration_sec": 2.64,
       "tts_text": "Okay. I can try one sentence.",
       "caption_text": "Okay I can try one sentence",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 1.24
     },
     {
       "scene_id": "17",
@@ -171,7 +201,8 @@
       "duration_sec": 3.58,
       "tts_text": "That is enough. Say it while the room is quiet.",
       "caption_text": "That is enough Say it while the room is quiet",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.95
     }
   ]
 }
