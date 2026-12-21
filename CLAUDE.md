@@ -8,6 +8,10 @@ delivered to Google Drive.
 **Delivery = the MP4 + a matching `<video-id>.json`** (same base name, character for character) holding
 `{"title", "description", "tags", "pinned_comment"}` for the owner's Google Apps Script YouTube uploader (it reads title /
 description / tags; the pinned comment is pinned by hand). No YouTube upload from GitHub.
+**+ `<video-id>.txt` (owner, Dec 21 2026, 4:44 PM PKT):** copy-paste-ready social metadata in labelled sections TITLE /
+CAPTION / DESCRIPTION / HASHTAGS / PINNED COMMENT, zero #shorts, zero episode / season numbering, zero alcohol / religion —
+`upload_meta.social_txt` writes it next to every `.json`, the daily artifact carries it and the repo's Apps Script saves it
+between the `.json` and the `.mp4` (an installed copy from before Dec 21 saves only the pair until the owner re-pastes it).
 
 ## Memory
 Study notes live in `memory/` (start with `memory/MEMORY.md`). Read the relevant note before building a new format.

@@ -121,3 +121,33 @@ class StageGateTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SocialTxtTests(unittest.TestCase):
+    """Owner rule Dec 21 4:44 PM PKT: <slug>.txt with TITLE / CAPTION / DESCRIPTION / HASHTAGS / PINNED COMMENT, zero #shorts,
+    zero episode numbering, zero alcohol / religion; written next to <slug>.json by upload_meta.write."""
+
+    def test_dialogue_txt_is_clean_and_complete(self):
+        import sys, tempfile
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import upload_meta
+        for vid in ("cg-always-sorry-first-claude", "cg-first-year-without-him-claude", "cg-parents-fighting-claude"):
+            v = json.loads((ROOT / "config/fixtures" / f"{vid}.json").read_text(encoding="utf-8"))
+            text = upload_meta.social_txt(v["upload_meta"])
+            self.assertEqual(upload_meta.social_txt_failures(text), [], vid)
+            self.assertTrue(text.startswith("TITLE\n" + v["upload_meta"]["title"]), vid)
+            with tempfile.TemporaryDirectory() as d:
+                v.setdefault("id", vid)
+                path = upload_meta.write(v, d)
+                self.assertEqual(path.with_suffix(".txt").read_text(encoding="utf-8"), text)
+
+    def test_shorts_and_numbering_are_stripped_or_flagged(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import upload_meta
+        text = upload_meta.social_txt({"title": "Who Reaches the Top? #shorts", "description": "Hook line.\nWho did you pick? #shorts #motivation #grit",
+                                       "pinned_comment": "Who did you pick?"})
+        self.assertNotIn("shorts", text.lower())
+        self.assertIn("HASHTAGS\n#motivation #grit", text)
+        self.assertTrue(upload_meta.social_txt_failures("TITLE\nS01E09 Episode 3 at the bar"))
+

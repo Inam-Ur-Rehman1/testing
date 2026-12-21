@@ -137,6 +137,13 @@ class DriveDeliveryScriptTests(unittest.TestCase):
         self.assertEqual(out["created"], [["vid-1.json", "application/json"], ["vid-1.mp4", "video/mp4"]])
         self.assertEqual(out["logs"][-1], "No new daily video.")  # second hourly run: nothing twice
 
+    def test_social_txt_travels_with_the_pair(self):  # owner rule Dec 21 4:44 PM PKT: mp4 + json + txt, one slug
+        files = {"vid-1.mp4": "mp4", "vid-1.json": "{}", "vid-1.txt": "TITLE", "voice-licence.txt": "vid-1 commercial:starter\n"}
+        out = self.run_harness("fresh-day", files, [self.artifact(1)])
+        self.assertEqual(out["created"], [["vid-1.json", "application/json"], ["vid-1.txt", "text/plain"], ["vid-1.mp4", "video/mp4"]])
+        wf = (self.GS.parent.parent / ".github/workflows/daily-forever-render.yml").read_text(encoding="utf-8")
+        self.assertIn("output/${{ needs.check.outputs.video }}.txt", wf)
+
     def test_unlicensed_or_incomplete_videos_are_never_delivered(self):
         out = self.run_harness("fresh-day", {"vid-1.mp4": "mp4", "vid-1.json": "{}", "voice-licence.txt": "vid-1 UNLICENSED\n"}, [self.artifact(1)])
         self.assertEqual(out["created"], [])

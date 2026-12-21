@@ -222,4 +222,38 @@ def write(video, out_dir):
     path = sidecar_path(video, out_dir)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.with_suffix(".txt").write_text(social_txt(meta), encoding="utf-8")
     return path
+
+
+# owner rule (Dec 21 2026, 4:44 PM PKT): every Drive Incoming delivery is a trio with one slug — <slug>.mp4, <slug>.json (the
+# uploader) and <slug>.txt = copy-paste-ready social metadata in labelled sections TITLE / CAPTION / DESCRIPTION / HASHTAGS /
+# PINNED COMMENT, with zero #shorts, zero episode / season numbering and zero alcohol / religious references.
+TXT_SECTIONS = ("TITLE", "CAPTION", "DESCRIPTION", "HASHTAGS", "PINNED COMMENT")
+TXT_BANNED = re.compile(
+    r"#?\bshorts?\b|\bS\d+\s*E\d+\b|\b(?:episode|season|part)\s*\d+|\bep\.?\s*\d+|\b(?:alcohol\w*|beer|wine|whisk(?:e)?y|vodka|"
+    r"rum|gin|cocktails?|drunk|liquor|booze|bars?|pubs?|god|jesus|church|pray\w*|bible|christmas|xmas|eid|ramadan|diwali|"
+    r"easter|hanukkah|religio\w*|faith|blessed|heaven)\b", re.I)
+
+
+def social_txt(meta):
+    """<slug>.txt for the owner's 4:44 PM rule, built from the same upload metadata as <slug>.json."""
+    title = re.sub(r"\s*#shorts\b", "", meta["title"], flags=re.I).strip()
+    tags = re.findall(r"#[A-Za-z0-9_]+", meta["description"])
+    hashtags = [t for t in dict.fromkeys(tags) if t.lower() != "#shorts"]
+    body = " ".join(re.sub(r"#[A-Za-z0-9_]+", "", line).strip() for line in meta["description"].splitlines())
+    body = re.sub(r"\s+", " ", body).strip()
+    pinned = (meta.get("pinned_comment") or "").strip()
+    first = re.split(r"(?<=[.!?])\s+", body)[0] if body else title
+    caption = first if (not pinned or pinned in first) else f"{first} {pinned}"
+    parts = {"TITLE": title, "CAPTION": caption, "DESCRIPTION": body or title, "HASHTAGS": " ".join(hashtags),
+             "PINNED COMMENT": pinned}
+    return "\n\n".join(f"{k}\n{parts[k]}" for k in TXT_SECTIONS) + "\n"
+
+
+def social_txt_failures(text):
+    f = [f"missing section {k}" for k in TXT_SECTIONS if not re.search(rf"^{k}$", text, re.M)]
+    hits = sorted({m.group(0).lower() for m in TXT_BANNED.finditer(text)})
+    if hits:
+        f.append("banned words in the .txt: " + ", ".join(hits))
+    return f
