@@ -23,28 +23,28 @@ Reference DhBxcHCIaN8 (109.5 s) → 110.0 s, 1080×1920, 60 fps, one fixed 1× w
 | 26.38–28.78 | A | (listening) | **SIP**: A lifts the mug and sips; sip SFX at 27.36, mug down at 28.50 |
 | 31.70–33.29 | A | So who felt safe? | A talks with an open palm |
 | 33.71–35.02 | B | Not you. | B talks with a small hand gesture over the desk |
-| 35.53–37.38 | A | I just didn't want a fight. | A talks with an open palm; A's shoulders drop |
-| 37.86–41.46 | B | Wanting peace is good. Paying for it alone isn't. | B talks with a small hand gesture over the desk |
-| 38.21–40.61 | A | (listening) | **SIP**: A lifts the mug and sips; sip SFX at 39.19, mug down at 40.33 |
-| 41.97–45.26 | A | But if I stop apologizing... they might leave. | A talks with an open palm; a tear wells in A's eye and rolls; A's sad face starts |
-| 45.74–48.98 | B | Then you'll finally learn what they stayed for. | B talks with a small hand gesture over the desk |
-| 49.40–51.07 | A | That's a scary thought. | A talks with an open palm |
-| 51.49–55.17 | B | Scarier than saying sorry for the rest of your life? | B talks with a small hand gesture over the desk |
-| 55.59–56.92 | A | No. It's not. | A talks with an open palm; A settles (sad face ends) |
-| 57.34–63.66 | B | Psychologists call it people pleasing. It starts as kindness, and slowly turns into fear. | B talks with a small hand gesture over the desk |
-| 64.08–66.09 | A | So what do I do next time? | A talks with an open palm |
-| 66.51–69.41 | B | Say what happened. Then stop talking. | B talks with a small hand gesture over the desk |
-| 69.83–71.66 | A | And if they get angry? | A talks with an open palm |
-| 72.08–75.61 | B | Let them. Their anger is not your emergency. | B talks with a small hand gesture over the desk |
-| 72.43–74.83 | A | (listening) | **SIP**: A lifts the mug and sips; sip SFX at 73.41, mug down at 74.55 |
-| 76.03–78.04 | A | Doesn't that sound cold? | A talks with an open palm; A's brows knit, a firmer open palm |
-| 78.46–89.64 | B | It's not cold. It's honest. Kind people are allowed to have edges. The ones who truly care will meet you there. And the ones who don't were only ever comfortable with your silence. | B talks with a small hand gesture over the desk; A's gesture hand sinks to the desk through the long answer |
-| 90.06–91.97 | A | Will it ever get easier? | A talks with an open palm; A's open hand comes back up |
-| 92.39–95.66 | B | Every time you don't shrink, you grow a little. | B talks with a small hand gesture over the desk |
-| 92.74–95.14 | A | (listening) | **SIP**: A lifts the mug and sips; sip SFX at 93.72, mug down at 94.86 |
-| 96.08–97.54 | A | Wait. Who are you? | A talks with an open palm; A looks up, puzzled |
-| 97.96–99.29 | B | Look down. | B talks with a small hand gesture over the desk |
-| 99.80–101.21 | A | You're my shadow. | A talks with an open palm; A looks down at the desk |
-| 101.63–104.71 | B | I only show up when you stand in the light. | B talks with a small hand gesture over the desk |
-| 105.22–107.88 | A | Then I guess I'll stand here more often. | A talks with an open palm; closing beat: both smile, A's eyes soften |
-| 107.88–110.00 | — | (music tail) | both hold the relief pose; the lamp sways gently, the fan oscillates; the music fades over the last 0.5 s |
+| 35.53–37.41 | A | I just didn't want to fight. | A talks with an open palm; A's shoulders drop |
+| 37.89–41.49 | B | Wanting peace is good. Paying for it alone isn't. | B talks with a small hand gesture over the desk |
+| 38.24–40.64 | A | (listening) | **SIP**: A lifts the mug and sips; sip SFX at 39.22, mug down at 40.36 |
+| 42.00–45.29 | A | But if I stop apologizing... they might leave. | A talks with an open palm; a tear wells in A's eye and rolls; A's sad face starts |
+| 45.77–49.01 | B | Then you'll finally learn what they stayed for. | B talks with a small hand gesture over the desk |
+| 49.43–51.10 | A | That's a scary thought. | A talks with an open palm |
+| 51.52–55.20 | B | Scarier than saying sorry for the rest of your life? | B talks with a small hand gesture over the desk |
+| 55.62–56.95 | A | No. It's not. | A talks with an open palm; A settles (sad face ends) |
+| 57.37–63.69 | B | Psychologists call it people pleasing. It starts as kindness, and slowly turns into fear. | B talks with a small hand gesture over the desk |
+| 64.11–66.12 | A | So what do I do next time? | A talks with an open palm |
+| 66.54–69.44 | B | Say what happened. Then stop talking. | B talks with a small hand gesture over the desk |
+| 69.86–71.69 | A | And if they get angry? | A talks with an open palm |
+| 72.11–75.64 | B | Let them. Their anger is not your emergency. | B talks with a small hand gesture over the desk |
+| 72.46–74.86 | A | (listening) | **SIP**: A lifts the mug and sips; sip SFX at 73.44, mug down at 74.58 |
+| 76.06–78.07 | A | Doesn't that sound cold? | A talks with an open palm; A's brows knit, a firmer open palm |
+| 78.49–89.67 | B | It's not cold. It's honest. Kind people are allowed to have edges. The ones who truly care will meet you there. And the ones who don't were only ever comfortable with your silence. | B talks with a small hand gesture over the desk; A's gesture hand sinks to the desk through the long answer |
+| 90.09–92.00 | A | Will it ever get easier? | A talks with an open palm; A's open hand comes back up |
+| 92.42–95.69 | B | Every time you don't shrink, you grow a little. | B talks with a small hand gesture over the desk |
+| 92.77–95.17 | A | (listening) | **SIP**: A lifts the mug and sips; sip SFX at 93.75, mug down at 94.89 |
+| 96.11–97.57 | A | Wait. Who are you? | A talks with an open palm; A looks up, puzzled |
+| 97.99–99.32 | B | Look down. | B talks with a small hand gesture over the desk |
+| 99.83–101.24 | A | You're my shadow. | A talks with an open palm; A looks down at the desk |
+| 101.66–104.74 | B | I only show up when you stand in the light. | B talks with a small hand gesture over the desk |
+| 105.25–107.91 | A | Then I guess I'll stand here more often. | A talks with an open palm; closing beat: both smile, A's eyes soften |
+| 107.91–110.00 | — | (music tail) | both hold the relief pose; the lamp sways gently, the fan oscillates; the music fades over the last 0.5 s |

@@ -669,7 +669,7 @@
       {
         "at": 35.53,
         "speaker": "A",
-        "text": "I just didn't want a fight.",
+        "text": "I just didn't want to fight.",
         "file": "always-sorry-13.mp3",
         "voice": "am_michael",
         "speed": 1.07,
@@ -678,10 +678,10 @@
         "acts": [
           "sigh"
         ],
-        "dur": 1.85,
+        "dur": 1.88,
         "model": "kokoro-82m",
         "licence": "commercial:apache-2.0",
-        "hash": "3909097ce7ca",
+        "hash": "278785faad0d",
         "words": [
           [
             "I",
@@ -691,32 +691,32 @@
           [
             "just",
             0.3,
-            0.525
+            0.538
           ],
           [
             "didn't",
-            0.525,
-            0.75
+            0.538,
+            0.763
           ],
           [
             "want",
-            0.75,
-            0.938
+            0.763,
+            0.913
           ],
           [
-            "a",
-            0.938,
-            1.025
+            "to",
+            0.913,
+            1.05
           ],
           [
             "fight",
-            1.025,
-            1.675
+            1.05,
+            1.7
           ]
         ]
       },
       {
-        "at": 37.86,
+        "at": 37.89,
         "speaker": "B",
         "text": "Wanting peace is good. Paying for it alone isn't.",
         "file": "always-sorry-14.mp3",
@@ -777,7 +777,7 @@
         ]
       },
       {
-        "at": 41.97,
+        "at": 42.0,
         "speaker": "A",
         "text": "But if I stop apologizing... they might leave.",
         "file": "always-sorry-15.mp3",
@@ -837,7 +837,7 @@
         ]
       },
       {
-        "at": 45.74,
+        "at": 45.77,
         "speaker": "B",
         "text": "Then you'll finally learn what they stayed for.",
         "file": "always-sorry-16.mp3",
@@ -893,7 +893,7 @@
         ]
       },
       {
-        "at": 49.4,
+        "at": 49.43,
         "speaker": "A",
         "text": "That's a scary thought.",
         "file": "always-sorry-17.mp3",
@@ -929,7 +929,7 @@
         ]
       },
       {
-        "at": 51.49,
+        "at": 51.52,
         "speaker": "B",
         "text": "Scarier than saying sorry for the rest of your life?",
         "file": "always-sorry-18.mp3",
@@ -995,7 +995,7 @@
         ]
       },
       {
-        "at": 55.59,
+        "at": 55.62,
         "speaker": "A",
         "text": "No. It's not.",
         "file": "always-sorry-19.mp3",
@@ -1029,7 +1029,7 @@
         ]
       },
       {
-        "at": 57.34,
+        "at": 57.37,
         "speaker": "B",
         "text": "Psychologists call it people pleasing. It starts as kindness, and slowly turns into fear.",
         "file": "always-sorry-20.mp3",
@@ -1115,7 +1115,7 @@
         ]
       },
       {
-        "at": 64.08,
+        "at": 64.11,
         "speaker": "A",
         "text": "So what do I do next time?",
         "file": "always-sorry-21.mp3",
@@ -1166,7 +1166,7 @@
         ]
       },
       {
-        "at": 66.51,
+        "at": 66.54,
         "speaker": "B",
         "text": "Say what happened. Then stop talking.",
         "file": "always-sorry-22.mp3",
@@ -1212,7 +1212,7 @@
         ]
       },
       {
-        "at": 69.83,
+        "at": 69.86,
         "speaker": "A",
         "text": "And if they get angry?",
         "file": "always-sorry-23.mp3",
@@ -1253,7 +1253,7 @@
         ]
       },
       {
-        "at": 72.08,
+        "at": 72.11,
         "speaker": "B",
         "text": "Let them. Their anger is not your emergency.",
         "file": "always-sorry-24.mp3",
@@ -1309,7 +1309,7 @@
         ]
       },
       {
-        "at": 76.03,
+        "at": 76.06,
         "speaker": "A",
         "text": "Doesn't that sound cold?",
         "file": "always-sorry-25.mp3",
@@ -1348,7 +1348,7 @@
         ]
       },
       {
-        "at": 78.46,
+        "at": 78.49,
         "speaker": "B",
         "text": "It's not cold. It's honest. Kind people are allowed to have edges. The ones who truly care will meet you there. And the ones who don't were only ever comfortable with your silence.",
         "file": "always-sorry-26.mp3",
@@ -1532,7 +1532,7 @@
         ]
       },
       {
-        "at": 90.06,
+        "at": 90.09,
         "speaker": "A",
         "text": "Will it ever get easier?",
         "file": "always-sorry-27.mp3",
@@ -1576,7 +1576,7 @@
         ]
       },
       {
-        "at": 92.39,
+        "at": 92.42,
         "speaker": "B",
         "text": "Every time you don't shrink, you grow a little.",
         "file": "always-sorry-28.mp3",
@@ -1637,7 +1637,7 @@
         ]
       },
       {
-        "at": 96.08,
+        "at": 96.11,
         "speaker": "A",
         "text": "Wait. Who are you?",
         "file": "always-sorry-29.mp3",
@@ -1676,7 +1676,7 @@
         ]
       },
       {
-        "at": 97.96,
+        "at": 97.99,
         "speaker": "B",
         "text": "Look down.",
         "file": "always-sorry-30.mp3",
@@ -1702,7 +1702,7 @@
         ]
       },
       {
-        "at": 99.8,
+        "at": 99.83,
         "speaker": "A",
         "text": "You're my shadow.",
         "file": "always-sorry-31.mp3",
@@ -1736,7 +1736,7 @@
         ]
       },
       {
-        "at": 101.63,
+        "at": 101.66,
         "speaker": "B",
         "text": "I only show up when you stand in the light.",
         "file": "always-sorry-32.mp3",
@@ -1802,7 +1802,7 @@
         ]
       },
       {
-        "at": 105.22,
+        "at": 105.25,
         "speaker": "A",
         "text": "Then I guess I'll stand here more often.",
         "file": "always-sorry-33.mp3",
@@ -1865,9 +1865,9 @@
     "cup": "A",
     "sips": [
       26.38,
-      38.21,
-      72.43,
-      92.74
+      38.24,
+      72.46,
+      92.77
     ]
   },
   "seo_title": "Why You're Always the One Who Says Sorry First",
