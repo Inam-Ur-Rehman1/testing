@@ -240,7 +240,13 @@ def social_txt(meta):
     """<slug>.txt for the owner's 4:44 PM rule, built from the same upload metadata as <slug>.json."""
     title = re.sub(r"\s*#shorts\b", "", meta["title"], flags=re.I).strip()
     tags = re.findall(r"#[A-Za-z0-9_]+", meta["description"])
-    hashtags = [t for t in dict.fromkeys(tags) if t.lower() != "#shorts"]
+    # the JSON tags too (Dot 4, Dec 21 5:32 PM PKT): "self worth" -> #selfworth, de-duplicated case-insensitively
+    tags += ["#" + re.sub(r"[^A-Za-z0-9_]", "", t) for t in meta.get("tags", []) if re.sub(r"[^A-Za-z0-9_]", "", t)]
+    seen, hashtags = set(), []
+    for t in tags:
+        if t.lower() not in seen and t.lower() != "#shorts":
+            seen.add(t.lower())
+            hashtags.append(t)
     body = " ".join(re.sub(r"#[A-Za-z0-9_]+", "", line).strip() for line in meta["description"].splitlines())
     body = re.sub(r"\s+", " ", body).strip()
     pinned = (meta.get("pinned_comment") or "").strip()
