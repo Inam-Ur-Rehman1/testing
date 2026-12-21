@@ -17,7 +17,7 @@ All times are seconds. The front desk, diagonal belt and two upper desks occupy 
 | 5.87–7.5 | | Pull wide as typing doubles, bags fill and another bundle goes to the manager. |
 | 7.5–10.4 | Years went by. | Glide to the window, from sun to rain, snow and sunset. Hair, beard and wrinkles change while the two coins stay still. |
 | 10.4–12.4 | His manager got a new car. | Follow the belt up. Clap, handoff, key close-up and chime. |
-| 12.4–15.66 | He got a trophy. Best worker. | Track back to the worker. The key hangs at the manager's belt. A hollow chime as the cup lands. |
+| 12.4–15.66 | He got a trophy. Best worker. | Track back to the worker. The key hangs at the manager's belt. At frame 828 (13.800 s, zero-based), the cup contacts the desk on “trophy” and the hollow chime. Check frames 826–830 against decoded audio. |
 | 15.66–17.6 | His kids grew up. | Move into the wooden frame. A dry brush sound follows the hand wiping the glass. Wife and three children appear. |
 | 17.6–20 | He missed it. | The face and family share the frame. Tears, sustained piano and strings. Intentional static hold from 19.2 through 20.0. |
 
@@ -27,4 +27,4 @@ The included master.m4a is the original score, synthesized foley and local Kokor
 
 Use Python, NumPy, cairocffi, Cairo, Liberation Sans Bold and FFmpeg with libx264. Run python3 film.py from this directory to render a separate copy. For the exact staged file run python3 check.py cg-best-worker-a3.mp4 in a scratch copy. Inspect the complete 20 sheets, camera moves, final hold, transcript, subtitle-free artwork, safe margins and decoded loudness independently. Encoder differences may affect regenerated hashes.
 
-Creator checks on the enclosed file — 1,200 frames decoded. Both tracks start at zero and end at 20.000 s. 1080×1920 H.264 yuv420p, BT.709 matrix, transfer and primaries. Both rates 60/1. Integrated −14.01 LUFS, true peak −3.54 dBTP. Two speech transcriptions matched all ten lines. OCR identified THE BOSS, HARDER, YEARS and the isolated BEST WORKER plaque. Phone-size identical frames occurred only inside the intentional final hold. Local review does not replace Dot 3 sign-off.
+Creator checks on the enclosed file — 1,200 frames decoded. Both tracks start at zero and end at 20.000 s. 1080×1920 H.264 yuv420p, BT.709 matrix, transfer and primaries. Both rates 60/1. Integrated −13.99 LUFS, true peak −3.54 dBTP. Two speech transcriptions matched all ten lines. OCR identified THE BOSS, HARDER, YEARS and the isolated BEST WORKER plaque. Phone-size identical frames occurred only inside the intentional final hold. Local review does not replace Dot 3 sign-off.

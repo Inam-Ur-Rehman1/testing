@@ -267,10 +267,11 @@ def scene(t):
                 line([(761,442+26*ang),(779,442+52*ang)],3,G)
     if 12.62<=t<12.96:mh=move((mx+36,my-13),mh,f(t,12.62,12.96))
     if walk>.55:mh=move(mh,(452,1090),pulse(t,3.24,4.31,.32))
-    if t>=12.62 and t<14.1:
-        cx,cy=move((mx-73,my-2),(473,1190),f(t,13.53,14.1))
+    if t>=12.62 and t<13.8:
+        cx=blend(mx-73,473,f(t,13.24,13.77))
+        cy=blend(my-2,1190,(max(0,(t-13.24)/.56))**2)
         cup(cx,cy);mh=move(mh,(cx+29,cy-42),f(t,12.62,12.88))
-    if 14.1<=t<14.34:mh=move((502,1148),mh,f(t,14.1,14.34))
+    if 13.8<=t<14.34:mh=move((502,1148),mh,f(t,13.8,14.34))
     applause=pulse(t,14.1,14.85,.19)
     mh=move(mh,(mx-35,my-66),applause)
     behind=pulse(t,4.05,4.91,.18)
@@ -298,7 +299,7 @@ def scene(t):
         if t>3.45+.26*j:
             u=f(t,3.45+.26*j,3.77+.26*j)
             o(420-33*j+(32+33*j)*(1-u),1092+89*u-8*abs(sin(8*pi*u))*(1-u),14,6,G,3)
-    if t>=14.1:cup(473,1190)
+    if t>=13.8:cup(473,1190)
     photo(t)
     end()
     surf.flush()
