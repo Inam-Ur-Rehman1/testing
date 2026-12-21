@@ -98,9 +98,10 @@ surf.flush();bg[:]=buf
 font=ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',53)
 phrases=[]
 for i,(l,m) in enumerate(zip(lines,times)):
-    words=l['words'].split()
+    words=l['words'].replace(' —','—').split()
+    assert len(words)==len(m['times']) and m['times']==sorted(m['times'])
     # Split on speech boundaries before balancing each card
-    groups={5:[5],0:[7],2:[5],6:[4],10:[7],11:[3,10],13:[6,11],15:[5],17:[7,15,22,29],19:[5,8],21:[4,13]}.get(i,[])
+    groups={5:[5],0:[7],2:[5],6:[4],10:[7],11:[3,10],13:[6,11],15:[5],17:[7,14,21,28],19:[5,8],21:[4,13]}.get(i,[])
     for a,b in zip([0]+groups,groups+[len(words)]):
         group=words[a:b]
         def width(w):return font.getlength(' '.join(w))
