@@ -123,7 +123,7 @@
         ]
       },
       {
-        "at": 5.85,
+        "at": 5.91,
         "speaker": "A",
         "text": "Because doing it alone is cheaper.",
         "file": "stopped-asking-02.mp3",
@@ -172,7 +172,7 @@
         ]
       },
       {
-        "at": 9.54,
+        "at": 9.63,
         "speaker": "B",
         "text": "Cheaper than what?",
         "file": "stopped-asking-03.mp3",
@@ -203,7 +203,7 @@
         ]
       },
       {
-        "at": 12.55,
+        "at": 12.67,
         "speaker": "A",
         "text": "Than paying it back for six months with guilt every time they sigh.",
         "file": "stopped-asking-04.mp3",
@@ -284,106 +284,63 @@
         ]
       },
       {
-        "at": 18.38,
+        "at": 18.53,
         "speaker": "B",
-        "text": "When did help start feeling like a... loan?",
+        "text": "When did help start feeling like a debt?",
         "file": "stopped-asking-05.mp3",
         "voice": "bm_george",
         "speed": 0.92,
         "voice_name": "Kokoro George",
         "gain": 3.0,
-        "caption": "When did help start feeling like a loan?",
-        "dur": 3.53,
+        "dur": 2.98,
         "model": "kokoro-82m",
         "licence": "commercial:apache-2.0",
-        "hash": "65f984e03bb2",
+        "hash": "119df84181a9",
         "words": [
           [
             "When",
             0.15,
-            0.35
+            0.375
           ],
           [
             "did",
-            0.35,
-            0.5
+            0.375,
+            0.525
           ],
           [
             "help",
-            0.5,
-            0.775
+            0.525,
+            0.8
           ],
           [
             "start",
-            0.775,
-            1.162
+            0.8,
+            1.188
           ],
           [
             "feeling",
-            1.162,
-            1.575
+            1.188,
+            1.7
           ],
           [
             "like",
-            1.575,
-            1.875
+            1.7,
+            1.925
           ],
           [
             "a",
-            1.875,
-            2.175
+            1.925,
+            2.05
           ],
           [
-            "loan",
-            2.538,
-            3.35
-          ]
-        ],
-        "caption_words": [
-          [
-            "When",
-            0.15,
-            0.35
-          ],
-          [
-            "did",
-            0.35,
-            0.5
-          ],
-          [
-            "help",
-            0.5,
-            0.775
-          ],
-          [
-            "start",
-            0.775,
-            1.162
-          ],
-          [
-            "feeling",
-            1.162,
-            1.575
-          ],
-          [
-            "like",
-            1.575,
-            1.875
-          ],
-          [
-            "a",
-            1.875,
-            2.175
-          ],
-          [
-            "loan?",
-            2.538,
-            3.35
+            "debt",
+            2.05,
+            2.8
           ]
         ]
       },
       {
-        "at": 24.15,
+        "at": 23.81,
         "speaker": "A",
         "text": "The first time someone used my worst week against me in an argument.",
         "file": "stopped-asking-06.mp3",
@@ -468,7 +425,7 @@
         ]
       },
       {
-        "at": 30.48,
+        "at": 30.17,
         "speaker": "B",
         "text": "So you built a wall and called it strength.",
         "file": "stopped-asking-07.mp3",
@@ -529,7 +486,7 @@
         ]
       },
       {
-        "at": 34.93,
+        "at": 34.65,
         "speaker": "A",
         "text": "Yeah. Nobody can drop you if you never hand them anything to carry.",
         "file": "stopped-asking-08.mp3",
@@ -610,7 +567,7 @@
         ]
       },
       {
-        "at": 40.84,
+        "at": 40.59,
         "speaker": "B",
         "text": "Wait. You helped three people move last year without keeping score.",
         "file": "stopped-asking-09.mp3",
@@ -681,7 +638,7 @@
         ]
       },
       {
-        "at": 46.62,
+        "at": 46.4,
         "speaker": "A",
         "text": "That is different. I wanted them to feel safe.",
         "file": "stopped-asking-10.mp3",
@@ -746,7 +703,7 @@
         ]
       },
       {
-        "at": 51.15,
+        "at": 50.96,
         "speaker": "B",
         "text": "Then maybe help is not a debt. Maybe you were just borrowing from the wrong people.",
         "file": "stopped-asking-11.mp3",
@@ -842,7 +799,7 @@
         ]
       },
       {
-        "at": 57.85,
+        "at": 57.69,
         "speaker": "A",
         "text": "How do I even know who is safe to ask?",
         "file": "stopped-asking-12.mp3",
@@ -908,7 +865,7 @@
         ]
       },
       {
-        "at": 61.86,
+        "at": 61.73,
         "speaker": "B",
         "text": "Watch what happens after you say no once. Safe people stay calm. Scorekeepers keep receipts.",
         "file": "stopped-asking-13.mp3",
@@ -999,7 +956,7 @@
         ]
       },
       {
-        "at": 71.13,
+        "at": 71.06,
         "speaker": "A",
         "text": "So I do not have to carry all of this tonight?",
         "file": "stopped-asking-14.mp3",
@@ -1127,7 +1084,7 @@
         ]
       },
       {
-        "at": 75.4,
+        "at": 75.36,
         "speaker": "B",
         "text": "Not tonight. Start with one honest text and let someone show up.",
         "file": "stopped-asking-15.mp3",
@@ -1203,7 +1160,7 @@
         ]
       },
       {
-        "at": 81.6,
+        "at": 81.59,
         "speaker": "A",
         "text": "Okay. I can try one sentence.",
         "file": "stopped-asking-16.mp3",
@@ -1252,7 +1209,7 @@
         ]
       },
       {
-        "at": 85.45,
+        "at": 85.47,
         "speaker": "B",
         "text": "That is enough. Say it while the room is quiet.",
         "file": "stopped-asking-17.mp3",
@@ -1326,9 +1283,9 @@
       12
     ],
     "sips": [
-      12.9,
-      35.28,
-      58.2
+      13.02,
+      35.0,
+      58.04
     ]
   },
   "seo_title": "Why I Stopped Asking Anyone for Help",

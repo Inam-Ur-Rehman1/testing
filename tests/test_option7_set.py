@@ -99,9 +99,17 @@ class StageGateTests(unittest.TestCase):
             for s, l in zip(locked["scenes"], vo):
                 self.assertEqual(set(s), {"scene_id", "speaker", "start", "duration_sec", "tts_text", "caption_text", "visual_cue"})
                 self.assertEqual((s["tts_text"], s["start"], s["duration_sec"]), (l["text"], l["at"], l["dur"]), i)
-                self.assertEqual(gates.norm(s["caption_text"]), gates.norm(s["tts_text"]), i)
+                # a Stage 2.5 caption override may differ from the speech only by contractions ("don't" for "do not")
+                self.assertEqual(gates.spoken(gates.norm(s["caption_text"])), gates.spoken(gates.norm(s["tts_text"])), i)
             self.assertEqual(locked["content_check"]["banned_hits"], [], i)
             self.assertLessEqual(abs(locked["pace"]["wpm"] - gates.WPM), gates.WPM * gates.WPM_TOL, i)
+
+    def test_caption_override_is_what_the_subtitles_show(self):
+        l = {"text": "So I do not have", "words": [["So", 0, .1], ["I", .1, .2], ["do", .2, .3], ["not", .3, .4], ["have", .4, .5]],
+             "caption": "So I don't have", "caption_words": [["So", 0, .1], ["I", .1, .2], ["don't", .2, .4], ["have", .4, .5]]}
+        self.assertEqual(gates.caption_of(l), "So I don't have")
+        self.assertEqual(gates.spoken(gates.norm(gates.caption_of(l))), gates.spoken(gates.norm(l["text"])))
+        self.assertNotEqual(gates.spoken(gates.norm("So I can have")), gates.norm(l["text"]))
 
     def test_stage35_reports_passed(self):
         for i in DIALOGUES:

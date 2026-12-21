@@ -49,10 +49,10 @@
       "scene_id": 5,
       "speaker": "B",
       "duration_sec": 4,
-      "tts_text": "When did help start feeling like a... loan?",
-      "caption_text": "When did help start feeling like a loan?",
+      "tts_text": "When did help start feeling like a debt?",
+      "caption_text": "When did help start feeling like a debt?",
       "visual_cue": "Still camera, slight warm lamp glow shift.",
-      "note": "Stage 3.5 first pass: Kokoro's 'like a loan' was heard as 'like alone'; a short beat before 'loan' in tts_text only (caption unchanged)."
+      "note": "Stage 3.5 fix (Dec 21, 5:05 PM PKT): Gemini's 'like a loan?' is a sound-alike of 'like alone?' (scene 2 says 'doing it alone'), so Whisper heard 'alone' / 'lone' in every Kokoro reading tried (plain, a beat before 'loan', phoneme markup). 'a debt' reads back word for word and sets up scene 11 ('help is not a debt'). Gemini's original: 'When did help start feeling like a loan?'"
     },
     {
       "scene_id": 6,
