@@ -243,8 +243,8 @@
       "start": 71.0,
       "duration_sec": 2.0,
       "speaker": "A",
-      "tts_text": "What if they're angry?",
-      "caption_text": "What if they're angry?",
+      "tts_text": "What if they are angry?",
+      "caption_text": "What if they are angry?",
       "visual_cue": "A speaks at the desk. ",
       "acts": []
     },
