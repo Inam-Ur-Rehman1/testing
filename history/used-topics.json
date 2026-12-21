@@ -1558,6 +1558,26 @@
       "slot": "20261220-10",
       "source": "daily",
       "pinned_fixture": "config/fixtures/cg-biosphere-stress-wood.json"
+    },
+    {
+      "key": "cg-office-two-coins:WORKER|MANAGER|BOSS",
+      "format": "race",
+      "layout": "cg-office-two-coins",
+      "racers": [
+        "WORKER",
+        "MANAGER",
+        "BOSS"
+      ],
+      "winner": "WORKER",
+      "spotlight_palette": "cool-cyan",
+      "music": "score-cg-office-two-coins.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-office-two-coins",
+      "date": "2026-12-21",
+      "slot": "20261221-04",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-office-two-coins.json"
     }
   ]
 }
