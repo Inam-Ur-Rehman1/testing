@@ -272,6 +272,19 @@ new wheel / box / hiking variations.
   stay ≤ -1 dBFS (the synth's bright hats overshot to +4.8 dBFS before); Remotion's bundled ffmpeg keeps plain loudnorm.
 - `ElevenLabsMusicRotationTests` in `tests/test_race_studio.py`.
 
+## Dark-lamp two-figure dialogues (Gemini, Dec 21 2026) — `DarkLamp.tsx`
+Spoken two-voice dialogues in one fixed wide shot: a dark concrete room under one warm hanging lamp, Speaker A (grey, the
+hero: vulnerable, open palm-up hand) and Speaker B (black silhouette, calm), word-by-word subtitles between them (white when
+spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrases ≤ 34 characters, ≤ 3 lines, no widows).
+- Script → fixture: `config/dark-lamp/<id>.json` (reference, runtime within ±3 s of it, metadata, `[speaker, text, acts]`
+  lines) → `python3 scripts/dark-lamp-fixture.py <script>` → `/tmp/kvenv/bin/python scripts/generate-kokoro-vo.py
+  config/fixtures/<id>.json` → `python3 scripts/dark-lamp-fixture.py <script> --layout` (0.4 s lead-in, ≥ 2 s music tail).
+- `acts` drive the acting from the voiced timeline: tear, sad … calm, sigh, lookdown, lookup, protest, smile, lower … raise, relief.
+- Voices: Kokoro-82M (Apache-2.0, local, $0; A `am_michael`, B `bm_george`), licence line `<id> commercial:apache-2.0`,
+  notice in `docs/voice-attribution.md` + `LICENSES/Kokoro-82M-Apache-2.0.txt`. Scores: arrangements of the approved Dec 17
+  piano score (`score-<id>.mp3`, own key per video, manifest row with `reused_from`). Tags never use "healing" (medical gate).
+- Stagger: one dark-lamp upload per day, never the same theme back to back — pin and merge one video per day.
+
 ## Retired voiced format (until 2026-12-03; render with `--format voiced`) — 4 archetypes × 11 metaphors
 The sections below — through "Topic pool & schemas" — describe the voiced format; they still apply to any voiced video.
 Every video uses exactly one archetype (`template`) and one of its metaphors (`metaphor`). Benchmarks are references for

@@ -1,0 +1,1754 @@
+{
+  "id": "cg-first-christmas-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-first-christmas-claude.mp3",
+  "title": "THE EMPTY CHAIR",
+  "reference": {
+    "id": "DhGPo-rxSw6",
+    "seconds": 107.79
+  },
+  "race": {
+    "layout": "cg-first-christmas-claude",
+    "seconds": 108.0,
+    "header": "",
+    "finish": 103.0,
+    "prompt_at": 103.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2114,
+      "track": "score-cg-first-christmas-claude.mp3"
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.0,
+    "accent": [
+      "empty",
+      "chair",
+      "christmas",
+      "loudest",
+      "name",
+      "secret",
+      "same",
+      "love",
+      "shape",
+      "snoring",
+      "together",
+      "laugh"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "A",
+        "text": "Why do my eyes keep going back to one empty chair?",
+        "file": "first-christmas-01.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 3.42,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7ca2315d32c5",
+        "words": [
+          [
+            "Why",
+            0.15,
+            0.35
+          ],
+          [
+            "do",
+            0.35,
+            0.475
+          ],
+          [
+            "my",
+            0.475,
+            0.688
+          ],
+          [
+            "eyes",
+            0.688,
+            1.025
+          ],
+          [
+            "keep",
+            1.025,
+            1.275
+          ],
+          [
+            "going",
+            1.275,
+            1.525
+          ],
+          [
+            "back",
+            1.525,
+            1.8
+          ],
+          [
+            "to",
+            1.8,
+            1.925
+          ],
+          [
+            "one",
+            1.925,
+            2.175
+          ],
+          [
+            "empty",
+            2.175,
+            2.512
+          ],
+          [
+            "chair",
+            2.512,
+            3.225
+          ]
+        ]
+      },
+      {
+        "at": 4.31,
+        "speaker": "B",
+        "text": "Whose chair is it?",
+        "file": "first-christmas-02.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.91,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b5e0e30203a5",
+        "words": [
+          [
+            "Whose",
+            0.15,
+            0.512
+          ],
+          [
+            "chair",
+            0.512,
+            0.975
+          ],
+          [
+            "is",
+            0.975,
+            1.2
+          ],
+          [
+            "it",
+            1.2,
+            1.725
+          ]
+        ]
+      },
+      {
+        "at": 6.88,
+        "speaker": "A",
+        "text": "My dad's. This is our first Christmas without him.",
+        "file": "first-christmas-03.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sad"
+        ],
+        "dur": 3.63,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "366c5ae47649",
+        "words": [
+          [
+            "My",
+            0.15,
+            0.338
+          ],
+          [
+            "dad's",
+            0.338,
+            1.075
+          ],
+          [
+            "This",
+            1.213,
+            1.45
+          ],
+          [
+            "is",
+            1.45,
+            1.562
+          ],
+          [
+            "our",
+            1.562,
+            1.713
+          ],
+          [
+            "first",
+            1.713,
+            2.062
+          ],
+          [
+            "Christmas",
+            2.062,
+            2.55
+          ],
+          [
+            "without",
+            2.55,
+            2.875
+          ],
+          [
+            "him",
+            2.875,
+            3.45
+          ]
+        ]
+      },
+      {
+        "at": 11.0,
+        "speaker": "B",
+        "text": "What's the room like tonight?",
+        "file": "first-christmas-04.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.38,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "193628997fd7",
+        "words": [
+          [
+            "What's",
+            0.15,
+            0.4
+          ],
+          [
+            "the",
+            0.4,
+            0.538
+          ],
+          [
+            "room",
+            0.538,
+            1.05
+          ],
+          [
+            "like",
+            1.05,
+            1.338
+          ],
+          [
+            "tonight",
+            1.338,
+            2.175
+          ]
+        ]
+      },
+      {
+        "at": 13.87,
+        "speaker": "A",
+        "text": "Packed. Mom, my sister, the kids, the TV way too loud.",
+        "file": "first-christmas-05.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 4.08,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "56851fb5682d",
+        "words": [
+          [
+            "Packed",
+            0.15,
+            0.525
+          ],
+          [
+            "Mom",
+            0.575,
+            0.85
+          ],
+          [
+            "my",
+            0.887,
+            1.038
+          ],
+          [
+            "sister",
+            1.038,
+            1.325
+          ],
+          [
+            "the",
+            1.363,
+            1.488
+          ],
+          [
+            "kids",
+            1.488,
+            2.1
+          ],
+          [
+            "the",
+            2.2,
+            2.337
+          ],
+          [
+            "TV",
+            2.337,
+            2.775
+          ],
+          [
+            "way",
+            2.775,
+            2.987
+          ],
+          [
+            "too",
+            2.987,
+            3.2
+          ],
+          [
+            "loud",
+            3.2,
+            3.875
+          ]
+        ]
+      },
+      {
+        "at": 18.44,
+        "speaker": "B",
+        "text": "And you?",
+        "file": "first-christmas-06.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.31,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "cc39e360a0e5",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.425
+          ],
+          [
+            "you",
+            0.425,
+            1.125
+          ]
+        ]
+      },
+      {
+        "at": 20.41,
+        "speaker": "A",
+        "text": "All I can see is the one person who isn't here.",
+        "file": "first-christmas-07.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 3.53,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "079587e4a1de",
+        "words": [
+          [
+            "All",
+            0.15,
+            0.338
+          ],
+          [
+            "I",
+            0.338,
+            0.475
+          ],
+          [
+            "can",
+            0.475,
+            0.7
+          ],
+          [
+            "see",
+            0.7,
+            1.225
+          ],
+          [
+            "is",
+            1.225,
+            1.425
+          ],
+          [
+            "the",
+            1.425,
+            1.562
+          ],
+          [
+            "one",
+            1.562,
+            1.85
+          ],
+          [
+            "person",
+            1.85,
+            2.288
+          ],
+          [
+            "who",
+            2.288,
+            2.425
+          ],
+          [
+            "isn't",
+            2.425,
+            2.7
+          ],
+          [
+            "here",
+            2.7,
+            3.325
+          ]
+        ]
+      },
+      {
+        "at": 24.43,
+        "speaker": "B",
+        "text": "A philosopher wrote about that exact feeling.",
+        "file": "first-christmas-08.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.74,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "002b89fc8ce2",
+        "words": [
+          [
+            "A",
+            0.15,
+            0.237
+          ],
+          [
+            "philosopher",
+            0.237,
+            1.175
+          ],
+          [
+            "wrote",
+            1.175,
+            1.55
+          ],
+          [
+            "about",
+            1.55,
+            1.85
+          ],
+          [
+            "that",
+            1.85,
+            2.162
+          ],
+          [
+            "exact",
+            2.162,
+            2.688
+          ],
+          [
+            "feeling",
+            2.688,
+            3.55
+          ]
+        ]
+      },
+      {
+        "at": 28.66,
+        "speaker": "A",
+        "text": "Who?",
+        "file": "first-christmas-09.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup",
+          "calm"
+        ],
+        "dur": 0.73,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a1fea724f5e8",
+        "words": [
+          [
+            "Who",
+            0.15,
+            0.55
+          ]
+        ]
+      },
+      {
+        "at": 29.88,
+        "speaker": "B",
+        "text": "Sartre, back in nineteen forty three. A crowded cafe, and all he noticed was the friend who never came.",
+        "file": "first-christmas-10.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 7.31,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a906ef7117e7",
+        "words": [
+          [
+            "Sartre",
+            0.15,
+            0.6
+          ],
+          [
+            "back",
+            0.65,
+            0.95
+          ],
+          [
+            "in",
+            0.95,
+            1.075
+          ],
+          [
+            "nineteen",
+            1.075,
+            1.525
+          ],
+          [
+            "forty",
+            1.525,
+            1.887
+          ],
+          [
+            "three",
+            1.887,
+            2.575
+          ],
+          [
+            "A",
+            2.688,
+            2.812
+          ],
+          [
+            "crowded",
+            2.812,
+            3.262
+          ],
+          [
+            "cafe",
+            3.262,
+            3.9
+          ],
+          [
+            "and",
+            4.025,
+            4.15
+          ],
+          [
+            "all",
+            4.15,
+            4.35
+          ],
+          [
+            "he",
+            4.35,
+            4.475
+          ],
+          [
+            "noticed",
+            4.475,
+            5.163
+          ],
+          [
+            "was",
+            5.163,
+            5.375
+          ],
+          [
+            "the",
+            5.375,
+            5.513
+          ],
+          [
+            "friend",
+            5.513,
+            5.95
+          ],
+          [
+            "who",
+            5.95,
+            6.1
+          ],
+          [
+            "never",
+            6.1,
+            6.388
+          ],
+          [
+            "came",
+            6.388,
+            7.125
+          ]
+        ]
+      },
+      {
+        "at": 37.68,
+        "speaker": "A",
+        "text": "So it's not only me.",
+        "file": "first-christmas-11.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 1.83,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "78b4f347f570",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.275
+          ],
+          [
+            "it's",
+            0.275,
+            0.475
+          ],
+          [
+            "not",
+            0.475,
+            0.725
+          ],
+          [
+            "only",
+            0.725,
+            1.062
+          ],
+          [
+            "me",
+            1.062,
+            1.65
+          ]
+        ]
+      },
+      {
+        "at": 40.0,
+        "speaker": "B",
+        "text": "One empty chair can be the loudest thing in a room.",
+        "file": "first-christmas-12.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.79,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "af9293219c9e",
+        "words": [
+          [
+            "One",
+            0.15,
+            0.488
+          ],
+          [
+            "empty",
+            0.488,
+            0.925
+          ],
+          [
+            "chair",
+            0.925,
+            1.562
+          ],
+          [
+            "can",
+            1.562,
+            1.712
+          ],
+          [
+            "be",
+            1.712,
+            1.812
+          ],
+          [
+            "the",
+            1.812,
+            1.938
+          ],
+          [
+            "loudest",
+            1.938,
+            2.4
+          ],
+          [
+            "thing",
+            2.4,
+            2.675
+          ],
+          [
+            "in",
+            2.675,
+            2.8
+          ],
+          [
+            "a",
+            2.8,
+            2.913
+          ],
+          [
+            "room",
+            2.913,
+            3.6
+          ]
+        ]
+      },
+      {
+        "at": 44.45,
+        "speaker": "A",
+        "text": "He used to fall asleep in it after dinner... snoring right through the game. Now nobody sits there. Nobody says his name. We just talk about the food.",
+        "file": "first-christmas-13.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "tear",
+          "sad"
+        ],
+        "dur": 9.8,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e6c518b2da64",
+        "words": [
+          [
+            "He",
+            0.15,
+            0.25
+          ],
+          [
+            "used",
+            0.25,
+            0.438
+          ],
+          [
+            "to",
+            0.438,
+            0.562
+          ],
+          [
+            "fall",
+            0.562,
+            0.9
+          ],
+          [
+            "asleep",
+            0.9,
+            1.363
+          ],
+          [
+            "in",
+            1.363,
+            1.45
+          ],
+          [
+            "it",
+            1.45,
+            1.55
+          ],
+          [
+            "after",
+            1.55,
+            1.863
+          ],
+          [
+            "dinner",
+            1.863,
+            2.475
+          ],
+          [
+            "snoring",
+            2.65,
+            3.213
+          ],
+          [
+            "right",
+            3.213,
+            3.5
+          ],
+          [
+            "through",
+            3.5,
+            3.7
+          ],
+          [
+            "the",
+            3.7,
+            3.825
+          ],
+          [
+            "game",
+            3.825,
+            4.475
+          ],
+          [
+            "Now",
+            4.625,
+            4.938
+          ],
+          [
+            "nobody",
+            4.938,
+            5.4
+          ],
+          [
+            "sits",
+            5.4,
+            5.725
+          ],
+          [
+            "there",
+            5.725,
+            6.275
+          ],
+          [
+            "Nobody",
+            6.425,
+            6.888
+          ],
+          [
+            "says",
+            6.888,
+            7.163
+          ],
+          [
+            "his",
+            7.163,
+            7.325
+          ],
+          [
+            "name",
+            7.325,
+            7.825
+          ],
+          [
+            "We",
+            7.9,
+            8.025
+          ],
+          [
+            "just",
+            8.025,
+            8.25
+          ],
+          [
+            "talk",
+            8.25,
+            8.537
+          ],
+          [
+            "about",
+            8.537,
+            8.762
+          ],
+          [
+            "the",
+            8.762,
+            8.875
+          ],
+          [
+            "food",
+            8.875,
+            9.6
+          ]
+        ]
+      },
+      {
+        "at": 54.86,
+        "speaker": "B",
+        "text": "Why don't you say it?",
+        "file": "first-christmas-14.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.72,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "5a7923ebc1e2",
+        "words": [
+          [
+            "Why",
+            0.15,
+            0.337
+          ],
+          [
+            "don't",
+            0.337,
+            0.525
+          ],
+          [
+            "you",
+            0.525,
+            0.712
+          ],
+          [
+            "say",
+            0.712,
+            1.062
+          ],
+          [
+            "it",
+            1.062,
+            1.525
+          ]
+        ]
+      },
+      {
+        "at": 57.24,
+        "speaker": "A",
+        "text": "If I start, I'll wreck Christmas for everybody.",
+        "file": "first-christmas-15.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sigh"
+        ],
+        "dur": 3.19,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "2b85d638c663",
+        "words": [
+          [
+            "If",
+            0.15,
+            0.287
+          ],
+          [
+            "I",
+            0.287,
+            0.438
+          ],
+          [
+            "start",
+            0.438,
+            0.95
+          ],
+          [
+            "I'll",
+            1.025,
+            1.225
+          ],
+          [
+            "wreck",
+            1.225,
+            1.475
+          ],
+          [
+            "Christmas",
+            1.475,
+            1.925
+          ],
+          [
+            "for",
+            1.925,
+            2.088
+          ],
+          [
+            "everybody",
+            2.088,
+            3.0
+          ]
+        ]
+      },
+      {
+        "at": 61.04,
+        "speaker": "B",
+        "text": "Can I tell you a secret about that table?",
+        "file": "first-christmas-16.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.19,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "3947cb744e73",
+        "words": [
+          [
+            "Can",
+            0.15,
+            0.287
+          ],
+          [
+            "I",
+            0.287,
+            0.437
+          ],
+          [
+            "tell",
+            0.437,
+            0.675
+          ],
+          [
+            "you",
+            0.675,
+            0.8
+          ],
+          [
+            "a",
+            0.8,
+            0.925
+          ],
+          [
+            "secret",
+            0.925,
+            1.625
+          ],
+          [
+            "about",
+            1.625,
+            1.95
+          ],
+          [
+            "that",
+            1.95,
+            2.212
+          ],
+          [
+            "table",
+            2.212,
+            3.0
+          ]
+        ]
+      },
+      {
+        "at": 64.72,
+        "speaker": "A",
+        "text": "What?",
+        "file": "first-christmas-17.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 0.81,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "cf0cc598d34c",
+        "words": [
+          [
+            "What",
+            0.15,
+            0.625
+          ]
+        ]
+      },
+      {
+        "at": 66.02,
+        "speaker": "B",
+        "text": "Everyone's staring at the same chair. Your mom, your sister... all waiting for someone else to say his name first. He's right there, and nobody's allowed to talk to him.",
+        "file": "first-christmas-18.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lower"
+        ],
+        "dur": 10.79,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "cd7678c2f718",
+        "words": [
+          [
+            "Everyone's",
+            0.15,
+            0.712
+          ],
+          [
+            "staring",
+            0.712,
+            1.163
+          ],
+          [
+            "at",
+            1.163,
+            1.238
+          ],
+          [
+            "the",
+            1.238,
+            1.363
+          ],
+          [
+            "same",
+            1.363,
+            1.713
+          ],
+          [
+            "chair",
+            1.713,
+            2.35
+          ],
+          [
+            "Your",
+            2.45,
+            2.637
+          ],
+          [
+            "mom",
+            2.637,
+            3.075
+          ],
+          [
+            "your",
+            3.15,
+            3.362
+          ],
+          [
+            "sister",
+            3.362,
+            4.075
+          ],
+          [
+            "all",
+            4.25,
+            4.475
+          ],
+          [
+            "waiting",
+            4.475,
+            4.875
+          ],
+          [
+            "for",
+            4.875,
+            5.013
+          ],
+          [
+            "someone",
+            5.013,
+            5.35
+          ],
+          [
+            "else",
+            5.35,
+            5.625
+          ],
+          [
+            "to",
+            5.625,
+            5.763
+          ],
+          [
+            "say",
+            5.763,
+            6.0
+          ],
+          [
+            "his",
+            6.0,
+            6.175
+          ],
+          [
+            "name",
+            6.175,
+            6.525
+          ],
+          [
+            "first",
+            6.525,
+            7.275
+          ],
+          [
+            "He's",
+            7.375,
+            7.6
+          ],
+          [
+            "right",
+            7.6,
+            7.9
+          ],
+          [
+            "there",
+            7.9,
+            8.35
+          ],
+          [
+            "and",
+            8.425,
+            8.55
+          ],
+          [
+            "nobody's",
+            8.55,
+            9.075
+          ],
+          [
+            "allowed",
+            9.075,
+            9.475
+          ],
+          [
+            "to",
+            9.475,
+            9.6
+          ],
+          [
+            "talk",
+            9.6,
+            9.9
+          ],
+          [
+            "to",
+            9.9,
+            10.025
+          ],
+          [
+            "him",
+            10.025,
+            10.6
+          ]
+        ]
+      },
+      {
+        "at": 77.3,
+        "speaker": "A",
+        "text": "They miss him too.",
+        "file": "first-christmas-19.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "raise",
+          "calm"
+        ],
+        "dur": 1.59,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b2995a4b5f8b",
+        "words": [
+          [
+            "They",
+            0.15,
+            0.3
+          ],
+          [
+            "miss",
+            0.3,
+            0.537
+          ],
+          [
+            "him",
+            0.537,
+            0.775
+          ],
+          [
+            "too",
+            0.775,
+            1.4
+          ]
+        ]
+      },
+      {
+        "at": 79.38,
+        "speaker": "B",
+        "text": "That isn't you failing to move on. That's love still holding his shape.",
+        "file": "first-christmas-20.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.6,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "41611e3bb9d5",
+        "words": [
+          [
+            "That",
+            0.15,
+            0.325
+          ],
+          [
+            "isn't",
+            0.325,
+            0.575
+          ],
+          [
+            "you",
+            0.575,
+            0.75
+          ],
+          [
+            "failing",
+            0.75,
+            1.225
+          ],
+          [
+            "to",
+            1.225,
+            1.35
+          ],
+          [
+            "move",
+            1.35,
+            1.625
+          ],
+          [
+            "on",
+            1.625,
+            2.15
+          ],
+          [
+            "That's",
+            2.25,
+            2.537
+          ],
+          [
+            "love",
+            2.537,
+            2.887
+          ],
+          [
+            "still",
+            2.887,
+            3.175
+          ],
+          [
+            "holding",
+            3.175,
+            3.575
+          ],
+          [
+            "his",
+            3.575,
+            3.762
+          ],
+          [
+            "shape",
+            3.762,
+            4.4
+          ]
+        ]
+      },
+      {
+        "at": 84.47,
+        "speaker": "A",
+        "text": "So what do I do?",
+        "file": "first-christmas-21.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 1.65,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "64ad57572501",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.325
+          ],
+          [
+            "what",
+            0.325,
+            0.5
+          ],
+          [
+            "do",
+            0.5,
+            0.675
+          ],
+          [
+            "I",
+            0.675,
+            0.862
+          ],
+          [
+            "do",
+            0.862,
+            1.45
+          ]
+        ]
+      },
+      {
+        "at": 86.61,
+        "speaker": "B",
+        "text": "Say his name. Tell the snoring story.",
+        "file": "first-christmas-22.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.03,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a9d6f2bdfa03",
+        "words": [
+          [
+            "Say",
+            0.15,
+            0.35
+          ],
+          [
+            "his",
+            0.35,
+            0.55
+          ],
+          [
+            "name",
+            0.55,
+            1.075
+          ],
+          [
+            "Tell",
+            1.175,
+            1.412
+          ],
+          [
+            "the",
+            1.412,
+            1.537
+          ],
+          [
+            "snoring",
+            1.537,
+            2.05
+          ],
+          [
+            "story",
+            2.05,
+            2.85
+          ]
+        ]
+      },
+      {
+        "at": 90.3,
+        "speaker": "A",
+        "text": "And if everybody cries?",
+        "file": "first-christmas-23.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "tear",
+          "sad"
+        ],
+        "dur": 2.01,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "59dd52e708ca",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.3
+          ],
+          [
+            "if",
+            0.3,
+            0.487
+          ],
+          [
+            "everybody",
+            0.487,
+            0.988
+          ],
+          [
+            "cries",
+            0.988,
+            1.825
+          ]
+        ]
+      },
+      {
+        "at": 92.92,
+        "speaker": "B",
+        "text": "Then cry together for one minute. And he's back at the table.",
+        "file": "first-christmas-24.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.23,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7db93f98eb5c",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.362
+          ],
+          [
+            "cry",
+            0.362,
+            0.65
+          ],
+          [
+            "together",
+            0.65,
+            1.163
+          ],
+          [
+            "for",
+            1.163,
+            1.363
+          ],
+          [
+            "one",
+            1.363,
+            1.625
+          ],
+          [
+            "minute",
+            1.625,
+            2.225
+          ],
+          [
+            "And",
+            2.325,
+            2.462
+          ],
+          [
+            "he's",
+            2.462,
+            2.662
+          ],
+          [
+            "back",
+            2.662,
+            3.0
+          ],
+          [
+            "at",
+            3.0,
+            3.125
+          ],
+          [
+            "the",
+            3.125,
+            3.262
+          ],
+          [
+            "table",
+            3.262,
+            4.05
+          ]
+        ]
+      },
+      {
+        "at": 97.81,
+        "speaker": "A",
+        "text": "He'd laugh at us... crying over his snoring.",
+        "file": "first-christmas-25.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "relief",
+          "calm"
+        ],
+        "dur": 3.03,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "8aa62472af9d",
+        "words": [
+          [
+            "He'd",
+            0.15,
+            0.35
+          ],
+          [
+            "laugh",
+            0.35,
+            0.675
+          ],
+          [
+            "at",
+            0.675,
+            0.762
+          ],
+          [
+            "us",
+            0.762,
+            1.1
+          ],
+          [
+            "crying",
+            1.25,
+            1.613
+          ],
+          [
+            "over",
+            1.613,
+            1.812
+          ],
+          [
+            "his",
+            1.812,
+            1.988
+          ],
+          [
+            "snoring",
+            1.988,
+            2.85
+          ]
+        ]
+      },
+      {
+        "at": 101.33,
+        "speaker": "B",
+        "text": "Then let him laugh. Is there an empty chair at your table this year?",
+        "file": "first-christmas-26.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.62,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "2398d0f466e0",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.35
+          ],
+          [
+            "let",
+            0.35,
+            0.512
+          ],
+          [
+            "him",
+            0.512,
+            0.7
+          ],
+          [
+            "laugh",
+            0.7,
+            1.375
+          ],
+          [
+            "Is",
+            1.475,
+            1.675
+          ],
+          [
+            "there",
+            1.675,
+            1.85
+          ],
+          [
+            "an",
+            1.85,
+            2.012
+          ],
+          [
+            "empty",
+            2.012,
+            2.45
+          ],
+          [
+            "chair",
+            2.45,
+            2.775
+          ],
+          [
+            "at",
+            2.775,
+            2.875
+          ],
+          [
+            "your",
+            2.875,
+            3.087
+          ],
+          [
+            "table",
+            3.087,
+            3.5
+          ],
+          [
+            "this",
+            3.5,
+            3.762
+          ],
+          [
+            "year",
+            3.762,
+            4.425
+          ]
+        ]
+      }
+    ]
+  },
+  "seo_title": "The Empty Chair at Your First Christmas Without Him",
+  "pinned_comment": "Is there an empty chair at your table this year?",
+  "scenes": [],
+  "hashtags": [
+    "#grief",
+    "#family",
+    "#christmas"
+  ],
+  "upload_meta": {
+    "title": "The Empty Chair at Your First Christmas Without Him",
+    "description": "Everyone at the table is looking at the same chair. Say his name and tell the story. #grief #family #christmas",
+    "tags": [
+      "grief",
+      "family",
+      "christmas"
+    ],
+    "pinned_comment": "Is there an empty chair at your table this year?"
+  },
+  "description": "Everyone at the table is looking at the same chair. Say his name and tell the story. #grief #family #christmas"
+}

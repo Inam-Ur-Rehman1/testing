@@ -33,9 +33,14 @@ function lines(r: RaceSpec): Line[] {
   return (r.voiceover ?? []).filter((l) => l.speaker && l.words && l.text);
 }
 
-// the line whose text contains `needle` (cue times come from the voiced timeline, never hard-coded seconds)
-function lineAt(r: RaceSpec, needle: string): Line | undefined {
-  return lines(r).find((l) => l.text!.includes(needle));
+// the lines that carry an acting cue (`acts` in the fixture): cue times come from the voiced timeline, never hard-coded seconds.
+//   tear     a tear wells in A's eye and rolls        sad / calm  A's sad face from this line until the next "calm" line
+//   sigh     A's shoulders drop for the line          lookdown    A looks at the floor, hand dips
+//   protest  A's brows lift and knit                  smile       a brief small smile on A
+//   lookup   A looks up, puzzled                      lower / raise  A's open hand lowers through a long answer until "raise"
+//   relief   the closing beat: both figures smile, A's eyes soften
+function cued(r: RaceSpec, act: string): Line[] {
+  return lines(r).filter((l) => l.acts?.includes(act));
 }
 
 // how open the speaker's mouth is at time t: a syllable-paced envelope inside every spoken word
@@ -323,20 +328,18 @@ const Tear: React.FC<{ x: number; y: number; t: number; start: number }> = ({ x,
 };
 
 // ── subtitles: word-by-word, white over dim grey, a few warm accents, centred between the figures ────────────────────
-const ACCENT = new Set(["fine", "everybody", "burden", "strong", "storms", "unloved", "okay", "honest", "exhausted", "notice", "meet", "seen", "you"]);
-const accentWord = (w: string, l: Line) => {
-  const k = w.toLowerCase().replace(/[^a-z']/g, "");
-  if (k === "you") return /Only you/.test(l.text!) && w.startsWith("you"); // "You. Only you." — the second one
-  return ACCENT.has(k);
-};
+const accentWord = (r: RaceSpec, w: string) => (r.accent ?? []).includes(w.toLowerCase().replace(/[^a-z']/g, ""));
 
 type Phrase = { line: Line; from: number; words: { text: string; at: number }[] };
 const MAX_CHARS = 34; // ≤ three lines in the 350 px box between the figures
 type Word = { text: string; at: number };
 const width = (ws: { text: string }[]) => ws.reduce((n, w) => n + w.text.length + 1, -1);
 // a phrase should not end on a word that leans into the next one ("...feel like / a burden")
-const WEAK = new Set("a an the to of and or their your my his how one too when be for with in on that i what who never".split(" "));
-
+const WEAK = new Set("a an the to of and or their your my his how one two three four ten too when be for with in on that i i'll what who never can you we they he she someone".split(" "));
+// ...nor right before a word that hangs off the previous one ("light / up", "can / be"); a break before a joining word reads well
+const CLINGS = new Set("up down out off away over back be it here else mom ten".split(" "));
+const OPENS = new Set("can could would should just to in about with for when and but that who what until on at from over under through was were is are will".split(" "));
+const bare = (w: string) => w.toLowerCase().replace(/[^a-z']/g, "");
 // split one sentence into k chunks (≤ MAX_CHARS each) as evenly as possible, preferring breaks
 // after commas and never after a weak word or leaving a one-word chunk; null when k is too few
 function split(ws: Word[], k: number): Word[][] | null {
@@ -348,10 +351,13 @@ function split(ws: Word[], k: number): Word[][] | null {
     if (len > MAX_CHARS) return Infinity;
     let p = (len - target) ** 2;
     if (j < n) {
-      const end = c[c.length - 1].text.toLowerCase();
-      if (WEAK.has(end.replace(/,$/, ""))) p += 150;
+      const end = c[c.length - 1].text;
+      if (WEAK.has(bare(end))) p += 250;
       if (end.endsWith(",")) p -= 60;
       if (j - i === 1) p += 200;
+      const next = bare(ws[j].text);
+      if (CLINGS.has(next)) p += 150;
+      if (OPENS.has(next)) p -= 40;
     }
     return p;
   };
@@ -418,7 +424,7 @@ const Subtitle: React.FC<{ r: RaceSpec; t: number }> = ({ r, t }) => {
     <div style={{ position: "absolute", left: 540 - 175, top: 1000, width: 350, display: "flex", flexWrap: "wrap", justifyContent: "center", alignContent: "flex-start", columnGap: "0.26em", rowGap: 4, fontFamily: sans, fontWeight: 800, fontSize: 50, lineHeight: 1.12, textAlign: "center", opacity: appear, transform: `translateY(${(1 - appear) * 6}px)` }}>
       {p.words.map((w, k) => {
         const on = t >= w.at - 0.02;
-        const color = on ? (accentWord(w.text, l) ? "#f6c978" : "#ffffff") : "rgba(150,150,150,0.55)";
+        const color = on ? (accentWord(r, w.text) ? "#f6c978" : "#ffffff") : "rgba(150,150,150,0.55)";
         return <span key={k} style={{ color, textShadow: "0 2px 10px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9)" }}>{w.text}</span>;
       })}
     </div>
@@ -431,44 +437,47 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   const { fps } = useVideoConfig();
   const t = frame / fps;
 
-  const tear1 = lineAt(r, "sat in my car");
-  const tear2 = lineAt(r, "exhausted");
-  const sigh = lineAt(r, "too much on her plate");
-  const onlyYou = lineAt(r, "Only you");
-  const unfair = lineAt(r, "not fair");
-  const fine = lineAt(r, "I'm fine");
-  const long = lineAt(r, "The chance to be there");
-  const whatNow = lineAt(r, "So what do I do now");
-  const takeWhat = lineAt(r, "Take what away");
-  const last = lineAt(r, "There you are");
   const at = (l: Line | undefined, off = 0) => (l ? l.at + off : 1e9);
   const end = (l: Line | undefined, off = 0) => (l ? l.at + l.dur + off : 1e9);
+  const any = (act: string, f: (l: Line) => number) => cued(r, act).reduce((m, l) => Math.max(m, f(l)), 0);
+  const all = lines(r);
+  const next = (l: Line, act: string) => all.slice(all.indexOf(l) + 1).find((n) => n.acts?.includes(act));
+  const tears = cued(r, "tear");
+  const last = cued(r, "relief")[0];
 
   const breatheA = Math.sin((t / 4.1) * 2 * Math.PI);
   const breatheB = Math.sin((t / 4.9) * 2 * Math.PI + 1.3);
-  const sad = Math.max(win(t, at(tear1, 0.2), end(onlyYou, 1.2), 0.8), win(t, at(tear2, -0.3), at(last, 1.5), 0.8) * 0.9);
-  const slump = Math.max(win(t, at(sigh, -0.3), end(sigh, 0.4), 0.5) * 0.7, sad * 0.6, win(t, at(long, 4), end(long, 0.2), 1.5) * 0.4);
-  // A's open hand: offered from frame 0, lowers while B explains, offered again for "So what do I do now?"
-  const armRaise = 1 - 0.75 * win(t, at(long, 2.5), at(whatNow, -0.2), 2.2) - 0.5 * win(t, at(onlyYou, -0.2), end(onlyYou, 0.6), 0.5);
-  const relief = ease((t - at(last, 1.0)) / 1.4);
+  // sad from a "sad" line until the next "calm" line (a calm line that is also the relief beat ends it as the smile arrives)
+  const stopOf = (l: Line) => {
+    const c = next(l, "calm");
+    return !c ? end(l, 6) : c.acts!.includes("relief") ? at(c, 1.5) : end(c, 1.2);
+  };
+  const sad = any("sad", (l) => win(t, at(l, 0.2), stopOf(l), 0.8));
+  const lower = (l: Line) => win(t, at(l, 2.5), at(next(l, "raise"), -0.2), 2.2);
+  const lookWin = any("lookdown", (l) => win(t, at(l, 0.1), end(l, 0.5), 0.3));
+  const slump = Math.max(any("sigh", (l) => win(t, at(l, -0.3), end(l, 0.4), 0.5) * 0.7), sad * 0.6, any("lower", (l) => win(t, at(l, 4), end(l, 0.2), 1.5) * 0.4));
+  // A's open hand: offered from frame 0, lowers while B explains at length, offered again on the next question
+  const armRaise = 1 - 0.75 * any("lower", lower) - 0.5 * any("lookdown", (l) => win(t, at(l, -0.2), end(l, 0.6), 0.5));
+  const relief = last ? ease((t - at(last, 1.0)) / 1.4) : 0;
+  const protest = any("protest", (l) => win(t, at(l, 0), end(l, 0.3), 0.3));
 
   const aTalk = speaking(r, "A", t);
   const bTalk = speaking(r, "B", t);
   const aPose: Pose = { breathe: breatheA, headTilt: 4 + 3 * sad + (aTalk ? 1.2 * Math.sin(t * 2.3) : 0) - 2 * relief, headDy: 6 * sad, armRaise, slump };
   const bPose: Pose = { breathe: breatheB, headTilt: -3 + (bTalk ? -1.2 * Math.sin(t * 1.9) : 0) - 2 * relief, headDy: 0, armRaise: 0, slump: 0 };
 
-  const lookDown = win(t, at(onlyYou, 0.1), end(onlyYou, 0.5), 0.3) + sad * 0.35;
+  const lookDown = lookWin + sad * 0.35;
   const aFace: Face = {
     mouth: mouth(r, "A", t),
-    smile: -0.35 + 0.6 * win(t, at(fine, -0.1), end(fine, 0.4), 0.2) + 0.85 * relief,
-    brow: clamp(0.75 + 0.25 * sad - 0.55 * win(t, at(unfair, 0), end(unfair, 0.3), 0.3) - 0.45 * relief),
-    knit: win(t, at(unfair, 0), end(unfair, 0.3), 0.3),
+    smile: -0.35 + 0.6 * any("smile", (l) => win(t, at(l, -0.1), end(l, 0.4), 0.2)) + 0.85 * relief,
+    brow: clamp(0.75 + 0.25 * sad - 0.55 * protest - 0.45 * relief),
+    knit: protest,
     lookX: 0.75 - 0.4 * lookDown,
-    lookY: -0.25 + 1.0 * lookDown - 0.3 * win(t, at(takeWhat, -0.2), end(takeWhat, 0.6), 0.3),
+    lookY: -0.25 + 1.0 * lookDown - 0.3 * any("lookup", (l) => win(t, at(l, -0.2), end(l, 0.6), 0.3)),
     blink: blink(t, 0.3),
     lid: 0.06 + 0.16 * sad,
     joy: 0.35 * relief,
-    glisten: Math.max(sad, win(t, at(tear2, 0), at(last, 2), 0.6)),
+    glisten: Math.max(sad, any("tear", (l) => win(t, at(l, 0), stopOf(l) + 0.5, 0.6))),
   };
   const bFace: Face = {
     mouth: mouth(r, "B", t),
@@ -495,8 +504,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
         <Head x={A_X} look={A_LOOK} pose={aPose} face={aFace} who="A" />
         <Head x={B_X} look={B_LOOK} pose={bPose} face={bFace} who="B" />
         <g transform={`rotate(${aPose.headTilt} ${A_X + 8} ${aHeadY + 60})`}>
-          {tear1 && <Tear x={aEyeX + 16} y={aHeadY - 20 + 37 - 4} t={t} start={tear1.at + 0.3} />}
-          {tear2 && <Tear x={aEyeX + 16} y={aHeadY - 20 + 37 - 4} t={t} start={tear2.at + 0.6} />}
+          {tears.map((l, k) => <Tear key={k} x={aEyeX + 16} y={aHeadY - 20 + 37 - 4} t={t} start={l.at + (k === 0 ? 0.3 : 0.6)} />)}
         </g>
         <Lamp t={t} />
         <rect x={0} y={0} width={W} height={H} fill="url(#dlVignette)" />

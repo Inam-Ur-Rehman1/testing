@@ -1,0 +1,1884 @@
+{
+  "id": "cg-always-sorry-first-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-always-sorry-first-claude.mp3",
+  "title": "SORRY FIRST",
+  "reference": {
+    "id": "DhBxcHCIaN8",
+    "seconds": 109.5
+  },
+  "race": {
+    "layout": "cg-always-sorry-first-claude",
+    "seconds": 110.0,
+    "header": "",
+    "finish": 105.0,
+    "prompt_at": 105.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2116,
+      "track": "score-cg-always-sorry-first-claude.mp3"
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.0,
+    "accent": [
+      "sorry",
+      "silence",
+      "wrong",
+      "truth",
+      "comfort",
+      "peace",
+      "quiet",
+      "safe",
+      "alone",
+      "stayed",
+      "fear",
+      "emergency",
+      "honest",
+      "edges",
+      "grow",
+      "shadow",
+      "light"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "A",
+        "text": "Why am I always the one who says sorry first?",
+        "file": "always-sorry-01.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 3.03,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "6e1f8e077935",
+        "words": [
+          [
+            "Why",
+            0.15,
+            0.35
+          ],
+          [
+            "am",
+            0.35,
+            0.475
+          ],
+          [
+            "I",
+            0.475,
+            0.7
+          ],
+          [
+            "always",
+            0.7,
+            1.188
+          ],
+          [
+            "the",
+            1.188,
+            1.275
+          ],
+          [
+            "one",
+            1.275,
+            1.413
+          ],
+          [
+            "who",
+            1.413,
+            1.562
+          ],
+          [
+            "says",
+            1.562,
+            1.813
+          ],
+          [
+            "sorry",
+            1.813,
+            2.137
+          ],
+          [
+            "first",
+            2.137,
+            2.85
+          ]
+        ]
+      },
+      {
+        "at": 3.85,
+        "speaker": "B",
+        "text": "Because the silence scares you more than it scares them.",
+        "file": "always-sorry-02.mp3",
+        "voice": "bm_george",
+        "speed": 1.03,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.81,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "16c4b2486030",
+        "words": [
+          [
+            "Because",
+            0.15,
+            0.475
+          ],
+          [
+            "the",
+            0.475,
+            0.612
+          ],
+          [
+            "silence",
+            0.612,
+            1.387
+          ],
+          [
+            "scares",
+            1.387,
+            1.85
+          ],
+          [
+            "you",
+            1.85,
+            2.038
+          ],
+          [
+            "more",
+            2.038,
+            2.3
+          ],
+          [
+            "than",
+            2.3,
+            2.425
+          ],
+          [
+            "it",
+            2.425,
+            2.588
+          ],
+          [
+            "scares",
+            2.588,
+            3.05
+          ],
+          [
+            "them",
+            3.05,
+            3.625
+          ]
+        ]
+      },
+      {
+        "at": 8.08,
+        "speaker": "A",
+        "text": "But I wasn't even wrong.",
+        "file": "always-sorry-03.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 1.93,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "0709670ea9b0",
+        "words": [
+          [
+            "But",
+            0.15,
+            0.275
+          ],
+          [
+            "I",
+            0.275,
+            0.425
+          ],
+          [
+            "wasn't",
+            0.425,
+            0.725
+          ],
+          [
+            "even",
+            0.725,
+            1.038
+          ],
+          [
+            "wrong",
+            1.038,
+            1.75
+          ]
+        ]
+      },
+      {
+        "at": 10.43,
+        "speaker": "B",
+        "text": "I know.",
+        "file": "always-sorry-04.mp3",
+        "voice": "bm_george",
+        "speed": 1.03,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.18,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9acbac81d7f2",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.362
+          ],
+          [
+            "know",
+            0.362,
+            0.975
+          ]
+        ]
+      },
+      {
+        "at": 12.12,
+        "speaker": "A",
+        "text": "Then why does it feel like I lost?",
+        "file": "always-sorry-05.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sad"
+        ],
+        "dur": 2.17,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b25d3827bc79",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.3
+          ],
+          [
+            "why",
+            0.3,
+            0.438
+          ],
+          [
+            "does",
+            0.438,
+            0.562
+          ],
+          [
+            "it",
+            0.562,
+            0.688
+          ],
+          [
+            "feel",
+            0.688,
+            0.975
+          ],
+          [
+            "like",
+            0.975,
+            1.162
+          ],
+          [
+            "I",
+            1.162,
+            1.3
+          ],
+          [
+            "lost",
+            1.3,
+            1.975
+          ]
+        ]
+      },
+      {
+        "at": 14.71,
+        "speaker": "B",
+        "text": "Because you traded your truth for their comfort.",
+        "file": "always-sorry-06.mp3",
+        "voice": "bm_george",
+        "speed": 1.03,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.27,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "0a82f6bd79e6",
+        "words": [
+          [
+            "Because",
+            0.15,
+            0.45
+          ],
+          [
+            "you",
+            0.45,
+            0.587
+          ],
+          [
+            "traded",
+            0.587,
+            1.05
+          ],
+          [
+            "your",
+            1.05,
+            1.262
+          ],
+          [
+            "truth",
+            1.262,
+            1.863
+          ],
+          [
+            "for",
+            1.863,
+            2.0
+          ],
+          [
+            "their",
+            2.0,
+            2.213
+          ],
+          [
+            "comfort",
+            2.213,
+            3.075
+          ]
+        ]
+      },
+      {
+        "at": 18.4,
+        "speaker": "A",
+        "text": "Isn't that what peace looks like?",
+        "file": "always-sorry-07.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup",
+          "calm"
+        ],
+        "dur": 2.22,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a069e4fd33ba",
+        "words": [
+          [
+            "Isn't",
+            0.15,
+            0.4
+          ],
+          [
+            "that",
+            0.4,
+            0.625
+          ],
+          [
+            "what",
+            0.625,
+            0.863
+          ],
+          [
+            "peace",
+            0.863,
+            1.2
+          ],
+          [
+            "looks",
+            1.2,
+            1.45
+          ],
+          [
+            "like",
+            1.45,
+            2.025
+          ]
+        ]
+      },
+      {
+        "at": 21.04,
+        "speaker": "B",
+        "text": "No. That's what quiet looks like.",
+        "file": "always-sorry-08.mp3",
+        "voice": "bm_george",
+        "speed": 1.03,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.4,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "fb7660dcc70f",
+        "words": [
+          [
+            "No",
+            0.15,
+            0.45
+          ],
+          [
+            "That's",
+            0.5,
+            0.825
+          ],
+          [
+            "what",
+            0.825,
+            0.975
+          ],
+          [
+            "quiet",
+            0.975,
+            1.375
+          ],
+          [
+            "looks",
+            1.375,
+            1.625
+          ],
+          [
+            "like",
+            1.625,
+            2.225
+          ]
+        ]
+      },
+      {
+        "at": 23.86,
+        "speaker": "A",
+        "text": "So what's the difference?",
+        "file": "always-sorry-09.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 1.75,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a188b1210820",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.325
+          ],
+          [
+            "what's",
+            0.325,
+            0.6
+          ],
+          [
+            "the",
+            0.6,
+            0.738
+          ],
+          [
+            "difference",
+            0.738,
+            1.55
+          ]
+        ]
+      },
+      {
+        "at": 26.03,
+        "speaker": "B",
+        "text": "Peace is when both people feel safe. Quiet is when only one of them does.",
+        "file": "always-sorry-10.mp3",
+        "voice": "bm_george",
+        "speed": 1.03,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 5.25,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "1cc1fe8c541e",
+        "words": [
+          [
+            "Peace",
+            0.15,
+            0.562
+          ],
+          [
+            "is",
+            0.562,
+            0.725
+          ],
+          [
+            "when",
+            0.725,
+            0.938
+          ],
+          [
+            "both",
+            0.938,
+            1.25
+          ],
+          [
+            "people",
+            1.25,
+            1.637
+          ],
+          [
+            "feel",
+            1.637,
+            2.0
+          ],
+          [
+            "safe",
+            2.0,
+            2.65
+          ],
+          [
+            "Quiet",
+            2.75,
+            3.25
+          ],
+          [
+            "is",
+            3.25,
+            3.4
+          ],
+          [
+            "when",
+            3.4,
+            3.588
+          ],
+          [
+            "only",
+            3.588,
+            3.9
+          ],
+          [
+            "one",
+            3.9,
+            4.062
+          ],
+          [
+            "of",
+            4.062,
+            4.15
+          ],
+          [
+            "them",
+            4.15,
+            4.35
+          ],
+          [
+            "does",
+            4.35,
+            5.05
+          ]
+        ]
+      },
+      {
+        "at": 31.7,
+        "speaker": "A",
+        "text": "So who felt safe?",
+        "file": "always-sorry-11.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 1.59,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9d74d3a47112",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.263
+          ],
+          [
+            "who",
+            0.263,
+            0.413
+          ],
+          [
+            "felt",
+            0.413,
+            0.738
+          ],
+          [
+            "safe",
+            0.738,
+            1.4
+          ]
+        ]
+      },
+      {
+        "at": 33.71,
+        "speaker": "B",
+        "text": "Not you.",
+        "file": "always-sorry-12.mp3",
+        "voice": "bm_george",
+        "speed": 1.03,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.31,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "10fa61b053a6",
+        "words": [
+          [
+            "Not",
+            0.15,
+            0.45
+          ],
+          [
+            "you",
+            0.45,
+            1.125
+          ]
+        ]
+      },
+      {
+        "at": 35.53,
+        "speaker": "A",
+        "text": "I just didn't want a fight.",
+        "file": "always-sorry-13.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sigh"
+        ],
+        "dur": 1.85,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "3909097ce7ca",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.3
+          ],
+          [
+            "just",
+            0.3,
+            0.525
+          ],
+          [
+            "didn't",
+            0.525,
+            0.75
+          ],
+          [
+            "want",
+            0.75,
+            0.938
+          ],
+          [
+            "a",
+            0.938,
+            1.025
+          ],
+          [
+            "fight",
+            1.025,
+            1.675
+          ]
+        ]
+      },
+      {
+        "at": 37.86,
+        "speaker": "B",
+        "text": "Wanting peace is good. Paying for it alone isn't.",
+        "file": "always-sorry-14.mp3",
+        "voice": "bm_george",
+        "speed": 1.03,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.6,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "69d7317e0b97",
+        "words": [
+          [
+            "Wanting",
+            0.15,
+            0.525
+          ],
+          [
+            "peace",
+            0.525,
+            0.85
+          ],
+          [
+            "is",
+            0.85,
+            1.012
+          ],
+          [
+            "good",
+            1.012,
+            1.525
+          ],
+          [
+            "Paying",
+            1.65,
+            2.0
+          ],
+          [
+            "for",
+            2.0,
+            2.175
+          ],
+          [
+            "it",
+            2.175,
+            2.3
+          ],
+          [
+            "alone",
+            2.3,
+            2.737
+          ],
+          [
+            "isn't",
+            2.737,
+            3.425
+          ]
+        ]
+      },
+      {
+        "at": 41.97,
+        "speaker": "A",
+        "text": "But if I stop apologizing... they might leave.",
+        "file": "always-sorry-15.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "tear",
+          "sad"
+        ],
+        "dur": 3.29,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d860c14b7e79",
+        "words": [
+          [
+            "But",
+            0.15,
+            0.262
+          ],
+          [
+            "if",
+            0.262,
+            0.362
+          ],
+          [
+            "I",
+            0.362,
+            0.512
+          ],
+          [
+            "stop",
+            0.512,
+            0.838
+          ],
+          [
+            "apologizing",
+            0.838,
+            1.85
+          ],
+          [
+            "they",
+            2.0,
+            2.15
+          ],
+          [
+            "might",
+            2.15,
+            2.4
+          ],
+          [
+            "leave",
+            2.4,
+            3.1
+          ]
+        ]
+      },
+      {
+        "at": 45.74,
+        "speaker": "B",
+        "text": "Then you'll finally learn what they stayed for.",
+        "file": "always-sorry-16.mp3",
+        "voice": "bm_george",
+        "speed": 1.03,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.24,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c8ce966e7d65",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.4
+          ],
+          [
+            "you'll",
+            0.4,
+            0.6
+          ],
+          [
+            "finally",
+            0.6,
+            1.1
+          ],
+          [
+            "learn",
+            1.1,
+            1.663
+          ],
+          [
+            "what",
+            1.663,
+            1.825
+          ],
+          [
+            "they",
+            1.825,
+            2.012
+          ],
+          [
+            "stayed",
+            2.012,
+            2.412
+          ],
+          [
+            "for",
+            2.412,
+            3.05
+          ]
+        ]
+      },
+      {
+        "at": 49.4,
+        "speaker": "A",
+        "text": "That's a scary thought.",
+        "file": "always-sorry-17.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 1.67,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d58acc7b77e2",
+        "words": [
+          [
+            "That's",
+            0.15,
+            0.388
+          ],
+          [
+            "a",
+            0.388,
+            0.45
+          ],
+          [
+            "scary",
+            0.45,
+            0.863
+          ],
+          [
+            "thought",
+            0.863,
+            1.475
+          ]
+        ]
+      },
+      {
+        "at": 51.49,
+        "speaker": "B",
+        "text": "Scarier than saying sorry for the rest of your life?",
+        "file": "always-sorry-18.mp3",
+        "voice": "bm_george",
+        "speed": 1.03,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.68,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "6040c15facee",
+        "words": [
+          [
+            "Scarier",
+            0.15,
+            0.837
+          ],
+          [
+            "than",
+            0.837,
+            1.062
+          ],
+          [
+            "saying",
+            1.062,
+            1.45
+          ],
+          [
+            "sorry",
+            1.45,
+            2.037
+          ],
+          [
+            "for",
+            2.037,
+            2.162
+          ],
+          [
+            "the",
+            2.162,
+            2.275
+          ],
+          [
+            "rest",
+            2.275,
+            2.537
+          ],
+          [
+            "of",
+            2.537,
+            2.625
+          ],
+          [
+            "your",
+            2.625,
+            2.825
+          ],
+          [
+            "life",
+            2.825,
+            3.5
+          ]
+        ]
+      },
+      {
+        "at": 55.59,
+        "speaker": "A",
+        "text": "No. It's not.",
+        "file": "always-sorry-19.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 1.33,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "88301d58cb86",
+        "words": [
+          [
+            "No",
+            0.15,
+            0.325
+          ],
+          [
+            "It's",
+            0.363,
+            0.575
+          ],
+          [
+            "not",
+            0.575,
+            1.15
+          ]
+        ]
+      },
+      {
+        "at": 57.34,
+        "speaker": "B",
+        "text": "Psychologists call it people pleasing. It starts as kindness, and slowly turns into fear.",
+        "file": "always-sorry-20.mp3",
+        "voice": "bm_george",
+        "speed": 1.03,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 6.32,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9c3863a1b6a3",
+        "words": [
+          [
+            "Psychologists",
+            0.15,
+            0.963
+          ],
+          [
+            "call",
+            0.963,
+            1.212
+          ],
+          [
+            "it",
+            1.212,
+            1.3
+          ],
+          [
+            "people",
+            1.3,
+            1.688
+          ],
+          [
+            "pleasing",
+            1.688,
+            2.475
+          ],
+          [
+            "It",
+            2.575,
+            2.725
+          ],
+          [
+            "starts",
+            2.725,
+            3.125
+          ],
+          [
+            "as",
+            3.125,
+            3.288
+          ],
+          [
+            "kindness",
+            3.288,
+            4.075
+          ],
+          [
+            "and",
+            4.175,
+            4.312
+          ],
+          [
+            "slowly",
+            4.312,
+            4.788
+          ],
+          [
+            "turns",
+            4.788,
+            5.163
+          ],
+          [
+            "into",
+            5.163,
+            5.425
+          ],
+          [
+            "fear",
+            5.425,
+            6.125
+          ]
+        ]
+      },
+      {
+        "at": 64.08,
+        "speaker": "A",
+        "text": "So what do I do next time?",
+        "file": "always-sorry-21.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 2.01,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "09fa4da04bf8",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.325
+          ],
+          [
+            "what",
+            0.325,
+            0.463
+          ],
+          [
+            "do",
+            0.463,
+            0.575
+          ],
+          [
+            "I",
+            0.575,
+            0.725
+          ],
+          [
+            "do",
+            0.725,
+            0.9
+          ],
+          [
+            "next",
+            0.9,
+            1.175
+          ],
+          [
+            "time",
+            1.175,
+            1.825
+          ]
+        ]
+      },
+      {
+        "at": 66.51,
+        "speaker": "B",
+        "text": "Say what happened. Then stop talking.",
+        "file": "always-sorry-22.mp3",
+        "voice": "bm_george",
+        "speed": 1.03,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.9,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "76dc8a7e9b96",
+        "words": [
+          [
+            "Say",
+            0.15,
+            0.35
+          ],
+          [
+            "what",
+            0.35,
+            0.5
+          ],
+          [
+            "happened",
+            0.5,
+            1.1
+          ],
+          [
+            "Then",
+            1.2,
+            1.438
+          ],
+          [
+            "stop",
+            1.438,
+            1.812
+          ],
+          [
+            "talking",
+            1.812,
+            2.7
+          ]
+        ]
+      },
+      {
+        "at": 69.83,
+        "speaker": "A",
+        "text": "And if they get angry?",
+        "file": "always-sorry-23.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 1.83,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e07cb2765425",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.287
+          ],
+          [
+            "if",
+            0.287,
+            0.425
+          ],
+          [
+            "they",
+            0.425,
+            0.587
+          ],
+          [
+            "get",
+            0.587,
+            0.837
+          ],
+          [
+            "angry",
+            0.837,
+            1.65
+          ]
+        ]
+      },
+      {
+        "at": 72.08,
+        "speaker": "B",
+        "text": "Let them. Their anger is not your emergency.",
+        "file": "always-sorry-24.mp3",
+        "voice": "bm_george",
+        "speed": 1.03,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.53,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "889bf4c4744a",
+        "words": [
+          [
+            "Let",
+            0.15,
+            0.375
+          ],
+          [
+            "them",
+            0.375,
+            0.675
+          ],
+          [
+            "Their",
+            0.725,
+            0.963
+          ],
+          [
+            "anger",
+            0.963,
+            1.6
+          ],
+          [
+            "is",
+            1.6,
+            1.775
+          ],
+          [
+            "not",
+            1.775,
+            2.025
+          ],
+          [
+            "your",
+            2.025,
+            2.25
+          ],
+          [
+            "emergency",
+            2.25,
+            3.35
+          ]
+        ]
+      },
+      {
+        "at": 76.03,
+        "speaker": "A",
+        "text": "Doesn't that sound cold?",
+        "file": "always-sorry-25.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 2.01,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "2c361236f50e",
+        "words": [
+          [
+            "Doesn't",
+            0.15,
+            0.45
+          ],
+          [
+            "that",
+            0.45,
+            0.725
+          ],
+          [
+            "sound",
+            0.725,
+            1.062
+          ],
+          [
+            "cold",
+            1.062,
+            1.825
+          ]
+        ]
+      },
+      {
+        "at": 78.46,
+        "speaker": "B",
+        "text": "It's not cold. It's honest. Kind people are allowed to have edges. The ones who truly care will meet you there. And the ones who don't were only ever comfortable with your silence.",
+        "file": "always-sorry-26.mp3",
+        "voice": "bm_george",
+        "speed": 1.03,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lower"
+        ],
+        "dur": 11.18,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "09c41005d4a0",
+        "words": [
+          [
+            "It's",
+            0.15,
+            0.35
+          ],
+          [
+            "not",
+            0.35,
+            0.612
+          ],
+          [
+            "cold",
+            0.612,
+            1.25
+          ],
+          [
+            "It's",
+            1.325,
+            1.587
+          ],
+          [
+            "honest",
+            1.587,
+            2.275
+          ],
+          [
+            "Kind",
+            2.388,
+            2.75
+          ],
+          [
+            "people",
+            2.75,
+            3.125
+          ],
+          [
+            "are",
+            3.125,
+            3.225
+          ],
+          [
+            "allowed",
+            3.225,
+            3.625
+          ],
+          [
+            "to",
+            3.625,
+            3.75
+          ],
+          [
+            "have",
+            3.75,
+            3.987
+          ],
+          [
+            "edges",
+            3.987,
+            4.7
+          ],
+          [
+            "The",
+            4.8,
+            4.9
+          ],
+          [
+            "ones",
+            4.9,
+            5.163
+          ],
+          [
+            "who",
+            5.163,
+            5.338
+          ],
+          [
+            "truly",
+            5.338,
+            5.788
+          ],
+          [
+            "care",
+            5.788,
+            6.125
+          ],
+          [
+            "will",
+            6.125,
+            6.3
+          ],
+          [
+            "meet",
+            6.3,
+            6.55
+          ],
+          [
+            "you",
+            6.55,
+            6.7
+          ],
+          [
+            "there",
+            6.7,
+            7.275
+          ],
+          [
+            "And",
+            7.35,
+            7.487
+          ],
+          [
+            "the",
+            7.487,
+            7.575
+          ],
+          [
+            "ones",
+            7.575,
+            7.838
+          ],
+          [
+            "who",
+            7.838,
+            7.975
+          ],
+          [
+            "don't",
+            7.975,
+            8.3
+          ],
+          [
+            "were",
+            8.3,
+            8.45
+          ],
+          [
+            "only",
+            8.45,
+            8.787
+          ],
+          [
+            "ever",
+            8.787,
+            9.05
+          ],
+          [
+            "comfortable",
+            9.05,
+            9.775
+          ],
+          [
+            "with",
+            9.775,
+            9.925
+          ],
+          [
+            "your",
+            9.925,
+            10.137
+          ],
+          [
+            "silence",
+            10.137,
+            11.0
+          ]
+        ]
+      },
+      {
+        "at": 90.06,
+        "speaker": "A",
+        "text": "Will it ever get easier?",
+        "file": "always-sorry-27.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "raise"
+        ],
+        "dur": 1.91,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "f378961c67fc",
+        "words": [
+          [
+            "Will",
+            0.15,
+            0.262
+          ],
+          [
+            "it",
+            0.262,
+            0.387
+          ],
+          [
+            "ever",
+            0.387,
+            0.675
+          ],
+          [
+            "get",
+            0.675,
+            0.912
+          ],
+          [
+            "easier",
+            0.912,
+            1.725
+          ]
+        ]
+      },
+      {
+        "at": 92.39,
+        "speaker": "B",
+        "text": "Every time you don't shrink, you grow a little.",
+        "file": "always-sorry-28.mp3",
+        "voice": "bm_george",
+        "speed": 1.03,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.27,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "cdd381b81744",
+        "words": [
+          [
+            "Every",
+            0.15,
+            0.462
+          ],
+          [
+            "time",
+            0.462,
+            0.775
+          ],
+          [
+            "you",
+            0.775,
+            0.9
+          ],
+          [
+            "don't",
+            0.9,
+            1.2
+          ],
+          [
+            "shrink",
+            1.2,
+            1.8
+          ],
+          [
+            "you",
+            1.9,
+            2.025
+          ],
+          [
+            "grow",
+            2.025,
+            2.3
+          ],
+          [
+            "a",
+            2.3,
+            2.375
+          ],
+          [
+            "little",
+            2.375,
+            3.075
+          ]
+        ]
+      },
+      {
+        "at": 96.08,
+        "speaker": "A",
+        "text": "Wait. Who are you?",
+        "file": "always-sorry-29.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 1.46,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "6bfc16c73e8b",
+        "words": [
+          [
+            "Wait",
+            0.15,
+            0.35
+          ],
+          [
+            "Who",
+            0.4,
+            0.613
+          ],
+          [
+            "are",
+            0.613,
+            0.787
+          ],
+          [
+            "you",
+            0.787,
+            1.275
+          ]
+        ]
+      },
+      {
+        "at": 97.96,
+        "speaker": "B",
+        "text": "Look down.",
+        "file": "always-sorry-30.mp3",
+        "voice": "bm_george",
+        "speed": 1.03,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.33,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "dc94f9080985",
+        "words": [
+          [
+            "Look",
+            0.15,
+            0.412
+          ],
+          [
+            "down",
+            0.412,
+            1.15
+          ]
+        ]
+      },
+      {
+        "at": 99.8,
+        "speaker": "A",
+        "text": "You're my shadow.",
+        "file": "always-sorry-31.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 1.41,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "f7769dbf5646",
+        "words": [
+          [
+            "You're",
+            0.15,
+            0.275
+          ],
+          [
+            "my",
+            0.275,
+            0.5
+          ],
+          [
+            "shadow",
+            0.5,
+            1.225
+          ]
+        ]
+      },
+      {
+        "at": 101.63,
+        "speaker": "B",
+        "text": "I only show up when you stand in the light.",
+        "file": "always-sorry-32.mp3",
+        "voice": "bm_george",
+        "speed": 1.03,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.08,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "69c74a3fe2f3",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.275
+          ],
+          [
+            "only",
+            0.275,
+            0.6
+          ],
+          [
+            "show",
+            0.6,
+            0.85
+          ],
+          [
+            "up",
+            0.85,
+            1.175
+          ],
+          [
+            "when",
+            1.175,
+            1.325
+          ],
+          [
+            "you",
+            1.325,
+            1.462
+          ],
+          [
+            "stand",
+            1.462,
+            1.988
+          ],
+          [
+            "in",
+            1.988,
+            2.113
+          ],
+          [
+            "the",
+            2.113,
+            2.225
+          ],
+          [
+            "light",
+            2.225,
+            2.9
+          ]
+        ]
+      },
+      {
+        "at": 105.22,
+        "speaker": "A",
+        "text": "Then I guess I'll stand here more often.",
+        "file": "always-sorry-33.mp3",
+        "voice": "am_michael",
+        "speed": 1.07,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "relief"
+        ],
+        "dur": 2.66,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "37d9eabafd1f",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.262
+          ],
+          [
+            "I",
+            0.262,
+            0.4
+          ],
+          [
+            "guess",
+            0.4,
+            0.775
+          ],
+          [
+            "I'll",
+            0.775,
+            0.9
+          ],
+          [
+            "stand",
+            0.9,
+            1.25
+          ],
+          [
+            "here",
+            1.25,
+            1.475
+          ],
+          [
+            "more",
+            1.475,
+            1.712
+          ],
+          [
+            "often",
+            1.712,
+            2.475
+          ]
+        ]
+      }
+    ]
+  },
+  "seo_title": "Why You're Always the One Who Says Sorry First",
+  "pinned_comment": "Are you usually the one who says sorry first?",
+  "scenes": [],
+  "hashtags": [
+    "#relationships",
+    "#boundaries",
+    "#selfworth"
+  ],
+  "upload_meta": {
+    "title": "Why You're Always the One Who Says Sorry First",
+    "description": "Peace is when both people feel safe. Say what happened, then stop talking. #relationships #boundaries #selfworth",
+    "tags": [
+      "relationships",
+      "boundaries",
+      "self worth"
+    ],
+    "pinned_comment": "Are you usually the one who says sorry first?"
+  },
+  "description": "Peace is when both people feel safe. Say what happened, then stop talking. #relationships #boundaries #selfworth"
+}

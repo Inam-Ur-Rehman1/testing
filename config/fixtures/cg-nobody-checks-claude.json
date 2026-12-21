@@ -171,6 +171,9 @@
             0.375,
             1.1
           ]
+        ],
+        "acts": [
+          "smile"
         ]
       },
       {
@@ -256,6 +259,9 @@
             1.912,
             2.825
           ]
+        ],
+        "acts": [
+          "protest"
         ]
       },
       {
@@ -612,6 +618,9 @@
             1.962,
             2.675
           ]
+        ],
+        "acts": [
+          "sigh"
         ]
       },
       {
@@ -748,6 +757,10 @@
             3.05,
             3.95
           ]
+        ],
+        "acts": [
+          "tear",
+          "sad"
         ]
       },
       {
@@ -823,6 +836,10 @@
             0.688,
             1.2
           ]
+        ],
+        "acts": [
+          "lookdown",
+          "calm"
         ]
       },
       {
@@ -1293,6 +1310,9 @@
             0.575,
             1.3
           ]
+        ],
+        "acts": [
+          "lookup"
         ]
       },
       {
@@ -1513,6 +1533,9 @@
             11.55,
             12.35
           ]
+        ],
+        "acts": [
+          "lower"
         ]
       },
       {
@@ -1563,6 +1586,9 @@
             1.0,
             1.6
           ]
+        ],
+        "acts": [
+          "raise"
         ]
       },
       {
@@ -1859,6 +1885,10 @@
             2.85,
             3.65
           ]
+        ],
+        "acts": [
+          "tear",
+          "sad"
         ]
       },
       {
@@ -1924,11 +1954,29 @@
             2.2,
             2.75
           ]
+        ],
+        "acts": [
+          "relief",
+          "calm"
         ]
       }
     ],
     "open_hit": 0,
-    "master_trim_db": 0.3
+    "master_trim_db": 0.3,
+    "accent": [
+      "fine",
+      "everybody",
+      "burden",
+      "strong",
+      "storms",
+      "unloved",
+      "okay",
+      "honest",
+      "exhausted",
+      "notice",
+      "meet",
+      "seen"
+    ]
   },
   "seo_title": "Why Nobody Ever Checks In on the Strong One",
   "pinned_comment": "Who is one person you could tell one honest thing today?",

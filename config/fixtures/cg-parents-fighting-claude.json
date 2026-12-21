@@ -1,0 +1,2121 @@
+{
+  "id": "cg-parents-fighting-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-parents-fighting-claude.mp3",
+  "title": "THE WHOLE FIGHT",
+  "reference": {
+    "id": "DhD6oxOIGBo",
+    "seconds": 145.75
+  },
+  "race": {
+    "layout": "cg-parents-fighting-claude",
+    "seconds": 146.0,
+    "header": "",
+    "finish": 141.0,
+    "prompt_at": 141.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2115,
+      "track": "score-cg-parents-fighting-claude.mp3"
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.0,
+    "accent": [
+      "fighting",
+      "twelve",
+      "job",
+      "midnight",
+      "name",
+      "pillow",
+      "downstairs",
+      "sheets",
+      "old",
+      "whole",
+      "proud",
+      "eggs",
+      "nothing",
+      "cold"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "A",
+        "text": "Last night I heard my parents fighting about me.",
+        "file": "parents-fighting-01.mp3",
+        "voice": "am_michael",
+        "speed": 0.96,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 3.37,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "5f5a8ea288d5",
+        "words": [
+          [
+            "Last",
+            0.15,
+            0.475
+          ],
+          [
+            "night",
+            0.475,
+            0.825
+          ],
+          [
+            "I",
+            0.825,
+            0.975
+          ],
+          [
+            "heard",
+            0.975,
+            1.25
+          ],
+          [
+            "my",
+            1.25,
+            1.438
+          ],
+          [
+            "parents",
+            1.438,
+            1.913
+          ],
+          [
+            "fighting",
+            1.913,
+            2.275
+          ],
+          [
+            "about",
+            2.275,
+            2.6
+          ],
+          [
+            "me",
+            2.6,
+            3.175
+          ]
+        ]
+      },
+      {
+        "at": 4.56,
+        "speaker": "B",
+        "text": "About you?",
+        "file": "parents-fighting-02.mp3",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.49,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c97120f30aca",
+        "words": [
+          [
+            "About",
+            0.15,
+            0.588
+          ],
+          [
+            "you",
+            0.588,
+            1.3
+          ]
+        ]
+      },
+      {
+        "at": 7.37,
+        "speaker": "A",
+        "text": "Through the wall. Just like when I was twelve.",
+        "file": "parents-fighting-03.mp3",
+        "voice": "am_michael",
+        "speed": 0.96,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sad"
+        ],
+        "dur": 3.0,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d0e0f5e283ac",
+        "words": [
+          [
+            "Through",
+            0.15,
+            0.35
+          ],
+          [
+            "the",
+            0.35,
+            0.488
+          ],
+          [
+            "wall",
+            0.488,
+            0.975
+          ],
+          [
+            "Just",
+            1.062,
+            1.325
+          ],
+          [
+            "like",
+            1.325,
+            1.512
+          ],
+          [
+            "when",
+            1.512,
+            1.637
+          ],
+          [
+            "I",
+            1.637,
+            1.763
+          ],
+          [
+            "was",
+            1.763,
+            1.938
+          ],
+          [
+            "twelve",
+            1.938,
+            2.825
+          ]
+        ]
+      },
+      {
+        "at": 11.16,
+        "speaker": "B",
+        "text": "What happened?",
+        "file": "parents-fighting-04.mp3",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.52,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "0cdddce15dc5",
+        "words": [
+          [
+            "What",
+            0.15,
+            0.387
+          ],
+          [
+            "happened",
+            0.387,
+            1.325
+          ]
+        ]
+      },
+      {
+        "at": 14.0,
+        "speaker": "A",
+        "text": "I lost my job two weeks ago. I didn't tell anyone.",
+        "file": "parents-fighting-05.mp3",
+        "voice": "am_michael",
+        "speed": 0.96,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sigh"
+        ],
+        "dur": 4.0,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "73c946d0282b",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.3
+          ],
+          [
+            "lost",
+            0.3,
+            0.675
+          ],
+          [
+            "my",
+            0.675,
+            0.863
+          ],
+          [
+            "job",
+            0.863,
+            1.262
+          ],
+          [
+            "two",
+            1.262,
+            1.475
+          ],
+          [
+            "weeks",
+            1.475,
+            1.75
+          ],
+          [
+            "ago",
+            1.75,
+            2.25
+          ],
+          [
+            "I",
+            2.4,
+            2.513
+          ],
+          [
+            "didn't",
+            2.513,
+            2.725
+          ],
+          [
+            "tell",
+            2.725,
+            3.0
+          ],
+          [
+            "anyone",
+            3.0,
+            3.8
+          ]
+        ]
+      },
+      {
+        "at": 19.14,
+        "speaker": "B",
+        "text": "And yesterday?",
+        "file": "parents-fighting-06.mp3",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.75,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "6b98fe3e32c7",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.4
+          ],
+          [
+            "yesterday",
+            0.4,
+            1.55
+          ]
+        ]
+      },
+      {
+        "at": 21.68,
+        "speaker": "A",
+        "text": "Yesterday I packed the car and drove four hours home. Didn't even call first.",
+        "file": "parents-fighting-07.mp3",
+        "voice": "am_michael",
+        "speed": 0.96,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 5.51,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "3a8d9833f637",
+        "words": [
+          [
+            "Yesterday",
+            0.15,
+            0.725
+          ],
+          [
+            "I",
+            0.725,
+            0.888
+          ],
+          [
+            "packed",
+            0.888,
+            1.225
+          ],
+          [
+            "the",
+            1.225,
+            1.337
+          ],
+          [
+            "car",
+            1.337,
+            1.688
+          ],
+          [
+            "and",
+            1.688,
+            1.8
+          ],
+          [
+            "drove",
+            1.8,
+            2.25
+          ],
+          [
+            "four",
+            2.25,
+            2.562
+          ],
+          [
+            "hours",
+            2.562,
+            2.95
+          ],
+          [
+            "home",
+            2.95,
+            3.625
+          ],
+          [
+            "Didn't",
+            3.762,
+            3.988
+          ],
+          [
+            "even",
+            3.988,
+            4.25
+          ],
+          [
+            "call",
+            4.25,
+            4.55
+          ],
+          [
+            "first",
+            4.55,
+            5.325
+          ]
+        ]
+      },
+      {
+        "at": 27.98,
+        "speaker": "B",
+        "text": "How did they take it?",
+        "file": "parents-fighting-08.mp3",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.93,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "483775aa75f6",
+        "words": [
+          [
+            "How",
+            0.15,
+            0.375
+          ],
+          [
+            "did",
+            0.375,
+            0.525
+          ],
+          [
+            "they",
+            0.525,
+            0.775
+          ],
+          [
+            "take",
+            0.775,
+            1.2
+          ],
+          [
+            "it",
+            1.2,
+            1.75
+          ]
+        ]
+      },
+      {
+        "at": 30.7,
+        "speaker": "A",
+        "text": "Mom hugged me at the door. Dad just took my bag. Nobody said a word.",
+        "file": "parents-fighting-09.mp3",
+        "voice": "am_michael",
+        "speed": 0.96,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 5.09,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "3d61e521ad64",
+        "words": [
+          [
+            "Mom",
+            0.15,
+            0.45
+          ],
+          [
+            "hugged",
+            0.45,
+            0.688
+          ],
+          [
+            "me",
+            0.688,
+            0.812
+          ],
+          [
+            "at",
+            0.812,
+            0.9
+          ],
+          [
+            "the",
+            0.9,
+            1.038
+          ],
+          [
+            "door",
+            1.038,
+            1.525
+          ],
+          [
+            "Dad",
+            1.638,
+            2.0
+          ],
+          [
+            "just",
+            2.0,
+            2.175
+          ],
+          [
+            "took",
+            2.175,
+            2.4
+          ],
+          [
+            "my",
+            2.4,
+            2.575
+          ],
+          [
+            "bag",
+            2.575,
+            3.225
+          ],
+          [
+            "Nobody",
+            3.375,
+            3.837
+          ],
+          [
+            "said",
+            3.837,
+            4.037
+          ],
+          [
+            "a",
+            4.037,
+            4.137
+          ],
+          [
+            "word",
+            4.137,
+            4.9
+          ]
+        ]
+      },
+      {
+        "at": 36.58,
+        "speaker": "B",
+        "text": "That sounds okay.",
+        "file": "parents-fighting-10.mp3",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.17,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "1772fbaea939",
+        "words": [
+          [
+            "That",
+            0.15,
+            0.412
+          ],
+          [
+            "sounds",
+            0.412,
+            0.987
+          ],
+          [
+            "okay",
+            0.987,
+            1.975
+          ]
+        ]
+      },
+      {
+        "at": 40.07,
+        "speaker": "A",
+        "text": "That's what I thought. Then, around midnight... Mom's voice. Dad's voice. My name.",
+        "file": "parents-fighting-11.mp3",
+        "voice": "am_michael",
+        "speed": 0.96,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 5.77,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "0783422da255",
+        "words": [
+          [
+            "That's",
+            0.15,
+            0.412
+          ],
+          [
+            "what",
+            0.412,
+            0.537
+          ],
+          [
+            "I",
+            0.537,
+            0.7
+          ],
+          [
+            "thought",
+            0.7,
+            1.25
+          ],
+          [
+            "Then",
+            1.362,
+            1.575
+          ],
+          [
+            "around",
+            1.625,
+            1.975
+          ],
+          [
+            "midnight",
+            1.975,
+            2.55
+          ],
+          [
+            "Mom's",
+            2.675,
+            3.087
+          ],
+          [
+            "voice",
+            3.087,
+            3.65
+          ],
+          [
+            "Dad's",
+            3.762,
+            4.188
+          ],
+          [
+            "voice",
+            4.188,
+            4.575
+          ],
+          [
+            "My",
+            4.625,
+            4.825
+          ],
+          [
+            "name",
+            4.825,
+            5.575
+          ]
+        ]
+      },
+      {
+        "at": 46.63,
+        "speaker": "B",
+        "text": "What were they saying?",
+        "file": "parents-fighting-12.mp3",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.78,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ee13642eaf35",
+        "words": [
+          [
+            "What",
+            0.15,
+            0.3
+          ],
+          [
+            "were",
+            0.3,
+            0.425
+          ],
+          [
+            "they",
+            0.425,
+            0.688
+          ],
+          [
+            "saying",
+            0.688,
+            1.6
+          ]
+        ]
+      },
+      {
+        "at": 49.73,
+        "speaker": "A",
+        "text": "I didn't want to know. I put a pillow over my head. I'm twenty four, and I hid under a pillow.",
+        "file": "parents-fighting-13.mp3",
+        "voice": "am_michael",
+        "speed": 0.96,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "tear"
+        ],
+        "dur": 6.03,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e1d21deb3024",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.238
+          ],
+          [
+            "didn't",
+            0.238,
+            0.45
+          ],
+          [
+            "want",
+            0.45,
+            0.638
+          ],
+          [
+            "to",
+            0.638,
+            0.725
+          ],
+          [
+            "know",
+            0.725,
+            1.25
+          ],
+          [
+            "I",
+            1.375,
+            1.5
+          ],
+          [
+            "put",
+            1.5,
+            1.637
+          ],
+          [
+            "a",
+            1.637,
+            1.712
+          ],
+          [
+            "pillow",
+            1.712,
+            2.038
+          ],
+          [
+            "over",
+            2.038,
+            2.25
+          ],
+          [
+            "my",
+            2.25,
+            2.487
+          ],
+          [
+            "head",
+            2.487,
+            3.125
+          ],
+          [
+            "I'm",
+            3.262,
+            3.475
+          ],
+          [
+            "twenty",
+            3.475,
+            3.825
+          ],
+          [
+            "four",
+            3.825,
+            4.225
+          ],
+          [
+            "and",
+            4.275,
+            4.388
+          ],
+          [
+            "I",
+            4.388,
+            4.538
+          ],
+          [
+            "hid",
+            4.538,
+            4.763
+          ],
+          [
+            "under",
+            4.763,
+            4.963
+          ],
+          [
+            "a",
+            4.963,
+            5.038
+          ],
+          [
+            "pillow",
+            5.038,
+            5.85
+          ]
+        ]
+      },
+      {
+        "at": 56.9,
+        "speaker": "B",
+        "text": "So you never found out?",
+        "file": "parents-fighting-14.mp3",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.22,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c0c9602ae0ba",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.387
+          ],
+          [
+            "you",
+            0.387,
+            0.6
+          ],
+          [
+            "never",
+            0.6,
+            0.95
+          ],
+          [
+            "found",
+            0.95,
+            1.375
+          ],
+          [
+            "out",
+            1.375,
+            2.025
+          ]
+        ]
+      },
+      {
+        "at": 59.91,
+        "speaker": "A",
+        "text": "I did, this morning. Dad texted me... from downstairs.",
+        "file": "parents-fighting-15.mp3",
+        "voice": "am_michael",
+        "speed": 0.96,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 4.15,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7868c7dd83bb",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.3
+          ],
+          [
+            "did",
+            0.3,
+            0.475
+          ],
+          [
+            "this",
+            0.513,
+            0.7
+          ],
+          [
+            "morning",
+            0.7,
+            1.2
+          ],
+          [
+            "Dad",
+            1.312,
+            1.637
+          ],
+          [
+            "texted",
+            1.637,
+            2.125
+          ],
+          [
+            "me",
+            2.125,
+            2.4
+          ],
+          [
+            "from",
+            2.525,
+            2.725
+          ],
+          [
+            "downstairs",
+            2.725,
+            3.975
+          ]
+        ]
+      },
+      {
+        "at": 64.85,
+        "speaker": "B",
+        "text": "He texted you from downstairs?",
+        "file": "parents-fighting-16.mp3",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.77,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "725fb1b97ee2",
+        "words": [
+          [
+            "He",
+            0.15,
+            0.287
+          ],
+          [
+            "texted",
+            0.287,
+            0.775
+          ],
+          [
+            "you",
+            0.775,
+            1.1
+          ],
+          [
+            "from",
+            1.1,
+            1.338
+          ],
+          [
+            "downstairs",
+            1.338,
+            2.575
+          ]
+        ]
+      },
+      {
+        "at": 68.41,
+        "speaker": "A",
+        "text": "Yeah. That's my dad.",
+        "file": "parents-fighting-17.mp3",
+        "voice": "am_michael",
+        "speed": 0.96,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 1.88,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "4f7a7ecb2811",
+        "words": [
+          [
+            "Yeah",
+            0.15,
+            0.375
+          ],
+          [
+            "That's",
+            0.425,
+            0.75
+          ],
+          [
+            "my",
+            0.75,
+            0.95
+          ],
+          [
+            "dad",
+            0.95,
+            1.7
+          ]
+        ]
+      },
+      {
+        "at": 71.08,
+        "speaker": "B",
+        "text": "What did it say?",
+        "file": "parents-fighting-18.mp3",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.54,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "652b30392c65",
+        "words": [
+          [
+            "What",
+            0.15,
+            0.312
+          ],
+          [
+            "did",
+            0.312,
+            0.438
+          ],
+          [
+            "it",
+            0.438,
+            0.6
+          ],
+          [
+            "say",
+            0.6,
+            1.35
+          ]
+        ]
+      },
+      {
+        "at": 73.41,
+        "speaker": "A",
+        "text": "They were fighting about my sheets. Mom wanted to put fresh ones on. Dad said, leave them. He'll want the old ones.",
+        "file": "parents-fighting-19.mp3",
+        "voice": "am_michael",
+        "speed": 0.96,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 8.05,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "820234c344be",
+        "words": [
+          [
+            "They",
+            0.15,
+            0.238
+          ],
+          [
+            "were",
+            0.238,
+            0.4
+          ],
+          [
+            "fighting",
+            0.4,
+            0.825
+          ],
+          [
+            "about",
+            0.825,
+            1.1
+          ],
+          [
+            "my",
+            1.1,
+            1.337
+          ],
+          [
+            "sheets",
+            1.337,
+            2.125
+          ],
+          [
+            "Mom",
+            2.275,
+            2.65
+          ],
+          [
+            "wanted",
+            2.65,
+            2.913
+          ],
+          [
+            "to",
+            2.913,
+            3.0
+          ],
+          [
+            "put",
+            3.0,
+            3.237
+          ],
+          [
+            "fresh",
+            3.237,
+            3.525
+          ],
+          [
+            "ones",
+            3.525,
+            3.825
+          ],
+          [
+            "on",
+            3.825,
+            4.4
+          ],
+          [
+            "Dad",
+            4.55,
+            4.938
+          ],
+          [
+            "said",
+            4.938,
+            5.225
+          ],
+          [
+            "leave",
+            5.288,
+            5.65
+          ],
+          [
+            "them",
+            5.65,
+            6.1
+          ],
+          [
+            "He'll",
+            6.2,
+            6.4
+          ],
+          [
+            "want",
+            6.4,
+            6.625
+          ],
+          [
+            "the",
+            6.625,
+            6.775
+          ],
+          [
+            "old",
+            6.775,
+            7.05
+          ],
+          [
+            "ones",
+            7.05,
+            7.85
+          ]
+        ]
+      },
+      {
+        "at": 82.25,
+        "speaker": "B",
+        "text": "That was the fight?",
+        "file": "parents-fighting-20.mp3",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 1.91,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b626bde3a5ca",
+        "words": [
+          [
+            "That",
+            0.15,
+            0.488
+          ],
+          [
+            "was",
+            0.488,
+            0.775
+          ],
+          [
+            "the",
+            0.775,
+            0.938
+          ],
+          [
+            "fight",
+            0.938,
+            1.725
+          ]
+        ]
+      },
+      {
+        "at": 84.95,
+        "speaker": "A",
+        "text": "That was the whole fight.",
+        "file": "parents-fighting-21.mp3",
+        "voice": "am_michael",
+        "speed": 0.96,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 1.85,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7a3eccdb59b5",
+        "words": [
+          [
+            "That",
+            0.15,
+            0.363
+          ],
+          [
+            "was",
+            0.363,
+            0.525
+          ],
+          [
+            "the",
+            0.525,
+            0.65
+          ],
+          [
+            "whole",
+            0.65,
+            0.975
+          ],
+          [
+            "fight",
+            0.975,
+            1.675
+          ]
+        ]
+      },
+      {
+        "at": 87.59,
+        "speaker": "B",
+        "text": "What else did he write?",
+        "file": "parents-fighting-22.mp3",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.85,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "bec7bfb7fcf0",
+        "words": [
+          [
+            "What",
+            0.15,
+            0.3
+          ],
+          [
+            "else",
+            0.3,
+            0.625
+          ],
+          [
+            "did",
+            0.625,
+            0.763
+          ],
+          [
+            "he",
+            0.763,
+            0.938
+          ],
+          [
+            "write",
+            0.938,
+            1.675
+          ]
+        ]
+      },
+      {
+        "at": 90.76,
+        "speaker": "A",
+        "text": "Losing a job isn't losing at life. Sleep as long as you need. I'm making eggs. You don't need a plan to come down for breakfast. I'm proud of you either way.",
+        "file": "parents-fighting-23.mp3",
+        "voice": "am_michael",
+        "speed": 0.96,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "tear",
+          "sad"
+        ],
+        "dur": 11.15,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "dbe7500a7fac",
+        "words": [
+          [
+            "Losing",
+            0.15,
+            0.55
+          ],
+          [
+            "a",
+            0.55,
+            0.675
+          ],
+          [
+            "job",
+            0.675,
+            1.15
+          ],
+          [
+            "isn't",
+            1.15,
+            1.462
+          ],
+          [
+            "losing",
+            1.462,
+            1.875
+          ],
+          [
+            "at",
+            1.875,
+            2.025
+          ],
+          [
+            "life",
+            2.025,
+            2.775
+          ],
+          [
+            "Sleep",
+            2.938,
+            3.325
+          ],
+          [
+            "as",
+            3.325,
+            3.487
+          ],
+          [
+            "long",
+            3.487,
+            3.8
+          ],
+          [
+            "as",
+            3.8,
+            3.95
+          ],
+          [
+            "you",
+            3.95,
+            4.088
+          ],
+          [
+            "need",
+            4.088,
+            4.65
+          ],
+          [
+            "I'm",
+            4.75,
+            4.925
+          ],
+          [
+            "making",
+            4.925,
+            5.35
+          ],
+          [
+            "eggs",
+            5.35,
+            6.125
+          ],
+          [
+            "You",
+            6.25,
+            6.362
+          ],
+          [
+            "don't",
+            6.362,
+            6.55
+          ],
+          [
+            "need",
+            6.55,
+            6.737
+          ],
+          [
+            "a",
+            6.737,
+            6.812
+          ],
+          [
+            "plan",
+            6.812,
+            7.225
+          ],
+          [
+            "to",
+            7.225,
+            7.35
+          ],
+          [
+            "come",
+            7.35,
+            7.6
+          ],
+          [
+            "down",
+            7.6,
+            7.9
+          ],
+          [
+            "for",
+            7.9,
+            8.025
+          ],
+          [
+            "breakfast",
+            8.025,
+            8.85
+          ],
+          [
+            "I'm",
+            8.987,
+            9.237
+          ],
+          [
+            "proud",
+            9.237,
+            9.637
+          ],
+          [
+            "of",
+            9.637,
+            9.725
+          ],
+          [
+            "you",
+            9.725,
+            9.887
+          ],
+          [
+            "either",
+            9.887,
+            10.212
+          ],
+          [
+            "way",
+            10.212,
+            10.975
+          ]
+        ]
+      },
+      {
+        "at": 103.05,
+        "speaker": "B",
+        "text": "Did you go down?",
+        "file": "parents-fighting-24.mp3",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.78,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "cbf408363d30",
+        "words": [
+          [
+            "Did",
+            0.15,
+            0.3
+          ],
+          [
+            "you",
+            0.3,
+            0.487
+          ],
+          [
+            "go",
+            0.487,
+            0.762
+          ],
+          [
+            "down",
+            0.762,
+            1.575
+          ]
+        ]
+      },
+      {
+        "at": 105.62,
+        "speaker": "A",
+        "text": "Not yet. I'm sitting on the stairs. I can smell the eggs. I've been sitting here twenty minutes.",
+        "file": "parents-fighting-25.mp3",
+        "voice": "am_michael",
+        "speed": 0.96,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 6.32,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "0b08cde55415",
+        "words": [
+          [
+            "Not",
+            0.15,
+            0.4
+          ],
+          [
+            "yet",
+            0.4,
+            0.65
+          ],
+          [
+            "I'm",
+            0.7,
+            0.925
+          ],
+          [
+            "sitting",
+            0.925,
+            1.237
+          ],
+          [
+            "on",
+            1.237,
+            1.337
+          ],
+          [
+            "the",
+            1.337,
+            1.438
+          ],
+          [
+            "stairs",
+            1.438,
+            2.275
+          ],
+          [
+            "I",
+            2.375,
+            2.5
+          ],
+          [
+            "can",
+            2.5,
+            2.7
+          ],
+          [
+            "smell",
+            2.7,
+            3.075
+          ],
+          [
+            "the",
+            3.075,
+            3.25
+          ],
+          [
+            "eggs",
+            3.25,
+            3.975
+          ],
+          [
+            "I've",
+            4.1,
+            4.262
+          ],
+          [
+            "been",
+            4.262,
+            4.45
+          ],
+          [
+            "sitting",
+            4.45,
+            4.825
+          ],
+          [
+            "here",
+            4.825,
+            5.037
+          ],
+          [
+            "twenty",
+            5.037,
+            5.375
+          ],
+          [
+            "minutes",
+            5.375,
+            6.125
+          ]
+        ]
+      },
+      {
+        "at": 112.73,
+        "speaker": "B",
+        "text": "Why?",
+        "file": "parents-fighting-26.mp3",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 0.81,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "6402989eb43e",
+        "words": [
+          [
+            "Why",
+            0.15,
+            0.625
+          ]
+        ]
+      },
+      {
+        "at": 114.86,
+        "speaker": "A",
+        "text": "Because I left this house to become somebody... and I came back with nothing.",
+        "file": "parents-fighting-27.mp3",
+        "voice": "am_michael",
+        "speed": 0.96,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 4.81,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d60275c6007c",
+        "words": [
+          [
+            "Because",
+            0.15,
+            0.45
+          ],
+          [
+            "I",
+            0.45,
+            0.6
+          ],
+          [
+            "left",
+            0.6,
+            0.875
+          ],
+          [
+            "this",
+            0.875,
+            1.075
+          ],
+          [
+            "house",
+            1.075,
+            1.4
+          ],
+          [
+            "to",
+            1.4,
+            1.488
+          ],
+          [
+            "become",
+            1.488,
+            1.863
+          ],
+          [
+            "somebody",
+            1.863,
+            2.675
+          ],
+          [
+            "and",
+            2.825,
+            2.938
+          ],
+          [
+            "I",
+            2.938,
+            3.075
+          ],
+          [
+            "came",
+            3.075,
+            3.375
+          ],
+          [
+            "back",
+            3.375,
+            3.662
+          ],
+          [
+            "with",
+            3.662,
+            3.825
+          ],
+          [
+            "nothing",
+            3.825,
+            4.625
+          ]
+        ]
+      },
+      {
+        "at": 120.46,
+        "speaker": "B",
+        "text": "Man, your dad argued with your mom over bed sheets for you. You really think he cares about the job?",
+        "file": "parents-fighting-28.mp3",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lower"
+        ],
+        "dur": 6.77,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d6dd05d52e68",
+        "words": [
+          [
+            "Man",
+            0.15,
+            0.55
+          ],
+          [
+            "your",
+            0.625,
+            0.825
+          ],
+          [
+            "dad",
+            0.825,
+            1.137
+          ],
+          [
+            "argued",
+            1.137,
+            1.625
+          ],
+          [
+            "with",
+            1.625,
+            1.775
+          ],
+          [
+            "your",
+            1.775,
+            1.975
+          ],
+          [
+            "mom",
+            1.975,
+            2.487
+          ],
+          [
+            "over",
+            2.487,
+            2.763
+          ],
+          [
+            "bed",
+            2.763,
+            3.05
+          ],
+          [
+            "sheets",
+            3.05,
+            3.4
+          ],
+          [
+            "for",
+            3.4,
+            3.525
+          ],
+          [
+            "you",
+            3.525,
+            4.05
+          ],
+          [
+            "You",
+            4.15,
+            4.3
+          ],
+          [
+            "really",
+            4.3,
+            4.612
+          ],
+          [
+            "think",
+            4.612,
+            4.825
+          ],
+          [
+            "he",
+            4.825,
+            4.987
+          ],
+          [
+            "cares",
+            4.987,
+            5.4
+          ],
+          [
+            "about",
+            5.4,
+            5.7
+          ],
+          [
+            "the",
+            5.7,
+            5.85
+          ],
+          [
+            "job",
+            5.85,
+            6.575
+          ]
+        ]
+      },
+      {
+        "at": 128.55,
+        "speaker": "A",
+        "text": "He kept my old sheets.",
+        "file": "parents-fighting-29.mp3",
+        "voice": "am_michael",
+        "speed": 0.96,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "raise",
+          "relief",
+          "calm"
+        ],
+        "dur": 1.96,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "3ad2f0d765da",
+        "words": [
+          [
+            "He",
+            0.15,
+            0.275
+          ],
+          [
+            "kept",
+            0.275,
+            0.575
+          ],
+          [
+            "my",
+            0.575,
+            0.75
+          ],
+          [
+            "old",
+            0.75,
+            1.025
+          ],
+          [
+            "sheets",
+            1.025,
+            1.775
+          ]
+        ]
+      },
+      {
+        "at": 131.3,
+        "speaker": "B",
+        "text": "Go eat your eggs. They're getting cold.",
+        "file": "parents-fighting-30.mp3",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.21,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "4137f5499ccd",
+        "words": [
+          [
+            "Go",
+            0.15,
+            0.387
+          ],
+          [
+            "eat",
+            0.387,
+            0.65
+          ],
+          [
+            "your",
+            0.65,
+            0.863
+          ],
+          [
+            "eggs",
+            0.863,
+            1.475
+          ],
+          [
+            "They're",
+            1.575,
+            1.725
+          ],
+          [
+            "getting",
+            1.725,
+            2.137
+          ],
+          [
+            "cold",
+            2.137,
+            3.025
+          ]
+        ]
+      },
+      {
+        "at": 135.3,
+        "speaker": "A",
+        "text": "Yeah.",
+        "file": "parents-fighting-31.mp3",
+        "voice": "am_michael",
+        "speed": 0.96,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 0.94,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "817ccffa2615",
+        "words": [
+          [
+            "Yeah",
+            0.15,
+            0.75
+          ]
+        ]
+      },
+      {
+        "at": 137.03,
+        "speaker": "B",
+        "text": "Some of you just thought, that's my dad. And some of you thought, I'd give anything for that. Which one are you?",
+        "file": "parents-fighting-32.mp3",
+        "voice": "bm_george",
+        "speed": 0.94,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 6.92,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "07ba60e20041",
+        "words": [
+          [
+            "Some",
+            0.15,
+            0.312
+          ],
+          [
+            "of",
+            0.312,
+            0.4
+          ],
+          [
+            "you",
+            0.4,
+            0.525
+          ],
+          [
+            "just",
+            0.525,
+            0.812
+          ],
+          [
+            "thought",
+            0.812,
+            1.2
+          ],
+          [
+            "that's",
+            1.275,
+            1.55
+          ],
+          [
+            "my",
+            1.55,
+            1.775
+          ],
+          [
+            "dad",
+            1.775,
+            2.475
+          ],
+          [
+            "And",
+            2.575,
+            2.737
+          ],
+          [
+            "some",
+            2.737,
+            2.938
+          ],
+          [
+            "of",
+            2.938,
+            3.025
+          ],
+          [
+            "you",
+            3.025,
+            3.2
+          ],
+          [
+            "thought",
+            3.2,
+            3.675
+          ],
+          [
+            "I'd",
+            3.75,
+            3.925
+          ],
+          [
+            "give",
+            3.925,
+            4.15
+          ],
+          [
+            "anything",
+            4.15,
+            4.55
+          ],
+          [
+            "for",
+            4.55,
+            4.675
+          ],
+          [
+            "that",
+            4.675,
+            5.325
+          ],
+          [
+            "Which",
+            5.425,
+            5.675
+          ],
+          [
+            "one",
+            5.675,
+            5.912
+          ],
+          [
+            "are",
+            5.912,
+            6.088
+          ],
+          [
+            "you",
+            6.088,
+            6.725
+          ]
+        ]
+      }
+    ]
+  },
+  "seo_title": "What My Parents Were Really Fighting About",
+  "pinned_comment": "Did you think that's my dad, or I'd give anything for that?",
+  "scenes": [],
+  "hashtags": [
+    "#childhood",
+    "#family",
+    "#mentalhealth"
+  ],
+  "upload_meta": {
+    "title": "What My Parents Were Really Fighting About",
+    "description": "He lost his job and came home expecting the worst. The whole fight was about his old bed sheets. #childhood #family #mentalhealth",
+    "tags": [
+      "childhood",
+      "family",
+      "mental health"
+    ],
+    "pinned_comment": "Did you think that's my dad, or I'd give anything for that?"
+  },
+  "description": "He lost his job and came home expecting the worst. The whole fight was about his old bed sheets. #childhood #family #mentalhealth"
+}
