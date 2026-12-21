@@ -27,6 +27,29 @@ SIP_DUR, SIP_LEAD, SIP_MIN, SIPS = 2.4, 0.35, 3.0, 4
 NO_SIP = HEAVY | {"lower", "protest"}
 
 
+def _norm(w):
+    return "".join(c for c in w.lower() if c.isalnum())
+
+
+def caption_words(caption, words):
+    """[[word, start, end], ...] for each caption word, timed from the spoken words (Stage 2.5: caption_text may differ from
+    tts_text, e.g. "do not" spoken / "don't" shown): equal words keep their timing, a changed run spans the spoken run."""
+    import difflib
+    cap = caption.split()
+    a, b = [_norm(w[0]) for w in words], [_norm(w) for w in cap]
+    out = [None] * len(cap)
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_opcodes():
+        if op == "equal":
+            for k in range(j2 - j1):
+                out[j1 + k] = [cap[j1 + k], words[i1 + k][1], words[i1 + k][2]]
+        elif j2 > j1:
+            s0 = words[min(i1, len(words) - 1)][1] if i2 > i1 else (words[i1 - 1][2] if i1 else words[0][1])
+            e0 = words[i2 - 1][2] if i2 > i1 else s0
+            for k in range(j2 - j1):
+                out[j1 + k] = [cap[j1 + k], round(s0 + (e0 - s0) * k / (j2 - j1), 3), round(s0 + (e0 - s0) * (k + 1) / (j2 - j1), 3)]
+    return out
+
+
 def build(spec, old):
     prev = {l["file"]: l for l in (old or {}).get("race", {}).get("voiceover", [])}
     speed = spec.get("speed", SPEED)
@@ -38,17 +61,24 @@ def build(spec, old):
               "voice_name": VOICES[who][1], "gain": 3.0}
         if len(row) > 2 and row[2]:
             ln["acts"] = row[2]
+        if len(row) > 3 and row[3].get("caption") and row[3]["caption"] != text:
+            ln["caption"] = row[3]["caption"]  # Stage 2.5: the on-screen caption_text when it differs from the spoken tts_text
+        if len(row) > 3 and row[3].get("pause_after"):
+            ln["pause_after"] = row[3]["pause_after"]  # extra seconds of room before the next line (e.g. to finish a sip)
         p = prev.get(f)
         if p and p.get("text") == text and p.get("speed") == ln["speed"] and p.get("voice") == ln["voice"]:
             for k in ("at", "dur", "model", "licence", "hash", "words"):
                 if k in p:
                     ln[k] = p[k]
+        if ln.get("caption") and ln.get("words"):
+            ln["caption_words"] = caption_words(ln["caption"], ln["words"])
         lines.append(ln)
     T = spec["seconds"]
     meta = {"title": spec["seo_title"], "description": spec["description"], "tags": spec["tags"], "pinned_comment": spec["pinned_comment"]}
     return {
         "id": spec["id"], "template": "race", "format": "race", "voice": "kokoro", "palette": "warm-amber",
-        "audio": f"score-{spec['id']}.mp3", "title": spec["title"], "reference": spec["reference"],
+        "audio": f"score-{spec['id']}.mp3", "title": spec["title"],
+        **({"reference": spec["reference"]} if "reference" in spec else {"original": spec["original"]}),
         "race": {"layout": spec["id"], "seconds": T, "header": "", "finish": round(T - 5, 1), "prompt_at": round(T - 5, 1),
                  "end_prompt": "", "resets": [],
                  "racers": [{"name": "YOU", "role": "steady", "color": "150,150,155", "winner": True},
@@ -57,7 +87,8 @@ def build(spec, old):
                  "sfx_pack": {"swap": ["soft-pop", "chime", "air-whoosh"]}, "open_hit": 0,
                  "master_trim_db": (old or {}).get("race", {}).get("master_trim_db", 0.0),
                  "accent": spec["accent"], "voiceover": lines,
-                 **({"set": spec["set"], "cup": spec.get("cup", "A")} if spec.get("set") else {})},
+                 **({"set": spec["set"], "cup": spec.get("cup", "A")} if spec.get("set") else {}),
+                 **({"sip_lines": spec["sip_lines"]} if spec.get("sip_lines") else {})},
         "seo_title": spec["seo_title"], "pinned_comment": spec["pinned_comment"], "scenes": [],
         "hashtags": spec["hashtags"], "upload_meta": meta, "description": spec["description"],
     }
@@ -79,6 +110,22 @@ def place_sips(race):
         if (l["speaker"] != cup and l["dur"] >= SIP_MIN and not set(l.get("acts", [])) & NO_SIP and s0 >= 3
                 and s0 + SIP_DUR <= T - 8 and s0 + SIP_DUR <= nxt - 0.3 and not any(0 <= s0 - a < 7 for a in tears)):
             cands.append(round(s0, 2))
+    want = race.get("sip_lines")
+    if want:  # the assignment names the lines (1-based) the listener sips under: one sip each. Same safety rules, except a
+        # line shorter than SIP_MIN still qualifies when the whole sip fits inside it (it ends before the line does).
+        ok = []
+        for i in want:
+            l = lines[i - 1]
+            s0 = round(l["at"] + SIP_LEAD, 2)
+            nxt = next((n["at"] for n in lines[i:] if n["speaker"] == cup), T)
+            if (l["speaker"] != cup and not set(l.get("acts", [])) & NO_SIP and s0 >= 3 and s0 + SIP_DUR <= T - 8
+                    and s0 + SIP_DUR <= min(nxt - 0.3, l["at"] + max(l["dur"], SIP_MIN)) and not any(0 <= s0 - a < 7 for a in tears)):
+                ok.append(s0)
+        race["sips"] = sorted(ok)
+        if len(race["sips"]) != len(want):
+            sys.exit(f"sip_lines {want}: only {race['sips']} fit (each needs a calm line of the other speaker >= {SIP_MIN} s"
+                     f" that ends >= 0.3 s before the sipper talks); add pause_after or slow the line")
+        return
     picked = []
     for k in range(1, SIPS + 1):
         left = [c for c in cands if c not in picked and all(abs(c - p) >= 8 for p in picked)]
@@ -98,7 +145,8 @@ def layout(video):
     for i in range(1, n):
         a, b = set(lines[i - 1].get("acts", [])), set(lines[i].get("acts", []))
         w.append(1.0 + 1.2 * bool(b & HEAVY) + 0.8 * bool(a & {"tear", "sigh"}) + 0.5 * (lines[i - 1]["speaker"] == lines[i]["speaker"]))
-    extra = T - START - TAIL - speech - MIN_GAP * (n - 1) - 0.05 * (n - 1)
+    fixed = sum(l.get("pause_after", 0) for l in lines[:-1])
+    extra = T - START - TAIL - speech - MIN_GAP * (n - 1) - 0.05 * (n - 1) - fixed
     print(f"speech {speech:.2f} s in {T} s: {extra:.2f} s of extra pause over {n - 1} gaps")
     if extra < 0:
         sys.exit(f"too long by {-extra:.2f} s: raise the voice speed in the script file")
@@ -106,7 +154,7 @@ def layout(video):
     for i, l in enumerate(lines):
         l["at"] = round(t, 2)
         if i < n - 1:
-            t = l["at"] + l["dur"] + MIN_GAP + 0.05 + extra * w[i] / sum(w)
+            t = l["at"] + l["dur"] + MIN_GAP + 0.05 + l.get("pause_after", 0) + extra * w[i] / sum(w)
     last = lines[-1]["at"] + lines[-1]["dur"]
     print(f"last line ends {last:.2f} s, tail {T - last:.2f} s")
 

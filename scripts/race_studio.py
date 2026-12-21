@@ -54,6 +54,10 @@ REF_TOL = 3.0
 # approved fixture may name reference.tempo, and only its approved value (Codex FIX on PR #72: no generic widening of the gate);
 # its runtime is then reference seconds / tempo, ±REF_TOL. Every other reference keeps the plain ±REF_TOL check.
 REF_TEMPO = {("life-doesnt-get-easier", "I_NoDX7v3ms"): 1.35}
+# Original dialogue scripts assigned with their own target length (no reference video): ONLY the ids listed here may use
+# `"original"` instead of `"reference"`, and only inside the assigned range. cg-stopped-asking-help-claude = Gemini's Dec 21
+# 2026 4:19 PM PKT assignment (video #6, "Target length: ~90-95 s").
+ORIGINAL_RUNTIME = {"cg-stopped-asking-help-claude": (90.0, 95.0)}
 
 
 def _duration(x):
@@ -159,6 +163,11 @@ def runtime_failures(video):
         if abs(sec - want) > REF_TOL + 1e-9:
             return [f"runtime {sec} s is not within ±{REF_TOL:.0f} s of the reference's {src} s" + (f" at {tempo}× tempo ({want:.1f} s)" if tempo != 1.0 else "")]
         return []
+    if "original" in video:
+        span = ORIGINAL_RUNTIME.get(video.get("id"))
+        if span is None:
+            return [f"original runtime is not approved for {video.get('id')!r} (ORIGINAL_RUNTIME)"]
+        return [] if span[0] <= sec <= span[1] else [f"runtime {sec} s outside the assigned {span[0]:.0f}–{span[1]:.0f} s"]
     return [] if SECONDS[0] <= sec <= SECONDS[1] else [f"runtime {sec} s outside {SECONDS[0]:.0f}–{SECONDS[1]:.0f} s"]
 
 

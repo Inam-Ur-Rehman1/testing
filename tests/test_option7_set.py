@@ -16,7 +16,7 @@ spec = importlib.util.spec_from_file_location("dlf", ROOT / "scripts" / "dark-la
 dlf = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(dlf)
 
-OPTION7 = ["cg-always-sorry-first-claude", "cg-parents-fighting-claude"]
+OPTION7 = ["cg-always-sorry-first-claude", "cg-parents-fighting-claude", "cg-stopped-asking-help-claude"]
 BANNED = ["christmas", "church", "pray", "god", "holiday", "santa", "beer", "wine", "whiskey", "vodka", "alcohol", "drunk", "bar ", "liquor", "cocktail"]
 
 
@@ -83,3 +83,53 @@ class OptionSevenTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VideoSixTests(unittest.TestCase):
+    """Video #6 cg-stopped-asking-help-claude (Gemini, Dec 21 2026 4:19 PM PKT): an original script, so no reference video;
+    3 listener-only sips by B in scenes 4, 8 and 12; Stage 2.5 caption_text may differ from the spoken tts_text."""
+    ID = "cg-stopped-asking-help-claude"
+
+    def test_original_runtime_is_only_for_approved_ids(self):
+        v = fixture(self.ID)
+        self.assertNotIn("reference", v)
+        self.assertEqual(race_studio.runtime_failures(v), [])
+        for sec in (89.0, 96.0):
+            w = copy.deepcopy(v)
+            w["race"]["seconds"] = sec
+            self.assertTrue(race_studio.runtime_failures(w))
+        w = copy.deepcopy(v)
+        w["id"] = "some-other-dialogue"
+        self.assertTrue(race_studio.runtime_failures(w))
+
+    def test_three_sips_in_the_assigned_scenes(self):
+        r = fixture(self.ID)["race"]
+        self.assertEqual(r["cup"], "B")
+        self.assertEqual(r["sip_lines"], [4, 8, 12])
+        lines = r["voiceover"]
+        self.assertEqual(len(r["sips"]), 3)
+        for s, n in zip(r["sips"], r["sip_lines"]):
+            l = lines[n - 1]
+            self.assertEqual(l["speaker"], "A")
+            self.assertTrue(l["at"] <= s and s + dlf.SIP_DUR <= l["at"] + max(l["dur"], dlf.SIP_MIN))
+
+    def test_locked_script_matches_the_fixture(self):
+        lk = json.loads((ROOT / "config" / "dark-lamp" / "locked" / f"{self.ID}.json").read_text(encoding="utf-8"))
+        lines = fixture(self.ID)["race"]["voiceover"]
+        self.assertEqual(len(lk["scenes"]), len(lines))
+        for sc, l in zip(lk["scenes"], lines):
+            self.assertEqual(sc["speaker"], l["speaker"])
+            self.assertEqual(sc["tts_text"], l["text"])
+            self.assertEqual(sc["caption_text"], l.get("caption", l["text"]))
+            if "caption" in l:
+                self.assertEqual([w[0] for w in l["caption_words"]], l["caption"].split())
+        text = " ".join(s["tts_text"] + " " + s["caption_text"] for s in lk["scenes"]).lower()
+        for b in BANNED:
+            self.assertNotIn(b, text)
+
+    def test_caption_words_follow_the_spoken_words(self):
+        words = [["So", 0.0, 0.2], ["I", 0.2, 0.3], ["do", 0.3, 0.5], ["not", 0.5, 0.7], ["have", 0.7, 0.9]]
+        out = dlf.caption_words("So I don't have", words)
+        self.assertEqual([w[0] for w in out], ["So", "I", "don't", "have"])
+        self.assertEqual(out[2][1:], [0.3, 0.7])
+        self.assertEqual(out[3][1:], [0.7, 0.9])

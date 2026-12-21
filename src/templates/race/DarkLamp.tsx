@@ -393,7 +393,11 @@ function phrases(r: RaceSpec): Phrase[] {
   if (memo) return memo;
   const out: Phrase[] = [];
   for (const l of lines(r)) {
-    const ws: Word[] = l.text!.split(/\s+/).map((text, i) => ({ text, at: l.at + l.words![i][1] }));
+    // Stage 2.5 (owner, Dec 21 2026): a line may show a caption_text that differs from its spoken tts_text ("do not" spoken,
+    // "don't" shown); scripts/dark-lamp-fixture.py times each caption word from the spoken words (caption_words)
+    const ws: Word[] = l.caption && l.caption_words
+      ? l.caption_words.map(([text, s]) => ({ text, at: l.at + s }))
+      : l.text!.split(/\s+/).map((text, i) => ({ text, at: l.at + l.words![i][1] }));
     const sentences: Word[][] = [];
     let cur: Word[] = [];
     for (const w of ws) {
