@@ -1,0 +1,1952 @@
+{
+  "id": "cg-nobody-checks-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-nobody-checks-claude.mp3",
+  "title": "NOBODY CHECKS IN",
+  "reference": {
+    "id": "DhBL7TmoYnc",
+    "seconds": 103.8
+  },
+  "race": {
+    "layout": "cg-nobody-checks-claude",
+    "seconds": 105.0,
+    "header": "",
+    "finish": 100,
+    "prompt_at": 100,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2112,
+      "track": "score-cg-nobody-checks-claude.mp3"
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "A",
+        "text": "Why does nobody ever check in on me?",
+        "file": "nobody-checks-01.mp3",
+        "script_window": [
+          0,
+          3
+        ],
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 2.9,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "f99a723d53ce",
+        "words": [
+          [
+            "Why",
+            0.15,
+            0.338
+          ],
+          [
+            "does",
+            0.338,
+            0.562
+          ],
+          [
+            "nobody",
+            0.562,
+            1.275
+          ],
+          [
+            "ever",
+            1.275,
+            1.587
+          ],
+          [
+            "check",
+            1.587,
+            1.837
+          ],
+          [
+            "in",
+            1.837,
+            1.95
+          ],
+          [
+            "on",
+            1.95,
+            2.175
+          ],
+          [
+            "me",
+            2.175,
+            2.7
+          ]
+        ]
+      },
+      {
+        "at": 3.62,
+        "speaker": "B",
+        "text": "How are you doing?",
+        "file": "nobody-checks-02.mp3",
+        "script_window": [
+          3,
+          4
+        ],
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.8,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "34fc5205faac",
+        "words": [
+          [
+            "How",
+            0.15,
+            0.437
+          ],
+          [
+            "are",
+            0.437,
+            0.587
+          ],
+          [
+            "you",
+            0.587,
+            0.8
+          ],
+          [
+            "doing",
+            0.8,
+            1.625
+          ]
+        ]
+      },
+      {
+        "at": 5.74,
+        "speaker": "A",
+        "text": "I'm fine.",
+        "file": "nobody-checks-03.mp3",
+        "script_window": [
+          4,
+          6
+        ],
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 1.28,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "3df0f8aa5178",
+        "words": [
+          [
+            "I'm",
+            0.15,
+            0.375
+          ],
+          [
+            "fine",
+            0.375,
+            1.1
+          ]
+        ]
+      },
+      {
+        "at": 7.59,
+        "speaker": "B",
+        "text": "That's why.",
+        "file": "nobody-checks-04.mp3",
+        "script_window": [
+          6,
+          7
+        ],
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.25,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "badfb12a4d59",
+        "words": [
+          [
+            "That's",
+            0.15,
+            0.462
+          ],
+          [
+            "why",
+            0.462,
+            1.075
+          ]
+        ]
+      },
+      {
+        "at": 9.16,
+        "speaker": "A",
+        "text": "That's not fair. I check on everybody.",
+        "file": "nobody-checks-05.mp3",
+        "script_window": [
+          7,
+          10
+        ],
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 3.0,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "dc77735a9545",
+        "words": [
+          [
+            "That's",
+            0.15,
+            0.425
+          ],
+          [
+            "not",
+            0.425,
+            0.688
+          ],
+          [
+            "fair",
+            0.688,
+            1.2
+          ],
+          [
+            "I",
+            1.3,
+            1.463
+          ],
+          [
+            "check",
+            1.463,
+            1.713
+          ],
+          [
+            "on",
+            1.713,
+            1.912
+          ],
+          [
+            "everybody",
+            1.912,
+            2.825
+          ]
+        ]
+      },
+      {
+        "at": 12.48,
+        "speaker": "B",
+        "text": "I know. Who called you last week?",
+        "file": "nobody-checks-06.mp3",
+        "script_window": [
+          10,
+          12
+        ],
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.51,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "771d37d79899",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.3
+          ],
+          [
+            "know",
+            0.3,
+            0.65
+          ],
+          [
+            "Who",
+            0.725,
+            0.875
+          ],
+          [
+            "called",
+            0.875,
+            1.175
+          ],
+          [
+            "you",
+            1.175,
+            1.3
+          ],
+          [
+            "last",
+            1.3,
+            1.688
+          ],
+          [
+            "week",
+            1.688,
+            2.325
+          ]
+        ]
+      },
+      {
+        "at": 15.31,
+        "speaker": "A",
+        "text": "My sister. She was breaking down.",
+        "file": "nobody-checks-07.mp3",
+        "script_window": [
+          12,
+          15
+        ],
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 2.48,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e7d9712eabe4",
+        "words": [
+          [
+            "My",
+            0.15,
+            0.338
+          ],
+          [
+            "sister",
+            0.338,
+            0.825
+          ],
+          [
+            "She",
+            0.925,
+            1.038
+          ],
+          [
+            "was",
+            1.038,
+            1.175
+          ],
+          [
+            "breaking",
+            1.175,
+            1.575
+          ],
+          [
+            "down",
+            1.575,
+            2.3
+          ]
+        ]
+      },
+      {
+        "at": 18.11,
+        "speaker": "B",
+        "text": "And what did you do?",
+        "file": "nobody-checks-08.mp3",
+        "script_window": [
+          15,
+          17
+        ],
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.78,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "81ad64f947ae",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.3
+          ],
+          [
+            "what",
+            0.3,
+            0.5
+          ],
+          [
+            "did",
+            0.5,
+            0.7
+          ],
+          [
+            "you",
+            0.7,
+            0.912
+          ],
+          [
+            "do",
+            0.912,
+            1.6
+          ]
+        ]
+      },
+      {
+        "at": 20.21,
+        "speaker": "A",
+        "text": "I stayed on the line with her until two in the morning.",
+        "file": "nobody-checks-09.mp3",
+        "script_window": [
+          17,
+          20
+        ],
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 3.55,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "30af49a40c56",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.312
+          ],
+          [
+            "stayed",
+            0.312,
+            0.638
+          ],
+          [
+            "on",
+            0.638,
+            0.738
+          ],
+          [
+            "the",
+            0.738,
+            0.825
+          ],
+          [
+            "line",
+            0.825,
+            1.175
+          ],
+          [
+            "with",
+            1.175,
+            1.312
+          ],
+          [
+            "her",
+            1.312,
+            1.762
+          ],
+          [
+            "until",
+            1.762,
+            2.125
+          ],
+          [
+            "two",
+            2.125,
+            2.4
+          ],
+          [
+            "in",
+            2.4,
+            2.487
+          ],
+          [
+            "the",
+            2.487,
+            2.575
+          ],
+          [
+            "morning",
+            2.575,
+            3.375
+          ]
+        ]
+      },
+      {
+        "at": 24.08,
+        "speaker": "B",
+        "text": "Did you tell her how your week went?",
+        "file": "nobody-checks-10.mp3",
+        "script_window": [
+          20,
+          23
+        ],
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.82,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "152a8671f01b",
+        "words": [
+          [
+            "Did",
+            0.15,
+            0.275
+          ],
+          [
+            "you",
+            0.275,
+            0.412
+          ],
+          [
+            "tell",
+            0.412,
+            0.675
+          ],
+          [
+            "her",
+            0.675,
+            1.125
+          ],
+          [
+            "how",
+            1.125,
+            1.45
+          ],
+          [
+            "your",
+            1.45,
+            1.663
+          ],
+          [
+            "week",
+            1.663,
+            1.938
+          ],
+          [
+            "went",
+            1.938,
+            2.625
+          ]
+        ]
+      },
+      {
+        "at": 27.62,
+        "speaker": "A",
+        "text": "No. She already had too much on her plate.",
+        "file": "nobody-checks-11.mp3",
+        "cue": "soft sigh",
+        "script_window": [
+          23,
+          26
+        ],
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 2.87,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "112f161ddd77",
+        "words": [
+          [
+            "No",
+            0.15,
+            0.5
+          ],
+          [
+            "She",
+            0.588,
+            0.725
+          ],
+          [
+            "already",
+            0.725,
+            1.1
+          ],
+          [
+            "had",
+            1.1,
+            1.312
+          ],
+          [
+            "too",
+            1.312,
+            1.5
+          ],
+          [
+            "much",
+            1.5,
+            1.712
+          ],
+          [
+            "on",
+            1.712,
+            1.812
+          ],
+          [
+            "her",
+            1.812,
+            1.962
+          ],
+          [
+            "plate",
+            1.962,
+            2.675
+          ]
+        ]
+      },
+      {
+        "at": 30.81,
+        "speaker": "B",
+        "text": "What actually happened in your week?",
+        "file": "nobody-checks-12.mp3",
+        "script_window": [
+          26,
+          29
+        ],
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.72,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "195a2b1ec298",
+        "words": [
+          [
+            "What",
+            0.15,
+            0.287
+          ],
+          [
+            "actually",
+            0.287,
+            0.775
+          ],
+          [
+            "happened",
+            0.775,
+            1.488
+          ],
+          [
+            "in",
+            1.488,
+            1.65
+          ],
+          [
+            "your",
+            1.65,
+            1.863
+          ],
+          [
+            "week",
+            1.863,
+            2.525
+          ]
+        ]
+      },
+      {
+        "at": 34.25,
+        "speaker": "A",
+        "text": "I sat in my car for an hour... I couldn't even walk inside.",
+        "file": "nobody-checks-13.mp3",
+        "cue": "first tear falls ~0:31",
+        "script_window": [
+          29,
+          34
+        ],
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 4.13,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "acc3c30a6eb9",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.287
+          ],
+          [
+            "sat",
+            0.287,
+            0.513
+          ],
+          [
+            "in",
+            0.513,
+            0.588
+          ],
+          [
+            "my",
+            0.588,
+            0.763
+          ],
+          [
+            "car",
+            0.763,
+            1.075
+          ],
+          [
+            "for",
+            1.075,
+            1.188
+          ],
+          [
+            "an",
+            1.188,
+            1.312
+          ],
+          [
+            "hour",
+            1.312,
+            1.9
+          ],
+          [
+            "I",
+            2.05,
+            2.2
+          ],
+          [
+            "couldn't",
+            2.2,
+            2.412
+          ],
+          [
+            "even",
+            2.412,
+            2.712
+          ],
+          [
+            "walk",
+            2.712,
+            3.05
+          ],
+          [
+            "inside",
+            3.05,
+            3.95
+          ]
+        ]
+      },
+      {
+        "at": 38.7,
+        "speaker": "B",
+        "text": "Who knows about that?",
+        "file": "nobody-checks-14.mp3",
+        "script_window": [
+          34,
+          36
+        ],
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.85,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7cfd9d1988bd",
+        "words": [
+          [
+            "Who",
+            0.15,
+            0.3
+          ],
+          [
+            "knows",
+            0.3,
+            0.7
+          ],
+          [
+            "about",
+            0.7,
+            1.025
+          ],
+          [
+            "that",
+            1.025,
+            1.675
+          ]
+        ]
+      },
+      {
+        "at": 40.87,
+        "speaker": "A",
+        "text": "You. Only you.",
+        "file": "nobody-checks-15.mp3",
+        "script_window": [
+          36,
+          39
+        ],
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 1.38,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "f788bc173a9b",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.3
+          ],
+          [
+            "Only",
+            0.35,
+            0.688
+          ],
+          [
+            "you",
+            0.688,
+            1.2
+          ]
+        ]
+      },
+      {
+        "at": 42.57,
+        "speaker": "B",
+        "text": "So they aren't ignoring your pain. They've just never seen it.",
+        "file": "nobody-checks-16.mp3",
+        "script_window": [
+          39,
+          42
+        ],
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.08,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "8e34ce267637",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.3
+          ],
+          [
+            "they",
+            0.3,
+            0.45
+          ],
+          [
+            "aren't",
+            0.45,
+            0.65
+          ],
+          [
+            "ignoring",
+            0.65,
+            1.275
+          ],
+          [
+            "your",
+            1.275,
+            1.487
+          ],
+          [
+            "pain",
+            1.487,
+            2.15
+          ],
+          [
+            "They've",
+            2.25,
+            2.475
+          ],
+          [
+            "just",
+            2.475,
+            2.788
+          ],
+          [
+            "never",
+            2.788,
+            3.1
+          ],
+          [
+            "seen",
+            3.1,
+            3.425
+          ],
+          [
+            "it",
+            3.425,
+            3.875
+          ]
+        ]
+      },
+      {
+        "at": 46.97,
+        "speaker": "A",
+        "text": "Shouldn't they be able to tell?",
+        "file": "nobody-checks-17.mp3",
+        "script_window": [
+          42,
+          45
+        ],
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 2.09,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "09243f1dfaec",
+        "words": [
+          [
+            "Shouldn't",
+            0.15,
+            0.4
+          ],
+          [
+            "they",
+            0.4,
+            0.575
+          ],
+          [
+            "be",
+            0.575,
+            0.762
+          ],
+          [
+            "able",
+            0.762,
+            1.075
+          ],
+          [
+            "to",
+            1.075,
+            1.212
+          ],
+          [
+            "tell",
+            1.212,
+            1.9
+          ]
+        ]
+      },
+      {
+        "at": 49.38,
+        "speaker": "B",
+        "text": "You hide it too well. Then you ache when nobody finds it.",
+        "file": "nobody-checks-18.mp3",
+        "script_window": [
+          45,
+          49
+        ],
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.87,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "bdea51150b81",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.275
+          ],
+          [
+            "hide",
+            0.275,
+            0.487
+          ],
+          [
+            "it",
+            0.487,
+            0.637
+          ],
+          [
+            "too",
+            0.637,
+            0.9
+          ],
+          [
+            "well",
+            0.9,
+            1.45
+          ],
+          [
+            "Then",
+            1.55,
+            1.725
+          ],
+          [
+            "you",
+            1.725,
+            1.85
+          ],
+          [
+            "ache",
+            1.85,
+            2.1
+          ],
+          [
+            "when",
+            2.1,
+            2.3
+          ],
+          [
+            "nobody",
+            2.3,
+            2.762
+          ],
+          [
+            "finds",
+            2.762,
+            3.212
+          ],
+          [
+            "it",
+            3.212,
+            3.675
+          ]
+        ]
+      },
+      {
+        "at": 53.57,
+        "speaker": "A",
+        "text": "I don't want to feel like a burden.",
+        "file": "nobody-checks-19.mp3",
+        "script_window": [
+          49,
+          52
+        ],
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 2.25,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9071c57bee00",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.238
+          ],
+          [
+            "don't",
+            0.238,
+            0.388
+          ],
+          [
+            "want",
+            0.388,
+            0.538
+          ],
+          [
+            "to",
+            0.538,
+            0.65
+          ],
+          [
+            "feel",
+            0.65,
+            1.0
+          ],
+          [
+            "like",
+            1.0,
+            1.188
+          ],
+          [
+            "a",
+            1.188,
+            1.288
+          ],
+          [
+            "burden",
+            1.288,
+            2.05
+          ]
+        ]
+      },
+      {
+        "at": 56.14,
+        "speaker": "B",
+        "text": "Did your sister feel like a burden?",
+        "file": "nobody-checks-20.mp3",
+        "script_window": [
+          52,
+          55
+        ],
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.98,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "340b622ef3a2",
+        "words": [
+          [
+            "Did",
+            0.15,
+            0.3
+          ],
+          [
+            "your",
+            0.3,
+            0.525
+          ],
+          [
+            "sister",
+            0.525,
+            1.012
+          ],
+          [
+            "feel",
+            1.012,
+            1.675
+          ],
+          [
+            "like",
+            1.675,
+            1.887
+          ],
+          [
+            "a",
+            1.887,
+            1.988
+          ],
+          [
+            "burden",
+            1.988,
+            2.8
+          ]
+        ]
+      },
+      {
+        "at": 59.44,
+        "speaker": "A",
+        "text": "No. Never. I was glad she reached out.",
+        "file": "nobody-checks-21.mp3",
+        "script_window": [
+          55,
+          59
+        ],
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 2.74,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d993a11ac93a",
+        "words": [
+          [
+            "No",
+            0.15,
+            0.325
+          ],
+          [
+            "Never",
+            0.375,
+            0.8
+          ],
+          [
+            "I",
+            0.9,
+            1.012
+          ],
+          [
+            "was",
+            1.012,
+            1.15
+          ],
+          [
+            "glad",
+            1.15,
+            1.5
+          ],
+          [
+            "she",
+            1.5,
+            1.65
+          ],
+          [
+            "reached",
+            1.65,
+            1.975
+          ],
+          [
+            "out",
+            1.975,
+            2.55
+          ]
+        ]
+      },
+      {
+        "at": 62.5,
+        "speaker": "B",
+        "text": "Then why take that away from her?",
+        "file": "nobody-checks-22.mp3",
+        "script_window": [
+          59,
+          61
+        ],
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.74,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "052496a7b82c",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.375
+          ],
+          [
+            "why",
+            0.375,
+            0.562
+          ],
+          [
+            "take",
+            0.562,
+            1.088
+          ],
+          [
+            "that",
+            1.088,
+            1.35
+          ],
+          [
+            "away",
+            1.35,
+            1.762
+          ],
+          [
+            "from",
+            1.762,
+            2.0
+          ],
+          [
+            "her",
+            2.0,
+            2.55
+          ]
+        ]
+      },
+      {
+        "at": 65.56,
+        "speaker": "A",
+        "text": "Take what away?",
+        "file": "nobody-checks-23.mp3",
+        "script_window": [
+          61,
+          63
+        ],
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 1.49,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "4c2cc5d8c1d6",
+        "words": [
+          [
+            "Take",
+            0.15,
+            0.425
+          ],
+          [
+            "what",
+            0.425,
+            0.575
+          ],
+          [
+            "away",
+            0.575,
+            1.3
+          ]
+        ]
+      },
+      {
+        "at": 67.62,
+        "speaker": "B",
+        "text": "The chance to be there for you. You trained everyone to see you as the strong one. So they bring you their storms, and never think to ask about yours. They don't think you're unloved... they just think you're okay.",
+        "file": "nobody-checks-24.mp3",
+        "script_window": [
+          63,
+          77
+        ],
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 12.54,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a8b169854a6e",
+        "words": [
+          [
+            "The",
+            0.15,
+            0.263
+          ],
+          [
+            "chance",
+            0.263,
+            0.65
+          ],
+          [
+            "to",
+            0.65,
+            0.75
+          ],
+          [
+            "be",
+            0.75,
+            0.925
+          ],
+          [
+            "there",
+            0.925,
+            1.163
+          ],
+          [
+            "for",
+            1.163,
+            1.338
+          ],
+          [
+            "you",
+            1.338,
+            1.85
+          ],
+          [
+            "You",
+            1.95,
+            2.1
+          ],
+          [
+            "trained",
+            2.1,
+            2.512
+          ],
+          [
+            "everyone",
+            2.512,
+            3.025
+          ],
+          [
+            "to",
+            3.025,
+            3.162
+          ],
+          [
+            "see",
+            3.162,
+            3.375
+          ],
+          [
+            "you",
+            3.375,
+            3.575
+          ],
+          [
+            "as",
+            3.575,
+            3.725
+          ],
+          [
+            "the",
+            3.725,
+            3.862
+          ],
+          [
+            "strong",
+            3.862,
+            4.3
+          ],
+          [
+            "one",
+            4.3,
+            4.825
+          ],
+          [
+            "So",
+            4.925,
+            5.075
+          ],
+          [
+            "they",
+            5.075,
+            5.225
+          ],
+          [
+            "bring",
+            5.225,
+            5.45
+          ],
+          [
+            "you",
+            5.45,
+            5.575
+          ],
+          [
+            "their",
+            5.575,
+            5.8
+          ],
+          [
+            "storms",
+            5.8,
+            6.6
+          ],
+          [
+            "and",
+            6.675,
+            6.8
+          ],
+          [
+            "never",
+            6.8,
+            7.087
+          ],
+          [
+            "think",
+            7.087,
+            7.3
+          ],
+          [
+            "to",
+            7.3,
+            7.462
+          ],
+          [
+            "ask",
+            7.462,
+            7.787
+          ],
+          [
+            "about",
+            7.787,
+            8.113
+          ],
+          [
+            "yours",
+            8.113,
+            8.9
+          ],
+          [
+            "They",
+            9.0,
+            9.113
+          ],
+          [
+            "don't",
+            9.113,
+            9.338
+          ],
+          [
+            "think",
+            9.338,
+            9.575
+          ],
+          [
+            "you're",
+            9.575,
+            9.788
+          ],
+          [
+            "unloved",
+            9.788,
+            10.625
+          ],
+          [
+            "they",
+            10.75,
+            10.9
+          ],
+          [
+            "just",
+            10.9,
+            11.15
+          ],
+          [
+            "think",
+            11.15,
+            11.375
+          ],
+          [
+            "you're",
+            11.375,
+            11.55
+          ],
+          [
+            "okay",
+            11.55,
+            12.35
+          ]
+        ]
+      },
+      {
+        "at": 80.48,
+        "speaker": "A",
+        "text": "So what do I do now?",
+        "file": "nobody-checks-25.mp3",
+        "script_window": [
+          77,
+          80
+        ],
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 1.78,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "2e9776cc0f90",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.325
+          ],
+          [
+            "what",
+            0.325,
+            0.488
+          ],
+          [
+            "do",
+            0.488,
+            0.65
+          ],
+          [
+            "I",
+            0.65,
+            0.8
+          ],
+          [
+            "do",
+            0.8,
+            1.0
+          ],
+          [
+            "now",
+            1.0,
+            1.6
+          ]
+        ]
+      },
+      {
+        "at": 82.58,
+        "speaker": "B",
+        "text": "Tell one person one honest thing.",
+        "file": "nobody-checks-26.mp3",
+        "script_window": [
+          80,
+          83
+        ],
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.03,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "10b8fecab349",
+        "words": [
+          [
+            "Tell",
+            0.15,
+            0.375
+          ],
+          [
+            "one",
+            0.375,
+            0.625
+          ],
+          [
+            "person",
+            0.625,
+            1.338
+          ],
+          [
+            "one",
+            1.338,
+            1.775
+          ],
+          [
+            "honest",
+            1.775,
+            2.175
+          ],
+          [
+            "thing",
+            2.175,
+            2.85
+          ]
+        ]
+      },
+      {
+        "at": 85.93,
+        "speaker": "A",
+        "text": "That feels small.",
+        "file": "nobody-checks-27.mp3",
+        "script_window": [
+          83,
+          85
+        ],
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 1.62,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "0a61eaa8ba22",
+        "words": [
+          [
+            "That",
+            0.15,
+            0.4
+          ],
+          [
+            "feels",
+            0.4,
+            0.688
+          ],
+          [
+            "small",
+            0.688,
+            1.425
+          ]
+        ]
+      },
+      {
+        "at": 87.87,
+        "speaker": "B",
+        "text": "It's the hardest sentence you'll ever say. Let's practice.",
+        "file": "nobody-checks-28.mp3",
+        "script_window": [
+          85,
+          89
+        ],
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.08,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a61585c4c3ff",
+        "words": [
+          [
+            "It's",
+            0.15,
+            0.375
+          ],
+          [
+            "the",
+            0.375,
+            0.512
+          ],
+          [
+            "hardest",
+            0.512,
+            1.012
+          ],
+          [
+            "sentence",
+            1.012,
+            1.575
+          ],
+          [
+            "you'll",
+            1.575,
+            1.775
+          ],
+          [
+            "ever",
+            1.775,
+            2.05
+          ],
+          [
+            "say",
+            2.05,
+            2.575
+          ],
+          [
+            "Let's",
+            2.725,
+            3.0
+          ],
+          [
+            "practice",
+            3.0,
+            3.875
+          ]
+        ]
+      },
+      {
+        "at": 92.27,
+        "speaker": "A",
+        "text": "Right now?",
+        "file": "nobody-checks-29.mp3",
+        "script_window": [
+          89,
+          91
+        ],
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 1.2,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e336ae9a75d9",
+        "words": [
+          [
+            "Right",
+            0.15,
+            0.425
+          ],
+          [
+            "now",
+            0.425,
+            1.0
+          ]
+        ]
+      },
+      {
+        "at": 93.79,
+        "speaker": "B",
+        "text": "Right now. How are you doing?",
+        "file": "nobody-checks-30.mp3",
+        "script_window": [
+          91,
+          93
+        ],
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.27,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "295fa5965701",
+        "words": [
+          [
+            "Right",
+            0.15,
+            0.4
+          ],
+          [
+            "now",
+            0.4,
+            0.775
+          ],
+          [
+            "How",
+            0.85,
+            1.075
+          ],
+          [
+            "are",
+            1.075,
+            1.175
+          ],
+          [
+            "you",
+            1.175,
+            1.3
+          ],
+          [
+            "doing",
+            1.3,
+            2.075
+          ]
+        ]
+      },
+      {
+        "at": 96.93,
+        "speaker": "A",
+        "text": "I'm... I'm exhausted. I just wished somebody would notice.",
+        "file": "nobody-checks-31.mp3",
+        "cue": "quiet breath, second tear falls ~1:35",
+        "script_window": [
+          93,
+          100
+        ],
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 3.84,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "6bd65ad859c3",
+        "words": [
+          [
+            "I'm",
+            0.15,
+            0.45
+          ],
+          [
+            "I'm",
+            0.537,
+            0.7
+          ],
+          [
+            "exhausted",
+            0.7,
+            1.575
+          ],
+          [
+            "I",
+            1.675,
+            1.8
+          ],
+          [
+            "just",
+            1.8,
+            2.025
+          ],
+          [
+            "wished",
+            2.025,
+            2.312
+          ],
+          [
+            "somebody",
+            2.312,
+            2.675
+          ],
+          [
+            "would",
+            2.675,
+            2.85
+          ],
+          [
+            "notice",
+            2.85,
+            3.65
+          ]
+        ]
+      },
+      {
+        "at": 101.44,
+        "speaker": "B",
+        "text": "There you are. I've been waiting to meet you.",
+        "file": "nobody-checks-32.mp3",
+        "script_window": [
+          100,
+          104
+        ],
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.95,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "902004b55653",
+        "words": [
+          [
+            "There",
+            0.15,
+            0.337
+          ],
+          [
+            "you",
+            0.337,
+            0.613
+          ],
+          [
+            "are",
+            0.613,
+            1.025
+          ],
+          [
+            "I've",
+            1.125,
+            1.288
+          ],
+          [
+            "been",
+            1.288,
+            1.45
+          ],
+          [
+            "waiting",
+            1.45,
+            1.8
+          ],
+          [
+            "to",
+            1.8,
+            1.925
+          ],
+          [
+            "meet",
+            1.925,
+            2.2
+          ],
+          [
+            "you",
+            2.2,
+            2.75
+          ]
+        ]
+      }
+    ],
+    "open_hit": 0,
+    "master_trim_db": 0.3
+  },
+  "seo_title": "Why Nobody Ever Checks In on the Strong One",
+  "pinned_comment": "Who is one person you could tell one honest thing today?",
+  "scenes": [],
+  "hashtags": [
+    "#mentalhealth",
+    "#selfworth",
+    "#selfcare"
+  ],
+  "upload_meta": {
+    "title": "Why Nobody Ever Checks In on the Strong One",
+    "description": "You check on everyone, so nobody thinks to check on you. Tell one person one honest thing today. #mentalhealth #selfworth #selfcare",
+    "tags": [
+      "mental health",
+      "self worth",
+      "self care"
+    ],
+    "pinned_comment": "Who is one person you could tell one honest thing today?"
+  },
+  "description": "You check on everyone, so nobody thinks to check on you. Tell one person one honest thing today. #mentalhealth #selfworth #selfcare"
+}
