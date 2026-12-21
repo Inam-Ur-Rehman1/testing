@@ -17,7 +17,8 @@ options = ort.SessionOptions()
 options.intra_op_num_threads = 3
 session = ort.InferenceSession(net.SerializeToString(), options, providers=['CPUExecutionProvider'])
 vocab = json.loads((assets / 'vocab.json').read_text())['vocab']
-lines = json.loads(Path('script.json').read_text())
+lock = json.loads(Path('locked.json').read_text())
+lines = [(x['start'], x['start'] + x['duration_sec'], x['speaker'], x['tts_text']) for x in lock['scenes']]
 phones = json.loads(Path('phones.json').read_text())
 voice = np.zeros(rate * 110)
 starts = []
