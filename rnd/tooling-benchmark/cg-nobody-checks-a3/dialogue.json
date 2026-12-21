@@ -1,0 +1,197 @@
+[
+  {
+    "start": 0,
+    "end": 3,
+    "speaker": "A",
+    "words": "Why does nobody ever check in on me?"
+  },
+  {
+    "start": 3,
+    "end": 4,
+    "speaker": "B",
+    "words": "How are you doing?"
+  },
+  {
+    "start": 4,
+    "end": 6,
+    "speaker": "A",
+    "words": "I'm fine."
+  },
+  {
+    "start": 6,
+    "end": 7,
+    "speaker": "B",
+    "words": "That's why."
+  },
+  {
+    "start": 7,
+    "end": 10,
+    "speaker": "A",
+    "words": "That's not fair. I check on everybody."
+  },
+  {
+    "start": 10,
+    "end": 12,
+    "speaker": "B",
+    "words": "I know. Who called you last week?"
+  },
+  {
+    "start": 12,
+    "end": 15,
+    "speaker": "A",
+    "words": "My sister. She was breaking down."
+  },
+  {
+    "start": 15,
+    "end": 17,
+    "speaker": "B",
+    "words": "And what did you do?"
+  },
+  {
+    "start": 17,
+    "end": 20,
+    "speaker": "A",
+    "words": "I stayed on the line with her until two in the morning."
+  },
+  {
+    "start": 20,
+    "end": 23,
+    "speaker": "B",
+    "words": "Did you tell her how your week went?"
+  },
+  {
+    "start": 23,
+    "end": 26,
+    "speaker": "A",
+    "note": "soft sigh",
+    "words": "No. She already had too much on her plate."
+  },
+  {
+    "start": 26,
+    "end": 29,
+    "speaker": "B",
+    "words": "What actually happened in your week?"
+  },
+  {
+    "start": 29,
+    "end": 34,
+    "speaker": "A",
+    "note": "first tear falls ~0:31",
+    "words": "I sat in my car for an hour... I couldn't even walk inside."
+  },
+  {
+    "start": 34,
+    "end": 36,
+    "speaker": "B",
+    "words": "Who knows about that?"
+  },
+  {
+    "start": 36,
+    "end": 39,
+    "speaker": "A",
+    "words": "You. Only you."
+  },
+  {
+    "start": 39,
+    "end": 42,
+    "speaker": "B",
+    "words": "So they aren't ignoring your pain. They've just never seen it."
+  },
+  {
+    "start": 42,
+    "end": 45,
+    "speaker": "A",
+    "words": "Shouldn't they be able to tell?"
+  },
+  {
+    "start": 45,
+    "end": 49,
+    "speaker": "B",
+    "words": "You hide it too well. Then you ache when nobody finds it."
+  },
+  {
+    "start": 49,
+    "end": 52,
+    "speaker": "A",
+    "words": "I don't want to feel like a burden."
+  },
+  {
+    "start": 52,
+    "end": 55,
+    "speaker": "B",
+    "words": "Did your sister feel like a burden?"
+  },
+  {
+    "start": 55,
+    "end": 59,
+    "speaker": "A",
+    "words": "No. Never. I was glad she reached out."
+  },
+  {
+    "start": 59,
+    "end": 61,
+    "speaker": "B",
+    "words": "Then why take that away from her?"
+  },
+  {
+    "start": 61,
+    "end": 63,
+    "speaker": "A",
+    "words": "Take what away?"
+  },
+  {
+    "start": 63,
+    "end": 77,
+    "speaker": "B",
+    "words": "The chance to be there for you. You trained everyone to see you as the strong one. So they bring you their storms, and never think to ask about yours. They don't think you're unloved... they just think you're okay."
+  },
+  {
+    "start": 77,
+    "end": 80,
+    "speaker": "A",
+    "words": "So what do I do now?"
+  },
+  {
+    "start": 80,
+    "end": 83,
+    "speaker": "B",
+    "words": "Tell one person one honest thing."
+  },
+  {
+    "start": 83,
+    "end": 85,
+    "speaker": "A",
+    "words": "That feels small."
+  },
+  {
+    "start": 85,
+    "end": 89,
+    "speaker": "B",
+    "words": "It's the hardest sentence you'll ever say. Let's practice."
+  },
+  {
+    "start": 89,
+    "end": 91,
+    "speaker": "A",
+    "words": "Right now?"
+  },
+  {
+    "start": 91,
+    "end": 93,
+    "speaker": "B",
+    "words": "Right now. How are you doing?"
+  },
+  {
+    "start": 93,
+    "end": 100,
+    "speaker": "A",
+    "note": "quiet breath, second tear falls ~1:35",
+    "words": "I'm... I'm exhausted. I just wished somebody would notice."
+  },
+  {
+    "start": 100,
+    "end": 104,
+    "speaker": "B",
+    "words": "There you are. I've been waiting to meet you."
+  }
+]
