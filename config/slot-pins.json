@@ -148,6 +148,10 @@
     "fixture": "config/fixtures/cg-office-two-coins.json",
     "why": "Claude Code Two Coins, the owner's Dec 20 12:03 AM PKT EXACT STORY LOCK office story (10 beats, 56 s), Dec 21 at 09:00 PKT only."
   },
+  "20261221-10": {
+    "fixture": "config/fixtures/cg-zeigarnik-start.json",
+    "why": "Claude Code S01E09 The Zeigarnik Start, owner-approved 56-second Season 1 Proven Mind Laws episode, re-pinned from the missed 20261220-16 slot (Gemini Dec 21 4:17 AM PKT), Dec 21 at 15:00 PKT only."
+  },
   "20261221-22": {
     "fixture": "config/fixtures/cg-nobody-checks-claude.json",
     "why": "Claude Code Dark-Lamp Dialogue #1, Why Nobody Ever Checks In on the Strong One (Gemini assignment Dec 21 3:46 AM PKT, 105 s, two Kokoro voices), Dec 22 at 03:00 PKT only."
