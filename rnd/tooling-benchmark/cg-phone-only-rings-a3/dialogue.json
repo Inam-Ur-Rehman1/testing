@@ -1,0 +1,134 @@
+[
+  {
+    "speaker": "A",
+    "start": 0,
+    "words": "Why does my phone only light up when somebody wants a favor?",
+    "end": 4
+  },
+  {
+    "speaker": "B",
+    "start": 4,
+    "words": "Like what?",
+    "end": 6
+  },
+  {
+    "speaker": "A",
+    "start": 6,
+    "words": "A quick drive. Twenty bucks. 'Hey, you busy Saturday?'",
+    "end": 11
+  },
+  {
+    "speaker": "B",
+    "start": 11,
+    "words": "And you never say no.",
+    "end": 13
+  },
+  {
+    "speaker": "A",
+    "start": 13,
+    "words": "Never. Not even the midnight airport pickup.",
+    "end": 17
+  },
+  {
+    "speaker": "B",
+    "start": 17,
+    "words": "When was the last time someone called just to hear you?",
+    "end": 20
+  },
+  {
+    "speaker": "A",
+    "start": 20,
+    "words": "My birthday. Two messages. One from the dentist.",
+    "end": 25
+  },
+  {
+    "speaker": "B",
+    "start": 25,
+    "words": "And the second one?",
+    "end": 26
+  },
+  {
+    "speaker": "A",
+    "start": 26,
+    "words": "Asking if I still had his spare cable.",
+    "end": 30
+  },
+  {
+    "speaker": "B",
+    "start": 30,
+    "words": "Yeah. That hurts.",
+    "end": 32
+  },
+  {
+    "speaker": "A",
+    "start": 32,
+    "words": "I didn't ask for a surprise party. Just one person wondering how I actually am.",
+    "end": 38
+  },
+  {
+    "speaker": "B",
+    "start": 38,
+    "words": "Hear me out. Aristotle wrote ten books on living well. Two are just on friendship.",
+    "end": 43
+  },
+  {
+    "speaker": "A",
+    "start": 43,
+    "words": "Two whole books? About friends?",
+    "end": 46
+  },
+  {
+    "speaker": "B",
+    "start": 46,
+    "words": "Three types. Ones who need you. Ones who just want fun. And the rare real kind.",
+    "end": 51
+  },
+  {
+    "speaker": "A",
+    "start": 51,
+    "words": "Let me guess. I only get the first kind.",
+    "end": 54
+  },
+  {
+    "speaker": "B",
+    "start": 54,
+    "words": "A lot of us do. The second you stop being handy, they disappear.",
+    "end": 58
+  },
+  {
+    "speaker": "A",
+    "start": 58,
+    "words": "So I'm only worth keeping around when I'm useful.",
+    "end": 61
+  },
+  {
+    "speaker": "B",
+    "start": 61,
+    "words": "No. That just shows what they're offering. The real kind wants you well — period. He said you don't truly know someone until you've shared enough hard days together. It builds slow. But it doesn't leave.",
+    "end": 73
+  },
+  {
+    "speaker": "A",
+    "start": 73,
+    "words": "Then where's mine?",
+    "end": 75
+  },
+  {
+    "speaker": "B",
+    "start": 75,
+    "words": "It's two in the morning. I'm right here. What did I ask you for tonight?",
+    "end": 80
+  },
+  {
+    "speaker": "A",
+    "start": 80,
+    "words": "Nothing. You just showed up.",
+    "end": 83
+  },
+  {
+    "speaker": "B",
+    "start": 83,
+    "words": "That's the third kind. So tell me honestly... do you already have one? Or are you still looking?",
+    "end": 90
+  }
+]
