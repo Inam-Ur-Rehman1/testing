@@ -1,7 +1,7 @@
 {
   "model": "faster-whisper small.en int8",
-  "words": 260,
-  "lock_sha256": "8d0838dd975b752b3f55ff7608ebda1b1049735be464e9aa24a7e0dac42940ec",
+  "words": 259,
+  "lock_sha256": "b02be4b33833510b32d80a210128c2ccc7fcce5d4f60f95133dbd8dec4323642",
   "results": [
     {
       "scene_id": "01",
@@ -10,7 +10,7 @@
     },
     {
       "scene_id": "02",
-      "transcript": "Because the silence scares you more than taking the blame.",
+      "transcript": "Because silence scares you more than taking the blame.",
       "passed": true
     },
     {

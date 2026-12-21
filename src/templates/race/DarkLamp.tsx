@@ -583,6 +583,12 @@ const Option7: React.FC<{ r: RaceSpec; t: number; aPose: Pose; bPose: Pose; aFac
   const cup = r.cup ?? "A";
   const sip = sipAt(r, t);
   const talk = (who: "A" | "B") => lines(r).reduce((m, l) => (l.speaker === who ? Math.max(m, win(t, l.at - 0.15, l.at + l.dur + 0.1, 0.3)) : m), 0);
+  // Opt-in shadow reveal. Both wrists follow the same local arc about
+  // opposite shoulders. The smaller second lift answers the first.
+  const cue = lines(r).find(l => l.acts?.includes("mirrorPalm"));
+  const beat = cue ? t - cue.at : -10;
+  const mirror = win(beat, -0.65, 3.42, 0.45);
+  const lift = win(beat, -0.2, 1.05, 0.55) + 0.84 * win(beat, 1.78, 2.85, 0.48);
   const fig = (who: "A" | "B") => {
     const look = who === "A" ? A_LOOK : B_LOOK;
     const pose0 = who === "A" ? aPose : bPose;
@@ -610,6 +616,11 @@ const Option7: React.FC<{ r: RaceSpec; t: number; aPose: Pose; bPose: Pose; aFac
     const gripOff = rot([-d * 27, 6], tilt);
     const handSip: P2 = [cupSip[0] + gripOff[0], cupSip[1] + gripOff[1]];
     let hand: P2 = lerp2(rest, gest, ease(g));
+    if (mirror > 0) {
+      const wrist: P2 = [x + d * (182 - 36 * lift), 995 - 172 * lift];
+      hand = lerp2(hand, wrist, mirror);
+    }
+    const palm = (who === "A" ? g : 0) * (1 - mirror) + lift;
     if (holds) hand = s.lift > 0 ? lerp2(gripRest, handSip, s.lift) : lerp2(hand, gripRest, s.grip);
     const cupC: P2 = holds ? lerp2(cupRest, cupSip, s.lift) : cupRest;
     const elbowF = elbowOf(shoulderF, hand, d);
@@ -647,8 +658,8 @@ const Option7: React.FC<{ r: RaceSpec; t: number; aPose: Pose; bPose: Pose; aFac
         )}
         {holds && <Mug c={cupC} deg={tilt * s.lift} d={d} steam={1 - s.lift} t={t} />}
         <path d={limb([shoulderF, elbowF, hand])} {...stroke} strokeWidth={40} />
-        {who === "A" && g > 0.3 && !(holds && s.grip > 0) ? (
-          <g transform={`translate(${hand[0]} ${hand[1]}) rotate(${d * (-18 + 26 * (1 - g))})`} opacity={clamp((g - 0.3) / 0.25)}>
+        {palm > 0.3 && !(holds && s.grip > 0) ? (
+          <g transform={`translate(${hand[0]} ${hand[1]}) rotate(${d * (-18 + 26 * (1 - palm) - 52 * lift)})`} opacity={clamp((palm - 0.3) / 0.25)}>
             <ellipse cx={d * 22} cy={-4} rx={34} ry={14} fill={look.body} />
             {[0, 1, 2, 3].map((i) => (
               <path key={i} d={`M ${d * (30 + i * 8)} ${-8 + i * 3} q ${d * 18} ${-8 - i * 1.5} ${d * 30} ${-2 + i * 2}`} stroke={look.body} strokeWidth={12} strokeLinecap="round" fill="none" />
