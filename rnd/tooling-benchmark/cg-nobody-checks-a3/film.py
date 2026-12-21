@@ -1,0 +1,157 @@
+"""Render from the scene folder with python3 film.py FILE.mp4 or python3 film.py frame.png SECONDS."""
+from math import *
+from functools import lru_cache
+import json,sys,subprocess as sp
+import numpy as np
+import cairocffi as ca
+from PIL import Image,ImageDraw,ImageFont
+W,H=1080,1920
+lines,times,energy=[json.load(open(n+'.json')) for n in ('dialogue','timing','mouth')]
+def color(h):
+    return tuple(bytes.fromhex(h)[j]/255 for j in range(3))
+def ink(h,a=1): c.set_source_rgba(*color(h),a)
+def oval(x,y,w,h,col=None,a=1):
+    c.save();c.translate(x,y);c.scale(w,h);c.arc(0,0,1,0,2*pi);c.restore()
+    if col: ink(col,a)
+    c.fill()
+def curve(p,q,r,s,col,width,a=1):
+    ink(col,a);c.set_line_width(width);c.move_to(*p);c.curve_to(*q,*r,*s);c.stroke()
+def fade(t):return .5-.5*cos(pi*max(0,min(1,t)))
+def pulse(t,a,b,k=.6):return fade((t-a)/k)*fade((b-t)/k)
+def room():
+    rng=np.random.default_rng(38)
+    y,x=np.mgrid[:H,:W].astype('f')
+    x-=520
+    def texture(n):
+        return np.array(Image.fromarray(rng.normal(size=(H//n,W//n)).astype('f')).resize((W,H),Image.Resampling.BICUBIC))
+    dust=texture(2)*1.3+texture(6)*1.1+texture(40)*1.9+texture(118)*1.6
+    # Soft plaster and pool of light
+    radius=np.hypot(x*.85,y-752)
+    glow=np.exp(-(radius/580)**2)
+    cone=np.clip(.5+((y-328)*.52+62-abs(x))/(100+.27*np.maximum(0,y-300)),0,1)**1.4
+    cone*=np.clip((y-325)/18,0,1)*np.exp(-np.maximum(0,y-330)/585)
+    floor=np.exp(-((y-1100)/109)**2-(x/420)**2)
+    bulb=np.exp(-(np.hypot(x,y-330)/155)**1.45)
+    rgb=np.array([10,12,18])+glow[:,:,None]*[67,55,44]+cone[:,:,None]*[192,139,79]+floor[:,:,None]*[83,61,38]+bulb[:,:,None]*[148,108,65]
+    rgb+=dust[:,:,None]*(.2+glow[:,:,None])
+    for pos in (-240,240):
+        rgb*=1-.63*np.exp(-((y-1114)/19)**2-((x-pos)/128)**2)[:,:,None]
+    bg=np.zeros((H,W,4),np.uint8)
+    bg[:,:,:3]=np.clip(rgb[:,:,::-1],0,255)
+    return bg
+bg=room()
+buf=bg.copy()
+surf=ca.ImageSurface.create_for_data(buf,ca.FORMAT_RGB24,W,H)
+c=ca.Context(surf);c.set_line_cap(ca.LINE_CAP_ROUND)
+curve((520,-5),(520,50),(520,150),(520,218),'100f10',7)
+oval(520,327,47,34,'ffdc8c')
+oval(520,325,41,32,'fff6cc')
+oval(520,226,23,29,'171516')
+g=ca.LinearGradient(414,0,626,0)
+for v,h in [(0,'151417'),(.32,'594434'),(.49,'392d26'),(1,'100f12')]:g.add_color_stop_rgb(v,*color(h))
+c.set_source(g);c.move_to(407,326);c.curve_to(453,293,450,228,520,221);c.curve_to(589,228,589,291,633,326);c.fill()
+curve((409,326),(478,320),(562,320),(631,326),'ffda90',6)
+surf.flush();bg[:]=buf
+font=ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',53)
+phrases=[]
+for i,(l,m) in enumerate(zip(lines,times)):
+    words=l['words'].split()
+    # Split on speech boundaries before balancing each card
+    groups={8:[7],12:[8],15:[6],17:[5],23:[7,17,23,30,35],27:[7],30:[3],31:[3]}.get(i,[])
+    for a,b in zip([0]+groups,groups+[len(words)]):
+        group=words[a:b]
+        def width(w):return font.getlength(' '.join(w))
+        rows=[group]
+        if width(group)>695:
+            k=min(range(1,len(group)),key=lambda j:max(width(group[:j]),width(group[j:])))
+            rows=[group[:k],group[k:]]
+        assert max(map(width,rows))<=735,(i,rows)
+        phrases.append((m['times'][a]-.05,rows,m['times'][a:b]))
+@lru_cache(None)
+def card(p,n):
+    _,rows,_=phrases[p]
+    img=Image.new('RGBA',(760,150));draw=ImageDraw.Draw(img)
+    j=0
+    for r,row in enumerate(rows):
+        x=380-font.getlength(' '.join(row))/2
+        for word in row:
+            draw.text((x,13+63*r),word,font=font,fill='#ffffff' if j<=n else '#949399',stroke_width=2,stroke_fill='#101014')
+            x+=font.getlength(word+' ');j+=1
+    data=bytearray(img.tobytes('raw','BGRA'))
+    return ca.ImageSurface.create_for_data(data,ca.FORMAT_ARGB32,760,150)
+def actor(t,left,amp):
+    c.save();c.translate(273 if left else 767,1115);c.scale(1 if left else -1,1)
+    breath=sin(2*pi*t/4.7+(0 if left else 2))
+    low=(pulse(t,21,28)+pulse(t,29,38)+pulse(t,48,56)+pulse(t,92,101,1.4)) if left else 0
+    reach=(pulse(t,0,6)+pulse(t,7,11)+pulse(t,41,45)+pulse(t,77,82)+pulse(t,89,91)) if left else pulse(t,62,70,1.3)+pulse(t,79,83)+pulse(t,99,104.8)
+    lean=6*sin(.87*t)+12*low+6*reach
+    sx,sy=lean,-295+breath*3+low*16
+    body='393940' if left else '101015'
+    edge='121218' if left else '09090b'
+    def limb(points,w,base=body):
+        curve(*points,edge,w+5);curve(*points,base,w)
+    for s in [-1,1]:
+        limb([(0,-147),(18*s,-118),(39*s,-40),(45*s,-13)],29)
+        oval(45*s+6,-10,32,12,edge)
+        oval(45*s+6,-12,29,9,body)
+    limb([(sx,sy),(sx-70,sy+38),(-57,-179),(-41,-130)],23, '27272f' if left else edge)
+    limb([(sx,sy-33),(sx-10,-255),(-4,-178),(0,-144)],48)
+    curve((sx+19,sy),(sx+18,-246),(18,-199),(20,-156),'eabe80',3,.35)
+    handx=45+reach*101+low*13
+    handy=-131-125*reach+breath*4+amp*reach*5
+    limb([(sx+8,sy),(sx+54,sy+82),(42+53*reach,-171-28*reach),(handx,handy)],24)
+    c.save();c.translate(handx,handy);c.rotate(reach*-1.96)
+    oval(0,3,15,21,edge);oval(0,3,13,19,body)
+    if reach>.01:curve((5,0),(11,3),(12,8),(14*reach+6,10),body,9)
+    c.restore()
+    nod=.017*sin(2.18*t)+.13*low+(.045 if left else -.04)+.025*sin(4*t)*amp
+    c.translate(sx+12,-429+breath*4+low*20);c.rotate(nod)
+    oval(0,0,143,148,edge)
+    g=ca.RadialGradient(84,-106,4,22,-18,172)
+    for u,h in [(0,'8b8172' if left else '39322b'),(.46,'575457' if left else '19181a'),(1,'303038' if left else '08090c')]:g.add_color_stop_rgb(u,*color(h))
+    c.set_source(g);oval(0,0,139,144)
+    curve((-43,-137),(42,-162),(124,-110),(137,-22),'ffdb9d',3,.74)
+    blink=1-.97*max([pulse(t,z,z+.21,.098) for z in ([3.9,9.7,15,22.8,28.6,34,40,47,53,58,64,71,75,80,86,92.8,99] if left else [2.4,6.9,12,17,24,30,37.7,43,49,56,61,68,74,82,88,93,98,103])])
+    for ex,w in [(12,32),(93,24)]:
+        ey=8+low*8
+        h=(47 if left else 33)*blink
+        c.save();c.translate(ex,ey);c.scale(1,blink)
+
+        c.save();c.scale(w,47 if left else 39);c.arc(0,0,1,0,2*pi);c.restore();c.clip()
+        ink('fff4dd');c.rectangle(-40,-50 if left else -17,80,107);c.fill()
+        gaze=10-16*low+2*sin(t*1.7)
+        oval(gaze,4+18*low,13,22,'151218');oval(gaze+4,-4+18*low,4,5,'ffffff')
+        c.restore()
+        slope=(-12 if ex==12 else 9) if left else -2
+        curve((ex-w,-50-slope),(ex-7,-54),(ex+9,-55),(ex+w,-50+slope),'18151a' if left else '645648',6)
+    smile=fade((t-100)/3)
+    curve((32,81),(41,70+smile*19),(63,69+smile*20),(71,78),'09090e' if left else '9b8777',5)
+    if amp>.03:
+        oval(52,76+amp*6+smile*6,15+4*amp,2+amp*11,'100e11' if left else 'c4a992')
+    if left:
+        for onset in [31,95]:
+            u=t-onset
+            if 0<u<2.7:
+                yy=54+low*8+12*u*u
+                xx=6-7*sin(2*u)
+                opacity=pulse(u,0,2.7,.32)
+                curve((7,54+low*8),(-2,67),(xx,yy-6),(xx,yy),'aadbea',4,.48*opacity)
+                oval(xx,yy,7,11,'a8d9e7',.91*opacity);oval(xx+2,yy-3,2,4,'ffffff',opacity)
+    c.restore()
+def frame(f):
+    surf.flush();buf[:]=bg;surf.mark_dirty()
+    t=f/60
+    for j in range(30):
+        oval(520+sin(j*76+0.18*t)*245,380+((j*57+7*t)%683),1.8,1.8,'ffe8b7',.18+.1*sin(t+j))
+    i=max([0]+[j for j,m in enumerate(times) if m['start']<=t])
+    for left in [True,False]:actor(t,left,energy[f] if left==(i%2==0) else 0)
+    p=max([0]+[j for j,v in enumerate(phrases) if v[0]<=t])
+    n=max(0,sum(z<=t+.015 for z in phrases[p][2])-1)
+    c.set_source_surface(card(p,n),113,1220);c.paint();surf.flush()
+if len(sys.argv)>2:
+    frame(round(float(sys.argv[2])*60));surf.write_to_png(sys.argv[1])
+else:
+    enc=sp.Popen('ffmpeg -v error -y -f rawvideo -pix_fmt bgr0 -s 1080x1920 -r 60 -i - -i master.m4a -vf scale=out_color_matrix=bt709,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -threads 3 -preset veryfast -crf 16 -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1 -c:a copy -movflags +faststart'.split()+[sys.argv[1]],stdin=sp.PIPE)
+    for f in range(6240):
+        frame(f);enc.stdin.write(buf)
+    enc.stdin.close();assert enc.wait()==0

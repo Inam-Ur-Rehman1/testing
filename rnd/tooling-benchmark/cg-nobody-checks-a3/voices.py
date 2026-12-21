@@ -21,3 +21,14 @@ for i, line in enumerate(lines):
         w.setparams((1, 2, rate, 0, "NONE", "NONE"))
         w.writeframes((np.clip(x,-1,1)*31000).astype("<i2").tobytes())
     print(i, line["speaker"], round(len(x)/rate,3), line["end"]-line["start"], flush=True)
+
+# Leave time for the character to reconsider before finishing the admission.
+parts=[]
+for phrase in ["I'm...", "I'm exhausted.", "I just wished... somebody would notice."]:
+    x, rate=k.create(phrase, voice=voices["A"],speed=.81 if "wished" in phrase else .88,lang="en-us")
+    active=np.flatnonzero(abs(x)>.003)
+    parts.append(x[max(0,active[0]-960):active[-1]+1920])
+with wave.open(str(out/"30.wav"),"wb") as w:
+    w.setparams((1,2,rate,0,"NONE","NONE"))
+    x=np.concatenate([parts[0],np.zeros(11900),parts[1],np.zeros(17500),parts[2]])
+    w.writeframes((np.clip(x,-1,1)*31000).astype("<i2").tobytes())
