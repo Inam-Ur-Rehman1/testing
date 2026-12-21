@@ -163,5 +163,9 @@
   "20261222-22": {
     "fixture": "config/fixtures/cg-phone-only-rings-claude.json",
     "why": "Claude Code Dark-Lamp Dialogue #2, Why Your Phone Only Rings When People Need You (Gemini batch Dec 21 11:57 AM PKT, 92.5 s vs reference 89.95 s, two Kokoro voices), Dec 23 at 03:00 PKT only."
+  },
+  "20261223-22": {
+    "fixture": "config/fixtures/cg-always-sorry-first-claude.json",
+    "why": "Claude Code Dark-Lamp Dialogue #5, Why You're Always the One Who Says Sorry First (Gemini batch Dec 21 11:57 AM PKT, 110 s vs reference 109.5 s, two Kokoro voices, Option 7 set), Dec 24 at 03:00 PKT only."
   }
 }

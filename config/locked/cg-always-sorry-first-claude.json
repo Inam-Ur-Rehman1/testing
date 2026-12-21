@@ -1,0 +1,325 @@
+{
+  "id": "cg-always-sorry-first-claude",
+  "reference": {
+    "id": "DhBxcHCIaN8",
+    "seconds": 109.5
+  },
+  "seconds": 110.0,
+  "set": "option7",
+  "cup": "A",
+  "sips": [
+    26.38,
+    38.24,
+    72.46,
+    92.77
+  ],
+  "pace": {
+    "words": 246,
+    "speech_sec": 93.5,
+    "wpm": 157.9,
+    "target_wpm": 140,
+    "runtime_wpm": 134.2
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "start": 0.4,
+      "duration_sec": 3.03,
+      "tts_text": "Why am I always the one who says sorry first?",
+      "caption_text": "Why am I always the one who says sorry first",
+      "visual_cue": "A (grey hero, left) speaks with an open palm"
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "start": 3.85,
+      "duration_sec": 3.81,
+      "tts_text": "Because the silence scares you more than it scares them.",
+      "caption_text": "Because the silence scares you more than it scares them",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "start": 8.08,
+      "duration_sec": 1.93,
+      "tts_text": "But I wasn't even wrong.",
+      "caption_text": "But I wasn't even wrong",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's brows knit, a firmer open palm"
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "start": 10.43,
+      "duration_sec": 1.18,
+      "tts_text": "I know.",
+      "caption_text": "I know",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "start": 12.12,
+      "duration_sec": 2.17,
+      "tts_text": "Then why does it feel like I lost?",
+      "caption_text": "Then why does it feel like I lost",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's sad face starts"
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "start": 14.71,
+      "duration_sec": 3.27,
+      "tts_text": "Because you traded your truth for their comfort.",
+      "caption_text": "Because you traded your truth for their comfort",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "start": 18.4,
+      "duration_sec": 2.22,
+      "tts_text": "Isn't that what peace looks like?",
+      "caption_text": "Isn't that what peace looks like",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled; A settles"
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "start": 21.04,
+      "duration_sec": 2.4,
+      "tts_text": "No. That's what quiet looks like.",
+      "caption_text": "No That's what quiet looks like",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "start": 23.86,
+      "duration_sec": 1.75,
+      "tts_text": "So what's the difference?",
+      "caption_text": "So what's the difference",
+      "visual_cue": "A (grey hero, left) speaks with an open palm"
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "start": 26.03,
+      "duration_sec": 5.25,
+      "tts_text": "Peace is when both people feel safe. Quiet is when only one of them does.",
+      "caption_text": "Peace is when both people feel safe Quiet is when only one of them does",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A sips from the plain mug at 26.38 s (sip SFX 27.36 s)"
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "start": 31.7,
+      "duration_sec": 1.59,
+      "tts_text": "So who felt safe?",
+      "caption_text": "So who felt safe",
+      "visual_cue": "A (grey hero, left) speaks with an open palm"
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "start": 33.71,
+      "duration_sec": 1.31,
+      "tts_text": "Not you.",
+      "caption_text": "Not you",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "start": 35.53,
+      "duration_sec": 1.88,
+      "tts_text": "I just didn't want to fight.",
+      "caption_text": "I just didn't want to fight",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's shoulders drop"
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "start": 37.89,
+      "duration_sec": 3.6,
+      "tts_text": "Wanting peace is good. Paying for it alone isn't.",
+      "caption_text": "Wanting peace is good Paying for it alone isn't",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A sips from the plain mug at 38.24 s (sip SFX 39.22 s)"
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "start": 42.0,
+      "duration_sec": 3.29,
+      "tts_text": "But if I stop apologizing... they might leave.",
+      "caption_text": "But if I stop apologizing they might leave",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a tear wells in A's eye and rolls; A's sad face starts"
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "start": 45.77,
+      "duration_sec": 3.24,
+      "tts_text": "Then you'll finally learn what they stayed for.",
+      "caption_text": "Then you'll finally learn what they stayed for",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "start": 49.43,
+      "duration_sec": 1.67,
+      "tts_text": "That's a scary thought.",
+      "caption_text": "That's a scary thought",
+      "visual_cue": "A (grey hero, left) speaks with an open palm"
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "start": 51.52,
+      "duration_sec": 3.68,
+      "tts_text": "Scarier than saying sorry for the rest of your life?",
+      "caption_text": "Scarier than saying sorry for the rest of your life",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "start": 55.62,
+      "duration_sec": 1.33,
+      "tts_text": "No. It's not.",
+      "caption_text": "No It's not",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles"
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "start": 57.37,
+      "duration_sec": 6.32,
+      "tts_text": "Psychologists call it people pleasing. It starts as kindness, and slowly turns into fear.",
+      "caption_text": "Psychologists call it people pleasing It starts as kindness and slowly turns into fear",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "start": 64.11,
+      "duration_sec": 2.01,
+      "tts_text": "So what do I do next time?",
+      "caption_text": "So what do I do next time",
+      "visual_cue": "A (grey hero, left) speaks with an open palm"
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "start": 66.54,
+      "duration_sec": 2.9,
+      "tts_text": "Say what happened. Then stop talking.",
+      "caption_text": "Say what happened Then stop talking",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+    },
+    {
+      "scene_id": "23",
+      "speaker": "A",
+      "start": 69.86,
+      "duration_sec": 1.83,
+      "tts_text": "And if they get angry?",
+      "caption_text": "And if they get angry",
+      "visual_cue": "A (grey hero, left) speaks with an open palm"
+    },
+    {
+      "scene_id": "24",
+      "speaker": "B",
+      "start": 72.11,
+      "duration_sec": 3.53,
+      "tts_text": "Let them. Their anger is not your emergency.",
+      "caption_text": "Let them Their anger is not your emergency",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A sips from the plain mug at 72.46 s (sip SFX 73.44 s)"
+    },
+    {
+      "scene_id": "25",
+      "speaker": "A",
+      "start": 76.06,
+      "duration_sec": 2.01,
+      "tts_text": "Doesn't that sound cold?",
+      "caption_text": "Doesn't that sound cold",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's brows knit, a firmer open palm"
+    },
+    {
+      "scene_id": "26",
+      "speaker": "B",
+      "start": 78.49,
+      "duration_sec": 11.18,
+      "tts_text": "It's not cold. It's honest. Kind people are allowed to have edges. The ones who truly care will meet you there. And the ones who don't were only ever comfortable with your silence.",
+      "caption_text": "It's not cold It's honest Kind people are allowed to have edges The ones who truly care will meet you there And the ones who don't were only ever comfortable with your silence",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's gesture hand sinks to the desk"
+    },
+    {
+      "scene_id": "27",
+      "speaker": "A",
+      "start": 90.09,
+      "duration_sec": 1.91,
+      "tts_text": "Will it ever get easier?",
+      "caption_text": "Will it ever get easier",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's open hand comes back up"
+    },
+    {
+      "scene_id": "28",
+      "speaker": "B",
+      "start": 92.42,
+      "duration_sec": 3.27,
+      "tts_text": "Every time you don't shrink, you grow a little.",
+      "caption_text": "Every time you don't shrink you grow a little",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A sips from the plain mug at 92.77 s (sip SFX 93.75 s)"
+    },
+    {
+      "scene_id": "29",
+      "speaker": "A",
+      "start": 96.11,
+      "duration_sec": 1.46,
+      "tts_text": "Wait. Who are you?",
+      "caption_text": "Wait Who are you",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled"
+    },
+    {
+      "scene_id": "30",
+      "speaker": "B",
+      "start": 97.99,
+      "duration_sec": 1.33,
+      "tts_text": "Look down.",
+      "caption_text": "Look down",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+    },
+    {
+      "scene_id": "31",
+      "speaker": "A",
+      "start": 99.83,
+      "duration_sec": 1.41,
+      "tts_text": "You're my shadow.",
+      "caption_text": "You're my shadow",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk"
+    },
+    {
+      "scene_id": "32",
+      "speaker": "B",
+      "start": 101.66,
+      "duration_sec": 3.08,
+      "tts_text": "I only show up when you stand in the light.",
+      "caption_text": "I only show up when you stand in the light",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+    },
+    {
+      "scene_id": "33",
+      "speaker": "A",
+      "start": 105.25,
+      "duration_sec": 2.66,
+      "tts_text": "Then I guess I'll stand here more often.",
+      "caption_text": "Then I guess I'll stand here more often",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; both smile, A's eyes soften"
+    }
+  ]
+}

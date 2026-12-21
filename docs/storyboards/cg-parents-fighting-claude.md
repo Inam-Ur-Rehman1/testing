@@ -11,39 +11,39 @@ Reference DhD6oxOIGBo (145.75 s) → 146.0 s, 1080×1920, 60 fps, one fixed 1× 
 | Time (s) | Who | Line | Acting / props |
 |---|---|---|---|
 | 0.40–3.77 | A | Last night I heard my parents fighting about me. | A talks with an open palm |
-| 4.56–6.05 | B | About you? | B talks with a small hand gesture over the desk |
-| 7.37–10.37 | A | Through the wall. Just like when I was twelve. | A talks with an open palm; A's sad face starts |
-| 11.16–12.68 | B | What happened? | B talks with a small hand gesture over the desk |
-| 14.00–18.00 | A | I lost my job two weeks ago. I didn't tell anyone. | A talks with an open palm; A's shoulders drop |
-| 19.14–20.89 | B | And yesterday? | B talks with a small hand gesture over the desk |
-| 21.68–27.19 | A | Yesterday I packed the car and drove four hours home. Didn't even call first. | A talks with an open palm |
-| 27.98–29.91 | B | How did they take it? | B talks with a small hand gesture over the desk |
-| 30.70–35.79 | A | Mom hugged me at the door. Dad just took my bag. Nobody said a word. | A talks with an open palm |
-| 31.05–33.45 | B | (listening) | **SIP**: B lifts the mug and sips; sip SFX at 32.03, mug down at 33.17 |
-| 36.58–38.75 | B | That sounds okay. | B talks with a small hand gesture over the desk |
-| 40.07–45.84 | A | That's what I thought. Then, around midnight... Mom's voice. Dad's voice. My name. | A talks with an open palm; A looks down at the desk |
-| 46.63–48.41 | B | What were they saying? | B talks with a small hand gesture over the desk |
-| 49.73–55.76 | A | I didn't want to know. I put a pillow over my head. I'm twenty four, and I hid under a pillow. | A talks with an open palm; a tear wells in A's eye and rolls |
-| 56.90–59.12 | B | So you never found out? | B talks with a small hand gesture over the desk |
-| 59.91–64.06 | A | I did, this morning. Dad texted me... from downstairs. | A talks with an open palm; A settles (sad face ends) |
-| 60.26–62.66 | B | (listening) | **SIP**: B lifts the mug and sips; sip SFX at 61.24, mug down at 62.38 |
-| 64.85–67.62 | B | He texted you from downstairs? | B talks with a small hand gesture over the desk |
-| 68.41–70.29 | A | Yeah. That's my dad. | A talks with an open palm; a brief small smile on A |
-| 71.08–72.62 | B | What did it say? | B talks with a small hand gesture over the desk |
-| 73.41–81.46 | A | They were fighting about my sheets. Mom wanted to put fresh ones on. Dad said, leave them. He'll want the old ones. | A talks with an open palm |
-| 73.76–76.16 | B | (listening) | **SIP**: B lifts the mug and sips; sip SFX at 74.74, mug down at 75.88 |
-| 82.25–84.16 | B | That was the fight? | B talks with a small hand gesture over the desk; A looks up, puzzled |
-| 84.95–86.80 | A | That was the whole fight. | A talks with an open palm; a brief small smile on A |
-| 87.59–89.44 | B | What else did he write? | B talks with a small hand gesture over the desk |
-| 90.76–101.91 | A | Losing a job isn't losing at life. Sleep as long as you need. I'm making eggs. You don't need a plan to come down for breakfast. I'm proud of you either way. | A talks with an open palm; a tear wells in A's eye and rolls; A's sad face starts |
-| 103.05–104.83 | B | Did you go down? | B talks with a small hand gesture over the desk |
-| 105.62–111.94 | A | Not yet. I'm sitting on the stairs. I can smell the eggs. I've been sitting here twenty minutes. | A talks with an open palm |
-| 105.97–108.37 | B | (listening) | **SIP**: B lifts the mug and sips; sip SFX at 106.95, mug down at 108.09 |
-| 112.73–113.54 | B | Why? | B talks with a small hand gesture over the desk |
-| 114.86–119.67 | A | Because I left this house to become somebody... and I came back with nothing. | A talks with an open palm; A looks down at the desk |
-| 120.46–127.23 | B | Man, your dad argued with your mom over bed sheets for you. You really think he cares about the job? | B talks with a small hand gesture over the desk; A's gesture hand sinks to the desk through the long answer |
-| 128.55–130.51 | A | He kept my old sheets. | A talks with an open palm; A's open hand comes back up; closing beat: both smile, A's eyes soften; A settles (sad face ends) |
-| 131.30–134.51 | B | Go eat your eggs. They're getting cold. | B talks with a small hand gesture over the desk |
-| 135.30–136.24 | A | Yeah. | A talks with an open palm |
-| 137.03–143.95 | B | Some of you just thought, that's my dad. And some of you thought, I'd give anything for that. Which one are you? | B talks with a small hand gesture over the desk |
-| 143.95–146.00 | — | (music tail) | both hold the relief pose; the lamp sways gently, the fan oscillates; the music fades over the last 0.5 s |
+| 4.55–6.04 | B | About you? | B talks with a small hand gesture over the desk |
+| 7.34–10.34 | A | Through the wall. Just like when I was twelve. | A talks with an open palm; A's sad face starts |
+| 11.12–12.64 | B | What happened? | B talks with a small hand gesture over the desk |
+| 13.94–17.94 | A | I lost my job two weeks ago. I didn't tell anyone. | A talks with an open palm; A's shoulders drop |
+| 19.06–20.81 | B | And yesterday? | B talks with a small hand gesture over the desk |
+| 21.59–27.10 | A | Yesterday I packed the car and drove four hours home. Didn't even call first. | A talks with an open palm |
+| 27.88–29.81 | B | How did they take it? | B talks with a small hand gesture over the desk |
+| 30.59–35.68 | A | Mom hugged me at the door. Dad just took my bag. Nobody said a word. | A talks with an open palm |
+| 30.94–33.34 | B | (listening) | **SIP**: B lifts the mug and sips; sip SFX at 31.92, mug down at 33.06 |
+| 36.46–38.63 | B | That sounds okay. | B talks with a small hand gesture over the desk |
+| 39.93–45.70 | A | That's what I thought. Then, around midnight... Mom's voice. Dad's voice. My name. | A talks with an open palm; A looks down at the desk |
+| 46.48–48.26 | B | What were they saying? | B talks with a small hand gesture over the desk |
+| 49.56–55.59 | A | I didn't want to know. I put a pillow over my head. I'm twenty four, and I hid under a pillow. | A talks with an open palm; a tear wells in A's eye and rolls |
+| 56.71–58.93 | B | So you never found out? | B talks with a small hand gesture over the desk |
+| 59.71–63.86 | A | I did, this morning. Dad texted me... from downstairs. | A talks with an open palm; A settles (sad face ends) |
+| 60.06–62.46 | B | (listening) | **SIP**: B lifts the mug and sips; sip SFX at 61.04, mug down at 62.18 |
+| 64.64–67.41 | B | He texted you from downstairs? | B talks with a small hand gesture over the desk |
+| 68.19–70.07 | A | Yeah. That's my dad. | A talks with an open palm; a brief small smile on A |
+| 70.85–72.39 | B | What did it say? | B talks with a small hand gesture over the desk |
+| 73.17–81.22 | A | They were fighting about my sheets. Mom wanted to put fresh ones on. Dad said, leave them. He'll want the old ones. | A talks with an open palm |
+| 73.52–75.92 | B | (listening) | **SIP**: B lifts the mug and sips; sip SFX at 74.50, mug down at 75.64 |
+| 82.00–83.91 | B | That was the fight? | B talks with a small hand gesture over the desk; A looks up, puzzled |
+| 84.69–86.54 | A | That was the whole fight. | A talks with an open palm; a brief small smile on A |
+| 87.32–89.17 | B | What else did he write? | B talks with a small hand gesture over the desk |
+| 90.47–101.62 | A | Losing a job isn't losing at life. Sleep as long as you need. I'm making eggs. You don't need a plan to come down for breakfast. I'm proud of you either way. | A talks with an open palm; a tear wells in A's eye and rolls; A's sad face starts |
+| 102.74–104.52 | B | Did you go down? | B talks with a small hand gesture over the desk |
+| 105.30–111.62 | A | Not yet. I'm sitting on the stairs. I can smell the eggs. I've been sitting here twenty minutes. | A talks with an open palm |
+| 105.65–108.05 | B | (listening) | **SIP**: B lifts the mug and sips; sip SFX at 106.63, mug down at 107.77 |
+| 112.40–113.68 | B | Why not? | B talks with a small hand gesture over the desk |
+| 114.98–119.79 | A | Because I left this house to become somebody... and I came back with nothing. | A talks with an open palm; A looks down at the desk |
+| 120.57–127.34 | B | Man, your dad argued with your mom over bed sheets for you. You really think he cares about the job? | B talks with a small hand gesture over the desk; A's gesture hand sinks to the desk through the long answer |
+| 128.64–130.60 | A | He kept my old sheets. | A talks with an open palm; A's open hand comes back up; closing beat: both smile, A's eyes soften; A settles (sad face ends) |
+| 131.38–134.59 | B | Go eat your eggs. They're getting cold. | B talks with a small hand gesture over the desk |
+| 135.37–136.31 | A | Yeah. | A talks with an open palm |
+| 137.09–144.01 | B | Some of you just thought, that's my dad. And some of you thought, I'd give anything for that. Which one are you? | B talks with a small hand gesture over the desk |
+| 144.01–146.00 | — | (music tail) | both hold the relief pose; the lamp sways gently, the fan oscillates; the music fades over the last 0.5 s |

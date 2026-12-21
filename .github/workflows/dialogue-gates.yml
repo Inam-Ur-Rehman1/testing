@@ -1,0 +1,96 @@
+name: Dialogue stage gates
+
+# Owner rule upgrade (Dec 21 2026, 3:38 PM PKT): STAGE 2.5 + STAGE 3.5 for every two-figure dialogue on a pull request.
+# For each voiced dialogue fixture the PR adds or changes (a config/fixtures/*.json with speaker-tagged race.voiceover):
+#   - Stage 2.5: scripts/dialogue-gates.py lock. The committed config/locked/<id>.json must match the fixture, keep
+#     ~140 wpm and have zero drink / religious words.
+#   - Stage 3.5: scripts/dialogue-gates.py diff. A per-clip Whisper (faster-whisper small.en, CPU) 3-way diff of
+#     tts_text, the transcript of the committed voice clip and caption_text. Any dropped or misheard word fails.
+# The master ffprobe / loudness / silence part needs the rendered MP4, so builders run it locally with --master before
+# delivery. This job never renders, never touches history, slot pins or Drive, and uploads NO artifact: the Drive
+# delivery Apps Script reads only the 30 newest artifacts. Each fixture's report goes to the run summary.
+on:
+  pull_request:
+    paths:
+      - config/fixtures/**
+      - config/locked/**
+      - config/dark-lamp/**
+      - public/voiceovers/**
+      - scripts/dialogue-gates.py
+      - .github/workflows/dialogue-gates.yml
+  workflow_dispatch:
+    inputs:
+      fixtures:
+        description: "Space-separated fixture paths to check (default: every Option 7 dialogue)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dialogue-gates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pick the dialogue fixtures to check
+        id: pick
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          INPUT: ${{ github.event.inputs.fixtures }}
+        run: |
+          if [ -n "$INPUT" ]; then files="$INPUT"
+          elif [ -n "$BASE" ]; then
+            files=$(git diff --name-only "$BASE"...HEAD -- 'config/fixtures/*.json' 'config/locked/*.json' 'config/dark-lamp/*.json' \
+              | sed -E 's#config/(locked|dark-lamp)/#config/fixtures/#')
+            # a re-voiced clip re-checks every fixture that plays it
+            for clip in $(git diff --name-only "$BASE"...HEAD -- 'public/voiceovers/*.mp3'); do
+              files="$files $(grep -l "\"$(basename "$clip")\"" config/fixtures/*.json || true)"
+            done
+            files=$(echo $files | tr ' ' '\n' | sort -u)
+          else files=$(grep -l '"set": "option7"' config/fixtures/*.json || true); fi
+          keep=""
+          for f in $files; do
+            [ -f "$f" ] && python3 -c "import json,sys; r=json.load(open('$f')).get('race',{}); sys.exit(0 if any(l.get('speaker') for l in r.get('voiceover') or []) else 1)" && keep="$keep $f"
+          done
+          echo "fixtures=$keep" >> "$GITHUB_OUTPUT"
+          echo "Dialogue fixtures to check:${keep:- none}"
+
+      - uses: actions/setup-python@v5
+        if: steps.pick.outputs.fixtures != ''
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg + faster-whisper
+        if: steps.pick.outputs.fixtures != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q faster-whisper numpy
+
+      - name: Stage 2.5 (locked JSON) + Stage 3.5 (Whisper 3-way diff)
+        if: steps.pick.outputs.fixtures != ''
+        run: |
+          fail=0
+          for f in ${{ steps.pick.outputs.fixtures }}; do
+            id=$(basename "$f" .json)
+            echo "::group::$id"
+            python3 scripts/dialogue-gates.py lock "$f" || fail=1
+            if [ -n "$(git status --porcelain -- "config/locked/$id.json")" ]; then
+              echo "::error::config/locked/$id.json is missing or out of date: run scripts/dialogue-gates.py lock $f and commit it"
+              git --no-pager diff --stat -- "config/locked/$id.json"; fail=1
+            fi
+            python3 scripts/dialogue-gates.py diff "$f" || fail=1
+            cat "docs/qa/$id-stage35.md" >> "$GITHUB_STEP_SUMMARY"
+            echo "::endgroup::"
+          done
+          exit $fail
