@@ -1,0 +1,200 @@
+[
+  {
+    "speaker": "A",
+    "start": 0.0,
+    "end": 3.32,
+    "words": "How come I'm always the first one to apologize?"
+  },
+  {
+    "speaker": "B",
+    "start": 3.32,
+    "end": 5.46,
+    "words": "What happens if you wait?"
+  },
+  {
+    "speaker": "A",
+    "start": 5.46,
+    "end": 10.82,
+    "words": "They go quiet. I can't stand it. Yesterday I apologized for something I didn't even do."
+  },
+  {
+    "speaker": "B",
+    "start": 10.82,
+    "end": 13.26,
+    "words": "Did that make you feel better?"
+  },
+  {
+    "speaker": "A",
+    "start": 13.26,
+    "end": 15.99,
+    "words": "For a minute. Then I felt smaller."
+  },
+  {
+    "speaker": "B",
+    "start": 15.99,
+    "end": 20.48,
+    "words": "You gave up your side of the story so they'd start talking again."
+  },
+  {
+    "speaker": "A",
+    "start": 20.48,
+    "end": 23.21,
+    "words": "I thought I was keeping the peace."
+  },
+  {
+    "speaker": "B",
+    "start": 23.21,
+    "end": 26.23,
+    "words": "You were ending the silence. There's a difference."
+  },
+  {
+    "speaker": "A",
+    "start": 26.23,
+    "end": 28.67,
+    "words": "What's peace supposed to feel like?"
+  },
+  {
+    "speaker": "B",
+    "start": 28.67,
+    "end": 34.03,
+    "words": "You can both tell the truth and still feel safe. Yesterday, who got to do that?"
+  },
+  {
+    "speaker": "A",
+    "start": 34.03,
+    "end": 37.35,
+    "words": "They did. I just wanted the fight to end."
+  },
+  {
+    "speaker": "B",
+    "start": 37.35,
+    "end": 41.25,
+    "words": "That's fair. But why does making up always cost you something?"
+  },
+  {
+    "speaker": "A",
+    "start": 41.25,
+    "end": 44.85,
+    "words": "What if I quit saying sorry and they walk away?"
+  },
+  {
+    "speaker": "B",
+    "start": 44.85,
+    "end": 49.05,
+    "words": "Then you'll learn whether they wanted you there, or just your agreement."
+  },
+  {
+    "speaker": "A",
+    "start": 49.05,
+    "end": 50.61,
+    "words": "That terrifies me."
+  },
+  {
+    "speaker": "B",
+    "start": 50.61,
+    "end": 54.8,
+    "words": "More than spending ten years taking the blame to keep them close?"
+  },
+  {
+    "speaker": "A",
+    "start": 54.8,
+    "end": 57.24,
+    "words": "No. How did I get here?"
+  },
+  {
+    "speaker": "B",
+    "start": 57.24,
+    "end": 64.64,
+    "words": "It starts with being considerate. Then you start managing every mood in the room. Eventually you're afraid to have one of your own."
+  },
+  {
+    "speaker": "A",
+    "start": 64.64,
+    "end": 66.79,
+    "words": "What do I say instead?"
+  },
+  {
+    "speaker": "B",
+    "start": 66.79,
+    "end": 69.52,
+    "words": "Try it with me. What happened yesterday?"
+  },
+  {
+    "speaker": "A",
+    "start": 69.52,
+    "end": 74.59,
+    "words": "You made a joke about me in front of everyone. It hurt. I'm sorry, I..."
+  },
+  {
+    "speaker": "B",
+    "start": 74.59,
+    "end": 77.03,
+    "words": "Right there. Try stopping after hurt."
+  },
+  {
+    "speaker": "A",
+    "start": 77.03,
+    "end": 78.3,
+    "words": "It hurt."
+  },
+  {
+    "speaker": "B",
+    "start": 78.3,
+    "end": 80.16,
+    "words": "How does that feel?"
+  },
+  {
+    "speaker": "A",
+    "start": 80.16,
+    "end": 83.18,
+    "words": "Like I'm waiting for you to get mad."
+  },
+  {
+    "speaker": "B",
+    "start": 83.18,
+    "end": 90.0,
+    "words": "You can let me have a feeling without rushing to fix it. You can be kind and still draw a line."
+  },
+  {
+    "speaker": "A",
+    "start": 90.0,
+    "end": 92.15,
+    "words": "Will that ever feel normal?"
+  },
+  {
+    "speaker": "B",
+    "start": 92.15,
+    "end": 95.46,
+    "words": "A little more each time you hold your ground."
+  },
+  {
+    "speaker": "A",
+    "start": 95.46,
+    "end": 99.66,
+    "words": "Wait. How do you know exactly when I'm about to do that?"
+  },
+  {
+    "speaker": "B",
+    "start": 99.66,
+    "end": 102.1,
+    "words": "Watch the floor when you move."
+  },
+  {
+    "speaker": "A",
+    "start": 102.1,
+    "end": 103.66,
+    "words": "You're my shadow."
+  },
+  {
+    "speaker": "B",
+    "start": 103.66,
+    "end": 107.85,
+    "words": "And you can only see me when you step into the light."
+  },
+  {
+    "speaker": "A",
+    "start": 107.85,
+    "end": 110.0,
+    "words": "Then I'm staying right here."
+  }
+]
