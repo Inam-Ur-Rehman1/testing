@@ -1,0 +1,172 @@
+{
+  "id": "cg-phone-only-rings-claude",
+  "short": "phone-rings",
+  "reference": {
+    "id": "DhLtBZiz-4w",
+    "seconds": 89.95
+  },
+  "seconds": 92.5,
+  "title": "PHONE ONLY RINGS",
+  "seo_title": "Why Your Phone Only Rings When People Need You",
+  "description": "If they only call for favors, notice who calls just to hear you. That is the rare kind. #friendship #selfworth #mentalhealth",
+  "hashtags": [
+    "#friendship",
+    "#selfworth",
+    "#mentalhealth"
+  ],
+  "tags": [
+    "friendship",
+    "self worth",
+    "mental health"
+  ],
+  "pinned_comment": "Do you already have the rare kind of friend, or are you still looking?",
+  "music": {
+    "seed": 2113,
+    "semitones": 0,
+    "variant": "a"
+  },
+  "accent": [
+    "favor",
+    "never",
+    "dentist",
+    "cable",
+    "hurts",
+    "friendship",
+    "rare",
+    "useful",
+    "period",
+    "slow",
+    "here",
+    "nothing",
+    "third",
+    "honestly"
+  ],
+  "lines": [
+    [
+      "A",
+      "Why does my phone only light up when somebody wants a favor?"
+    ],
+    [
+      "B",
+      "Like what?"
+    ],
+    [
+      "A",
+      "A quick drive. Twenty bucks. Hey, you busy Saturday?"
+    ],
+    [
+      "B",
+      "And you never say no."
+    ],
+    [
+      "A",
+      "Never. Not even the midnight airport pickup.",
+      [
+        "protest"
+      ]
+    ],
+    [
+      "B",
+      "When was the last time someone called just to hear you?"
+    ],
+    [
+      "A",
+      "My birthday. Two messages. One from the dentist.",
+      [
+        "sigh"
+      ]
+    ],
+    [
+      "B",
+      "And the second one?"
+    ],
+    [
+      "A",
+      "Asking if I still had his spare cable.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "Yeah. That hurts."
+    ],
+    [
+      "A",
+      "I didn't ask for a surprise party. Just one person wondering how I actually am.",
+      [
+        "tear",
+        "sad"
+      ]
+    ],
+    [
+      "B",
+      "Hear me out. Aristotle wrote ten books on living well. Two are just on friendship."
+    ],
+    [
+      "A",
+      "Two whole books? About friends?",
+      [
+        "lookup",
+        "calm"
+      ]
+    ],
+    [
+      "B",
+      "Three types. Ones who need you. Ones who just want fun. And the rare real kind."
+    ],
+    [
+      "A",
+      "Let me guess. I only get the first kind.",
+      [
+        "sigh"
+      ]
+    ],
+    [
+      "B",
+      "A lot of us do. The second you stop being handy, they disappear."
+    ],
+    [
+      "A",
+      "So I'm only worth keeping around when I'm useful.",
+      [
+        "lookdown"
+      ]
+    ],
+    [
+      "B",
+      "No. That just shows what they're offering. The real kind wants you well, period. He said you don't truly know someone until you've shared enough hard days together. It builds slow. But it doesn't leave.",
+      [
+        "lower"
+      ]
+    ],
+    [
+      "A",
+      "Then where's mine?",
+      [
+        "raise",
+        "sad"
+      ]
+    ],
+    [
+      "B",
+      "It's two in the morning. I'm right here. What did I ask you for tonight?"
+    ],
+    [
+      "A",
+      "Nothing. You just showed up.",
+      [
+        "relief",
+        "calm"
+      ]
+    ],
+    [
+      "B",
+      "That's the third kind. So tell me honestly... do you already have one? Or are you still looking?"
+    ]
+  ],
+  "speed": {
+    "A": 1.12,
+    "B": 1.08
+  }
+}

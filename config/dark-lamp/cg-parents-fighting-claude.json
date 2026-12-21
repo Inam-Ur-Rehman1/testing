@@ -1,0 +1,217 @@
+{
+  "id": "cg-parents-fighting-claude",
+  "short": "parents-fighting",
+  "reference": {
+    "id": "DhD6oxOIGBo",
+    "seconds": 145.75
+  },
+  "seconds": 146.0,
+  "title": "THE WHOLE FIGHT",
+  "seo_title": "What My Parents Were Really Fighting About",
+  "description": "He lost his job and came home expecting the worst. The whole fight was about his old bed sheets. #childhood #family #mentalhealth",
+  "hashtags": [
+    "#childhood",
+    "#family",
+    "#mentalhealth"
+  ],
+  "tags": [
+    "childhood",
+    "family",
+    "mental health"
+  ],
+  "pinned_comment": "Did you think that's my dad, or I'd give anything for that?",
+  "music": {
+    "seed": 2115,
+    "semitones": -1,
+    "variant": "c"
+  },
+  "accent": [
+    "fighting",
+    "twelve",
+    "job",
+    "midnight",
+    "name",
+    "pillow",
+    "downstairs",
+    "sheets",
+    "old",
+    "whole",
+    "proud",
+    "eggs",
+    "nothing",
+    "cold"
+  ],
+  "lines": [
+    [
+      "A",
+      "Last night I heard my parents fighting about me."
+    ],
+    [
+      "B",
+      "About you?"
+    ],
+    [
+      "A",
+      "Through the wall. Just like when I was twelve.",
+      [
+        "sad"
+      ]
+    ],
+    [
+      "B",
+      "What happened?"
+    ],
+    [
+      "A",
+      "I lost my job two weeks ago. I didn't tell anyone.",
+      [
+        "sigh"
+      ]
+    ],
+    [
+      "B",
+      "And yesterday?"
+    ],
+    [
+      "A",
+      "Yesterday I packed the car and drove four hours home. Didn't even call first."
+    ],
+    [
+      "B",
+      "How did they take it?"
+    ],
+    [
+      "A",
+      "Mom hugged me at the door. Dad just took my bag. Nobody said a word."
+    ],
+    [
+      "B",
+      "That sounds okay."
+    ],
+    [
+      "A",
+      "That's what I thought. Then, around midnight... Mom's voice. Dad's voice. My name.",
+      [
+        "lookdown"
+      ]
+    ],
+    [
+      "B",
+      "What were they saying?"
+    ],
+    [
+      "A",
+      "I didn't want to know. I put a pillow over my head. I'm twenty four, and I hid under a pillow.",
+      [
+        "tear"
+      ]
+    ],
+    [
+      "B",
+      "So you never found out?"
+    ],
+    [
+      "A",
+      "I did, this morning. Dad texted me... from downstairs.",
+      [
+        "calm"
+      ]
+    ],
+    [
+      "B",
+      "He texted you from downstairs?"
+    ],
+    [
+      "A",
+      "Yeah. That's my dad.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "What did it say?"
+    ],
+    [
+      "A",
+      "They were fighting about my sheets. Mom wanted to put fresh ones on. Dad said, leave them. He'll want the old ones."
+    ],
+    [
+      "B",
+      "That was the fight?",
+      [
+        "lookup"
+      ]
+    ],
+    [
+      "A",
+      "That was the whole fight.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "What else did he write?"
+    ],
+    [
+      "A",
+      "Losing a job isn't losing at life. Sleep as long as you need. I'm making eggs. You don't need a plan to come down for breakfast. I'm proud of you either way.",
+      [
+        "tear",
+        "sad"
+      ]
+    ],
+    [
+      "B",
+      "Did you go down?"
+    ],
+    [
+      "A",
+      "Not yet. I'm sitting on the stairs. I can smell the eggs. I've been sitting here twenty minutes."
+    ],
+    [
+      "B",
+      "Why?"
+    ],
+    [
+      "A",
+      "Because I left this house to become somebody... and I came back with nothing.",
+      [
+        "lookdown"
+      ]
+    ],
+    [
+      "B",
+      "Man, your dad argued with your mom over bed sheets for you. You really think he cares about the job?",
+      [
+        "lower"
+      ]
+    ],
+    [
+      "A",
+      "He kept my old sheets.",
+      [
+        "raise",
+        "relief",
+        "calm"
+      ]
+    ],
+    [
+      "B",
+      "Go eat your eggs. They're getting cold."
+    ],
+    [
+      "A",
+      "Yeah."
+    ],
+    [
+      "B",
+      "Some of you just thought, that's my dad. And some of you thought, I'd give anything for that. Which one are you?"
+    ]
+  ],
+  "speed": {
+    "A": 0.96,
+    "B": 0.94
+  }
+}

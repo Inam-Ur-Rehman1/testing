@@ -1,0 +1,1606 @@
+{
+  "id": "cg-phone-only-rings-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-phone-only-rings-claude.mp3",
+  "title": "PHONE ONLY RINGS",
+  "reference": {
+    "id": "DhLtBZiz-4w",
+    "seconds": 89.95
+  },
+  "race": {
+    "layout": "cg-phone-only-rings-claude",
+    "seconds": 92.5,
+    "header": "",
+    "finish": 87.5,
+    "prompt_at": 87.5,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2113,
+      "track": "score-cg-phone-only-rings-claude.mp3"
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.2,
+    "accent": [
+      "favor",
+      "never",
+      "dentist",
+      "cable",
+      "hurts",
+      "friendship",
+      "rare",
+      "useful",
+      "period",
+      "slow",
+      "here",
+      "nothing",
+      "third",
+      "honestly"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "A",
+        "text": "Why does my phone only light up when somebody wants a favor?",
+        "file": "phone-rings-01.mp3",
+        "voice": "am_michael",
+        "speed": 1.12,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 3.6,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "8870b8532b52",
+        "words": [
+          [
+            "Why",
+            0.15,
+            0.287
+          ],
+          [
+            "does",
+            0.287,
+            0.45
+          ],
+          [
+            "my",
+            0.45,
+            0.65
+          ],
+          [
+            "phone",
+            0.65,
+            1.087
+          ],
+          [
+            "only",
+            1.087,
+            1.4
+          ],
+          [
+            "light",
+            1.4,
+            1.637
+          ],
+          [
+            "up",
+            1.637,
+            1.838
+          ],
+          [
+            "when",
+            1.838,
+            2.013
+          ],
+          [
+            "somebody",
+            2.013,
+            2.4
+          ],
+          [
+            "wants",
+            2.4,
+            2.613
+          ],
+          [
+            "a",
+            2.613,
+            2.688
+          ],
+          [
+            "favor",
+            2.688,
+            3.425
+          ]
+        ]
+      },
+      {
+        "at": 4.42,
+        "speaker": "B",
+        "text": "Like what?",
+        "file": "phone-rings-02.mp3",
+        "voice": "bm_george",
+        "speed": 1.08,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.2,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "2c72262ff08e",
+        "words": [
+          [
+            "Like",
+            0.15,
+            0.425
+          ],
+          [
+            "what",
+            0.425,
+            1.025
+          ]
+        ]
+      },
+      {
+        "at": 6.04,
+        "speaker": "A",
+        "text": "A quick drive. Twenty bucks. Hey, you busy Saturday?",
+        "file": "phone-rings-03.mp3",
+        "voice": "am_michael",
+        "speed": 1.12,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 3.63,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "15bc6726130c",
+        "words": [
+          [
+            "A",
+            0.15,
+            0.225
+          ],
+          [
+            "quick",
+            0.225,
+            0.475
+          ],
+          [
+            "drive",
+            0.475,
+            0.9
+          ],
+          [
+            "Twenty",
+            0.95,
+            1.262
+          ],
+          [
+            "bucks",
+            1.262,
+            1.8
+          ],
+          [
+            "Hey",
+            1.912,
+            2.175
+          ],
+          [
+            "you",
+            2.225,
+            2.35
+          ],
+          [
+            "busy",
+            2.35,
+            2.663
+          ],
+          [
+            "Saturday",
+            2.663,
+            3.45
+          ]
+        ]
+      },
+      {
+        "at": 10.09,
+        "speaker": "B",
+        "text": "And you never say no.",
+        "file": "phone-rings-04.mp3",
+        "voice": "bm_george",
+        "speed": 1.08,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.96,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d442596fae84",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.3
+          ],
+          [
+            "you",
+            0.3,
+            0.462
+          ],
+          [
+            "never",
+            0.462,
+            0.862
+          ],
+          [
+            "say",
+            0.862,
+            1.175
+          ],
+          [
+            "no",
+            1.175,
+            1.775
+          ]
+        ]
+      },
+      {
+        "at": 12.47,
+        "speaker": "A",
+        "text": "Never. Not even the midnight airport pickup.",
+        "file": "phone-rings-05.mp3",
+        "voice": "am_michael",
+        "speed": 1.12,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 2.95,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d1dc3048a38d",
+        "words": [
+          [
+            "Never",
+            0.15,
+            0.55
+          ],
+          [
+            "Not",
+            0.625,
+            0.813
+          ],
+          [
+            "even",
+            0.813,
+            1.037
+          ],
+          [
+            "the",
+            1.037,
+            1.125
+          ],
+          [
+            "midnight",
+            1.125,
+            1.562
+          ],
+          [
+            "airport",
+            1.562,
+            2.025
+          ],
+          [
+            "pickup",
+            2.025,
+            2.775
+          ]
+        ]
+      },
+      {
+        "at": 15.84,
+        "speaker": "B",
+        "text": "When was the last time someone called just to hear you?",
+        "file": "phone-rings-06.mp3",
+        "voice": "bm_george",
+        "speed": 1.08,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.6,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d2de72913492",
+        "words": [
+          [
+            "When",
+            0.15,
+            0.312
+          ],
+          [
+            "was",
+            0.312,
+            0.475
+          ],
+          [
+            "the",
+            0.475,
+            0.6
+          ],
+          [
+            "last",
+            0.6,
+            0.95
+          ],
+          [
+            "time",
+            0.95,
+            1.4
+          ],
+          [
+            "someone",
+            1.4,
+            1.837
+          ],
+          [
+            "called",
+            1.837,
+            2.238
+          ],
+          [
+            "just",
+            2.238,
+            2.525
+          ],
+          [
+            "to",
+            2.525,
+            2.65
+          ],
+          [
+            "hear",
+            2.65,
+            2.888
+          ],
+          [
+            "you",
+            2.888,
+            3.425
+          ]
+        ]
+      },
+      {
+        "at": 19.95,
+        "speaker": "A",
+        "text": "My birthday. Two messages. One from the dentist.",
+        "file": "phone-rings-07.mp3",
+        "voice": "am_michael",
+        "speed": 1.12,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sigh"
+        ],
+        "dur": 3.45,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9023fc6244de",
+        "words": [
+          [
+            "My",
+            0.15,
+            0.312
+          ],
+          [
+            "birthday",
+            0.312,
+            0.825
+          ],
+          [
+            "Two",
+            0.912,
+            1.125
+          ],
+          [
+            "messages",
+            1.125,
+            1.825
+          ],
+          [
+            "One",
+            1.937,
+            2.175
+          ],
+          [
+            "from",
+            2.175,
+            2.312
+          ],
+          [
+            "the",
+            2.312,
+            2.4
+          ],
+          [
+            "dentist",
+            2.4,
+            3.25
+          ]
+        ]
+      },
+      {
+        "at": 23.88,
+        "speaker": "B",
+        "text": "And the second one?",
+        "file": "phone-rings-08.mp3",
+        "voice": "bm_george",
+        "speed": 1.08,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.65,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c417176355ff",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.287
+          ],
+          [
+            "the",
+            0.287,
+            0.425
+          ],
+          [
+            "second",
+            0.425,
+            0.85
+          ],
+          [
+            "one",
+            0.85,
+            1.45
+          ]
+        ]
+      },
+      {
+        "at": 25.95,
+        "speaker": "A",
+        "text": "Asking if I still had his spare cable.",
+        "file": "phone-rings-09.mp3",
+        "voice": "am_michael",
+        "speed": 1.12,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 2.53,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "cb334202a216",
+        "words": [
+          [
+            "Asking",
+            0.15,
+            0.513
+          ],
+          [
+            "if",
+            0.513,
+            0.613
+          ],
+          [
+            "I",
+            0.613,
+            0.75
+          ],
+          [
+            "still",
+            0.75,
+            1.025
+          ],
+          [
+            "had",
+            1.025,
+            1.213
+          ],
+          [
+            "his",
+            1.213,
+            1.325
+          ],
+          [
+            "spare",
+            1.325,
+            1.637
+          ],
+          [
+            "cable",
+            1.637,
+            2.35
+          ]
+        ]
+      },
+      {
+        "at": 28.9,
+        "speaker": "B",
+        "text": "Yeah. That hurts.",
+        "file": "phone-rings-10.mp3",
+        "voice": "bm_george",
+        "speed": 1.08,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.59,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "993764f981dd",
+        "words": [
+          [
+            "Yeah",
+            0.15,
+            0.4
+          ],
+          [
+            "That",
+            0.45,
+            0.675
+          ],
+          [
+            "hurts",
+            0.675,
+            1.4
+          ]
+        ]
+      },
+      {
+        "at": 31.0,
+        "speaker": "A",
+        "text": "I didn't ask for a surprise party. Just one person wondering how I actually am.",
+        "file": "phone-rings-11.mp3",
+        "voice": "am_michael",
+        "speed": 1.12,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "tear",
+          "sad"
+        ],
+        "dur": 5.41,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "5c687a30ed69",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.237
+          ],
+          [
+            "didn't",
+            0.237,
+            0.462
+          ],
+          [
+            "ask",
+            0.462,
+            0.775
+          ],
+          [
+            "for",
+            0.775,
+            0.887
+          ],
+          [
+            "a",
+            0.887,
+            0.95
+          ],
+          [
+            "surprise",
+            0.95,
+            1.475
+          ],
+          [
+            "party",
+            1.475,
+            2.15
+          ],
+          [
+            "Just",
+            2.288,
+            2.562
+          ],
+          [
+            "one",
+            2.562,
+            2.838
+          ],
+          [
+            "person",
+            2.838,
+            3.312
+          ],
+          [
+            "wondering",
+            3.312,
+            3.75
+          ],
+          [
+            "how",
+            3.75,
+            3.95
+          ],
+          [
+            "I",
+            3.95,
+            4.112
+          ],
+          [
+            "actually",
+            4.112,
+            4.65
+          ],
+          [
+            "am",
+            4.65,
+            5.225
+          ]
+        ]
+      },
+      {
+        "at": 36.89,
+        "speaker": "B",
+        "text": "Hear me out. Aristotle wrote ten books on living well. Two are just on friendship.",
+        "file": "phone-rings-12.mp3",
+        "voice": "bm_george",
+        "speed": 1.08,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 5.67,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "39464b091a53",
+        "words": [
+          [
+            "Hear",
+            0.15,
+            0.338
+          ],
+          [
+            "me",
+            0.338,
+            0.475
+          ],
+          [
+            "out",
+            0.475,
+            0.9
+          ],
+          [
+            "Aristotle",
+            1.012,
+            1.6
+          ],
+          [
+            "wrote",
+            1.6,
+            1.887
+          ],
+          [
+            "ten",
+            1.887,
+            2.15
+          ],
+          [
+            "books",
+            2.15,
+            2.413
+          ],
+          [
+            "on",
+            2.413,
+            2.575
+          ],
+          [
+            "living",
+            2.575,
+            2.9
+          ],
+          [
+            "well",
+            2.9,
+            3.475
+          ],
+          [
+            "Two",
+            3.588,
+            4.088
+          ],
+          [
+            "are",
+            4.088,
+            4.2
+          ],
+          [
+            "just",
+            4.2,
+            4.438
+          ],
+          [
+            "on",
+            4.438,
+            4.612
+          ],
+          [
+            "friendship",
+            4.612,
+            5.475
+          ]
+        ]
+      },
+      {
+        "at": 42.98,
+        "speaker": "A",
+        "text": "Two whole books? About friends?",
+        "file": "phone-rings-13.mp3",
+        "voice": "am_michael",
+        "speed": 1.12,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup",
+          "calm"
+        ],
+        "dur": 2.27,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "f264992f0f5c",
+        "words": [
+          [
+            "Two",
+            0.15,
+            0.325
+          ],
+          [
+            "whole",
+            0.325,
+            0.55
+          ],
+          [
+            "books",
+            0.55,
+            0.9
+          ],
+          [
+            "About",
+            0.975,
+            1.288
+          ],
+          [
+            "friends",
+            1.288,
+            2.075
+          ]
+        ]
+      },
+      {
+        "at": 45.67,
+        "speaker": "B",
+        "text": "Three types. Ones who need you. Ones who just want fun. And the rare real kind.",
+        "file": "phone-rings-14.mp3",
+        "voice": "bm_george",
+        "speed": 1.08,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 5.54,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e16674f17fc8",
+        "words": [
+          [
+            "Three",
+            0.15,
+            0.412
+          ],
+          [
+            "types",
+            0.412,
+            0.95
+          ],
+          [
+            "Ones",
+            1.025,
+            1.288
+          ],
+          [
+            "who",
+            1.288,
+            1.425
+          ],
+          [
+            "need",
+            1.425,
+            1.7
+          ],
+          [
+            "you",
+            1.7,
+            2.075
+          ],
+          [
+            "Ones",
+            2.175,
+            2.438
+          ],
+          [
+            "who",
+            2.438,
+            2.575
+          ],
+          [
+            "just",
+            2.575,
+            2.8
+          ],
+          [
+            "want",
+            2.8,
+            3.037
+          ],
+          [
+            "fun",
+            3.037,
+            3.625
+          ],
+          [
+            "And",
+            3.725,
+            3.862
+          ],
+          [
+            "the",
+            3.862,
+            3.962
+          ],
+          [
+            "rare",
+            3.962,
+            4.263
+          ],
+          [
+            "real",
+            4.263,
+            4.587
+          ],
+          [
+            "kind",
+            4.587,
+            5.35
+          ]
+        ]
+      },
+      {
+        "at": 51.72,
+        "speaker": "A",
+        "text": "Let me guess. I only get the first kind.",
+        "file": "phone-rings-15.mp3",
+        "voice": "am_michael",
+        "speed": 1.12,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sigh"
+        ],
+        "dur": 2.9,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "56195057c203",
+        "words": [
+          [
+            "Let",
+            0.15,
+            0.262
+          ],
+          [
+            "me",
+            0.262,
+            0.412
+          ],
+          [
+            "guess",
+            0.412,
+            0.875
+          ],
+          [
+            "I",
+            1.0,
+            1.15
+          ],
+          [
+            "only",
+            1.15,
+            1.45
+          ],
+          [
+            "get",
+            1.45,
+            1.613
+          ],
+          [
+            "the",
+            1.613,
+            1.7
+          ],
+          [
+            "first",
+            1.7,
+            2.0
+          ],
+          [
+            "kind",
+            2.0,
+            2.7
+          ]
+        ]
+      },
+      {
+        "at": 55.1,
+        "speaker": "B",
+        "text": "A lot of us do. The second you stop being handy, they disappear.",
+        "file": "phone-rings-16.mp3",
+        "voice": "bm_george",
+        "speed": 1.08,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.52,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "adcfd9f748c6",
+        "words": [
+          [
+            "A",
+            0.15,
+            0.225
+          ],
+          [
+            "lot",
+            0.225,
+            0.412
+          ],
+          [
+            "of",
+            0.412,
+            0.512
+          ],
+          [
+            "us",
+            0.512,
+            0.738
+          ],
+          [
+            "do",
+            0.738,
+            1.275
+          ],
+          [
+            "The",
+            1.375,
+            1.512
+          ],
+          [
+            "second",
+            1.512,
+            1.875
+          ],
+          [
+            "you",
+            1.875,
+            2.0
+          ],
+          [
+            "stop",
+            2.0,
+            2.3
+          ],
+          [
+            "being",
+            2.3,
+            2.6
+          ],
+          [
+            "handy",
+            2.6,
+            3.125
+          ],
+          [
+            "they",
+            3.225,
+            3.4
+          ],
+          [
+            "disappear",
+            3.4,
+            4.325
+          ]
+        ]
+      },
+      {
+        "at": 60.13,
+        "speaker": "A",
+        "text": "So I'm only worth keeping around when I'm useful.",
+        "file": "phone-rings-17.mp3",
+        "voice": "am_michael",
+        "speed": 1.12,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 3.0,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "39f933d290fd",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.262
+          ],
+          [
+            "I'm",
+            0.262,
+            0.4
+          ],
+          [
+            "only",
+            0.4,
+            0.712
+          ],
+          [
+            "worth",
+            0.712,
+            1.025
+          ],
+          [
+            "keeping",
+            1.025,
+            1.375
+          ],
+          [
+            "around",
+            1.375,
+            1.738
+          ],
+          [
+            "when",
+            1.738,
+            1.863
+          ],
+          [
+            "I'm",
+            1.863,
+            2.05
+          ],
+          [
+            "useful",
+            2.05,
+            2.825
+          ]
+        ]
+      },
+      {
+        "at": 63.55,
+        "speaker": "B",
+        "text": "No. That just shows what they're offering. The real kind wants you well, period. He said you don't truly know someone until you've shared enough hard days together. It builds slow. But it doesn't leave.",
+        "file": "phone-rings-18.mp3",
+        "voice": "bm_george",
+        "speed": 1.08,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lower"
+        ],
+        "dur": 11.65,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "115bc9cddc5e",
+        "words": [
+          [
+            "No",
+            0.15,
+            0.35
+          ],
+          [
+            "That",
+            0.4,
+            0.625
+          ],
+          [
+            "just",
+            0.625,
+            0.838
+          ],
+          [
+            "shows",
+            0.838,
+            1.15
+          ],
+          [
+            "what",
+            1.15,
+            1.3
+          ],
+          [
+            "they're",
+            1.3,
+            1.512
+          ],
+          [
+            "offering",
+            1.512,
+            2.225
+          ],
+          [
+            "The",
+            2.325,
+            2.45
+          ],
+          [
+            "real",
+            2.45,
+            2.737
+          ],
+          [
+            "kind",
+            2.737,
+            3.15
+          ],
+          [
+            "wants",
+            3.15,
+            3.4
+          ],
+          [
+            "you",
+            3.4,
+            3.525
+          ],
+          [
+            "well",
+            3.525,
+            3.775
+          ],
+          [
+            "period",
+            3.825,
+            4.55
+          ],
+          [
+            "He",
+            4.65,
+            4.8
+          ],
+          [
+            "said",
+            4.8,
+            5.0
+          ],
+          [
+            "you",
+            5.0,
+            5.113
+          ],
+          [
+            "don't",
+            5.113,
+            5.338
+          ],
+          [
+            "truly",
+            5.338,
+            5.7
+          ],
+          [
+            "know",
+            5.7,
+            5.913
+          ],
+          [
+            "someone",
+            5.913,
+            6.35
+          ],
+          [
+            "until",
+            6.35,
+            6.7
+          ],
+          [
+            "you've",
+            6.7,
+            6.913
+          ],
+          [
+            "shared",
+            6.913,
+            7.213
+          ],
+          [
+            "enough",
+            7.213,
+            7.5
+          ],
+          [
+            "hard",
+            7.5,
+            7.812
+          ],
+          [
+            "days",
+            7.812,
+            8.175
+          ],
+          [
+            "together",
+            8.175,
+            8.825
+          ],
+          [
+            "It",
+            8.925,
+            9.075
+          ],
+          [
+            "builds",
+            9.075,
+            9.45
+          ],
+          [
+            "slow",
+            9.45,
+            10.1
+          ],
+          [
+            "But",
+            10.2,
+            10.338
+          ],
+          [
+            "it",
+            10.338,
+            10.425
+          ],
+          [
+            "doesn't",
+            10.425,
+            10.75
+          ],
+          [
+            "leave",
+            10.75,
+            11.45
+          ]
+        ]
+      },
+      {
+        "at": 75.71,
+        "speaker": "A",
+        "text": "Then where's mine?",
+        "file": "phone-rings-19.mp3",
+        "voice": "am_michael",
+        "speed": 1.12,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "raise",
+          "sad"
+        ],
+        "dur": 1.49,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b56500719190",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.375
+          ],
+          [
+            "where's",
+            0.375,
+            0.663
+          ],
+          [
+            "mine",
+            0.663,
+            1.3
+          ]
+        ]
+      },
+      {
+        "at": 77.62,
+        "speaker": "B",
+        "text": "It's two in the morning. I'm right here. What did I ask you for tonight?",
+        "file": "phone-rings-20.mp3",
+        "voice": "bm_george",
+        "speed": 1.08,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.36,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "10f94b7e31de",
+        "words": [
+          [
+            "It's",
+            0.15,
+            0.387
+          ],
+          [
+            "two",
+            0.387,
+            0.587
+          ],
+          [
+            "in",
+            0.587,
+            0.662
+          ],
+          [
+            "the",
+            0.662,
+            0.75
+          ],
+          [
+            "morning",
+            0.75,
+            1.35
+          ],
+          [
+            "I'm",
+            1.45,
+            1.65
+          ],
+          [
+            "right",
+            1.65,
+            1.9
+          ],
+          [
+            "here",
+            1.9,
+            2.4
+          ],
+          [
+            "What",
+            2.5,
+            2.638
+          ],
+          [
+            "did",
+            2.638,
+            2.763
+          ],
+          [
+            "I",
+            2.763,
+            2.9
+          ],
+          [
+            "ask",
+            2.9,
+            3.175
+          ],
+          [
+            "you",
+            3.175,
+            3.3
+          ],
+          [
+            "for",
+            3.3,
+            3.425
+          ],
+          [
+            "tonight",
+            3.425,
+            4.175
+          ]
+        ]
+      },
+      {
+        "at": 82.49,
+        "speaker": "A",
+        "text": "Nothing. You just showed up.",
+        "file": "phone-rings-21.mp3",
+        "voice": "am_michael",
+        "speed": 1.12,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "relief",
+          "calm"
+        ],
+        "dur": 1.78,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d474c261224b",
+        "words": [
+          [
+            "Nothing",
+            0.15,
+            0.525
+          ],
+          [
+            "You",
+            0.562,
+            0.675
+          ],
+          [
+            "just",
+            0.675,
+            0.862
+          ],
+          [
+            "showed",
+            0.862,
+            1.125
+          ],
+          [
+            "up",
+            1.125,
+            1.6
+          ]
+        ]
+      },
+      {
+        "at": 84.69,
+        "speaker": "B",
+        "text": "That's the third kind. So tell me honestly... do you already have one? Or are you still looking?",
+        "file": "phone-rings-22.mp3",
+        "voice": "bm_george",
+        "speed": 1.08,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 5.83,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7cf6324de1c4",
+        "words": [
+          [
+            "That's",
+            0.15,
+            0.4
+          ],
+          [
+            "the",
+            0.4,
+            0.537
+          ],
+          [
+            "third",
+            0.537,
+            0.887
+          ],
+          [
+            "kind",
+            0.887,
+            1.35
+          ],
+          [
+            "So",
+            1.438,
+            1.65
+          ],
+          [
+            "tell",
+            1.65,
+            1.863
+          ],
+          [
+            "me",
+            1.863,
+            2.038
+          ],
+          [
+            "honestly",
+            2.038,
+            2.8
+          ],
+          [
+            "do",
+            2.913,
+            3.038
+          ],
+          [
+            "you",
+            3.038,
+            3.138
+          ],
+          [
+            "already",
+            3.138,
+            3.45
+          ],
+          [
+            "have",
+            3.45,
+            3.7
+          ],
+          [
+            "one",
+            3.7,
+            4.15
+          ],
+          [
+            "Or",
+            4.25,
+            4.4
+          ],
+          [
+            "are",
+            4.4,
+            4.5
+          ],
+          [
+            "you",
+            4.5,
+            4.625
+          ],
+          [
+            "still",
+            4.625,
+            4.925
+          ],
+          [
+            "looking",
+            4.925,
+            5.625
+          ]
+        ]
+      }
+    ]
+  },
+  "seo_title": "Why Your Phone Only Rings When People Need You",
+  "pinned_comment": "Do you already have the rare kind of friend, or are you still looking?",
+  "scenes": [],
+  "hashtags": [
+    "#friendship",
+    "#selfworth",
+    "#mentalhealth"
+  ],
+  "upload_meta": {
+    "title": "Why Your Phone Only Rings When People Need You",
+    "description": "If they only call for favors, notice who calls just to hear you. That is the rare kind. #friendship #selfworth #mentalhealth",
+    "tags": [
+      "friendship",
+      "self worth",
+      "mental health"
+    ],
+    "pinned_comment": "Do you already have the rare kind of friend, or are you still looking?"
+  },
+  "description": "If they only call for favors, notice who calls just to hear you. That is the rare kind. #friendship #selfworth #mentalhealth"
+}

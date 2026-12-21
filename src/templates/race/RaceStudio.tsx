@@ -93,6 +93,10 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "cg-parkinsons-timer": parkinson,
   "cg-office-two-coins": officeTwoCoins,
   "cg-nobody-checks-claude": darkLamp,
+  "cg-phone-only-rings-claude": darkLamp,
+  "cg-first-christmas-claude": darkLamp,
+  "cg-parents-fighting-claude": darkLamp,
+  "cg-always-sorry-first-claude": darkLamp,
   "cg-heavy-reps": heavyReps,
 };
 

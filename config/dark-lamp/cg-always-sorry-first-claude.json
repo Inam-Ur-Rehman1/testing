@@ -1,0 +1,223 @@
+{
+  "id": "cg-always-sorry-first-claude",
+  "short": "always-sorry",
+  "reference": {
+    "id": "DhBxcHCIaN8",
+    "seconds": 109.5
+  },
+  "seconds": 110.0,
+  "title": "SORRY FIRST",
+  "seo_title": "Why You're Always the One Who Says Sorry First",
+  "description": "Peace is when both people feel safe. Say what happened, then stop talking. #relationships #boundaries #selfworth",
+  "hashtags": [
+    "#relationships",
+    "#boundaries",
+    "#selfworth"
+  ],
+  "tags": [
+    "relationships",
+    "boundaries",
+    "self worth"
+  ],
+  "pinned_comment": "Are you usually the one who says sorry first?",
+  "music": {
+    "seed": 2116,
+    "semitones": 1,
+    "variant": "d"
+  },
+  "accent": [
+    "sorry",
+    "silence",
+    "wrong",
+    "truth",
+    "comfort",
+    "peace",
+    "quiet",
+    "safe",
+    "alone",
+    "stayed",
+    "fear",
+    "emergency",
+    "honest",
+    "edges",
+    "grow",
+    "shadow",
+    "light"
+  ],
+  "lines": [
+    [
+      "A",
+      "Why am I always the one who says sorry first?"
+    ],
+    [
+      "B",
+      "Because the silence scares you more than it scares them."
+    ],
+    [
+      "A",
+      "But I wasn't even wrong.",
+      [
+        "protest"
+      ]
+    ],
+    [
+      "B",
+      "I know."
+    ],
+    [
+      "A",
+      "Then why does it feel like I lost?",
+      [
+        "sad"
+      ]
+    ],
+    [
+      "B",
+      "Because you traded your truth for their comfort."
+    ],
+    [
+      "A",
+      "Isn't that what peace looks like?",
+      [
+        "lookup",
+        "calm"
+      ]
+    ],
+    [
+      "B",
+      "No. That's what quiet looks like."
+    ],
+    [
+      "A",
+      "So what's the difference?"
+    ],
+    [
+      "B",
+      "Peace is when both people feel safe. Quiet is when only one of them does."
+    ],
+    [
+      "A",
+      "So who felt safe?"
+    ],
+    [
+      "B",
+      "Not you."
+    ],
+    [
+      "A",
+      "I just didn't want a fight.",
+      [
+        "sigh"
+      ]
+    ],
+    [
+      "B",
+      "Wanting peace is good. Paying for it alone isn't."
+    ],
+    [
+      "A",
+      "But if I stop apologizing... they might leave.",
+      [
+        "tear",
+        "sad"
+      ]
+    ],
+    [
+      "B",
+      "Then you'll finally learn what they stayed for."
+    ],
+    [
+      "A",
+      "That's a scary thought."
+    ],
+    [
+      "B",
+      "Scarier than saying sorry for the rest of your life?"
+    ],
+    [
+      "A",
+      "No. It's not.",
+      [
+        "calm"
+      ]
+    ],
+    [
+      "B",
+      "Psychologists call it people pleasing. It starts as kindness, and slowly turns into fear."
+    ],
+    [
+      "A",
+      "So what do I do next time?"
+    ],
+    [
+      "B",
+      "Say what happened. Then stop talking."
+    ],
+    [
+      "A",
+      "And if they get angry?"
+    ],
+    [
+      "B",
+      "Let them. Their anger is not your emergency."
+    ],
+    [
+      "A",
+      "Doesn't that sound cold?",
+      [
+        "protest"
+      ]
+    ],
+    [
+      "B",
+      "It's not cold. It's honest. Kind people are allowed to have edges. The ones who truly care will meet you there. And the ones who don't were only ever comfortable with your silence.",
+      [
+        "lower"
+      ]
+    ],
+    [
+      "A",
+      "Will it ever get easier?",
+      [
+        "raise"
+      ]
+    ],
+    [
+      "B",
+      "Every time you don't shrink, you grow a little."
+    ],
+    [
+      "A",
+      "Wait. Who are you?",
+      [
+        "lookup"
+      ]
+    ],
+    [
+      "B",
+      "Look down."
+    ],
+    [
+      "A",
+      "You're my shadow.",
+      [
+        "lookdown"
+      ]
+    ],
+    [
+      "B",
+      "I only show up when you stand in the light."
+    ],
+    [
+      "A",
+      "Then I guess I'll stand here more often.",
+      [
+        "relief"
+      ]
+    ]
+  ],
+  "speed": {
+    "A": 1.07,
+    "B": 1.03
+  }
+}

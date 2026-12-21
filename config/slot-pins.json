@@ -159,5 +159,9 @@
   "20261221-16": {
     "fixture": "config/fixtures/cg-parkinsons-timer.json",
     "why": "Claude Code S01E10 Parkinson's Timer, owner-approved 56-second Season 1 Proven Mind Laws episode, re-pinned from the missed 20261220-22 slot (Gemini Dec 21 4:17 AM PKT), Dec 21 at 21:00 PKT only."
+  },
+  "20261222-22": {
+    "fixture": "config/fixtures/cg-phone-only-rings-claude.json",
+    "why": "Claude Code Dark-Lamp Dialogue #2, Why Your Phone Only Rings When People Need You (Gemini batch Dec 21 11:57 AM PKT, 92.5 s vs reference 89.95 s, two Kokoro voices), Dec 23 at 03:00 PKT only."
   }
 }
