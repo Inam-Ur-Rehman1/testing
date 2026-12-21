@@ -1,0 +1,14 @@
+{
+  "script_sha256": "a3ad30e6e48b15f2c22d8c1aa7385662d4826cb7be2bb31204448d7e5f896e84",
+  "audio_sha256": "4d058ec5b098a6bb14f5a26da1320930fcb8a5a80aa6498fd9296c9c77729821",
+  "seconds": 81.0,
+  "words": 188,
+  "wpm": 139.26,
+  "lufs": "-14.00",
+  "peak": "-4.22",
+  "silence_over_1_5s": false,
+  "caption_match": true,
+  "transcript": "I set a place for my dad yesterday morning. How long has he been gone? A year today, I put his plate down before I remembered. What did you do with it? I tried to take it away. My little girl grabbed my wrist. What did she say? She asked me who was going to get the first pancake. Was that his job? Every Sunday morning, the first one always came out a little burnt. And he ate it anyway. He called it the best one. I believed him until I had a kid of my own. What changed? I started eating the burnt ones so she could have the good ones. You finally understood your dad. I spent a year trying to remember the sound of his voice. I forgot about the things he did without saying a word. So who got the first pancake yesterday? I did, and my daughter asked me how it tasted. What did you tell her? I said it was the best one. Did she believe you? She did, for a second I could hear my dad again, it was my voice.",
+  "differences": [],
+  "isolated": []
+}

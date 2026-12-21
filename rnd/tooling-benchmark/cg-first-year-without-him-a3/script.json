@@ -1,0 +1,170 @@
+[
+  {
+    "scene_id": 1,
+    "speaker": "A",
+    "duration_sec": 3.87,
+    "tts_text": "I set a place for my dad yesterday morning.",
+    "caption_text": "I set a place for my dad yesterday morning.",
+    "visual_cue": "A opens a palm toward the desk."
+  },
+  {
+    "scene_id": 2,
+    "speaker": "B",
+    "duration_sec": 2.83,
+    "tts_text": "How long has he been gone?",
+    "caption_text": "How long has he been gone?",
+    "visual_cue": "B looks across the table."
+  },
+  {
+    "scene_id": 3,
+    "speaker": "A",
+    "duration_sec": 4.57,
+    "tts_text": "A year today. I put his plate down before I remembered.",
+    "caption_text": "A year today. I put his plate down before I remembered.",
+    "visual_cue": "A lowers his gaze. B takes a small sip."
+  },
+  {
+    "scene_id": 4,
+    "speaker": "B",
+    "duration_sec": 2.83,
+    "tts_text": "What did you do with it?",
+    "caption_text": "What did you do with it?",
+    "visual_cue": "B waits for the answer."
+  },
+  {
+    "scene_id": 5,
+    "speaker": "A",
+    "duration_sec": 4.92,
+    "tts_text": "I tried to take it away. My little girl grabbed my wrist.",
+    "caption_text": "I tried to take it away. My little girl grabbed my wrist.",
+    "visual_cue": "A reaches forward and stops."
+  },
+  {
+    "scene_id": 6,
+    "speaker": "B",
+    "duration_sec": 2.13,
+    "tts_text": "What did she say?",
+    "caption_text": "What did she say?",
+    "visual_cue": "B leans in."
+  },
+  {
+    "scene_id": 7,
+    "speaker": "A",
+    "duration_sec": 4.57,
+    "tts_text": "She asked me who was going to get the first pancake.",
+    "caption_text": "She asked me who was going to get the first pancake.",
+    "visual_cue": "A opens his hand. B listens and takes a sip."
+  },
+  {
+    "scene_id": 8,
+    "speaker": "B",
+    "duration_sec": 2.12,
+    "tts_text": "Was that his job?",
+    "caption_text": "Was that his job?",
+    "visual_cue": "B raises his eyebrows."
+  },
+  {
+    "scene_id": 9,
+    "speaker": "A",
+    "duration_sec": 4.93,
+    "tts_text": "Every Sunday morning. The first one always came out a little burnt.",
+    "caption_text": "Every Sunday morning. The first one always came out a little burnt.",
+    "visual_cue": "A looks up as he remembers."
+  },
+  {
+    "scene_id": 10,
+    "speaker": "B",
+    "duration_sec": 2.47,
+    "tts_text": "And he ate it anyway?",
+    "caption_text": "And he ate it anyway?",
+    "visual_cue": "B gestures toward A."
+  },
+  {
+    "scene_id": 11,
+    "speaker": "A",
+    "duration_sec": 6.67,
+    "tts_text": "He called it the best one. I believed him until I had a kid of my own.",
+    "caption_text": "He called it the best one. I believed him until I had a kid of my own.",
+    "visual_cue": "A reaches out and draws back."
+  },
+  {
+    "scene_id": 12,
+    "speaker": "B",
+    "duration_sec": 1.43,
+    "tts_text": "What changed?",
+    "caption_text": "What changed?",
+    "visual_cue": "B watches A."
+  },
+  {
+    "scene_id": 13,
+    "speaker": "A",
+    "duration_sec": 5.27,
+    "tts_text": "I started eating the burnt ones so she could have the good ones.",
+    "caption_text": "I started eating the burnt ones so she could have the good ones.",
+    "visual_cue": "A looks down. One tear rolls down his cheek."
+  },
+  {
+    "scene_id": 14,
+    "speaker": "B",
+    "duration_sec": 2.48,
+    "tts_text": "You finally understood your dad.",
+    "caption_text": "You finally understood your dad.",
+    "visual_cue": "B offers an open hand."
+  },
+  {
+    "scene_id": 15,
+    "speaker": "A",
+    "duration_sec": 8.76,
+    "tts_text": "I spent a year trying to remember the sound of his voice. I forgot about the things he did without saying a word.",
+    "caption_text": "I spent a year trying to remember the sound of his voice. I forgot about the things he did without saying a word.",
+    "visual_cue": "A slowly raises his head."
+  },
+  {
+    "scene_id": 16,
+    "speaker": "B",
+    "duration_sec": 3.18,
+    "tts_text": "So who got the first pancake yesterday?",
+    "caption_text": "So who got the first pancake yesterday?",
+    "visual_cue": "B turns his palm upward."
+  },
+  {
+    "scene_id": 17,
+    "speaker": "A",
+    "duration_sec": 4.22,
+    "tts_text": "I did. And my daughter asked me how it tasted.",
+    "caption_text": "I did. And my daughter asked me how it tasted.",
+    "visual_cue": "A holds eye contact."
+  },
+  {
+    "scene_id": 18,
+    "speaker": "B",
+    "duration_sec": 2.48,
+    "tts_text": "What did you tell her?",
+    "caption_text": "What did you tell her?",
+    "visual_cue": "B goes still."
+  },
+  {
+    "scene_id": 19,
+    "speaker": "A",
+    "duration_sec": 3.17,
+    "tts_text": "I said it was the best one.",
+    "caption_text": "I said it was the best one.",
+    "visual_cue": "A smiles a little."
+  },
+  {
+    "scene_id": 20,
+    "speaker": "B",
+    "duration_sec": 2.13,
+    "tts_text": "Did she believe you?",
+    "caption_text": "Did she believe you?",
+    "visual_cue": "B smiles back."
+  },
+  {
+    "scene_id": 21,
+    "speaker": "A",
+    "duration_sec": 5.97,
+    "tts_text": "She did. For a second I could hear my dad again. It was my voice.",
+    "caption_text": "She did. For a second I could hear my dad again. It was my voice.",
+    "visual_cue": "Hold on both faces through the last note."
+  }
+]
