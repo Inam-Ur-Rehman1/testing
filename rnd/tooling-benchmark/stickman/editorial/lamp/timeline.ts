@@ -23,12 +23,12 @@ export function dialogue(script: (string | number)[][], starts: number[][]) {
   });
 }
 
-export function state(f: number, turns: ReturnType<typeof dialogue>, mouth: number[]) {
-  if (!Number.isInteger(f) || f < 0 || f >= frames) throw RangeError('Dialogue frame');
+export function state(f: number, turns: ReturnType<typeof dialogue>, mouth: number[], tearFrames = [1860, 5700]) {
+  if (!Number.isInteger(f) || f < 0 || f >= mouth.length) throw RangeError('Dialogue frame');
   const t = turns.find((x) => f >= x.start && f < x.end)!;
   const word = t.starts.reduce((k, v, i) => (v <= f ? i : k), -1);
   const page = t.pages.filter((g) => g.first <= Math.max(0, word)).pop()!;
-  const tearStart = f < 93 * 60 ? 31 * 60 : 95 * 60;
+  const tearStart = tearFrames.reduce((last, cue) => cue <= f ? cue : last, -Infinity);
   const tear = ramp(f, tearStart, tearStart + 129);
   const open = mouth[f] / 15;
   return { t, word, page, tear, left: t.who === 'A' ? open : 0, right: t.who === 'B' ? open : 0 };
