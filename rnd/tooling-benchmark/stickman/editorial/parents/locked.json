@@ -1,0 +1,351 @@
+{
+  "seconds": 146,
+  "cup": "B",
+  "sips": [
+    20,
+    48,
+    72
+  ],
+  "setting": "Option 7. Two seated figures, green pendant, CoachFlow brass plaque, tiled wall, plain mug and folder.",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "start": 0.0,
+      "duration_sec": 5.3,
+      "speaker": "A",
+      "tts_text": "Last night I could hear Mum and Dad arguing. About me.",
+      "caption_text": "Last night I could hear Mum and Dad arguing. About me.",
+      "visual_cue": "A speaks at the desk. A's sad face starts",
+      "acts": [
+        "sad"
+      ]
+    },
+    {
+      "scene_id": "02",
+      "start": 5.3,
+      "duration_sec": 1.7,
+      "speaker": "B",
+      "tts_text": "You heard your name?",
+      "caption_text": "You heard your name?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "03",
+      "start": 7.0,
+      "duration_sec": 4.0,
+      "speaker": "A",
+      "tts_text": "Right through my bedroom wall. I felt sick.",
+      "caption_text": "Right through my bedroom wall. I felt sick.",
+      "visual_cue": "A speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "04",
+      "start": 11.0,
+      "duration_sec": 2.0,
+      "speaker": "B",
+      "tts_text": "What led up to it?",
+      "caption_text": "What led up to it?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "05",
+      "start": 13.0,
+      "duration_sec": 4.5,
+      "speaker": "A",
+      "tts_text": "I got laid off two weeks ago. I kept it to myself.",
+      "caption_text": "I got laid off two weeks ago. I kept it to myself.",
+      "visual_cue": "A speaks at the desk. A's gesture hand sinks to the desk",
+      "acts": [
+        "lower"
+      ]
+    },
+    {
+      "scene_id": "06",
+      "start": 17.5,
+      "duration_sec": 1.5,
+      "speaker": "B",
+      "tts_text": "Until yesterday?",
+      "caption_text": "Until yesterday?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "07",
+      "start": 19.0,
+      "duration_sec": 7.5,
+      "speaker": "A",
+      "tts_text": "I threw my clothes in a bag and drove four hours home. No warning. No call.",
+      "caption_text": "I threw my clothes in a bag and drove four hours home. No warning. No call.",
+      "visual_cue": "A speaks at the desk. A's open hand comes back up B lifts mug at 20s and sips at 20.98s.",
+      "acts": [
+        "raise"
+      ]
+    },
+    {
+      "scene_id": "08",
+      "start": 26.5,
+      "duration_sec": 2.0,
+      "speaker": "B",
+      "tts_text": "How did they react?",
+      "caption_text": "How did they react?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "09",
+      "start": 28.5,
+      "duration_sec": 6.5,
+      "speaker": "A",
+      "tts_text": "Mum wrapped her arms around me. Dad took my bag. Neither of them asked why.",
+      "caption_text": "Mum wrapped her arms around me. Dad took my bag. Neither of them asked why.",
+      "visual_cue": "A speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "10",
+      "start": 35.0,
+      "duration_sec": 2.0,
+      "speaker": "B",
+      "tts_text": "That sounds all right.",
+      "caption_text": "That sounds all right.",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "11",
+      "start": 37.0,
+      "duration_sec": 7.0,
+      "speaker": "A",
+      "tts_text": "I thought so too. Then around midnight I heard Mum raise her voice. Dad answered back.",
+      "caption_text": "I thought so too. Then around midnight I heard Mum raise her voice. Dad answered back.",
+      "visual_cue": "A speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "12",
+      "start": 44.0,
+      "duration_sec": 2.0,
+      "speaker": "B",
+      "tts_text": "What did you hear?",
+      "caption_text": "What did you hear?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "13",
+      "start": 46.0,
+      "duration_sec": 10.0,
+      "speaker": "A",
+      "tts_text": "I didn't want to listen. I pulled my pillow over my ears. Twenty four years old, hiding under a pillow.",
+      "caption_text": "I didn't want to listen. I pulled my pillow over my ears. Twenty four years old, hiding under a pillow.",
+      "visual_cue": "A speaks at the desk. A's shoulders drop B lifts mug at 48s and sips at 48.98s.",
+      "acts": [
+        "sigh"
+      ]
+    },
+    {
+      "scene_id": "14",
+      "start": 56.0,
+      "duration_sec": 2.0,
+      "speaker": "B",
+      "tts_text": "So you never found out?",
+      "caption_text": "So you never found out?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "15",
+      "start": 58.0,
+      "duration_sec": 5.0,
+      "speaker": "A",
+      "tts_text": "I did. Dad sent me a message this morning. From the kitchen.",
+      "caption_text": "I did. Dad sent me a message this morning. From the kitchen.",
+      "visual_cue": "A speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "16",
+      "start": 63.0,
+      "duration_sec": 3.0,
+      "speaker": "B",
+      "tts_text": "He texted you from one floor down?",
+      "caption_text": "He texted you from one floor down?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "17",
+      "start": 66.0,
+      "duration_sec": 2.5,
+      "speaker": "A",
+      "tts_text": "That's Dad for you.",
+      "caption_text": "That's Dad for you.",
+      "visual_cue": "A speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "18",
+      "start": 68.5,
+      "duration_sec": 2.0,
+      "speaker": "B",
+      "tts_text": "What was in the message?",
+      "caption_text": "What was in the message?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "19",
+      "start": 70.5,
+      "duration_sec": 9.0,
+      "speaker": "A",
+      "tts_text": "They were arguing about my old sheets. My mother wanted to change them. Dad said, leave those on. He likes the ones he grew up with.",
+      "caption_text": "They were arguing about my old sheets. My mother wanted to change them. Dad said, leave those on. He likes the ones he grew up with.",
+      "visual_cue": "A speaks at the desk. A looks up, puzzled B lifts mug at 72s and sips at 72.98s.",
+      "acts": [
+        "lookup"
+      ]
+    },
+    {
+      "scene_id": "20",
+      "start": 79.5,
+      "duration_sec": 2.0,
+      "speaker": "B",
+      "tts_text": "That was it? The sheets?",
+      "caption_text": "That was it? The sheets?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "21",
+      "start": 81.5,
+      "duration_sec": 2.0,
+      "speaker": "A",
+      "tts_text": "That was the entire argument.",
+      "caption_text": "That was the entire argument.",
+      "visual_cue": "A speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "22",
+      "start": 83.5,
+      "duration_sec": 1.8,
+      "speaker": "B",
+      "tts_text": "Did he write anything else?",
+      "caption_text": "Did he write anything else?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "23",
+      "start": 85.3,
+      "duration_sec": 13.2,
+      "speaker": "A",
+      "tts_text": "One job ends. Your life goes on. Sleep in. I'm cooking eggs. You can come down for breakfast without a plan. I'm proud of you either way.",
+      "caption_text": "One job ends. Your life goes on. Sleep in. I'm cooking eggs. You can come down for breakfast without a plan. I'm proud of you either way.",
+      "visual_cue": "A speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "24",
+      "start": 98.5,
+      "duration_sec": 1.5,
+      "speaker": "B",
+      "tts_text": "Have you gone down yet?",
+      "caption_text": "Have you gone down yet?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "25",
+      "start": 100.0,
+      "duration_sec": 10.0,
+      "speaker": "A",
+      "tts_text": "No. I'm sitting on the stairs. I can smell the eggs from here. Been on this step for twenty minutes.",
+      "caption_text": "No. I'm sitting on the stairs. I can smell the eggs from here. Been on this step for twenty minutes.",
+      "visual_cue": "A speaks at the desk. A looks down at the desk",
+      "acts": [
+        "lookdown"
+      ]
+    },
+    {
+      "scene_id": "26",
+      "start": 110.0,
+      "duration_sec": 2.0,
+      "speaker": "B",
+      "tts_text": "What's keeping you there?",
+      "caption_text": "What's keeping you there?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "27",
+      "start": 112.0,
+      "duration_sec": 7.5,
+      "speaker": "A",
+      "tts_text": "I walked out of this house to make something of myself. Now I'm back with nothing.",
+      "caption_text": "I walked out of this house to make something of myself. Now I'm back with nothing.",
+      "visual_cue": "A speaks at the desk. a tear wells in A's eye and rolls",
+      "acts": [
+        "tear"
+      ]
+    },
+    {
+      "scene_id": "28",
+      "start": 119.5,
+      "duration_sec": 7.5,
+      "speaker": "B",
+      "tts_text": "He made sure you had your favorite sheets. Do you think he's worried about your job title?",
+      "caption_text": "He made sure you had your favorite sheets. Do you think he's worried about your job title?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "29",
+      "start": 127.0,
+      "duration_sec": 3.0,
+      "speaker": "A",
+      "tts_text": "He remembered which sheets I liked.",
+      "caption_text": "He remembered which sheets I liked.",
+      "visual_cue": "A speaks at the desk. A settles. A looks up, puzzled",
+      "acts": [
+        "calm",
+        "lookup"
+      ]
+    },
+    {
+      "scene_id": "30",
+      "start": 130.0,
+      "duration_sec": 3.5,
+      "speaker": "B",
+      "tts_text": "Go have breakfast before those eggs get cold.",
+      "caption_text": "Go have breakfast before those eggs get cold.",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "31",
+      "start": 133.5,
+      "duration_sec": 3.5,
+      "speaker": "A",
+      "tts_text": "Yeah. Okay. I'm going.",
+      "caption_text": "Yeah. Okay. I'm going.",
+      "visual_cue": "A speaks at the desk. both smile, A's eyes soften",
+      "acts": [
+        "relief"
+      ]
+    },
+    {
+      "scene_id": "32",
+      "start": 137.0,
+      "duration_sec": 9.0,
+      "speaker": "B",
+      "tts_text": "Maybe that story made you picture your own dad. Maybe you wished, just once, he'd done that for you. Which was it?",
+      "caption_text": "Maybe that story made you picture your own dad. Maybe you wished, just once, he'd done that for you. Which was it?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    }
+  ]
+}

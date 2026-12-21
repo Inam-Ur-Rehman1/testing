@@ -1,0 +1,167 @@
+{
+  "model": "faster-whisper small.en int8",
+  "words": 324,
+  "lock_sha256": "eff9c45eef3aa1daf55661838814d0a45c8448354d8c01a4c4ee75b782370da0",
+  "results": [
+    {
+      "scene_id": "01",
+      "transcript": "Last night I could hear Mum and Dad arguing about me.",
+      "passed": true
+    },
+    {
+      "scene_id": "02",
+      "transcript": "You heard your name.",
+      "passed": true
+    },
+    {
+      "scene_id": "03",
+      "transcript": "Right through my bedroom wall, I felt sick.",
+      "passed": true
+    },
+    {
+      "scene_id": "04",
+      "transcript": "What led up to it?",
+      "passed": true
+    },
+    {
+      "scene_id": "05",
+      "transcript": "I got laid off two weeks ago. I kept it to myself.",
+      "passed": true
+    },
+    {
+      "scene_id": "06",
+      "transcript": "Until yesterday.",
+      "passed": true
+    },
+    {
+      "scene_id": "07",
+      "transcript": "I threw my clothes in a bag and drove four hours home. No warning, no call.",
+      "passed": true
+    },
+    {
+      "scene_id": "08",
+      "transcript": "How did they react?",
+      "passed": true
+    },
+    {
+      "scene_id": "09",
+      "transcript": "Mum wrapped her arms around me, dad took my bag, neither of them asked why.",
+      "passed": true
+    },
+    {
+      "scene_id": "10",
+      "transcript": "That sounds all right.",
+      "passed": true
+    },
+    {
+      "scene_id": "11",
+      "transcript": "I thought so too, then around midnight I heard Mum raise her voice. Dad answered back.",
+      "passed": true
+    },
+    {
+      "scene_id": "12",
+      "transcript": "What did you hear?",
+      "passed": true
+    },
+    {
+      "scene_id": "13",
+      "transcript": "I didn't want to listen. I pulled my pillow over my ears. Twenty-four years old, hiding under a pillow.",
+      "passed": true
+    },
+    {
+      "scene_id": "14",
+      "transcript": "So you never found out.",
+      "passed": true
+    },
+    {
+      "scene_id": "15",
+      "transcript": "I did dad sent me a message this morning from the kitchen.",
+      "passed": true
+    },
+    {
+      "scene_id": "16",
+      "transcript": "He texted you from one floor down.",
+      "passed": true
+    },
+    {
+      "scene_id": "17",
+      "transcript": "That's Dad for you.",
+      "passed": true
+    },
+    {
+      "scene_id": "18",
+      "transcript": "What was in the message?",
+      "passed": true
+    },
+    {
+      "scene_id": "19",
+      "transcript": "They were arguing about my old sheets. My mother wanted to change them. Dad said, leave those on. He likes the ones he grew up with.",
+      "passed": true
+    },
+    {
+      "scene_id": "20",
+      "transcript": "That was it, the sheets.",
+      "passed": true
+    },
+    {
+      "scene_id": "21",
+      "transcript": "That was the entire argument.",
+      "passed": true
+    },
+    {
+      "scene_id": "22",
+      "transcript": "Did he write anything else?",
+      "passed": true
+    },
+    {
+      "scene_id": "23",
+      "transcript": "One job ends. Your life goes on. Sleep in. I'm cooking eggs. You can come down for breakfast without a plan. I'm proud of you either way.",
+      "passed": true
+    },
+    {
+      "scene_id": "24",
+      "transcript": "Have you gone down yet?",
+      "passed": true
+    },
+    {
+      "scene_id": "25",
+      "transcript": "No, I'm sitting on the stairs. I can smell the eggs from here. Been on this step for 20 minutes.",
+      "passed": true
+    },
+    {
+      "scene_id": "26",
+      "transcript": "What's keeping you there?",
+      "passed": true
+    },
+    {
+      "scene_id": "27",
+      "transcript": "I walked out of this house to make something of myself. Now I'm back with nothing.",
+      "passed": true
+    },
+    {
+      "scene_id": "28",
+      "transcript": "He made sure you had your favorite sheets. Do you think he's worried about your job title?",
+      "passed": true
+    },
+    {
+      "scene_id": "29",
+      "transcript": "He remembered which sheets I liked.",
+      "passed": true
+    },
+    {
+      "scene_id": "30",
+      "transcript": "Go have breakfast before those eggs get cold.",
+      "passed": true
+    },
+    {
+      "scene_id": "31",
+      "transcript": "Yeah, okay, I'm going.",
+      "passed": true
+    },
+    {
+      "scene_id": "32",
+      "transcript": "Maybe that story made you picture your own dad. Maybe you wished just once he'd done that for you. Which was it?",
+      "passed": true
+    }
+  ]
+}
