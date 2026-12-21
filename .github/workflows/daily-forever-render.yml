@@ -155,7 +155,7 @@ jobs:
           git fetch origin main
           python scripts/ready_release.py final
 
-      - name: Save the video + its matching .json + the voice licence record (for the Drive delivery)
+      - name: Save the video + its matching .json + .txt + the voice licence record (for the Drive delivery)
         uses: actions/upload-artifact@v4
         with:
           name: daily-video-${{ needs.check.outputs.video }}
@@ -163,6 +163,7 @@ jobs:
           path: |
             output/${{ needs.check.outputs.video }}.mp4
             output/${{ needs.check.outputs.video }}.json
+            output/${{ needs.check.outputs.video }}.txt
             output/voice-licence.txt
           retention-days: 30
 
