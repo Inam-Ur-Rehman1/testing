@@ -284,6 +284,11 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   notice in `docs/voice-attribution.md` + `LICENSES/Kokoro-82M-Apache-2.0.txt`. Scores: arrangements of the approved Dec 17
   piano score (`score-<id>.mp3`, own key per video, manifest row with `reused_from`). Tags never use "healing" (medical gate).
 - Stagger: one dark-lamp upload per day, never the same theme back to back — pin and merge one video per day.
+- **Original dialogue scripts (Gemini, Dec 21 2026, 4:19 PM PKT; video #6 `cg-stopped-asking-help-claude`):** no reference, so
+  the script carries `"original"` instead of `"reference"` and its runtime must sit in `race_studio.ORIGINAL_RUNTIME` (90–95 s
+  for #6; any other id fails). `sip_lines` (1-based) pins the sips to the assigned lines; a row's 4th field `{"caption": …}`
+  shows a Stage 2.5 caption_text that differs from the spoken tts_text (timed from the spoken words, `caption_words`);
+  `{"pause_after": s}` adds room after a line. The Gemini-locked script lives in `config/dark-lamp/locked/<id>.json`.
 - **Option 7 set (owner, Dec 21 2026, 2:46–2:50 PM PKT) — mandatory for every new / not-yet-rendered dialogue:** script
   `"set": "option7"` + `"cup": "A" | "B"` → `Basement.tsx` (seated side-on across a worn desk, green metal pendant, legible brass
   "CoachFlow" plaque below it, burgundy paint over aged cream tiles, pipes, a fan on a filing cabinet, a folder and a plain mug).

@@ -1,0 +1,157 @@
+{
+  "id": "cg-stopped-asking-help-claude",
+  "short": "stopped-asking",
+  "original": {
+    "assigned_by": "gemini",
+    "at": "2026-12-21T16:19+05:00",
+    "seconds": [
+      90,
+      95
+    ]
+  },
+  "seconds": 91.0,
+  "title": "STOPPED ASKING",
+  "seo_title": "Why I Stopped Asking Anyone for Help",
+  "description": "Carrying everything alone feels safer until the weight gets too loud. Two voices talk about when asking for help stopped feeling free. #selfworth #boundaries #mentalhealth",
+  "hashtags": [
+    "#selfworth",
+    "#boundaries",
+    "#mentalhealth"
+  ],
+  "tags": [
+    "self worth",
+    "boundaries",
+    "mental health",
+    "emotional honesty"
+  ],
+  "pinned_comment": "When did you stop asking people for help?",
+  "music": {
+    "seed": 2117,
+    "semitones": 2,
+    "variant": "e"
+  },
+  "set": "option7",
+  "cup": "B",
+  "sip_lines": [
+    4,
+    8,
+    12
+  ],
+  "locked": "config/dark-lamp/locked/cg-stopped-asking-help-claude.json",
+  "accent": [
+    "help",
+    "cheaper",
+    "guilt",
+    "loan",
+    "wall",
+    "strength",
+    "carry",
+    "safe",
+    "debt",
+    "borrowing",
+    "calm",
+    "receipts",
+    "honest",
+    "enough",
+    "quiet"
+  ],
+  "lines": [
+    [
+      "B",
+      "Why do you never ask anybody for help?"
+    ],
+    [
+      "A",
+      "Because doing it alone is cheaper.",
+      [
+        "lookdown"
+      ]
+    ],
+    [
+      "B",
+      "Cheaper than what?"
+    ],
+    [
+      "A",
+      "Than paying it back for six months with guilt every time they sigh."
+    ],
+    [
+      "B",
+      "When did help start feeling like a... loan?",
+      [],
+      {
+        "caption": "When did help start feeling like a loan?"
+      }
+    ],
+    [
+      "A",
+      "The first time someone used my worst week against me in an argument.",
+      [
+        "sad",
+        "lookdown"
+      ]
+    ],
+    [
+      "B",
+      "So you built a wall and called it strength."
+    ],
+    [
+      "A",
+      "Yeah. Nobody can drop you if you never hand them anything to carry."
+    ],
+    [
+      "B",
+      "Wait. You helped three people move last year without keeping score."
+    ],
+    [
+      "A",
+      "That is different. I wanted them to feel safe.",
+      [
+        "lookup",
+        "calm"
+      ]
+    ],
+    [
+      "B",
+      "Then maybe help is not a debt. Maybe you were just borrowing from the wrong people."
+    ],
+    [
+      "A",
+      "How do I even know who is safe to ask?"
+    ],
+    [
+      "B",
+      "Watch what happens after you say no once. Safe people stay calm. Scorekeepers keep receipts."
+    ],
+    [
+      "A",
+      "So I do not have to carry all of this tonight?",
+      [
+        "relief",
+        "lookup"
+      ],
+      {
+        "caption": "So I don't have to carry all of this tonight?"
+      }
+    ],
+    [
+      "B",
+      "Not tonight. Start with one honest text and let someone show up."
+    ],
+    [
+      "A",
+      "Okay. I can try one sentence.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "That is enough. Say it while the room is quiet."
+    ]
+  ],
+  "speed": {
+    "A": 0.94,
+    "B": 0.92
+  }
+}
