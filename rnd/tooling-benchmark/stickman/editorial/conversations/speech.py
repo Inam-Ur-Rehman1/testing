@@ -20,7 +20,7 @@ session = ort.InferenceSession(net.SerializeToString(), options, providers=['CPU
 vocab = json.loads((assets / 'vocab.json').read_text())['vocab']
 lines = json.loads(Path('script.json').read_text())
 phones = json.loads(Path('phones.json').read_text())
-voice = np.zeros(rate * lines[-1][1])
+voice = np.zeros(round(rate * lines[-1][1]))
 starts = []
 for i, ((start, end, speaker, text), words) in enumerate(zip(lines, phones, strict=True)):
     assert len(text.split()) == len(words)

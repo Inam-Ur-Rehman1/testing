@@ -13,8 +13,8 @@ export function dialogue(script: (string | number)[][], starts: number[][]) {
         return { first, lines };
       });
     return {
-      start: Number(start) * 60,
-      end: Number(end) * 60,
+      start: Math.round(Number(start) * 60),
+      end: Math.round(Number(end) * 60),
       who: String(who),
       words: String(line).split(/\s+/),
       starts: starts[i],
@@ -32,4 +32,15 @@ export function state(f: number, turns: ReturnType<typeof dialogue>, mouth: numb
   const tear = ramp(f, tearStart, tearStart + 129);
   const open = mouth[f] / 15;
   return { t, word, page, tear, left: t.who === 'A' ? open : 0, right: t.who === 'B' ? open : 0 };
+}
+
+// Stage 2.5 owns caption wording and the picture cut preceding each voice.
+export function lockedDialogue(
+  lock: { seconds: number; scenes: { start_frame: number; speaker: string; caption_text: string }[] },
+  starts: number[][],
+) {
+  const cuts = lock.scenes.map(s => s.start_frame - 3);
+  return dialogue(lock.scenes.map((scene, i) => [
+    cuts[i] / 60, (cuts[i + 1] ?? lock.seconds * 60) / 60, scene.speaker, scene.caption_text,
+  ]), starts);
 }

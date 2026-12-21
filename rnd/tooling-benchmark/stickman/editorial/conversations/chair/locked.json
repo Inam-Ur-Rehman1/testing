@@ -1,0 +1,361 @@
+{
+  "id": "cg-first-year-without-him-a5",
+  "reference": null,
+  "seconds": 108,
+  "set": "Option 7",
+  "cup": "B",
+  "sips": [
+    16.4,
+    23.1
+  ],
+  "pace": {
+    "words": 201,
+    "speech_sec": 75.3,
+    "wpm": 160.2,
+    "target_wpm": 140,
+    "runtime_wpm": 111.7
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 3,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.367,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "start": 0.05,
+      "duration_sec": 3.2333333333333334,
+      "tts_text": "How can one empty chair take up the whole room?",
+      "caption_text": "How can one empty chair\ntake up the whole room?",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 1.767,
+      "start_frame": 3,
+      "speech_frames": 194
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "start": 5.05,
+      "duration_sec": 2.45,
+      "tts_text": "Was it just you and your mom?",
+      "caption_text": "Was it just you and\nyour mom?",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.55,
+      "start_frame": 303,
+      "speech_frames": 147
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "start": 8.05,
+      "duration_sec": 4.016666666666667,
+      "tts_text": "There were twelve of us. Sunday dinner. Kids everywhere.",
+      "caption_text": "There were twelve of us.\nSunday dinner.\n\nKids everywhere.",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 0.983,
+      "start_frame": 483,
+      "speech_frames": 241
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "start": 13.05,
+      "duration_sec": 2.2333333333333334,
+      "tts_text": "And you kept looking at that chair.",
+      "caption_text": "And you kept looking at\nthat chair.",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.767,
+      "start_frame": 783,
+      "speech_frames": 134
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "start": 16.05,
+      "duration_sec": 3.75,
+      "tts_text": "I even put a fork there. I had to take it back.",
+      "caption_text": "I even put a fork there. I\nhad to take it back.",
+      "visual_cue": "A speaks with an open palm, B listens. B raises the mug at 16.4s. Sip SFX at frame 1032.",
+      "buffer_sec": 1.0,
+      "start_frame": 963,
+      "speech_frames": 225
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "start": 20.8,
+      "duration_sec": 1.8833333333333333,
+      "tts_text": "Whose place was it?",
+      "caption_text": "Whose place was it?",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.367,
+      "start_frame": 1248,
+      "speech_frames": 113
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "start": 23.05,
+      "duration_sec": 2.466666666666667,
+      "tts_text": "Dad's. Our first year without him.",
+      "caption_text": "Dad's. Our first year\nwithout him.",
+      "visual_cue": "A speaks with an open palm, B listens. B raises the mug at 23.1s. Sip SFX at frame 1434. A tears up at 24s.",
+      "buffer_sec": 2.533,
+      "start_frame": 1383,
+      "speech_frames": 148
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "start": 28.05,
+      "duration_sec": 2.4,
+      "tts_text": "What would he have been doing?",
+      "caption_text": "What would he have\nbeen doing?",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.6,
+      "start_frame": 1683,
+      "speech_frames": 144
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "start": 31.05,
+      "duration_sec": 3.8333333333333335,
+      "tts_text": "Slicing the roast. Telling us he knew what he was doing.",
+      "caption_text": "Slicing the roast. Telling\nus he knew what he\n\nwas doing.",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 1.167,
+      "start_frame": 1863,
+      "speech_frames": 230
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "start": 36.05,
+      "duration_sec": 1.5333333333333334,
+      "tts_text": "Did he know how?",
+      "caption_text": "Did he know how?",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.467,
+      "start_frame": 2163,
+      "speech_frames": 92
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "start": 38.05,
+      "duration_sec": 2.5166666666666666,
+      "tts_text": "He'd be holding the knife upside down.",
+      "caption_text": "He'd be holding the knife\nupside down.",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 1.3,
+      "start_frame": 2283,
+      "speech_frames": 151
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "start": 41.86666666666667,
+      "duration_sec": 1.8166666666666667,
+      "tts_text": "I saw that smile.",
+      "caption_text": "I saw that smile.",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.367,
+      "start_frame": 2512,
+      "speech_frames": 109
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "start": 44.05,
+      "duration_sec": 3.4833333333333334,
+      "tts_text": "That's the first time I've told that story all day.",
+      "caption_text": "That's the first time I've\ntold that story all day.",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 1.517,
+      "start_frame": 2643,
+      "speech_frames": 209
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "start": 49.05,
+      "duration_sec": 1.1833333333333333,
+      "tts_text": "How come?",
+      "caption_text": "How come?",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.817,
+      "start_frame": 2943,
+      "speech_frames": 71
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "start": 51.05,
+      "duration_sec": 3.9166666666666665,
+      "tts_text": "Mom was doing okay. I didn't want to make her cry.",
+      "caption_text": "Mom was doing okay. I\ndidn't want to make\n\nher cry.",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 1.083,
+      "start_frame": 3063,
+      "speech_frames": 235
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "start": 56.05,
+      "duration_sec": 2.3,
+      "tts_text": "Did she look over at his place?",
+      "caption_text": "Did she look over at\nhis place?",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.7,
+      "start_frame": 3363,
+      "speech_frames": 138
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "start": 59.05,
+      "duration_sec": 2.7,
+      "tts_text": "Every time somebody passed the gravy.",
+      "caption_text": "Every time somebody\npassed the gravy.",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 1.3,
+      "start_frame": 3543,
+      "speech_frames": 162
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "start": 63.05,
+      "duration_sec": 3.8,
+      "tts_text": "Maybe she was waiting for somebody to say his name too.",
+      "caption_text": "Maybe she was waiting\nfor somebody to say his\n\nname too.",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 2.2,
+      "start_frame": 3783,
+      "speech_frames": 228
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "start": 69.05,
+      "duration_sec": 1.8833333333333333,
+      "tts_text": "But what if she falls apart?",
+      "caption_text": "But what if she\nfalls apart?",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 1.117,
+      "start_frame": 4143,
+      "speech_frames": 113
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "start": 72.05,
+      "duration_sec": 3.033333333333333,
+      "tts_text": "Then sit with her. You know what else might happen?",
+      "caption_text": "Then sit with her. You\nknow what else\n\nmight happen?",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 1.967,
+      "start_frame": 4323,
+      "speech_frames": 182
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "start": 77.05,
+      "duration_sec": 0.7166666666666667,
+      "tts_text": "What?",
+      "caption_text": "What?",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 1.283,
+      "start_frame": 4623,
+      "speech_frames": 43
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "start": 79.05,
+      "duration_sec": 3.6666666666666665,
+      "tts_text": "She might remember something about him you've never heard.",
+      "caption_text": "She might remember\nsomething about him\n\nyou've never heard.",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 1.333,
+      "start_frame": 4743,
+      "speech_frames": 220
+    },
+    {
+      "scene_id": "23",
+      "speaker": "A",
+      "start": 84.05,
+      "duration_sec": 4.45,
+      "tts_text": "I found his apron this morning. It still smells like smoke.",
+      "caption_text": "I found his apron this\nmorning. It still smells\n\nlike smoke.",
+      "visual_cue": "A speaks with an open palm, B listens. A tears up at 85s.",
+      "buffer_sec": 1.55,
+      "start_frame": 5043,
+      "speech_frames": 267
+    },
+    {
+      "scene_id": "24",
+      "speaker": "B",
+      "start": 90.05,
+      "duration_sec": 3.216666666666667,
+      "tts_text": "Take it downstairs. Ask her about the roast.",
+      "caption_text": "Take it downstairs. Ask\nher about the roast.",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 1.783,
+      "start_frame": 5403,
+      "speech_frames": 193
+    },
+    {
+      "scene_id": "25",
+      "speaker": "A",
+      "start": 95.05,
+      "duration_sec": 4.566666666666666,
+      "tts_text": "She'll tell you about the time he served it with the string still on.",
+      "caption_text": "She'll tell you about the\ntime he served it with\n\nthe string still on.",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 1.433,
+      "start_frame": 5703,
+      "speech_frames": 274
+    },
+    {
+      "scene_id": "26",
+      "speaker": "B",
+      "start": 101.05,
+      "duration_sec": 1.6166666666666667,
+      "tts_text": "There's your opening.",
+      "caption_text": "There's your opening.",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.383,
+      "start_frame": 6063,
+      "speech_frames": 97
+    },
+    {
+      "scene_id": "27",
+      "speaker": "A",
+      "start": 103.05,
+      "duration_sec": 2.6333333333333333,
+      "tts_text": "Mom? Remember Dad's first roast?",
+      "caption_text": "Mom? Remember Dad's\nfirst roast?",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 2.317,
+      "start_frame": 6183,
+      "speech_frames": 158
+    }
+  ]
+}

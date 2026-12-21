@@ -2,11 +2,11 @@ import { sip } from "../lamp/sips";
 import React from 'react';
 import { Room, Desk } from '../lamp/Room';
 import { Figure } from '../lamp/Figure';
-import { dialogue, state, ramp } from '../lamp/timeline';
-import script from './script.json';
+import { lockedDialogue, state, ramp } from '../lamp/timeline';
+import script from './locked.json';
 import sync from './sync.json';
 
-const turns = dialogue(script, sync.starts);
+const turns = lockedDialogue(script, sync.starts);
 export function Phone({ frame: f }: { frame: number }) {
   const { t, page, word, tear, left, right } = state(f, turns, sync.mouth, [2100]);
   const hold = (a: number, b: number) => ramp(f, a, a + 32) - ramp(f, b, b + 32);
