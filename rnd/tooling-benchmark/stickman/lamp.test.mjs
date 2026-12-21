@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { dialogue, frames, state, sampleStart } from './editorial/lamp/timeline.ts';
+import { lockedDialogue, frames, state, sampleStart } from './editorial/lamp/timeline.ts';
 const data = (name) =>
   JSON.parse(readFileSync(new URL(`./editorial/lamp/${name}.json`, import.meta.url), 'utf8'));
 const { starts, mouth } = data('sync');
-const turns = dialogue(data('script'), starts);
+const turns = lockedDialogue(data('locked'), starts);
 test('all spoken words fit their turn and appear in order in one or two lines', () => {
   assert.equal(turns.length, 32);
   assert.equal(turns.at(-1).end, frames);

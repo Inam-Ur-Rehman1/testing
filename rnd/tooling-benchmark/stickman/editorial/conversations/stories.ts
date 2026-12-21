@@ -1,15 +1,15 @@
 import timing from './timing.json';
-import { dialogue } from '../lamp/timeline';
-import chair from './chair/script.json';
-import sheets from './sheets/script.json';
-import sorry from './sorry/script.json';
+import { lockedDialogue } from '../lamp/timeline';
+import chair from './chair/locked.json';
+import sheets from './sheets/locked.json';
+import sorry from './sorry/locked.json';
 import dinner from './chair/sync.json';
 import home from './sheets/sync.json';
 import table from './sorry/sync.json';
 
-function scene(script: (string | number)[][], sync: typeof dinner, excerpt: number, tears: number[]) {
+function scene(script: typeof chair, sync: typeof dinner, excerpt: number, tears: number[]) {
   return {
-    turns: dialogue(script, sync.starts),
+    turns: lockedDialogue(script, sync.starts),
     mouth: sync.mouth,
     sample: excerpt * 60,
     tears: tears.map(s => s * 60),

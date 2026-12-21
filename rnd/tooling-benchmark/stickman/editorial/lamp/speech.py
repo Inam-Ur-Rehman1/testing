@@ -17,7 +17,7 @@ options = ort.SessionOptions()
 options.intra_op_num_threads = 3
 session = ort.InferenceSession(net.SerializeToString(), options, providers=['CPUExecutionProvider'])
 vocab = json.loads((assets / 'vocab.json').read_text())['vocab']
-lines = json.loads(Path('script.json').read_text())
+lines = json.loads(Path('study-script.json').read_text())
 phones = json.loads(Path('phones.json').read_text())
 voice = np.zeros(rate * 104)
 starts = []
@@ -60,7 +60,7 @@ for i, ((start, end, speaker, text), words) in enumerate(zip(lines, phones, stri
 # Work backwards so earlier cuts retain their source positions.
 for turn, gaps in [(23, [(7, 37), (17, 47), (30, 45), (35, 34)]),
                    (30, [(1, 28), (3, 29)])]:
-    end_frame = lines[turn][1]*60
+    end_frame = round(lines[turn][1]*60)
     slack = end_frame - np.flatnonzero(voice[:end_frame*400])[-1]//400 - 10
     scale = min(1, slack / sum(n for _, n in gaps))
     for word, pause in reversed(gaps):

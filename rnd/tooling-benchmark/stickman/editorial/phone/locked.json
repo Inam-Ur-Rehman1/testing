@@ -1,0 +1,301 @@
+{
+  "id": "cg-phone-only-rings-a5",
+  "reference": null,
+  "seconds": 90,
+  "set": "Option 7",
+  "cup": "B",
+  "sips": [
+    6.42,
+    34.34
+  ],
+  "pace": {
+    "words": 228,
+    "speech_sec": 79.48,
+    "wpm": 172.1,
+    "target_wpm": 140,
+    "runtime_wpm": 152.0
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 3,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.367,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "start": 0.05,
+      "duration_sec": 4.116666666666666,
+      "tts_text": "Why does my phone only light up when somebody wants a favor?",
+      "caption_text": "Why does my phone\nonly light up\n\nwhen somebody\nwants a favor?",
+      "visual_cue": "A speaks with an open palm, B listens. A holds the phone.",
+      "buffer_sec": 0.367,
+      "start_frame": 3,
+      "speech_frames": 247
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "start": 4.533333333333333,
+      "duration_sec": 1.15,
+      "tts_text": "Like what?",
+      "caption_text": "Like what?",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.367,
+      "start_frame": 272,
+      "speech_frames": 69
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "start": 6.05,
+      "duration_sec": 3.9,
+      "tts_text": "A quick drive. Twenty bucks. Hey, you busy Saturday?",
+      "caption_text": "A quick drive.\nTwenty bucks.\n\nHey, you busy\nSaturday?",
+      "visual_cue": "A speaks with an open palm, B listens. B raises the mug at 6.42s. Sip SFX at frame 433.",
+      "buffer_sec": 0.433,
+      "start_frame": 363,
+      "speech_frames": 234
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "start": 10.383333333333333,
+      "duration_sec": 1.8,
+      "tts_text": "And you never say no.",
+      "caption_text": "And you never\nsay no.",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.367,
+      "start_frame": 623,
+      "speech_frames": 108
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "start": 12.55,
+      "duration_sec": 3.066666666666667,
+      "tts_text": "Never. Not even the midnight airport pickup.",
+      "caption_text": "Never. Not even\nthe midnight\n\nairport pickup.",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 0.367,
+      "start_frame": 753,
+      "speech_frames": 184
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "start": 15.983333333333333,
+      "duration_sec": 3.7,
+      "tts_text": "When was the last time someone called just to hear you?",
+      "caption_text": "When was the last\ntime someone called\n\njust to hear you?",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.367,
+      "start_frame": 959,
+      "speech_frames": 222
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "start": 20.05,
+      "duration_sec": 4.4,
+      "tts_text": "My birthday. Two messages. One from the dentist.",
+      "caption_text": "My birthday.\nTwo messages.\n\nOne from the dentist.",
+      "visual_cue": "A speaks with an open palm, B listens. A holds the phone.",
+      "buffer_sec": 0.367,
+      "start_frame": 1203,
+      "speech_frames": 264
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "start": 24.816666666666666,
+      "duration_sec": 1.4333333333333333,
+      "tts_text": "And the second one?",
+      "caption_text": "And the second one?",
+      "visual_cue": "B answers across the desk, A listens. A holds the phone.",
+      "buffer_sec": 0.367,
+      "start_frame": 1489,
+      "speech_frames": 86
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "start": 26.616666666666667,
+      "duration_sec": 2.5,
+      "tts_text": "Asking if I still had his spare cable.",
+      "caption_text": "Asking if I still\nhad his spare cable.",
+      "visual_cue": "A speaks with an open palm, B listens. A holds the phone.",
+      "buffer_sec": 0.8,
+      "start_frame": 1597,
+      "speech_frames": 150
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "start": 29.916666666666668,
+      "duration_sec": 1.7666666666666666,
+      "tts_text": "Yeah. That hurts.",
+      "caption_text": "Yeah. That hurts.",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.367,
+      "start_frame": 1795,
+      "speech_frames": 106
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "start": 32.05,
+      "duration_sec": 5.633333333333334,
+      "tts_text": "I didn't ask for a surprise party. Just one person wondering how I actually am.",
+      "caption_text": "I didn't ask for\na surprise party.\n\nJust one person\nwondering how\n\nI actually am.",
+      "visual_cue": "A speaks with an open palm, B listens. B raises the mug at 34.34s. Sip SFX at frame 2108. A tears up at 35s.",
+      "buffer_sec": 0.367,
+      "start_frame": 1923,
+      "speech_frames": 338
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "start": 38.05,
+      "duration_sec": 5.116666666666666,
+      "tts_text": "Hear me out. Aristotle wrote ten books on living well. Two are just on friendship.",
+      "caption_text": "Hear me out.\nAristotle wrote\n\nten books on\nliving well.\n\nTwo are just\non friendship.",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.367,
+      "start_frame": 2283,
+      "speech_frames": 307
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "start": 43.53333333333333,
+      "duration_sec": 2.1,
+      "tts_text": "Two whole books? About friends?",
+      "caption_text": "Two whole books?\nAbout friends?",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 0.367,
+      "start_frame": 2612,
+      "speech_frames": 126
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "start": 46.0,
+      "duration_sec": 4.633333333333334,
+      "tts_text": "Three types. Ones who need you. Ones who just want fun. And the rare real kind.",
+      "caption_text": "Three types.\nOnes who need you.\n\nOnes who just\nwant fun.\n\nAnd the rare\nreal kind.",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.367,
+      "start_frame": 2760,
+      "speech_frames": 278
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "start": 51.0,
+      "duration_sec": 2.683333333333333,
+      "tts_text": "Let me guess. I only get the first kind.",
+      "caption_text": "Let me guess.\nI only get the first kind.",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 0.367,
+      "start_frame": 3060,
+      "speech_frames": 161
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "start": 54.05,
+      "duration_sec": 3.75,
+      "tts_text": "A lot of us do. The second you stop being handy, they disappear.",
+      "caption_text": "A lot of us do.\n\nThe second you\nstop being handy,\n\nthey disappear.",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.367,
+      "start_frame": 3243,
+      "speech_frames": 225
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "start": 58.166666666666664,
+      "duration_sec": 3.1,
+      "tts_text": "So I'm only worth keeping around when I'm useful.",
+      "caption_text": "So I'm only worth\nkeeping around\n\nwhen I'm useful.",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 0.367,
+      "start_frame": 3490,
+      "speech_frames": 186
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "start": 61.63333333333333,
+      "duration_sec": 11.366666666666667,
+      "tts_text": "No. That just shows what they are offering. The real kind wants you well, period. He said you don't truly know someone until you've shared enough hard days together. It builds slow. But it doesn't leave.",
+      "caption_text": "No. That just shows\nwhat they are offering.\n\nThe real kind wants\nyou well, period.\n\nHe said you don't\ntruly know someone\n\nuntil you've shared\nenough hard days\n\ntogether. It builds slow.\nBut it doesn't leave.",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.367,
+      "start_frame": 3698,
+      "speech_frames": 682
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "start": 73.36666666666666,
+      "duration_sec": 1.5333333333333334,
+      "tts_text": "Then where's mine?",
+      "caption_text": "Then where's mine?",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 0.367,
+      "start_frame": 4402,
+      "speech_frames": 92
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "start": 75.26666666666667,
+      "duration_sec": 4.283333333333333,
+      "tts_text": "It's two in the morning. I'm right here. What did I ask you for tonight?",
+      "caption_text": "It's two in the morning.\nI'm right here.\n\nWhat did I ask you\nfor tonight?",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 0.5,
+      "start_frame": 4516,
+      "speech_frames": 257
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "start": 80.05,
+      "duration_sec": 2.0,
+      "tts_text": "Nothing. You just showed up.",
+      "caption_text": "Nothing.\nYou just showed up.",
+      "visual_cue": "A speaks with an open palm, B listens.",
+      "buffer_sec": 0.983,
+      "start_frame": 4803,
+      "speech_frames": 120
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "start": 83.03333333333333,
+      "duration_sec": 5.45,
+      "tts_text": "That's the third kind. So tell me honestly... do you already have one? Or are you still looking?",
+      "caption_text": "That's the third kind.\n\nSo tell me honestly...\ndo you already have one?\n\nOr are you still looking?",
+      "visual_cue": "B answers across the desk, A listens.",
+      "buffer_sec": 1.517,
+      "start_frame": 4982,
+      "speech_frames": 327
+    }
+  ]
+}

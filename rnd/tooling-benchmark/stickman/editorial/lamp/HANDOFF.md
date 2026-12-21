@@ -1,17 +1,25 @@
 # When You Always Say You Are Fine
 
-Use cg-nobody-checks-a5 for both delivery files. The Dec 21 dialogue brief
+**Main Account pre-render hold.** The older PR #141 audio does not match this timing.
+Wait for the exact FLAC in each audio report and verify its SHA-256 before rendering.
+The full mixes have not been transferred. The same-slug JSON and TXT are prepared
+for Main's review. Keep existing Incoming and Uploaded IDs intact.
+
+Each study reads locked.json and sync.json from its story folder. The lock records
+the first speech frame and spoken duration. Captions appear three frames before
+the voice. The mixes include the two listener sips. Regeneration creates a new
+take that needs a fresh lock, cue alignment and transcription check.
+
+Use cg-nobody-checks-a5 for the delivery trio. The Dec 21 dialogue brief
 supersedes the previous silent format. The speaker has taught the people
 around him to believe his automatic answer. The first honest answer is the payoff.
 
 ## Main Account
 
-[Download the matched 48 kHz stereo FLAC](https://drive.google.com/file/d/1mdoPUaSKbb1Mf2fAXbEqFMeLvIGwti7o/view).
-SHA-256 is 78b4e6e724a5eb783108e44173f420b0bf5d15bd640ffcc778f7255daac8606e.
-Measured −14.0 LUFS and −3.68 dBTP before AAC encoding.
+Use the exact FLAC fingerprint in [the audio report](stage35.md).
 
 Render LampStudy from entry.tsx, frames 0–6239 inclusive. The composition
-is picture only. Mux the supplied lossless dialogue and music mix at zero
+is picture only. Mux the matched lossless dialogue and music mix at zero
 without trimming pauses, looping, or adding a second score. LampReel is a
 five-second viewing excerpt of frames 1800–2099. Use DejaVu Sans Bold.
 Check the encoded 104 s master at 1080×1920, 60 fps CFR, yuv420p BT.709,
@@ -22,7 +30,7 @@ Main Account handles final QC, metadata and Drive Incoming delivery.
 ## Locked shot
 
 The lamp stays fixed throughout. No cuts or camera moves. The two figures
-share a baseline, head size and light pool. Read script.json for each timed
+share a baseline, head size and light pool. Read locked.json for each timed
 exchange. A single newline breaks a line, a double newline changes the page.
 
 | Seconds | Picture and sound |
@@ -60,7 +68,7 @@ to each Python program. Inspect regenerated timing and mix before use.
 A finally admits how exhausted he is. The fixed pool of light holds on his face through the long pause.
 
 Use the seated basement set with the brass CoachFlow plaque, green lamp,
-folder and plain mug. B raises the mug twice during A’s speech. The linked
+folder and plain mug. B raises the mug twice during A’s speech. The matched
 FLAC already includes both sip sounds. Mux once at frame zero.
 
 After regenerating a dry dialogue and score master, run the following from
