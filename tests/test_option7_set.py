@@ -242,4 +242,8 @@ class SocialTxtTests(unittest.TestCase):
         self.assertNotIn("shorts", text.lower())
         self.assertIn("HASHTAGS\n#motivation #grit", text)
         self.assertTrue(upload_meta.social_txt_failures("TITLE\nS01E09 Episode 3 at the bar"))
+        # tags stored only in the JSON still reach HASHTAGS (Dot 4, Dec 21 5:32 PM PKT)
+        text = upload_meta.social_txt({"title": "T", "description": "Line. #family", "tags": ["family", "self worth", "shorts"],
+                                       "pinned_comment": "Why?"})
+        self.assertIn("HASHTAGS\n#family #selfworth\n", text)
 
