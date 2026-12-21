@@ -1,0 +1,172 @@
+{
+  "model": "faster-whisper small.en int8",
+  "words": 260,
+  "lock_sha256": "8d0838dd975b752b3f55ff7608ebda1b1049735be464e9aa24a7e0dac42940ec",
+  "results": [
+    {
+      "scene_id": "01",
+      "transcript": "How come I always end up apologizing first?",
+      "passed": true
+    },
+    {
+      "scene_id": "02",
+      "transcript": "Because the silence scares you more than taking the blame.",
+      "passed": true
+    },
+    {
+      "scene_id": "03",
+      "transcript": "I didn't do anything wrong.",
+      "passed": true
+    },
+    {
+      "scene_id": "04",
+      "transcript": "I know that.",
+      "passed": true
+    },
+    {
+      "scene_id": "05",
+      "transcript": "Then why do I feel like I lost?",
+      "passed": true
+    },
+    {
+      "scene_id": "06",
+      "transcript": "You gave up your side of the story, so they'd speak to you again.",
+      "passed": true
+    },
+    {
+      "scene_id": "07",
+      "transcript": "Isn't that making peace?",
+      "passed": true
+    },
+    {
+      "scene_id": "08",
+      "transcript": "It's making the room quiet.",
+      "passed": true
+    },
+    {
+      "scene_id": "09",
+      "transcript": "How are those different?",
+      "passed": true
+    },
+    {
+      "scene_id": "10",
+      "transcript": "When there's peace, both of you feel safe. Silence only takes one person backing down.",
+      "passed": true
+    },
+    {
+      "scene_id": "11",
+      "transcript": "Who felt safe this time?",
+      "passed": true
+    },
+    {
+      "scene_id": "12",
+      "transcript": "It wasn't you.",
+      "passed": true
+    },
+    {
+      "scene_id": "13",
+      "transcript": "I just wanted the argument to end.",
+      "passed": true
+    },
+    {
+      "scene_id": "14",
+      "transcript": "Wanting peace is fine. Why should you pay for it alone?",
+      "passed": true
+    },
+    {
+      "scene_id": "15",
+      "transcript": "If I quit saying sorry, they might walk away.",
+      "passed": true
+    },
+    {
+      "scene_id": "16",
+      "transcript": "Then you'll know what was keeping them here.",
+      "passed": true
+    },
+    {
+      "scene_id": "17",
+      "transcript": "That scares me.",
+      "passed": true
+    },
+    {
+      "scene_id": "18",
+      "transcript": "More than taking the blame for the rest of your life.",
+      "passed": true
+    },
+    {
+      "scene_id": "19",
+      "transcript": "No, I guess not.",
+      "passed": true
+    },
+    {
+      "scene_id": "20",
+      "transcript": "It's called people-pleasing, you start out trying to be kind, then you're doing it out of fear.",
+      "passed": true
+    },
+    {
+      "scene_id": "21",
+      "transcript": "What can I do instead?",
+      "passed": true
+    },
+    {
+      "scene_id": "22",
+      "transcript": "Tell them what happened. Give them a moment to answer.",
+      "passed": true
+    },
+    {
+      "scene_id": "23",
+      "transcript": "What if they are angry?",
+      "passed": true
+    },
+    {
+      "scene_id": "24",
+      "transcript": "They can be upset, you don't have to rush in and fix it.",
+      "passed": true
+    },
+    {
+      "scene_id": "25",
+      "transcript": "Isn't that a little cold?",
+      "passed": true
+    },
+    {
+      "scene_id": "26",
+      "transcript": "It's honest. You're allowed to have limits. People who care will meet you halfway. Some people only liked it when you stayed quiet.",
+      "passed": true
+    },
+    {
+      "scene_id": "27",
+      "transcript": "Will it ever feel easier?",
+      "passed": true
+    },
+    {
+      "scene_id": "28",
+      "transcript": "Each time you stop making yourself smaller, you stand a little taller.",
+      "passed": true
+    },
+    {
+      "scene_id": "29",
+      "transcript": "Wait, who are you?",
+      "passed": true
+    },
+    {
+      "scene_id": "30",
+      "transcript": "Look at your feet.",
+      "passed": true
+    },
+    {
+      "scene_id": "31",
+      "transcript": "You're my shadow.",
+      "passed": true
+    },
+    {
+      "scene_id": "32",
+      "transcript": "You can only see me when you're in the light.",
+      "passed": true
+    },
+    {
+      "scene_id": "33",
+      "transcript": "Then I'll stand here more often.",
+      "passed": true
+    }
+  ]
+}
