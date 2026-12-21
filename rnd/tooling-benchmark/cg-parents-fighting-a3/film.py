@@ -6,7 +6,9 @@ import numpy as np
 import cairocffi as ca
 from PIL import Image,ImageDraw,ImageFont
 W,H=1080,1920
-lines,times,energy=[json.load(open(n+'.json')) for n in ('dialogue','timing','mouth')]
+from locked import script
+lines=script('caption_text')
+times,energy=[json.load(open(n+'.json')) for n in ('timing','mouth')]
 def color(h):
     return tuple(bytes.fromhex(h)[j]/255 for j in range(3))
 def ink(h,a=1): c.set_source_rgba(*color(h),a)
@@ -106,6 +108,7 @@ for i,(l,m) in enumerate(zip(lines,times)):
         choices=[j for j in range(start+3,min(start+11,len(words)-1)) if font.getlength(' '.join(words[start:j]))<1170]
         cut=max(choices,key=lambda j: (4 if words[j-1][-1] in '.!?,;' else 0)-abs(j-start-7))
         groups.append(cut);start=cut
+    if i==10:groups=[5,9]
     for a,b in zip([0]+groups,groups+[len(words)]):
         group=words[a:b]
         def width(w):return font.getlength(' '.join(w))

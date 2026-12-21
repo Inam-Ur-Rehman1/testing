@@ -32,7 +32,8 @@ def align(x,words):
         path.append(j)
         j-=h[j]
     return [round(np.argmax(np.array(path[::-1])>=2*m.start()+1)*.02,3) for m in re.finditer("[^|]+",letters)]
-lines=json.load(open('dialogue.json'))
+from locked import script
+lines=script('tts_text')
 vo=np.zeros(146*R)
 timing=[]
 for i,l in enumerate(lines):

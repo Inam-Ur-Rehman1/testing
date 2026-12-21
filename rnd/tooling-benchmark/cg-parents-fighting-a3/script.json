@@ -1,0 +1,258 @@
+[
+  {
+    "scene_id": 1,
+    "speaker": "A",
+    "duration_sec": 5.27,
+    "tts_text": "Last night I heard Mom and Dad arguing. Then I heard my name.",
+    "caption_text": "Last night I heard Mom and Dad arguing. Then I heard my name.",
+    "visual_cue": "A opens a palm"
+  },
+  {
+    "scene_id": 2,
+    "speaker": "B",
+    "duration_sec": 2.18,
+    "tts_text": "Were you back home?",
+    "caption_text": "Were you back home?",
+    "visual_cue": "B looks up"
+  },
+  {
+    "scene_id": 3,
+    "speaker": "A",
+    "duration_sec": 4.93,
+    "tts_text": "In my old room. Same thin wall. Suddenly I was twelve again.",
+    "caption_text": "In my old room. Same thin wall. Suddenly I was twelve again.",
+    "visual_cue": "A remembers the wall, B takes a sip"
+  },
+  {
+    "scene_id": 4,
+    "speaker": "B",
+    "duration_sec": 2.18,
+    "tts_text": "What brought you back?",
+    "caption_text": "What brought you back?",
+    "visual_cue": "B listens"
+  },
+  {
+    "scene_id": 5,
+    "speaker": "A",
+    "duration_sec": 6.3,
+    "tts_text": "They cut my whole department two weeks ago. I couldn't bring myself to call my folks.",
+    "caption_text": "They cut my whole department two weeks ago. I couldn't bring myself to call my folks.",
+    "visual_cue": "A looks down"
+  },
+  {
+    "scene_id": 6,
+    "speaker": "B",
+    "duration_sec": 1.84,
+    "tts_text": "So what changed?",
+    "caption_text": "So what changed?",
+    "visual_cue": "B asks gently"
+  },
+  {
+    "scene_id": 7,
+    "speaker": "A",
+    "duration_sec": 6.3,
+    "tts_text": "Yesterday I threw everything in the trunk. Four hours on the highway, rehearsing what I'd say.",
+    "caption_text": "Yesterday I threw everything in the trunk. Four hours on the highway, rehearsing what I'd say.",
+    "visual_cue": "A gestures"
+  },
+  {
+    "scene_id": 8,
+    "speaker": "B",
+    "duration_sec": 2.53,
+    "tts_text": "Did you get it out?",
+    "caption_text": "Did you get it out?",
+    "visual_cue": "B waits"
+  },
+  {
+    "scene_id": 9,
+    "speaker": "A",
+    "duration_sec": 6.29,
+    "tts_text": "Mom opened the door and wrapped me up. Dad picked up my suitcase. That was it.",
+    "caption_text": "Mom opened the door and wrapped me up. Dad picked up my suitcase. That was it.",
+    "visual_cue": "B takes a second sip"
+  },
+  {
+    "scene_id": 10,
+    "speaker": "B",
+    "duration_sec": 2.53,
+    "tts_text": "You didn't have to explain.",
+    "caption_text": "You didn't have to explain.",
+    "visual_cue": "B opens a palm"
+  },
+  {
+    "scene_id": 11,
+    "speaker": "A",
+    "duration_sec": 5.27,
+    "tts_text": "I thought so. Until midnight. Their voices got louder. Then my name, twice.",
+    "caption_text": "I thought so. Until midnight. Their voices got louder. Then my name, twice.",
+    "visual_cue": "Hold the mouth closed after louder. Separate caption for Then."
+  },
+  {
+    "scene_id": 12,
+    "speaker": "B",
+    "duration_sec": 2.53,
+    "tts_text": "Could you hear the rest?",
+    "caption_text": "Could you hear the rest?",
+    "visual_cue": "B listens"
+  },
+  {
+    "scene_id": 13,
+    "speaker": "A",
+    "duration_sec": 5.27,
+    "tts_text": "I buried my ears in the pillow. I'm twenty-four. I still do that.",
+    "caption_text": "I buried my ears in the pillow. I'm twenty-four. I still do that.",
+    "visual_cue": "A lowers his eyes"
+  },
+  {
+    "scene_id": 14,
+    "speaker": "B",
+    "duration_sec": 2.52,
+    "tts_text": "You spent the night guessing?",
+    "caption_text": "You spent the night guessing?",
+    "visual_cue": "B leans in"
+  },
+  {
+    "scene_id": 15,
+    "speaker": "A",
+    "duration_sec": 5.61,
+    "tts_text": "I had the whole speech ready by sunrise. Then Dad sent me a message.",
+    "caption_text": "I had the whole speech ready by sunrise. Then Dad sent me a message.",
+    "visual_cue": "A gestures at the phone"
+  },
+  {
+    "scene_id": 16,
+    "speaker": "B",
+    "duration_sec": 1.5,
+    "tts_text": "From where?",
+    "caption_text": "From where?",
+    "visual_cue": "B looks across"
+  },
+  {
+    "scene_id": 17,
+    "speaker": "A",
+    "duration_sec": 4.93,
+    "tts_text": "The kitchen. He's better with a keyboard than he is with words.",
+    "caption_text": "The kitchen. He's better with a keyboard than he is with words.",
+    "visual_cue": "A lifts his head"
+  },
+  {
+    "scene_id": 18,
+    "speaker": "B",
+    "duration_sec": 2.18,
+    "tts_text": "What did he write?",
+    "caption_text": "What did he write?",
+    "visual_cue": "B prompts"
+  },
+  {
+    "scene_id": 19,
+    "speaker": "A",
+    "duration_sec": 8.7,
+    "tts_text": "He said, sorry we got loud. Your mother bought fresh sheets. I told her you'd want the ones with the little blue boats.",
+    "caption_text": "He said, sorry we got loud. Your mother bought fresh sheets. I told her you'd want the ones with the little blue boats.",
+    "visual_cue": "A reaches out"
+  },
+  {
+    "scene_id": 20,
+    "speaker": "B",
+    "duration_sec": 3.56,
+    "tts_text": "The argument was over which sheets to use?",
+    "caption_text": "The argument was over which sheets to use?",
+    "visual_cue": "B opens a palm"
+  },
+  {
+    "scene_id": 21,
+    "speaker": "A",
+    "duration_sec": 7.32,
+    "tts_text": "Yeah. I was upstairs wondering how badly I'd let them down. He was downstairs remembering which ones I liked.",
+    "caption_text": "Yeah. I was upstairs wondering how badly I'd let them down. He was downstairs remembering which ones I liked.",
+    "visual_cue": "A looks down"
+  },
+  {
+    "scene_id": 22,
+    "speaker": "B",
+    "duration_sec": 2.53,
+    "tts_text": "Was that the whole message?",
+    "caption_text": "Was that the whole message?",
+    "visual_cue": "B waits"
+  },
+  {
+    "scene_id": 23,
+    "speaker": "A",
+    "duration_sec": 12.13,
+    "tts_text": "No. He wrote, kiddo, they took your job. They didn't take anything I love about you. Get some rest. I'm making eggs. You can come eat before you figure out what comes next.",
+    "caption_text": "No. He wrote, kiddo, they took your job. They didn't take anything I love about you. Get some rest. I'm making eggs. You can come eat before you figure out what comes next.",
+    "visual_cue": "A reads the message"
+  },
+  {
+    "scene_id": 24,
+    "speaker": "B",
+    "duration_sec": 2.18,
+    "tts_text": "Have you eaten yet?",
+    "caption_text": "Have you eaten yet?",
+    "visual_cue": "B listens"
+  },
+  {
+    "scene_id": 25,
+    "speaker": "A",
+    "duration_sec": 6.65,
+    "tts_text": "I'm halfway down the stairs. Been here twenty minutes. I can hear his spatula scraping the pan.",
+    "caption_text": "I'm halfway down the stairs. Been here twenty minutes. I can hear his spatula scraping the pan.",
+    "visual_cue": "A gestures"
+  },
+  {
+    "scene_id": 26,
+    "speaker": "B",
+    "duration_sec": 2.18,
+    "tts_text": "What's keeping you there?",
+    "caption_text": "What's keeping you there?",
+    "visual_cue": "B asks"
+  },
+  {
+    "scene_id": 27,
+    "speaker": "A",
+    "duration_sec": 5.61,
+    "tts_text": "I left to make him proud. Now everything I own fits in his hallway.",
+    "caption_text": "I left to make him proud. Now everything I own fits in his hallway.",
+    "visual_cue": "A sheds one tear"
+  },
+  {
+    "scene_id": 28,
+    "speaker": "B",
+    "duration_sec": 7.67,
+    "tts_text": "That man remembers the pattern on your sheets. What do you think he's waiting for, a resume or his son?",
+    "caption_text": "That man remembers the pattern on your sheets. What do you think he's waiting for, a resume or his son?",
+    "visual_cue": "B reaches over the desk"
+  },
+  {
+    "scene_id": 29,
+    "speaker": "A",
+    "duration_sec": 3.22,
+    "tts_text": "The blue boats. I forgot about those.",
+    "caption_text": "The blue boats. I forgot about those.",
+    "visual_cue": "A looks up"
+  },
+  {
+    "scene_id": 30,
+    "speaker": "B",
+    "duration_sec": 3.21,
+    "tts_text": "Better hurry. He always overcooks the eggs.",
+    "caption_text": "Better hurry. He always overcooks the eggs.",
+    "visual_cue": "B offers a palm"
+  },
+  {
+    "scene_id": 31,
+    "speaker": "A",
+    "duration_sec": 2.18,
+    "tts_text": "Yeah. I'm going down.",
+    "caption_text": "Yeah. I'm going down.",
+    "visual_cue": "A smiles"
+  },
+  {
+    "scene_id": 32,
+    "speaker": "B",
+    "duration_sec": 8.7,
+    "tts_text": "Maybe you recognized your dad in that message. Maybe you wish you did. What would you have needed to hear on those stairs?",
+    "caption_text": "Maybe you recognized your dad in that message. Maybe you wish you did. What would you have needed to hear on those stairs?",
+    "visual_cue": "Hold both faces"
+  }
+]
