@@ -38,6 +38,7 @@ import { tinyCrack } from "./TinyCrack";
 import { biosphere } from "./Biosphere";
 import { zeigarnik } from "./Zeigarnik";
 import { officeTwoCoins } from "./OfficeTwoCoins";
+import { darkLamp } from "./DarkLamp";
 import { heavyReps } from "./HeavyReps";
 import { workSmart } from "./WorkSmart";
 import { pushup500 } from "./Pushup500";
@@ -89,6 +90,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "cg-biosphere-stress-wood": biosphere,
   "cg-zeigarnik-start": zeigarnik,
   "cg-office-two-coins": officeTwoCoins,
+  "cg-nobody-checks-claude": darkLamp,
   "cg-heavy-reps": heavyReps,
 };
 

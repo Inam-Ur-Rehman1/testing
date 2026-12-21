@@ -950,8 +950,10 @@ def write_race(video, rep):
     vo = (video.get("race") or {}).get("voiceover") or []
     vo_lic = vo[0]["licence"] if vo and all(l.get("licence", "").startswith("commercial:") and l["licence"] == vo[0]["licence"] for l in vo) else None
     if vo and not vo_lic:
-        sys.exit("✗ voiceover lines without one commercial ElevenLabs licence record — not rendered")
-    LICENCE.write_text(("# Spoken voiceover: ElevenLabs narration on a paid plan (race.voiceover, committed clips). " if vo else "# Race videos have no voiceover. ") + "Music: " + (f"{music}, an ElevenLabs Music track generated on a paid plan "
+        sys.exit("✗ voiceover lines without one commercial licence record — not rendered")
+    vo_src = ("Kokoro-82M local neural TTS, Apache-2.0 model weights (commercial use allowed)" if vo_lic == "commercial:apache-2.0"
+              else "ElevenLabs narration on a paid plan")
+    LICENCE.write_text((f"# Spoken voiceover: {vo_src} (race.voiceover, committed clips). " if vo else "# Race videos have no voiceover. ") + "Music: " + (f"{music}, an ElevenLabs Music track generated on a paid plan "
                        "(public/audio/race-tracks.json; online commercial use, no attribution)" if music else
                        "synthesized in this repo (scripts/generate-audio-assets.py)") + "; SFX synthesized here or ElevenLabs paid-plan SFX.\n"
                        "# The Drive delivery uploads only lines that say commercial:<…>.\n"
