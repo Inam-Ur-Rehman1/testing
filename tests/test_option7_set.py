@@ -97,7 +97,8 @@ class StageGateTests(unittest.TestCase):
             vo = fixture(i)["race"]["voiceover"]
             self.assertEqual(len(locked["scenes"]), len(vo), i)
             for s, l in zip(locked["scenes"], vo):
-                self.assertEqual(set(s), {"scene_id", "speaker", "start", "duration_sec", "tts_text", "caption_text", "visual_cue"})
+                self.assertEqual(set(s), {"scene_id", "speaker", "start", "duration_sec", "tts_text", "caption_text", "visual_cue",
+                                          "buffer_sec"})
                 self.assertEqual((s["tts_text"], s["start"], s["duration_sec"]), (l["text"], l["at"], l["dur"]), i)
                 # a Stage 2.5 caption override may differ from the speech only by contractions ("don't" for "do not")
                 self.assertEqual(gates.spoken(gates.norm(s["caption_text"])), gates.spoken(gates.norm(s["tts_text"])), i)
@@ -179,6 +180,38 @@ class VideoSixTests(unittest.TestCase):
         self.assertEqual([w[0] for w in out], ["So", "I", "don't", "have"])
         self.assertEqual(out[2][1:], [0.3, 0.7])
         self.assertEqual(out[3][1:], [0.7, 0.9])
+
+
+class PronunciationBufferTests(unittest.TestCase):
+    """Owner repo upgrade (Dec 21 2026, 5:17 PM PKT): config/pronunciation_map.json + a 0.3–0.5 s scene buffer."""
+
+    def test_map_is_seeded_with_the_verified_catches(self):
+        entries = {e["id"]: e for e in gates.pronunciation_map()}
+        self.assertEqual(entries["a-loan"]["use"], "a debt")
+        self.assertEqual(entries["want-a-fight"]["use"], "want to fight")
+        self.assertEqual(entries["bare-why"]["use"], "Why not?")
+        for e in entries.values():
+            self.assertTrue({"id", "match", "scope", "use", "why", "found_in", "date"} <= set(e), e)
+
+    def test_known_pitfalls_are_caught_before_voicing(self):
+        hits = lambda t: [e["id"] for e, _ in gates.pronunciation_hits(t)]
+        self.assertEqual(hits("When did help start feeling like a loan?"), ["a-loan"])
+        self.assertEqual(hits("I just didn't want a fight."), ["want-a-fight"])
+        self.assertEqual(hits("Why?"), ["bare-why"])
+        self.assertEqual(hits("Why not?") + hits("Why? Because I was scared.") + hits("Alone again."), [])
+        script = json.loads((ROOT / "config" / "dark-lamp" / "cg-parents-fighting-claude.json").read_text(encoding="utf-8"))
+        script["lines"][3][1] = "Why?"
+        self.assertTrue(any("bare-why" in f for f in gates.pretts(script)))
+
+    def test_every_dialogue_passes_and_keeps_its_breathing_buffer(self):
+        for i in DIALOGUES:
+            v = fixture(i)
+            self.assertEqual(gates.pretts(v), [], i)
+            self.assertEqual(gates.buffer_failures(v["race"]["voiceover"], v["race"]["seconds"]), [], i)
+            locked = json.loads((ROOT / "config" / "locked" / f"{i}.json").read_text(encoding="utf-8"))
+            self.assertGreaterEqual(locked["buffer_check"]["shortest_sec"], gates.SCENE_BUFFER[0], i)
+        tight = [{"at": 0.4, "dur": 2.0}, {"at": 2.6, "dur": 1.0}]
+        self.assertTrue(gates.buffer_failures(tight, 6.0))
 
 
 class SocialTxtTests(unittest.TestCase):

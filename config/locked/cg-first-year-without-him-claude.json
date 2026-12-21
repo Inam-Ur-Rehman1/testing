@@ -23,6 +23,20 @@
   "content_check": {
     "banned_hits": []
   },
+  "pronunciation_check": {
+    "map_entries": 3,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.47,
+    "fails": []
+  },
   "scenes": [
     {
       "scene_id": "01",
@@ -31,7 +45,8 @@
       "duration_sec": 3.42,
       "tts_text": "Why do my eyes keep going back to one empty chair?",
       "caption_text": "Why do my eyes keep going back to one empty chair",
-      "visual_cue": "A (grey hero, left) speaks with an open palm"
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.47
     },
     {
       "scene_id": "02",
@@ -40,7 +55,8 @@
       "duration_sec": 1.91,
       "tts_text": "Whose chair is it?",
       "caption_text": "Whose chair is it",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.62
     },
     {
       "scene_id": "03",
@@ -49,7 +65,8 @@
       "duration_sec": 4.1,
       "tts_text": "My dad's. It's our first family dinner since we lost him.",
       "caption_text": "My dad's It's our first family dinner since we lost him",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; A's sad face starts"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's sad face starts",
+      "buffer_sec": 0.47
     },
     {
       "scene_id": "04",
@@ -58,7 +75,8 @@
       "duration_sec": 2.38,
       "tts_text": "What's the room like tonight?",
       "caption_text": "What's the room like tonight",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.47
     },
     {
       "scene_id": "05",
@@ -67,7 +85,8 @@
       "duration_sec": 4.08,
       "tts_text": "Packed. Mom, my sister, the kids, the TV way too loud.",
       "caption_text": "Packed Mom my sister the kids the TV way too loud",
-      "visual_cue": "A (grey hero, left) speaks with an open palm"
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.47
     },
     {
       "scene_id": "06",
@@ -76,7 +95,8 @@
       "duration_sec": 1.31,
       "tts_text": "And you?",
       "caption_text": "And you",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.62
     },
     {
       "scene_id": "07",
@@ -85,7 +105,8 @@
       "duration_sec": 3.53,
       "tts_text": "All I can see is the one person who isn't here.",
       "caption_text": "All I can see is the one person who isn't here",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 0.47
     },
     {
       "scene_id": "08",
@@ -94,7 +115,8 @@
       "duration_sec": 3.74,
       "tts_text": "A philosopher wrote about that exact feeling.",
       "caption_text": "A philosopher wrote about that exact feeling",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture; A sips from the plain mug at 25.07 s (sip SFX 26.05 s)"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A sips from the plain mug at 25.07 s (sip SFX 26.05 s)",
+      "buffer_sec": 0.47
     },
     {
       "scene_id": "09",
@@ -103,7 +125,8 @@
       "duration_sec": 0.73,
       "tts_text": "Who?",
       "caption_text": "Who",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled; A settles"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled; A settles",
+      "buffer_sec": 0.47
     },
     {
       "scene_id": "10",
@@ -112,7 +135,8 @@
       "duration_sec": 7.13,
       "tts_text": "Sartre, back in nineteen forty three. A crowded room, and all he noticed was the friend who never came.",
       "caption_text": "Sartre back in nineteen forty three A crowded room and all he noticed was the friend who never came",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.47
     },
     {
       "scene_id": "11",
@@ -121,7 +145,8 @@
       "duration_sec": 1.83,
       "tts_text": "So it's not only me.",
       "caption_text": "So it's not only me",
-      "visual_cue": "A (grey hero, left) speaks with an open palm"
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.47
     },
     {
       "scene_id": "12",
@@ -130,7 +155,8 @@
       "duration_sec": 3.79,
       "tts_text": "One empty chair can be the loudest thing in a room.",
       "caption_text": "One empty chair can be the loudest thing in a room",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture; A sips from the plain mug at 40.38 s (sip SFX 41.36 s)"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A sips from the plain mug at 40.38 s (sip SFX 41.36 s)",
+      "buffer_sec": 0.62
     },
     {
       "scene_id": "13",
@@ -139,7 +165,8 @@
       "duration_sec": 9.8,
       "tts_text": "He used to fall asleep in it after dinner... snoring right through the game. Now nobody sits there. Nobody says his name. We just talk about the food.",
       "caption_text": "He used to fall asleep in it after dinner snoring right through the game Now nobody sits there Nobody says his name We just talk about the food",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; a tear wells in A's eye and rolls; A's sad face starts"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a tear wells in A's eye and rolls; A's sad face starts",
+      "buffer_sec": 0.57
     },
     {
       "scene_id": "14",
@@ -148,7 +175,8 @@
       "duration_sec": 1.72,
       "tts_text": "Why don't you say it?",
       "caption_text": "Why don't you say it",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.62
     },
     {
       "scene_id": "15",
@@ -157,7 +185,8 @@
       "duration_sec": 3.53,
       "tts_text": "If I start, I'll ruin the whole night for everybody.",
       "caption_text": "If I start I'll ruin the whole night for everybody",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; A's shoulders drop"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's shoulders drop",
+      "buffer_sec": 0.57
     },
     {
       "scene_id": "16",
@@ -166,7 +195,8 @@
       "duration_sec": 3.19,
       "tts_text": "Can I tell you a secret about that table?",
       "caption_text": "Can I tell you a secret about that table",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture; A sips from the plain mug at 61.60 s (sip SFX 62.58 s)"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A sips from the plain mug at 61.60 s (sip SFX 62.58 s)",
+      "buffer_sec": 0.47
     },
     {
       "scene_id": "17",
@@ -175,7 +205,8 @@
       "duration_sec": 0.81,
       "tts_text": "What?",
       "caption_text": "What",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.47
     },
     {
       "scene_id": "18",
@@ -184,7 +215,8 @@
       "duration_sec": 10.79,
       "tts_text": "Everyone's staring at the same chair. Your mom, your sister... all waiting for someone else to say his name first. He's right there, and nobody's allowed to talk to him.",
       "caption_text": "Everyone's staring at the same chair Your mom your sister all waiting for someone else to say his name first He's right there and nobody's allowed to talk to him",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's gesture hand sinks to the desk"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's gesture hand sinks to the desk",
+      "buffer_sec": 0.47
     },
     {
       "scene_id": "19",
@@ -193,7 +225,8 @@
       "duration_sec": 1.59,
       "tts_text": "They miss him too.",
       "caption_text": "They miss him too",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; A's open hand comes back up; A settles"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's open hand comes back up; A settles",
+      "buffer_sec": 0.47
     },
     {
       "scene_id": "20",
@@ -202,7 +235,8 @@
       "duration_sec": 4.6,
       "tts_text": "That isn't you failing to move on. That's love still holding his shape.",
       "caption_text": "That isn't you failing to move on That's love still holding his shape",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.47
     },
     {
       "scene_id": "21",
@@ -211,7 +245,8 @@
       "duration_sec": 1.65,
       "tts_text": "So what do I do?",
       "caption_text": "So what do I do",
-      "visual_cue": "A (grey hero, left) speaks with an open palm"
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.47
     },
     {
       "scene_id": "22",
@@ -220,7 +255,8 @@
       "duration_sec": 3.03,
       "tts_text": "Say his name. Tell the snoring story.",
       "caption_text": "Say his name Tell the snoring story",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture; A sips from the plain mug at 87.05 s (sip SFX 88.03 s)"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A sips from the plain mug at 87.05 s (sip SFX 88.03 s)",
+      "buffer_sec": 0.62
     },
     {
       "scene_id": "23",
@@ -229,7 +265,8 @@
       "duration_sec": 2.01,
       "tts_text": "And if everybody cries?",
       "caption_text": "And if everybody cries",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; a tear wells in A's eye and rolls; A's sad face starts"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a tear wells in A's eye and rolls; A's sad face starts",
+      "buffer_sec": 0.57
     },
     {
       "scene_id": "24",
@@ -238,7 +275,8 @@
       "duration_sec": 4.23,
       "tts_text": "Then cry together for one minute. And he's back at the table.",
       "caption_text": "Then cry together for one minute And he's back at the table",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.62
     },
     {
       "scene_id": "25",
@@ -247,7 +285,8 @@
       "duration_sec": 3.03,
       "tts_text": "He'd laugh at us... crying over his snoring.",
       "caption_text": "He'd laugh at us crying over his snoring",
-      "visual_cue": "A (grey hero, left) speaks with an open palm; both smile, A's eyes soften; A settles"
+      "visual_cue": "A (grey hero, left) speaks with an open palm; both smile, A's eyes soften; A settles",
+      "buffer_sec": 0.47
     },
     {
       "scene_id": "26",
@@ -256,7 +295,8 @@
       "duration_sec": 4.62,
       "tts_text": "Then let him laugh. Is there an empty chair at your table this year?",
       "caption_text": "Then let him laugh Is there an empty chair at your table this year",
-      "visual_cue": "B (calm, right) speaks with a small hand gesture"
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 2.1
     }
   ]
 }

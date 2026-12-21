@@ -12,7 +12,7 @@ B = bm_george (calm and grounded), the same two voices as Dark-Lamp #1, so the s
 pauses between the lines (>= 0.3 s, VO_GAP), longer before and after the emotional beats (tear / sad / sigh / lookdown / relief).
 Voiced clips are kept when a line's text, voice and speed are unchanged (generate-kokoro-vo.py hashes them).
 """
-import argparse, json, os, sys
+import argparse, importlib.util, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICES = {"A": ("am_michael", "Kokoro Michael"), "B": ("bm_george", "Kokoro George")}
@@ -165,6 +165,14 @@ def main():
     ap.add_argument("--layout", action="store_true")
     a = ap.parse_args()
     spec = json.load(open(os.path.join(ROOT, a.script) if not os.path.isabs(a.script) else a.script, encoding="utf-8"))
+    # pre-TTS gate (owner, Dec 21 2026, 5:17 PM PKT): known Kokoro pitfalls in config/pronunciation_map.json stop the
+    # build before a single line is voiced
+    gates = importlib.util.spec_from_file_location("dialogue_gates", os.path.join(ROOT, "scripts", "dialogue-gates.py"))
+    dg = importlib.util.module_from_spec(gates)
+    gates.loader.exec_module(dg)
+    pron = dg.pronunciation_failures([(f"line {i + 1:02d}", l[1]) for i, l in enumerate(spec["lines"])])
+    if pron:
+        sys.exit("pre-TTS FAIL:\n" + "\n".join("  " + f for f in pron))
     out = os.path.join(ROOT, "config", "fixtures", f"{spec['id']}.json")
     old = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else None
     video = build(spec, old)

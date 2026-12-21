@@ -1,10 +1,16 @@
 """Stage gates for the two-figure dialogues (owner rule upgrade, Dec 21 2026, 3:38 PM PKT).
 
+  python3 scripts/dialogue-gates.py pretts config/dark-lamp/<id>.json   (or a fixture)
+      PRE-TTS: checks every line against config/pronunciation_map.json (known Kokoro-82M pitfalls, owner repo upgrade
+      Dec 21 2026, 5:17 PM PKT) and the banned words before a single clip is voiced.
   python3 scripts/dialogue-gates.py lock config/fixtures/<id>.json
       STAGE 2.5: writes the locked single-source-of-truth script config/locked/<id>.json, one scene per spoken line:
       {scene_id, speaker, start, duration_sec, tts_text, caption_text, visual_cue}. tts_text is what Kokoro-82M speaks.
       caption_text is what the subtitles show (the aligned words DarkLamp.tsx draws). The gate checks the pacing against
-      ~140 wpm and checks for zero alcohol / drink and zero religious words.
+      ~140 wpm, the pronunciation map, a 0.3 s minimum breathing buffer after every scene (SCENE_BUFFER: the silence
+      between a line's last voiced sample and the next line or the end, so fast lines never clip against a transition
+      and sip / mug-down SFX land cleanly; 0.3–0.5 s is the target, longer pauses are allowed for acting beats) and
+      zero alcohol / drink and zero religious words.
   /tmp/kvenv/bin/python scripts/dialogue-gates.py diff config/fixtures/<id>.json [--master output/<id>.mp4]
       STAGE 3.5: transcribes every voiced clip with Whisper (faster-whisper small.en, local) and diffs tts_text against the
       transcript and caption_text. Numbers are compared as words. Any dropped, added or misheard word fails.
@@ -17,6 +23,9 @@ import argparse, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WPM, WPM_TOL = 140, 0.25  # spoken pace target and the allowed spread, words per minute of speech
+SCENE_BUFFER = (0.3, 0.5)  # owner, Dec 21 5:17 PM PKT: each scene keeps 0.3–0.5 s of air past its spoken TTS (minimum enforced)
+END_TAIL = 1.5  # the last line also needs at least this much music tail before the loop
+PRONUNCIATION_MAP = os.path.join(ROOT, "config", "pronunciation_map.json")
 BANNED = ["alcohol", "beer", "wine", "whiskey", "whisky", "vodka", "liquor", "cocktail", "drunk", "booze", "shots", "bar",
           "pub", "champagne", "christmas", "xmas", "easter", "eid", "diwali", "hanukkah", "ramadan", "church", "mosque",
           "temple", "pray", "prayer", "god", "jesus", "allah", "bible", "quran", "santa", "holy", "heaven", "religion"]
@@ -73,6 +82,65 @@ def load(path):
     return json.load(open(p, encoding="utf-8"))
 
 
+def pronunciation_map(path=PRONUNCIATION_MAP):
+    return json.load(open(path, encoding="utf-8"))["entries"]
+
+
+def pronunciation_hits(text, entries=None):
+    """Known Kokoro pitfalls in one spoken line: [(entry, matched text)]."""
+    entries = pronunciation_map() if entries is None else entries
+    t = " ".join(text.lower().replace("’", "'").split())
+    hits = []
+    for e in entries:
+        m = e["match"].lower()
+        if e.get("scope") == "line":
+            if t.strip(" .!") == m.strip(" .!"):
+                hits.append((e, text))
+        elif re.search(r"(?<![a-z'])" + re.escape(m) + r"(?![a-z'])", t):
+            hits.append((e, m))
+    return hits
+
+
+def pronunciation_failures(lines, entries=None):
+    """lines: [(label, text)] → one failure per known pitfall, with the verified fix."""
+    entries = pronunciation_map() if entries is None else entries
+    return [f"{label}: known Kokoro pitfall '{hit}' ({e['id']}): use '{e['use']}'. {e['why']}"
+            for label, text in lines for e, hit in pronunciation_hits(text, entries)]
+
+
+def banned_hits(blob):
+    return sorted({b for b in BANNED if re.search(rf"\b{b}\b", blob.lower())})
+
+
+def buffer_failures(lines, seconds):
+    """Every scene keeps >= SCENE_BUFFER[0] s of silence after its voiced clip; the last one >= END_TAIL s before the end."""
+    f = []
+    for i, l in enumerate(lines):
+        end = l["at"] + l["dur"]
+        nxt = lines[i + 1]["at"] if i + 1 < len(lines) else seconds
+        need = SCENE_BUFFER[0] if i + 1 < len(lines) else END_TAIL
+        if nxt - end < need - 1e-6:
+            f.append(f"scene {i + 1:02d}: only {nxt - end:.2f} s after the line ends, needs >= {need:.1f} s of breathing buffer")
+    return f
+
+
+def pretts(script):
+    """Pre-TTS check on a dark-lamp script (config/dark-lamp/<id>.json, [speaker, text, acts] lines) or a fixture."""
+    if "race" in script:
+        lines = [(f"scene {i + 1:02d}", l["text"]) for i, l in enumerate(script["race"]["voiceover"])]
+        meta = script.get("upload_meta", {})
+    else:
+        lines = [(f"line {i + 1:02d}", l[1]) for i, l in enumerate(script["lines"])]
+        meta = script
+    fails = pronunciation_failures(lines)
+    blob = " ".join([t for _, t in lines] + [str(meta.get(k, "")) for k in ("title", "seo_title", "description", "pinned_comment")])
+    hits = banned_hits(blob)
+    if hits:
+        fails.append(f"banned drink / religious words: {', '.join(hits)}")
+    print(f"pre-TTS: {len(lines)} lines checked against {len(pronunciation_map())} known Kokoro pitfalls")
+    return fails
+
+
 def lock(video):
     r = video["race"]
     lines, sips, cup = r["voiceover"], r.get("sips", []), r.get("cup")
@@ -97,12 +165,22 @@ def lock(video):
     meta = video.get("upload_meta", {})
     blob = " ".join([l["text"] for l in lines] + [meta.get("title", ""), meta.get("description", ""), " ".join(meta.get("tags", [])),
                      meta.get("pinned_comment", ""), video.get("title", "")]).lower()
-    hits = sorted({b for b in BANNED if re.search(rf"\b{b}\b", blob)})
+    hits = banned_hits(blob)
     if hits:
         fails.append(f"banned drink / religious words: {', '.join(hits)}")
+    pron = pronunciation_failures([(f"scene {i + 1:02d}", l["text"]) for i, l in enumerate(lines)])
+    fails += pron
+    buf = buffer_failures(lines, r["seconds"])
+    fails += buf
+    for i, sc in enumerate(scenes):
+        nxt = lines[i + 1]["at"] if i + 1 < len(lines) else r["seconds"]
+        sc["buffer_sec"] = round(nxt - (lines[i]["at"] + lines[i]["dur"]), 3)
     out = {"id": video["id"], "reference": video.get("reference"), "seconds": r["seconds"], "set": r.get("set"), "cup": cup,
            "sips": sips, "pace": {"words": words, "speech_sec": round(speech, 2), "wpm": round(wpm, 1), "target_wpm": WPM,
-           "runtime_wpm": round(60 * words / r["seconds"], 1)}, "content_check": {"banned_hits": hits}, "scenes": scenes}
+           "runtime_wpm": round(60 * words / r["seconds"], 1)}, "content_check": {"banned_hits": hits},
+           "pronunciation_check": {"map_entries": len(pronunciation_map()), "hits": pron},
+           "buffer_check": {"min_sec": SCENE_BUFFER[0], "target_sec": list(SCENE_BUFFER), "end_tail_sec": END_TAIL,
+                            "shortest_sec": min(sc["buffer_sec"] for sc in scenes), "fails": buf}, "scenes": scenes}
     path = os.path.join(ROOT, "config", "locked", f"{video['id']}.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
@@ -168,12 +246,12 @@ def diff(video, master=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["lock", "diff"])
+    ap.add_argument("stage", choices=["pretts", "lock", "diff"])
     ap.add_argument("fixture")
     ap.add_argument("--master")
     a = ap.parse_args()
     video = load(a.fixture)
-    fails = lock(video) if a.stage == "lock" else diff(video, a.master)
+    fails = pretts(video) if a.stage == "pretts" else lock(video) if a.stage == "lock" else diff(video, a.master)
     for f in fails:
         print("✗", f)
     print("PASS" if not fails else "FAIL")
