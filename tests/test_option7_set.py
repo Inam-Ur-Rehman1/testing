@@ -2,6 +2,7 @@
 under a green pendant with the brass CoachFlow plaque, a plain mug, and 1–5 sips by the figure beside it, only while the
 other figure talks, each with a soft synced sip SFX."""
 import copy
+import re
 import importlib.util
 import json
 import sys
@@ -79,6 +80,43 @@ class OptionSevenTests(unittest.TestCase):
                             + [row[1] for row in s["lines"]]).lower() + " "
             for w in BANNED:
                 self.assertNotIn(w, text, f"{p.name}: {w!r}")
+
+
+gspec = importlib.util.spec_from_file_location("gates", ROOT / "scripts" / "dialogue-gates.py")
+gates = importlib.util.module_from_spec(gspec)
+gspec.loader.exec_module(gates)
+DIALOGUES = OPTION7 + ["cg-first-year-without-him-claude"]
+
+
+class StageGateTests(unittest.TestCase):
+    """Owner rule upgrade (Dec 21 2026, 3:38 PM PKT): Stage 2.5 locked JSON + Stage 3.5 3-way speech diff."""
+
+    def test_locked_scripts_match_the_fixtures(self):
+        for i in DIALOGUES:
+            locked = json.loads((ROOT / "config" / "locked" / f"{i}.json").read_text(encoding="utf-8"))
+            vo = fixture(i)["race"]["voiceover"]
+            self.assertEqual(len(locked["scenes"]), len(vo), i)
+            for s, l in zip(locked["scenes"], vo):
+                self.assertEqual(set(s), {"scene_id", "speaker", "start", "duration_sec", "tts_text", "caption_text", "visual_cue"})
+                self.assertEqual((s["tts_text"], s["start"], s["duration_sec"]), (l["text"], l["at"], l["dur"]), i)
+                self.assertEqual(gates.norm(s["caption_text"]), gates.norm(s["tts_text"]), i)
+            self.assertEqual(locked["content_check"]["banned_hits"], [], i)
+            self.assertLessEqual(abs(locked["pace"]["wpm"] - gates.WPM), gates.WPM * gates.WPM_TOL, i)
+
+    def test_stage35_reports_passed(self):
+        for i in DIALOGUES:
+            rep = (ROOT / "docs" / "qa" / f"{i}-stage35.md").read_text(encoding="utf-8")
+            self.assertIn("## Result\n\nPASS", rep, i)
+            self.assertNotIn("| FAIL |", rep, i)
+
+    def test_normalizer_and_banned_words(self):
+        self.assertEqual(gates.norm("I'm 24, in 1943."), ["i'm", "twenty", "four", "in", "nineteen", "forty", "three"])
+        self.assertEqual(gates.norm("Twenty-four"), ["twenty", "four"])
+        self.assertEqual(gates.spell(2000), "two thousand")
+        self.assertEqual(gates.spell(105), "one hundred five")
+        blob = "pour me a wine before church, then the bar"
+        hits = sorted(b for b in gates.BANNED if re.search(rf"\b{b}\b", blob))
+        self.assertEqual(hits, ["bar", "church", "wine"])
 
 
 if __name__ == "__main__":

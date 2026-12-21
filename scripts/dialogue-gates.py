@@ -1,0 +1,168 @@
+"""Stage gates for the two-figure dialogues (owner rule upgrade, Dec 21 2026, 3:38 PM PKT).
+
+  python3 scripts/dialogue-gates.py lock config/fixtures/<id>.json
+      STAGE 2.5: writes the locked single-source-of-truth script config/locked/<id>.json, one scene per spoken line:
+      {scene_id, speaker, start, duration_sec, tts_text, caption_text, visual_cue}. tts_text is what Kokoro-82M speaks.
+      caption_text is what the subtitles show (the aligned words DarkLamp.tsx draws). The gate checks the pacing against
+      ~140 wpm and checks for zero alcohol / drink and zero religious words.
+  /tmp/kvenv/bin/python scripts/dialogue-gates.py diff config/fixtures/<id>.json [--master output/<id>.mp4]
+      STAGE 3.5: transcribes every voiced clip with Whisper (faster-whisper small.en, local) and diffs tts_text against the
+      transcript and caption_text. Numbers are compared as words. Any dropped, added or misheard word fails.
+      With --master it also runs ffprobe (1080x1920, 60 fps CFR, yuv420p, bt709, the fixture runtime) and the loudness
+      check (-14.0 ± 0.5 LUFS, <= -2.0 dBTP), and flags dead silence > 1.5 s.
+      The report goes to docs/qa/<id>-stage35.md.
+Both exit 1 on a failure.
+"""
+import argparse, json, os, re, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WPM, WPM_TOL = 140, 0.25  # spoken pace target and the allowed spread, words per minute of speech
+BANNED = ["alcohol", "beer", "wine", "whiskey", "whisky", "vodka", "liquor", "cocktail", "drunk", "booze", "shots", "bar",
+          "pub", "champagne", "christmas", "xmas", "easter", "eid", "diwali", "hanukkah", "ramadan", "church", "mosque",
+          "temple", "pray", "prayer", "god", "jesus", "allah", "bible", "quran", "santa", "holy", "heaven", "religion"]
+ACTS = {"tear": "a tear wells in A's eye and rolls", "sad": "A's sad face starts", "calm": "A settles",
+        "sigh": "A's shoulders drop", "lookdown": "A looks down at the desk", "lookup": "A looks up, puzzled",
+        "protest": "A's brows knit, a firmer open palm", "smile": "a brief small smile on A",
+        "lower": "A's gesture hand sinks to the desk", "raise": "A's open hand comes back up",
+        "relief": "both smile, A's eyes soften"}
+
+
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def spell(n):
+    """0–9999 in words; four-digit years the way they are said (1943 → nineteen forty three, 2000 → two thousand)."""
+    if n < 20:
+        return ONES[n]
+    if n < 100:
+        return TENS[n // 10] + ("" if n % 10 == 0 else " " + ONES[n % 10])
+    if 1100 <= n <= 9999 and n % 1000 >= 10 and not 2000 <= n < 2010:
+        hi, lo = divmod(n, 100)
+        return spell(hi) + " " + ("hundred" if lo == 0 else ("oh " + ONES[lo] if lo < 10 else spell(lo)))
+    if n < 1000:
+        return ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + spell(n % 100))
+    return spell(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + spell(n % 1000))
+
+
+def norm(text):
+    """Lower-case words for comparison: numbers spelled out, hyphens split, other punctuation dropped."""
+    t = text.lower().replace("’", "'").replace("-", " ")
+    t = re.sub(r"\d+", lambda m: " " + spell(int(m.group(0))) + " ", t)
+    return [w for w in re.sub(r"[^a-z' ]", " ", t).split() if w.strip("'")]
+
+
+def load(path):
+    p = path if os.path.isabs(path) else os.path.join(ROOT, path)
+    return json.load(open(p, encoding="utf-8"))
+
+
+def lock(video):
+    r = video["race"]
+    lines, sips, cup = r["voiceover"], r.get("sips", []), r.get("cup")
+    scenes, fails = [], []
+    for i, l in enumerate(lines):
+        cap = " ".join(w[0] for w in l.get("words", []))
+        cue = [f"{'A (grey hero, left)' if l['speaker'] == 'A' else 'B (calm, right)'} speaks"
+               + (" with an open palm" if l["speaker"] == "A" else " with a small hand gesture")]
+        cue += [ACTS[a] for a in l.get("acts", []) if a in ACTS]
+        for s in sips:
+            if l["at"] <= s <= l["at"] + l["dur"]:
+                cue.append(f"{cup} sips from the plain mug at {s:.2f} s (sip SFX {s + 0.98:.2f} s)")
+        scenes.append({"scene_id": f"{i + 1:02d}", "speaker": l["speaker"], "start": l["at"], "duration_sec": l["dur"],
+                       "tts_text": l["text"], "caption_text": cap, "visual_cue": "; ".join(cue)})
+        if norm(cap) != norm(l["text"]):
+            fails.append(f"scene {i + 1:02d}: caption_text differs from tts_text: {cap!r} vs {l['text']!r}")
+    words = sum(len(norm(l["text"])) for l in lines)
+    speech = sum(l["dur"] for l in lines)
+    wpm = 60 * words / speech
+    if abs(wpm - WPM) > WPM * WPM_TOL:
+        fails.append(f"spoken pace {wpm:.0f} wpm is outside {WPM} ± {int(WPM * WPM_TOL)}")
+    meta = video.get("upload_meta", {})
+    blob = " ".join([l["text"] for l in lines] + [meta.get("title", ""), meta.get("description", ""), " ".join(meta.get("tags", [])),
+                     meta.get("pinned_comment", ""), video.get("title", "")]).lower()
+    hits = sorted({b for b in BANNED if re.search(rf"\b{b}\b", blob)})
+    if hits:
+        fails.append(f"banned drink / religious words: {', '.join(hits)}")
+    out = {"id": video["id"], "reference": video.get("reference"), "seconds": r["seconds"], "set": r.get("set"), "cup": cup,
+           "sips": sips, "pace": {"words": words, "speech_sec": round(speech, 2), "wpm": round(wpm, 1), "target_wpm": WPM,
+           "runtime_wpm": round(60 * words / r["seconds"], 1)}, "content_check": {"banned_hits": hits}, "scenes": scenes}
+    path = os.path.join(ROOT, "config", "locked", f"{video['id']}.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+    print(f"wrote {os.path.relpath(path, ROOT)}: {len(scenes)} scenes, {words} words, {wpm:.0f} wpm of speech")
+    return fails
+
+
+def master_checks(video, mp4):
+    out, fails = [], []
+    pr = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", mp4]))
+    v = next(s for s in pr["streams"] if s["codec_type"] == "video")
+    dur = float(pr["format"]["duration"])
+    spec = (v["width"], v["height"], v["r_frame_rate"], v.get("pix_fmt"), v.get("color_space"))
+    out.append(f"ffprobe: {v['width']}x{v['height']}, {v['r_frame_rate']} fps, {v.get('pix_fmt')}, {v.get('color_space')}, "
+               f"{v.get('nb_frames')} frames, {dur:.3f} s")
+    if spec != (1080, 1920, "60/1", "yuv420p", "bt709") or abs(dur - video["race"]["seconds"]) > 0.05:
+        fails.append("ffprobe: not 1080x1920 60/1 yuv420p bt709 at the fixture runtime")
+    log = subprocess.run(["ffmpeg", "-nostats", "-i", mp4, "-af", "ebur128=peak=true,silencedetect=n=-50dB:d=1.5", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
+    peak = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", log)[-1])
+    silences = re.findall(r"silence_start: ([\d.]+)", log)
+    out.append(f"loudness: {lufs:.1f} LUFS integrated, true peak {peak:.1f} dBTP, dead silence > 1.5 s: {len(silences)}")
+    if abs(lufs + 14) > 0.5 or peak > -2.0:
+        fails.append(f"loudness {lufs} LUFS / {peak} dBTP outside -14.0 ± 0.5 / <= -2.0")
+    if silences:
+        fails.append(f"dead silence > 1.5 s at {', '.join(silences)} s")
+    return out, fails
+
+
+def diff(video, master=None):
+    import numpy as np
+    from faster_whisper import WhisperModel
+    model = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=4)
+    rows, fails = [], []
+    for i, l in enumerate(video["race"]["voiceover"]):
+        f = os.path.join(ROOT, "public", "voiceovers", l["file"])
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+        segs, _ = model.transcribe(np.frombuffer(raw, np.float32), beam_size=5, language="en", condition_on_previous_text=False)
+        asr = " ".join(s.text.strip() for s in segs)
+        cap = " ".join(w[0] for w in l.get("words", []))
+        a, b, c = norm(l["text"]), norm(asr), norm(cap)
+        ok = a == b == c
+        rows.append(f"| {i + 1:02d} | {l['speaker']} | {l['text']} | {asr} | {'PASS' if ok else 'FAIL'} |")
+        if not ok:
+            fails.append(f"scene {i + 1:02d}: tts {' '.join(a)!r} / asr {' '.join(b)!r} / caption {' '.join(c)!r}")
+    out = [f"# STAGE 3.5 — {video['id']}", "", "3-way diff: locked tts_text ↔ Whisper (faster-whisper small.en, int8, per clip) ↔ "
+           "caption_text (the aligned subtitle words). Words are compared lower-case, numbers as words, punctuation dropped.", "",
+           "| Scene | Who | tts_text | Whisper | Result |", "|---|---|---|---|---|", *rows, ""]
+    if master:
+        m, mf = master_checks(video, master)
+        out += ["## Master", "", *[f"- {x}" for x in m], ""]
+        fails += mf
+    out += ["## Result", "", "PASS" if not fails else "FAIL", "", *[f"- {x}" for x in fails]]
+    path = os.path.join(ROOT, "docs", "qa", f"{video['id']}-stage35.md")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(out) + "\n")
+    print(f"wrote {os.path.relpath(path, ROOT)}")
+    return fails
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("stage", choices=["lock", "diff"])
+    ap.add_argument("fixture")
+    ap.add_argument("--master")
+    a = ap.parse_args()
+    video = load(a.fixture)
+    fails = lock(video) if a.stage == "lock" else diff(video, a.master)
+    for f in fails:
+        print("✗", f)
+    print("PASS" if not fails else "FAIL")
+    sys.exit(1 if fails else 0)
+
+
+if __name__ == "__main__":
+    main()

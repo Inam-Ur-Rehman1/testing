@@ -295,6 +295,16 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   The figure beside the mug takes 1–5 sips (`race.sips`, placed by `dark-lamp-fixture.py` only inside the other figure's calm
   lines), each with the synthesized `sip` + `mug-down` SFX under the voice; `race_studio.sip_failures` gates it
   (`tests/test_option7_set.py`). Storyboards: `docs/storyboards/<id>.md`.
+- **Stage gates (owner, Dec 21 2026, 3:38 PM PKT) — every new build and rebuild:** after voicing, `python3
+  scripts/dialogue-gates.py lock config/fixtures/<id>.json` (STAGE 2.5: the locked `config/locked/<id>.json`, one
+  {scene_id, duration_sec, tts_text, caption_text, visual_cue} per line, ~140 wpm pace, zero drink / religious words), then
+  `/tmp/kvenv/bin/python scripts/dialogue-gates.py diff config/fixtures/<id>.json` (STAGE 3.5: per-clip Whisper 3-way diff
+  tts_text ↔ transcript ↔ caption_text; fix any dropped / misheard word by re-wording and re-voicing) BEFORE the full render,
+  and again with `--master output/<id>.mp4` after it (ffprobe, -14.0 LUFS / ≤ -2.0 dBTP, no silence > 1.5 s). Report:
+  `docs/qa/<id>-stage35.md`. Never run the unit tests while a temporary `scripts.json` is in place (a voice test prunes
+  `public/voiceovers` against it). **CI:** `.github/workflows/dialogue-gates.yml` re-runs `lock` (the committed locked
+  JSON must match) and the per-clip `diff` on every PR that touches a voiced dialogue fixture, its script, its locked JSON or one
+  of its clips (no render, no artifact); the `--master` checks stay local because they need the rendered MP4.
 - **Content (owner, Dec 21 2026, 2:35 PM PKT):** zero drinks / alcohol and zero religious content (no religious holidays) in
   scripts, captions, metadata, props or music; the mug is plain and never named. All `cg-first-christmas-*` cuts are cancelled
   (Claude's was replaced by the secular `cg-first-year-without-him-claude`).
