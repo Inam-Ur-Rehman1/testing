@@ -201,8 +201,8 @@
       "start": 70.5,
       "duration_sec": 9.0,
       "speaker": "A",
-      "tts_text": "The argument was about my bedsheets. Mum wanted to change them. Dad said, leave those on. He likes the ones he grew up with.",
-      "caption_text": "The argument was about my bedsheets. Mum wanted to change them. Dad said, leave those on. He likes the ones he grew up with.",
+      "tts_text": "They were arguing about my bedsheets. My mother wanted to change them. Dad said, leave those on. He likes the ones he grew up with.",
+      "caption_text": "They were arguing about my bedsheets. My mother wanted to change them. Dad said, leave those on. He likes the ones he grew up with.",
       "visual_cue": "A speaks at the desk. A looks up, puzzled B lifts mug at 72s and sips at 72.98s.",
       "acts": [
         "lookup"
