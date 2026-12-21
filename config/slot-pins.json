@@ -148,8 +148,8 @@
     "fixture": "config/fixtures/cg-office-two-coins.json",
     "why": "Claude Code Two Coins, the owner's Dec 20 12:03 AM PKT EXACT STORY LOCK office story (10 beats, 56 s), Dec 21 at 09:00 PKT only."
   },
-  "20261220-22": {
+  "20261221-16": {
     "fixture": "config/fixtures/cg-parkinsons-timer.json",
-    "why": "Claude Code S01E10 Parkinson's Timer, owner-approved 56-second Season 1 Proven Mind Laws episode, Dec 21 at 03:00 PKT only."
+    "why": "Claude Code S01E10 Parkinson's Timer, owner-approved 56-second Season 1 Proven Mind Laws episode, re-pinned from the missed 20261220-22 slot (Gemini Dec 21 4:17 AM PKT), Dec 21 at 21:00 PKT only."
   }
 }
