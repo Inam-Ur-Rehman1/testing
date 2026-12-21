@@ -21,13 +21,13 @@
   [84, 86, "B", "How come?"],
   [86, 94, "A", "He said losing a job was\nhard enough. I should\n\nget to sleep in my\nown bed."],
   [94, 97, "B", "Did you ask him\nabout it?"],
-  [97, 103, "A", "He's downstairs making\ncoffee. I can smell it\n\nfrom here."],
+  [97, 103, "A", "He's downstairs playing\npiano. I can hear him\n\nfrom here."],
   [103, 106, "B", "What's keeping you\nup here?"],
   [106, 113, "A", "I told him I'd come back\nsomebody. I came back\n\nwith two boxes."],
   [113, 120, "B", "And while you were\ncounting boxes, he was\n\nlooking for your\nfavorite sheets."],
   [120, 124, "A", "He kept them all\nthis time."],
   [124, 129, "B", "Sounds like he was ready\nfor you to come home."],
-  [129, 134, "A", "I can hear him getting a\nsecond cup out."],
+  [129, 134, "A", "He just started playing\nour old duet."],
   [134, 140, "B", "Go tell him the part you\nheard. Let him finish\n\nthis time."],
-  [140, 146, "A", "Dad? Can I have my\ncoffee with you?"]
+  [140, 146, "A", "Dad? Can I play the other\npart with you?"]
 ]

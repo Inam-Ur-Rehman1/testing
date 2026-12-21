@@ -46,5 +46,9 @@ for bar in range(bars):
         note(start+3.22,mid)
 time = np.arange(len(voice))/rate
 music *= (1+.46*np.clip((time-length+30)/21,0,1))*np.clip((length-time)/.8,0,1)
+if name == 'sorry':
+    # Give B's short question a quiet beat without a piano attack under it.
+    fade = np.clip((np.abs(time-27)-1)/.35, 0, 1)
+    music *= fade*fade*(3-2*fade)
 mix = np.tanh(voice+music)
 write(out/(name+'.wav'),rate,mix.astype('float32'))

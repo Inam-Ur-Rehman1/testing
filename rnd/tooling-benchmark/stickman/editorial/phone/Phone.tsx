@@ -1,5 +1,6 @@
+import { sip } from "../lamp/sips";
 import React from 'react';
-import { Room } from '../lamp/Room';
+import { Room, Desk } from '../lamp/Room';
 import { Figure } from '../lamp/Figure';
 import { dialogue, state, ramp } from '../lamp/timeline';
 import script from './script.json';
@@ -14,8 +15,9 @@ export function Phone({ frame: f }: { frame: number }) {
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <Room />
+      <Desk />
       <Figure f={f} left phone={phone} emotion={emotion} open={left} tear={tear} />
-      <Figure f={f} left={false} open={right} tear={0} />
+      <Figure f={f} left={false} drink={sip(f, 'Phone', t.who)} open={right} tear={0} />
       <g fontFamily="DejaVu Sans, sans-serif" fontWeight="bold" fontSize="53" textAnchor="middle">
         {page.lines.map((ids, row) => (
           <text
