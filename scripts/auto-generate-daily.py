@@ -996,7 +996,7 @@ def fixture_video(pin, slot):
     res["advertiser_friendly"] = safety_failures(text)
     res["honest_metadata"] = (upload_meta.validate_race_clean(video["upload_meta"]) if slot >= METADATA_LOCK_FROM
                               else upload_meta.validate_race(video["upload_meta"]))
-    res["structure"] = (race_studio.runtime_failures(video) + race_studio.music_loop_failures(video) + race_studio.voiceover_failures(video)
+    res["structure"] = (race_studio.runtime_failures(video) + race_studio.music_loop_failures(video) + race_studio.voiceover_failures(video) + race_studio.sip_failures(video)
                         + race_studio.camera_key_failures(video) + race_studio.music_pool_failures(video, fixture=pin["fixture"]))
     racers = video["race"]["racers"]
     entry = {"key": f"{video['race']['layout']}:{'|'.join(r['name'] for r in racers)}", "format": "race", "layout": video["race"]["layout"],

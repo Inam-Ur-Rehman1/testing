@@ -86,6 +86,32 @@ def voiceover_failures(video):
     return out
 
 
+SIP_DUR, SIP_MAX = 2.4, 5  # DarkLamp.tsx SIP.dur; owner Dec 21 2026 (2:49 PM PKT): 1–5 sips per video
+
+
+def sip_failures(video):
+    """Option 7 dialogue set (owner, Dec 21 2026, 2:46–2:50 PM PKT): race.set "option7" needs race.cup (A / B) and 1–5
+    race.sips; the figure beside the mug sips only while the OTHER figure is talking (the sip lands inside one of their
+    lines) and never while it speaks itself (0.3 s clear of its own lines on both sides)."""
+    r = video.get("race") or video
+    if r.get("set") is None:
+        return ["race.sips needs race.set \"option7\""] if r.get("sips") else []
+    if r.get("set") != "option7":
+        return [f"unknown dialogue set {r.get('set')!r}"]
+    cup, sips, vo = r.get("cup"), r.get("sips") or [], r.get("voiceover") or []
+    out = [] if cup in ("A", "B") else ["Option 7 needs race.cup A or B (who sits next to the mug)"]
+    if not 1 <= len(sips) <= SIP_MAX:
+        out.append(f"Option 7 needs 1–{SIP_MAX} sips, has {len(sips)}")
+    for s in sips:
+        own = [l for l in vo if l.get("speaker") == cup and l.get("at", 0) - 0.3 < s + SIP_DUR and s < l.get("at", 0) + l.get("dur", 0) + 0.3]
+        if own:
+            out.append(f"sip at {s} s overlaps the sipper's own line at {own[0].get('at')} s")
+        mid = s + 0.98
+        if not any(l.get("speaker") not in (cup, None) and l.get("at", 0) <= mid <= l.get("at", 0) + l.get("dur", 0) for l in vo):
+            out.append(f"sip at {s} s does not land while the other figure is talking")
+    return out
+
+
 CAM_KEY_MAX_Z = 1.9  # push-ins on reference-led pins only, at the source-verified beats; the owner asked for a visibly closer framing than the source scale (Dec 10)
 
 

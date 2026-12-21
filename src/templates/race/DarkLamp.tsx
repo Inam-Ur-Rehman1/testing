@@ -4,6 +4,7 @@ import { sans } from "../../fonts";
 import type { LayoutKit, Sfx } from "./kit";
 import type { RaceSpec } from "./spec";
 import { fr, STAGE_MID } from "./spec";
+import { BasementDefs, BasementLight, BasementRoom, Desk, FLOOR7, Folder, Pendant } from "./Basement";
 
 // Dark-lamp two-figure dialogue (Gemini assignment, Dec 21 2026, 3:46 AM PKT): one static 1× wide shot of a dark concrete
 // room under a single warm hanging lamp. Speaker A (left, dark grey, pleading open hand) and Speaker B (right, pitch-black
@@ -236,10 +237,10 @@ type Face = {
   glisten: number; // wet eyes
 };
 
-const Head: React.FC<{ x: number; look: Look; pose: Pose; face: Face; who: "A" | "B" }> = ({ x, look, pose, face, who }) => {
+const Head: React.FC<{ x: number; look: Look; pose: Pose; face: Face; who: "A" | "B"; y0?: number }> = ({ x, look, pose, face, who, y0 = HEAD_Y }) => {
   const d = look.dir;
   const cx = x + d * 8;
-  const cy = HEAD_Y + pose.breathe * 2.5 + pose.slump * 12 + pose.headDy;
+  const cy = y0 + pose.breathe * 2.5 + pose.slump * 12 + pose.headDy;
   const eyeRx = who === "A" ? 31 : 29;
   const eyeRy = who === "A" ? 37 : 33;
   const eyes: [number, number][] = [[cx + d * 4, cy - 18], [cx + d * 70, cy - 20]];
@@ -410,7 +411,10 @@ function phrases(r: RaceSpec): Phrase[] {
   return out;
 }
 
-const Subtitle: React.FC<{ r: RaceSpec; t: number }> = ({ r, t }) => {
+type Box = { left: number; top: number; width: number; size: number };
+const LAMP_BOX: Box = { left: 540 - 175, top: 1000, width: 350, size: 50 };
+
+const Subtitle: React.FC<{ r: RaceSpec; t: number; box?: Box }> = ({ r, t, box = LAMP_BOX }) => {
   const all = phrases(r);
   // frame 0 already shows the first phrase (dim until its words are spoken): the stakes read with the sound off
   const i = all.findIndex((p, k) => (k === 0 || t >= p.from - 0.05) && (k === all.length - 1 || t < all[k + 1].from - 0.05));
@@ -421,7 +425,7 @@ const Subtitle: React.FC<{ r: RaceSpec; t: number }> = ({ r, t }) => {
   if (isLast && t > l.at + l.dur + 0.6) return null; // the line's last phrase lingers briefly into the pause, then clears
   const appear = i === 0 ? 1 : clamp((t - p.from + 0.05) / 0.12);
   return (
-    <div style={{ position: "absolute", left: 540 - 175, top: 1000, width: 350, display: "flex", flexWrap: "wrap", justifyContent: "center", alignContent: "flex-start", columnGap: "0.26em", rowGap: 4, fontFamily: sans, fontWeight: 800, fontSize: 50, lineHeight: 1.12, textAlign: "center", opacity: appear, transform: `translateY(${(1 - appear) * 6}px)` }}>
+    <div style={{ position: "absolute", left: box.left, top: box.top, width: box.width, display: "flex", flexWrap: "wrap", justifyContent: "center", alignContent: "flex-start", columnGap: "0.26em", rowGap: 4, fontFamily: sans, fontWeight: 800, fontSize: box.size, lineHeight: 1.12, textAlign: "center", opacity: appear, transform: `translateY(${(1 - appear) * 6}px)` }}>
       {p.words.map((w, k) => {
         const on = t >= w.at - 0.02;
         const color = on ? (accentWord(r, w.text) ? "#f6c978" : "#ffffff") : "rgba(150,150,150,0.55)";
@@ -491,6 +495,9 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
     joy: 0.75 * relief,
     glisten: 0,
   };
+  if (r.set === "option7") {
+    return <Option7 r={r} t={t} aPose={aPose} bPose={bPose} aFace={aFace} bFace={bFace} raise={clamp(armRaise) * (1 - 0.6 * lookWin) + 0.3 * protest} sad={sad} tears={tears} />;
+  }
   const aHeadY = HEAD_Y + breatheA * 2.5 + slump * 12 + 6 * sad;
   const aEyeX = A_X + 8 + 70; // the eye nearer to the viewer's right = A's far eye (tear side)
   return (
@@ -514,9 +521,172 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   );
 };
 
-// no contact SFX: like the reference, the room is only the two voices over the piano
-function contacts(): Sfx[] {
-  return [];
+// ── Option 7: seated side-on across the desk (owner mandate, Dec 21 2026, 2:46–2:50 PM PKT) ────────────────────────────
+// Both figures sit at the desk ends, drawn at S7 around their chair feet. The one beside the plain mug (race.cup) takes 1–5
+// natural sips (race.sips, placed by scripts/dark-lamp-fixture.py inside the OTHER figure's lines), each with a soft sip and a
+// mug-down knock under the voice. The speaker's front hand rises into a small gesture while they talk (A: the open palm).
+const S7 = 0.95;
+const SEAT_X = { A: 280, B: 800 };
+const HEAD7 = 795; // unscaled seated head centre (neck 905)
+const FIG_FLOOR = 1330; // the figures' unscaled floor (chair and feet), drawn at FLOOR7 on screen
+const L1 = 118, L2 = 124; // upper arm, forearm
+export const SIP = { dur: 2.4, reach: 0.35, lift: 0.6, drinkFrom: 0.95, lowerFrom: 1.65, lower: 0.5, release: 2.15, sound: 0.98, set: 2.12 };
+
+type P2 = [number, number];
+const lerp2 = (a: P2, b: P2, k: number): P2 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+const rot = ([x, y]: P2, deg: number): P2 => { const a = (deg * Math.PI) / 180; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]; };
+// two-bone IK: the elbow for a shoulder → hand reach, bent toward `bend` (±1)
+function elbowOf(s: P2, h: P2, bend: number): P2 {
+  const dx = h[0] - s[0], dy = h[1] - s[1];
+  const raw = Math.hypot(dx, dy) || 1;
+  const d = clamp(raw, Math.abs(L1 - L2) + 1, L1 + L2 - 1);
+  const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+  const hh = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+  const ux = dx / raw, uy = dy / raw;
+  return [s[0] + ux * a - uy * hh * bend, s[1] + uy * a + ux * hh * bend];
+}
+
+// where a sip stands at time t: grip (hand on the mug), lift (mug at the lips), drink (the sip itself)
+export function sipAt(r: RaceSpec, t: number) {
+  for (const s of r.sips ?? []) {
+    const u = t - s;
+    if (u < 0 || u > SIP.dur) continue;
+    const grip = ease(u / SIP.reach) * (1 - ease((u - SIP.release) / (SIP.dur - SIP.release)));
+    const lift = ease((u - SIP.reach) / SIP.lift) * (1 - ease((u - SIP.lowerFrom) / SIP.lower));
+    const drink = win(u, SIP.drinkFrom, SIP.lowerFrom, 0.15);
+    return { grip, lift, drink };
+  }
+  return { grip: 0, lift: 0, drink: 0 };
+}
+
+const Mug: React.FC<{ c: P2; deg: number; d: 1 | -1; steam: number; t: number }> = ({ c, deg, d, steam, t }) => (
+  <g>
+    {steam > 0.01 && [0, 1].map((i) => {
+      const ph = (t * 0.35 + i * 0.5) % 1;
+      return <path key={i} d={`M ${c[0] - 8 + i * 14} ${c[1] - 36 - 40 * ph} q ${10 * Math.sin(t + i)} -14 0 -28 q -10 -12 2 -24`} stroke="#f3ece0" strokeWidth={5} strokeLinecap="round" fill="none" opacity={steam * 0.16 * Math.sin(Math.PI * ph)} />;
+    })}
+    <g transform={`translate(${c[0]} ${c[1]}) rotate(${deg})`}>
+      <path d={`M ${d * 27} -18 q ${d * 24} 2 ${d * 22} 18 q ${-d * 1} 14 ${-d * 22} 14`} stroke="#d9d1c1" strokeWidth={8} fill="none" strokeLinecap="round" />
+      <rect x={-27} y={-31} width={54} height={62} rx={7} fill="#e9e3d6" />
+      <rect x={d === 1 ? 6 : -27} y={-31} width={21} height={62} rx={6} fill="#b9b1a2" opacity={0.55} />
+      <ellipse cx={0} cy={-31} rx={27} ry={6} fill="#cfc7b7" />
+      <ellipse cx={0} cy={-30} rx={22} ry={4} fill="#4b3424" />
+    </g>
+  </g>
+);
+
+const Option7: React.FC<{ r: RaceSpec; t: number; aPose: Pose; bPose: Pose; aFace: Face; bFace: Face; raise: number; sad: number; tears: Line[] }> = ({ r, t, aPose, bPose, aFace, bFace, raise, sad, tears }) => {
+  const cup = r.cup ?? "A";
+  const sip = sipAt(r, t);
+  const talk = (who: "A" | "B") => lines(r).reduce((m, l) => (l.speaker === who ? Math.max(m, win(t, l.at - 0.15, l.at + l.dur + 0.1, 0.3)) : m), 0);
+  const fig = (who: "A" | "B") => {
+    const look = who === "A" ? A_LOOK : B_LOOK;
+    const pose0 = who === "A" ? aPose : bPose;
+    const face0 = who === "A" ? aFace : bFace;
+    const d = look.dir;
+    const x = SEAT_X[who];
+    const holds = cup === who;
+    const s = holds ? sip : { grip: 0, lift: 0, drink: 0 };
+    const pose: Pose = { ...pose0, headTilt: pose0.headTilt - d * 6 * s.drink - d * 2 * s.lift };
+    const face: Face = { ...face0, lid: Math.max(face0.lid, 0.55 * s.drink), lookY: face0.lookY - 0.3 * s.lift };
+    const by = pose.breathe * 2.5 + pose.slump * 10;
+    const neck: P2 = [x + d * 16, 905 + by];
+    const hip: P2 = [x - d * 18, 1128];
+    const shoulderF: P2 = [x + d * 22, 948 + by * 1.2];
+    const shoulderB: P2 = [x - d * 4, 952 + by * 1.2];
+    // the front hand: resting on the desk, gesturing while this figure talks, or lifting the mug
+    const g = who === "A" ? clamp(talk("A") * raise) : 0.6 * talk("B");
+    const rest: P2 = [x + d * 200, 1009];
+    const gest: P2 = who === "A" ? [x + d * 215, 930] : [x + d * 200, 975 + 6 * Math.sin(t * 2.1)];
+    const cupRest: P2 = [x + d * 240, 1004];
+    const gripRest: P2 = [cupRest[0] - d * 27, cupRest[1] + 6];
+    const tilt = -d * (46 + 8 * s.drink);
+    const rimOff = rot([0, -31], tilt);
+    const cupSip: P2 = [x + d * 60 - rimOff[0], HEAD7 + 46 - rimOff[1]];
+    const gripOff = rot([-d * 27, 6], tilt);
+    const handSip: P2 = [cupSip[0] + gripOff[0], cupSip[1] + gripOff[1]];
+    let hand: P2 = lerp2(rest, gest, ease(g));
+    if (holds) hand = s.lift > 0 ? lerp2(gripRest, handSip, s.lift) : lerp2(hand, gripRest, s.grip);
+    const cupC: P2 = holds ? lerp2(cupRest, cupSip, s.lift) : cupRest;
+    const elbowF = elbowOf(shoulderF, hand, d);
+    const backHand: P2 = [x + d * 96, 1116];
+    const elbowB = elbowOf(shoulderB, backHand, d);
+    const stroke = { stroke: look.body, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
+    const chair = "#1b1a1a";
+    const scale = `translate(${x * (1 - S7)} ${FLOOR7 - FIG_FLOOR * S7}) scale(${S7})`;
+    const back = (
+      <g transform={scale}>
+        {/* chair: seat, back post with a top rail, two legs */}
+        <rect x={Math.min(x - d * 82, x + d * 56)} y={1146} width={138} height={18} rx={4} fill={chair} />
+        <rect x={x - d * 82 - 8} y={898} width={16} height={FIG_FLOOR - 898} rx={4} fill={chair} />
+        <rect x={x - d * 82 - 12} y={892} width={24} height={60} rx={6} fill={chair} />
+        <rect x={x + d * 48 - 7} y={1160} width={14} height={FIG_FLOOR - 1160} fill={chair} />
+        <rect x={x - d * 82 - 8} y={898} width={4} height={FIG_FLOOR - 898} fill="#5a524a" opacity={0.35} />
+        {/* far leg, near leg */}
+        <path d={limb([[hip[0] + d * 8, hip[1] - 4], [x + d * 138, 1138], [x + d * 142, 1306]])} {...stroke} stroke={look.dir === 1 ? "#2f2e2d" : "#050505"} strokeWidth={46} />
+        <ellipse cx={x + d * 156} cy={1314} rx={32} ry={13} fill={look.dir === 1 ? "#2f2e2d" : "#050505"} />
+        <path d={limb([hip, [x + d * 152, 1148], [x + d * 156, 1310]])} {...stroke} strokeWidth={48} />
+        <ellipse cx={x + d * 172} cy={1318} rx={34} ry={14} fill={look.body} />
+        {/* far arm resting on the thigh, then the torso over it */}
+        <path d={limb([shoulderB, elbowB, backHand])} {...stroke} stroke={look.dir === 1 ? "#2f2e2d" : "#050505"} strokeWidth={38} />
+        <path d={limb([neck, [x + d * 4, 1012 + by * 0.6], hip])} {...stroke} strokeWidth={96} />
+      </g>
+    );
+    const aHeadY = HEAD7 + pose.breathe * 2.5 + pose.slump * 12 + (who === "A" ? 6 * sad : 0);
+    const front = (
+      <g transform={scale}>
+        <Head x={x} look={look} pose={pose} face={face} who={who} y0={HEAD7} />
+        {who === "A" && (
+          <g transform={`rotate(${pose.headTilt} ${x + 8} ${aHeadY + 60})`}>
+            {tears.map((l, k) => <Tear key={k} x={x + 8 + 70 + 16} y={aHeadY - 20 + 33} t={t} start={l.at + (k === 0 ? 0.3 : 0.6)} />)}
+          </g>
+        )}
+        {holds && <Mug c={cupC} deg={tilt * s.lift} d={d} steam={1 - s.lift} t={t} />}
+        <path d={limb([shoulderF, elbowF, hand])} {...stroke} strokeWidth={40} />
+        {who === "A" && g > 0.3 && !(holds && s.grip > 0) ? (
+          <g transform={`translate(${hand[0]} ${hand[1]}) rotate(${d * (-18 + 26 * (1 - g))})`} opacity={clamp((g - 0.3) / 0.25)}>
+            <ellipse cx={d * 22} cy={-4} rx={34} ry={14} fill={look.body} />
+            {[0, 1, 2, 3].map((i) => (
+              <path key={i} d={`M ${d * (30 + i * 8)} ${-8 + i * 3} q ${d * 18} ${-8 - i * 1.5} ${d * 30} ${-2 + i * 2}`} stroke={look.body} strokeWidth={12} strokeLinecap="round" fill="none" />
+            ))}
+            <path d={`M ${d * 6} -14 q ${d * 4} -20 ${d * 22} -26`} stroke={look.body} strokeWidth={12} strokeLinecap="round" fill="none" />
+          </g>
+        ) : null}
+        <circle cx={hand[0]} cy={hand[1] + 4} r={22} fill={look.body} />
+      </g>
+    );
+    return { back, front };
+  };
+  const A = fig("A");
+  const B = fig("B");
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, overflow: "hidden", background: "#0b0a09" }}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0 }}>
+        <BasementDefs t={t} />
+        <BasementRoom t={t} />
+        <ellipse cx={540} cy={FLOOR7 + 6} rx={420} ry={24} fill="#000" opacity={0.55} filter="url(#b7Soft)" />
+        {A.back}
+        {B.back}
+        <Desk />
+        <Folder x={cup === "A" ? 568 : 404} />
+        <BasementLight />
+        {A.front}
+        {B.front}
+        <Pendant t={t} />
+        <rect x={0} y={0} width={W} height={H} fill="url(#b7Vignette)" />
+      </svg>
+      <Subtitle r={r} t={t} box={{ left: 130, top: 1440, width: 820, size: 54 }} />
+    </div>
+  );
+};
+
+// the lamp room has no contact SFX (only the two voices over the piano); Option 7 adds a soft sip + mug-down per sip
+function contacts(r: RaceSpec): Sfx[] {
+  if (r.set !== "option7") return [];
+  return (r.sips ?? []).flatMap((s) => [
+    { name: "sip", at: fr(s + SIP.sound), volume: 0.3 },
+    { name: "mug-down", at: fr(s + SIP.set), volume: 0.22 },
+  ]);
 }
 
 export const darkLamp: LayoutKit = {

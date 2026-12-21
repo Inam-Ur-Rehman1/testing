@@ -1,0 +1,185 @@
+{
+  "id": "cg-first-year-without-him-claude",
+  "short": "first-year",
+  "reference": {
+    "id": "DhGPo-rxSw6",
+    "seconds": 107.79
+  },
+  "seconds": 108.0,
+  "title": "THE EMPTY CHAIR",
+  "seo_title": "The Empty Chair in Your First Year Without Him",
+  "description": "Everyone at the table is looking at the same chair. Say his name and tell the story. #grief #family #loss",
+  "hashtags": [
+    "#grief",
+    "#family",
+    "#loss"
+  ],
+  "tags": [
+    "grief",
+    "family",
+    "loss"
+  ],
+  "pinned_comment": "Is there an empty chair at your table this year?",
+  "music": {
+    "seed": 2114,
+    "semitones": -2,
+    "variant": "b"
+  },
+  "set": "option7",
+  "cup": "A",
+  "accent": [
+    "empty",
+    "chair",
+    "dinner",
+    "loudest",
+    "name",
+    "secret",
+    "same",
+    "love",
+    "shape",
+    "snoring",
+    "together",
+    "laugh"
+  ],
+  "lines": [
+    [
+      "A",
+      "Why do my eyes keep going back to one empty chair?"
+    ],
+    [
+      "B",
+      "Whose chair is it?"
+    ],
+    [
+      "A",
+      "My dad's. It's our first family dinner since we lost him.",
+      [
+        "sad"
+      ]
+    ],
+    [
+      "B",
+      "What's the room like tonight?"
+    ],
+    [
+      "A",
+      "Packed. Mom, my sister, the kids, the TV way too loud."
+    ],
+    [
+      "B",
+      "And you?"
+    ],
+    [
+      "A",
+      "All I can see is the one person who isn't here.",
+      [
+        "lookdown"
+      ]
+    ],
+    [
+      "B",
+      "A philosopher wrote about that exact feeling."
+    ],
+    [
+      "A",
+      "Who?",
+      [
+        "lookup",
+        "calm"
+      ]
+    ],
+    [
+      "B",
+      "Sartre, back in nineteen forty three. A crowded room, and all he noticed was the friend who never came."
+    ],
+    [
+      "A",
+      "So it's not only me."
+    ],
+    [
+      "B",
+      "One empty chair can be the loudest thing in a room."
+    ],
+    [
+      "A",
+      "He used to fall asleep in it after dinner... snoring right through the game. Now nobody sits there. Nobody says his name. We just talk about the food.",
+      [
+        "tear",
+        "sad"
+      ]
+    ],
+    [
+      "B",
+      "Why don't you say it?"
+    ],
+    [
+      "A",
+      "If I start, I'll ruin the whole night for everybody.",
+      [
+        "sigh"
+      ]
+    ],
+    [
+      "B",
+      "Can I tell you a secret about that table?"
+    ],
+    [
+      "A",
+      "What?",
+      [
+        "lookup"
+      ]
+    ],
+    [
+      "B",
+      "Everyone's staring at the same chair. Your mom, your sister... all waiting for someone else to say his name first. He's right there, and nobody's allowed to talk to him.",
+      [
+        "lower"
+      ]
+    ],
+    [
+      "A",
+      "They miss him too.",
+      [
+        "raise",
+        "calm"
+      ]
+    ],
+    [
+      "B",
+      "That isn't you failing to move on. That's love still holding his shape."
+    ],
+    [
+      "A",
+      "So what do I do?"
+    ],
+    [
+      "B",
+      "Say his name. Tell the snoring story."
+    ],
+    [
+      "A",
+      "And if everybody cries?",
+      [
+        "tear",
+        "sad"
+      ]
+    ],
+    [
+      "B",
+      "Then cry together for one minute. And he's back at the table."
+    ],
+    [
+      "A",
+      "He'd laugh at us... crying over his snoring.",
+      [
+        "relief",
+        "calm"
+      ]
+    ],
+    [
+      "B",
+      "Then let him laugh. Is there an empty chair at your table this year?"
+    ]
+  ]
+}
