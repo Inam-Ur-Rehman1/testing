@@ -52,6 +52,22 @@ def norm(text):
     return [w for w in re.sub(r"[^a-z' ]", " ", t).split() if w.strip("'")]
 
 
+CONTRACTIONS = {"don't": "do not", "doesn't": "does not", "didn't": "did not", "isn't": "is not", "aren't": "are not",
+                "wasn't": "was not", "can't": "cannot", "won't": "will not", "i'm": "i am", "you're": "you are",
+                "it's": "it is", "that's": "that is", "i'll": "i will", "i've": "i have", "you've": "you have"}
+
+
+def caption_of(l):
+    """The subtitle words DarkLamp.tsx draws: a Stage 2.5 caption override (`caption` + `caption_words`, e.g. "don't" shown
+    for a spoken "do not") or else the spoken words."""
+    return " ".join(w[0] for w in (l["caption_words"] if l.get("caption") and l.get("caption_words") else l.get("words", [])))
+
+
+def spoken(words):
+    """A caption's words as they are said: only a caption override may differ from tts_text, and only by contractions."""
+    return " ".join(CONTRACTIONS.get(w, w) for w in words).split()
+
+
 def load(path):
     p = path if os.path.isabs(path) else os.path.join(ROOT, path)
     return json.load(open(p, encoding="utf-8"))
@@ -62,7 +78,7 @@ def lock(video):
     lines, sips, cup = r["voiceover"], r.get("sips", []), r.get("cup")
     scenes, fails = [], []
     for i, l in enumerate(lines):
-        cap = " ".join(w[0] for w in l.get("words", []))
+        cap = caption_of(l)
         cue = [f"{'A (grey hero, left)' if l['speaker'] == 'A' else 'B (calm, right)'} speaks"
                + (" with an open palm" if l["speaker"] == "A" else " with a small hand gesture")]
         cue += [ACTS[a] for a in l.get("acts", []) if a in ACTS]
@@ -71,7 +87,7 @@ def lock(video):
                 cue.append(f"{cup} sips from the plain mug at {s:.2f} s (sip SFX {s + 0.98:.2f} s)")
         scenes.append({"scene_id": f"{i + 1:02d}", "speaker": l["speaker"], "start": l["at"], "duration_sec": l["dur"],
                        "tts_text": l["text"], "caption_text": cap, "visual_cue": "; ".join(cue)})
-        if norm(cap) != norm(l["text"]):
+        if spoken(norm(cap)) != spoken(norm(l["text"])):
             fails.append(f"scene {i + 1:02d}: caption_text differs from tts_text: {cap!r} vs {l['text']!r}")
     words = sum(len(norm(l["text"])) for l in lines)
     speech = sum(l["dur"] for l in lines)
@@ -128,9 +144,9 @@ def diff(video, master=None):
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
         segs, _ = model.transcribe(np.frombuffer(raw, np.float32), beam_size=5, language="en", condition_on_previous_text=False)
         asr = " ".join(s.text.strip() for s in segs)
-        cap = " ".join(w[0] for w in l.get("words", []))
+        cap = caption_of(l)
         a, b, c = norm(l["text"]), norm(asr), norm(cap)
-        ok = a == b == c
+        ok = a == b and spoken(c) == spoken(a)  # speech word for word; the caption may differ only by contractions
         rows.append(f"| {i + 1:02d} | {l['speaker']} | {l['text']} | {asr} | {'PASS' if ok else 'FAIL'} |")
         if not ok:
             fails.append(f"scene {i + 1:02d}: tts {' '.join(a)!r} / asr {' '.join(b)!r} / caption {' '.join(c)!r}")

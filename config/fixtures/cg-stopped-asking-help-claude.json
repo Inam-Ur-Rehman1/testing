@@ -1,0 +1,1311 @@
+{
+  "id": "cg-stopped-asking-help-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-stopped-asking-help-claude.mp3",
+  "title": "STOPPED ASKING",
+  "original": {
+    "assigned_by": "gemini",
+    "at": "2026-12-21T16:19+05:00",
+    "seconds": [
+      90,
+      95
+    ]
+  },
+  "race": {
+    "layout": "cg-stopped-asking-help-claude",
+    "seconds": 91.0,
+    "header": "",
+    "finish": 86.0,
+    "prompt_at": 86.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2117,
+      "track": "score-cg-stopped-asking-help-claude.mp3"
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.4,
+    "accent": [
+      "help",
+      "cheaper",
+      "guilt",
+      "loan",
+      "wall",
+      "strength",
+      "carry",
+      "safe",
+      "debt",
+      "borrowing",
+      "calm",
+      "receipts",
+      "honest",
+      "enough",
+      "quiet"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "B",
+        "text": "Why do you never ask anybody for help?",
+        "file": "stopped-asking-01.mp3",
+        "voice": "bm_george",
+        "speed": 0.92,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.21,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "708afde1234d",
+        "words": [
+          [
+            "Why",
+            0.15,
+            0.287
+          ],
+          [
+            "do",
+            0.287,
+            0.412
+          ],
+          [
+            "you",
+            0.412,
+            0.525
+          ],
+          [
+            "never",
+            0.525,
+            0.875
+          ],
+          [
+            "ask",
+            0.875,
+            1.45
+          ],
+          [
+            "anybody",
+            1.45,
+            2.087
+          ],
+          [
+            "for",
+            2.087,
+            2.3
+          ],
+          [
+            "help",
+            2.3,
+            3.025
+          ]
+        ]
+      },
+      {
+        "at": 5.91,
+        "speaker": "A",
+        "text": "Because doing it alone is cheaper.",
+        "file": "stopped-asking-02.mp3",
+        "voice": "am_michael",
+        "speed": 0.94,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 2.48,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "16cc5d4d11fb",
+        "words": [
+          [
+            "Because",
+            0.15,
+            0.488
+          ],
+          [
+            "doing",
+            0.488,
+            0.8
+          ],
+          [
+            "it",
+            0.8,
+            0.9
+          ],
+          [
+            "alone",
+            0.9,
+            1.3
+          ],
+          [
+            "is",
+            1.3,
+            1.475
+          ],
+          [
+            "cheaper",
+            1.475,
+            2.3
+          ]
+        ]
+      },
+      {
+        "at": 9.63,
+        "speaker": "B",
+        "text": "Cheaper than what?",
+        "file": "stopped-asking-03.mp3",
+        "voice": "bm_george",
+        "speed": 0.92,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.8,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "120475af5a0b",
+        "words": [
+          [
+            "Cheaper",
+            0.15,
+            0.688
+          ],
+          [
+            "than",
+            0.688,
+            0.913
+          ],
+          [
+            "what",
+            0.913,
+            1.625
+          ]
+        ]
+      },
+      {
+        "at": 12.67,
+        "speaker": "A",
+        "text": "Than paying it back for six months with guilt every time they sigh.",
+        "file": "stopped-asking-04.mp3",
+        "voice": "am_michael",
+        "speed": 0.94,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 4.62,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7833a5c074a6",
+        "words": [
+          [
+            "Than",
+            0.15,
+            0.3
+          ],
+          [
+            "paying",
+            0.3,
+            0.662
+          ],
+          [
+            "it",
+            0.662,
+            0.75
+          ],
+          [
+            "back",
+            0.75,
+            1.05
+          ],
+          [
+            "for",
+            1.05,
+            1.212
+          ],
+          [
+            "six",
+            1.212,
+            1.5
+          ],
+          [
+            "months",
+            1.5,
+            1.85
+          ],
+          [
+            "with",
+            1.85,
+            2.038
+          ],
+          [
+            "guilt",
+            2.038,
+            2.688
+          ],
+          [
+            "every",
+            2.688,
+            3.062
+          ],
+          [
+            "time",
+            3.062,
+            3.45
+          ],
+          [
+            "they",
+            3.45,
+            3.675
+          ],
+          [
+            "sigh",
+            3.675,
+            4.425
+          ]
+        ]
+      },
+      {
+        "at": 18.53,
+        "speaker": "B",
+        "text": "When did help start feeling like a debt?",
+        "file": "stopped-asking-05.mp3",
+        "voice": "bm_george",
+        "speed": 0.92,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.98,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "119df84181a9",
+        "words": [
+          [
+            "When",
+            0.15,
+            0.375
+          ],
+          [
+            "did",
+            0.375,
+            0.525
+          ],
+          [
+            "help",
+            0.525,
+            0.8
+          ],
+          [
+            "start",
+            0.8,
+            1.188
+          ],
+          [
+            "feeling",
+            1.188,
+            1.7
+          ],
+          [
+            "like",
+            1.7,
+            1.925
+          ],
+          [
+            "a",
+            1.925,
+            2.05
+          ],
+          [
+            "debt",
+            2.05,
+            2.8
+          ]
+        ]
+      },
+      {
+        "at": 23.81,
+        "speaker": "A",
+        "text": "The first time someone used my worst week against me in an argument.",
+        "file": "stopped-asking-06.mp3",
+        "voice": "am_michael",
+        "speed": 0.94,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sad",
+          "lookdown"
+        ],
+        "dur": 5.12,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ebd06d63f6d4",
+        "words": [
+          [
+            "The",
+            0.15,
+            0.262
+          ],
+          [
+            "first",
+            0.262,
+            0.6
+          ],
+          [
+            "time",
+            0.6,
+            1.212
+          ],
+          [
+            "someone",
+            1.212,
+            1.662
+          ],
+          [
+            "used",
+            1.662,
+            2.025
+          ],
+          [
+            "my",
+            2.025,
+            2.237
+          ],
+          [
+            "worst",
+            2.237,
+            2.612
+          ],
+          [
+            "week",
+            2.612,
+            2.875
+          ],
+          [
+            "against",
+            2.875,
+            3.3
+          ],
+          [
+            "me",
+            3.3,
+            3.663
+          ],
+          [
+            "in",
+            3.663,
+            3.762
+          ],
+          [
+            "an",
+            3.762,
+            3.9
+          ],
+          [
+            "argument",
+            3.9,
+            4.925
+          ]
+        ]
+      },
+      {
+        "at": 30.17,
+        "speaker": "B",
+        "text": "So you built a wall and called it strength.",
+        "file": "stopped-asking-07.mp3",
+        "voice": "bm_george",
+        "speed": 0.92,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.24,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "f8701ddb6cd9",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.3
+          ],
+          [
+            "you",
+            0.3,
+            0.425
+          ],
+          [
+            "built",
+            0.425,
+            0.725
+          ],
+          [
+            "a",
+            0.725,
+            0.838
+          ],
+          [
+            "wall",
+            0.838,
+            1.5
+          ],
+          [
+            "and",
+            1.5,
+            1.688
+          ],
+          [
+            "called",
+            1.688,
+            2.0
+          ],
+          [
+            "it",
+            2.0,
+            2.163
+          ],
+          [
+            "strength",
+            2.163,
+            3.05
+          ]
+        ]
+      },
+      {
+        "at": 34.65,
+        "speaker": "A",
+        "text": "Yeah. Nobody can drop you if you never hand them anything to carry.",
+        "file": "stopped-asking-08.mp3",
+        "voice": "am_michael",
+        "speed": 0.94,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 4.7,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "1c872a49cba8",
+        "words": [
+          [
+            "Yeah",
+            0.15,
+            0.575
+          ],
+          [
+            "Nobody",
+            0.662,
+            1.1
+          ],
+          [
+            "can",
+            1.1,
+            1.3
+          ],
+          [
+            "drop",
+            1.3,
+            1.675
+          ],
+          [
+            "you",
+            1.675,
+            2.062
+          ],
+          [
+            "if",
+            2.062,
+            2.225
+          ],
+          [
+            "you",
+            2.225,
+            2.35
+          ],
+          [
+            "never",
+            2.35,
+            2.65
+          ],
+          [
+            "hand",
+            2.65,
+            2.938
+          ],
+          [
+            "them",
+            2.938,
+            3.1
+          ],
+          [
+            "anything",
+            3.1,
+            3.5
+          ],
+          [
+            "to",
+            3.5,
+            3.638
+          ],
+          [
+            "carry",
+            3.638,
+            4.5
+          ]
+        ]
+      },
+      {
+        "at": 40.59,
+        "speaker": "B",
+        "text": "Wait. You helped three people move last year without keeping score.",
+        "file": "stopped-asking-09.mp3",
+        "voice": "bm_george",
+        "speed": 0.92,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.57,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "5de62809e9d3",
+        "words": [
+          [
+            "Wait",
+            0.15,
+            0.575
+          ],
+          [
+            "You",
+            0.65,
+            0.787
+          ],
+          [
+            "helped",
+            0.787,
+            1.038
+          ],
+          [
+            "three",
+            1.038,
+            1.275
+          ],
+          [
+            "people",
+            1.275,
+            1.65
+          ],
+          [
+            "move",
+            1.65,
+            1.95
+          ],
+          [
+            "last",
+            1.95,
+            2.325
+          ],
+          [
+            "year",
+            2.325,
+            2.712
+          ],
+          [
+            "without",
+            2.712,
+            3.1
+          ],
+          [
+            "keeping",
+            3.1,
+            3.525
+          ],
+          [
+            "score",
+            3.525,
+            4.375
+          ]
+        ]
+      },
+      {
+        "at": 46.4,
+        "speaker": "A",
+        "text": "That is different. I wanted them to feel safe.",
+        "file": "stopped-asking-10.mp3",
+        "voice": "am_michael",
+        "speed": 0.94,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup",
+          "calm"
+        ],
+        "dur": 3.32,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "2408c3b0bff2",
+        "words": [
+          [
+            "That",
+            0.15,
+            0.35
+          ],
+          [
+            "is",
+            0.35,
+            0.512
+          ],
+          [
+            "different",
+            0.512,
+            1.175
+          ],
+          [
+            "I",
+            1.275,
+            1.425
+          ],
+          [
+            "wanted",
+            1.425,
+            1.688
+          ],
+          [
+            "them",
+            1.688,
+            1.875
+          ],
+          [
+            "to",
+            1.875,
+            2.013
+          ],
+          [
+            "feel",
+            2.013,
+            2.325
+          ],
+          [
+            "safe",
+            2.325,
+            3.125
+          ]
+        ]
+      },
+      {
+        "at": 50.96,
+        "speaker": "B",
+        "text": "Then maybe help is not a debt. Maybe you were just borrowing from the wrong people.",
+        "file": "stopped-asking-11.mp3",
+        "voice": "bm_george",
+        "speed": 0.92,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 5.49,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b593342b914d",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.35
+          ],
+          [
+            "maybe",
+            0.35,
+            0.7
+          ],
+          [
+            "help",
+            0.7,
+            1.225
+          ],
+          [
+            "is",
+            1.225,
+            1.4
+          ],
+          [
+            "not",
+            1.4,
+            1.625
+          ],
+          [
+            "a",
+            1.625,
+            1.737
+          ],
+          [
+            "debt",
+            1.737,
+            2.375
+          ],
+          [
+            "Maybe",
+            2.487,
+            2.85
+          ],
+          [
+            "you",
+            2.85,
+            2.962
+          ],
+          [
+            "were",
+            2.962,
+            3.075
+          ],
+          [
+            "just",
+            3.075,
+            3.35
+          ],
+          [
+            "borrowing",
+            3.35,
+            3.9
+          ],
+          [
+            "from",
+            3.9,
+            4.062
+          ],
+          [
+            "the",
+            4.062,
+            4.175
+          ],
+          [
+            "wrong",
+            4.175,
+            4.5
+          ],
+          [
+            "people",
+            4.5,
+            5.3
+          ]
+        ]
+      },
+      {
+        "at": 57.69,
+        "speaker": "A",
+        "text": "How do I even know who is safe to ask?",
+        "file": "stopped-asking-12.mp3",
+        "voice": "am_michael",
+        "speed": 0.94,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 2.8,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d1e0712ab1ae",
+        "words": [
+          [
+            "How",
+            0.15,
+            0.312
+          ],
+          [
+            "do",
+            0.312,
+            0.412
+          ],
+          [
+            "I",
+            0.412,
+            0.55
+          ],
+          [
+            "even",
+            0.55,
+            0.85
+          ],
+          [
+            "know",
+            0.85,
+            1.125
+          ],
+          [
+            "who",
+            1.125,
+            1.3
+          ],
+          [
+            "is",
+            1.3,
+            1.438
+          ],
+          [
+            "safe",
+            1.438,
+            1.725
+          ],
+          [
+            "to",
+            1.725,
+            1.862
+          ],
+          [
+            "ask",
+            1.862,
+            2.6
+          ]
+        ]
+      },
+      {
+        "at": 61.73,
+        "speaker": "B",
+        "text": "Watch what happens after you say no once. Safe people stay calm. Scorekeepers keep receipts.",
+        "file": "stopped-asking-13.mp3",
+        "voice": "bm_george",
+        "speed": 0.92,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 7.03,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ace54fa94531",
+        "words": [
+          [
+            "Watch",
+            0.15,
+            0.425
+          ],
+          [
+            "what",
+            0.425,
+            0.575
+          ],
+          [
+            "happens",
+            0.575,
+            1.05
+          ],
+          [
+            "after",
+            1.05,
+            1.375
+          ],
+          [
+            "you",
+            1.375,
+            1.538
+          ],
+          [
+            "say",
+            1.538,
+            1.825
+          ],
+          [
+            "no",
+            1.825,
+            2.087
+          ],
+          [
+            "once",
+            2.087,
+            2.775
+          ],
+          [
+            "Safe",
+            2.925,
+            3.25
+          ],
+          [
+            "people",
+            3.25,
+            3.638
+          ],
+          [
+            "stay",
+            3.638,
+            3.987
+          ],
+          [
+            "calm",
+            3.987,
+            4.7
+          ],
+          [
+            "Scorekeepers",
+            4.825,
+            5.612
+          ],
+          [
+            "keep",
+            5.612,
+            5.9
+          ],
+          [
+            "receipts",
+            5.9,
+            6.825
+          ]
+        ]
+      },
+      {
+        "at": 71.06,
+        "speaker": "A",
+        "text": "So I do not have to carry all of this tonight?",
+        "file": "stopped-asking-14.mp3",
+        "voice": "am_michael",
+        "speed": 0.94,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "relief",
+          "lookup"
+        ],
+        "caption": "So I don't have to carry all of this tonight?",
+        "dur": 3.06,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c0093991ba71",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.262
+          ],
+          [
+            "I",
+            0.262,
+            0.375
+          ],
+          [
+            "do",
+            0.375,
+            0.5
+          ],
+          [
+            "not",
+            0.5,
+            0.725
+          ],
+          [
+            "have",
+            0.725,
+            0.925
+          ],
+          [
+            "to",
+            0.925,
+            1.062
+          ],
+          [
+            "carry",
+            1.062,
+            1.525
+          ],
+          [
+            "all",
+            1.525,
+            1.788
+          ],
+          [
+            "of",
+            1.788,
+            1.875
+          ],
+          [
+            "this",
+            1.875,
+            2.075
+          ],
+          [
+            "tonight",
+            2.075,
+            2.875
+          ]
+        ],
+        "caption_words": [
+          [
+            "So",
+            0.15,
+            0.262
+          ],
+          [
+            "I",
+            0.262,
+            0.375
+          ],
+          [
+            "don't",
+            0.375,
+            0.725
+          ],
+          [
+            "have",
+            0.725,
+            0.925
+          ],
+          [
+            "to",
+            0.925,
+            1.062
+          ],
+          [
+            "carry",
+            1.062,
+            1.525
+          ],
+          [
+            "all",
+            1.525,
+            1.788
+          ],
+          [
+            "of",
+            1.788,
+            1.875
+          ],
+          [
+            "this",
+            1.875,
+            2.075
+          ],
+          [
+            "tonight?",
+            2.075,
+            2.875
+          ]
+        ]
+      },
+      {
+        "at": 75.36,
+        "speaker": "B",
+        "text": "Not tonight. Start with one honest text and let someone show up.",
+        "file": "stopped-asking-15.mp3",
+        "voice": "bm_george",
+        "speed": 0.92,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.99,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "f98e4a316014",
+        "words": [
+          [
+            "Not",
+            0.15,
+            0.375
+          ],
+          [
+            "tonight",
+            0.375,
+            1.075
+          ],
+          [
+            "Start",
+            1.188,
+            1.575
+          ],
+          [
+            "with",
+            1.575,
+            1.762
+          ],
+          [
+            "one",
+            1.762,
+            2.062
+          ],
+          [
+            "honest",
+            2.062,
+            2.45
+          ],
+          [
+            "text",
+            2.45,
+            3.1
+          ],
+          [
+            "and",
+            3.1,
+            3.25
+          ],
+          [
+            "let",
+            3.25,
+            3.487
+          ],
+          [
+            "someone",
+            3.487,
+            3.925
+          ],
+          [
+            "show",
+            3.925,
+            4.225
+          ],
+          [
+            "up",
+            4.225,
+            4.8
+          ]
+        ]
+      },
+      {
+        "at": 81.59,
+        "speaker": "A",
+        "text": "Okay. I can try one sentence.",
+        "file": "stopped-asking-16.mp3",
+        "voice": "am_michael",
+        "speed": 0.94,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 2.64,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a89da0466534",
+        "words": [
+          [
+            "Okay",
+            0.15,
+            0.65
+          ],
+          [
+            "I",
+            0.7,
+            0.825
+          ],
+          [
+            "can",
+            0.825,
+            1.0
+          ],
+          [
+            "try",
+            1.0,
+            1.275
+          ],
+          [
+            "one",
+            1.275,
+            1.512
+          ],
+          [
+            "sentence",
+            1.512,
+            2.45
+          ]
+        ]
+      },
+      {
+        "at": 85.47,
+        "speaker": "B",
+        "text": "That is enough. Say it while the room is quiet.",
+        "file": "stopped-asking-17.mp3",
+        "voice": "bm_george",
+        "speed": 0.92,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.58,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a4566964e64f",
+        "words": [
+          [
+            "That",
+            0.15,
+            0.375
+          ],
+          [
+            "is",
+            0.375,
+            0.525
+          ],
+          [
+            "enough",
+            0.525,
+            1.175
+          ],
+          [
+            "Say",
+            1.3,
+            1.55
+          ],
+          [
+            "it",
+            1.55,
+            1.675
+          ],
+          [
+            "while",
+            1.675,
+            1.875
+          ],
+          [
+            "the",
+            1.875,
+            2.012
+          ],
+          [
+            "room",
+            2.012,
+            2.35
+          ],
+          [
+            "is",
+            2.35,
+            2.512
+          ],
+          [
+            "quiet",
+            2.512,
+            3.4
+          ]
+        ]
+      }
+    ],
+    "set": "option7",
+    "cup": "B",
+    "sip_lines": [
+      4,
+      8,
+      12
+    ],
+    "sips": [
+      13.02,
+      35.0,
+      58.04
+    ]
+  },
+  "seo_title": "Why I Stopped Asking Anyone for Help",
+  "pinned_comment": "When did you stop asking people for help?",
+  "scenes": [],
+  "hashtags": [
+    "#selfworth",
+    "#boundaries",
+    "#mentalhealth"
+  ],
+  "upload_meta": {
+    "title": "Why I Stopped Asking Anyone for Help",
+    "description": "Carrying everything alone feels safer until the weight gets too loud. Two voices talk about when asking for help stopped feeling free. #selfworth #boundaries #mentalhealth",
+    "tags": [
+      "self worth",
+      "boundaries",
+      "mental health",
+      "emotional honesty"
+    ],
+    "pinned_comment": "When did you stop asking people for help?"
+  },
+  "description": "Carrying everything alone feels safer until the weight gets too loud. Two voices talk about when asking for help stopped feeling free. #selfworth #boundaries #mentalhealth"
+}

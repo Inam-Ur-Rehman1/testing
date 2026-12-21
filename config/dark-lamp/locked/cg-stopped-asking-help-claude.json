@@ -1,0 +1,154 @@
+{
+  "id": "cg-stopped-asking-help-claude",
+  "source": "Gemini assignment, Daily Brief Section 3, Dec 21 2026 4:19 PM PKT (owner Stage 2.5 rule, 3:38 PM PKT)",
+  "target_seconds": [
+    90,
+    95
+  ],
+  "wpm_target": 140,
+  "sip_scenes": [
+    4,
+    8,
+    12
+  ],
+  "cup": "B",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "speaker": "B",
+      "duration_sec": 4,
+      "tts_text": "Why do you never ask anybody for help?",
+      "caption_text": "Why do you never ask anybody for help?",
+      "visual_cue": "Wide Option 7 basement shot; B leans forward slightly."
+    },
+    {
+      "scene_id": 2,
+      "speaker": "A",
+      "duration_sec": 4,
+      "tts_text": "Because doing it alone is cheaper.",
+      "caption_text": "Because doing it alone is cheaper.",
+      "visual_cue": "A looks down toward the desk folder, guarded posture."
+    },
+    {
+      "scene_id": 3,
+      "speaker": "B",
+      "duration_sec": 3,
+      "tts_text": "Cheaper than what?",
+      "caption_text": "Cheaper than what?",
+      "visual_cue": "B tilts head softly, curious."
+    },
+    {
+      "scene_id": 4,
+      "speaker": "A",
+      "duration_sec": 6,
+      "tts_text": "Than paying it back for six months with guilt every time they sigh.",
+      "caption_text": "Than paying it back for six months with guilt every time they sigh.",
+      "visual_cue": "A gestures lightly once. B takes Sip 1 silently with subtle sip SFX while A finishes."
+    },
+    {
+      "scene_id": 5,
+      "speaker": "B",
+      "duration_sec": 4,
+      "tts_text": "When did help start feeling like a debt?",
+      "caption_text": "When did help start feeling like a debt?",
+      "visual_cue": "Still camera, slight warm lamp glow shift.",
+      "note": "Stage 3.5 fix (Dec 21, 5:05 PM PKT): Gemini's 'like a loan?' is a sound-alike of 'like alone?' (scene 2 says 'doing it alone'), so Whisper heard 'alone' / 'lone' in every Kokoro reading tried (plain, a beat before 'loan', phoneme markup). 'a debt' reads back word for word and sets up scene 11 ('help is not a debt'). Gemini's original: 'When did help start feeling like a loan?'"
+    },
+    {
+      "scene_id": 6,
+      "speaker": "A",
+      "duration_sec": 6,
+      "tts_text": "The first time someone used my worst week against me in an argument.",
+      "caption_text": "The first time someone used my worst week against me in an argument.",
+      "visual_cue": "A eyes lower slightly; no sip during this emotional line."
+    },
+    {
+      "scene_id": 7,
+      "speaker": "B",
+      "duration_sec": 4,
+      "tts_text": "So you built a wall and called it strength.",
+      "caption_text": "So you built a wall and called it strength.",
+      "visual_cue": "B sits upright calmly; holds steady eye contact."
+    },
+    {
+      "scene_id": 8,
+      "speaker": "A",
+      "duration_sec": 6,
+      "tts_text": "Yeah. Nobody can drop you if you never hand them anything to carry.",
+      "caption_text": "Yeah. Nobody can drop you if you never hand them anything to carry.",
+      "visual_cue": "A exhales slowly. B takes Sip 2 silently with soft sip SFX during calm tail of line."
+    },
+    {
+      "scene_id": 9,
+      "speaker": "B",
+      "duration_sec": 5,
+      "tts_text": "Wait. You helped three people move last year without keeping score.",
+      "caption_text": "Wait. You helped three people move last year without keeping score.",
+      "visual_cue": "B leans slightly forward, warm tone."
+    },
+    {
+      "scene_id": 10,
+      "speaker": "A",
+      "duration_sec": 4,
+      "tts_text": "That is different. I wanted them to feel safe.",
+      "caption_text": "That is different. I wanted them to feel safe.",
+      "visual_cue": "A glances up at B, surprised."
+    },
+    {
+      "scene_id": 11,
+      "speaker": "B",
+      "duration_sec": 6,
+      "tts_text": "Then maybe help is not a debt. Maybe you were just borrowing from the wrong people.",
+      "caption_text": "Then maybe help is not a debt. Maybe you were just borrowing from the wrong people.",
+      "visual_cue": "Hold quiet emphasis on B; A listens intently without interrupting."
+    },
+    {
+      "scene_id": 12,
+      "speaker": "A",
+      "duration_sec": 5,
+      "tts_text": "How do I even know who is safe to ask?",
+      "caption_text": "How do I even know who is safe to ask?",
+      "visual_cue": "A softens posture. B takes Sip 3 silently with subtle sip SFX + gentle mug-down."
+    },
+    {
+      "scene_id": 13,
+      "speaker": "B",
+      "duration_sec": 6,
+      "tts_text": "Watch what happens after you say no once. Safe people stay calm. Scorekeepers keep receipts.",
+      "caption_text": "Watch what happens after you say no once. Safe people stay calm. Scorekeepers keep receipts.",
+      "visual_cue": "Clear crisp caption highlight on 'Safe people stay calm.'"
+    },
+    {
+      "scene_id": 14,
+      "speaker": "A",
+      "duration_sec": 4,
+      "tts_text": "So I do not have to carry all of this tonight?",
+      "caption_text": "So I don't have to carry all of this tonight?",
+      "visual_cue": "A relaxes shoulders; gentle eye line lift."
+    },
+    {
+      "scene_id": 15,
+      "speaker": "B",
+      "duration_sec": 5,
+      "tts_text": "Not tonight. Start with one honest text and let someone show up.",
+      "caption_text": "Not tonight. Start with one honest text and let someone show up.",
+      "visual_cue": "Gentle warm close, brass CoachFlow plaque crisp above center."
+    },
+    {
+      "scene_id": 16,
+      "speaker": "A",
+      "duration_sec": 4,
+      "tts_text": "Okay. I can try one sentence.",
+      "caption_text": "Okay. I can try one sentence.",
+      "visual_cue": "Soft subtle nod by A."
+    },
+    {
+      "scene_id": 17,
+      "speaker": "B",
+      "duration_sec": 4,
+      "tts_text": "That is enough. Say it while the room is quiet.",
+      "caption_text": "That is enough. Say it while the room is quiet.",
+      "visual_cue": "Hold final warm basement frame 0.8 s with full music tail."
+    }
+  ]
+}

@@ -97,6 +97,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "cg-parents-fighting-claude": darkLamp,
   "cg-always-sorry-first-claude": darkLamp,
   "cg-first-year-without-him-claude": darkLamp,
+  "cg-stopped-asking-help-claude": darkLamp,
   "cg-heavy-reps": heavyReps,
 };
 
