@@ -1,9 +1,9 @@
+import { sip } from "../lamp/sips";
 import React from 'react';
-import { Room } from '../lamp/Room';
+import { Room, Desk } from '../lamp/Room';
 import { Figure } from '../lamp/Figure';
 import { state, ramp } from '../lamp/timeline';
 import { stories } from './stories';
-import { Keepsake } from './Keepsake';
 
 export function Scene({ frame: f, story }: { frame: number; story: keyof typeof stories }) {
   const { turns, mouth, tears } = stories[story];
@@ -15,9 +15,9 @@ export function Scene({ frame: f, story }: { frame: number; story: keyof typeof 
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <Room />
-      {story !== 'Sorry' && <Keepsake sheets={story === 'Sheets'} />}
+      <Desk />
       <Figure f={f} left phone={phone} smile={story === 'Chair' ? ramp(f, 94*60, 97*60) : 0} emotion={emotion} open={left} tear={tear} />
-      <Figure f={f} left={false} open={right} tear={0} />
+      <Figure f={f} left={false} drink={sip(f, story, t.who)} open={right} tear={0} />
       <g fontFamily="DejaVu Sans, sans-serif" fontWeight="bold" fontSize="53" textAnchor="middle">
         {page.lines.map((ids, row) => (
           <text

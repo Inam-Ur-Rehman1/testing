@@ -1,15 +1,15 @@
 [
   [0, 5, "A", "How can one empty chair\ntake up the whole room?"],
   [5, 8, "B", "Was it just you and\nyour mom?"],
-  [8, 13, "A", "There were twelve of us.\nChristmas dinner.\n\nKids everywhere."],
+  [8, 13, "A", "There were twelve of us.\nSunday dinner.\n\nKids everywhere."],
   [13, 16, "B", "And you kept looking at\nthat chair."],
   [16, 21, "A", "I even put a fork there. I\nhad to take it back."],
   [21, 23, "B", "Whose place was it?"],
-  [23, 28, "A", "Dad's. Our first\nChristmas without him."],
+  [23, 28, "A", "Dad's. Our first year\nwithout him."],
   [28, 31, "B", "What would he have\nbeen doing?"],
-  [31, 36, "A", "Cutting the turkey.\nTelling us he knew what\n\nhe was doing."],
+  [31, 36, "A", "Slicing the roast. Telling\nus he knew what he\n\nwas doing."],
   [36, 38, "B", "Did he?"],
-  [38, 42, "A", "He'd have it upside down\nfor a start."],
+  [38, 42, "A", "He'd be holding the knife\nupside down."],
   [42, 44, "B", "I saw that smile."],
   [44, 49, "A", "That's the first time I've\ntold that story all day."],
   [49, 51, "B", "How come?"],
@@ -22,8 +22,8 @@
   [77, 79, "A", "What?"],
   [79, 84, "B", "She might remember\nsomething about him\n\nyou've never heard."],
   [84, 90, "A", "I found his apron this\nmorning. It still smells\n\nlike smoke."],
-  [90, 95, "B", "Take it downstairs. Ask\nher about the turkey."],
-  [95, 101, "A", "She'll tell you about the\nyear he cooked it with\n\nthe bag inside."],
+  [90, 95, "B", "Take it downstairs. Ask\nher about the roast."],
+  [95, 101, "A", "She'll tell you about the\ntime he served it with\n\nthe string still on."],
   [101, 103, "B", "There's your opening."],
-  [103, 108, "A", "Mom? Remember Dad's\nfirst turkey?"]
+  [103, 108, "A", "Mom? Remember Dad's\nfirst roast?"]
 ]

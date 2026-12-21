@@ -30,6 +30,23 @@ speech.py, score.py and master.py in this folder in that order, passing
 that directory to each. The phonemes match script.json in spoken order.
 Always pair the generated sync.json with its own master.
 
-[Matched 90-second mix](https://drive.google.com/file/d/1jOCW4dYgDdmX9ImmiPiHGGs2-8j_zoaj/view)
-SHA-256: c723bf3c545693c2b9aa1363107a7c26d436c2f0a03e1d627547dc5030acf496.
-Measured −13.98 LUFS and −3.63 dBTP before AAC.
+[Matched 90-second mix](https://drive.google.com/file/d/193TPqMPO0PKoWsKMQjgPiX4SwTpClrXz/view)
+SHA-256: 84e09e814b04e7faf78fbb4a9d8789b0d6b994bfac09f231375c83ac1c3db750.
+Measured −13.98 LUFS and −3.42 dBTP before AAC.
+
+
+## Option 7 picture and audio
+
+A admits feeling invisible even on his birthday. The dark room isolates the small lit phone and leaves B’s reaction visible.
+
+Use the seated basement set with the brass CoachFlow plaque, green lamp,
+folder and plain mug. B raises the mug twice during A’s speech. The linked
+FLAC already includes both sip sounds. Mux once at frame zero.
+
+After regenerating a dry dialogue and score master, run the following from
+the editorial directory, using the matching story name and distinct paths.
+Inspect the two lifts at the times in lamp/sips.json and measure the encoded master.
+
+```sh
+python3 lamp/mix_sips.py Phone Phone-dry.flac Phone-option7.flac
+```
