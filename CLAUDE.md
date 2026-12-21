@@ -284,6 +284,15 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   notice in `docs/voice-attribution.md` + `LICENSES/Kokoro-82M-Apache-2.0.txt`. Scores: arrangements of the approved Dec 17
   piano score (`score-<id>.mp3`, own key per video, manifest row with `reused_from`). Tags never use "healing" (medical gate).
 - Stagger: one dark-lamp upload per day, never the same theme back to back — pin and merge one video per day.
+- **Option 7 set (owner, Dec 21 2026, 2:46–2:50 PM PKT) — mandatory for every new / not-yet-rendered dialogue:** script
+  `"set": "option7"` + `"cup": "A" | "B"` → `Basement.tsx` (seated side-on across a worn desk, green metal pendant, legible brass
+  "CoachFlow" plaque below it, burgundy paint over aged cream tiles, pipes, a fan on a filing cabinet, a folder and a plain mug).
+  The figure beside the mug takes 1–5 sips (`race.sips`, placed by `dark-lamp-fixture.py` only inside the other figure's calm
+  lines), each with the synthesized `sip` + `mug-down` SFX under the voice; `race_studio.sip_failures` gates it
+  (`tests/test_option7_set.py`). Storyboards: `docs/storyboards/<id>.md`.
+- **Content (owner, Dec 21 2026, 2:35 PM PKT):** zero drinks / alcohol and zero religious content (no religious holidays) in
+  scripts, captions, metadata, props or music; the mug is plain and never named. All `cg-first-christmas-*` cuts are cancelled
+  (Claude's was replaced by the secular `cg-first-year-without-him-claude`).
 
 ## Retired voiced format (until 2026-12-03; render with `--format voiced`) — 4 archetypes × 11 metaphors
 The sections below — through "Topic pool & schemas" — describe the voiced format; they still apply to any voiced video.

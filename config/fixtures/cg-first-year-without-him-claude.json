@@ -1,17 +1,17 @@
 {
-  "id": "cg-first-christmas-claude",
+  "id": "cg-first-year-without-him-claude",
   "template": "race",
   "format": "race",
   "voice": "kokoro",
   "palette": "warm-amber",
-  "audio": "score-cg-first-christmas-claude.mp3",
+  "audio": "score-cg-first-year-without-him-claude.mp3",
   "title": "THE EMPTY CHAIR",
   "reference": {
     "id": "DhGPo-rxSw6",
     "seconds": 107.79
   },
   "race": {
-    "layout": "cg-first-christmas-claude",
+    "layout": "cg-first-year-without-him-claude",
     "seconds": 108.0,
     "header": "",
     "finish": 103.0,
@@ -33,7 +33,7 @@
     ],
     "music": {
       "seed": 2114,
-      "track": "score-cg-first-christmas-claude.mp3"
+      "track": "score-cg-first-year-without-him-claude.mp3"
     },
     "sfx_pack": {
       "swap": [
@@ -47,7 +47,7 @@
     "accent": [
       "empty",
       "chair",
-      "christmas",
+      "dinner",
       "loudest",
       "name",
       "secret",
@@ -63,7 +63,7 @@
         "at": 0.4,
         "speaker": "A",
         "text": "Why do my eyes keep going back to one empty chair?",
-        "file": "first-christmas-01.mp3",
+        "file": "first-year-01.mp3",
         "voice": "am_michael",
         "speed": 1.04,
         "voice_name": "Kokoro Michael",
@@ -131,10 +131,10 @@
         ]
       },
       {
-        "at": 4.31,
+        "at": 4.29,
         "speaker": "B",
         "text": "Whose chair is it?",
-        "file": "first-christmas-02.mp3",
+        "file": "first-year-02.mp3",
         "voice": "bm_george",
         "speed": 1.0,
         "voice_name": "Kokoro George",
@@ -167,10 +167,10 @@
         ]
       },
       {
-        "at": 6.88,
+        "at": 6.82,
         "speaker": "A",
-        "text": "My dad's. This is our first Christmas without him.",
-        "file": "first-christmas-03.mp3",
+        "text": "My dad's. It's our first family dinner since we lost him.",
+        "file": "first-year-03.mp3",
         "voice": "am_michael",
         "speed": 1.04,
         "voice_name": "Kokoro Michael",
@@ -178,63 +178,73 @@
         "acts": [
           "sad"
         ],
-        "dur": 3.63,
+        "dur": 4.1,
         "model": "kokoro-82m",
         "licence": "commercial:apache-2.0",
-        "hash": "366c5ae47649",
+        "hash": "0967097ccf0b",
         "words": [
           [
             "My",
             0.15,
-            0.338
+            0.363
           ],
           [
             "dad's",
-            0.338,
-            1.075
+            0.363,
+            1.1
           ],
           [
-            "This",
-            1.213,
-            1.45
-          ],
-          [
-            "is",
-            1.45,
-            1.562
+            "It's",
+            1.225,
+            1.413
           ],
           [
             "our",
-            1.562,
-            1.713
+            1.413,
+            1.562
           ],
           [
             "first",
-            1.713,
-            2.062
+            1.562,
+            1.912
           ],
           [
-            "Christmas",
-            2.062,
-            2.55
+            "family",
+            1.912,
+            2.325
           ],
           [
-            "without",
-            2.55,
-            2.875
+            "dinner",
+            2.325,
+            2.625
+          ],
+          [
+            "since",
+            2.625,
+            2.85
+          ],
+          [
+            "we",
+            2.85,
+            3.0
+          ],
+          [
+            "lost",
+            3.0,
+            3.337
           ],
           [
             "him",
-            2.875,
-            3.45
+            3.337,
+            3.9
           ]
         ]
       },
       {
-        "at": 11.0,
+        "at": 11.39,
         "speaker": "B",
         "text": "What's the room like tonight?",
-        "file": "first-christmas-04.mp3",
+        "file": "first-year-04.mp3",
         "voice": "bm_george",
         "speed": 1.0,
         "voice_name": "Kokoro George",
@@ -272,10 +282,10 @@
         ]
       },
       {
-        "at": 13.87,
+        "at": 14.24,
         "speaker": "A",
         "text": "Packed. Mom, my sister, the kids, the TV way too loud.",
-        "file": "first-christmas-05.mp3",
+        "file": "first-year-05.mp3",
         "voice": "am_michael",
         "speed": 1.04,
         "voice_name": "Kokoro Michael",
@@ -343,10 +353,10 @@
         ]
       },
       {
-        "at": 18.44,
+        "at": 18.79,
         "speaker": "B",
         "text": "And you?",
-        "file": "first-christmas-06.mp3",
+        "file": "first-year-06.mp3",
         "voice": "bm_george",
         "speed": 1.0,
         "voice_name": "Kokoro George",
@@ -369,10 +379,10 @@
         ]
       },
       {
-        "at": 20.41,
+        "at": 20.72,
         "speaker": "A",
         "text": "All I can see is the one person who isn't here.",
-        "file": "first-christmas-07.mp3",
+        "file": "first-year-07.mp3",
         "voice": "am_michael",
         "speed": 1.04,
         "voice_name": "Kokoro Michael",
@@ -443,10 +453,10 @@
         ]
       },
       {
-        "at": 24.43,
+        "at": 24.72,
         "speaker": "B",
         "text": "A philosopher wrote about that exact feeling.",
-        "file": "first-christmas-08.mp3",
+        "file": "first-year-08.mp3",
         "voice": "bm_george",
         "speed": 1.0,
         "voice_name": "Kokoro George",
@@ -494,10 +504,10 @@
         ]
       },
       {
-        "at": 28.66,
+        "at": 28.93,
         "speaker": "A",
         "text": "Who?",
-        "file": "first-christmas-09.mp3",
+        "file": "first-year-09.mp3",
         "voice": "am_michael",
         "speed": 1.04,
         "voice_name": "Kokoro Michael",
@@ -519,18 +529,18 @@
         ]
       },
       {
-        "at": 29.88,
+        "at": 30.13,
         "speaker": "B",
-        "text": "Sartre, back in nineteen forty three. A crowded cafe, and all he noticed was the friend who never came.",
-        "file": "first-christmas-10.mp3",
+        "text": "Sartre, back in nineteen forty three. A crowded room, and all he noticed was the friend who never came.",
+        "file": "first-year-10.mp3",
         "voice": "bm_george",
         "speed": 1.0,
         "voice_name": "Kokoro George",
         "gain": 3.0,
-        "dur": 7.31,
+        "dur": 7.13,
         "model": "kokoro-82m",
         "licence": "commercial:apache-2.0",
-        "hash": "a906ef7117e7",
+        "hash": "69c68210b334",
         "words": [
           [
             "Sartre",
@@ -560,80 +570,80 @@
           [
             "three",
             1.887,
-            2.575
+            2.55
           ],
           [
             "A",
-            2.688,
-            2.812
+            2.663,
+            2.788
           ],
           [
             "crowded",
-            2.812,
-            3.262
+            2.788,
+            3.225
           ],
           [
-            "cafe",
-            3.262,
-            3.9
+            "room",
+            3.225,
+            3.75
           ],
           [
             "and",
-            4.025,
-            4.15
+            3.85,
+            3.975
           ],
           [
             "all",
-            4.15,
-            4.35
+            3.975,
+            4.175
           ],
           [
             "he",
-            4.35,
-            4.475
+            4.175,
+            4.3
           ],
           [
             "noticed",
-            4.475,
-            5.163
+            4.3,
+            4.988
           ],
           [
             "was",
-            5.163,
-            5.375
+            4.988,
+            5.2
           ],
           [
             "the",
-            5.375,
-            5.513
+            5.2,
+            5.338
           ],
           [
             "friend",
-            5.513,
-            5.95
+            5.338,
+            5.775
           ],
           [
             "who",
-            5.95,
-            6.1
+            5.775,
+            5.925
           ],
           [
             "never",
-            6.1,
-            6.388
+            5.925,
+            6.213
           ],
           [
             "came",
-            6.388,
-            7.125
+            6.213,
+            6.95
           ]
         ]
       },
       {
-        "at": 37.68,
+        "at": 37.73,
         "speaker": "A",
         "text": "So it's not only me.",
-        "file": "first-christmas-11.mp3",
+        "file": "first-year-11.mp3",
         "voice": "am_michael",
         "speed": 1.04,
         "voice_name": "Kokoro Michael",
@@ -671,10 +681,10 @@
         ]
       },
       {
-        "at": 40.0,
+        "at": 40.03,
         "speaker": "B",
         "text": "One empty chair can be the loudest thing in a room.",
-        "file": "first-christmas-12.mp3",
+        "file": "first-year-12.mp3",
         "voice": "bm_george",
         "speed": 1.0,
         "voice_name": "Kokoro George",
@@ -742,10 +752,10 @@
         ]
       },
       {
-        "at": 44.45,
+        "at": 44.44,
         "speaker": "A",
         "text": "He used to fall asleep in it after dinner... snoring right through the game. Now nobody sits there. Nobody says his name. We just talk about the food.",
-        "file": "first-christmas-13.mp3",
+        "file": "first-year-13.mp3",
         "voice": "am_michael",
         "speed": 1.04,
         "voice_name": "Kokoro Michael",
@@ -902,10 +912,10 @@
         ]
       },
       {
-        "at": 54.86,
+        "at": 54.81,
         "speaker": "B",
         "text": "Why don't you say it?",
-        "file": "first-christmas-14.mp3",
+        "file": "first-year-14.mp3",
         "voice": "bm_george",
         "speed": 1.0,
         "voice_name": "Kokoro George",
@@ -943,10 +953,10 @@
         ]
       },
       {
-        "at": 57.24,
+        "at": 57.15,
         "speaker": "A",
-        "text": "If I start, I'll wreck Christmas for everybody.",
-        "file": "first-christmas-15.mp3",
+        "text": "If I start, I'll ruin the whole night for everybody.",
+        "file": "first-year-15.mp3",
         "voice": "am_michael",
         "speed": 1.04,
         "voice_name": "Kokoro Michael",
@@ -954,10 +964,10 @@
         "acts": [
           "sigh"
         ],
-        "dur": 3.19,
+        "dur": 3.53,
         "model": "kokoro-82m",
         "licence": "commercial:apache-2.0",
-        "hash": "2b85d638c663",
+        "hash": "5655424d157a",
         "words": [
           [
             "If",
@@ -972,40 +982,50 @@
           [
             "start",
             0.438,
-            0.95
+            1.0
           ],
           [
             "I'll",
-            1.025,
-            1.225
+            1.1,
+            1.312
           ],
           [
-            "wreck",
-            1.225,
-            1.475
+            "ruin",
+            1.312,
+            1.65
           ],
           [
-            "Christmas",
-            1.475,
-            1.925
+            "the",
+            1.65,
+            1.75
+          ],
+          [
+            "whole",
+            1.75,
+            2.0
+          ],
+          [
+            "night",
+            2.0,
+            2.275
           ],
           [
             "for",
-            1.925,
-            2.088
+            2.275,
+            2.438
           ],
           [
             "everybody",
-            2.088,
-            3.0
+            2.438,
+            3.35
           ]
         ]
       },
       {
-        "at": 61.04,
+        "at": 61.25,
         "speaker": "B",
         "text": "Can I tell you a secret about that table?",
-        "file": "first-christmas-16.mp3",
+        "file": "first-year-16.mp3",
         "voice": "bm_george",
         "speed": 1.0,
         "voice_name": "Kokoro George",
@@ -1063,10 +1083,10 @@
         ]
       },
       {
-        "at": 64.72,
+        "at": 64.91,
         "speaker": "A",
         "text": "What?",
-        "file": "first-christmas-17.mp3",
+        "file": "first-year-17.mp3",
         "voice": "am_michael",
         "speed": 1.04,
         "voice_name": "Kokoro Michael",
@@ -1087,10 +1107,10 @@
         ]
       },
       {
-        "at": 66.02,
+        "at": 66.19,
         "speaker": "B",
         "text": "Everyone's staring at the same chair. Your mom, your sister... all waiting for someone else to say his name first. He's right there, and nobody's allowed to talk to him.",
-        "file": "first-christmas-18.mp3",
+        "file": "first-year-18.mp3",
         "voice": "bm_george",
         "speed": 1.0,
         "voice_name": "Kokoro George",
@@ -1256,10 +1276,10 @@
         ]
       },
       {
-        "at": 77.3,
+        "at": 77.45,
         "speaker": "A",
         "text": "They miss him too.",
-        "file": "first-christmas-19.mp3",
+        "file": "first-year-19.mp3",
         "voice": "am_michael",
         "speed": 1.04,
         "voice_name": "Kokoro Michael",
@@ -1296,10 +1316,10 @@
         ]
       },
       {
-        "at": 79.38,
+        "at": 79.51,
         "speaker": "B",
         "text": "That isn't you failing to move on. That's love still holding his shape.",
-        "file": "first-christmas-20.mp3",
+        "file": "first-year-20.mp3",
         "voice": "bm_george",
         "speed": 1.0,
         "voice_name": "Kokoro George",
@@ -1377,10 +1397,10 @@
         ]
       },
       {
-        "at": 84.47,
+        "at": 84.58,
         "speaker": "A",
         "text": "So what do I do?",
-        "file": "first-christmas-21.mp3",
+        "file": "first-year-21.mp3",
         "voice": "am_michael",
         "speed": 1.04,
         "voice_name": "Kokoro Michael",
@@ -1418,10 +1438,10 @@
         ]
       },
       {
-        "at": 86.61,
+        "at": 86.7,
         "speaker": "B",
         "text": "Say his name. Tell the snoring story.",
-        "file": "first-christmas-22.mp3",
+        "file": "first-year-22.mp3",
         "voice": "bm_george",
         "speed": 1.0,
         "voice_name": "Kokoro George",
@@ -1469,10 +1489,10 @@
         ]
       },
       {
-        "at": 90.3,
+        "at": 90.35,
         "speaker": "A",
         "text": "And if everybody cries?",
-        "file": "first-christmas-23.mp3",
+        "file": "first-year-23.mp3",
         "voice": "am_michael",
         "speed": 1.04,
         "voice_name": "Kokoro Michael",
@@ -1509,10 +1529,10 @@
         ]
       },
       {
-        "at": 92.92,
+        "at": 92.93,
         "speaker": "B",
         "text": "Then cry together for one minute. And he's back at the table.",
-        "file": "first-christmas-24.mp3",
+        "file": "first-year-24.mp3",
         "voice": "bm_george",
         "speed": 1.0,
         "voice_name": "Kokoro George",
@@ -1585,10 +1605,10 @@
         ]
       },
       {
-        "at": 97.81,
+        "at": 97.78,
         "speaker": "A",
         "text": "He'd laugh at us... crying over his snoring.",
-        "file": "first-christmas-25.mp3",
+        "file": "first-year-25.mp3",
         "voice": "am_michael",
         "speed": 1.04,
         "voice_name": "Kokoro Michael",
@@ -1645,10 +1665,10 @@
         ]
       },
       {
-        "at": 101.33,
+        "at": 101.28,
         "speaker": "B",
         "text": "Then let him laugh. Is there an empty chair at your table this year?",
-        "file": "first-christmas-26.mp3",
+        "file": "first-year-26.mp3",
         "voice": "bm_george",
         "speed": 1.0,
         "voice_name": "Kokoro George",
@@ -1730,25 +1750,33 @@
           ]
         ]
       }
+    ],
+    "set": "option7",
+    "cup": "A",
+    "sips": [
+      25.07,
+      40.38,
+      61.6,
+      87.05
     ]
   },
-  "seo_title": "The Empty Chair at Your First Christmas Without Him",
+  "seo_title": "The Empty Chair in Your First Year Without Him",
   "pinned_comment": "Is there an empty chair at your table this year?",
   "scenes": [],
   "hashtags": [
     "#grief",
     "#family",
-    "#christmas"
+    "#loss"
   ],
   "upload_meta": {
-    "title": "The Empty Chair at Your First Christmas Without Him",
-    "description": "Everyone at the table is looking at the same chair. Say his name and tell the story. #grief #family #christmas",
+    "title": "The Empty Chair in Your First Year Without Him",
+    "description": "Everyone at the table is looking at the same chair. Say his name and tell the story. #grief #family #loss",
     "tags": [
       "grief",
       "family",
-      "christmas"
+      "loss"
     ],
     "pinned_comment": "Is there an empty chair at your table this year?"
   },
-  "description": "Everyone at the table is looking at the same chair. Say his name and tell the story. #grief #family #christmas"
+  "description": "Everyone at the table is looking at the same chair. Say his name and tell the story. #grief #family #loss"
 }

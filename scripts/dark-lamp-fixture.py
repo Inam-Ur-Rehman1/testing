@@ -19,6 +19,12 @@ VOICES = {"A": ("am_michael", "Kokoro Michael"), "B": ("bm_george", "Kokoro Geor
 SPEED = {"A": 1.04, "B": 1.0}
 START, TAIL, MIN_GAP = 0.4, 2.0, 0.3
 HEAVY = {"tear", "sad", "sigh", "lookdown", "relief"}
+# Option 7 sips (owner, Dec 21 2026, 2:49 PM PKT): the figure beside the mug (`cup`) sips only while the OTHER figure talks,
+# 1–5 sips per video. Each takes SIP_DUR s (DarkLamp.tsx SIP.dur) and starts SIP_LEAD s into a calm line of the other
+# speaker that runs >= SIP_MIN s; never during a tear / sad / sigh / lookdown / lower beat or 7 s after a tear, never in the
+# first 3 s or the closing 8 s, and it ends >= 0.3 s before the sipper's next line. Up to SIPS, spread at 1/5 … 4/5 of the runtime.
+SIP_DUR, SIP_LEAD, SIP_MIN, SIPS = 2.4, 0.35, 3.0, 4
+NO_SIP = HEAVY | {"lower", "protest"}
 
 
 def build(spec, old):
@@ -50,10 +56,35 @@ def build(spec, old):
                  "music": {"seed": spec["music"]["seed"], "track": f"score-{spec['id']}.mp3"},
                  "sfx_pack": {"swap": ["soft-pop", "chime", "air-whoosh"]}, "open_hit": 0,
                  "master_trim_db": (old or {}).get("race", {}).get("master_trim_db", 0.0),
-                 "accent": spec["accent"], "voiceover": lines},
+                 "accent": spec["accent"], "voiceover": lines,
+                 **({"set": spec["set"], "cup": spec.get("cup", "A")} if spec.get("set") else {})},
         "seo_title": spec["seo_title"], "pinned_comment": spec["pinned_comment"], "scenes": [],
         "hashtags": spec["hashtags"], "upload_meta": meta, "description": spec["description"],
     }
+
+
+def place_sips(race):
+    """race.sips for an Option 7 set (race.set == "option7"), from the voiced timeline."""
+    if race.get("set") != "option7":
+        race.pop("sips", None)
+        return
+    lines, T, cup = race["voiceover"], race["seconds"], race.get("cup", "A")
+    if any("dur" not in l for l in lines):
+        return
+    tears = [l["at"] for l in lines if "tear" in l.get("acts", [])]
+    cands = []
+    for i, l in enumerate(lines):
+        s0 = l["at"] + SIP_LEAD
+        nxt = next((n["at"] for n in lines[i + 1:] if n["speaker"] == cup), T)
+        if (l["speaker"] != cup and l["dur"] >= SIP_MIN and not set(l.get("acts", [])) & NO_SIP and s0 >= 3
+                and s0 + SIP_DUR <= T - 8 and s0 + SIP_DUR <= nxt - 0.3 and not any(0 <= s0 - a < 7 for a in tears)):
+            cands.append(round(s0, 2))
+    picked = []
+    for k in range(1, SIPS + 1):
+        left = [c for c in cands if c not in picked and all(abs(c - p) >= 8 for p in picked)]
+        if left:
+            picked.append(min(left, key=lambda c: abs(c - T * k / (SIPS + 1))))
+    race["sips"] = sorted(picked)
 
 
 def layout(video):
@@ -91,6 +122,9 @@ def main():
     video = build(spec, old)
     if a.layout:
         layout(video)
+    place_sips(video["race"])
+    if video["race"].get("sips") is not None:
+        print("sips at", video["race"]["sips"], "(cup:", video["race"]["cup"] + ")")
     with open(out, "w", encoding="utf-8") as fh:
         fh.write(json.dumps(video, indent=2, ensure_ascii=False) + "\n")
     print("wrote", os.path.relpath(out, ROOT))

@@ -94,9 +94,9 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "cg-office-two-coins": officeTwoCoins,
   "cg-nobody-checks-claude": darkLamp,
   "cg-phone-only-rings-claude": darkLamp,
-  "cg-first-christmas-claude": darkLamp,
   "cg-parents-fighting-claude": darkLamp,
   "cg-always-sorry-first-claude": darkLamp,
+  "cg-first-year-without-him-claude": darkLamp,
   "cg-heavy-reps": heavyReps,
 };
 

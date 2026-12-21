@@ -3,7 +3,7 @@
 import type { VideoSpec } from "../../types";
 
 export const RACE_LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine",
-  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes", "snake-pit", "trust-boulder", "life-boulder", "crushing-room", "one-bar", "cave", "study-haters", "fire", "ice-bath", "fake-friend", "comfort-climb", "pushup-500", "work-smart", "axe-sharpening", "underground-escape", "cg-20-second-rule", "cg-deep-foundation", "cg-the-tiny-crack", "cg-biosphere-stress-wood", "cg-heavy-reps", "escalator-vs-stairs", "cg-drop-the-rope", "cg-who-clapped-when-you-fell", "lift-the-gate", "cg-office-two-coins", "cg-zeigarnik-start", "cg-nobody-checks-claude", "cg-parkinsons-timer", "cg-phone-only-rings-claude", "cg-first-christmas-claude", "cg-parents-fighting-claude", "cg-always-sorry-first-claude"] as const;
+  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes", "snake-pit", "trust-boulder", "life-boulder", "crushing-room", "one-bar", "cave", "study-haters", "fire", "ice-bath", "fake-friend", "comfort-climb", "pushup-500", "work-smart", "axe-sharpening", "underground-escape", "cg-20-second-rule", "cg-deep-foundation", "cg-the-tiny-crack", "cg-biosphere-stress-wood", "cg-heavy-reps", "escalator-vs-stairs", "cg-drop-the-rope", "cg-who-clapped-when-you-fell", "lift-the-gate", "cg-office-two-coins", "cg-zeigarnik-start", "cg-nobody-checks-claude", "cg-parkinsons-timer", "cg-phone-only-rings-claude", "cg-parents-fighting-claude", "cg-always-sorry-first-claude", "cg-first-year-without-him-claude"] as const;
 // moving races: the camera follows the race, labels ride above the heads; stationary challenges: the Zone A scoreboard
 export type RaceLayout = (typeof RACE_LAYOUTS)[number];
 export const MOVING: readonly RaceLayout[] = ["rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine", "build-with-haters"];
@@ -48,6 +48,9 @@ export type RaceSpec = {
   camera_keys?: [number, number, number, number][]; // reference-led pins only (owner via Gemini/Codex, Dec 10 2026): source-verified push-ins as [t s, z, scene x, scene y] keys, eased; z 1 at (540, 850) = the wide shot. Auto-rotation never has them (1× fixed)
   open_hit?: number; // volume of the frame-0 deep hit (default OPEN_HIT.volume 0.9)
   accent?: string[]; // dark-lamp dialogues: subtitle words shown in warm amber once spoken
+  set?: "option7"; // dark-lamp dialogues: the owner's Option 7 basement (Dec 21 2026, 2:46 PM PKT): seated side-on across a desk, green pendant, brass CoachFlow plaque
+  cup?: "A" | "B"; // Option 7: who sits next to the plain mug (that figure sips only while the other one speaks)
+  sips?: number[]; // Option 7: seconds each sip starts (1–5, scripts/dark-lamp-fixture.py places them inside the other speaker's lines)
   master_trim_db?: number; // optional measured post-limiter trim for a reviewed fixture, between -1 and 1 dB
   voiceover?: { file: string; at: number; dur: number; gain?: number; speaker?: "A" | "B"; text?: string; words?: [string, number, number][]; acts?: string[] }[]; // spoken lines (owner, Dec 10 2026: VO on reference-led builds): public/voiceovers/<file>, at / dur in seconds; the music ducks under each (duckGain in RaceStudio.tsx)
   sfx_pack?: { impact?: string; whoosh?: string; swap?: string[] }; // cached ElevenLabs SFX in public/sfx, layered on the impacts / push-ins when present
@@ -161,9 +164,9 @@ export const CAM_STYLE: Record<RaceLayout, CamStyle> = {
   "cg-office-two-coins": FIXED_WIDE,
   "cg-nobody-checks-claude": FIXED_WIDE,
   "cg-phone-only-rings-claude": FIXED_WIDE,
-  "cg-first-christmas-claude": FIXED_WIDE,
   "cg-parents-fighting-claude": FIXED_WIDE,
   "cg-always-sorry-first-claude": FIXED_WIDE,
+  "cg-first-year-without-him-claude": FIXED_WIDE,
   "cg-heavy-reps": FIXED_WIDE,
 };
 export const camStyle = (r: RaceSpec): CamStyle => CAM_STYLE[r.layout] ?? CAM_STYLE["barbell-elimination"];

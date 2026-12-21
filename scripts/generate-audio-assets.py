@@ -194,6 +194,26 @@ def thunder():
     crack = hp(g.standard_normal(len(t)), 1200) * np.exp(-t * 18) * 0.5
     return norm(fade(rum * 3 + crack, 0.002, 0.6), 0.85)
 
+# ── Option 7 dialogue set (owner, Dec 21 2026, 2:49 PM PKT): a soft, realistic sip and the mug set back on the wooden desk
+def sip():
+    """Two short airy pulls of breath + liquid (band-passed noise, a quick slurp sweep) and a small swallow, ~0.75 s."""
+    g = np.random.default_rng(105); t = t_(0.75); x = np.zeros_like(t)
+    for a, d, f0 in [(0.04, 0.16, 2200), (0.24, 0.2, 2600)]:
+        n = g.standard_normal(len(t)); u = np.clip((t - a) / d, 0, 1)
+        env = np.where((t >= a) & (t <= a + d), np.sin(np.pi * u) ** 1.5, 0)
+        x += bp_(n, f0 * 0.6, f0 * 1.8) * env * (0.6 + 0.4 * np.sin(2 * np.pi * 38 * t) ** 2)
+    sw = t - 0.5; swallow = np.where(sw >= 0, np.sin(2 * np.pi * np.cumsum(np.where(sw >= 0, 260 - 140 * np.clip(sw / 0.12, 0, 1), 0)) / SR) * np.exp(-np.clip(sw, 0, None) * 28), 0)
+    x = lp(x, 6000) + 0.5 * swallow
+    return norm(fade(x, 0.004, 0.05), 0.6)
+
+def mug_down():
+    """A ceramic mug set down on a wooden desk: a dull wood knock with a faint ceramic ring, ~0.3 s."""
+    g = np.random.default_rng(106); t = t_(0.32)
+    body = np.sin(2 * np.pi * np.cumsum(190 + 60 * np.exp(-t * 60)) / SR) * np.exp(-t * 34)
+    ring = (np.sin(2 * np.pi * 1180 * t) * 0.18 + np.sin(2 * np.pi * 2370 * t) * 0.1) * np.exp(-t * 26)
+    tick = lp(g.standard_normal(len(t)), 3200) * np.exp(-t * 220) * 0.35
+    return norm(fade(body + ring + tick, 0.0006, 0.05), 0.6)
+
 NOTE = lambda m: 440 * 2 ** ((m - 69) / 12)
 PROGRESSIONS = [[(0, "m"), (8, "M"), (3, "M"), (10, "M")], [(0, "m"), (10, "M"), (8, "M"), (10, "M")],
                 [(0, "m"), (8, "M"), (10, "M"), (0, "m")], [(8, "M"), (10, "M"), (0, "m"), (0, "m")]]
@@ -408,3 +428,5 @@ if __name__ == "__main__":
     save(crash_thud(), "public/sfx/crash.mp3", 0)
     save(clank(), "public/sfx/clank.mp3", 5)
     save(thunder(), "public/sfx/thunder.mp3", 12)
+    save(sip(), "public/sfx/sip.mp3", 0)
+    save(mug_down(), "public/sfx/mug-down.mp3", 0)
