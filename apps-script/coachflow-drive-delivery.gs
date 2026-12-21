@@ -3,7 +3,7 @@
  *
  * Replaces the Claude chat task: runs on its own in Google's cloud, no chat / laptop / Claude needed.
  * Every 15 minutes it looks at GitHub Actions for a new "daily-video-N" artifact (one video every 6 hours), checks
- * the licence line, and saves <video-id>.json and then <video-id>.mp4 into Drive "Video Studio/coachflow-studio" —
+ * the licence line, and saves <video-id>.json (+ <video-id>.txt when present) and then <video-id>.mp4 into Drive "Video Studio/coachflow-studio" —
  * each artifact only once, so every video is in Drive well before your YouTube uploader's next run (this script never
  * touches YouTube and doesn't change your uploader).
  *
@@ -87,6 +87,8 @@ function deliverDailyVideo() {
         if (!files[jsonName]) { Logger.log(id + ': skipped — no matching .json'); return; }
         if (inFolderTree_(folder, mp4Name)) { Logger.log(id + ': already in Drive'); return; }
         folder.createFile(files[jsonName].setName(jsonName).setContentType('application/json')); // .json FIRST
+        const txtName = id + '.txt'; // owner rule Dec 21 4:44 PM PKT: the social-metadata .txt travels with the pair
+        if (files[txtName]) folder.createFile(files[txtName].setName(txtName).setContentType('text/plain'));
         folder.createFile(files[mp4Name].setName(mp4Name).setContentType('video/mp4'));
         Logger.log(id + ': delivered to Drive (' + a.name + ')');
       });
