@@ -1635,6 +1635,25 @@
       "slot": "20261221-16",
       "source": "daily",
       "pinned_fixture": "config/fixtures/cg-parkinsons-timer.json"
+    },
+    {
+      "key": "cg-phone-only-rings-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-phone-only-rings-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-phone-only-rings-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-phone-only-rings-claude",
+      "date": "2026-12-22",
+      "slot": "20261222-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-phone-only-rings-claude.json"
     }
   ]
 }
