@@ -2,35 +2,33 @@
 
 Account 4 • cg-parents-fighting-a4 • 146 seconds • 8,760 frames
 
-The DhD6oxOIGBo reference is 145.75 seconds at 24 fps. The two friends
-stay under the lamp. The speaker draws back at the layoff (13 s) and
-the midnight argument (37 s), then describes hiding under a pillow (46 s).
-Dad texts from downstairs (58 s). The sheets come up at 70.5 seconds,
-followed by the breakfast invitation at 85.3 seconds. The speaker is
-still on the stairs at 100 seconds. He admits his fear of coming back
-empty-handed, looks up at his friend, then nods before the audience question.
+## Dot 4 render and review
 
-The shot reuses the shared lamp timeline and Honest room. The piano,
-pad, gesture timing and dialogue are specific to this cut. Kokoro Onyx
-and Liam provide the voices. See docs/voice-attribution.md and
-LICENSES/Kokoro-82M-Apache-2.0.txt. No reference media is embedded.
+Use a fresh output directory. This composition renders picture only. The stereo master already contains the listener's sip and mug contacts. Do not add another sound layer or reuse the earlier standing cut.
 
-## Render
+From the repository root with dependencies installed, run the following commands.
 
-After npm ci, use Node 24, Python 3 with Pillow, FFmpeg and DejaVu Sans Bold.
-Run from this directory. The shared encoder bundles the local render.cjs.
-
-```sh
-dir=$(mktemp -d)
-npm install --prefix "$dir" --ignore-scripts @resvg/resvg-js@2.6.2
-python verify.py
-cp cg-parents-fighting-a4.flac "$dir/"
-bash ../honest/encode.sh "$dir"
-bash mux.sh "$dir"
+```bash
+study=rnd/tooling-benchmark/stickman/editorial/parents
+out=$(mktemp -d)
+cp "$study/cg-parents-fighting-a4.flac" "$out/"
+node_modules/.bin/remotion render "$study/entry.tsx" ParentsStudy "$out/picture.mp4" --codec=h264 --pixel-format=yuv420p --color-space=bt709 --crf=16
+bash "$study/mux.sh" "$out"
 ```
 
-For regeneration, follow ../lamp/HANDOFF.md for external Kokoro assets.
-Use phones.json or rebuild with prepare.cjs and phonemizer 1.2.1.
-Run speech.py, score.py and master.py in order with the asset directory
-as the argument. Keep sync.json paired with the resulting FLAC.
-Dot 4 reviews the exact MP4 and JSON. No production pin is assigned.
+Review the decoded file, captions, eye lines, mouth timing, cup contacts and sound independently. Check both Drive folders for duplicates before delivering the MP4 with the matching JSON and TXT. No slot pin.
+
+## Dialogue checks
+
+The Option 7 scene reads locked.json and sync.json. To reproduce the dry track in this folder, use Python with NumPy, ONNX and ONNX Runtime. Set ASSETS to a writable directory containing the hash-checked k.onnx, vocab.json and node_modules/kokoro-js/voices. Use the checked-in phones.json or regenerate with node prepare.cjs and phonemizer after a new script lock.
+
+```bash
+python speech.py "$ASSETS"
+python verify.py "$ASSETS" "$WHISPER_SMALL_EN"
+python score.py "$ASSETS"
+python master.py "$ASSETS"
+```
+
+WHISPER_SMALL_EN points to a local faster-whisper small.en model directory. Verification requires faster-whisper and FFmpeg. Compare transcript.json to the script and captions before using any replacement master.
+
+Run `python check_master.py` against the study FLAC before handoff. The locked start times index the original dry track. During scoring, spacing.py moves whole clips earlier in 400-sample frame increments, preserving every voiced sample and relative caption offset. timing.json provides the resulting picture and sound timeline, with a minimum 300 ms between turns and 1.5 s of music at the end.

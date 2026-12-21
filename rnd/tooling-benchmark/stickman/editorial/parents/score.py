@@ -7,7 +7,8 @@ from scipy.io.wavfile import write
 
 out = Path(sys.argv[1])
 rate = 24000
-voice = np.load(out/'speech.npy')
+from spacing import space
+voice = space(np.load(out/'speech.npy'))
 music = np.zeros_like(voice)
 rng = np.random.default_rng(53)
 
@@ -45,5 +46,16 @@ for start in (46,112):
     size = int(.38*rate)
     air = sosfilt(butter(3,[330,1850],fs=rate,btype='band',output='sos'),rng.normal(size=size))
     voice[start*rate:start*rate+size] += air*.042*np.sin(np.linspace(0,np.pi,size))**2
+# The shared SIP animation contacts the lip at +0.98 and the desk at +2.12.
+import json
+import subprocess
+lock = json.loads(Path('locked.json').read_text())
+for effect, delta, peak in [('sip', .98, .036), ('mug-down', 2.12, .025)]:
+    src = Path(__file__).resolve().parents[5] / 'public/sfx' / (effect + '.mp3')
+    raw = subprocess.check_output(['ffmpeg','-v','error','-i',str(src),'-ac','1','-ar',str(rate),'-f','f32le','-'])
+    contact = np.frombuffer(raw, dtype='<f4')
+    for cue in lock['sips']:
+        pos = round((cue + delta) * rate)
+        music[pos:pos+len(contact)] += contact * (peak / np.max(np.abs(contact)))
 mix = np.tanh(voice+music)
 write(out/'raw.wav',rate,mix.astype('float32'))

@@ -2,7 +2,7 @@ const {phonemize}=require('phonemizer');
 const fs=require('node:fs');
 (async()=>{
  const phones=[];
- for(const [,,,line] of require('./script.json')){
+ for(const {tts_text:line} of require('./locked.json').scenes){
  const words=[];
  for(const token of line.split(/\s+/)){
  const clean=token.replace(/[’']/g,"'").replace(/^'|'$/g,'');
