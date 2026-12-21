@@ -353,6 +353,19 @@
       "loudness_lufs": -11.2,
       "arrangement": "Byte-identical copy of the approved Dec 17 score (no new generation: 288 ElevenLabs credits left until Jan 2). Its 40 s breath lands under the car key, its 52 s motif reprise on the final close-up.",
       "reused_from": "score-cg-who-clapped-when-you-fell.mp3"
+    },
+    {
+      "file": "score-cg-zeigarnik-start.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 56.0,
+      "music_length_ms": 56000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. Crisp modern marimba, rhythmic plucked strings, and ticking percussive groove, 108 BPM, curious tension 0-18s, momentum-building synth pulse 18-30s, sharp pause into authoritative piano discovery theme 30-42s, bright uplifting brass-and-piano resolve 42-52s, clean seamless loop tail 52-56s, instrumental only, no vocals",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-18",
+      "sha256": "269400130e353535ee839e5a866d78a4a301b2df731aee30dc2ffb03a888c3ad"
     }
   ],
   "sfx": [
