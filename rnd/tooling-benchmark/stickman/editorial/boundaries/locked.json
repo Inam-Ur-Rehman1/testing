@@ -25,8 +25,8 @@
       "start": 3.8,
       "duration_sec": 4.2,
       "speaker": "B",
-      "tts_text": "Because the silence scares you more than taking the blame.",
-      "caption_text": "Because the silence scares you more than taking the blame.",
+      "tts_text": "Because silence scares you more than taking the blame.",
+      "caption_text": "Because silence scares you more than taking the blame.",
       "visual_cue": "B speaks at the desk.  A lifts mug at 4.3s and sips at 5.28s.",
       "acts": []
     },
@@ -333,8 +333,10 @@
       "speaker": "A",
       "tts_text": "You're my shadow?",
       "caption_text": "You're my shadow?",
-      "visual_cue": "A speaks at the desk. ",
-      "acts": []
+      "visual_cue": "A raises an open hand twice. B mirrors both movements under the pendant.",
+      "acts": [
+        "mirrorPalm"
+      ]
     },
     {
       "scene_id": "32",
