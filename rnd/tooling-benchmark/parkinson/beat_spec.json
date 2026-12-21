@@ -1,0 +1,71 @@
+{
+  "episode_id": "S01E10_PARKINSONS_TIMER",
+  "pillar": "CROSS_GENRE",
+  "slot_id": "20261221-16",
+  "assigned_account": "Claude Code",
+  "series_tag": "Season 1: Proven Mind Laws — Ep. 5",
+  "duration_sec": 56,
+  "fps": 60,
+  "source": "Daily Brief, OWNER STANDING AUTONOMOUS APPROVAL & DEC 19 PKT QUEUE DROP (S01E09 & S01E10), Dec 18 2026 3:17 PM PKT; moved up by CLAUDE CODE DAILY VOLUME UPDATE, Dec 18 6:36 PM PKT",
+  "science_card": "PARKINSON'S LAW (C. Northcote Parkinson, 1955) — work expands to fill the time available for its completion.",
+  "stage": {
+    "music_prompt": "Driving cinematic marimba, crisp ticking woodblock percussion, and warm bass groove, 110 BPM, playful contrast 0–18 s, urgent rhythmic sprint 18–30 s, clean silence hit into authoritative piano-and-strings reveal 30–42 s, confident uplifting resolve 42–52 s, seamless loop tail 52–56 s, instrumental only, no vocals."
+  },
+  "metadata_draft": {
+    "title": "Why Giving Yourself Less Time Doubles Your Output",
+    "pinned_comment": "What happens when you cut your deadline in half?",
+    "hashtags_max_3": [
+      "#psychology",
+      "#focus",
+      "#discipline"
+    ]
+  },
+  "beats": [
+    {
+      "t_start": 0,
+      "t_end": 4.5,
+      "phase": "ACT1_HOOK",
+      "pill_badge": "1955 LAW",
+      "spec": "Fast swoop into split bright studios; identical 10-brick builds sit on both benches — Foil dials a giant wall clock to \"7 DAYS\", Hero snaps a compact brass timer to \"45 MIN\"."
+    },
+    {
+      "t_start": 4.5,
+      "t_end": 18,
+      "phase": "ACT1_CONTRAST",
+      "pill_badge": "TIME EXPANDS",
+      "spec": "Foil stretches, sorts pencils, checks phone, and rearranges tools while days flip Day 1 -> Day 5 with only 2 bricks placed; Hero locks in with crisp rhythmic placements (bricks 1 -> 6)."
+    },
+    {
+      "t_start": 18,
+      "t_end": 30,
+      "phase": "ACT2_TEST_AND_PROOF",
+      "pill_badge": "THE CRUNCH",
+      "spec": "Macro snap-zoom on Hero hitting 10/10 bricks clean with 03:00 left (green check chime); whip-pan to Foil at \"DAY 7 — 11:55 PM\" frantically slamming crooked bricks (red circle + X callout, 2-frame shake)."
+    },
+    {
+      "t_start": 30,
+      "t_end": 42,
+      "phase": "ACT3_MECHANISM_AND_CARD",
+      "pill_badge": "THE FILL EFFECT",
+      "spec": "Clean 3D bar-graph cutaway comparing a wide 7-day container filling 80% with filler/procrastination (\"LOOSE DEADLINE = FLUFF [X]\") vs a tight 45-min container packed 100% with pure output (\"TIGHT BOX = FOCUS [CHECK]\"), punching into bold Psychology Title Card: \"PARKINSON'S LAW — 1955\"."
+    },
+    {
+      "t_start": 42,
+      "t_end": 52,
+      "phase": "ACT4_VALUE_PAYOFF",
+      "pill_badge": "USE THIS TODAY",
+      "spec": "Golden sunlit studio as Hero stands beside his clean finished tower (\"CUT YOUR DEADLINE IN HALF\"); Foil resets his giant clock down to 45 minutes."
+    },
+    {
+      "t_start": 52,
+      "t_end": 56,
+      "phase": "LOOP_RESET",
+      "pill_badge": "SET THE BOX",
+      "spec": "Smooth match-cut whip-zoom back to exact Frame 0 split."
+    }
+  ],
+  "notes": [
+    "The 'clean finished tower' is a 10-brick 4-3-2-1 pyramid so all 10 bricks stay readable in one shot.",
+    "Hero bricks 1-6 land at 13.95-17.45 s (inside the 4.5-18 s beat, after the foil's Day 1-5 segment), 7-10 at 18.15-19.45 s."
+  ]
+}

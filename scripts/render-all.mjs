@@ -21,8 +21,9 @@ const FULL_FFMPEG = (() => {
 function masterFilter(video) {
   const trim = video.race?.master_trim_db;
   if (trim === undefined) return FULL_FFMPEG ? MASTER : "loudnorm=I=-14:TP=-1.5:LRA=11";
-  if (!FULL_FFMPEG || !Number.isFinite(trim) || Math.abs(trim) > 1) {
-    throw new Error(`${video.id}: master_trim_db needs full FFmpeg and a value between -1 and 1 dB`);
+  // ±1.5 dB: the -4 dBFS limiter keeps a +1.5 dB trim at or under -2.5 dBFS sample peak (true peak still ≤ -2.0 dBTP)
+  if (!FULL_FFMPEG || !Number.isFinite(trim) || Math.abs(trim) > 1.5) {
+    throw new Error(`${video.id}: master_trim_db needs full FFmpeg and a value between -1.5 and 1.5 dB`);
   }
   // A measured trim on a reviewed fixture compensates for the single-pass master and AAC round trip.
   return `${MASTER},volume=${trim}dB`;
@@ -43,7 +44,7 @@ for (const [i, video] of list.entries()) {
   const out = path.join(root, "output", `${video.id}.mp4`);
   const raw = path.join(root, "output", `${video.id}.raw.mp4`);
   // H.264, BT.709, yuv420p (user, 2026-12-03) — the colour space phones and YouTube expect; race videos come out at 60 fps
-  const picture = { "cg-20-second-rule": "cg-20-second-rule.mp4", "cg-deep-foundation": "cg-deep-foundation.mp4", "cg-the-tiny-crack": "cg-the-tiny-crack.mp4", "cg-biosphere-stress-wood": "cg-biosphere-stress-wood.mp4", "cg-office-two-coins": "cg-office-two-coins.mp4", "cg-zeigarnik-start": "cg-zeigarnik-start.mp4", "lift-the-gate": "lift-the-gate-3d.mp4", "cg-heavy-reps": "cg-heavy-reps.mp4", "cycling-who-was-he-racing-for": "cycling261-3d.mp4", "work-smart-over-hard": "work-smart-3d.mp4", "axe-sharpening": "axe-sharpening-3d.mp4", "underground-escape": "underground-escape.mp4", "escalator-vs-stairs": "escalator-vs-stairs-3d.mp4", "cg-drop-the-rope": "cg-drop-the-rope-3d.mp4", "cg-who-clapped-when-you-fell": "cg-who-clapped-when-you-fell-3d.mp4" }[video.id];
+  const picture = { "cg-20-second-rule": "cg-20-second-rule.mp4", "cg-deep-foundation": "cg-deep-foundation.mp4", "cg-the-tiny-crack": "cg-the-tiny-crack.mp4", "cg-biosphere-stress-wood": "cg-biosphere-stress-wood.mp4", "cg-office-two-coins": "cg-office-two-coins.mp4", "cg-zeigarnik-start": "cg-zeigarnik-start.mp4", "cg-parkinsons-timer": "cg-parkinsons-timer.mp4", "lift-the-gate": "lift-the-gate-3d.mp4", "cg-heavy-reps": "cg-heavy-reps.mp4", "cycling-who-was-he-racing-for": "cycling261-3d.mp4", "work-smart-over-hard": "work-smart-3d.mp4", "axe-sharpening": "axe-sharpening-3d.mp4", "underground-escape": "underground-escape.mp4", "escalator-vs-stairs": "escalator-vs-stairs-3d.mp4", "cg-drop-the-rope": "cg-drop-the-rope-3d.mp4", "cg-who-clapped-when-you-fell": "cg-who-clapped-when-you-fell-3d.mp4" }[video.id];
   if (picture) {
     if (!FULL_FFMPEG) throw new Error(`${video.id} requires full FFmpeg for its reviewed master`);
     // Keep the reviewed Work Smart gain for its approved AAC mix.

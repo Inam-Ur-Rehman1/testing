@@ -382,6 +382,19 @@
       "pre_arrangement_sha256": "3b747d88d8b9cd95107982065d5ee6badc509d3557e417229c5ec75547f4e060",
       "reused_from": "score-cg-who-clapped-when-you-fell.mp3",
       "arrangement": "105 s arrangement of the approved Dec 17 score (no new generation: ~180 ElevenLabs credits left until Jan 2): its sparse melancholic piano opening (0-22.33 s, then the 6-bar chord cycle 0-16.74 s twice and 0-15.52 s once) under the dialogue, then the original 22.33-56 s strings, breath, swell and motif reprise as the final ~35 s, 30 ms joins on the chord hits."
+    },
+    {
+      "file": "score-cg-parkinsons-timer.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 56.0,
+      "music_length_ms": 56000,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. Driving cinematic marimba, crisp ticking woodblock percussion, and warm bass groove, 110 BPM, playful contrast 0-18s, urgent rhythmic sprint 18-30s, clean silence hit into authoritative piano-and-strings reveal 30-42s, confident uplifting resolve 42-52s, seamless loop tail 52-56s, instrumental only, no vocals",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-18",
+      "sha256": "461bc3697f5032a0f4eb34e40ee4736e82984981684399c509a6fe4449d7d790"
     }
   ],
   "sfx": [

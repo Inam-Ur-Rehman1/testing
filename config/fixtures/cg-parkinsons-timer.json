@@ -1,0 +1,283 @@
+{
+  "id": "cg-parkinsons-timer",
+  "template": "race",
+  "format": "race",
+  "voice": "eleven",
+  "palette": "warm-amber",
+  "audio": "score-cg-parkinsons-timer.mp3",
+  "title": "PARKINSON'S TIMER",
+  "reference": {
+    "id": "S01E10_PARKINSONS_TIMER",
+    "seconds": 56
+  },
+  "race": {
+    "layout": "cg-parkinsons-timer",
+    "seconds": 56,
+    "header": "",
+    "finish": 42,
+    "prompt_at": 53.0,
+    "end_prompt": "WHAT WOULD YOU FINISH?",
+    "resets": [],
+    "racers": [
+      {
+        "name": "FOCUSED",
+        "role": "steady",
+        "color": "80, 231, 255",
+        "winner": true
+      },
+      {
+        "name": "DRIFTER",
+        "role": "steady",
+        "color": "255, 175, 73"
+      }
+    ],
+    "music": {
+      "seed": 9310,
+      "track": "score-cg-parkinsons-timer.mp3",
+      "loop_s": 56
+    },
+    "sfx_pack": {
+      "swap": [
+        "deep-hit",
+        "crash",
+        "clank",
+        "sub-drop",
+        "air-whoosh",
+        "whoosh",
+        "chime",
+        "thunder",
+        "tap",
+        "tick",
+        "soft-pop",
+        "scribble"
+      ]
+    },
+    "voiceover": [
+      {
+        "at": 0.05,
+        "text": "Same ten bricks. Two very different deadlines.",
+        "file": "parkinson-1.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.97,
+        "licence": "commercial:starter",
+        "hash": "e524eda4b0eb"
+      },
+      {
+        "at": 4.4,
+        "text": "He gives himself seven days.",
+        "file": "parkinson-2.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.27,
+        "licence": "commercial:starter",
+        "hash": "be658dac2a6a"
+      },
+      {
+        "at": 7.0,
+        "text": "Stretch. Sort. Scroll. Day five... two bricks.",
+        "file": "parkinson-4.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 5.64,
+        "licence": "commercial:starter",
+        "hash": "da8a135f9a75"
+      },
+      {
+        "at": 13.0,
+        "text": "He gives himself forty-five minutes.",
+        "file": "parkinson-5.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.51,
+        "licence": "commercial:starter",
+        "hash": "e14dada6b2ce"
+      },
+      {
+        "at": 15.85,
+        "text": "No room to drift. Brick after brick.",
+        "file": "parkinson-6.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.47,
+        "licence": "commercial:starter",
+        "hash": "07eed6b94ca0"
+      },
+      {
+        "at": 19.65,
+        "text": "Ten out of ten. Three minutes to spare.",
+        "file": "parkinson-7.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.16,
+        "licence": "commercial:starter",
+        "hash": "37cfecd385fc"
+      },
+      {
+        "at": 23.15,
+        "text": "Day seven. Eleven fifty-five PM.",
+        "file": "parkinson-8.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.24,
+        "licence": "commercial:starter",
+        "hash": "ba846a126a12"
+      },
+      {
+        "at": 26.75,
+        "text": "Crooked. Cracked. Late.",
+        "file": "parkinson-10.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.85,
+        "licence": "commercial:starter",
+        "hash": "a3a1108f7496"
+      },
+      {
+        "at": 30.1,
+        "text": "Give work a week, and it takes a week.",
+        "file": "parkinson-11.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.69,
+        "licence": "commercial:starter",
+        "hash": "7d27a2ff01f3"
+      },
+      {
+        "at": 33.15,
+        "text": "Give it forty-five minutes... and it fits.",
+        "file": "parkinson-12.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 3.08,
+        "licence": "commercial:starter",
+        "hash": "1b6cfed64182"
+      },
+      {
+        "at": 36.6,
+        "text": "Cyril Northcote Parkinson wrote it down in 1955.",
+        "file": "parkinson-13.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 4.13,
+        "licence": "commercial:starter",
+        "hash": "9c2012ad2436"
+      },
+      {
+        "at": 41.05,
+        "text": "Parkinson's Law.",
+        "file": "parkinson-14.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.41,
+        "licence": "commercial:starter",
+        "hash": "6c0c1318ad23"
+      },
+      {
+        "at": 42.85,
+        "text": "So cut your deadline in half.",
+        "file": "parkinson-15.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.19,
+        "licence": "commercial:starter",
+        "hash": "6178d4128345"
+      },
+      {
+        "at": 45.35,
+        "text": "Set a small box.",
+        "file": "parkinson-16.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 1.65,
+        "licence": "commercial:starter",
+        "hash": "a6def92b3ae4"
+      },
+      {
+        "at": 47.35,
+        "text": "Let the clock squeeze out the fluff.",
+        "file": "parkinson-17.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.43,
+        "licence": "commercial:starter",
+        "hash": "cb50802c9ce8"
+      },
+      {
+        "at": 50.1,
+        "text": "Even he resets his clock.",
+        "file": "parkinson-18.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.04,
+        "licence": "commercial:starter",
+        "hash": "ccec53954f8a"
+      },
+      {
+        "at": 53.0,
+        "text": "What would you finish in half the time?",
+        "file": "parkinson-19.mp3",
+        "gain": 3.2,
+        "voice_name": "Adam",
+        "voice": "pNInz6obpgDQGcFmaJgB",
+        "model": "eleven_v4",
+        "dur": 2.27,
+        "licence": "commercial:starter",
+        "hash": "6b16535022de"
+      }
+    ],
+    "open_hit": 0.6,
+    "master_trim_db": 1.1
+  },
+  "seo_title": "Why Giving Yourself Less Time Doubles Your Output",
+  "pinned_comment": "What happens when you cut your deadline in half?",
+  "scenes": [],
+  "hashtags": [
+    "#psychology",
+    "#focus",
+    "#discipline"
+  ],
+  "upload_meta": {
+    "title": "Why Giving Yourself Less Time Doubles Your Output",
+    "description": "C. Northcote Parkinson, 1955: work expands to fill the time you give it. Cut your deadline in half and let a tight box squeeze out the fluff. #psychology #focus #discipline",
+    "tags": [
+      "psychology",
+      "focus",
+      "discipline"
+    ],
+    "pinned_comment": "What happens when you cut your deadline in half?"
+  },
+  "description": "C. Northcote Parkinson, 1955: work expands to fill the time you give it. Cut your deadline in half and let a tight box squeeze out the fluff. #psychology #focus #discipline"
+}
