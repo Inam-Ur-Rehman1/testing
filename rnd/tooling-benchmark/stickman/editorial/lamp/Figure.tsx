@@ -1,19 +1,21 @@
 import React from 'react';
 import { ramp } from './timeline';
 
-export function Figure({ f, left, open, tear }: { f: number; left: boolean; open: number; tear: number }) {
+export function Figure({ f, left, open, tear, emotion, phone = 0 }: { f: number; left: boolean; open: number; tear: number; emotion?: number; phone?: number }) {
   const id = left ? 'ash' : 'onyx';
   const breath = Math.sin(f * 0.032 + (left ? 0 : 1.7));
   const blink = Math.min(1, Math.abs(((f + (left ? 76 : 205)) % (left ? 246 : 288)) - 10) / 6);
-  const vulnerable = left
+  const vulnerable = emotion ?? (left
     ? ramp(f, 1730, 1860) - ramp(f, 2020, 2120) + ramp(f, 5500, 5710) - ramp(f, 6000, 6210)
-    : 0;
+    : 0);
   const gesture = left ? 0.42 + 0.18 * Math.sin(f * 0.019) + open * 0.2 - vulnerable * 0.41 : 0;
   const tilt = left ? 5 + 7 * vulnerable + breath : 2 * Math.sin(0.025 * f);
   const ink = left ? '#15151a' : '#050507',
     body = `url(#${id})`;
   const handX = 111 + 53 * gesture,
     handY = 198 - 152 * gesture;
+  const backHand = -90 - 32 * phone;
+  const height = 274 - 143 * phone;
   return (
     <g
       transform={`translate(${left ? 290 : 690} 686) scale(${left ? 1 : -1} 1)`}
@@ -30,15 +32,25 @@ export function Figure({ f, left, open, tear }: { f: number; left: boolean; open
       </defs>
       <g stroke={ink} strokeWidth="28" fill="none">
         <path d="M0 249Q-63 318 -62 422H-33M0 249Q52 322 55 422H88" />
-        <path d={`M0 ${99 + breath * 3}Q-69 134 -90 274`} />
+        <path d={`M0 ${99 + breath * 3}Q${-69 - 23 * phone} ${134 + 121 * phone} ${backHand} ${height}`} />
         <path d={`M0 ${106 + breath * 3}Q64 ${230 - gesture * 50} ${handX} ${handY + 76}`} />
       </g>
       <g stroke={left ? '#494951' : '#0b0a0a'} strokeWidth="17" fill="none">
         <path d="M0 249Q-63 318 -62 422H-33M0 249Q52 322 55 422H88" />
-        <path d={`M0 ${99 + breath * 3}Q-69 134 -90 274`} />
+        <path d={`M0 ${99 + breath * 3}Q${-69 - 23 * phone} ${134 + 121 * phone} ${backHand} ${height}`} />
         <path d={`M0 ${106 + breath * 3}Q64 ${230 - gesture * 50} ${handX} ${handY + 76}`} />
       </g>
-      <ellipse cx="-92" cy="282" rx="15" ry="24" fill={ink} />
+      <ellipse cx={backHand - 2} cy={height + 8} rx="15" ry="24" fill={ink} />
+      {phone > 0 && (
+        <g transform={`translate(${backHand} ${height}) rotate(${-12 + 22 * phone}) scale(${Math.min(1, phone * 5)})`}>
+          <rect x="-24" y="-71" width="48" height="82" rx="9" fill="#141923" stroke="#afa791" strokeWidth="3" />
+          <rect x="-18" y="-63" width="36" height="56" rx="4" fill="#264250" />
+          {[0, 1, 2].map(i => (
+            <rect key={i} x="-14" y={-57 + i * 15} width={i === 2 ? 20 : 28} height="8" rx="4" fill="#abedfa" />
+          ))}
+          <ellipse cx="18" cy="-6" rx="9" ry="17" fill="#494951" />
+        </g>
+      )}
       <g transform={`translate(${handX} ${handY + 76}) rotate(${left ? 21 - gesture * 68 : 95})`}>
         <path
           d="M-10 -10 Q-17 -39 -5 -35L9 -15Q46 -24 41 -9Q29 16 2 15L-11 12Z"
