@@ -167,5 +167,9 @@
   "20261223-22": {
     "fixture": "config/fixtures/cg-always-sorry-first-claude.json",
     "why": "Claude Code Dark-Lamp Dialogue #5, Why You're Always the One Who Says Sorry First (Gemini batch Dec 21 11:57 AM PKT, 110 s vs reference 109.5 s, two Kokoro voices, Option 7 set), Dec 24 at 03:00 PKT only."
+  },
+  "20261224-22": {
+    "fixture": "config/fixtures/cg-first-year-without-him-claude.json",
+    "why": "Claude Code Dark-Lamp Dialogue #3 (secular replacement for the cancelled First Christmas cut, owner rule Dec 21 2:35 PM PKT), The Empty Chair in Your First Year Without Him, Option 7 set, 108 s vs reference 107.8 s, two Kokoro voices, Dec 25 at 03:00 PKT only."
   }
 }
