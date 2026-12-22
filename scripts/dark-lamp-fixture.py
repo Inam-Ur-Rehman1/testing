@@ -11,6 +11,9 @@ B = bm_george (calm and grounded), the same two voices as Dark-Lamp #1, so the s
 name its own `voices` ({speaker: [kokoro voice, name]}) and a third, off-screen speaker C (the playroom set's wishing star, #7).
 --layout keeps 0.4 s of room tone before the first line and a >= 2 s music tail after the last one, and spreads the rest as
 pauses between the lines (>= 0.3 s, VO_GAP), longer before and after the emotional beats (tear / sad / sigh / lookdown / relief).
+A row's 4th field may pin the line to a reference timecode ({"at": seconds}); when every line is pinned, --layout places
+each one exactly there and only checks the gaps (>= 0.3 s) and the tail (>= 2 s): the alone set (#8), where the voiced lines
+are a silent reference's own text beats.
 Voiced clips are kept when a line's text, voice and speed are unchanged (generate-kokoro-vo.py hashes them).
 """
 import argparse, importlib.util, json, os, sys
@@ -69,6 +72,8 @@ def build(spec, old):
             ln["caption"] = row[3]["caption"]  # Stage 2.5: the on-screen caption_text when it differs from the spoken tts_text
         if len(row) > 3 and row[3].get("pause_after"):
             ln["pause_after"] = row[3]["pause_after"]  # extra seconds of room before the next line (e.g. to finish a sip)
+        if len(row) > 3 and row[3].get("at") is not None:
+            ln["pin_at"] = row[3]["at"]  # a reference-locked start time (s): --layout places the line exactly there
         p = prev.get(f)
         if p and p.get("text") == text and p.get("speed") == ln["speed"] and p.get("voice") == ln["voice"]:
             for k in ("at", "dur", "model", "licence", "hash", "words"):
@@ -83,7 +88,7 @@ def build(spec, old):
         "id": spec["id"], "template": "race", "format": "race", "voice": "kokoro", "palette": "warm-amber",
         "audio": f"score-{spec['id']}.mp3", "title": spec["title"],
         **({"reference": spec["reference"]} if "reference" in spec else {"original": spec["original"]}),
-        "race": {"layout": spec["id"], "seconds": T, "header": "", "finish": round(T - 5, 1), "prompt_at": round(T - 5, 1),
+        "race": {"layout": spec["id"], "seconds": T, "header": spec["title"] if spec.get("set") == "alone" else "", "finish": round(T - 5, 1), "prompt_at": round(T - 5, 1),
                  "end_prompt": "", "resets": [],
                  "racers": [{"name": "YOU", "role": "steady", "color": "150,150,155", "winner": True},
                             {"name": "INNER VOICE", "role": "steady", "color": "20,20,24"}],
@@ -139,11 +144,29 @@ def place_sips(race):
     race["sips"] = sorted(picked)
 
 
+def layout_pinned(lines, T):
+    """Every line pinned to its reference timecode (`at` in the script row): the line starts exactly there; the gaps keep
+    >= MIN_GAP of air and the last line >= TAIL of music before the loop, or the build stops."""
+    prev_end = START
+    for i, l in enumerate(lines):
+        l["at"] = round(l["pin_at"], 2)
+        if l["at"] < prev_end + (MIN_GAP if i else 0):
+            sys.exit(f"line {i + 1:02d} pinned at {l['at']} s starts before line {i:02d} ends + {MIN_GAP} s ({prev_end:.2f} s): move the pin or speed the line up")
+        prev_end = l["at"] + l["dur"]
+    if T - prev_end < TAIL:
+        sys.exit(f"the last line ends at {prev_end:.2f} s: only {T - prev_end:.2f} s of tail (needs {TAIL} s)")
+    print(f"pinned timeline: last line ends {prev_end:.2f} s, tail {T - prev_end:.2f} s")
+
+
 def layout(video):
     lines = video["race"]["voiceover"]
     if any("dur" not in l for l in lines):
         sys.exit("voice the lines first (generate-kokoro-vo.py)")
     T = video["race"]["seconds"]
+    if any("pin_at" in l for l in lines):
+        if not all("pin_at" in l for l in lines):
+            sys.exit("pin every line's `at` or none")
+        return layout_pinned(lines, T)
     speech = sum(l["dur"] for l in lines)
     n = len(lines)
     w = []

@@ -1,0 +1,397 @@
+{
+  "id": "cg-losing-someone-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-losing-someone-claude.mp3",
+  "title": "When you lose someone you love",
+  "reference": {
+    "id": "DKsW7Bgsnw2",
+    "seconds": 62.58
+  },
+  "race": {
+    "layout": "cg-losing-someone-claude",
+    "seconds": 62.6,
+    "header": "When you lose someone you love",
+    "finish": 57.6,
+    "prompt_at": 57.6,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2208,
+      "track": "score-cg-losing-someone-claude.mp3"
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.6,
+    "accent": [
+      "need",
+      "walk",
+      "busy",
+      "color",
+      "quiet"
+    ],
+    "voiceover": [
+      {
+        "at": 27.6,
+        "speaker": "A",
+        "text": "I still need you.",
+        "file": "losing-someone-01.mp3",
+        "voice": "am_michael",
+        "speed": 0.9,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "tear"
+        ],
+        "pin_at": 27.6,
+        "dur": 1.67,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ec95b344ee5f",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.312
+          ],
+          [
+            "still",
+            0.312,
+            0.65
+          ],
+          [
+            "need",
+            0.65,
+            0.95
+          ],
+          [
+            "you",
+            0.95,
+            1.475
+          ]
+        ]
+      },
+      {
+        "at": 29.9,
+        "speaker": "A",
+        "text": "Come back to me. Please.",
+        "file": "losing-someone-02.mp3",
+        "voice": "am_michael",
+        "speed": 0.9,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sad"
+        ],
+        "pin_at": 29.9,
+        "dur": 2.14,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a799c51fb9d4",
+        "words": [
+          [
+            "Come",
+            0.15,
+            0.375
+          ],
+          [
+            "back",
+            0.375,
+            0.65
+          ],
+          [
+            "to",
+            0.65,
+            0.738
+          ],
+          [
+            "me",
+            0.738,
+            0.925
+          ],
+          [
+            "Please",
+            1.012,
+            1.95
+          ]
+        ]
+      },
+      {
+        "at": 37.5,
+        "speaker": "B",
+        "text": "Can we go for a walk tonight?",
+        "file": "losing-someone-03.mp3",
+        "voice": "af_heart",
+        "speed": 0.96,
+        "voice_name": "Kokoro Heart",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "pin_at": 37.5,
+        "dur": 1.91,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "648082be0ff4",
+        "words": [
+          [
+            "Can",
+            0.15,
+            0.287
+          ],
+          [
+            "we",
+            0.287,
+            0.425
+          ],
+          [
+            "go",
+            0.425,
+            0.625
+          ],
+          [
+            "for",
+            0.625,
+            0.738
+          ],
+          [
+            "a",
+            0.738,
+            0.8
+          ],
+          [
+            "walk",
+            0.8,
+            1.075
+          ],
+          [
+            "tonight",
+            1.075,
+            1.725
+          ]
+        ]
+      },
+      {
+        "at": 39.9,
+        "speaker": "A",
+        "text": "Sorry, not today. I'm busy.",
+        "file": "losing-someone-04.mp3",
+        "voice": "am_michael",
+        "speed": 0.9,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "pin_at": 39.9,
+        "dur": 2.35,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7f9643f4d7dc",
+        "words": [
+          [
+            "Sorry",
+            0.15,
+            0.425
+          ],
+          [
+            "not",
+            0.463,
+            0.675
+          ],
+          [
+            "today",
+            0.675,
+            1.025
+          ],
+          [
+            "I'm",
+            1.125,
+            1.325
+          ],
+          [
+            "busy",
+            1.325,
+            2.15
+          ]
+        ]
+      },
+      {
+        "at": 48.6,
+        "speaker": "A",
+        "text": "Nothing has color without you.",
+        "file": "losing-someone-05.mp3",
+        "voice": "am_michael",
+        "speed": 0.9,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sad"
+        ],
+        "pin_at": 48.6,
+        "dur": 2.22,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "81cec605d6d1",
+        "words": [
+          [
+            "Nothing",
+            0.15,
+            0.5
+          ],
+          [
+            "has",
+            0.5,
+            0.713
+          ],
+          [
+            "color",
+            0.713,
+            1.1
+          ],
+          [
+            "without",
+            1.1,
+            1.463
+          ],
+          [
+            "you",
+            1.463,
+            2.025
+          ]
+        ]
+      },
+      {
+        "at": 55.4,
+        "speaker": "A",
+        "text": "Does it ever stop hurting?",
+        "file": "losing-someone-06.mp3",
+        "voice": "am_michael",
+        "speed": 0.9,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "tear"
+        ],
+        "pin_at": 55.4,
+        "dur": 2.27,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c2174eb5820e",
+        "words": [
+          [
+            "Does",
+            0.15,
+            0.35
+          ],
+          [
+            "it",
+            0.35,
+            0.55
+          ],
+          [
+            "ever",
+            0.55,
+            0.875
+          ],
+          [
+            "stop",
+            0.875,
+            1.25
+          ],
+          [
+            "hurting",
+            1.25,
+            2.075
+          ]
+        ]
+      },
+      {
+        "at": 58.0,
+        "speaker": "A",
+        "text": "Everything feels so quiet now.",
+        "file": "losing-someone-07.mp3",
+        "voice": "am_michael",
+        "speed": 0.9,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sigh"
+        ],
+        "pin_at": 58.0,
+        "dur": 2.59,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "5c76595defbf",
+        "words": [
+          [
+            "Everything",
+            0.15,
+            0.637
+          ],
+          [
+            "feels",
+            0.637,
+            1.0
+          ],
+          [
+            "so",
+            1.0,
+            1.237
+          ],
+          [
+            "quiet",
+            1.237,
+            1.7
+          ],
+          [
+            "now",
+            1.7,
+            2.4
+          ]
+        ]
+      }
+    ],
+    "set": "alone"
+  },
+  "seo_title": "The Quiet After Losing Someone You Love",
+  "pinned_comment": "Who do you miss the most right now?",
+  "scenes": [],
+  "hashtags": [
+    "#grief",
+    "#missingyou",
+    "#loss"
+  ],
+  "upload_meta": {
+    "title": "The Quiet After Losing Someone You Love",
+    "description": "One room, one phone and one walk that never happened. This is what missing someone you love feels like. #grief #missingyou #loss",
+    "tags": [
+      "grief",
+      "missing someone",
+      "losing someone you love"
+    ],
+    "pinned_comment": "Who do you miss the most right now?"
+  },
+  "description": "One room, one phone and one walk that never happened. This is what missing someone you love feels like. #grief #missingyou #loss"
+}

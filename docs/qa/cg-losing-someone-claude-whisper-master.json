@@ -1,0 +1,6 @@
+{
+  "id": "cg-losing-someone-claude",
+  "source": "cg-losing-someone-claude.mp4",
+  "model": "faster-whisper small.en int8",
+  "text": "I still need you. Come back to me, please. Can we go for a walk tonight? Sorry not today, I'm busy. Nothing has color without you. Does it ever stop hurting? Everything feels so quiet now."
+}

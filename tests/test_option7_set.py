@@ -318,6 +318,65 @@ class VideoSevenPlayroomTests(unittest.TestCase):
         self.assertEqual(gates.pretts(fixture(self.ID)), [])
 
 
+class VideoEightAloneTests(unittest.TestCase):
+    """Video #8 cg-losing-someone-claude (Gemini dispatch Dec 22 2026, 3:57 PM PKT): reference DKsW7Bgsnw2 is a silent,
+    one-figure grief montage; adapted 1-to-1 with the reference's own text beats voiced on its timecodes (the hero's inner
+    voice A, the loved one's old chat message B from the phone), the alone set (one fixed night room, a CoachFlow print, no
+    mug), and the title only on screen."""
+    ID = "cg-losing-someone-claude"
+    # the reference's text-beat timecodes (s) each voiced line is pinned to (within 1 s, the last ones a little earlier for
+    # the 2 s loop tail)
+    REF_BEATS = [28.0, 30.0, 38.0, 39.5, 49.0, 56.0, 60.0]
+
+    def test_reference_matched_runtime_and_pinned_lines(self):
+        v = fixture(self.ID)
+        self.assertEqual(v["reference"]["id"], "DKsW7Bgsnw2")
+        self.assertLessEqual(abs(v["race"]["seconds"] - v["reference"]["seconds"]), 3.0)
+        self.assertEqual(race_studio.runtime_failures(v), [])
+        lines = v["race"]["voiceover"]
+        self.assertEqual([l["speaker"] for l in lines], ["A", "A", "B", "A", "A", "A", "A"])
+        self.assertEqual({l["speaker"]: l["voice"] for l in lines}, {"A": "am_michael", "B": "af_heart"})
+        self.assertTrue(all(l["licence"] == "commercial:apache-2.0" for l in lines))
+        for l, ref in zip(lines, self.REF_BEATS):
+            self.assertEqual(l["at"], l["pin_at"])
+            self.assertLessEqual(abs(l["at"] - ref), 2.1, l["text"])
+        for a, b in zip(lines, lines[1:]):
+            self.assertGreaterEqual(b["at"] - (a["at"] + a["dur"]), 0.3)
+        self.assertGreaterEqual(v["race"]["seconds"] - (lines[-1]["at"] + lines[-1]["dur"]), 2.0)
+
+    def test_alone_set_has_no_mug(self):
+        v = fixture(self.ID)
+        self.assertEqual(v["race"]["set"], "alone")
+        self.assertNotIn("cup", v["race"])
+        self.assertEqual(race_studio.sip_failures(v), [])
+        w = copy.deepcopy(v)
+        w["race"]["sips"] = [20.0]
+        self.assertTrue(race_studio.sip_failures(w))
+        self.assertEqual(v["race"]["header"], "When you lose someone you love")
+
+    def test_coachflow_print_and_chat_wording(self):
+        tsx = (ROOT / "src" / "templates" / "race" / "Alone.tsx").read_text(encoding="utf-8")
+        self.assertIn(">CoachFlow</text>", tsx)
+        lines = fixture(self.ID)["race"]["voiceover"]
+        flat = tsx.replace('", "', " ")
+        for l in lines[2:4]:  # the chat bubbles show exactly the voiced words
+            self.assertIn(l["text"], flat)
+        self.assertIn('"cg-losing-someone-claude": darkLamp', (ROOT / "src" / "templates" / "race" / "RaceStudio.tsx").read_text(encoding="utf-8"))
+
+    def test_gate_one_on_the_clip_transcript(self):
+        g = importlib.util.spec_from_file_location("g1v8", ROOT / "scripts" / "gate1_dialogue_check.py")
+        g1 = importlib.util.module_from_spec(g)
+        g.loader.exec_module(g1)
+        script = json.loads((ROOT / "config" / "dark-lamp" / f"{self.ID}.json").read_text(encoding="utf-8"))
+        gd = importlib.util.spec_from_file_location("dg8", ROOT / "scripts" / "dialogue-gates.py")
+        gates = importlib.util.module_from_spec(gd)
+        gd.loader.exec_module(gates)
+        self.assertEqual(gates.pretts(script), [])
+        locked = json.loads((ROOT / "config" / "locked" / f"{self.ID}.json").read_text(encoding="utf-8"))
+        heard = json.loads((ROOT / "docs" / "qa" / f"{self.ID}-whisper.json").read_text(encoding="utf-8"))
+        self.assertEqual(g1.check(locked, heard)[0], [])
+
+
 class GateOneDialogueCheckTests(unittest.TestCase):
     """scripts/gate1_dialogue_check.py (owner directive, Dec 22 2026, 1:25 PM PKT)."""
 
