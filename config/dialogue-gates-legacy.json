@@ -1,0 +1,7 @@
+{
+  "about": "Dialogues delivered to Drive before the Stage 2.5 / 3.5 gates existed (owner rule Dec 21 2026, 3:38 PM PKT). Their masters are delivered or uploaded and are never re-rendered, so the CI validator skips them instead of failing every PR that happens to list them. A rebuild of one of these must take it off this list and pass every gate.",
+  "delivered_before_gates": {
+    "cg-nobody-checks-claude": "Dark-Lamp #1, delivered Dec 21 (PR #125, pin 20261221-22); 0.61 s tail is under today's 1.5 s END_TAIL",
+    "cg-phone-only-rings-claude": "Dark-Lamp #2, delivered Dec 21 1:59 PM PKT (PR #131, pin 20261222-22); Whisper variants on turns 2, 9 and 13 predate Stage 3.5"
+  }
+}
