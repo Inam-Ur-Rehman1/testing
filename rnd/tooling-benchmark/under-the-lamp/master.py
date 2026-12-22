@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = next(p for p in HERE.parents if (p/'public/voiceovers').is_dir() and (p/'scripts/upload_meta.py').exists())
 SLUG = 'cg-nobody-checks-a1'
 RATE = 48000
-FRAMES = 6240
+FRAMES = 5880
 
 
 def run(*args):
@@ -53,7 +53,7 @@ def mix(work):
     gain = 0.0
     for n in range(4):
         track = work / f'track-{n}.m4a'
-        ff('-i', base, '-af', f'volume={gain}dB,apad,atrim=end_sample={104*RATE}',
+        ff('-i', base, '-af', f'volume={gain}dB,apad,atrim=end_sample={98*RATE}',
            '-c:a', 'aac', '-b:a', '256k', '-ar', RATE, track)
         stats = measure('-i', track)
         delta = -14 - float(stats['input_i'])
@@ -73,7 +73,7 @@ def check(master, review):
                                 nb_read_frames=str(FRAMES)).items():
         require(video.get(field) == expected, (field, video.get(field)))
     for stream in (video, audio):
-        require(abs(float(stream['duration']) - 104) < .001 and
+        require(abs(float(stream['duration']) - 98) < .001 and
                 abs(float(stream['start_time'])) < .001, 'stream timing')
     require(audio['codec_name'] == 'aac' and audio['sample_rate'] == '48000', 'audio format')
     timestamps = capture('ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_frames',
@@ -89,15 +89,21 @@ def check(master, review):
     (review / 'probe.json').write_text(json.dumps(dict(probe=probe, loudness=stats), indent=2))
     # One static camera. Inspect speaker handoffs and tear starts at +/-3 frames as well.
     lines = json.loads((HERE / 'dialogue.json').read_text())
-    beats = [line['at'] + line['words'][0][1] for line in lines] + [31.14, 95.03]
+    beats = [line['at'] + line['words'][0][1] for line in lines] + [lines[12]['at']+.85, lines[30]['at']+.57]
     frames = sorted({round(t*60)+d for t in beats for d in (-3, 0, 3)})
-    select = '+'.join(f'eq(n\\,{n})' for n in frames)
     (review / 'handoffs.json').write_text(json.dumps(frames))
-    for key, source in [('seconds', 'fps=1:start_time=0'), ('handoffs', 'select=' + select)]:
+    # Limit expression depth by sampling one sheet at a time.
+    def sheet(source, target):
         run('ffmpeg', '-v', 'error', '-i', master, '-an', '-vf',
             source + ',scale=360:640:flags=lanczos,tile=4x3:padding=2',
-            '-fps_mode', 'vfr', review / (key+'-%02d.png'))
-        require(len(list(review.glob(key+'-*.png'))) == 9, key+' sheet count')
+            '-fps_mode', 'vfr', review / target)
+    sheet('fps=1:start_time=0', 'seconds-%02d.png')
+    require(len(list(review.glob('seconds-*.png'))) == 9, 'seconds sheet count')
+    for start in range(0, len(frames), 12):
+        select = '+'.join(f"eq(n,{n})" for n in frames[start:start+12])
+        name = f'handoffs-{start//12+1:02d}.png'
+        sheet(f"select='{select}'", name)
+        require((review / name).is_file(), name)
 
 
 def main():

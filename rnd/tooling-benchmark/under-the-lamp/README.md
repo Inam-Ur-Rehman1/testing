@@ -1,6 +1,6 @@
 # They Do Not Ignore Your Pain, They Never Saw It
 
-Account 1 • `cg-nobody-checks-a1` • 104 seconds • one continuous shot
+Account 1 • `cg-nobody-checks-a1` • 98 seconds • one continuous shot
 
 The left speaker keeps offering his hand. When he describes the car he looks down and lets it fall.
 The other speaker leans in during the long pause before the second admission. The last musical phrase
@@ -22,6 +22,8 @@ will omit the sound and jaw motion. For timing checks alone run
 `node rnd/tooling-benchmark/under-the-lamp/check.mjs`.
 
 ## Inputs
+
+Turn 24 keeps the opening and closing thoughts from George’s original recording. The edit joins two silent pauses at 4.800 and 10.800 seconds with short fades. Subsequent cues move six seconds earlier.
 
 Dialogue follows the Dec 21 brief. Turn 13 uses a local edit of Michael’s original stem with the vowel from turn 27 and the t release from turn 23. The 32 source MP3 files in `public/voiceovers/nobody-checks-*.mp3`
 are the existing Kokoro-82M recordings. Michael plays the left speaker and George the right.

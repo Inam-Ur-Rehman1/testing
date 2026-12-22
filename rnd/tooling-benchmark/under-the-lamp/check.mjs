@@ -21,9 +21,10 @@ function audit(dialogue, pose, captions, widths) {
   let total=0;
   dialogue.forEach((c,i)=>{
     check(c.speaker===(i%2 ? "B":"A") && c.voice===(i%2 ? "bm_george":"am_michael"), c.file);
-    check(c.at>=0 && c.at+c.dur <= (dialogue[i+1]?.at ?? 104), "overlapping turns");
+    check(c.at>=0 && c.at+c.dur <= (dialogue[i+1]?.at ?? 98), "overlapping turns");
     check(c.scene_id===String(i+1).padStart(2,"0") && c.tts_text===c.text && c.caption_text===c.text && c.at===c.start && c.duration_sec===c.dur && c.visual_cue.length>0, "lock "+i);
-    check((dialogue[i+1]?.at??104)-c.at-c.dur >= (i===31?1.5:0.3)-1e-6,"gap "+i);
+    check((dialogue[i+1]?.at??98)-c.at-c.dur >= (i===31?1.5:0.3)-1e-6,"gap "+i);
+    check(c.words.length<=28,"turn pacing "+c.scene_id);
     check(c.words.map(w=>w[0]).join(" ")===c.text, "missing text");
     for (const [j,[word,start,end]] of c.words.entries()) {
       check(start >= (c.words[j-1]?.[2] ?? 0) && start<end && end<=c.dur,word);
@@ -44,7 +45,7 @@ function audit(dialogue, pose, captions, widths) {
   }
   let tears=0, wet=false;
   const seen=new Set();
-  for(let frame=0;frame<6240;frame++){
+  for(let frame=0;frame<5880;frame++){
     const t=frame/60;
     const a=pose(frame,true,1), b=pose(frame,false,1);
     const current=dialogue.find(c=>c.words.some(([,s,e])=>t>=c.at+s && t<c.at+e));
@@ -57,8 +58,8 @@ function audit(dialogue, pose, captions, widths) {
     wet=a.drop>0;
     if(wet)check([12,30].some(i=>t>=dialogue[i].at && t<dialogue[i].at+dialogue[i].dur+dialogue[i].buffer_sec),"tear timing");
   }
-  check(tears===2 && total===248 && seen.size===total, "performance coverage");
-  return {frames:6240,tears,words:total,pages:captions.length,maxWidth};
+  check(tears===2 && total===230 && seen.size===total, "performance coverage");
+  return {frames:5880,tears,words:total,pages:captions.length,maxWidth};
 }
 
 console.log(audit(dialogue, api.pose, api.captions, widths));

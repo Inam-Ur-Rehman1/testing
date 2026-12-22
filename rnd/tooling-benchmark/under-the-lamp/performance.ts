@@ -1,7 +1,7 @@
 import dialogue from "./dialogue.json";
 
 export const fps = 60;
-export const frames = 104 * fps;
+export const frames = 98 * fps;
 
 const ramp = (x: number) => {
   const a = Math.min(1, Math.max(0, x));
@@ -17,7 +17,7 @@ export const captions = dialogue.flatMap((line, i) =>
     const next = line.pages[j + 1];
     const until = next
       ? line.at + Number(line.words[next.first][1])
-      : Math.min(dialogue[i + 1]?.at ?? 104, line.at + line.dur + 0.32);
+      : Math.min(dialogue[i + 1]?.at ?? 98, line.at + line.dur + 0.32);
     let offset = page.first;
     return {
       at: j ? line.at + Number(line.words[page.first][1]) : line.at,
@@ -44,7 +44,7 @@ export function pose(frame: number, left: boolean, envelope: number) {
   const motionTime = (seconds: number) => {
     const anchors = [0.04, 3, 4.85, 6.18, 7.48, 10.53, 13.09, 15.62, 17.45, 21.05, 24.18, 27.12, 30.14, 34.65, 36.72, 38.6, 42.75, 45, 49, 51.68, 55, 58.26, 61.15, 63, 77.36, 79.72, 82.85, 84.66, 88.84, 90.45, 94.46, 99.97, 104];
     const i = Math.max(0, dialogue.filter(line => line.at <= seconds).length - 1);
-    const fraction = (seconds - dialogue[i].at) / ((dialogue[i+1]?.at ?? 104) - dialogue[i].at);
+    const fraction = (seconds - dialogue[i].at) / ((dialogue[i+1]?.at ?? 98) - dialogue[i].at);
     return anchors[i] + fraction * (anchors[i+1] - anchors[i]);
   };
   const beat = motionTime(t);

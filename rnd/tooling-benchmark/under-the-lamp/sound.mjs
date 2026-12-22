@@ -6,7 +6,7 @@ import {score} from "./score.mjs";
 const rate=48000;
 const dialogue=JSON.parse(fs.readFileSync(new URL("dialogue.json",import.meta.url)));
 const dest=process.argv[2];
-const voice=new Float32Array(rate*104);
+const voice=new Float32Array(rate*98);
 const levels=[];
 
 function rms(a) {
@@ -27,7 +27,7 @@ for(const line of dialogue) {
     voice[offset+j]=0.51*Math.tanh(audio[j]*.235/energy)*edge;
   }
 }
-for(let i=0;i<6240;i++){
+for(let i=0;i<5880;i++){
   const x=i*800;
   const level=rms(voice.subarray(Math.max(0,x-400),x+1200));
   levels.push(+Math.min(1,Math.max(0,(level-.006)*7)).toFixed(3));
