@@ -8,6 +8,10 @@ out = Path(sys.argv[1])
 rate = 24000
 from spacing import space
 voice = space(np.load(out/'speech.npy'))
+# Remove a stray voiced hiss before the first word at 11 s without moving its cue.
+start = 11 * rate
+voice[start:start+3840] = 0
+voice[start+3840:start+4800] *= np.linspace(0, 1, 960)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from official_music import mix
 rng = np.random.default_rng(53)
