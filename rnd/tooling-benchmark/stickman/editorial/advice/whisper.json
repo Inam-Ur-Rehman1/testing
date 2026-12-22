@@ -1,5 +1,5 @@
 {
-  "sha256": "e07d0b33b1d084063298e818cb57b3424f383f4f55c5817084199c915e9ca90c",
+  "sha256": "fcbd0cd2efa4b43a381a3bdf3e97e424d96d08e6c9866e6fa47bd7526d4e5b5e",
   "full": "Dad, what if I freeze at the interview again? What did I teach you? Plant both feet, take one slow breath. What comes next? Say the first word anyway. There you go, kid. I miss you, Dad.",
   "turns": [
     {
@@ -12,7 +12,7 @@
     },
     {
       "scene_id": "03",
-      "text": "Plant both feet, take one slow breath."
+      "text": "Plant both feet. Take one slow breath."
     },
     {
       "scene_id": "04",

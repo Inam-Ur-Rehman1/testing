@@ -18,7 +18,7 @@ options.intra_op_num_threads = 3
 session = ort.InferenceSession(net.SerializeToString(), options, providers=['CPUExecutionProvider'])
 vocab = json.loads((assets / 'vocab.json').read_text())['vocab']
 import subprocess
-from mix_sips import windows, mix
+from official import master
 
 out = Path(sys.argv[2])
 lock = json.loads(Path('locked.json').read_text())
@@ -70,18 +70,4 @@ x = voice[at:at+reply['speech_frames']*400].copy()
 for ms, gain in [(94,.17),(186,.08),(276,.04)]:
     offset = at+ms*24
     voice[offset:offset+len(x)] += gain*x
-t = np.arange(len(voice))/rate
-bed = np.zeros_like(voice)
-for start, note in [(0,146.83),(1,220),(3.6,293.66),(5.9,130.81),(7,196),(9,246.94),
-                    (10.7,110),(11.7,164.81),(13.2,146.83),(13.5,220),(14,369.99),(15.6,293.66),(16.9,440)]:
-    age = np.maximum(0,t-start)
-    phase = 2*np.pi*note*age
-    bed += .014*(1-np.exp(-age*32))*np.exp(-age*.66)*(np.sin(phase)+.23*np.sin(2.002*phase))
-bed *= np.clip((lock['seconds']-t)/1.3,0,1)
-stereo = np.column_stack((voice+bed,voice+.94*bed)).astype('f')
-source = out/'bed.flac'
-subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar','24000','-ac','2','-i','-',
-    '-af','aresample=48000,acompressor=threshold=0.10:ratio=3:attack=4:release=90:makeup=2,alimiter=limit=0.42:level=false:latency=true',
-    '-sample_fmt','s16',source],input=stereo.tobytes(),check=True)
-windows['Advice'] = lock['sips']
-mix('Advice',source,out/(lock['id']+'.flac'))
+master(voice, lock, Path(sys.argv[3]), out)

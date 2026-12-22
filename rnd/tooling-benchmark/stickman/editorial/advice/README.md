@@ -26,9 +26,13 @@ directory with Kokoro ONNX, its vocab.json and kokoro-js voice banks, use
 an empty output directory and the same ONNX model hash checked in score.py.
 
 ```sh
-PYTHONPATH=../lamp python3 score.py "$ASSETS" "$OUTPUT"
+PYTHONPATH=../lamp python3 score.py "$ASSETS" "$OUTPUT" "$OFFICIAL_MP3"
 ```
 
 Recheck the new mix and cues before replacing the pair. The score uses
 NumPy, ONNX, ONNX Runtime and FFmpeg with rubberband.
-FLAC SHA-256 `e07d0b33b1d084063298e818cb57b3424f383f4f55c5817084199c915e9ca90c`
+FLAC SHA-256 `fcbd0cd2efa4b43a381a3bdf3e97e424d96d08e6c9866e6fa47bd7526d4e5b5e`
+
+For the existing #150 picture use -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k.
+Only the new FLAC supplies audio. Discard the earlier soundtrack entirely.
+The reference input is CoachFlow Official.mp3, verified by official.py.

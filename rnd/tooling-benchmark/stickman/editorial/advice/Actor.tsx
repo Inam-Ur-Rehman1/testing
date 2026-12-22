@@ -26,7 +26,10 @@ export function Block({ p, size, color }: { p: P; size: P; color: string }) {
 function Limb({ a, b, r, color }: { a: P; b: P; r: number; color: string }) {
   const v = new THREE.Vector3(...b).sub(new THREE.Vector3(...a));
   const mid = new THREE.Vector3(...a).addScaledVector(v, 0.5);
-  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.clone().normalize());
+  const q = new THREE.Quaternion().setFromUnitVectors(
+    new THREE.Vector3(0, 1, 0),
+    v.clone().normalize(),
+  );
   return (
     <mesh position={mid} quaternion={q}>
       <capsuleGeometry args={[r, v.length(), 5, 14]} />
@@ -40,12 +43,16 @@ export function Actor({
   open,
   lift,
   portrait = false,
+  school = false,
+  resolve = 0,
 }: {
   f: number;
   dad: boolean;
   open: number;
   lift: number;
   portrait?: boolean;
+  school?: boolean;
+  resolve?: number;
 }) {
   const color = dad ? '#292638' : '#fff3d6';
   const ink = dad ? '#fff2c4' : '#19172c';
@@ -56,11 +63,11 @@ export function Actor({
       ? Math.sin(f * 0.049) * 0.043
       : -0.22 + 0.2 * rest + 0.023 * Math.sin(f * 0.036);
   const blink = portrait ? 1 : Math.min(1, Math.abs(((f + (dad ? 70 : 0)) % 201) - 95) / 6);
-  const smile = dad ? 1 : ramp(f, 910, 1000);
+  const smile = school ? resolve : dad ? 1 : ramp(f, 910, 1000);
   const hand: P = dad
     ? [114 - 56 * lift, -154 + 99 * lift, 107]
     : [108, -148 + open * 48 + rest * 15, 92];
-  const tear = ramp(f, 939, 1040);
+  const tear = school ? 0 : ramp(f, 939, 1040);
   return (
     <group scale={[dad ? -1 : 1, 1, 1]}>
       <Limb a={[0, -207, 0]} b={[9, -76, 0]} r={22} color={color} />
@@ -104,7 +111,13 @@ export function Actor({
         ))}
         <Ball p={[0, -37, 99]} r={[19, 3 + open * 16, 4]} color={ink} glow />
         {[-1, 1].map((i) => (
-          <Limb key={i} a={[i * 10, -37, 99]} b={[i * 23, -43 + smile * 13, 96]} r={3} color={ink} />
+          <Limb
+            key={i}
+            a={[i * 10, -37, 99]}
+            b={[i * 23, -43 + smile * 13, 96]}
+            r={3}
+            color={ink}
+          />
         ))}
         {!dad && tear > 0 && tear < 1 && (
           <Ball

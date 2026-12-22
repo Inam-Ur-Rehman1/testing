@@ -1,0 +1,324 @@
+{
+  "id": "cg-say-i-love-you-back-a5",
+  "reference": "Dge-S48S1LN",
+  "seconds": 120,
+  "set": "Parked car at school",
+  "cup": "B",
+  "sips": [
+    71.36666666666666
+  ],
+  "pace": {
+    "words": 298,
+    "speech_sec": 107.5,
+    "wpm": 166.3,
+    "target_wpm": 140,
+    "runtime_wpm": 149.0
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 3,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.383,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "start": 0.05,
+      "duration_sec": 3.9833333333333334,
+      "tts_text": "Dad, I checked the box that says I walk home alone.",
+      "caption_text": "Dad, I checked the\nbox that says I walk\n\nhome alone.",
+      "visual_cue": "Driver listens",
+      "buffer_sec": 0.383,
+      "start_frame": 3,
+      "speech_frames": 239
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "start": 4.416666666666667,
+      "duration_sec": 4.333333333333333,
+      "tts_text": "Then why am I parked outside your school with two warm sandwiches?",
+      "caption_text": "Then why am I parked\noutside your school\n\nwith two warm\nsandwiches?",
+      "visual_cue": "Son listens",
+      "buffer_sec": 0.383,
+      "start_frame": 265,
+      "speech_frames": 260
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "start": 9.133333333333333,
+      "duration_sec": 4.683333333333334,
+      "tts_text": "Because yesterday you shouted that you loved me across the whole parking lot.",
+      "caption_text": "Because yesterday you\nshouted that you\n\nloved me across the\nwhole parking lot.",
+      "visual_cue": "Driver listens",
+      "buffer_sec": 0.383,
+      "start_frame": 548,
+      "speech_frames": 281
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "start": 14.2,
+      "duration_sec": 4.333333333333333,
+      "tts_text": "And today you want to walk three miles because I said that?",
+      "caption_text": "And today you want to\nwalk three miles\n\nbecause I said that?",
+      "visual_cue": "Son listens",
+      "buffer_sec": 0.383,
+      "start_frame": 852,
+      "speech_frames": 260
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "start": 18.916666666666668,
+      "duration_sec": 4.683333333333334,
+      "tts_text": "They kept saying it back to me every time I opened my locker.",
+      "caption_text": "They kept saying it\nback to me every time\n\nI opened my locker.",
+      "visual_cue": "Driver listens",
+      "buffer_sec": 0.383,
+      "start_frame": 1135,
+      "speech_frames": 281
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "start": 23.983333333333334,
+      "duration_sec": 4.683333333333334,
+      "tts_text": "Who did that? Give me a name and we can talk to somebody.",
+      "caption_text": "Who did that? Give me\na name and we can\n\ntalk to somebody.",
+      "visual_cue": "Son listens",
+      "buffer_sec": 0.383,
+      "start_frame": 1439,
+      "speech_frames": 281
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "start": 29.05,
+      "duration_sec": 4.333333333333333,
+      "tts_text": "My closest friend did it. I laughed too, so nobody would notice.",
+      "caption_text": "My closest friend did\nit. I laughed too, so\n\nnobody would notice.",
+      "visual_cue": "Driver listens",
+      "buffer_sec": 0.383,
+      "start_frame": 1743,
+      "speech_frames": 260
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "start": 33.766666666666666,
+      "duration_sec": 4.333333333333333,
+      "tts_text": "Notice what? You were halfway down the steps before I finished talking.",
+      "caption_text": "Notice what? You were\nhalfway down the\n\nsteps before I\nfinished talking.",
+      "visual_cue": "Son listens",
+      "buffer_sec": 0.383,
+      "start_frame": 2026,
+      "speech_frames": 260
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "start": 38.483333333333334,
+      "duration_sec": 4.683333333333334,
+      "tts_text": "That I almost answered you. I always say those words at home, Dad.",
+      "caption_text": "That I almost\nanswered you. I\n\nalways say those\nwords at home, Dad.",
+      "visual_cue": "Driver listens",
+      "buffer_sec": 0.383,
+      "start_frame": 2309,
+      "speech_frames": 281
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "start": 43.55,
+      "duration_sec": 4.333333333333333,
+      "tts_text": "What if I park around the corner tomorrow, behind the little bakery?",
+      "caption_text": "What if I park around\nthe corner tomorrow,\n\nbehind the little\nbakery?",
+      "visual_cue": "Son listens",
+      "buffer_sec": 0.383,
+      "start_frame": 2613,
+      "speech_frames": 260
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "start": 48.266666666666666,
+      "duration_sec": 4.683333333333334,
+      "tts_text": "Then I still have to check who can see us through the window.",
+      "caption_text": "Then I still have to\ncheck who can see us\n\nthrough the window.",
+      "visual_cue": "Driver listens",
+      "buffer_sec": 0.383,
+      "start_frame": 2896,
+      "speech_frames": 281
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "start": 53.333333333333336,
+      "duration_sec": 4.333333333333333,
+      "tts_text": "Would it help if I just waved and kept the window closed?",
+      "caption_text": "Would it help if I\njust waved and kept\n\nthe window closed?",
+      "visual_cue": "Son listens",
+      "buffer_sec": 0.383,
+      "start_frame": 3200,
+      "speech_frames": 260
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "start": 58.05,
+      "duration_sec": 4.333333333333333,
+      "tts_text": "You waited for me to answer while everybody stood there watching me.",
+      "caption_text": "You waited for me to\nanswer while\n\neverybody stood there\nwatching me.",
+      "visual_cue": "Driver listens",
+      "buffer_sec": 0.383,
+      "start_frame": 3483,
+      "speech_frames": 260
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "start": 62.766666666666666,
+      "duration_sec": 4.333333333333333,
+      "tts_text": "I thought you couldn't hear me. Is that why you looked down?",
+      "caption_text": "I thought you\ncouldn't hear me. Is\n\nthat why you looked\ndown?",
+      "visual_cue": "Son listens",
+      "buffer_sec": 0.383,
+      "start_frame": 3766,
+      "speech_frames": 260
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "start": 67.48333333333333,
+      "duration_sec": 4.683333333333334,
+      "tts_text": "I could hear you perfectly. I just wanted you to let me go.",
+      "caption_text": "I could hear you\nperfectly. I just\n\nwanted you to let me\ngo.",
+      "visual_cue": "Father lifts water during turn 15 and sips in the pause.",
+      "buffer_sec": 1.467,
+      "start_frame": 4049,
+      "speech_frames": 281
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "start": 73.63333333333334,
+      "duration_sec": 4.683333333333334,
+      "tts_text": "I wanted to hear it back so badly that I made you perform.",
+      "caption_text": "I wanted to hear it\nback so badly that I\n\nmade you perform.",
+      "visual_cue": "Son listens",
+      "buffer_sec": 0.383,
+      "start_frame": 4418,
+      "speech_frames": 281
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "start": 78.7,
+      "duration_sec": 4.683333333333334,
+      "tts_text": "Sometimes I want to say it first. You never leave me any room.",
+      "caption_text": "Sometimes I want to\nsay it first. You\n\nnever leave me any\nroom.",
+      "visual_cue": "Driver listens",
+      "buffer_sec": 0.383,
+      "start_frame": 4722,
+      "speech_frames": 281
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "start": 83.76666666666667,
+      "duration_sec": 4.333333333333333,
+      "tts_text": "What should I do tomorrow when you open your door at school?",
+      "caption_text": "What should I do\ntomorrow when you\n\nopen your door at\nschool?",
+      "visual_cue": "Son listens",
+      "buffer_sec": 0.383,
+      "start_frame": 5026,
+      "speech_frames": 260
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "start": 88.48333333333333,
+      "duration_sec": 5.033333333333333,
+      "tts_text": "Keep both hands on the wheel. I'll tap the glass twice before I leave.",
+      "caption_text": "Keep both hands on\nthe wheel. I'll tap\n\nthe glass twice\nbefore I leave.",
+      "visual_cue": "Driver listens",
+      "buffer_sec": 0.383,
+      "start_frame": 5309,
+      "speech_frames": 302
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "start": 93.9,
+      "duration_sec": 4.333333333333333,
+      "tts_text": "Two taps. Do you want me to tap back or just listen?",
+      "caption_text": "Two taps. Do you want\nme to tap back or\n\njust listen?",
+      "visual_cue": "Son listens",
+      "buffer_sec": 0.383,
+      "start_frame": 5634,
+      "speech_frames": 260
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "start": 98.61666666666666,
+      "duration_sec": 3.6333333333333333,
+      "tts_text": "Tap back if you want. And Dad, I love you.",
+      "caption_text": "Tap back if you want.\nAnd Dad, I love you.",
+      "visual_cue": "Driver listens",
+      "buffer_sec": 0.383,
+      "start_frame": 5917,
+      "speech_frames": 218
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "start": 102.63333333333334,
+      "duration_sec": 4.683333333333334,
+      "tts_text": "I love you too, son. Can I borrow your pencil for a second?",
+      "caption_text": "I love you too, son.\nCan I borrow your\n\npencil for a second?",
+      "visual_cue": "Son listens",
+      "buffer_sec": 0.383,
+      "start_frame": 6158,
+      "speech_frames": 281
+    },
+    {
+      "scene_id": "23",
+      "speaker": "A",
+      "start": 107.7,
+      "duration_sec": 4.333333333333333,
+      "tts_text": "Cross that box out, Dad. There is another one right below it.",
+      "caption_text": "Cross that box out,\nDad. There is another\n\none right below it.",
+      "visual_cue": "Driver listens",
+      "buffer_sec": 0.383,
+      "start_frame": 6462,
+      "speech_frames": 260
+    },
+    {
+      "scene_id": "24",
+      "speaker": "B",
+      "start": 112.41666666666667,
+      "duration_sec": 5.033333333333333,
+      "tts_text": "Ride home with family. I'll check that one and leave the rest to you.",
+      "caption_text": "Ride home with\nfamily. I'll check\n\nthat one and leave\nthe rest to you.",
+      "visual_cue": "Son listens",
+      "buffer_sec": 2.55,
+      "start_frame": 6745,
+      "speech_frames": 302
+    }
+  ]
+}

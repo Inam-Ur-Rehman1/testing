@@ -1,0 +1,152 @@
+{
+  "slug": "cg-say-i-love-you-back-a5",
+  "title": "Two Taps on the Window",
+  "description": "A son would rather walk three miles than face another goodbye at the school gate. His dad finally asks why.",
+  "brand_watermark": "CoachFlow",
+  "dialogue": [
+    {
+      "turn": 1,
+      "speaker": "A",
+      "text": "Dad, I checked the box that says I walk home alone.",
+      "sfx": ""
+    },
+    {
+      "turn": 2,
+      "speaker": "B",
+      "text": "Then why am I parked outside your school with two warm sandwiches?",
+      "sfx": ""
+    },
+    {
+      "turn": 3,
+      "speaker": "A",
+      "text": "Because yesterday you shouted that you loved me across the whole parking lot.",
+      "sfx": ""
+    },
+    {
+      "turn": 4,
+      "speaker": "B",
+      "text": "And today you want to walk three miles because I said that?",
+      "sfx": ""
+    },
+    {
+      "turn": 5,
+      "speaker": "A",
+      "text": "They kept saying it back to me every time I opened my locker.",
+      "sfx": ""
+    },
+    {
+      "turn": 6,
+      "speaker": "B",
+      "text": "Who did that? Give me a name and we can talk to somebody.",
+      "sfx": ""
+    },
+    {
+      "turn": 7,
+      "speaker": "A",
+      "text": "My closest friend did it. I laughed too, so nobody would notice.",
+      "sfx": ""
+    },
+    {
+      "turn": 8,
+      "speaker": "B",
+      "text": "Notice what? You were halfway down the steps before I finished talking.",
+      "sfx": ""
+    },
+    {
+      "turn": 9,
+      "speaker": "A",
+      "text": "That I almost answered you. I always say those words at home, Dad.",
+      "sfx": ""
+    },
+    {
+      "turn": 10,
+      "speaker": "B",
+      "text": "What if I park around the corner tomorrow, behind the little bakery?",
+      "sfx": ""
+    },
+    {
+      "turn": 11,
+      "speaker": "A",
+      "text": "Then I still have to check who can see us through the window.",
+      "sfx": ""
+    },
+    {
+      "turn": 12,
+      "speaker": "B",
+      "text": "Would it help if I just waved and kept the window closed?",
+      "sfx": ""
+    },
+    {
+      "turn": 13,
+      "speaker": "A",
+      "text": "You waited for me to answer while everybody stood there watching me.",
+      "sfx": ""
+    },
+    {
+      "turn": 14,
+      "speaker": "B",
+      "text": "I thought you couldn't hear me. Is that why you looked down?",
+      "sfx": ""
+    },
+    {
+      "turn": 15,
+      "speaker": "A",
+      "text": "I could hear you perfectly. I just wanted you to let me go.",
+      "sfx": "sip"
+    },
+    {
+      "turn": 16,
+      "speaker": "B",
+      "text": "I wanted to hear it back so badly that I made you perform.",
+      "sfx": ""
+    },
+    {
+      "turn": 17,
+      "speaker": "A",
+      "text": "Sometimes I want to say it first. You never leave me any room.",
+      "sfx": ""
+    },
+    {
+      "turn": 18,
+      "speaker": "B",
+      "text": "What should I do tomorrow when you open your door at school?",
+      "sfx": ""
+    },
+    {
+      "turn": 19,
+      "speaker": "A",
+      "text": "Keep both hands on the wheel. I'll tap the glass twice before I leave.",
+      "sfx": ""
+    },
+    {
+      "turn": 20,
+      "speaker": "B",
+      "text": "Two taps. Do you want me to tap back or just listen?",
+      "sfx": ""
+    },
+    {
+      "turn": 21,
+      "speaker": "A",
+      "text": "Tap back if you want. And Dad, I love you.",
+      "sfx": ""
+    },
+    {
+      "turn": 22,
+      "speaker": "B",
+      "text": "I love you too, son. Can I borrow your pencil for a second?",
+      "sfx": ""
+    },
+    {
+      "turn": 23,
+      "speaker": "A",
+      "text": "Cross that box out, Dad. There is another one right below it.",
+      "sfx": ""
+    },
+    {
+      "turn": 24,
+      "speaker": "B",
+      "text": "Ride home with family. I'll check that one and leave the rest to you.",
+      "sfx": ""
+    }
+  ]
+}
