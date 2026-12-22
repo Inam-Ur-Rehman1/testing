@@ -183,5 +183,9 @@
   "20261227-22": {
     "fixture": "config/fixtures/cg-talking-to-future-self-claude.json",
     "why": "Claude Code Dark-Lamp video #7, I Used My Only Wish to Meet My Grown-Up Self (Gemini dispatch Dec 22 12:30 PM PKT, owner ZERO WAIT 12:55 PM; reference DgQq8d2O4uS 164.57 s, 164.6 s, three Kokoro voices, playroom set with a CoachFlow banner and 2 listener sips); delivered on merge per the owner's Dec 21 4:26 PM PKT no-pin-hold override."
+  },
+  "20261228-22": {
+    "fixture": "config/fixtures/cg-losing-someone-claude.json",
+    "why": "Claude Code Dark-Lamp video #8, The Quiet After Losing Someone You Love (Gemini dispatch Dec 22 3:57 PM PKT, owner ZERO WAIT 12:55 PM; reference DKsW7Bgsnw2 62.58 s, a silent one-figure montage adapted 1-to-1 at 62.6 s: the reference's own text beats voiced as the hero's inner voice + the loved one's old message, alone set with a CoachFlow print, no mug); delivered on merge per the owner's Dec 21 4:26 PM PKT no-pin-hold override."
   }
 }

@@ -100,6 +100,8 @@ def sip_failures(video):
     r = video.get("race") or video
     if r.get("set") is None:
         return ["race.sips needs race.set \"option7\""] if r.get("sips") else []
+    if r.get("set") == "alone":  # #8 (Dec 22): one figure on screen, the loved one only a voice from the phone: no mug, no sips
+        return ["the alone set has no mug: race.sips must be empty"] if r.get("sips") else []
     if r.get("set") not in ("option7", "playroom"):
         return [f"unknown dialogue set {r.get('set')!r}"]
     cup, sips, vo = r.get("cup"), r.get("sips") or [], r.get("voiceover") or []

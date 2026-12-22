@@ -4,6 +4,7 @@ import { sans } from "../../fonts";
 import type { LayoutKit, Sfx } from "./kit";
 import type { RaceSpec } from "./spec";
 import { fr, STAGE_MID } from "./spec";
+import { AloneSet, aloneSfx } from "./Alone";
 import { BasementDefs, BasementLight, BasementRoom, Desk, FLOOR7, Folder, Pendant } from "./Basement";
 
 // Dark-lamp two-figure dialogue (Gemini assignment, Dec 21 2026, 3:46 AM PKT): one static 1× wide shot of a dark concrete
@@ -514,6 +515,9 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
     joy: 0.75 * relief,
     glisten: 0,
   };
+  if (r.set === "alone") {
+    return <AloneSet r={r} t={t} />;
+  }
   if (r.set === "playroom") {
     return <Playroom r={r} t={t} aPose={aPose} bPose={bPose} aFace={aFace} bFace={bFace} sad={sad} relief={relief} />;
   }
@@ -1033,6 +1037,7 @@ const Playroom: React.FC<{ r: RaceSpec; t: number; aPose: Pose; aFace: Face; bPo
 // the playroom adds the same sips plus its prop beats: the wish (whoosh + chime), the thumps upstairs, the toss and catch,
 // and a soft chime as the star comes back for the kid
 function contacts(r: RaceSpec): Sfx[] {
+  if (r.set === "alone") return aloneSfx(r);
   if (r.set !== "option7" && r.set !== "playroom") return [];
   const out: Sfx[] = (r.sips ?? []).flatMap((s) => [
     { name: "sip", at: fr(s + SIP.sound), volume: 0.3 },

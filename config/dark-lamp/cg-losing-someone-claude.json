@@ -1,0 +1,122 @@
+{
+  "id": "cg-losing-someone-claude",
+  "short": "losing-someone",
+  "reference": {
+    "id": "DKsW7Bgsnw2",
+    "seconds": 62.58
+  },
+  "seconds": 62.6,
+  "title": "When you lose someone you love",
+  "seo_title": "The Quiet After Losing Someone You Love",
+  "description": "One room, one phone and one walk that never happened. This is what missing someone you love feels like. #grief #missingyou #loss",
+  "hashtags": [
+    "#grief",
+    "#missingyou",
+    "#loss"
+  ],
+  "tags": [
+    "grief",
+    "missing someone",
+    "losing someone you love"
+  ],
+  "pinned_comment": "Who do you miss the most right now?",
+  "music": {
+    "seed": 2208,
+    "semitones": -2,
+    "variant": "g"
+  },
+  "set": "alone",
+  "voices": {
+    "A": [
+      "am_michael",
+      "Kokoro Michael"
+    ],
+    "B": [
+      "af_heart",
+      "Kokoro Heart"
+    ]
+  },
+  "speed": {
+    "A": 0.9,
+    "B": 0.96
+  },
+  "accent": [
+    "need",
+    "walk",
+    "busy",
+    "color",
+    "quiet"
+  ],
+  "lines": [
+    [
+      "A",
+      "I still need you.",
+      [
+        "tear"
+      ],
+      {
+        "at": 27.6
+      }
+    ],
+    [
+      "A",
+      "Come back to me. Please.",
+      [
+        "sad"
+      ],
+      {
+        "at": 29.9
+      }
+    ],
+    [
+      "B",
+      "Can we go for a walk tonight?",
+      [
+        "calm"
+      ],
+      {
+        "at": 37.5
+      }
+    ],
+    [
+      "A",
+      "Sorry, not today. I'm busy.",
+      [
+        "calm"
+      ],
+      {
+        "at": 39.9
+      }
+    ],
+    [
+      "A",
+      "Nothing has color without you.",
+      [
+        "sad"
+      ],
+      {
+        "at": 48.6
+      }
+    ],
+    [
+      "A",
+      "Does it ever stop hurting?",
+      [
+        "tear"
+      ],
+      {
+        "at": 55.4
+      }
+    ],
+    [
+      "A",
+      "Everything feels so quiet now.",
+      [
+        "sigh"
+      ],
+      {
+        "at": 58.0
+      }
+    ]
+  ]
+}

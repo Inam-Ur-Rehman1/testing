@@ -306,6 +306,12 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   name]}) and a third, off-screen speaker C (here the wishing star: pale-blue subtitles, a glowing star that pulses with its
   words). Prop beats are acts on the voiced lines: wish, photo / photo2, noise, toss / catch, star (`tests/test_option7_set.py`
   VideoSevenPlayroomTests). `config/pronunciation_map.json` entries may carry `voices` so a fix only applies to that voice.
+- **Alone set (#8 `cg-losing-someone-claude`, Gemini Dec 22 2026, 3:57 PM PKT):** a silent one-figure reference adapted 1-to-1:
+  script `"set": "alone"` → `Alone.tsx` (one fixed night room drawn 1.1×: bed, framed "CoachFlow" print, nightstand lamp,
+  table with an untouched bowl, moonlit window; the reference's cuts are lamp-out dips (`DIPS`), its phone close-ups a phone
+  card). Only the reference's own text beats are voiced, each pinned to its timecode (row option `{"at": s}` → `pin_at`,
+  `--layout` places it exactly): the hero's inner voice A (mouth still, HUD band) and the loved one's old message B (chat
+  bubble). No mug or sips (one figure on screen); the title is `race.header`, on screen only.
 - **Option 7 set (owner, Dec 21 2026, 2:46–2:50 PM PKT) — deep confessions (was: every dialogue):** script
   `"set": "option7"` + `"cup": "A" | "B"` → `Basement.tsx` (seated side-on across a worn desk, green metal pendant, legible brass
   "CoachFlow" plaque below it, burgundy paint over aged cream tiles, pipes, a fan on a filing cabinet, a folder and a plain mug).
