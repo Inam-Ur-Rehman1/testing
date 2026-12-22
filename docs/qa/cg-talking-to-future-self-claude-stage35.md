@@ -53,6 +53,11 @@
 | 47 | A | Dad's good. He's really funny. | Dad's good, he's really funny. | PASS |
 | 48 | B | Yeah. He really is. | Yeah, he really is. | PASS |
 
+## Master
+
+- ffprobe: 1080x1920, 60/1 fps, yuv420p, bt709, 9876 frames, 164.600 s
+- loudness: -14.0 LUFS integrated, true peak -3.1 dBTP, dead silence > 1.5 s: 0
+
 ## Result
 
 PASS
