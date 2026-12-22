@@ -111,6 +111,8 @@ def main():
     import upload_meta
     sidecar = HERE / (SLUG+'.json')
     problems = upload_meta.validate_race_clean(json.loads(sidecar.read_text()))
+    social = upload_meta.social_txt(json.loads(sidecar.read_text()))
+    problems.extend(upload_meta.social_txt_failures(social))
     require(not problems, problems)
     work.mkdir(parents=True)
     review.mkdir()
@@ -129,7 +131,7 @@ def main():
     pair.mkdir()
     master.rename(pair / master.name)
     shutil.copyfile(sidecar, pair / sidecar.name)
-    (pair / (SLUG+'.txt')).write_text('\n'.join(line['speaker']+' - '+line['text'] for line in json.loads((HERE/'dialogue.json').read_text())))
+    (pair / (SLUG + ".txt")).write_text(social, encoding="utf-8")
     rows = []
     for file in sorted(pair.iterdir()):
         with file.open('rb') as f:

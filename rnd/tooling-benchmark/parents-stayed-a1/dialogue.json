@@ -625,76 +625,56 @@
     "voice": "af_heart",
     "file": "parents-stayed-a1-10.mp3",
     "at": 31.95,
-    "dur": 5.007,
-    "text": "At school I asked my friends where they hid when their parents fought.",
-    "tts_text": "At school I asked my friends where they hid when their parents fought.",
-    "caption_text": "At school I asked my friends where they hid when their parents fought.",
+    "dur": 3.469,
+    "text": "I asked my friends where they went during fights.",
+    "tts_text": "I asked my friends where they went during fights.",
+    "caption_text": "I asked my friends where they went during fights.",
     "visual_cue": "look away",
     "words": [
       [
-        "At",
-        0.04,
-        0.253
-      ],
-      [
-        "school",
-        0.253,
-        0.722
-      ],
-      [
         "I",
-        0.722,
-        0.851
+        0.04,
+        0.165
       ],
       [
         "asked",
-        0.851,
-        1.263
+        0.165,
+        0.565
       ],
       [
         "my",
-        1.263,
-        1.476
+        0.565,
+        0.771
       ],
       [
         "friends",
-        1.476,
-        2.0
+        0.771,
+        1.28
       ],
       [
         "where",
-        2.0,
-        2.412
+        1.28,
+        1.679
       ],
       [
         "they",
-        2.412,
-        2.763
+        1.679,
+        2.019
       ],
       [
-        "hid",
-        2.763,
-        3.047
+        "went",
+        2.019,
+        2.36
       ],
       [
-        "when",
-        3.047,
-        3.398
+        "during",
+        2.36,
+        2.815
       ],
       [
-        "their",
-        3.398,
-        3.81
-      ],
-      [
-        "parents",
-        3.81,
-        4.334
-      ],
-      [
-        "fought.",
-        4.334,
-        4.962
+        "fights.",
+        2.815,
+        3.424
       ]
     ],
     "pages": [
@@ -702,15 +682,14 @@
         "first": 0,
         "size": 58,
         "lines": [
-          5,
+          4,
           3
         ]
       },
       {
-        "first": 8,
+        "first": 7,
         "size": 58,
         "lines": [
-          3,
           2
         ]
       }
@@ -720,7 +699,7 @@
     "speaker": "B",
     "voice": "am_michael",
     "file": "parents-stayed-a1-11.mp3",
-    "at": 37.357,
+    "at": 35.819,
     "dur": 1.53,
     "text": "What did they say?",
     "tts_text": "What did they say?",
@@ -762,7 +741,7 @@
     "speaker": "A",
     "voice": "af_heart",
     "file": "parents-stayed-a1-12.mp3",
-    "at": 39.287,
+    "at": 37.749,
     "dur": 3.85,
     "text": "Nobody answered. So I laughed and said I was kidding.",
     "tts_text": "Nobody answered. So I laughed and said I was kidding.",
@@ -842,7 +821,7 @@
     "speaker": "A",
     "voice": "af_heart",
     "file": "parents-stayed-a1-13.mp3",
-    "at": 43.537,
+    "at": 41.999,
     "dur": 3.857,
     "text": "That night I tore the picture right down the middle.",
     "tts_text": "That night I tore the picture right down the middle.",
@@ -922,7 +901,7 @@
     "speaker": "B",
     "voice": "am_michael",
     "file": "parents-stayed-a1-14.mp3",
-    "at": 47.794,
+    "at": 46.256,
     "dur": 1.312,
     "text": "Between your parents?",
     "tts_text": "Between your parents?",
@@ -960,7 +939,7 @@
     "speaker": "A",
     "voice": "af_heart",
     "file": "parents-stayed-a1-15.mp3",
-    "at": 49.506,
+    "at": 47.968,
     "dur": 2.303,
     "text": "Yeah. They stayed together for me.",
     "tts_text": "Yeah. They stayed together for me.",
@@ -1013,7 +992,7 @@
     "speaker": "A",
     "voice": "af_heart",
     "file": "parents-stayed-a1-16.mp3",
-    "at": 52.209,
+    "at": 50.671,
     "dur": 2.495,
     "text": "Guess who was standing in the middle.",
     "tts_text": "Guess who was standing in the middle.",

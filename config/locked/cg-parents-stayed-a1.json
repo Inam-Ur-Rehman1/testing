@@ -1,18 +1,18 @@
 {
   "id": "cg-parents-stayed-a1",
   "reference": "https://www.youtube.com/watch?v=DbgVrDBuKG8",
-  "seconds": 57,
+  "seconds": 55,
   "set": "Option 7",
   "cup": "B",
   "sips": [
     13.082
   ],
   "pace": {
-    "words": 128,
-    "speech_sec": 48.66,
-    "wpm": 157.8,
+    "words": 124,
+    "speech_sec": 47.13,
+    "wpm": 157.9,
     "target_wpm": 140,
-    "runtime_wpm": 134.7
+    "runtime_wpm": 135.3
   },
   "content_check": {
     "banned_hits": []
@@ -126,16 +126,16 @@
       "scene_id": "10",
       "speaker": "A",
       "start": 31.95,
-      "duration_sec": 5.007,
-      "tts_text": "At school I asked my friends where they hid when their parents fought.",
-      "caption_text": "At school I asked my friends where they hid when their parents fought.",
+      "duration_sec": 3.469,
+      "tts_text": "I asked my friends where they went during fights.",
+      "caption_text": "I asked my friends where they went during fights.",
       "visual_cue": "A (grey hero, left) speaks with an open palm",
       "buffer_sec": 0.4
     },
     {
       "scene_id": "11",
       "speaker": "B",
-      "start": 37.357,
+      "start": 35.819,
       "duration_sec": 1.53,
       "tts_text": "What did they say?",
       "caption_text": "What did they say?",
@@ -145,7 +145,7 @@
     {
       "scene_id": "12",
       "speaker": "A",
-      "start": 39.287,
+      "start": 37.749,
       "duration_sec": 3.85,
       "tts_text": "Nobody answered. So I laughed and said I was kidding.",
       "caption_text": "Nobody answered. So I laughed and said I was kidding.",
@@ -155,7 +155,7 @@
     {
       "scene_id": "13",
       "speaker": "A",
-      "start": 43.537,
+      "start": 41.999,
       "duration_sec": 3.857,
       "tts_text": "That night I tore the picture right down the middle.",
       "caption_text": "That night I tore the picture right down the middle.",
@@ -165,7 +165,7 @@
     {
       "scene_id": "14",
       "speaker": "B",
-      "start": 47.794,
+      "start": 46.256,
       "duration_sec": 1.312,
       "tts_text": "Between your parents?",
       "caption_text": "Between your parents?",
@@ -175,7 +175,7 @@
     {
       "scene_id": "15",
       "speaker": "A",
-      "start": 49.506,
+      "start": 47.968,
       "duration_sec": 2.303,
       "tts_text": "Yeah. They stayed together for me.",
       "caption_text": "Yeah. They stayed together for me.",
@@ -185,12 +185,12 @@
     {
       "scene_id": "16",
       "speaker": "A",
-      "start": 52.209,
+      "start": 50.671,
       "duration_sec": 2.495,
       "tts_text": "Guess who was standing in the middle.",
       "caption_text": "Guess who was standing in the middle.",
       "visual_cue": "A (grey hero, left) speaks with an open palm",
-      "buffer_sec": 2.296
+      "buffer_sec": 1.834
     }
   ]
 }

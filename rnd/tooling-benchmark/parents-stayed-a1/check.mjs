@@ -23,3 +23,20 @@ for(const [i,row] of rows.entries()){
 }
 assert.equal(rows.filter(x=>x.sip).length,1);
 console.log("Script, caption coverage, pauses and listener sip passed");
+
+// Consecutive clips from one speaker share a single pacing limit.
+let lastSpeaker, turnWords=0;
+const lock=read("../../../config/locked/cg-parents-stayed-a1");
+assert.equal(lock.scenes.length,rows.length);
+assert.equal(lock.seconds,read("timeline").seconds);
+for(const [i,row] of rows.entries()){
+  const scene=lock.scenes[i];
+  if(row.speaker!==lastSpeaker)turnWords=0;
+  lastSpeaker=row.speaker;
+  turnWords+=row.words.length;
+  assert(turnWords<=28,"Overlong turn ending at clip "+(i+1));
+  assert.deepEqual([scene.start,scene.duration_sec,scene.speaker,scene.tts_text,scene.caption_text],
+    [row.at,row.dur,row.speaker,row.text,row.caption_text]);
+}
+assert(lock.seconds-rows.at(-1).at-rows.at(-1).dur>=1.5);
+console.log("Locked dialogue and grouped turn pacing passed");
