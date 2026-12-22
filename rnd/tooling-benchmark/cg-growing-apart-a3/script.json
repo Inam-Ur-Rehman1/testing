@@ -1,0 +1,146 @@
+[
+  {
+    "scene_id": 1,
+    "speaker": "A",
+    "duration_sec": 2.7,
+    "tts_text": "Dad, can you squeeze my hand again?",
+    "caption_text": "Dad, can you squeeze my hand again?",
+    "visual_cue": "Son studies their joined hands."
+  },
+  {
+    "scene_id": 2,
+    "speaker": "B",
+    "duration_sec": 2.9,
+    "tts_text": "That's the third time you've asked me.",
+    "caption_text": "That's the third time you've asked me.",
+    "visual_cue": "Dad flexes his fingers."
+  },
+  {
+    "scene_id": 3,
+    "speaker": "A",
+    "duration_sec": 4.6,
+    "tts_text": "When the hospital called, I couldn't remember the last time we hugged.",
+    "caption_text": "When the hospital called, I couldn't remember the last time we hugged.",
+    "visual_cue": "Son looks down."
+  },
+  {
+    "scene_id": 4,
+    "speaker": "B",
+    "duration_sec": 3.5,
+    "tts_text": "First day of high school. By the front gate.",
+    "caption_text": "First day of high school. By the front gate.",
+    "visual_cue": "Dad searches his memory."
+  },
+  {
+    "scene_id": 5,
+    "speaker": "A",
+    "duration_sec": 4.1,
+    "tts_text": "You opened your arms. I walked right past you.",
+    "caption_text": "You opened your arms. I walked right past you.",
+    "visual_cue": "Son pulls his shoulders in."
+  },
+  {
+    "scene_id": 6,
+    "speaker": "B",
+    "duration_sec": 2.3,
+    "tts_text": "Your friends were watching.",
+    "caption_text": "Your friends were watching.",
+    "visual_cue": "Dad glances away."
+  },
+  {
+    "scene_id": 7,
+    "speaker": "A",
+    "duration_sec": 5.2,
+    "tts_text": "Then you stopped coming to my games. I thought you were mad at me.",
+    "caption_text": "Then you stopped coming to my games. I thought you were mad at me.",
+    "visual_cue": "Son looks up."
+  },
+  {
+    "scene_id": 8,
+    "speaker": "B",
+    "duration_sec": 4.2,
+    "tts_text": "I watched every game from the parking lot.",
+    "caption_text": "I watched every game from the parking lot.",
+    "visual_cue": "Dad points beyond the glass."
+  },
+  {
+    "scene_id": 9,
+    "speaker": "A",
+    "duration_sec": 2.0,
+    "tts_text": "You were there?",
+    "caption_text": "You were there?",
+    "visual_cue": "Son freezes."
+  },
+  {
+    "scene_id": 10,
+    "speaker": "B",
+    "duration_sec": 4.2,
+    "tts_text": "You missed both free throws and kicked the bench.",
+    "caption_text": "You missed both free throws and kicked the bench.",
+    "visual_cue": "Dad gives a small smile."
+  },
+  {
+    "scene_id": 11,
+    "speaker": "A",
+    "duration_sec": 3.0,
+    "tts_text": "I thought nobody saw that.",
+    "caption_text": "I thought nobody saw that.",
+    "visual_cue": "Son briefly smiles back."
+  },
+  {
+    "scene_id": 12,
+    "speaker": "B",
+    "duration_sec": 5.3,
+    "tts_text": "I figured you needed space. So I kept giving you more.",
+    "caption_text": "I figured you needed space. So I kept giving you more.",
+    "visual_cue": "Dad opens his palm."
+  },
+  {
+    "scene_id": 13,
+    "speaker": "A",
+    "duration_sec": 5.2,
+    "tts_text": "Last night you left dinner outside my door. I heard you stand there.",
+    "caption_text": "Last night you left dinner outside my door. I heard you stand there.",
+    "visual_cue": "Son looks down again."
+  },
+  {
+    "scene_id": 14,
+    "speaker": "B",
+    "duration_sec": 3.6,
+    "tts_text": "I wanted to knock. I didn't.",
+    "caption_text": "I wanted to knock. I didn't.",
+    "visual_cue": "Dad curls his hand."
+  },
+  {
+    "scene_id": 15,
+    "speaker": "A",
+    "duration_sec": 5.5,
+    "tts_text": "I was sitting on the floor on the other side, hoping you would.",
+    "caption_text": "I was sitting on the floor on the other side, hoping you would.",
+    "visual_cue": "Son leans closer."
+  },
+  {
+    "scene_id": 16,
+    "speaker": "B",
+    "duration_sec": 2.6,
+    "tts_text": "What do we do now?",
+    "caption_text": "What do we do now?",
+    "visual_cue": "Dad turns to him."
+  },
+  {
+    "scene_id": 17,
+    "speaker": "A",
+    "duration_sec": 3.6,
+    "tts_text": "Can I have that hug from high school?",
+    "caption_text": "Can I have that hug from high school?",
+    "visual_cue": "Son opens his arms."
+  },
+  {
+    "scene_id": 18,
+    "speaker": "B",
+    "duration_sec": 3.5,
+    "tts_text": "Come here, kid.",
+    "caption_text": "Come here, kid.",
+    "visual_cue": "Dad folds him into a hug."
+  }
+]
