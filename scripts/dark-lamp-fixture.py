@@ -7,7 +7,8 @@
 The script file holds the reference ({id, seconds}), the target runtime (within ±3 s of the reference, CLAUDE.md), the
 metadata, the amber subtitle words (`accent`) and the lines as [speaker, text, acts?] (acts = DarkLamp acting cues: tear, sad,
 calm, sigh, lookdown, lookup, protest, smile, lower, raise, relief). Speaker A = am_michael (the hero, deeper and vulnerable),
-B = bm_george (calm and grounded), the same two voices as Dark-Lamp #1, so the series keeps its two characters.
+B = bm_george (calm and grounded), the same two voices as Dark-Lamp #1, so the series keeps its two characters. A script may
+name its own `voices` ({speaker: [kokoro voice, name]}) and a third, off-screen speaker C (the playroom set's wishing star, #7).
 --layout keeps 0.4 s of room tone before the first line and a >= 2 s music tail after the last one, and spreads the rest as
 pauses between the lines (>= 0.3 s, VO_GAP), longer before and after the emotional beats (tear / sad / sigh / lookdown / relief).
 Voiced clips are kept when a line's text, voice and speed are unchanged (generate-kokoro-vo.py hashes them).
@@ -25,6 +26,8 @@ HEAVY = {"tear", "sad", "sigh", "lookdown", "relief"}
 # first 3 s or the closing 8 s, and it ends >= 0.3 s before the sipper's next line. Up to SIPS, spread at 1/5 … 4/5 of the runtime.
 SIP_DUR, SIP_LEAD, SIP_MIN, SIPS = 2.4, 0.35, 3.0, 4
 NO_SIP = HEAVY | {"lower", "protest"}
+# the sets that carry the plain mug: Option 7 (seated at the desk) and the playroom (#7: the grown-up's mug on the toy cabinet)
+SIP_SETS = ("option7", "playroom")
 
 
 def _norm(w):
@@ -53,12 +56,13 @@ def caption_words(caption, words):
 def build(spec, old):
     prev = {l["file"]: l for l in (old or {}).get("race", {}).get("voiceover", [])}
     speed = spec.get("speed", SPEED)
+    voices = {k: tuple(v) for k, v in spec.get("voices", VOICES).items()}
     lines = []
     for i, row in enumerate(spec["lines"]):
         who, text = row[0], row[1]
         f = f"{spec['short']}-{i + 1:02d}.mp3"
-        ln = {"at": 0.0, "speaker": who, "text": text, "file": f, "voice": VOICES[who][0], "speed": speed[who],
-              "voice_name": VOICES[who][1], "gain": 3.0}
+        ln = {"at": 0.0, "speaker": who, "text": text, "file": f, "voice": voices[who][0], "speed": speed[who],
+              "voice_name": voices[who][1], "gain": 3.0}
         if len(row) > 2 and row[2]:
             ln["acts"] = row[2]
         if len(row) > 3 and row[3].get("caption") and row[3]["caption"] != text:
@@ -87,7 +91,8 @@ def build(spec, old):
                  "sfx_pack": {"swap": ["soft-pop", "chime", "air-whoosh"]}, "open_hit": 0,
                  "master_trim_db": (old or {}).get("race", {}).get("master_trim_db", 0.0),
                  "accent": spec["accent"], "voiceover": lines,
-                 **({"set": spec["set"], "cup": spec.get("cup", "A")} if spec.get("set") else {}),
+                 **({"set": spec["set"]} if spec.get("set") else {}),
+                 **({"cup": spec.get("cup", "A")} if spec.get("set") in SIP_SETS else {}),
                  **({"sip_lines": spec["sip_lines"]} if spec.get("sip_lines") else {})},
         "seo_title": spec["seo_title"], "pinned_comment": spec["pinned_comment"], "scenes": [],
         "hashtags": spec["hashtags"], "upload_meta": meta, "description": spec["description"],
@@ -95,8 +100,8 @@ def build(spec, old):
 
 
 def place_sips(race):
-    """race.sips for an Option 7 set (race.set == "option7"), from the voiced timeline."""
-    if race.get("set") != "option7":
+    """race.sips for a mug set (race.set in SIP_SETS), from the voiced timeline."""
+    if race.get("set") not in SIP_SETS:
         race.pop("sips", None)
         return
     lines, T, cup = race["voiceover"], race["seconds"], race.get("cup", "A")
@@ -170,7 +175,7 @@ def main():
     gates = importlib.util.spec_from_file_location("dialogue_gates", os.path.join(ROOT, "scripts", "dialogue-gates.py"))
     dg = importlib.util.module_from_spec(gates)
     gates.loader.exec_module(dg)
-    pron = dg.pronunciation_failures([(f"line {i + 1:02d}", l[1]) for i, l in enumerate(spec["lines"])])
+    pron = dg.pronunciation_failures([(f"line {i + 1:02d}", l[1], dg.script_voice(spec, l[0])) for i, l in enumerate(spec["lines"])])
     if pron:
         sys.exit("pre-TTS FAIL:\n" + "\n".join("  " + f for f in pron))
     out = os.path.join(ROOT, "config", "fixtures", f"{spec['id']}.json")

@@ -33,7 +33,13 @@ ACTS = {"tear": "a tear wells in A's eye and rolls", "sad": "A's sad face starts
         "sigh": "A's shoulders drop", "lookdown": "A looks down at the desk", "lookup": "A looks up, puzzled",
         "protest": "A's brows knit, a firmer open palm", "smile": "a brief small smile on A",
         "lower": "A's gesture hand sinks to the desk", "raise": "A's open hand comes back up",
-        "relief": "both smile, A's eyes soften"}
+        "relief": "both smile, A's eyes soften",
+        # the playroom set (#7)
+        "wish": "the wish lands: the star flies into B's spot and bursts", "appear": "B (the grown-up self) has just appeared",
+        "photo": "B holds up a framed photo of one of his kids", "photo2": "the photo becomes his wife's",
+        "noise": "thumps upstairs, the lamp shakes, both look up", "toss": "B tosses a red block to the kid",
+        "catch": "the kid catches the block and keeps it on his palm", "star": "the wishing star comes back for the kid"}
+WHO = {"A": "A (grey hero, left)", "B": "B (calm, right)", "C": "C (the wishing star, off-screen voice)"}
 
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
@@ -86,12 +92,15 @@ def pronunciation_map(path=PRONUNCIATION_MAP):
     return json.load(open(path, encoding="utf-8"))["entries"]
 
 
-def pronunciation_hits(text, entries=None):
-    """Known Kokoro pitfalls in one spoken line: [(entry, matched text)]."""
+def pronunciation_hits(text, entries=None, voice=None):
+    """Known Kokoro pitfalls in one spoken line: [(entry, matched text)]. An entry with `voices` only applies to lines
+    spoken by one of those Kokoro voices (a line whose voice is unknown is checked against every entry)."""
     entries = pronunciation_map() if entries is None else entries
     t = " ".join(text.lower().replace("’", "'").split())
     hits = []
     for e in entries:
+        if voice and e.get("voices") and voice not in e["voices"]:
+            continue
         m = e["match"].lower()
         if e.get("scope") == "line":
             if t.strip(" .!") == m.strip(" .!"):
@@ -102,10 +111,10 @@ def pronunciation_hits(text, entries=None):
 
 
 def pronunciation_failures(lines, entries=None):
-    """lines: [(label, text)] → one failure per known pitfall, with the verified fix."""
+    """lines: [(label, text)] or [(label, text, kokoro voice)] → one failure per known pitfall, with the verified fix."""
     entries = pronunciation_map() if entries is None else entries
     return [f"{label}: known Kokoro pitfall '{hit}' ({e['id']}): use '{e['use']}'. {e['why']}"
-            for label, text in lines for e, hit in pronunciation_hits(text, entries)]
+            for label, text, *v in lines for e, hit in pronunciation_hits(text, entries, v[0] if v else None)]
 
 
 def banned_hits(blob):
@@ -124,16 +133,21 @@ def buffer_failures(lines, seconds):
     return f
 
 
+def script_voice(script, speaker):
+    """The Kokoro voice a dark-lamp script gives a speaker (its own `voices`, else the series pair A am_michael / B bm_george)."""
+    return (script.get("voices") or {}).get(speaker, [{"A": "am_michael", "B": "bm_george"}.get(speaker)])[0]
+
+
 def pretts(script):
     """Pre-TTS check on a dark-lamp script (config/dark-lamp/<id>.json, [speaker, text, acts] lines) or a fixture."""
     if "race" in script:
-        lines = [(f"scene {i + 1:02d}", l["text"]) for i, l in enumerate(script["race"]["voiceover"])]
+        lines = [(f"scene {i + 1:02d}", l["text"], l.get("voice")) for i, l in enumerate(script["race"]["voiceover"])]
         meta = script.get("upload_meta", {})
     else:
-        lines = [(f"line {i + 1:02d}", l[1]) for i, l in enumerate(script["lines"])]
+        lines = [(f"line {i + 1:02d}", l[1], script_voice(script, l[0])) for i, l in enumerate(script["lines"])]
         meta = script
     fails = pronunciation_failures(lines)
-    blob = " ".join([t for _, t in lines] + [str(meta.get(k, "")) for k in ("title", "seo_title", "description", "pinned_comment")])
+    blob = " ".join([l[1] for l in lines] + [str(meta.get(k, "")) for k in ("title", "seo_title", "description", "pinned_comment")])
     hits = banned_hits(blob)
     if hits:
         fails.append(f"banned drink / religious words: {', '.join(hits)}")
@@ -147,8 +161,8 @@ def lock(video):
     scenes, fails = [], []
     for i, l in enumerate(lines):
         cap = caption_of(l)
-        cue = [f"{'A (grey hero, left)' if l['speaker'] == 'A' else 'B (calm, right)'} speaks"
-               + (" with an open palm" if l["speaker"] == "A" else " with a small hand gesture")]
+        cue = [f"{WHO[l['speaker']]} speaks"
+               + {"A": " with an open palm", "B": " with a small hand gesture", "C": ", the star glows with each word"}[l["speaker"]]]
         cue += [ACTS[a] for a in l.get("acts", []) if a in ACTS]
         for s in sips:
             if l["at"] <= s <= l["at"] + l["dur"]:
@@ -168,7 +182,7 @@ def lock(video):
     hits = banned_hits(blob)
     if hits:
         fails.append(f"banned drink / religious words: {', '.join(hits)}")
-    pron = pronunciation_failures([(f"scene {i + 1:02d}", l["text"]) for i, l in enumerate(lines)])
+    pron = pronunciation_failures([(f"scene {i + 1:02d}", l["text"], l.get("voice")) for i, l in enumerate(lines)])
     fails += pron
     buf = buffer_failures(lines, r["seconds"])
     fails += buf

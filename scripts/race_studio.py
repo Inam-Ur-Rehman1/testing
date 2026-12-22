@@ -94,13 +94,13 @@ SIP_DUR, SIP_MAX = 2.4, 5  # DarkLamp.tsx SIP.dur; owner Dec 21 2026 (2:49 PM PK
 
 
 def sip_failures(video):
-    """Option 7 dialogue set (owner, Dec 21 2026, 2:46–2:50 PM PKT): race.set "option7" needs race.cup (A / B) and 1–5
+    """Option 7 dialogue set (owner, Dec 21 2026, 2:46–2:50 PM PKT) and the playroom set (#7, Dec 22): race.set needs race.cup (A / B) and 1–5
     race.sips; the figure beside the mug sips only while the OTHER figure is talking (the sip lands inside one of their
     lines) and never while it speaks itself (0.3 s clear of its own lines on both sides)."""
     r = video.get("race") or video
     if r.get("set") is None:
         return ["race.sips needs race.set \"option7\""] if r.get("sips") else []
-    if r.get("set") != "option7":
+    if r.get("set") not in ("option7", "playroom"):
         return [f"unknown dialogue set {r.get('set')!r}"]
     cup, sips, vo = r.get("cup"), r.get("sips") or [], r.get("voiceover") or []
     out = [] if cup in ("A", "B") else ["Option 7 needs race.cup A or B (who sits next to the mug)"]

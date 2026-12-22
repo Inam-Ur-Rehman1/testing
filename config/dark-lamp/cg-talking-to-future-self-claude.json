@@ -1,0 +1,356 @@
+{
+  "id": "cg-talking-to-future-self-claude",
+  "short": "future-self",
+  "reference": {
+    "id": "DgQq8d2O4uS",
+    "seconds": 164.57
+  },
+  "seconds": 164.6,
+  "title": "ONE WISH",
+  "seo_title": "I Used My Only Wish to Meet My Grown-Up Self",
+  "description": "A kid spends his one wish to ask his grown-up self if life gets better. The answer is waiting in a messy playroom. #childhood #futureself #family",
+  "hashtags": [
+    "#childhood",
+    "#futureself",
+    "#family"
+  ],
+  "tags": [
+    "childhood",
+    "future self",
+    "family"
+  ],
+  "pinned_comment": "What would you ask your grown-up self?",
+  "music": {
+    "seed": 2207,
+    "semitones": 3,
+    "variant": "c"
+  },
+  "set": "playroom",
+  "cup": "B",
+  "sip_lines": [
+    20,
+    41
+  ],
+  "voices": {
+    "A": [
+      "af_sky",
+      "Kokoro Sky"
+    ],
+    "B": [
+      "am_michael",
+      "Kokoro Michael"
+    ],
+    "C": [
+      "bm_fable",
+      "Kokoro Fable"
+    ]
+  },
+  "speed": {
+    "A": 1.02,
+    "B": 0.98,
+    "C": 0.92
+  },
+  "accent": [
+    "wish",
+    "better",
+    "four",
+    "best",
+    "nothing",
+    "loud",
+    "trouble",
+    "kids",
+    "decided",
+    "dad"
+  ],
+  "lines": [
+    [
+      "C",
+      "Remember, kiddo. You only get one wish."
+    ],
+    [
+      "A",
+      "And it can be anything I want?",
+      [
+        "lookup"
+      ]
+    ],
+    [
+      "C",
+      "Anything at all."
+    ],
+    [
+      "A",
+      "Can I talk to someone? Anybody?"
+    ],
+    [
+      "A",
+      "I want to talk to me."
+    ],
+    [
+      "C",
+      "You could just find a mirror."
+    ],
+    [
+      "A",
+      "Nope. The big me. The grown-up me.",
+      [
+        "protest"
+      ]
+    ],
+    [
+      "C",
+      "But why?"
+    ],
+    [
+      "A",
+      "To see if it gets better.",
+      [
+        "sad",
+        "wish"
+      ],
+      {
+        "pause_after": 2.2
+      }
+    ],
+    [
+      "B",
+      "Wait, what... Oh. It's me.",
+      [
+        "appear"
+      ]
+    ],
+    [
+      "A",
+      "It's you.",
+      [
+        "calm"
+      ]
+    ],
+    [
+      "B",
+      "So then I'm... us?"
+    ],
+    [
+      "A",
+      "I used my wish so I could talk to you. Well, to me. So I could see if things get better.",
+      [
+        "lookdown"
+      ]
+    ],
+    [
+      "B",
+      "Wait, really?",
+      [],
+      {
+        "pause_after": 1.2
+      }
+    ],
+    [
+      "B",
+      "Oh, sorry about the mess. The playroom always looks like this, no matter how often I tidy it."
+    ],
+    [
+      "A",
+      "You have a playroom?",
+      [
+        "lookup"
+      ]
+    ],
+    [
+      "B",
+      "Well, my kids do."
+    ],
+    [
+      "A",
+      "Kids?"
+    ],
+    [
+      "B",
+      "Yeah. I've got four kids."
+    ],
+    [
+      "A",
+      "What's that like?",
+      [],
+      {
+        "pause_after": 1.9
+      }
+    ],
+    [
+      "B",
+      "It's the best. They're the best."
+    ],
+    [
+      "A",
+      "I bet they're really happy.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "This little one.",
+      [
+        "photo"
+      ]
+    ],
+    [
+      "A",
+      "Whoa. Who's that?",
+      [
+        "lookup"
+      ]
+    ],
+    [
+      "B",
+      "That's my wife.",
+      [
+        "photo2"
+      ]
+    ],
+    [
+      "A",
+      "I guess she likes you because you've got everything."
+    ],
+    [
+      "B",
+      "When we met, I had nothing.",
+      [],
+      {
+        "pause_after": 0.6
+      }
+    ],
+    [
+      "A",
+      "That's amazing.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "A",
+      "You got your kids so many building sets."
+    ],
+    [
+      "B",
+      "Those are in my office. They're all mine."
+    ],
+    [
+      "A",
+      "Oh. I'm too old for blocks. I'm the man of the house now.",
+      [
+        "lookdown"
+      ]
+    ],
+    [
+      "B",
+      "Hey, some of those sets say eighteen and up.",
+      [],
+      {
+        "pause_after": 1.6
+      }
+    ],
+    [
+      "B",
+      "Sorry. My kids get really loud sometimes.",
+      [
+        "noise"
+      ]
+    ],
+    [
+      "A",
+      "Are they going to get in trouble?",
+      [
+        "sad"
+      ]
+    ],
+    [
+      "B",
+      "Why would they... No. No. They're just kids. Kids are supposed to be loud.",
+      [
+        "calm"
+      ]
+    ],
+    [
+      "A",
+      "I guess so.",
+      [
+        "lookdown"
+      ]
+    ],
+    [
+      "B",
+      "And this one... catch!",
+      [
+        "toss"
+      ]
+    ],
+    [
+      "A",
+      "Got it!",
+      [
+        "smile",
+        "catch"
+      ],
+      {
+        "pause_after": 1.4
+      }
+    ],
+    [
+      "A",
+      "I think it's time for me to go back.",
+      [
+        "star"
+      ]
+    ],
+    [
+      "B",
+      "Oh. Okay. Sorry if this didn't help much."
+    ],
+    [
+      "A",
+      "No, it did.",
+      [],
+      {
+        "pause_after": 1.9
+      }
+    ],
+    [
+      "B",
+      "Do you have any questions?"
+    ],
+    [
+      "A",
+      "When did you get to be a kid again?",
+      [
+        "lookup"
+      ]
+    ],
+    [
+      "B",
+      "When I decided I could."
+    ],
+    [
+      "A",
+      "Oh. Do you have any questions for me?"
+    ],
+    [
+      "B",
+      "How's Dad?"
+    ],
+    [
+      "A",
+      "Dad's good. He's really funny.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "Yeah. He really is.",
+      [
+        "relief"
+      ]
+    ]
+  ]
+}

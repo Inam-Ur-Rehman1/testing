@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "Shared Kokoro-82M pronunciation regression dictionary (owner repo upgrade, Dec 21 2026, 5:17 PM PKT). Every verified mispronunciation, homophone, brand name, acronym or number fix goes here once, so every builder and account catches it before voicing. scripts/dialogue-gates.py checks every tts_text against it at pre-TTS (`pretts`) and STAGE 2.5 (`lock`). scope: phrase = the words anywhere in a line (case-insensitive, word boundaries); line = the whole spoken line is exactly this. Add an entry with the fix you verified with Whisper (STAGE 3.5), the video it came from and the date.",
+  "about": "Shared Kokoro-82M pronunciation regression dictionary (owner repo upgrade, Dec 21 2026, 5:17 PM PKT). Every verified mispronunciation, homophone, brand name, acronym or number fix goes here once, so every builder and account catches it before voicing. scripts/dialogue-gates.py checks every tts_text against it at pre-TTS (`pretts`) and STAGE 2.5 (`lock`). scope: phrase = the words anywhere in a line (case-insensitive, word boundaries); line = the whole spoken line is exactly this. Add an entry with the fix you verified with Whisper (STAGE 3.5), the video it came from and the date. voices (optional): the entry applies only to lines spoken by these Kokoro voices (a one-word 'Yeah.' is fine from am_michael but misheard from af_sky).",
   "entries": [
     {
       "id": "a-loan",
@@ -28,6 +28,54 @@
       "why": "A one-word 'Why?' line from bm_george / am_michael is clipped and heard as 'wise' or 'why'd'. Keep the line two words or longer (contextual watch-phrase).",
       "found_in": "cg-parents-fighting-claude (#4)",
       "date": "2026-12-21"
+    },
+    {
+      "id": "no-period-the",
+      "match": "no. the",
+      "scope": "phrase",
+      "use": "Nope. The",
+      "why": "Kokoro (af_sky) runs a clipped 'No.' into the next word, and Whisper hears 'know the'.",
+      "found_in": "cg-talking-to-future-self-claude (#7)",
+      "date": "2026-12-22",
+      "voices": [
+        "af_sky"
+      ]
+    },
+    {
+      "id": "bare-huh",
+      "match": "huh.",
+      "scope": "line",
+      "use": "Wait, really?",
+      "why": "A one-word 'Huh.' line (am_michael) is heard as 'hi'. Keep the line two words or longer.",
+      "found_in": "cg-talking-to-future-self-claude (#7)",
+      "date": "2026-12-22",
+      "voices": [
+        "am_michael"
+      ]
+    },
+    {
+      "id": "bare-whoa",
+      "match": "whoa.",
+      "scope": "line",
+      "use": "That's amazing.",
+      "why": "A one-word 'Whoa.' line (af_sky) is heard as 'well', and 'Wow. Really?' as 'wow's release'. 'Whoa.' leading a longer line passed (scene 24).",
+      "found_in": "cg-talking-to-future-self-claude (#7)",
+      "date": "2026-12-22",
+      "voices": [
+        "af_sky"
+      ]
+    },
+    {
+      "id": "bare-yeah",
+      "match": "yeah.",
+      "scope": "line",
+      "use": "I guess so.",
+      "why": "A one-word 'Yeah.' line (af_sky) is heard as 'you know'. Keep short replies two words or longer.",
+      "found_in": "cg-talking-to-future-self-claude (#7)",
+      "date": "2026-12-22",
+      "voices": [
+        "af_sky"
+      ]
     }
   ]
 }
