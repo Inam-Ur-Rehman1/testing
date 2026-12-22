@@ -112,6 +112,15 @@
       "why": "bm_george's 'eighth' at the end of a short line is heard as 'eight th' (#9 scene 08).",
       "found_in": "cg-one-page-by-eight-claude (#9)",
       "date": "2026-12-22"
+    },
+    {
+      "id": "gate-line-end",
+      "match": "guard the gate.",
+      "scope": "phrase",
+      "use": "guard the gate for them.",
+      "why": "bm_george's sentence-final 'gate' after 'the' is heard as 'gates' (#10 scene 04); give the word a following phrase.",
+      "found_in": "cg-early-to-the-gate-claude (#10)",
+      "date": "2026-12-23"
     }
   ]
 }

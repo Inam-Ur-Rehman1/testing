@@ -447,6 +447,64 @@ class VideoNinePrinterTests(unittest.TestCase):
         self.assertEqual(g1.check(locked, heard)[0], [])
 
 
+class VideoTenGateTests(unittest.TestCase):
+    """Video #10 cg-early-to-the-gate-claude (Gemini Live Sync Dec 22 2026, 11:10 PM PKT): Claude Code's @davi87dp reference #2
+    (DexOB2dMZd3, a one-person airport monologue) built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3,
+    on the new airport "gate" set (a CoachFlow departures board that flips to BOARDING on the last line)."""
+    ID = "cg-early-to-the-gate-claude"
+
+    def test_peak_120_six_act_shape(self):
+        v = fixture(self.ID)
+        self.assertEqual(v["original"]["adapted_from"]["id"], "DexOB2dMZd3")
+        self.assertEqual(race_studio.runtime_failures(v), [])
+        lines = v["race"]["voiceover"]
+        self.assertTrue(20 <= len(lines) <= 24)
+        self.assertTrue(all(a["speaker"] != b["speaker"] for a, b in zip(lines, lines[1:])))
+        words = [len(l["text"].split()) for l in lines]
+        self.assertTrue(260 <= sum(words) <= 310, sum(words))
+        self.assertLessEqual(max(words), 28)
+        self.assertGreaterEqual(v["race"]["seconds"] - (lines[-1]["at"] + lines[-1]["dur"]), 2.0)
+        # the callback: "boarding could start any minute" (act 3) is the last line, and the reference payoff closes act 6
+        self.assertIn("boarding could start any minute", lines[11]["text"].lower())
+        self.assertIn("boarding could start any minute", lines[-1]["text"].lower())
+        self.assertIn("inside your head", lines[-1]["text"].lower())
+
+    def test_one_listener_sip_by_a_in_turn_sixteen(self):
+        v = fixture(self.ID)
+        r = v["race"]
+        self.assertEqual((r["set"], r["cup"]), ("gate", "A"))
+        l16 = r["voiceover"][15]
+        self.assertEqual(l16["speaker"], "B")
+        self.assertEqual(len(r["sips"]), 1)
+        self.assertTrue(l16["at"] <= r["sips"][0] <= l16["at"] + l16["dur"])
+        self.assertEqual(race_studio.sip_failures(v), [])
+
+    def test_gate_set_board_and_official_music(self):
+        tsx = (ROOT / "src" / "templates" / "race" / "Airport.tsx").read_text(encoding="utf-8")
+        self.assertIn(">CoachFlow</text>", tsx)
+        self.assertIn("GATE 12 · BOARDING", tsx)
+        self.assertIn('r.set === "gate"', (ROOT / "src" / "templates" / "race" / "DarkLamp.tsx").read_text(encoding="utf-8"))
+        self.assertIn('"cg-early-to-the-gate-claude": darkLamp', (ROOT / "src" / "templates" / "race" / "RaceStudio.tsx").read_text(encoding="utf-8"))
+        v = fixture(self.ID)
+        self.assertTrue(v["race"]["music"]["official"])
+        self.assertEqual(race_studio.music_pool_failures(v), [])
+        text = " ".join(l["text"].lower() for l in v["race"]["voiceover"])
+        self.assertNotIn("coffee", text)  # the reference's drink is a plain, unnamed cup here (content rule, Dec 21)
+
+    def test_gate_one_on_the_clip_transcript(self):
+        g = importlib.util.spec_from_file_location("g1v10", ROOT / "scripts" / "gate1_dialogue_check.py")
+        g1 = importlib.util.module_from_spec(g)
+        g.loader.exec_module(g1)
+        gd = importlib.util.spec_from_file_location("dg10", ROOT / "scripts" / "dialogue-gates.py")
+        gates = importlib.util.module_from_spec(gd)
+        gd.loader.exec_module(gates)
+        script = json.loads((ROOT / "config" / "dark-lamp" / f"{self.ID}.json").read_text(encoding="utf-8"))
+        self.assertEqual(gates.pretts(script), [])
+        locked = json.loads((ROOT / "config" / "locked" / f"{self.ID}.json").read_text(encoding="utf-8"))
+        heard = json.loads((ROOT / "docs" / "qa" / f"{self.ID}-whisper.json").read_text(encoding="utf-8"))
+        self.assertEqual(g1.check(locked, heard)[0], [])
+
+
 class GateOneDialogueCheckTests(unittest.TestCase):
     """scripts/gate1_dialogue_check.py (owner directive, Dec 22 2026, 1:25 PM PKT)."""
 

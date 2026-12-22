@@ -30,7 +30,7 @@ HEAVY = {"tear", "sad", "sigh", "lookdown", "relief"}
 SIP_DUR, SIP_LEAD, SIP_MIN, SIPS = 2.4, 0.35, 3.0, 4
 NO_SIP = HEAVY | {"lower", "protest"}
 # the sets that carry the plain mug: Option 7 (seated at the desk) and the playroom (#7: the grown-up's mug on the toy cabinet)
-SIP_SETS = ("option7", "playroom", "printer")
+SIP_SETS = ("option7", "playroom", "printer", "gate")
 
 
 def _norm(w):

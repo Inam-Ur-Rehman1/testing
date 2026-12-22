@@ -1,0 +1,276 @@
+{
+  "id": "cg-early-to-the-gate-claude",
+  "reference": null,
+  "seconds": 120.0,
+  "set": "gate",
+  "cup": "A",
+  "sips": [
+    74.53
+  ],
+  "pace": {
+    "words": 286,
+    "speech_sec": 105.18,
+    "wpm": 163.1,
+    "target_wpm": 140,
+    "runtime_wpm": 143.0
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 12,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.47,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "start": 0.4,
+      "duration_sec": 3.94,
+      "tts_text": "Two hours early, and nobody is yelling. Is this allowed?",
+      "caption_text": "Two hours early and nobody is yelling Is this allowed",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "start": 4.81,
+      "duration_sec": 4.21,
+      "tts_text": "Two hours? That's cutting it close. I've been here since four.",
+      "caption_text": "Two hours That's cutting it close I've been here since four",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "start": 9.49,
+      "duration_sec": 3.81,
+      "tts_text": "Since four? You sound like my dad. Is your family here?",
+      "caption_text": "Since four You sound like my dad Is your family here",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "start": 13.77,
+      "duration_sec": 4.1,
+      "tts_text": "They're parking the car. I came ahead to guard the gate for them.",
+      "caption_text": "They're parking the car I came ahead to guard the gate for them",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.61
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "start": 18.48,
+      "duration_sec": 3.94,
+      "tts_text": "My dad woke us at a quarter to four, for a flight at noon.",
+      "caption_text": "My dad woke us at a quarter to four for a flight at noon",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "start": 22.89,
+      "duration_sec": 5.17,
+      "tts_text": "Smart man. Traffic, security, weather. Noon is basically morning.",
+      "caption_text": "Smart man Traffic security weather Noon is basically morning",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "start": 28.53,
+      "duration_sec": 4.1,
+      "tts_text": "The airport wasn't even awake. He stood by the door, sighing.",
+      "caption_text": "The airport wasn't even awake He stood by the door sighing",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "start": 33.1,
+      "duration_sec": 4.52,
+      "tts_text": "Because somebody lost a passport. And your mother was still packing.",
+      "caption_text": "Because somebody lost a passport And your mother was still packing",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "start": 38.09,
+      "duration_sec": 4.49,
+      "tts_text": "My brother took a shower, and Dad drove like the plane was rolling.",
+      "caption_text": "My brother took a shower and Dad drove like the plane was rolling",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "start": 43.05,
+      "duration_sec": 4.73,
+      "tts_text": "Then you got there four hours early. Good thing we left when we did.",
+      "caption_text": "Then you got there four hours early Good thing we left when we did",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "start": 48.25,
+      "duration_sec": 3.89,
+      "tts_text": "They were still flying the plane in. Then we stood at the gate.",
+      "caption_text": "They were still flying the plane in Then we stood at the gate",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "start": 52.61,
+      "duration_sec": 5.07,
+      "tts_text": "Boarding could start any minute. The time on the ticket is a suggestion.",
+      "caption_text": "Boarding could start any minute The time on the ticket is a suggestion",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 0.61
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "start": 58.29,
+      "duration_sec": 5.54,
+      "tts_text": "So now I travel alone. Nobody asks for my passport every seven seconds.",
+      "caption_text": "So now I travel alone Nobody asks for my passport every seven seconds",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "start": 64.3,
+      "duration_sec": 4.0,
+      "tts_text": "Then who tells you you'll miss the flight while you're at the gate?",
+      "caption_text": "Then who tells you you'll miss the flight while you're at the gate",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.61
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "start": 68.91,
+      "duration_sec": 4.7,
+      "tts_text": "Nobody. I follow the signs and get on. It's suspiciously peaceful.",
+      "caption_text": "Nobody I follow the signs and get on It's suspiciously peaceful",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's shoulders drop",
+      "buffer_sec": 0.57
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "start": 74.18,
+      "duration_sec": 4.49,
+      "tts_text": "Peaceful, or just quiet? My kids still roll their eyes at me.",
+      "caption_text": "Peaceful or just quiet My kids still roll their eyes at me",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles; A sips from the plain mug at 74.53 s (sip SFX 75.51 s)",
+      "buffer_sec": 0.61
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "start": 79.28,
+      "duration_sec": 4.99,
+      "tts_text": "Quiet. Last trip I checked my passport every seven seconds. For him.",
+      "caption_text": "Quiet Last trip I checked my passport every seven seconds For him",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's sad face starts",
+      "buffer_sec": 1.27
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "start": 85.54,
+      "duration_sec": 3.55,
+      "tts_text": "Then call him. He's probably been awake since four.",
+      "caption_text": "Then call him He's probably been awake since four",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "start": 89.56,
+      "duration_sec": 3.6,
+      "tts_text": "If I call, he'll ask where my passport is. Twice.",
+      "caption_text": "If I call he'll ask where my passport is Twice",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "start": 93.63,
+      "duration_sec": 4.57,
+      "tts_text": "So let him ask. That question is how a dad says, I love you.",
+      "caption_text": "So let him ask That question is how a dad says I love you",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "start": 98.67,
+      "duration_sec": 4.36,
+      "tts_text": "Fine. I'll call him, and tell him I got here three hours early.",
+      "caption_text": "Fine I'll call him and tell him I got here three hours early",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "start": 103.5,
+      "duration_sec": 4.08,
+      "tts_text": "Three hours? He'll be proud. Good thing you left when you did.",
+      "caption_text": "Three hours He'll be proud Good thing you left when you did",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; a brief small smile on A",
+      "buffer_sec": 0.61
+    },
+    {
+      "scene_id": "23",
+      "speaker": "A",
+      "start": 108.19,
+      "duration_sec": 4.26,
+      "tts_text": "He isn't even traveling with me, and he's still managing the trip.",
+      "caption_text": "He isn't even traveling with me and he's still managing the trip",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; both smile, A's eyes soften",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "24",
+      "speaker": "B",
+      "start": 112.92,
+      "duration_sec": 5.07,
+      "tts_text": "From inside your head. Now stand up. Boarding could start any minute.",
+      "caption_text": "From inside your head Now stand up Boarding could start any minute",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; a brief small smile on A",
+      "buffer_sec": 2.01
+    }
+  ]
+}

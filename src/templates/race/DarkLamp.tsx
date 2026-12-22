@@ -6,6 +6,7 @@ import type { RaceSpec } from "./spec";
 import { fr, STAGE_MID } from "./spec";
 import { AloneSet, aloneSfx } from "./Alone";
 import { OfficeDefs, OfficeRoom, printWindow } from "./Office";
+import { GateDefs, GateRoom, boardingAt } from "./Airport";
 import { BasementDefs, BasementLight, BasementRoom, Desk, FLOOR7, Folder, Pendant } from "./Basement";
 
 // Dark-lamp two-figure dialogue (Gemini assignment, Dec 21 2026, 3:46 AM PKT): one static 1× wide shot of a dark concrete
@@ -522,7 +523,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   if (r.set === "playroom") {
     return <Playroom r={r} t={t} aPose={aPose} bPose={bPose} aFace={aFace} bFace={bFace} sad={sad} relief={relief} />;
   }
-  if (r.set === "option7" || r.set === "printer") {
+  if (r.set === "option7" || r.set === "printer" || r.set === "gate") {
     return <Option7 r={r} t={t} aPose={aPose} bPose={bPose} aFace={aFace} bFace={bFace} raise={clamp(armRaise) * (1 - 0.6 * lookWin) + 0.3 * protest} sad={sad} tears={tears} />;
   }
   const aHeadY = HEAD_Y + breatheA * 2.5 + slump * 12 + 6 * sad;
@@ -701,7 +702,7 @@ const Option7: React.FC<{ r: RaceSpec; t: number; aPose: Pose; bPose: Pose; aFac
     <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, overflow: "hidden", background: "#0b0a09" }}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0 }}>
         <BasementDefs t={t} />
-        {r.set === "printer" ? <><OfficeDefs /><OfficeRoom t={t} lines={lines(r)} /></> : <BasementRoom t={t} />}
+        {r.set === "printer" ? <><OfficeDefs /><OfficeRoom t={t} lines={lines(r)} /></> : r.set === "gate" ? <><GateDefs /><GateRoom t={t} lines={lines(r)} /></> : <BasementRoom t={t} />}
         <ellipse cx={540} cy={FLOOR7 + 6} rx={420} ry={24} fill="#000" opacity={0.55} filter="url(#b7Soft)" />
         {A.back}
         {B.back}
@@ -1039,11 +1040,17 @@ const Playroom: React.FC<{ r: RaceSpec; t: number; aPose: Pose; aFace: Face; bPo
 // and a soft chime as the star comes back for the kid
 function contacts(r: RaceSpec): Sfx[] {
   if (r.set === "alone") return aloneSfx(r);
-  if (r.set !== "option7" && r.set !== "playroom" && r.set !== "printer") return [];
+  if (r.set !== "option7" && r.set !== "playroom" && r.set !== "printer" && r.set !== "gate") return [];
   const out: Sfx[] = (r.sips ?? []).flatMap((s) => [
     { name: "sip", at: fr(s + SIP.sound), volume: 0.3 },
     { name: "mug-down", at: fr(s + SIP.set), volume: 0.22 },
   ]);
+  if (r.set === "gate") {
+    // the gate chime (two soft notes) as the board flips to BOARDING
+    const b = boardingAt(lines(r));
+    out.push({ name: "chime", at: fr(b), volume: 0.16 }, { name: "chime", at: fr(b + 0.45), volume: 0.12 });
+    return out;
+  }
   if (r.set === "printer") {
     // the printer wakes (one soft chime) and feeds the page: a light tick every 0.35 s while it prints
     const pw = printWindow(lines(r));

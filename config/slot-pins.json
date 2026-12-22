@@ -191,5 +191,9 @@
   "20261229-22": {
     "fixture": "config/fixtures/cg-one-page-by-eight-claude.json",
     "why": "Dark-lamp #9 (Gemini Live Sync Dec 22 2026, 11:10 PM PKT): Claude Code's @davi87dp reference #1 Dgx39MjSlqE built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #8"
+  },
+  "20261230-22": {
+    "fixture": "config/fixtures/cg-early-to-the-gate-claude.json",
+    "why": "Dark-lamp #10 (Gemini Live Sync Dec 22 2026, 11:10 PM PKT): Claude Code's @davi87dp reference #2 DexOB2dMZd3 built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #9"
   }
 }

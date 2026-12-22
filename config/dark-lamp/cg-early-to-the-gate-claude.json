@@ -1,0 +1,220 @@
+{
+  "id": "cg-early-to-the-gate-claude",
+  "short": "early-gate",
+  "original": {
+    "assigned_by": "gemini",
+    "at": "2026-12-22T23:10+05:00",
+    "seconds": [
+      118,
+      122
+    ],
+    "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+    "adapted_from": {
+      "id": "DexOB2dMZd3",
+      "platform": "instagram",
+      "creator": "@davi87dp",
+      "seconds": 107.12,
+      "note": "a one-person talking-head monologue; its beats (travelling alone is calm and early, where is the yelling, Dad waking everyone before four for a noon flight, the door and the keys and the sighing, Mom still packing, a lost passport, a sibling in the shower, driving like the plane is on the runway, four hours early and good thing we left when we did, the plane still being flown in, standing at the gate because boarding could start any minute, now alone nobody asks for the passport every seven seconds, it is suspiciously peaceful, and the payoff: still arriving three hours early because Dad manages the trip from inside my head) are kept in order and rewritten as a two-person dialogue in our own words"
+    }
+  },
+  "seconds": 120.0,
+  "title": "EARLY TO THE GATE",
+  "seo_title": "The Dad Who Still Gets Me to the Gate Early",
+  "description": "Travelling alone is calm, early and quiet, until a stranger at the gate sounds exactly like Dad. Some voices travel with you. #family #dad #relatable",
+  "hashtags": [
+    "#family",
+    "#dad",
+    "#relatable"
+  ],
+  "tags": [
+    "family",
+    "dad",
+    "relatable",
+    "travel"
+  ],
+  "pinned_comment": "Who in your family turns every trip into an emergency?",
+  "music": {
+    "official": true,
+    "seed": 2210
+  },
+  "set": "gate",
+  "cup": "A",
+  "sip_lines": [
+    16
+  ],
+  "accent": [
+    "early",
+    "yelling",
+    "dad",
+    "four",
+    "passport",
+    "gate",
+    "peaceful",
+    "quiet",
+    "call",
+    "head"
+  ],
+  "lines": [
+    [
+      "A",
+      "Two hours early, and nobody is yelling. Is this allowed?",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "Two hours? That's cutting it close. I've been here since four.",
+      [
+        "protest"
+      ]
+    ],
+    [
+      "A",
+      "Since four? You sound like my dad. Is your family here?",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "They're parking the car. I came ahead to guard the gate for them.",
+      []
+    ],
+    [
+      "A",
+      "My dad woke us at a quarter to four, for a flight at noon.",
+      [
+        "lookdown"
+      ]
+    ],
+    [
+      "B",
+      "Smart man. Traffic, security, weather. Noon is basically morning.",
+      [
+        "calm"
+      ]
+    ],
+    [
+      "A",
+      "The airport wasn't even awake. He stood by the door, sighing.",
+      []
+    ],
+    [
+      "B",
+      "Because somebody lost a passport. And your mother was still packing.",
+      []
+    ],
+    [
+      "A",
+      "My brother took a shower, and Dad drove like the plane was rolling.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "Then you got there four hours early. Good thing we left when we did.",
+      []
+    ],
+    [
+      "A",
+      "They were still flying the plane in. Then we stood at the gate.",
+      [
+        "protest"
+      ]
+    ],
+    [
+      "B",
+      "Boarding could start any minute. The time on the ticket is a suggestion.",
+      [
+        "calm"
+      ]
+    ],
+    [
+      "A",
+      "So now I travel alone. Nobody asks for my passport every seven seconds.",
+      [
+        "lookdown"
+      ]
+    ],
+    [
+      "B",
+      "Then who tells you you'll miss the flight while you're at the gate?",
+      []
+    ],
+    [
+      "A",
+      "Nobody. I follow the signs and get on. It's suspiciously peaceful.",
+      [
+        "sigh"
+      ]
+    ],
+    [
+      "B",
+      "Peaceful, or just quiet? My kids still roll their eyes at me.",
+      [
+        "calm"
+      ]
+    ],
+    [
+      "A",
+      "Quiet. Last trip I checked my passport every seven seconds. For him.",
+      [
+        "sad"
+      ],
+      {
+        "pause_after": 0.8
+      }
+    ],
+    [
+      "B",
+      "Then call him. He's probably been awake since four.",
+      [
+        "calm"
+      ]
+    ],
+    [
+      "A",
+      "If I call, he'll ask where my passport is. Twice.",
+      [
+        "lookup"
+      ]
+    ],
+    [
+      "B",
+      "So let him ask. That question is how a dad says, I love you.",
+      [
+        "calm"
+      ]
+    ],
+    [
+      "A",
+      "Fine. I'll call him, and tell him I got here three hours early.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "Three hours? He'll be proud. Good thing you left when you did.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "A",
+      "He isn't even traveling with me, and he's still managing the trip.",
+      [
+        "relief"
+      ]
+    ],
+    [
+      "B",
+      "From inside your head. Now stand up. Boarding could start any minute.",
+      [
+        "smile"
+      ]
+    ]
+  ]
+}

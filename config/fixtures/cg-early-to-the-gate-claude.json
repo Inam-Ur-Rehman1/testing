@@ -1,0 +1,1975 @@
+{
+  "id": "cg-early-to-the-gate-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-early-to-the-gate-claude.mp3",
+  "title": "EARLY TO THE GATE",
+  "original": {
+    "assigned_by": "gemini",
+    "at": "2026-12-22T23:10+05:00",
+    "seconds": [
+      118,
+      122
+    ],
+    "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+    "adapted_from": {
+      "id": "DexOB2dMZd3",
+      "platform": "instagram",
+      "creator": "@davi87dp",
+      "seconds": 107.12,
+      "note": "a one-person talking-head monologue; its beats (travelling alone is calm and early, where is the yelling, Dad waking everyone before four for a noon flight, the door and the keys and the sighing, Mom still packing, a lost passport, a sibling in the shower, driving like the plane is on the runway, four hours early and good thing we left when we did, the plane still being flown in, standing at the gate because boarding could start any minute, now alone nobody asks for the passport every seven seconds, it is suspiciously peaceful, and the payoff: still arriving three hours early because Dad manages the trip from inside my head) are kept in order and rewritten as a two-person dialogue in our own words"
+    }
+  },
+  "race": {
+    "layout": "cg-early-to-the-gate-claude",
+    "seconds": 120.0,
+    "header": "",
+    "finish": 115.0,
+    "prompt_at": 115.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2210,
+      "track": "score-cg-early-to-the-gate-claude.mp3",
+      "official": true
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.3,
+    "accent": [
+      "early",
+      "yelling",
+      "dad",
+      "four",
+      "passport",
+      "gate",
+      "peaceful",
+      "quiet",
+      "call",
+      "head"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "A",
+        "text": "Two hours early, and nobody is yelling. Is this allowed?",
+        "file": "early-gate-01.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 3.94,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "797451c83d4b",
+        "words": [
+          [
+            "Two",
+            0.15,
+            0.388
+          ],
+          [
+            "hours",
+            0.388,
+            0.775
+          ],
+          [
+            "early",
+            0.775,
+            1.125
+          ],
+          [
+            "and",
+            1.175,
+            1.3
+          ],
+          [
+            "nobody",
+            1.3,
+            1.65
+          ],
+          [
+            "is",
+            1.65,
+            1.813
+          ],
+          [
+            "yelling",
+            1.813,
+            2.45
+          ],
+          [
+            "Is",
+            2.575,
+            2.775
+          ],
+          [
+            "this",
+            2.775,
+            2.975
+          ],
+          [
+            "allowed",
+            2.975,
+            3.75
+          ]
+        ]
+      },
+      {
+        "at": 4.81,
+        "speaker": "B",
+        "text": "Two hours? That's cutting it close. I've been here since four.",
+        "file": "early-gate-02.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.21,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "48b1ca3c5f0b",
+        "words": [
+          [
+            "Two",
+            0.15,
+            0.362
+          ],
+          [
+            "hours",
+            0.362,
+            0.85
+          ],
+          [
+            "That's",
+            0.925,
+            1.2
+          ],
+          [
+            "cutting",
+            1.2,
+            1.55
+          ],
+          [
+            "it",
+            1.55,
+            1.65
+          ],
+          [
+            "close",
+            1.65,
+            2.275
+          ],
+          [
+            "I've",
+            2.375,
+            2.55
+          ],
+          [
+            "been",
+            2.55,
+            2.775
+          ],
+          [
+            "here",
+            2.775,
+            3.05
+          ],
+          [
+            "since",
+            3.05,
+            3.337
+          ],
+          [
+            "four",
+            3.337,
+            4.025
+          ]
+        ]
+      },
+      {
+        "at": 9.49,
+        "speaker": "A",
+        "text": "Since four? You sound like my dad. Is your family here?",
+        "file": "early-gate-03.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 3.81,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7e460212d813",
+        "words": [
+          [
+            "Since",
+            0.15,
+            0.363
+          ],
+          [
+            "four",
+            0.363,
+            0.675
+          ],
+          [
+            "You",
+            0.725,
+            0.888
+          ],
+          [
+            "sound",
+            0.888,
+            1.162
+          ],
+          [
+            "like",
+            1.162,
+            1.35
+          ],
+          [
+            "my",
+            1.35,
+            1.537
+          ],
+          [
+            "dad",
+            1.537,
+            2.15
+          ],
+          [
+            "Is",
+            2.275,
+            2.438
+          ],
+          [
+            "your",
+            2.438,
+            2.562
+          ],
+          [
+            "family",
+            2.562,
+            3.025
+          ],
+          [
+            "here",
+            3.025,
+            3.625
+          ]
+        ]
+      },
+      {
+        "at": 13.77,
+        "speaker": "B",
+        "text": "They're parking the car. I came ahead to guard the gate for them.",
+        "file": "early-gate-04.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.1,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "96f882bf8b26",
+        "words": [
+          [
+            "They're",
+            0.15,
+            0.312
+          ],
+          [
+            "parking",
+            0.312,
+            0.8
+          ],
+          [
+            "the",
+            0.8,
+            0.938
+          ],
+          [
+            "car",
+            0.938,
+            1.575
+          ],
+          [
+            "I",
+            1.675,
+            1.825
+          ],
+          [
+            "came",
+            1.825,
+            2.05
+          ],
+          [
+            "ahead",
+            2.05,
+            2.375
+          ],
+          [
+            "to",
+            2.375,
+            2.5
+          ],
+          [
+            "guard",
+            2.5,
+            2.787
+          ],
+          [
+            "the",
+            2.787,
+            2.875
+          ],
+          [
+            "gate",
+            2.875,
+            3.175
+          ],
+          [
+            "for",
+            3.175,
+            3.325
+          ],
+          [
+            "them",
+            3.325,
+            3.925
+          ]
+        ]
+      },
+      {
+        "at": 18.48,
+        "speaker": "A",
+        "text": "My dad woke us at a quarter to four, for a flight at noon.",
+        "file": "early-gate-05.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 3.94,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "42db3ed7ed29",
+        "words": [
+          [
+            "My",
+            0.15,
+            0.325
+          ],
+          [
+            "dad",
+            0.325,
+            0.625
+          ],
+          [
+            "woke",
+            0.625,
+            0.812
+          ],
+          [
+            "us",
+            0.812,
+            0.963
+          ],
+          [
+            "at",
+            0.963,
+            1.038
+          ],
+          [
+            "a",
+            1.038,
+            1.1
+          ],
+          [
+            "quarter",
+            1.1,
+            1.425
+          ],
+          [
+            "to",
+            1.425,
+            1.575
+          ],
+          [
+            "four",
+            1.575,
+            2.15
+          ],
+          [
+            "for",
+            2.275,
+            2.387
+          ],
+          [
+            "a",
+            2.387,
+            2.5
+          ],
+          [
+            "flight",
+            2.5,
+            2.85
+          ],
+          [
+            "at",
+            2.85,
+            3.012
+          ],
+          [
+            "noon",
+            3.012,
+            3.75
+          ]
+        ]
+      },
+      {
+        "at": 22.89,
+        "speaker": "B",
+        "text": "Smart man. Traffic, security, weather. Noon is basically morning.",
+        "file": "early-gate-06.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 5.17,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ac518c0bc78e",
+        "words": [
+          [
+            "Smart",
+            0.15,
+            0.525
+          ],
+          [
+            "man",
+            0.525,
+            1.025
+          ],
+          [
+            "Traffic",
+            1.137,
+            1.65
+          ],
+          [
+            "security",
+            1.725,
+            2.375
+          ],
+          [
+            "weather",
+            2.425,
+            2.975
+          ],
+          [
+            "Noon",
+            3.112,
+            3.475
+          ],
+          [
+            "is",
+            3.475,
+            3.637
+          ],
+          [
+            "basically",
+            3.637,
+            4.175
+          ],
+          [
+            "morning",
+            4.175,
+            4.975
+          ]
+        ]
+      },
+      {
+        "at": 28.53,
+        "speaker": "A",
+        "text": "The airport wasn't even awake. He stood by the door, sighing.",
+        "file": "early-gate-07.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 4.1,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9fed7068dd42",
+        "words": [
+          [
+            "The",
+            0.15,
+            0.287
+          ],
+          [
+            "airport",
+            0.287,
+            0.775
+          ],
+          [
+            "wasn't",
+            0.775,
+            1.037
+          ],
+          [
+            "even",
+            1.037,
+            1.275
+          ],
+          [
+            "awake",
+            1.275,
+            1.925
+          ],
+          [
+            "He",
+            2.025,
+            2.175
+          ],
+          [
+            "stood",
+            2.175,
+            2.475
+          ],
+          [
+            "by",
+            2.475,
+            2.65
+          ],
+          [
+            "the",
+            2.65,
+            2.788
+          ],
+          [
+            "door",
+            2.788,
+            3.1
+          ],
+          [
+            "sighing",
+            3.163,
+            3.925
+          ]
+        ]
+      },
+      {
+        "at": 33.1,
+        "speaker": "B",
+        "text": "Because somebody lost a passport. And your mother was still packing.",
+        "file": "early-gate-08.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.52,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "1e72f1c8aad1",
+        "words": [
+          [
+            "Because",
+            0.15,
+            0.487
+          ],
+          [
+            "somebody",
+            0.487,
+            1.025
+          ],
+          [
+            "lost",
+            1.025,
+            1.35
+          ],
+          [
+            "a",
+            1.35,
+            1.463
+          ],
+          [
+            "passport",
+            1.463,
+            2.35
+          ],
+          [
+            "And",
+            2.45,
+            2.587
+          ],
+          [
+            "your",
+            2.587,
+            2.75
+          ],
+          [
+            "mother",
+            2.75,
+            3.025
+          ],
+          [
+            "was",
+            3.025,
+            3.175
+          ],
+          [
+            "still",
+            3.175,
+            3.487
+          ],
+          [
+            "packing",
+            3.487,
+            4.325
+          ]
+        ]
+      },
+      {
+        "at": 38.09,
+        "speaker": "A",
+        "text": "My brother took a shower, and Dad drove like the plane was rolling.",
+        "file": "early-gate-09.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.49,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "2b1cdef812c7",
+        "words": [
+          [
+            "My",
+            0.15,
+            0.3
+          ],
+          [
+            "brother",
+            0.3,
+            0.575
+          ],
+          [
+            "took",
+            0.575,
+            0.738
+          ],
+          [
+            "a",
+            0.738,
+            0.85
+          ],
+          [
+            "shower",
+            0.85,
+            1.55
+          ],
+          [
+            "and",
+            1.675,
+            1.813
+          ],
+          [
+            "Dad",
+            1.813,
+            2.188
+          ],
+          [
+            "drove",
+            2.188,
+            2.587
+          ],
+          [
+            "like",
+            2.587,
+            2.787
+          ],
+          [
+            "the",
+            2.787,
+            2.887
+          ],
+          [
+            "plane",
+            2.887,
+            3.287
+          ],
+          [
+            "was",
+            3.287,
+            3.462
+          ],
+          [
+            "rolling",
+            3.462,
+            4.3
+          ]
+        ]
+      },
+      {
+        "at": 43.05,
+        "speaker": "B",
+        "text": "Then you got there four hours early. Good thing we left when we did.",
+        "file": "early-gate-10.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.73,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d5215ad6d3c9",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.325
+          ],
+          [
+            "you",
+            0.325,
+            0.45
+          ],
+          [
+            "got",
+            0.45,
+            0.7
+          ],
+          [
+            "there",
+            0.7,
+            0.938
+          ],
+          [
+            "four",
+            0.938,
+            1.338
+          ],
+          [
+            "hours",
+            1.338,
+            1.788
+          ],
+          [
+            "early",
+            1.788,
+            2.425
+          ],
+          [
+            "Good",
+            2.525,
+            2.75
+          ],
+          [
+            "thing",
+            2.75,
+            2.975
+          ],
+          [
+            "we",
+            2.975,
+            3.125
+          ],
+          [
+            "left",
+            3.125,
+            3.587
+          ],
+          [
+            "when",
+            3.587,
+            3.775
+          ],
+          [
+            "we",
+            3.775,
+            3.9
+          ],
+          [
+            "did",
+            3.9,
+            4.55
+          ]
+        ]
+      },
+      {
+        "at": 48.25,
+        "speaker": "A",
+        "text": "They were still flying the plane in. Then we stood at the gate.",
+        "file": "early-gate-11.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 3.89,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "f96c3915c95a",
+        "words": [
+          [
+            "They",
+            0.15,
+            0.237
+          ],
+          [
+            "were",
+            0.237,
+            0.35
+          ],
+          [
+            "still",
+            0.35,
+            0.637
+          ],
+          [
+            "flying",
+            0.637,
+            1.037
+          ],
+          [
+            "the",
+            1.037,
+            1.125
+          ],
+          [
+            "plane",
+            1.125,
+            1.55
+          ],
+          [
+            "in",
+            1.55,
+            2.025
+          ],
+          [
+            "Then",
+            2.163,
+            2.35
+          ],
+          [
+            "we",
+            2.35,
+            2.513
+          ],
+          [
+            "stood",
+            2.513,
+            2.812
+          ],
+          [
+            "at",
+            2.812,
+            2.888
+          ],
+          [
+            "the",
+            2.888,
+            3.013
+          ],
+          [
+            "gate",
+            3.013,
+            3.7
+          ]
+        ]
+      },
+      {
+        "at": 52.61,
+        "speaker": "B",
+        "text": "Boarding could start any minute. The time on the ticket is a suggestion.",
+        "file": "early-gate-12.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 5.07,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "8e3e9edcf20e",
+        "words": [
+          [
+            "Boarding",
+            0.15,
+            0.6
+          ],
+          [
+            "could",
+            0.6,
+            0.8
+          ],
+          [
+            "start",
+            0.8,
+            1.213
+          ],
+          [
+            "any",
+            1.213,
+            1.5
+          ],
+          [
+            "minute",
+            1.5,
+            2.125
+          ],
+          [
+            "The",
+            2.225,
+            2.325
+          ],
+          [
+            "time",
+            2.325,
+            2.612
+          ],
+          [
+            "on",
+            2.612,
+            2.712
+          ],
+          [
+            "the",
+            2.712,
+            2.837
+          ],
+          [
+            "ticket",
+            2.837,
+            3.5
+          ],
+          [
+            "is",
+            3.5,
+            3.675
+          ],
+          [
+            "a",
+            3.675,
+            3.787
+          ],
+          [
+            "suggestion",
+            3.787,
+            4.875
+          ]
+        ]
+      },
+      {
+        "at": 58.29,
+        "speaker": "A",
+        "text": "So now I travel alone. Nobody asks for my passport every seven seconds.",
+        "file": "early-gate-13.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 5.54,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "50409851efe5",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.325
+          ],
+          [
+            "now",
+            0.325,
+            0.65
+          ],
+          [
+            "I",
+            0.65,
+            0.8
+          ],
+          [
+            "travel",
+            0.8,
+            1.2
+          ],
+          [
+            "alone",
+            1.2,
+            2.0
+          ],
+          [
+            "Nobody",
+            2.137,
+            2.562
+          ],
+          [
+            "asks",
+            2.562,
+            2.925
+          ],
+          [
+            "for",
+            2.925,
+            3.038
+          ],
+          [
+            "my",
+            3.038,
+            3.212
+          ],
+          [
+            "passport",
+            3.212,
+            3.85
+          ],
+          [
+            "every",
+            3.85,
+            4.163
+          ],
+          [
+            "seven",
+            4.163,
+            4.538
+          ],
+          [
+            "seconds",
+            4.538,
+            5.35
+          ]
+        ]
+      },
+      {
+        "at": 64.3,
+        "speaker": "B",
+        "text": "Then who tells you you'll miss the flight while you're at the gate?",
+        "file": "early-gate-14.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.0,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "5bd1d0a51b7a",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.35
+          ],
+          [
+            "who",
+            0.35,
+            0.5
+          ],
+          [
+            "tells",
+            0.5,
+            0.85
+          ],
+          [
+            "you",
+            0.85,
+            1.137
+          ],
+          [
+            "you'll",
+            1.137,
+            1.325
+          ],
+          [
+            "miss",
+            1.325,
+            1.575
+          ],
+          [
+            "the",
+            1.575,
+            1.725
+          ],
+          [
+            "flight",
+            1.725,
+            2.362
+          ],
+          [
+            "while",
+            2.362,
+            2.625
+          ],
+          [
+            "you're",
+            2.625,
+            2.85
+          ],
+          [
+            "at",
+            2.85,
+            2.95
+          ],
+          [
+            "the",
+            2.95,
+            3.087
+          ],
+          [
+            "gate",
+            3.087,
+            3.8
+          ]
+        ]
+      },
+      {
+        "at": 68.91,
+        "speaker": "A",
+        "text": "Nobody. I follow the signs and get on. It's suspiciously peaceful.",
+        "file": "early-gate-15.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sigh"
+        ],
+        "dur": 4.7,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "8e25708bda54",
+        "words": [
+          [
+            "Nobody",
+            0.15,
+            0.725
+          ],
+          [
+            "I",
+            0.825,
+            0.988
+          ],
+          [
+            "follow",
+            0.988,
+            1.312
+          ],
+          [
+            "the",
+            1.312,
+            1.438
+          ],
+          [
+            "signs",
+            1.438,
+            1.812
+          ],
+          [
+            "and",
+            1.812,
+            1.925
+          ],
+          [
+            "get",
+            1.925,
+            2.1
+          ],
+          [
+            "on",
+            2.1,
+            2.625
+          ],
+          [
+            "It's",
+            2.725,
+            2.9
+          ],
+          [
+            "suspiciously",
+            2.9,
+            3.663
+          ],
+          [
+            "peaceful",
+            3.663,
+            4.525
+          ]
+        ]
+      },
+      {
+        "at": 74.18,
+        "speaker": "B",
+        "text": "Peaceful, or just quiet? My kids still roll their eyes at me.",
+        "file": "early-gate-16.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 4.49,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e1694d4171a5",
+        "words": [
+          [
+            "Peaceful",
+            0.15,
+            0.7
+          ],
+          [
+            "or",
+            0.775,
+            0.925
+          ],
+          [
+            "just",
+            0.925,
+            1.15
+          ],
+          [
+            "quiet",
+            1.15,
+            1.825
+          ],
+          [
+            "My",
+            1.925,
+            2.113
+          ],
+          [
+            "kids",
+            2.113,
+            2.425
+          ],
+          [
+            "still",
+            2.425,
+            2.738
+          ],
+          [
+            "roll",
+            2.738,
+            3.05
+          ],
+          [
+            "their",
+            3.05,
+            3.263
+          ],
+          [
+            "eyes",
+            3.263,
+            3.613
+          ],
+          [
+            "at",
+            3.613,
+            3.75
+          ],
+          [
+            "me",
+            3.75,
+            4.3
+          ]
+        ]
+      },
+      {
+        "at": 79.28,
+        "speaker": "A",
+        "text": "Quiet. Last trip I checked my passport every seven seconds. For him.",
+        "file": "early-gate-17.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sad"
+        ],
+        "pause_after": 0.8,
+        "dur": 4.99,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "5c0aa48b3e15",
+        "words": [
+          [
+            "Quiet",
+            0.15,
+            0.675
+          ],
+          [
+            "Last",
+            0.762,
+            1.1
+          ],
+          [
+            "trip",
+            1.1,
+            1.337
+          ],
+          [
+            "I",
+            1.337,
+            1.488
+          ],
+          [
+            "checked",
+            1.488,
+            1.775
+          ],
+          [
+            "my",
+            1.775,
+            1.95
+          ],
+          [
+            "passport",
+            1.95,
+            2.525
+          ],
+          [
+            "every",
+            2.525,
+            2.812
+          ],
+          [
+            "seven",
+            2.812,
+            3.188
+          ],
+          [
+            "seconds",
+            3.188,
+            3.85
+          ],
+          [
+            "For",
+            3.963,
+            4.125
+          ],
+          [
+            "him",
+            4.125,
+            4.8
+          ]
+        ]
+      },
+      {
+        "at": 85.54,
+        "speaker": "B",
+        "text": "Then call him. He's probably been awake since four.",
+        "file": "early-gate-18.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 3.55,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "8fde299b2b4b",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.362
+          ],
+          [
+            "call",
+            0.362,
+            0.675
+          ],
+          [
+            "him",
+            0.675,
+            1.075
+          ],
+          [
+            "He's",
+            1.15,
+            1.375
+          ],
+          [
+            "probably",
+            1.375,
+            1.85
+          ],
+          [
+            "been",
+            1.85,
+            2.025
+          ],
+          [
+            "awake",
+            2.025,
+            2.4
+          ],
+          [
+            "since",
+            2.4,
+            2.688
+          ],
+          [
+            "four",
+            2.688,
+            3.375
+          ]
+        ]
+      },
+      {
+        "at": 89.56,
+        "speaker": "A",
+        "text": "If I call, he'll ask where my passport is. Twice.",
+        "file": "early-gate-19.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 3.6,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "68a00bc15e9a",
+        "words": [
+          [
+            "If",
+            0.15,
+            0.287
+          ],
+          [
+            "I",
+            0.287,
+            0.438
+          ],
+          [
+            "call",
+            0.438,
+            0.725
+          ],
+          [
+            "he'll",
+            0.775,
+            0.95
+          ],
+          [
+            "ask",
+            0.95,
+            1.188
+          ],
+          [
+            "where",
+            1.188,
+            1.312
+          ],
+          [
+            "my",
+            1.312,
+            1.475
+          ],
+          [
+            "passport",
+            1.475,
+            2.088
+          ],
+          [
+            "is",
+            2.088,
+            2.5
+          ],
+          [
+            "Twice",
+            2.613,
+            3.425
+          ]
+        ]
+      },
+      {
+        "at": 93.63,
+        "speaker": "B",
+        "text": "So let him ask. That question is how a dad says, I love you.",
+        "file": "early-gate-20.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 4.57,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "f389d9b418b6",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.325
+          ],
+          [
+            "let",
+            0.325,
+            0.488
+          ],
+          [
+            "him",
+            0.488,
+            0.688
+          ],
+          [
+            "ask",
+            0.688,
+            1.325
+          ],
+          [
+            "That",
+            1.425,
+            1.625
+          ],
+          [
+            "question",
+            1.625,
+            2.1
+          ],
+          [
+            "is",
+            2.1,
+            2.225
+          ],
+          [
+            "how",
+            2.225,
+            2.425
+          ],
+          [
+            "a",
+            2.425,
+            2.538
+          ],
+          [
+            "dad",
+            2.538,
+            2.913
+          ],
+          [
+            "says",
+            2.913,
+            3.325
+          ],
+          [
+            "I",
+            3.4,
+            3.562
+          ],
+          [
+            "love",
+            3.562,
+            3.85
+          ],
+          [
+            "you",
+            3.85,
+            4.375
+          ]
+        ]
+      },
+      {
+        "at": 98.67,
+        "speaker": "A",
+        "text": "Fine. I'll call him, and tell him I got here three hours early.",
+        "file": "early-gate-21.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.36,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "53de2cabe24b",
+        "words": [
+          [
+            "Fine",
+            0.15,
+            0.55
+          ],
+          [
+            "I'll",
+            0.625,
+            0.838
+          ],
+          [
+            "call",
+            0.838,
+            1.15
+          ],
+          [
+            "him",
+            1.15,
+            1.6
+          ],
+          [
+            "and",
+            1.7,
+            1.825
+          ],
+          [
+            "tell",
+            1.825,
+            2.062
+          ],
+          [
+            "him",
+            2.062,
+            2.188
+          ],
+          [
+            "I",
+            2.188,
+            2.3
+          ],
+          [
+            "got",
+            2.3,
+            2.5
+          ],
+          [
+            "here",
+            2.5,
+            2.75
+          ],
+          [
+            "three",
+            2.75,
+            3.062
+          ],
+          [
+            "hours",
+            3.062,
+            3.45
+          ],
+          [
+            "early",
+            3.45,
+            4.175
+          ]
+        ]
+      },
+      {
+        "at": 103.5,
+        "speaker": "B",
+        "text": "Three hours? He'll be proud. Good thing you left when you did.",
+        "file": "early-gate-22.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.08,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "883ba2d84705",
+        "words": [
+          [
+            "Three",
+            0.15,
+            0.438
+          ],
+          [
+            "hours",
+            0.438,
+            0.95
+          ],
+          [
+            "He'll",
+            1.025,
+            1.225
+          ],
+          [
+            "be",
+            1.225,
+            1.375
+          ],
+          [
+            "proud",
+            1.375,
+            2.0
+          ],
+          [
+            "Good",
+            2.1,
+            2.325
+          ],
+          [
+            "thing",
+            2.325,
+            2.525
+          ],
+          [
+            "you",
+            2.525,
+            2.65
+          ],
+          [
+            "left",
+            2.65,
+            2.962
+          ],
+          [
+            "when",
+            2.962,
+            3.1
+          ],
+          [
+            "you",
+            3.1,
+            3.225
+          ],
+          [
+            "did",
+            3.225,
+            3.875
+          ]
+        ]
+      },
+      {
+        "at": 108.19,
+        "speaker": "A",
+        "text": "He isn't even traveling with me, and he's still managing the trip.",
+        "file": "early-gate-23.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "relief"
+        ],
+        "dur": 4.26,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "164e8f20335b",
+        "words": [
+          [
+            "He",
+            0.15,
+            0.3
+          ],
+          [
+            "isn't",
+            0.3,
+            0.55
+          ],
+          [
+            "even",
+            0.55,
+            0.863
+          ],
+          [
+            "traveling",
+            0.863,
+            1.45
+          ],
+          [
+            "with",
+            1.45,
+            1.625
+          ],
+          [
+            "me",
+            1.625,
+            2.05
+          ],
+          [
+            "and",
+            2.175,
+            2.288
+          ],
+          [
+            "he's",
+            2.288,
+            2.463
+          ],
+          [
+            "still",
+            2.463,
+            2.788
+          ],
+          [
+            "managing",
+            2.788,
+            3.288
+          ],
+          [
+            "the",
+            3.288,
+            3.388
+          ],
+          [
+            "trip",
+            3.388,
+            4.075
+          ]
+        ]
+      },
+      {
+        "at": 112.92,
+        "speaker": "B",
+        "text": "From inside your head. Now stand up. Boarding could start any minute.",
+        "file": "early-gate-24.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 5.07,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9a27057e194a",
+        "words": [
+          [
+            "From",
+            0.15,
+            0.325
+          ],
+          [
+            "inside",
+            0.325,
+            0.925
+          ],
+          [
+            "your",
+            0.925,
+            1.125
+          ],
+          [
+            "head",
+            1.125,
+            1.6
+          ],
+          [
+            "Now",
+            1.713,
+            2.012
+          ],
+          [
+            "stand",
+            2.012,
+            2.4
+          ],
+          [
+            "up",
+            2.4,
+            2.8
+          ],
+          [
+            "Boarding",
+            2.912,
+            3.4
+          ],
+          [
+            "could",
+            3.4,
+            3.6
+          ],
+          [
+            "start",
+            3.6,
+            3.975
+          ],
+          [
+            "any",
+            3.975,
+            4.2
+          ],
+          [
+            "minute",
+            4.2,
+            4.875
+          ]
+        ]
+      }
+    ],
+    "set": "gate",
+    "cup": "A",
+    "sip_lines": [
+      16
+    ],
+    "sips": [
+      74.53
+    ]
+  },
+  "seo_title": "The Dad Who Still Gets Me to the Gate Early",
+  "pinned_comment": "Who in your family turns every trip into an emergency?",
+  "scenes": [],
+  "hashtags": [
+    "#family",
+    "#dad",
+    "#relatable"
+  ],
+  "upload_meta": {
+    "title": "The Dad Who Still Gets Me to the Gate Early",
+    "description": "Travelling alone is calm, early and quiet, until a stranger at the gate sounds exactly like Dad. Some voices travel with you. #family #dad #relatable",
+    "tags": [
+      "family",
+      "dad",
+      "relatable",
+      "travel"
+    ],
+    "pinned_comment": "Who in your family turns every trip into an emergency?"
+  },
+  "description": "Travelling alone is calm, early and quiet, until a stranger at the gate sounds exactly like Dad. Some voices travel with you. #family #dad #relatable"
+}

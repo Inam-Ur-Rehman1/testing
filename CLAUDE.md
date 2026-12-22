@@ -320,6 +320,10 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   true}` → `scripts/official-score.py` writes `score-<id>.mp3` from `public/audio/coachflow-official.mp3` (SHA-256 checked;
   looped with 1 s cross-fades, 1 s fade-in, 1.5 s fade-out; an `owner:coachflow-official` manifest row) and RaceStudio's
   `OFFICIAL` level puts it ≈ −12 dB below the speech in pauses and −20 dB under every line. The final AAC is 256 kbps 48 kHz.
+- **Gate set (#10 `cg-early-to-the-gate-claude`, same dispatch and standard as #9):** script `"set": "gate"` → the Option 7
+  seating at a gate-café table in `Airport.tsx` (a window on a parked plane at dawn, a terminal clock at 8:58, the stranger's red
+  suitcase, a departures board that reads "CoachFlow" over "GATE 12 · ON TIME" and flips to a green BOARDING + a two-note
+  chime (`boardingAt`) on the last line); `"cup": "A"` (the listener sips during B's turn 16); CoachFlow Official score.
 - **Option 7 set (owner, Dec 21 2026, 2:46–2:50 PM PKT) — deep confessions (was: every dialogue):** script
   `"set": "option7"` + `"cup": "A" | "B"` → `Basement.tsx` (seated side-on across a worn desk, green metal pendant, legible brass
   "CoachFlow" plaque below it, burgundy paint over aged cream tiles, pipes, a fan on a filing cabinet, a folder and a plain mug).
