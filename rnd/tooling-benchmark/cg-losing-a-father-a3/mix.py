@@ -58,31 +58,24 @@ env=np.sqrt((vo.reshape(-1,400)**2).mean(1))
 json.dump(np.round(np.clip((np.convolve(env,[.17,.66,.17],'same')-.006)*7,0,1),3).tolist(),open('mouth.json','w'))
 rng=np.random.default_rng(42)
 bed=np.zeros((len(vo),2))
-def note(t,key,amp,pad=False):
-    p=round(t*R)
-    u=np.arange(min(len(vo)-p, R*(8 if pad else 5)))/R
-    w=2*np.pi*440*2**((key-69)/12)*u
-    if pad:
-        a=np.sin(np.pi*u/8)**2
-        y=a*(np.sin(w+.2*np.sin(3*u))+.31*np.sin(w*2.001))
-    else:
-        y=(1-np.exp(-u*220))*sum(v*np.sin(w*h*(1+.00012*h*h))*np.exp(-u*h*.66) for h,v in enumerate([0,1,.42,.16,.09,.035]) if h)
-    pos=(key-55)/70
-    bed[p:p+len(u)]+=amp*y[:,None]*[1-pos,1+pos]
-for i,c in enumerate([[45,52,60,64],[41,48,57,64],[43,50,59,62],[40,47,55,62],[41,48,55,60],[43,50,57,62],[36,48,55,64]]*4+[[43,50,59,62],[36,48,55,64]]):
-    for j,k in enumerate(c):
-        note(i*4,k,.003,True)
-        note(i*4+[0,.46,1.21,1.96][j],k,.011)
-    if i in (0,3,5):note(i*4+2.64,69,.005)
-t=np.arange(len(vo))/R
-rain=signal.sosfilt(signal.butter(2,[320,4000],fs=R,btype='bandpass',output='sos'),rng.normal(size=len(vo)))
-bed+=rain[:,None]*.0016
-bed*=np.minimum(1,(120-t)/.43)[:,None]
+# Advance the original seeded noise generator to preserve the exact sip and switch.
+rng.normal(size=len(vo))
 # Water through a straw, then the recorder stop switch.
 for hit in (74.35,113.98):
     p=round(hit*R); u=np.arange(9600)/R
     noise=signal.sosfilt(signal.butter(2,[640,3400],fs=R,btype="bandpass",output="sos"),rng.normal(size=len(u)))
     fx=(.024*noise+.009*np.sin(2*np.pi*(390*u+280*u*u)+2*np.sin(66*u)))*np.sin(np.pi*u/.4)**2 if hit<90 else (.047*noise+.048*np.sin(2*np.pi*1050*u))*np.exp(-88*u)
     bed[p:p+len(u)]+=fx[:,None]
-mix=bed+vo[:,None]
-wavfile.write(folder/'mix.wav',48000,signal.resample_poly(mix,2,1,axis=0).astype('f'))
+import hashlib
+music=folder/'official.mp3'
+assert hashlib.sha256(music.read_bytes()).hexdigest()=='436b3bed4173cb373cba2fe07624cbda9b2b1a64c8a0cd35a6b3a543567bb730'
+src=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',str(music),'-ar','48000','-ac','2','-f','f32le','-']),np.float32).reshape(-1,2)
+dry=signal.resample_poly(bed+vo[:,None],2,1,axis=0).astype('f')
+cross=48000*2
+w=np.linspace(0,np.pi/2,cross)[:,None]
+loop=np.concatenate([src[:-cross],src[-cross:]*np.cos(w)+src[:cross]*np.sin(w),src[cross:]])[:len(dry)]
+t=np.arange(len(dry))/48000
+duck=np.interp(t,np.arange(len(env))/60,signal.fftconvolve((env>.011).astype(float),np.ones(25)/25,mode='same'))
+gain=.009*(1.42-.47*np.clip(duck*1.7,0,1))*np.clip(t/.5,0,1)*np.clip((120-t)/1.25,0,1)
+mix=dry+loop*gain[:,None]/np.sqrt(np.mean(src**2))
+wavfile.write(folder/'mix.wav',48000,mix.astype('f'))

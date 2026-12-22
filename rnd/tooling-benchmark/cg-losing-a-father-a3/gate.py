@@ -25,7 +25,7 @@ assert round(float(levels['input_i']),1)==-14 and float(levels['input_tp'])<=-2 
 x=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',track,'-ar','16000','-ac','1','-f','f32le','-']),dtype='f').copy()
 model=WhisperModel(sys.argv[1],device='cpu',compute_type='int8',cpu_threads=1)
 def hear(samples):
-    return ' '.join(s.text.strip() for s in model.transcribe(samples,language='en',beam_size=5,temperature=0,condition_on_previous_text=False)[0])
+    return ' '.join(s.text.strip() for s in model.transcribe(samples,language='en',beam_size=int(sys.argv[2]) if len(sys.argv)>2 else 3,temperature=0,condition_on_previous_text=False)[0])
 text=hear(x)
 a=[w for s in speech for w in words(s['words'])]
 b=words(text)

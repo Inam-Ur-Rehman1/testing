@@ -1,0 +1,33 @@
+{
+  "script_sha256": "8369ce35b5516f74584954631ca7a80df90acef7514f24110b8fb11d79561d86",
+  "audio_sha256": "1fa3713db5b3910c2478749ded7084c480b5a1a923bc3e1ed2746605fec7e8d3",
+  "seconds": 120.0,
+  "words": 272,
+  "wpm": 136.0,
+  "lufs": "-14.00",
+  "peak": "-4.43",
+  "silence_over_1_5s": false,
+  "caption_match": true,
+  "transcript": "Dad, press that red button and tell the bear story one more time. That's your fourth recording tonight, who keeps getting the ending wrong. You're dying, Dad. My daughter needs to remember what you sound like. Then let her hear me laugh. What's so terrible about that first one? You started coughing half way through. She wants the whole story. She likes the part where the bear gets lost. Start there. She hasn't heard the ending since I started working nights in June. Wait, who puts her to bed when you're at the shop? Her mom does. I send a recording before my shift starts. Good, put mine right after yours. Two bears for the price of one. She stopped listening last week. She says the bear never answers her. Answers her. What does she ask him when he gets lost? She asks if he's scared, then she waits for him to say something. Remember my answer when you were a kid? What was it? You said he was terrified, then you climbed into my tiny bed. I was scared too, son. I still am. I keep making you start over so we never get to goodbye. Could you call her during your dinner break at the shop? I'll call her tonight. If she interrupts me, I'll let her. What if she asks, why I'm not coming home this time? I'll tell her you're dying and I'll stay on the phone. That red button is still blinking. Did you get the story? No, I got you teaching me how to tell it. Keep that one, son. Now tell me what scares the bear.",
+  "differences": [
+    [
+      52,
+      53,
+      [
+        "halfway"
+      ],
+      [
+        "half",
+        "way"
+      ]
+    ]
+  ],
+  "isolated": [
+    [
+      20.0,
+      "You started coughing halfway through. She wants the whole story.",
+      "You started coughing halfway through, she wants the whole story.",
+      true
+    ]
+  ]
+}

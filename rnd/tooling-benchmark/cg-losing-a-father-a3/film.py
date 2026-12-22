@@ -140,7 +140,7 @@ def actor(t,left,amp):
     handy=-131-125*reach+breath*4+amp*reach*5
     if left:
         # Phone held in the near hand. The other hand stays at the chair.
-        offer=pulse(t,-1,14)+pulse(t,41,55)+pulse(t,103,114)
+        offer=pulse(t,-1,14)+pulse(t,41,55)+pulse(t,103,115.25)
         handx=159+81*offer+8*breath
         handy=-112-118*offer+9*breath
         c.save();c.translate(handx,handy);c.rotate(-.13+.11*offer)
@@ -160,6 +160,18 @@ def actor(t,left,amp):
     oval(0,3,15,21,edge);oval(0,3,13,19,body)
     if reach>.01:curve((5,0),(11,3),(12,8),(14*reach+6,10),body,9)
     c.restore()
+    if left and t>=113:
+        # Anchor the thumb at the palm, with contact on frame 6839.
+        frame_no=round(t*60)
+        lift=fade((frame_no-6792)/38)
+        press=fade((frame_no-6836)/6)*fade((6857-frame_no)/12)
+        c.save();c.translate(handx,handy);c.rotate(-.13+.11*offer)
+        tx=(-48+39*press)*lift
+        ty=(-43+5*press)*lift
+        curve((0,5),(-39*lift,8),(-55*lift,-21*lift),(tx,ty),edge,27)
+        curve((0,5),(-39*lift,8),(-55*lift,-21*lift),(tx,ty),body,20)
+        oval(tx,ty,11,12,'c49f78',fade((t-113)/.18))
+        c.restore()
     nod=.017*sin(2.18*t)+.13*low+(.045 if left else -.04)+.025*sin(4*t)*amp
     c.save()
     c.translate(sx+12-55*hug,-429+breath*4+low*20+(35 if left else -24)*hug);c.rotate(nod)
@@ -235,11 +247,11 @@ else:
         files.append('file '+path.name)
         if valid(path):continue
         temp=d/'rendering.mp4'
-        enc=sp.Popen('ffmpeg -v error -y -f rawvideo -pix_fmt bgr0 -s 1080x1920 -r 60 -i - -vf scale=out_color_matrix=bt709,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -threads 3 -preset veryfast -crf 16'.split()+[str(temp)],stdin=sp.PIPE)
+        enc=sp.Popen('ffmpeg -v error -y -f rawvideo -pix_fmt bgr0 -s 1080x1920 -r 60 -i - -vf scale=out_color_matrix=bt709,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -threads 3 -preset veryfast -crf 16 -x264-params colorprim=bt709:transfer=bt709:colormatrix=bt709 -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1'.split()+[str(temp)],stdin=sp.PIPE)
         for f in range(i*1200,(i+1)*1200):
             frame(f);enc.stdin.write(buf)
         enc.stdin.close();assert enc.wait()==0 and valid(temp)
         temp.replace(path)
     listing=d/'segments.txt'
     listing.write_text(chr(10).join(files)+chr(10))
-    sp.run(['ffmpeg','-v','error','-n','-f','concat','-i',str(listing),'-i','master.m4a','-map','0:v','-map','1:a','-c','copy','-movflags','+faststart',str(out)],check=True)
+    sp.run(['ffmpeg','-v','error','-n','-f','concat','-i',str(listing),'-i','master.m4a','-map','0:v','-map','1:a','-c','copy','-bsf:v','h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1','-movflags','+faststart',str(out)],check=True)
