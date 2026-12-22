@@ -507,6 +507,18 @@
       "pre_arrangement_sha256": "3b747d88d8b9cd95107982065d5ee6badc509d3557e417229c5ec75547f4e060",
       "reused_from": "score-cg-who-clapped-when-you-fell.mp3",
       "arrangement": "62.6 s arrangement of the approved Dec 17 score (no new generation): sections 0-22.33 s, 0-8.37 s, 22.33-56 s joined with 30 ms crossfades (the sparse piano opening under the silent first half, the chord cycle once more, then the original strings, breath, swell and sparse tail under the voiced second half), sped up 2.7 % to fit 62.6 s and pitch-shifted -2 semitones (rubberband) so this grief montage has its own, darker key; a 0.4 s fade-in tames the first chord's low-end bump so the master's true peak stays under -2 dBTP."
+    },
+    {
+      "file": "score-cg-one-page-by-eight-claude.mp3",
+      "source": "owner:coachflow-official",
+      "licence": "owner:coachflow-official",
+      "official_sha256": "436b3bed4173cb373cba2fe07624cbda9b2b1a64c8a0cd35a6b3a543567bb730",
+      "seconds": 120.0,
+      "music_length_ms": 120000,
+      "instrumental": true,
+      "attribution_required": false,
+      "sha256": "b756da81ea591d4a650b1e24afe6710a90fefefec1d81ff25614836fd2b7b3ee",
+      "arrangement": "CoachFlow Official.mp3 (113.18 s) x2 with 1 s equal-power cross-fades, trimmed to 120.0 s, 1 s fade-in, 1.5 s fade-out; locked shared bed (owner, Dec 22 2026, 6:23 PM PKT)"
     }
   ],
   "sfx": [

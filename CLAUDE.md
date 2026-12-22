@@ -312,6 +312,14 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   card). Only the reference's own text beats are voiced, each pinned to its timecode (row option `{"at": s}` → `pin_at`,
   `--layout` places it exactly): the hero's inner voice A (mouth still, HUD band) and the loved one's old message B (chat
   bubble). No mug or sips (one figure on screen); the title is `race.header`, on screen only.
+- **Printer set + CoachFlow Official.mp3 (#9 `cg-one-page-by-eight-claude`, Gemini Live Sync Dec 22 2026, 11:10 PM PKT):** the
+  owner's Peak 120 s 6-act standard (5:27 PM PKT: 20–24 alternating turns, 260–310 words, a sip around turn 16) built from a
+  one-person @davi87dp reference, so the script carries `"original"` + `adapted_from` and `ORIGINAL_RUNTIME` 118–122 s. Script
+  `"set": "printer"` → the Option 7 seating in `Office.tsx`'s midnight home office (rainy window, wall clock, a felt "CoachFlow"
+  letter board, the friend's printer on the cabinet that wakes and prints the page before the last line). `"music": {"official":
+  true}` → `scripts/official-score.py` writes `score-<id>.mp3` from `public/audio/coachflow-official.mp3` (SHA-256 checked;
+  looped with 1 s cross-fades, 1 s fade-in, 1.5 s fade-out; an `owner:coachflow-official` manifest row) and RaceStudio's
+  `OFFICIAL` level puts it ≈ −12 dB below the speech in pauses and −20 dB under every line. The final AAC is 256 kbps 48 kHz.
 - **Option 7 set (owner, Dec 21 2026, 2:46–2:50 PM PKT) — deep confessions (was: every dialogue):** script
   `"set": "option7"` + `"cup": "A" | "B"` → `Basement.tsx` (seated side-on across a worn desk, green metal pendant, legible brass
   "CoachFlow" plaque below it, burgundy paint over aged cream tiles, pipes, a fan on a filing cabinet, a folder and a plain mug).

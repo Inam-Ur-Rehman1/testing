@@ -377,6 +377,76 @@ class VideoEightAloneTests(unittest.TestCase):
         self.assertEqual(g1.check(locked, heard)[0], [])
 
 
+class VideoNinePrinterTests(unittest.TestCase):
+    """Video #9 cg-one-page-by-eight-claude (Gemini Live Sync Dec 22 2026, 11:10 PM PKT): Claude Code's @davi87dp reference #1
+    (Dgx39MjSlqE, a one-person printer monologue) built to the owner's Peak 120 s 6-act two-person standard (5:27 PM PKT)
+    with the locked CoachFlow Official.mp3 bed (6:23 PM PKT), on the new midnight home-office "printer" set."""
+    ID = "cg-one-page-by-eight-claude"
+
+    def test_peak_120_six_act_shape(self):
+        v = fixture(self.ID)
+        self.assertEqual(v["original"]["adapted_from"]["id"], "Dgx39MjSlqE")
+        self.assertEqual(v["race"]["seconds"], 120.0)
+        self.assertEqual(race_studio.runtime_failures(v), [])
+        lines = v["race"]["voiceover"]
+        self.assertTrue(20 <= len(lines) <= 24)
+        self.assertTrue(all(a["speaker"] != b["speaker"] for a, b in zip(lines, lines[1:])))
+        words = [len(l.get("caption", l["text"]).split()) for l in lines]
+        self.assertTrue(260 <= sum(words) <= 310, sum(words))
+        self.assertLessEqual(max(words), 28)
+        self.assertTrue(all(l["licence"] == "commercial:apache-2.0" for l in lines))
+        self.assertGreaterEqual(v["race"]["seconds"] - (lines[-1]["at"] + lines[-1]["dur"]), 2.0)
+        # the callback: the page and "two and a half years" from the opening acts come back in the last turn
+        self.assertIn("page", lines[0]["text"].lower())
+        self.assertIn("page", lines[-1]["text"].lower())
+        self.assertIn("two and a half years", lines[-1]["text"].lower())
+
+    def test_one_sip_right_before_turn_sixteen(self):
+        v = fixture(self.ID)
+        r = v["race"]
+        self.assertEqual((r["set"], r["cup"]), ("printer", "B"))
+        self.assertEqual(len(r["sips"]), 1)
+        l15, l16 = r["voiceover"][14], r["voiceover"][15]
+        self.assertTrue(l15["at"] <= r["sips"][0] and r["sips"][0] + 2.4 <= l16["at"] - 0.3)
+        self.assertEqual(race_studio.sip_failures(v), [])
+
+    def test_official_music_bed(self):
+        v = fixture(self.ID)
+        self.assertTrue(v["race"]["music"]["official"])
+        self.assertEqual(v["audio"], f"score-{self.ID}.mp3")
+        self.assertEqual(race_studio.music_pool_failures(v), [])
+        rm = importlib.util.spec_from_file_location("rm9", ROOT / "scripts" / "reference_music.py")
+        mod = importlib.util.module_from_spec(rm)
+        rm.loader.exec_module(mod)
+        row = next(t for t in json.loads((ROOT / "public" / "audio" / "race-tracks.json").read_text(encoding="utf-8"))["tracks"] if t["file"] == v["audio"])
+        self.assertEqual(row["source"], "owner:coachflow-official")
+        self.assertEqual(row["official_sha256"], mod.OFFICIAL_SHA256)
+        bad = dict(row, official_sha256="0" * 64)
+        self.assertTrue(mod.failures(bad, ROOT / "public" / "audio"))
+        tsx = (ROOT / "src" / "templates" / "race" / "RaceStudio.tsx").read_text(encoding="utf-8")
+        self.assertIn("export const OFFICIAL = { level: 0.54, duck: 0.45 };", tsx)
+
+    def test_printer_set_and_coachflow_board(self):
+        tsx = (ROOT / "src" / "templates" / "race" / "Office.tsx").read_text(encoding="utf-8")
+        self.assertIn(">CoachFlow</text>", tsx)
+        self.assertIn('"cg-one-page-by-eight-claude": darkLamp', (ROOT / "src" / "templates" / "race" / "RaceStudio.tsx").read_text(encoding="utf-8"))
+        self.assertIn('r.set === "printer"', (ROOT / "src" / "templates" / "race" / "DarkLamp.tsx").read_text(encoding="utf-8"))
+
+    def test_gate_one_on_the_clip_transcript(self):
+        g = importlib.util.spec_from_file_location("g1v9", ROOT / "scripts" / "gate1_dialogue_check.py")
+        g1 = importlib.util.module_from_spec(g)
+        g.loader.exec_module(g1)
+        gd = importlib.util.spec_from_file_location("dg9", ROOT / "scripts" / "dialogue-gates.py")
+        gates = importlib.util.module_from_spec(gd)
+        gd.loader.exec_module(gates)
+        self.assertEqual(gates.norm("It's only $80."), ["it's", "only", "eighty", "dollars"])
+        script = json.loads((ROOT / "config" / "dark-lamp" / f"{self.ID}.json").read_text(encoding="utf-8"))
+        self.assertEqual(gates.pretts(script), [])
+        locked = json.loads((ROOT / "config" / "locked" / f"{self.ID}.json").read_text(encoding="utf-8"))
+        heard = json.loads((ROOT / "docs" / "qa" / f"{self.ID}-whisper.json").read_text(encoding="utf-8"))
+        self.assertEqual(g1.check(locked, heard)[0], [])
+
+
 class GateOneDialogueCheckTests(unittest.TestCase):
     """scripts/gate1_dialogue_check.py (owner directive, Dec 22 2026, 1:25 PM PKT)."""
 

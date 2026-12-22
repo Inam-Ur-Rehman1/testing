@@ -3,7 +3,7 @@
 import type { VideoSpec } from "../../types";
 
 export const RACE_LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine",
-  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes", "snake-pit", "trust-boulder", "life-boulder", "crushing-room", "one-bar", "cave", "study-haters", "fire", "ice-bath", "fake-friend", "comfort-climb", "pushup-500", "work-smart", "axe-sharpening", "underground-escape", "cg-20-second-rule", "cg-deep-foundation", "cg-the-tiny-crack", "cg-biosphere-stress-wood", "cg-heavy-reps", "escalator-vs-stairs", "cg-drop-the-rope", "cg-who-clapped-when-you-fell", "lift-the-gate", "cg-office-two-coins", "cg-zeigarnik-start", "cg-nobody-checks-claude", "cg-parkinsons-timer", "cg-phone-only-rings-claude", "cg-parents-fighting-claude", "cg-always-sorry-first-claude", "cg-first-year-without-him-claude", "cg-stopped-asking-help-claude", "cg-talking-to-future-self-claude", "cg-losing-someone-claude"] as const;
+  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes", "snake-pit", "trust-boulder", "life-boulder", "crushing-room", "one-bar", "cave", "study-haters", "fire", "ice-bath", "fake-friend", "comfort-climb", "pushup-500", "work-smart", "axe-sharpening", "underground-escape", "cg-20-second-rule", "cg-deep-foundation", "cg-the-tiny-crack", "cg-biosphere-stress-wood", "cg-heavy-reps", "escalator-vs-stairs", "cg-drop-the-rope", "cg-who-clapped-when-you-fell", "lift-the-gate", "cg-office-two-coins", "cg-zeigarnik-start", "cg-nobody-checks-claude", "cg-parkinsons-timer", "cg-phone-only-rings-claude", "cg-parents-fighting-claude", "cg-always-sorry-first-claude", "cg-first-year-without-him-claude", "cg-stopped-asking-help-claude", "cg-talking-to-future-self-claude", "cg-losing-someone-claude", "cg-one-page-by-eight-claude"] as const;
 // moving races: the camera follows the race, labels ride above the heads; stationary challenges: the Zone A scoreboard
 export type RaceLayout = (typeof RACE_LAYOUTS)[number];
 export const MOVING: readonly RaceLayout[] = ["rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine", "build-with-haters"];
@@ -43,12 +43,12 @@ export type RaceSpec = {
   false_peak?: number; // mountain: seconds when the leader hits the false peak
   weather?: Weather; // base weather
   resets?: RaceReset[]; // attention resets between the beats (the generator keeps a reset at least every 4 s)
-  music?: { seed?: number; track?: string; loop_s?: number }; // loop_s: where the cached track's music ends (its silent tail is skipped when a > 30 s video plays it twice); track = a cached ElevenLabs file in public/audio (race-track-N.mp3); none → procedural synth
+  music?: { seed?: number; track?: string; loop_s?: number; official?: boolean }; // loop_s: where the cached track's music ends (its silent tail is skipped when a > 30 s video plays it twice); track = a cached ElevenLabs file in public/audio (race-track-N.mp3); none → procedural synth
   trim?: [number, number, number]; // reference-led pins only: tighten one low-action stretch — scene seconds [from, to] play `cut` s faster (eased), everything after moves earlier (owner, Dec 10 2026)
   camera_keys?: [number, number, number, number][]; // reference-led pins only (owner via Gemini/Codex, Dec 10 2026): source-verified push-ins as [t s, z, scene x, scene y] keys, eased; z 1 at (540, 850) = the wide shot. Auto-rotation never has them (1× fixed)
   open_hit?: number; // volume of the frame-0 deep hit (default OPEN_HIT.volume 0.9)
   accent?: string[]; // dark-lamp dialogues: subtitle words shown in warm amber once spoken
-  set?: "option7" | "playroom" | "alone"; // "playroom" (#7, Dec 22 2026): a kid and his grown-up self standing in a dark playroom, a CoachFlow felt banner, the wishing star as a third voice; dark-lamp dialogues: the owner's Option 7 basement (Dec 21 2026, 2:46 PM PKT): seated side-on across a desk, green pendant, brass CoachFlow plaque
+  set?: "option7" | "playroom" | "alone" | "printer"; // "printer" (#9, Dec 22 2026): the friend's home office at midnight, the Option 7 seating with an inkjet on the filing cabinet and a wall clock; // "playroom" (#7, Dec 22 2026): a kid and his grown-up self standing in a dark playroom, a CoachFlow felt banner, the wishing star as a third voice; dark-lamp dialogues: the owner's Option 7 basement (Dec 21 2026, 2:46 PM PKT): seated side-on across a desk, green pendant, brass CoachFlow plaque
   cup?: "A" | "B"; // Option 7 / playroom: who sits next to the plain mug (that figure sips only while the other one speaks)
   sips?: number[]; // Option 7: seconds each sip starts (1–5, scripts/dark-lamp-fixture.py places them inside the other speaker's lines)
   master_trim_db?: number; // optional measured post-limiter trim for a reviewed fixture, between -1 and 1 dB
@@ -169,6 +169,7 @@ export const CAM_STYLE: Record<RaceLayout, CamStyle> = {
   "cg-first-year-without-him-claude": FIXED_WIDE,
   "cg-talking-to-future-self-claude": FIXED_WIDE,
   "cg-losing-someone-claude": FIXED_WIDE,
+  "cg-one-page-by-eight-claude": FIXED_WIDE,
   "cg-stopped-asking-help-claude": FIXED_WIDE,
   "cg-heavy-reps": FIXED_WIDE,
 };

@@ -76,6 +76,42 @@
       "voices": [
         "af_sky"
       ]
+    },
+    {
+      "id": "line-opening-there-here",
+      "match": "there. one page",
+      "scope": "phrase",
+      "use": "Done. One page",
+      "why": "am/bm voices: a line that opens on a bare 'There.' is heard as 'they're', and 'Here.' as 'hear' (#9 scene 24). Open on a word with no homophone.",
+      "found_in": "cg-one-page-by-eight-claude (#9)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "here-one-page",
+      "match": "here. one page",
+      "scope": "phrase",
+      "use": "Done. One page",
+      "why": "bm_george's line-opening 'Here.' is heard as 'hear' (#9 scene 24).",
+      "found_in": "cg-one-page-by-eight-claude (#9)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "no-hello",
+      "match": "no hello",
+      "scope": "phrase",
+      "use": "not even a hello",
+      "why": "bm_george's 'No hello.' is heard as 'know hello' (#9 scene 10).",
+      "found_in": "cg-one-page-by-eight-claude (#9)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "the-eighth",
+      "match": "and the eighth?",
+      "scope": "line",
+      "use": "And number eight?",
+      "why": "bm_george's 'eighth' at the end of a short line is heard as 'eight th' (#9 scene 08).",
+      "found_in": "cg-one-page-by-eight-claude (#9)",
+      "date": "2026-12-22"
     }
   ]
 }

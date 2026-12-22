@@ -30,7 +30,7 @@ HEAVY = {"tear", "sad", "sigh", "lookdown", "relief"}
 SIP_DUR, SIP_LEAD, SIP_MIN, SIPS = 2.4, 0.35, 3.0, 4
 NO_SIP = HEAVY | {"lower", "protest"}
 # the sets that carry the plain mug: Option 7 (seated at the desk) and the playroom (#7: the grown-up's mug on the toy cabinet)
-SIP_SETS = ("option7", "playroom")
+SIP_SETS = ("option7", "playroom", "printer")
 
 
 def _norm(w):
@@ -92,7 +92,7 @@ def build(spec, old):
                  "end_prompt": "", "resets": [],
                  "racers": [{"name": "YOU", "role": "steady", "color": "150,150,155", "winner": True},
                             {"name": "INNER VOICE", "role": "steady", "color": "20,20,24"}],
-                 "music": {"seed": spec["music"]["seed"], "track": f"score-{spec['id']}.mp3"},
+                 "music": {"seed": spec["music"]["seed"], "track": f"score-{spec['id']}.mp3", **({"official": True} if spec["music"].get("official") else {})},
                  "sfx_pack": {"swap": ["soft-pop", "chime", "air-whoosh"]}, "open_hit": 0,
                  "master_trim_db": (old or {}).get("race", {}).get("master_trim_db", 0.0),
                  "accent": spec["accent"], "voiceover": lines,

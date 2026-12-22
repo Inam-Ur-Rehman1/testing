@@ -10,11 +10,26 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = re.compile(r"score-([a-z0-9][a-z0-9-]{0,95})\.mp3")
 
 
+OFFICIAL_SOURCE = "owner:coachflow-official"  # the locked shared bed (owner, Dec 22 2026, 6:23 PM PKT), scripts/official-score.py
+OFFICIAL_SHA256 = "436b3bed4173cb373cba2fe07624cbda9b2b1a64c8a0cd35a6b3a543567bb730"
+
+
 def failures(row, folder):
     name = row.get("file", "")
     if not NAME.fullmatch(name):
         return ["Invalid score filename"]
     path = folder / name
+    if row.get("source") == OFFICIAL_SOURCE:
+        ms = row.get("music_length_ms")
+        src = folder / "coachflow-official.mp3"
+        if (row.get("licence") != OFFICIAL_SOURCE or row.get("official_sha256") != OFFICIAL_SHA256
+                or not src.is_file() or hashlib.sha256(src.read_bytes()).hexdigest() != OFFICIAL_SHA256
+                or row.get("instrumental") is not True or row.get("attribution_required") is not False
+                or type(ms) is not int or not 3000 <= ms <= 600000 or row.get("seconds") != ms / 1000
+                or not path.is_file() or path.is_symlink()
+                or hashlib.sha256(path.read_bytes()).hexdigest() != row.get("sha256")):
+            return [f"{name}: invalid CoachFlow Official arrangement record, source digest, duration or file digest"]
+        return []
     tier = row.get("licence")
     ms = row.get("music_length_ms")
     if (not isinstance(tier, str) or not re.fullmatch(r"commercial:(?!free)[a-z0-9_-]+", tier)

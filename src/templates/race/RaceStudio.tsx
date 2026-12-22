@@ -99,6 +99,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "cg-first-year-without-him-claude": darkLamp,
   "cg-talking-to-future-self-claude": darkLamp,
   "cg-losing-someone-claude": darkLamp,
+  "cg-one-page-by-eight-claude": darkLamp,
   "cg-stopped-asking-help-claude": darkLamp,
   "cg-heavy-reps": heavyReps,
 };
@@ -131,16 +132,22 @@ export const DUCK = 0.3, DUCK_ATTACK_S = 0.15, DUCK_RELEASE_S = 0.4, VO_VOLUME =
 // layer 6 dB lower (VO_HEADROOM) and the -14 LUFS master brings the level back, so no decoded peak clips. Unvoiced videos: 1
 export const VO_HEADROOM = 0.5;
 export const mixGain = (r: { voiceover?: unknown[] }) => (r.voiceover?.length ? VO_HEADROOM : 1);
-export const duckGain = (frame: number, lines: { at: number; dur: number }[], fps: number) => {
+export const duckGain = (frame: number, lines: { at: number; dur: number }[], fps: number, duck = DUCK) => {
   let g = 1;
   for (const l of lines) {
     const a = l.at * fps, b = (l.at + l.dur) * fps;
-    g = Math.min(g, interpolate(frame, [a - DUCK_ATTACK_S * fps, a, b, b + DUCK_RELEASE_S * fps], [1, DUCK, DUCK, 1], { ...CLAMP_X, easing: Easing.inOut(Easing.sin) }));
+    g = Math.min(g, interpolate(frame, [a - DUCK_ATTACK_S * fps, a, b, b + DUCK_RELEASE_S * fps], [1, duck, duck, 1], { ...CLAMP_X, easing: Easing.inOut(Easing.sin) }));
   }
   return g;
 };
-export const musicVolume = (r: { music?: { track?: string }; events?: { at: number }[]; voiceover?: { at: number; dur: number }[] }, frame: number, total: number, fps: number) =>
-  (r.music?.track ? MUSIC_TRACK : MUSIC) * jumpGate(frame, (r.events ?? []).map((e) => fr(e.at)), fps) * musicFade(frame, total, fps) * duckGain(frame, r.voiceover ?? [], fps);
+// CoachFlow Official.mp3 (owner, Dec 22 2026, 6:23 / 6:25 PM PKT; race.music.official): the locked shared bed sits under the
+// Kokoro dialogue — about -13 dB below the speech in the pauses (clearly audible) and -20 dB under every spoken line. The
+// score file (public/audio/score-<id>.mp3) is the official track looped to the video's length with its own fades
+// (scripts/official-score.py); the speech is the clips at gain 3.0 ≈ -12.8 LUFS, the track -18 LUFS at unity, so the pause
+// level is 0.75 · 0.54 ≈ -7.8 dB and the duck 0.45 ≈ -7 dB more.
+export const OFFICIAL = { level: 0.54, duck: 0.45 };
+export const musicVolume = (r: { music?: { track?: string; official?: boolean }; events?: { at: number }[]; voiceover?: { at: number; dur: number }[] }, frame: number, total: number, fps: number) =>
+  (r.music?.track ? MUSIC_TRACK : MUSIC) * (r.music?.official ? OFFICIAL.level : 1) * jumpGate(frame, (r.events ?? []).map((e) => fr(e.at)), fps) * musicFade(frame, total, fps) * (r.music?.official ? duckGain(frame, r.voiceover ?? [], fps, OFFICIAL.duck) : duckGain(frame, r.voiceover ?? [], fps));
 export const OPEN_HIT = { name: "deep-hit", at: 0, volume: 0.9 } as const;
 // race.open_hit (Dec 11): a pin may lower the frame-0 hit when its music already opens hot, so the decoded true peak of the
 // master stays ≤ -1.5 dBTP (Results Come From Discipline: the hit + track 7 at sample 0 measured -1.0 dBTP at 0.9)

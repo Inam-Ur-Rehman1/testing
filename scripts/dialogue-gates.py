@@ -63,6 +63,7 @@ def spell(n):
 def norm(text):
     """Lower-case words for comparison: numbers spelled out, hyphens split, other punctuation dropped."""
     t = text.lower().replace("’", "'").replace("-", " ")
+    t = re.sub(r"\$(\d+)", r"\1 dollars", t)  # Whisper writes a spoken "eighty dollars" as "$80" (#9)
     t = re.sub(r"\d+", lambda m: " " + spell(int(m.group(0))) + " ", t)
     return [w for w in re.sub(r"[^a-z' ]", " ", t).split() if w.strip("'")]
 

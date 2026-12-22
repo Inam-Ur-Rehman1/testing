@@ -187,5 +187,9 @@
   "20261228-22": {
     "fixture": "config/fixtures/cg-losing-someone-claude.json",
     "why": "Claude Code Dark-Lamp video #8, The Quiet After Losing Someone You Love (Gemini dispatch Dec 22 3:57 PM PKT, owner ZERO WAIT 12:55 PM; reference DKsW7Bgsnw2 62.58 s, a silent one-figure montage adapted 1-to-1 at 62.6 s: the reference's own text beats voiced as the hero's inner voice + the loved one's old message, alone set with a CoachFlow print, no mug); delivered on merge per the owner's Dec 21 4:26 PM PKT no-pin-hold override."
+  },
+  "20261229-22": {
+    "fixture": "config/fixtures/cg-one-page-by-eight-claude.json",
+    "why": "Dark-lamp #9 (Gemini Live Sync Dec 22 2026, 11:10 PM PKT): Claude Code's @davi87dp reference #1 Dgx39MjSlqE built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #8"
   }
 }
