@@ -113,8 +113,8 @@
       "start": 50,
       "duration_sec": 6,
       "speaker": "B",
-      "tts_text": "I can see you smiling. What happens when you let yourself finish the story?",
-      "caption_text": "I can see you smiling. What happens when you let yourself finish the story?",
+      "tts_text": "There it is. A smile. What happens when you let yourself finish the story?",
+      "caption_text": "There it is. A smile. What happens when you let yourself finish the story?",
       "visual_cue": "B speaks at the desk. ",
       "acts": []
     },
@@ -136,8 +136,8 @@
       "start": 62,
       "duration_sec": 5,
       "speaker": "B",
-      "tts_text": "I know. We can sit here for a little while.",
-      "caption_text": "I know. We can sit here for a little while.",
+      "tts_text": "I know. Let's sit here together for a little while.",
+      "caption_text": "I know. Let's sit here together for a little while.",
       "visual_cue": "B speaks at the desk. ",
       "acts": []
     },
@@ -158,8 +158,8 @@
       "start": 73,
       "duration_sec": 6,
       "speaker": "B",
-      "tts_text": "I don't know. You can tell it with tears in your eyes too.",
-      "caption_text": "I don't know. You can tell it with tears in your eyes too.",
+      "tts_text": "I don't know. It's okay to tell it with tears in your eyes.",
+      "caption_text": "I don't know. It's okay to tell it with tears in your eyes.",
       "visual_cue": "B speaks at the desk.  A lifts mug at 73.2s and sips at 74.18s.",
       "acts": []
     },
