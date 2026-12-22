@@ -1,0 +1,520 @@
+{
+  "id": "cg-talking-to-future-self-claude",
+  "reference": {
+    "id": "DgQq8d2O4uS",
+    "seconds": 164.57
+  },
+  "seconds": 164.6,
+  "set": "playroom",
+  "cup": "B",
+  "sips": [
+    64.79,
+    139.29
+  ],
+  "pace": {
+    "words": 290,
+    "speech_sec": 107.7,
+    "wpm": 161.6,
+    "target_wpm": 140,
+    "runtime_wpm": 105.7
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 7,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.83,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "C",
+      "start": 0.4,
+      "duration_sec": 3.16,
+      "tts_text": "Remember, kiddo. You only get one wish.",
+      "caption_text": "Remember kiddo You only get one wish",
+      "visual_cue": "C (the wishing star, off-screen voice) speaks, the star glows with each word",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "start": 4.39,
+      "duration_sec": 2.32,
+      "tts_text": "And it can be anything I want?",
+      "caption_text": "And it can be anything I want",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "03",
+      "speaker": "C",
+      "start": 7.54,
+      "duration_sec": 1.62,
+      "tts_text": "Anything at all.",
+      "caption_text": "Anything at all",
+      "visual_cue": "C (the wishing star, off-screen voice) speaks, the star glows with each word",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "start": 9.99,
+      "duration_sec": 2.43,
+      "tts_text": "Can I talk to someone? Anybody?",
+      "caption_text": "Can I talk to someone Anybody",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 1.07
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "start": 13.49,
+      "duration_sec": 1.67,
+      "tts_text": "I want to talk to me.",
+      "caption_text": "I want to talk to me",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "06",
+      "speaker": "C",
+      "start": 15.99,
+      "duration_sec": 2.25,
+      "tts_text": "You could just find a mirror.",
+      "caption_text": "You could just find a mirror",
+      "visual_cue": "C (the wishing star, off-screen voice) speaks, the star glows with each word",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "start": 19.07,
+      "duration_sec": 2.46,
+      "tts_text": "Nope. The big me. The grown-up me.",
+      "caption_text": "Nope The big me The grown-up me",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "08",
+      "speaker": "C",
+      "start": 22.36,
+      "duration_sec": 1.04,
+      "tts_text": "But why?",
+      "caption_text": "But why",
+      "visual_cue": "C (the wishing star, off-screen voice) speaks, the star glows with each word",
+      "buffer_sec": 1.41
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "start": 24.81,
+      "duration_sec": 1.85,
+      "tts_text": "To see if it gets better.",
+      "caption_text": "To see if it gets better",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's sad face starts; the wish lands: the star flies into B's spot and bursts",
+      "buffer_sec": 3.03
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "start": 29.69,
+      "duration_sec": 2.04,
+      "tts_text": "Wait, what... Oh. It's me.",
+      "caption_text": "Wait what Oh It's me",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; B (the grown-up self) has just appeared",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "start": 32.56,
+      "duration_sec": 1.1,
+      "tts_text": "It's you.",
+      "caption_text": "It's you",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "start": 34.49,
+      "duration_sec": 1.85,
+      "tts_text": "So then I'm... us?",
+      "caption_text": "So then I'm us",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.41
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "start": 37.75,
+      "duration_sec": 5.04,
+      "tts_text": "I used my wish so I could talk to you. Well, to me. So I could see if things get better.",
+      "caption_text": "I used my wish so I could talk to you Well to me So I could see if things get better",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "start": 43.62,
+      "duration_sec": 1.36,
+      "tts_text": "Wait, really?",
+      "caption_text": "Wait really",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 2.27
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "start": 47.25,
+      "duration_sec": 6.71,
+      "tts_text": "Oh, sorry about the mess. The playroom always looks like this, no matter how often I tidy it.",
+      "caption_text": "Oh sorry about the mess The playroom always looks like this no matter how often I tidy it",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "start": 54.79,
+      "duration_sec": 1.65,
+      "tts_text": "You have a playroom?",
+      "caption_text": "You have a playroom",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "start": 57.27,
+      "duration_sec": 1.7,
+      "tts_text": "Well, my kids do.",
+      "caption_text": "Well my kids do",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "start": 59.8,
+      "duration_sec": 0.99,
+      "tts_text": "Kids?",
+      "caption_text": "Kids",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "start": 61.62,
+      "duration_sec": 1.99,
+      "tts_text": "Yeah. I've got four kids.",
+      "caption_text": "Yeah I've got four kids",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "start": 64.44,
+      "duration_sec": 1.44,
+      "tts_text": "What's that like?",
+      "caption_text": "What's that like",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; B sips from the plain mug at 64.79 s (sip SFX 65.77 s)",
+      "buffer_sec": 2.73
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "start": 68.61,
+      "duration_sec": 2.19,
+      "tts_text": "It's the best. They're the best.",
+      "caption_text": "It's the best They're the best",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "start": 71.63,
+      "duration_sec": 2.01,
+      "tts_text": "I bet they're really happy.",
+      "caption_text": "I bet they're really happy",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "23",
+      "speaker": "B",
+      "start": 74.47,
+      "duration_sec": 1.57,
+      "tts_text": "This little one.",
+      "caption_text": "This little one",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; B holds up a framed photo of one of his kids",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "24",
+      "speaker": "A",
+      "start": 76.87,
+      "duration_sec": 1.44,
+      "tts_text": "Wait, who's that?",
+      "caption_text": "Wait who's that",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "25",
+      "speaker": "B",
+      "start": 79.14,
+      "duration_sec": 1.57,
+      "tts_text": "That's my wife.",
+      "caption_text": "That's my wife",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; the photo becomes his wife's",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "26",
+      "speaker": "A",
+      "start": 81.54,
+      "duration_sec": 3.19,
+      "tts_text": "I guess she likes you because you've got everything.",
+      "caption_text": "I guess she likes you because you've got everything",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "27",
+      "speaker": "B",
+      "start": 85.56,
+      "duration_sec": 2.17,
+      "tts_text": "When we met, I had nothing.",
+      "caption_text": "When we met I had nothing",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.43
+    },
+    {
+      "scene_id": "28",
+      "speaker": "A",
+      "start": 89.16,
+      "duration_sec": 1.57,
+      "tts_text": "That's amazing.",
+      "caption_text": "That's amazing",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 1.07
+    },
+    {
+      "scene_id": "29",
+      "speaker": "A",
+      "start": 91.8,
+      "duration_sec": 2.77,
+      "tts_text": "You got your kids so many building sets.",
+      "caption_text": "You got your kids so many building sets",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "30",
+      "speaker": "B",
+      "start": 95.4,
+      "duration_sec": 3.0,
+      "tts_text": "Those are in my office. They're all mine.",
+      "caption_text": "Those are in my office They're all mine",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.41
+    },
+    {
+      "scene_id": "31",
+      "speaker": "A",
+      "start": 99.81,
+      "duration_sec": 3.5,
+      "tts_text": "Oh. I'm too old for blocks. I'm the man of the house now.",
+      "caption_text": "Oh I'm too old for blocks I'm the man of the house now",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "32",
+      "speaker": "B",
+      "start": 104.14,
+      "duration_sec": 2.82,
+      "tts_text": "Hey, some of those sets say eighteen and up.",
+      "caption_text": "Hey some of those sets say eighteen and up",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 2.67
+    },
+    {
+      "scene_id": "33",
+      "speaker": "B",
+      "start": 109.63,
+      "duration_sec": 3.16,
+      "tts_text": "Sorry. My kids get really loud sometimes.",
+      "caption_text": "Sorry My kids get really loud sometimes",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; thumps upstairs, the lamp shakes, both look up",
+      "buffer_sec": 1.41
+    },
+    {
+      "scene_id": "34",
+      "speaker": "A",
+      "start": 114.2,
+      "duration_sec": 2.12,
+      "tts_text": "Are they going to get in trouble?",
+      "caption_text": "Are they going to get in trouble",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's sad face starts",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "35",
+      "speaker": "B",
+      "start": 117.15,
+      "duration_sec": 4.83,
+      "tts_text": "Why would they... No. No. They're just kids. Kids are supposed to be loud.",
+      "caption_text": "Why would they No No They're just kids Kids are supposed to be loud",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 1.41
+    },
+    {
+      "scene_id": "36",
+      "speaker": "A",
+      "start": 123.39,
+      "duration_sec": 1.25,
+      "tts_text": "I guess so.",
+      "caption_text": "I guess so",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "37",
+      "speaker": "B",
+      "start": 125.47,
+      "duration_sec": 1.91,
+      "tts_text": "And this one... catch!",
+      "caption_text": "And this one catch",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; B tosses a red block to the kid",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "38",
+      "speaker": "A",
+      "start": 128.21,
+      "duration_sec": 1.04,
+      "tts_text": "Got it!",
+      "caption_text": "Got it",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A; the kid catches the block and keeps it on his palm",
+      "buffer_sec": 2.47
+    },
+    {
+      "scene_id": "39",
+      "speaker": "A",
+      "start": 131.72,
+      "duration_sec": 2.32,
+      "tts_text": "I think it's time for me to go back.",
+      "caption_text": "I think it's time for me to go back",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; the wishing star comes back for the kid",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "40",
+      "speaker": "B",
+      "start": 134.87,
+      "duration_sec": 3.24,
+      "tts_text": "Oh. Okay. Sorry if this didn't help much.",
+      "caption_text": "Oh Okay Sorry if this didn't help much",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "41",
+      "speaker": "A",
+      "start": 138.94,
+      "duration_sec": 1.36,
+      "tts_text": "No, it did.",
+      "caption_text": "No it did",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; B sips from the plain mug at 139.29 s (sip SFX 140.27 s)",
+      "buffer_sec": 2.73
+    },
+    {
+      "scene_id": "42",
+      "speaker": "B",
+      "start": 143.03,
+      "duration_sec": 2.04,
+      "tts_text": "Do you have any questions?",
+      "caption_text": "Do you have any questions",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "43",
+      "speaker": "A",
+      "start": 145.9,
+      "duration_sec": 2.38,
+      "tts_text": "When did you get to be a kid again?",
+      "caption_text": "When did you get to be a kid again",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "44",
+      "speaker": "B",
+      "start": 149.11,
+      "duration_sec": 2.01,
+      "tts_text": "When I decided I could.",
+      "caption_text": "When I decided I could",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "45",
+      "speaker": "A",
+      "start": 151.95,
+      "duration_sec": 2.38,
+      "tts_text": "Oh. Do you have any questions for me?",
+      "caption_text": "Oh Do you have any questions for me",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "46",
+      "speaker": "B",
+      "start": 155.16,
+      "duration_sec": 1.33,
+      "tts_text": "How's Dad?",
+      "caption_text": "How's Dad",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.83
+    },
+    {
+      "scene_id": "47",
+      "speaker": "A",
+      "start": 157.32,
+      "duration_sec": 2.19,
+      "tts_text": "Dad's good. He's really funny.",
+      "caption_text": "Dad's good He's really funny",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 1.41
+    },
+    {
+      "scene_id": "48",
+      "speaker": "B",
+      "start": 160.92,
+      "duration_sec": 1.67,
+      "tts_text": "Yeah. He really is.",
+      "caption_text": "Yeah He really is",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; both smile, A's eyes soften",
+      "buffer_sec": 2.01
+    }
+  ]
+}

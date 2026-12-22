@@ -475,6 +475,22 @@
       "pre_arrangement_sha256": "3b747d88d8b9cd95107982065d5ee6badc509d3557e417229c5ec75547f4e060",
       "reused_from": "score-cg-who-clapped-when-you-fell.mp3",
       "arrangement": "91 s arrangement of the approved Dec 17 score (no new generation): sections 0-22.33 s, 0-16.74 s, 0-16.74 s, 0-1.70 s, 22.33-56 s joined with 30 ms crossfades (the sparse piano opening and its chord cycle under the dialogue, the original strings, breath, swell and motif reprise as the final ~34 s), pitch-shifted +2 semitones (tempo kept) so this dialogue has its own key."
+    },
+    {
+      "file": "score-cg-talking-to-future-self-claude.mp3",
+      "source": "elevenlabs:music",
+      "model": "music_v2",
+      "seconds": 164.6,
+      "music_length_ms": 164600,
+      "instrumental": true,
+      "prompt": "Original instrumental only, no vocals. Original dark emotional cinematic piano, 86 BPM, deep atmospheric cello. Sparse melancholic chords and quiet heartbeat sub bass from 0 to 20 seconds, measured rhythmic strings and percussion from 20 to 38 seconds, a cold half-second breathing space at 40 seconds, restrained low brass and assured piano resolution from 42 to 52 seconds, and a sparse piano tail from 52 to 56 seconds for the opening loop. Instrumental only. No sung or spoken vocals.",
+      "licence": "commercial:starter",
+      "attribution_required": false,
+      "generated": "2026-12-17",
+      "sha256": "26990aaf849363fdca0a97d66482d899e22146936f4a6d2b40571ae1b903fe74",
+      "pre_arrangement_sha256": "3b747d88d8b9cd95107982065d5ee6badc509d3557e417229c5ec75547f4e060",
+      "reused_from": "score-cg-who-clapped-when-you-fell.mp3",
+      "arrangement": "164.6 s arrangement of the approved Dec 17 score (no new generation): sections 0-22.33 s, 0-16.74 s x6, 0-8.37 s, 22.33-56 s joined with 30 ms crossfades (the sparse piano opening and its chord cycle under the dialogue, the original strings, breath, swell and motif reprise as the final ~34 s), pitch-shifted +3 semitones (tempo kept, rubberband) so this dialogue has its own, brighter key."
     }
   ],
   "sfx": [

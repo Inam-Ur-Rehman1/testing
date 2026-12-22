@@ -265,3 +265,94 @@ class SocialTxtTests(unittest.TestCase):
                                        "pinned_comment": "Why?"})
         self.assertIn("HASHTAGS\n#family #selfworth\n", text)
 
+
+
+class VideoSevenPlayroomTests(unittest.TestCase):
+    """Video #7 cg-talking-to-future-self-claude (Gemini dispatch Dec 22 2026, 12:30 PM PKT): reference DgQq8d2O4uS adapted
+    1-to-1 with its three speakers (the wish voice C off-screen, the kid A, his grown-up self B), a tone-matched playroom set
+    with a legible CoachFlow banner, and 2 listener-only sips by B whose sound lands after the kid's last word."""
+    ID = "cg-talking-to-future-self-claude"
+
+    def test_reference_matched_runtime_and_three_voices(self):
+        v = fixture(self.ID)
+        self.assertEqual(v["reference"]["id"], "DgQq8d2O4uS")
+        self.assertLessEqual(abs(v["race"]["seconds"] - v["reference"]["seconds"]), 3.0)
+        self.assertEqual(race_studio.runtime_failures(v), [])
+        lines = v["race"]["voiceover"]
+        self.assertEqual({l["speaker"] for l in lines}, {"A", "B", "C"})
+        voices = {l["speaker"]: l["voice"] for l in lines}
+        self.assertEqual(voices, {"A": "af_sky", "B": "am_michael", "C": "bm_fable"})
+        self.assertTrue(all(l["licence"] == "commercial:apache-2.0" for l in lines))
+        self.assertEqual(lines[0]["speaker"], "C")  # the wish voice opens, as in the reference
+
+    def test_playroom_set_with_two_safe_sips(self):
+        v = fixture(self.ID)
+        r = v["race"]
+        self.assertEqual((r["set"], r["cup"], r["sip_lines"]), ("playroom", "B", [20, 41]))
+        self.assertEqual(race_studio.sip_failures(v), [])
+        for s, n in zip(r["sips"], r["sip_lines"]):
+            l = r["voiceover"][n - 1]
+            self.assertEqual(l["speaker"], "A")
+            self.assertGreater(s + 0.98, l["at"] + l["words"][-1][2])  # the sip sound never covers a spoken word
+        w = copy.deepcopy(v)
+        w["race"]["set"] = "garden"
+        self.assertTrue(race_studio.sip_failures(w))
+
+    def test_prop_beats_and_banner(self):
+        acts = [a for l in fixture(self.ID)["race"]["voiceover"] for a in l.get("acts", [])]
+        for a in ("wish", "photo", "photo2", "noise", "toss", "catch", "star", "relief"):
+            self.assertEqual(acts.count(a), 1, a)
+        tsx = (ROOT / "src" / "templates" / "race" / "DarkLamp.tsx").read_text(encoding="utf-8")
+        self.assertIn(">CoachFlow</text>", tsx[tsx.index("const Banner"):])
+        self.assertIn('r.set === "playroom"', tsx)
+
+    def test_voice_scoped_pitfalls(self):
+        g = importlib.util.spec_from_file_location("dg7", ROOT / "scripts" / "dialogue-gates.py")
+        gates = importlib.util.module_from_spec(g)
+        g.loader.exec_module(gates)
+        self.assertEqual(gates.pronunciation_failures([("x", "Yeah.", "am_michael")]), [])
+        self.assertEqual(len(gates.pronunciation_failures([("x", "Yeah.", "af_sky")])), 1)
+        self.assertEqual(len(gates.pronunciation_failures([("x", "No. The big me.", "af_sky")])), 1)
+        script = json.loads((ROOT / "config" / "dark-lamp" / f"{self.ID}.json").read_text(encoding="utf-8"))
+        self.assertEqual(gates.pretts(script), [])
+        self.assertEqual(gates.pretts(fixture(self.ID)), [])
+
+
+class GateOneDialogueCheckTests(unittest.TestCase):
+    """scripts/gate1_dialogue_check.py (owner directive, Dec 22 2026, 1:25 PM PKT)."""
+
+    def setUp(self):
+        g = importlib.util.spec_from_file_location("g1", ROOT / "scripts" / "gate1_dialogue_check.py")
+        self.g1 = importlib.util.module_from_spec(g)
+        g.loader.exec_module(self.g1)
+
+    def test_video_seven_passes_on_its_whisper_transcript(self):
+        locked = json.loads((ROOT / "config" / "locked" / "cg-talking-to-future-self-claude.json").read_text(encoding="utf-8"))
+        heard = json.loads((ROOT / "docs" / "qa" / "cg-talking-to-future-self-claude-whisper.json").read_text(encoding="utf-8"))
+        fails, _ = self.g1.check(locked, heard)
+        self.assertEqual(fails, [])
+
+    def test_each_rule_fails(self):
+        sc = lambda i, who, text: {"scene_id": f"{i:02d}", "speaker": who, "tts_text": text}
+        ok = [sc(1, "A", "Where were you last night?"), sc(2, "B", "Out walking. Just walking.")]
+        heard = {"text": "Where were you last night? Out walking. Just walking."}
+        self.assertEqual(self.g1.check({"scenes": ok}, heard)[0], [])
+        cases = [
+            [sc(1, "A", "Hello there friend.")],                                            # one turn
+            [ok[0], sc(2, "Z", "Out walking. Just walking.")],                               # unknown speaker
+            [ok[0], sc(2, "B", " ".join(["word"] * 29))],                                   # turn over 28 words
+            [ok[0], ok[1], sc(3, "A", "Where were you last night?")],                        # duplicate line
+            [ok[0], sc(2, "B", "I was at church.")],                                         # banned word
+        ]
+        for scenes in cases:
+            text = " ".join(s["tts_text"] for s in scenes)
+            self.assertTrue(self.g1.check({"scenes": scenes}, {"text": text})[0], scenes)
+        self.assertTrue(self.g1.check({"scenes": ok}, {"text": "Where were you? Out."})[0])  # Whisper match < 0.96
+
+    def test_pre_rule_deliveries_are_listed_and_ci_runs_the_check(self):
+        legacy = json.loads((ROOT / "config" / "dialogue-gates-legacy.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(legacy["delivered_before_gate1_check"]),
+                         {"cg-parents-fighting-claude", "cg-first-year-without-him-claude", "cg-always-sorry-first-claude"})
+        wf = (ROOT / ".github" / "workflows" / "dialogue-gates.yml").read_text(encoding="utf-8")
+        self.assertIn("scripts/gate1_dialogue_check.py", wf)
+        self.assertIn("delivered_before_gate1_check", wf)

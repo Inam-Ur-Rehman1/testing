@@ -45,7 +45,7 @@ function cued(r: RaceSpec, act: string): Line[] {
 }
 
 // how open the speaker's mouth is at time t: a syllable-paced envelope inside every spoken word
-function mouth(r: RaceSpec, who: "A" | "B", t: number) {
+function mouth(r: RaceSpec, who: "A" | "B" | "C", t: number) {
   for (const l of lines(r)) {
     if (l.speaker !== who || t < l.at - 0.05 || t > l.at + l.dur + 0.05) continue;
     for (const [w, s, e] of l.words!) {
@@ -432,12 +432,27 @@ const Subtitle: React.FC<{ r: RaceSpec; t: number; box?: Box }> = ({ r, t, box =
     <div style={{ position: "absolute", left: box.left, top: box.top, width: box.width, display: "flex", flexWrap: "wrap", justifyContent: "center", alignContent: "flex-start", columnGap: "0.26em", rowGap: 4, fontFamily: sans, fontWeight: 800, fontSize: box.size, lineHeight: 1.12, textAlign: "center", opacity: appear, transform: `translateY(${(1 - appear) * 6}px)` }}>
       {p.words.map((w, k) => {
         const on = t >= w.at - 0.02;
-        const color = on ? (accentWord(r, w.text) ? "#f6c978" : "#ffffff") : "rgba(150,150,150,0.55)";
-        return <span key={k} style={{ color, textShadow: "0 2px 10px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9)" }}>{w.text}</span>;
+        const br = k > 0 && k === wrapAt(p.words, box);
+        const color = on ? (accentWord(r, w.text) ? "#f6c978" : l.speaker === "C" ? "#cfe8ff" : "#ffffff") : "rgba(150,150,150,0.55)";
+        const span = <span key={k} style={{ color, textShadow: "0 2px 10px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9)" }}>{w.text}</span>;
+        return br ? <React.Fragment key={k}><div style={{ flexBasis: "100%", height: 0 }} />{span}</React.Fragment> : span;
       })}
     </div>
   );
 };
+
+// a phrase wider than one line of a wide box (the bottom caption band) breaks into two balanced lines itself, so the
+// browser never leaves one word alone on the second line ("Do you have any questions for / me?"); -1 = one line
+const WIDE_LINE_CHARS = 24;
+function wrapAt(ws: Word[], box: Box) {
+  if (box.width < 600 || width(ws) <= WIDE_LINE_CHARS) return -1;
+  let best = -1, cost = Infinity;
+  for (let k = 1; k < ws.length; k++) {
+    const c = Math.max(width(ws.slice(0, k)), width(ws.slice(k))) + (WEAK.has(bare(ws[k - 1].text)) ? 4 : 0);
+    if (c < cost) { cost = c; best = k; }
+  }
+  return best;
+}
 
 // ── the scene ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
@@ -499,6 +514,9 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
     joy: 0.75 * relief,
     glisten: 0,
   };
+  if (r.set === "playroom") {
+    return <Playroom r={r} t={t} aPose={aPose} bPose={bPose} aFace={aFace} bFace={bFace} sad={sad} relief={relief} />;
+  }
   if (r.set === "option7") {
     return <Option7 r={r} t={t} aPose={aPose} bPose={bPose} aFace={aFace} bFace={bFace} raise={clamp(armRaise) * (1 - 0.6 * lookWin) + 0.3 * protest} sad={sad} tears={tears} />;
   }
@@ -695,13 +713,345 @@ const Option7: React.FC<{ r: RaceSpec; t: number; aPose: Pose; bPose: Pose; aFac
   );
 };
 
+// ── Playroom (#7 cg-talking-to-future-self-claude, Gemini dispatch Dec 22 2026, 12:30 PM PKT) ──────────────────────────
+// A tone-matched minimal set (owner, Dec 21 2026, 5:11 PM PKT): a dark playroom at night under the same warm hanging lamp, a
+// felt "CoachFlow" banner on the wall below it, a shelf of block builds, a toy cabinet with the grown-up's plain mug and a
+// few blocks left on the rug (the mess he apologises for). The kid (A, the hero, drawn at KID scale) has spent his one wish
+// to meet his grown-up self (B, standing, warm charcoal). The wish itself is a small star (C, the third voice, off-screen),
+// which carries B in and comes back to take the kid home. Every prop beat is timed from the voiced lines' acts:
+//   wish   the star flies into B's spot and bursts, B fades in       photo / photo2  B holds up a framed photo (kid, then wife)
+//   noise  thumps upstairs, the lamp shakes, both look up              toss / catch    B tosses a block, the kid catches it
+//   star   the star comes back for the kid                             relief          both smile; B's eyes glisten from "How's Dad?"
+const KID = 0.72;
+const KID_X = 330;
+const BIG_X = 742;
+const MUG_AT: P2 = [884, 1064];
+const STAR_HOME: P2 = [515, 615]; // clear of the grown-up's head (centre 734, 690, r 112) and the shelf
+const BIG_LOOK: Look = { body: "#1d1c1b", head: "#22211f", rim: "#7a7064", lid: "#22211f", dir: -1 };
+const kidPt = ([x, y]: P2): P2 => [KID_X + (x - KID_X) * KID, GROUND + (y - GROUND) * KID];
+
+const Brick: React.FC<{ x: number; y: number; w: number; h?: number; c: string; deg?: number }> = ({ x, y, w, h = 22, c, deg = 0 }) => (
+  <g transform={`rotate(${deg} ${x + w / 2} ${y + h / 2})`}>
+    {Array.from({ length: Math.max(1, Math.round(w / 22)) }, (_, i) => (
+      <rect key={i} x={x + 5 + i * 22} y={y - 6} width={12} height={7} rx={2} fill={c} />
+    ))}
+    <rect x={x} y={y} width={w} height={h} rx={3} fill={c} />
+    <rect x={x} y={y} width={w} height={4} rx={2} fill="#fff" opacity={0.18} />
+    <rect x={x} y={y + h - 5} width={w} height={5} rx={2} fill="#000" opacity={0.25} />
+  </g>
+);
+const RED = "#b0463a", BLUE = "#3e6ea4", GOLD = "#cfa23b", GREEN = "#4e894a", CREAM = "#cbc3b2";
+
+const PlayroomRoom: React.FC<{ t: number }> = ({ t }) => {
+  const flicker = 0.97 + 0.03 * Math.sin(t * 7.3) * Math.sin(t * 2.1 + 1);
+  return (
+    <>
+      <defs>
+        <linearGradient id="prWall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#151216" />
+          <stop offset="0.55" stopColor="#201a1c" />
+          <stop offset="1" stopColor="#171314" />
+        </linearGradient>
+        <pattern id="prStripes" width={64} height={64} patternUnits="userSpaceOnUse">
+          <rect width={32} height={64} fill="#fff" opacity={0.018} />
+        </pattern>
+        <linearGradient id="prFloor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#21180f" />
+          <stop offset="1" stopColor="#0c0906" />
+        </linearGradient>
+        <linearGradient id="dlCone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffd9a3" stopOpacity={0.3 * flicker} />
+          <stop offset="0.55" stopColor="#ffcf8f" stopOpacity={0.1 * flicker} />
+          <stop offset="1" stopColor="#ffcf8f" stopOpacity={0.02} />
+        </linearGradient>
+        <radialGradient id="dlPool" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#ffd8a0" stopOpacity={0.3 * flicker} />
+          <stop offset="0.6" stopColor="#ffcf8f" stopOpacity={0.1 * flicker} />
+          <stop offset="1" stopColor="#ffcf8f" stopOpacity={0} />
+        </radialGradient>
+        <radialGradient id="dlWallGlow" cx="0.5" cy="0.2" r="0.62">
+          <stop offset="0" stopColor="#ffd9a3" stopOpacity={0.24 * flicker} />
+          <stop offset="0.45" stopColor="#ffcf8f" stopOpacity={0.08 * flicker} />
+          <stop offset="1" stopColor="#000" stopOpacity={0} />
+        </radialGradient>
+        <radialGradient id="dlBulb" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#fff3d6" stopOpacity={flicker} />
+          <stop offset="0.35" stopColor="#ffd28a" stopOpacity={0.55 * flicker} />
+          <stop offset="1" stopColor="#ffb85c" stopOpacity={0} />
+        </radialGradient>
+        <radialGradient id="dlVignette" cx="0.5" cy="0.45" r="0.75">
+          <stop offset="0.45" stopColor="#000" stopOpacity={0} />
+          <stop offset="1" stopColor="#000" stopOpacity={0.74} />
+        </radialGradient>
+        <radialGradient id="prStarGlow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#fff4cf" stopOpacity={0.95} />
+          <stop offset="0.3" stopColor="#ffd77a" stopOpacity={0.45} />
+          <stop offset="1" stopColor="#ffc24d" stopOpacity={0} />
+        </radialGradient>
+        <filter id="dlSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
+        <filter id="dlSofter" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30" /></filter>
+      </defs>
+      {/* wall (faint wallpaper stripes over a wainscot), floor boards, a round rug */}
+      <rect x={0} y={0} width={W} height={FLOOR} fill="url(#prWall)" />
+      <rect x={0} y={0} width={W} height={940} fill="url(#prStripes)" />
+      <rect x={0} y={940} width={W} height={FLOOR - 940} fill="#130f0d" />
+      <rect x={0} y={936} width={W} height={10} fill="#2a201a" />
+      {[120, 300, 480, 660, 840, 1020].map((x) => <rect key={x} x={x - 60} y={970} width={120} height={180} rx={4} fill="none" stroke="#1f1814" strokeWidth={4} />)}
+      <rect x={0} y={FLOOR} width={W} height={H - FLOOR} fill="url(#prFloor)" />
+      {[0, 1, 2, 3, 4, 5].map((k) => { const y = FLOOR + 22 * Math.pow(k + 1, 1.55); return <rect key={k} x={0} y={y} width={W} height={2} fill="#000" opacity={0.35} />; })}
+      <rect x={0} y={FLOOR - 2} width={W} height={6} fill="#0a0807" opacity={0.9} />
+      <ellipse cx={540} cy={GROUND + 4} rx={460} ry={74} fill="#1e3434" opacity={0.85} />
+      <ellipse cx={540} cy={GROUND + 4} rx={430} ry={62} fill="none" stroke="#2f4d47" strokeWidth={6} strokeDasharray="18 12" opacity={0.8} />
+      {/* the shelf of block builds (left, above the kid) */}
+      <rect x={96} y={650} width={360} height={16} rx={3} fill="#33271f" />
+      <rect x={96} y={650} width={360} height={3} fill="#6a5442" opacity={0.6} />
+      {[130, 420].map((x) => <path key={x} d={`M ${x} 666 L ${x} 700 L ${x + 18} 666 Z`} fill="#2a2019" />)}
+      {/* a little house */}
+      <Brick x={116} y={628} w={44} c={RED} /><Brick x={160} y={628} w={44} c={RED} /><Brick x={116} y={606} w={88} c={CREAM} />
+      <path d="M 110 606 L 160 568 L 210 606 Z" fill={BLUE} /><rect x={150} y={634} width={18} height={16} fill="#1a1412" />
+      {/* a tower */}
+      {[GOLD, GREEN, RED, BLUE, GOLD].map((c, i) => <Brick key={i} x={250 + (i % 2) * 6} y={628 - i * 22} w={44} c={c} />)}
+      {/* a car */}
+      <Brick x={330} y={622} w={88} h={20} c={BLUE} /><Brick x={350} y={602} w={44} h={20} c={CREAM} />
+      <circle cx={350} cy={645} r={8} fill="#111" /><circle cx={398} cy={645} r={8} fill="#111" />
+      {/* the toy cabinet (right) with the plain mug on top */}
+      <rect x={834} y={1084} width={142} height={GROUND - 1084 + 6} rx={6} fill="#2a1f19" />
+      <rect x={834} y={1084} width={142} height={8} rx={3} fill="#4d3a2d" />
+      <rect x={850} y={1112} width={110} height={120} rx={4} fill="#140f0c" />
+      <rect x={850} y={1250} width={110} height={150} rx={4} fill="#140f0c" />
+      <circle cx={890} cy={1205} r={26} fill="#7a3a33" /><path d="M 866 1200 Q 890 1188 914 1200" stroke="#c9b28a" strokeWidth={4} fill="none" opacity={0.6} />
+      <Brick x={866} y={1368} w={66} c={GREEN} /><Brick x={872} y={1344} w={44} c={GOLD} />
+      {/* the warm light: wall glow, cone, pool */}
+      <rect x={0} y={0} width={W} height={FLOOR + 120} fill="url(#dlWallGlow)" />
+      <polygon points={`${LAMP.x - 92},${LAMP.bottom} ${LAMP.x + 92},${LAMP.bottom} ${W + 40},${GROUND + 160} ${-40},${GROUND + 160}`} fill="url(#dlCone)" style={{ mixBlendMode: "screen" }} />
+      <ellipse cx={540} cy={GROUND + 18} rx={500} ry={128} fill="url(#dlPool)" style={{ mixBlendMode: "screen" }} />
+    </>
+  );
+};
+
+// the felt banner with the CoachFlow name, hung from two pins below the lamp (legible at phone size, clear of both figures)
+const Banner: React.FC = () => (
+  <g>
+    <path d="M 352 446 L 540 418 L 728 446" stroke="#6b5a48" strokeWidth={3} fill="none" />
+    <circle cx={540} cy={418} r={5} fill="#8a7660" />
+    <path d="M 340 446 L 740 446 L 740 528 L 540 546 L 340 528 Z" fill="#e6d8bd" />
+    <path d="M 352 456 L 728 456 L 728 520 L 540 536 L 352 520 Z" fill="none" stroke="#a8946f" strokeWidth={3} strokeDasharray="10 8" />
+    <text x={540} y={510} textAnchor="middle" fontFamily={sans} fontWeight={800} fontSize={60} letterSpacing={1} fill="#2b221c">CoachFlow</text>
+    {[[318, 470], [762, 470]].map(([x, y], i) => <Star key={i} x={x} y={y} r={13} fill="#d6ad55" />)}
+  </g>
+);
+
+const Star: React.FC<{ x: number; y: number; r: number; fill: string; deg?: number }> = ({ x, y, r, fill, deg = 0 }) => (
+  <polygon
+    transform={`rotate(${deg} ${x} ${y})`}
+    points={Array.from({ length: 10 }, (_, i) => { const a = (Math.PI / 5) * i - Math.PI / 2; const k = i % 2 ? 0.45 : 1; return `${x + Math.cos(a) * r * k},${y + Math.sin(a) * r * k}`; }).join(" ")}
+    fill={fill}
+  />
+);
+
+// the grown-up: the plain lamp-room body with two jointed arms (front: rest / talk / photo / toss; back: the mug)
+const Grownup: React.FC<{ x: number; pose: Pose; front: P2; back: P2; backInFront: boolean; children?: React.ReactNode; head: React.ReactNode; mug: React.ReactNode }> = ({ x, pose, front, back, backInFront, head, mug, children }) => {
+  const look = BIG_LOOK;
+  const d = look.dir;
+  const by = pose.breathe * 2.5 + pose.slump * 10;
+  const neck: P2 = [x + d * 6, 800 + by];
+  const hip: P2 = [x - d * 4, 1085];
+  const shoulderF: P2 = [x + d * 26, 852 + by * 1.2];
+  const shoulderB: P2 = [x - d * 22, 856 + by * 1.2];
+  const stroke = { stroke: look.body, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
+  const backArm = (
+    <g>
+      <path d={limb([shoulderB, elbowOf(shoulderB, back, d), back])} {...stroke} strokeWidth={40} stroke={backInFront ? "#262422" : look.body} />
+      <circle cx={back[0]} cy={back[1] + 4} r={22} fill={backInFront ? "#262422" : look.body} />
+    </g>
+  );
+  return (
+    <g>
+      <path d={limb([[hip[0] - 16, hip[1]], [x - 28, 1255], [x - 34, GROUND - 14]])} {...stroke} strokeWidth={48} />
+      <path d={limb([[hip[0] + 16, hip[1]], [x + 26, 1255], [x + 30, GROUND - 14]])} {...stroke} strokeWidth={48} />
+      <ellipse cx={x - 40 + d * 6} cy={GROUND - 6} rx={34} ry={14} fill={look.body} />
+      <ellipse cx={x + 36 + d * 6} cy={GROUND - 6} rx={34} ry={14} fill={look.body} />
+      {!backInFront && backArm}
+      {!backInFront && mug}
+      <path d={limb([neck, [x + d * 2, 950 + by * 0.6], hip])} {...stroke} strokeWidth={96} />
+      {/* a warm rim of lamp light down the lamp-side edge */}
+      <path d={limb([[neck[0] + d * 44, neck[1] + 20], [x + d * 46, 950], [hip[0] + d * 44, hip[1] - 10]])} stroke="#5a5046" strokeWidth={4} fill="none" opacity={0.35} strokeLinecap="round" />
+      {head}
+      {backInFront && backArm}
+      {backInFront && mug}
+      <path d={limb([shoulderF, elbowOf(shoulderF, front, d), front])} {...stroke} strokeWidth={40} />
+      {children}
+      <circle cx={front[0]} cy={front[1] + 4} r={22} fill={look.body} />
+    </g>
+  );
+};
+
+const Photo: React.FC<{ c: P2; deg: number; wife: number }> = ({ c, deg, wife }) => (
+  <g transform={`translate(${c[0]} ${c[1]}) rotate(${deg})`}>
+    <rect x={-58} y={-72} width={116} height={140} rx={5} fill="#6e4b31" />
+    <rect x={-46} y={-60} width={92} height={116} fill="#e9dfcc" />
+    <rect x={-46} y={-60} width={92} height={116} fill="#ffe2a8" opacity={0.18} />
+    {/* photo 1: one of his kids, grinning */}
+    <g opacity={1 - wife}>
+      <circle cx={0} cy={-20} r={16} fill="#5d5853" /><path d="M -7 -16 Q 0 -10 7 -16" stroke="#e9dfcc" strokeWidth={3} fill="none" />
+      <path d="M 0 -4 L 0 24 M 0 4 L -18 -8 M 0 4 L 18 -8 M 0 24 L -12 44 M 0 24 L 12 44" stroke="#5d5853" strokeWidth={7} strokeLinecap="round" fill="none" />
+    </g>
+    {/* photo 2: his wife, smiling */}
+    <g opacity={wife}>
+      <path d="M -20 -10 Q -22 -44 0 -44 Q 22 -44 20 -10 Z" fill="#3b2a22" />
+      <circle cx={0} cy={-24} r={15} fill="#6a625a" /><path d="M -7 -20 Q 0 -14 7 -20" stroke="#e9dfcc" strokeWidth={3} fill="none" />
+      <path d="M 0 -9 L -20 44 L 20 44 Z" fill="#8a4a52" />
+    </g>
+  </g>
+);
+
+const Playroom: React.FC<{ r: RaceSpec; t: number; aPose: Pose; aFace: Face; bPose: Pose; bFace: Face; sad: number; relief: number }> = ({ r, t, aPose, aFace, bPose, bFace, relief }) => {
+  const all = lines(r);
+  const cue = (act: string) => cued(r, act)[0];
+  const talk = (who: "A" | "B") => all.reduce((m, l) => (l.speaker === who ? Math.max(m, win(t, l.at - 0.15, l.at + l.dur + 0.1, 0.3)) : m), 0);
+  const wishL = cue("wish"), photoL = cue("photo"), photo2L = cue("photo2"), noiseL = cue("noise"), tossL = cue("toss"), catchL = cue("catch"), starL = cue("star");
+  const dadL = all.find((l) => l.speaker === "B" && /dad/i.test(l.text ?? ""));
+  // the wish: the star flies into the grown-up's spot (0.7 s) and bursts; he fades in through the burst
+  const tw = wishL ? wishL.at + wishL.dur + 0.3 : 0;
+  const fly = ease((t - tw) / 0.7);
+  const shown = ease((t - tw - 0.5) / 0.9);
+  const burst = clamp((t - tw - 0.7) / 0.9);
+  const back = starL ? ease((t - (starL.at - 1.2)) / 1.0) : 0;
+  const starOp = t < tw + 0.7 ? 1 : back;
+  const bob = 8 * Math.sin(t * 1.7);
+  const starPos: P2 = t < tw + 0.7 ? lerp2([STAR_HOME[0], STAR_HOME[1] + bob], [BIG_X, 740], fly) : [STAR_HOME[0], STAR_HOME[1] + bob];
+  const voice = mouth(r, "C", t);
+  // the thumps upstairs: the lamp shakes, both look up
+  const n0 = noiseL ? noiseL.at - 1.6 : -10;
+  const up = win(t, n0, n0 + 2.0, 0.3);
+  const shake = t > n0 && t < n0 + 1.4 ? 1.6 * Math.sin((t - n0) * 38) * (1 - (t - n0) / 1.4) : 0;
+  // the photo: up for "This little one", the wife from "That's my wife", down after "When we met, I had nothing"
+  const photoEnd = photo2L ? (all[all.indexOf(photo2L) + 2] ?? photo2L) : undefined;
+  const photo = photoL ? win(t, photoL.at - 0.5, photoEnd ? photoEnd.at + photoEnd.dur + 0.4 : photoL.at + 4, 0.45) : 0;
+  const wife = photo2L ? ease((t - photo2L.at + 0.25) / 0.35) : 0;
+  // the toss: a red block in his hand from the start of the line, released 0.75 s before the kid's "Got it!"
+  const tCatch = catchL ? catchL.at - 0.05 : 1e9;
+  const tRel = tCatch - 0.75;
+  const hold = tossL ? win(t, tossL.at - 0.4, tRel + 0.15, 0.3) : 0;
+  const wind = tossL ? win(t, tRel - 0.35, tRel + 0.1, 0.2) : 0;
+  const kidHolds = ease((t - (tRel - 0.25)) / 0.4);
+  const sip = sipAt(r, t);
+  const d = BIG_LOOK.dir;
+  // ── the kid (A): raises his open palm a little while he talks, holds the caught block on it to the end
+  const kidRaise = clamp(Math.max(0.12 + 0.4 * talk("A"), 0.45 * kidHolds) - 0.25 * aPose.slump);
+  const kPose: Pose = { ...aPose, armRaise: kidRaise, headTilt: -5 + 0.5 * aPose.headTilt - 4 * up };
+  const kFace: Face = { ...aFace, lookY: clamp(aFace.lookY - 0.45 - 0.7 * up, -1, 1), lookX: clamp(aFace.lookX + 0.1 - 0.3 * up, -1, 1) };
+  const kby = kPose.breathe * 2.5 + kPose.slump * 10;
+  const palm = kidPt([KID_X + 98 + 92 * kidRaise + 26, 1102 - 160 * kidRaise + kby - 26]);
+  // ── the grown-up (B): present only from the wish, looks down at the kid, smiles more as he talks about his family
+  const bTalk = talk("B");
+  const bP: Pose = { ...bPose, headTilt: -4 + bPose.headTilt + 7 * up }; // facing left: negative = chin down toward the kid
+  const glisten = dadL ? ease((t - dadL.at - 0.6) / 1.2) * 0.7 : 0;
+  const bF: Face = { ...bFace, lookX: -0.9, lookY: clamp(0.85 - 1.7 * up, -1, 1), lid: 0.3 - 0.1 * relief, smile: 0.3 + 0.45 * relief + 0.15 * bTalk, glisten, brow: 0.2 + 0.25 * glisten };
+  const bby = bP.breathe * 2.5;
+  const rest: P2 = [BIG_X + d * 46, 1082 + bby];
+  const gest: P2 = [BIG_X + d * 120, 1004 + 6 * Math.sin(t * 2.1) + bby];
+  const photoHand: P2 = [BIG_X + d * 176, 912 + bby];
+  const tossHand: P2 = [BIG_X + d * (150 + 40 * wind), 968 - 70 * wind + bby];
+  let front = lerp2(rest, gest, 0.55 * bTalk * (1 - photo) * (1 - hold));
+  front = lerp2(front, photoHand, photo);
+  front = lerp2(front, tossHand, hold);
+  // the back hand: hangs, or grips the mug on the cabinet and lifts it to the mouth (Option 7's SIP timings)
+  const backRest: P2 = [BIG_X - d * 40, 1086 + bby];
+  const tilt = -d * (46 + 8 * sip.drink);
+  const rimOff = rot([0, -31], tilt);
+  const headCx = BIG_X + d * 8, headCy = HEAD_Y + bby + bP.headDy;
+  const cupSip: P2 = [headCx + d * 58 - rimOff[0], headCy + 66 - rimOff[1]];
+  const gripOff = rot([d * 27, 6], tilt);
+  const gripRest: P2 = [MUG_AT[0] + d * 27, MUG_AT[1] + 6];
+  const backHand = sip.lift > 0 ? lerp2(gripRest, [cupSip[0] + gripOff[0], cupSip[1] + gripOff[1]], sip.lift) : lerp2(backRest, gripRest, sip.grip);
+  const mugC = lerp2(MUG_AT, cupSip, sip.lift);
+  const mug = <Mug c={mugC} deg={tilt * sip.lift} d={d} steam={1 - sip.lift} t={t} />;
+  const bFace2: Face = { ...bF, lid: Math.max(bF.lid, 0.55 * sip.drink), lookY: bF.lookY - 0.3 * sip.lift };
+  // the block in flight: an arc from his hand to the kid's palm
+  const flyK = clamp((t - tRel) / (tCatch - tRel));
+  const blockHand: P2 = [front[0] + d * 14, front[1] - 30];
+  const blockAt: P2 = t < tRel ? blockHand : t < tCatch ? [blockHand[0] + (palm[0] - blockHand[0]) * flyK, blockHand[1] + (palm[1] - blockHand[1]) * flyK - 170 * Math.sin(Math.PI * flyK)] : palm;
+  const showBlock = hold > 0.05 || t >= tRel;
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, overflow: "hidden", background: "#0b0a09" }}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0 }}>
+        <PlayroomRoom t={t} />
+        <Banner />
+        {/* blocks left on the rug (the mess) */}
+        {([[150, 1408, RED, 8], [214, 1420, GOLD, -12], [470, 1414, BLUE, 4], [520, 1424, GREEN, 18], [560, 1404, CREAM, -6], [610, 1420, RED, 30], [880, 1428, BLUE, -10]] as const).map(([x, y, c, deg], i) => <Brick key={i} x={x} y={y} w={44} c={c} deg={deg} />)}
+        <g transform={`translate(${KID_X * (1 - KID)} ${GROUND * (1 - KID)}) scale(${KID})`}>
+          <Shadow x={KID_X} dir={1} />
+          <Body x={KID_X} look={A_LOOK} pose={kPose} who="A" />
+          <Head x={KID_X} look={A_LOOK} pose={kPose} face={kFace} who="A" />
+        </g>
+        <g opacity={shown}>
+          <Shadow x={BIG_X} dir={-1} />
+          <Grownup x={BIG_X} pose={bP} front={front} back={backHand} backInFront={sip.lift > 0.02}
+            head={<Head x={BIG_X} look={BIG_LOOK} pose={bP} face={bFace2} who="B" />} mug={mug}>
+            {photo > 0.02 && <g opacity={clamp(photo * 1.6)}><Photo c={[front[0] + d * 20, front[1] - 70]} deg={-d * 6} wife={wife} /></g>}
+          </Grownup>
+        </g>
+        {/* the mug waits on the cabinet before he arrives */}
+        {shown < 1 && <g opacity={1 - shown}><Mug c={MUG_AT} deg={0} d={d} steam={1} t={t} /></g>}
+        {showBlock && <Brick x={blockAt[0] - 22} y={blockAt[1] - 11} w={44} c={RED} deg={t < tCatch && t >= tRel ? 360 * flyK : 0} />}
+        <g transform={`rotate(${shake} ${LAMP.x} 0)`}><Lamp t={t} /></g>
+        {/* the wishing star (C) */}
+        {starOp > 0.01 && (
+          <g opacity={starOp}>
+            <circle cx={starPos[0]} cy={starPos[1]} r={95 + 30 * voice} fill="url(#prStarGlow)" opacity={0.55 + 0.35 * voice} />
+            <Star x={starPos[0]} y={starPos[1]} r={26 + 5 * voice} fill="#fff1c4" deg={t * 20} />
+            {t > tw && t < tw + 0.7 && [0.12, 0.24, 0.36].map((k, i) => {
+              const p = lerp2(STAR_HOME, [BIG_X, 740], ease((t - tw - k) / 0.7));
+              return <circle key={i} cx={p[0]} cy={p[1]} r={8 - 2 * i} fill="#ffe49a" opacity={0.6 - 0.15 * i} />;
+            })}
+          </g>
+        )}
+        {burst > 0 && burst < 1 && (
+          <g opacity={1 - burst}>
+            <circle cx={BIG_X} cy={760} r={60 + 260 * burst} fill="none" stroke="#ffe7a6" strokeWidth={10 * (1 - burst) + 2} />
+            {Array.from({ length: 12 }, (_, i) => {
+              const a = (i / 12) * 2 * Math.PI;
+              const k = 80 + 300 * ease(burst);
+              return <Star key={i} x={BIG_X + Math.cos(a) * k} y={760 + Math.sin(a) * k * 0.9} r={9} fill="#ffe7a6" deg={i * 30} />;
+            })}
+          </g>
+        )}
+        {/* a little dust shaken loose by the thumps upstairs */}
+        {up > 0 && [0, 1, 2, 3, 4].map((i) => {
+          const k = clamp((t - n0 - 0.1 * i) / 1.8);
+          return <circle key={i} cx={420 + i * 55} cy={330 + 520 * k} r={3} fill="#d8cbb4" opacity={0.5 * up * (1 - k)} />;
+        })}
+        <rect x={0} y={0} width={W} height={H} fill="url(#dlVignette)" />
+      </svg>
+      <Subtitle r={r} t={t} box={{ left: 130, top: 1470, width: 820, size: 54 }} />
+    </div>
+  );
+};
+
 // the lamp room has no contact SFX (only the two voices over the piano); Option 7 adds a soft sip + mug-down per sip
+// the playroom adds the same sips plus its prop beats: the wish (whoosh + chime), the thumps upstairs, the toss and catch,
+// and a soft chime as the star comes back for the kid
 function contacts(r: RaceSpec): Sfx[] {
-  if (r.set !== "option7") return [];
-  return (r.sips ?? []).flatMap((s) => [
+  if (r.set !== "option7" && r.set !== "playroom") return [];
+  const out: Sfx[] = (r.sips ?? []).flatMap((s) => [
     { name: "sip", at: fr(s + SIP.sound), volume: 0.3 },
     { name: "mug-down", at: fr(s + SIP.set), volume: 0.22 },
   ]);
+  if (r.set !== "playroom") return out;
+  const cue = (act: string) => cued(r, act)[0];
+  const wish = cue("wish"), noise = cue("noise"), catchL = cue("catch"), star = cue("star");
+  if (wish) {
+    const tw = wish.at + wish.dur + 0.3;
+    out.push({ name: "air-whoosh", at: fr(tw), volume: 0.3 }, { name: "chime", at: fr(tw + 0.7), volume: 0.35 });
+  }
+  if (noise) {
+    const n0 = noise.at - 1.6;
+    out.push(...[0, 0.32, 0.6].map((k) => ({ name: "tap", at: fr(n0 + k), volume: 0.4 })), { name: "deep-hit", at: fr(n0 + 0.6), volume: 0.12 });
+  }
+  if (catchL) out.push({ name: "whoosh", at: fr(catchL.at - 0.8), volume: 0.15 }, { name: "soft-pop", at: fr(catchL.at - 0.05), volume: 0.3 });
+  if (star) out.push({ name: "chime", at: fr(star.at - 1.2), volume: 0.2 });
+  return out;
 }
 
 export const darkLamp: LayoutKit = {
