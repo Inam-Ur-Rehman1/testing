@@ -47,8 +47,8 @@
       "start": 17,
       "duration_sec": 5,
       "speaker": "B",
-      "tts_text": "And then you turned around and saw the empty chair.",
-      "caption_text": "And then you turned around and saw the empty chair.",
+      "tts_text": "Then you turned around and saw the empty chair.",
+      "caption_text": "Then you turned around and saw the empty chair.",
       "visual_cue": "B speaks at the desk. ",
       "acts": []
     },
@@ -136,8 +136,8 @@
       "start": 62,
       "duration_sec": 5,
       "speaker": "B",
-      "tts_text": "I know. Let's sit here together for a little while.",
-      "caption_text": "I know. Let's sit here together for a little while.",
+      "tts_text": "Let's sit here together for a little while.",
+      "caption_text": "Let's sit here together for a little while.",
       "visual_cue": "B speaks at the desk. ",
       "acts": []
     },
