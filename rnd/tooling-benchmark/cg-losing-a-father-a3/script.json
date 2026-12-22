@@ -1,0 +1,194 @@
+[
+  {
+    "scene_id": 1,
+    "speaker": "A",
+    "duration_sec": 5.0,
+    "tts_text": "Dad, press that red button and tell the bear story one more time.",
+    "caption_text": "Dad, press that red button and tell the bear story one more time.",
+    "visual_cue": "Son extends the phone."
+  },
+  {
+    "scene_id": 2,
+    "speaker": "B",
+    "duration_sec": 5.0,
+    "tts_text": "That's your fourth recording tonight. Who keeps getting the ending wrong?",
+    "caption_text": "That's your fourth recording tonight. Who keeps getting the ending wrong?",
+    "visual_cue": "Father glances at the screen."
+  },
+  {
+    "scene_id": 3,
+    "speaker": "A",
+    "duration_sec": 5.0,
+    "tts_text": "You're dying, Dad. My daughter needs to remember what you sound like.",
+    "caption_text": "You're dying, Dad. My daughter needs to remember what you sound like.",
+    "visual_cue": "Son steadies his phone."
+  },
+  {
+    "scene_id": 4,
+    "speaker": "B",
+    "duration_sec": 5.0,
+    "tts_text": "Then let her hear me laugh. What's so terrible about that first one?",
+    "caption_text": "Then let her hear me laugh. What's so terrible about that first one?",
+    "visual_cue": "Father tilts his head."
+  },
+  {
+    "scene_id": 5,
+    "speaker": "A",
+    "duration_sec": 5.0,
+    "tts_text": "You started coughing halfway through. I promised her the whole story.",
+    "caption_text": "You started coughing halfway through. I promised her the whole story.",
+    "visual_cue": "Son lowers his eyes."
+  },
+  {
+    "scene_id": 6,
+    "speaker": "B",
+    "duration_sec": 5.0,
+    "tts_text": "She likes the part where the bear gets lost. Start there.",
+    "caption_text": "She likes the part where the bear gets lost. Start there.",
+    "visual_cue": "Father gestures to his son."
+  },
+  {
+    "scene_id": 7,
+    "speaker": "A",
+    "duration_sec": 5.0,
+    "tts_text": "She hasn't heard the ending since I started working nights in June.",
+    "caption_text": "She hasn't heard the ending since I started working nights in June.",
+    "visual_cue": "Son looks away."
+  },
+  {
+    "scene_id": 8,
+    "speaker": "B",
+    "duration_sec": 5.0,
+    "tts_text": "Wait. Who puts her to bed when you're at the shop?",
+    "caption_text": "Wait. Who puts her to bed when you're at the shop?",
+    "visual_cue": "Father leans forward."
+  },
+  {
+    "scene_id": 9,
+    "speaker": "A",
+    "duration_sec": 5.0,
+    "tts_text": "Her mom does. I send a recording before my shift starts.",
+    "caption_text": "Her mom does. I send a recording before my shift starts.",
+    "visual_cue": "Son touches the phone."
+  },
+  {
+    "scene_id": 10,
+    "speaker": "B",
+    "duration_sec": 5.0,
+    "tts_text": "Good. Put mine right after yours. Two bears for the price of one.",
+    "caption_text": "Good. Put mine right after yours. Two bears for the price of one.",
+    "visual_cue": "Father tries a smile."
+  },
+  {
+    "scene_id": 11,
+    "speaker": "A",
+    "duration_sec": 5.0,
+    "tts_text": "She doesn't play them anymore. She says the bear never answers her.",
+    "caption_text": "She doesn't play them anymore. She says the bear never answers her.",
+    "visual_cue": "Son shakes his head."
+  },
+  {
+    "scene_id": 12,
+    "speaker": "B",
+    "duration_sec": 5.0,
+    "tts_text": "Answers her? What does she ask him when he gets lost?",
+    "caption_text": "Answers her? What does she ask him when he gets lost?",
+    "visual_cue": "Father turns back."
+  },
+  {
+    "scene_id": 13,
+    "speaker": "A",
+    "duration_sec": 5.0,
+    "tts_text": "She asks if he's scared. Then she waits for him to say something.",
+    "caption_text": "She asks if he's scared. Then she waits for him to say something.",
+    "visual_cue": "Son holds his palm open."
+  },
+  {
+    "scene_id": 14,
+    "speaker": "B",
+    "duration_sec": 5.0,
+    "tts_text": "And what did I say when you asked me that question?",
+    "caption_text": "And what did I say when you asked me that question?",
+    "visual_cue": "Father waits."
+  },
+  {
+    "scene_id": 15,
+    "speaker": "A",
+    "duration_sec": 5.0,
+    "tts_text": "You said he was terrified. Then you climbed into my tiny bed.",
+    "caption_text": "You said he was terrified. Then you climbed into my tiny bed.",
+    "visual_cue": "Son smiles briefly."
+  },
+  {
+    "scene_id": 16,
+    "speaker": "B",
+    "duration_sec": 5.0,
+    "tts_text": "I was scared too, son. I still am.",
+    "caption_text": "I was scared too, son. I still am.",
+    "visual_cue": "Father looks down."
+  },
+  {
+    "scene_id": 17,
+    "speaker": "A",
+    "duration_sec": 5.0,
+    "tts_text": "I keep making you start over so we never get to goodbye.",
+    "caption_text": "I keep making you start over so we never get to goodbye.",
+    "visual_cue": "Son lowers the phone."
+  },
+  {
+    "scene_id": 18,
+    "speaker": "B",
+    "duration_sec": 5.0,
+    "tts_text": "Could you trade ten minutes of your dinner break for bedtime?",
+    "caption_text": "Could you trade ten minutes of your dinner break for bedtime?",
+    "visual_cue": "Father offers an idea."
+  },
+  {
+    "scene_id": 19,
+    "speaker": "A",
+    "duration_sec": 5.0,
+    "tts_text": "I'll call her tonight. If she interrupts me, I'll let her.",
+    "caption_text": "I'll call her tonight. If she interrupts me, I'll let her.",
+    "visual_cue": "Son pockets the plan."
+  },
+  {
+    "scene_id": 20,
+    "speaker": "B",
+    "duration_sec": 5.0,
+    "tts_text": "What if she asks why I'm not coming home this time?",
+    "caption_text": "What if she asks why I'm not coming home this time?",
+    "visual_cue": "Father holds his gaze."
+  },
+  {
+    "scene_id": 21,
+    "speaker": "A",
+    "duration_sec": 5.0,
+    "tts_text": "I'll tell her you're dying. And I'll stay on the phone.",
+    "caption_text": "I'll tell her you're dying. And I'll stay on the phone.",
+    "visual_cue": "Son nods."
+  },
+  {
+    "scene_id": 22,
+    "speaker": "B",
+    "duration_sec": 5.0,
+    "tts_text": "That red button is still blinking. Did you get the story?",
+    "caption_text": "That red button is still blinking. Did you get the story?",
+    "visual_cue": "Father looks at the red light."
+  },
+  {
+    "scene_id": 23,
+    "speaker": "A",
+    "duration_sec": 5.0,
+    "tts_text": "No. I got you teaching me how to tell it.",
+    "caption_text": "No. I got you teaching me how to tell it.",
+    "visual_cue": "Son stops recording."
+  },
+  {
+    "scene_id": 24,
+    "speaker": "B",
+    "duration_sec": 5.0,
+    "tts_text": "Keep that one, son. Now tell me what scares the bear.",
+    "caption_text": "Keep that one, son. Now tell me what scares the bear.",
+    "visual_cue": "Father settles back."
+  }
+]

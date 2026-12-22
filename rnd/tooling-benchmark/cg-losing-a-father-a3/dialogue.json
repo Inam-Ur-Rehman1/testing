@@ -1,0 +1,152 @@
+{
+  "slug": "cg-losing-a-father-a3",
+  "title": "Losing a Father",
+  "description": "A son wants a perfect recording of his dying father's bedtime story. His daughter needs something a recording can't give her.",
+  "brand_watermark": "CoachFlow",
+  "dialogue": [
+    {
+      "turn": 1,
+      "speaker": "A",
+      "text": "Dad, press that red button and tell the bear story one more time.",
+      "sfx": ""
+    },
+    {
+      "turn": 2,
+      "speaker": "B",
+      "text": "That's your fourth recording tonight. Who keeps getting the ending wrong?",
+      "sfx": ""
+    },
+    {
+      "turn": 3,
+      "speaker": "A",
+      "text": "You're dying, Dad. My daughter needs to remember what you sound like.",
+      "sfx": ""
+    },
+    {
+      "turn": 4,
+      "speaker": "B",
+      "text": "Then let her hear me laugh. What's so terrible about that first one?",
+      "sfx": ""
+    },
+    {
+      "turn": 5,
+      "speaker": "A",
+      "text": "You started coughing halfway through. I promised her the whole story.",
+      "sfx": ""
+    },
+    {
+      "turn": 6,
+      "speaker": "B",
+      "text": "She likes the part where the bear gets lost. Start there.",
+      "sfx": ""
+    },
+    {
+      "turn": 7,
+      "speaker": "A",
+      "text": "She hasn't heard the ending since I started working nights in June.",
+      "sfx": ""
+    },
+    {
+      "turn": 8,
+      "speaker": "B",
+      "text": "Wait. Who puts her to bed when you're at the shop?",
+      "sfx": ""
+    },
+    {
+      "turn": 9,
+      "speaker": "A",
+      "text": "Her mom does. I send a recording before my shift starts.",
+      "sfx": ""
+    },
+    {
+      "turn": 10,
+      "speaker": "B",
+      "text": "Good. Put mine right after yours. Two bears for the price of one.",
+      "sfx": ""
+    },
+    {
+      "turn": 11,
+      "speaker": "A",
+      "text": "She doesn't play them anymore. She says the bear never answers her.",
+      "sfx": ""
+    },
+    {
+      "turn": 12,
+      "speaker": "B",
+      "text": "Answers her? What does she ask him when he gets lost?",
+      "sfx": ""
+    },
+    {
+      "turn": 13,
+      "speaker": "A",
+      "text": "She asks if he's scared. Then she waits for him to say something.",
+      "sfx": ""
+    },
+    {
+      "turn": 14,
+      "speaker": "B",
+      "text": "And what did I say when you asked me that question?",
+      "sfx": ""
+    },
+    {
+      "turn": 15,
+      "speaker": "A",
+      "text": "You said he was terrified. Then you climbed into my tiny bed.",
+      "sfx": ""
+    },
+    {
+      "turn": 16,
+      "speaker": "B",
+      "text": "I was scared too, son. I still am.",
+      "sfx": "Son sips water before Dad answers."
+    },
+    {
+      "turn": 17,
+      "speaker": "A",
+      "text": "I keep making you start over so we never get to goodbye.",
+      "sfx": ""
+    },
+    {
+      "turn": 18,
+      "speaker": "B",
+      "text": "Could you trade ten minutes of your dinner break for bedtime?",
+      "sfx": ""
+    },
+    {
+      "turn": 19,
+      "speaker": "A",
+      "text": "I'll call her tonight. If she interrupts me, I'll let her.",
+      "sfx": ""
+    },
+    {
+      "turn": 20,
+      "speaker": "B",
+      "text": "What if she asks why I'm not coming home this time?",
+      "sfx": ""
+    },
+    {
+      "turn": 21,
+      "speaker": "A",
+      "text": "I'll tell her you're dying. And I'll stay on the phone.",
+      "sfx": ""
+    },
+    {
+      "turn": 22,
+      "speaker": "B",
+      "text": "That red button is still blinking. Did you get the story?",
+      "sfx": ""
+    },
+    {
+      "turn": 23,
+      "speaker": "A",
+      "text": "No. I got you teaching me how to tell it.",
+      "sfx": "Recording stops."
+    },
+    {
+      "turn": 24,
+      "speaker": "B",
+      "text": "Keep that one, son. Now tell me what scares the bear.",
+      "sfx": ""
+    }
+  ]
+}
