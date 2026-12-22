@@ -12,6 +12,10 @@ voice = space(np.load(out/'speech.npy'))
 start = 11 * rate
 voice[start:start+3840] = 0
 voice[start+3840:start+4800] *= np.linspace(0, 1, 960)
+# Keep the t release in "that" but trim the spurious trailing s.
+end = 12 * rate
+voice[end+240:end+840] *= np.linspace(1, 0, 600)
+voice[end+840:end+4800] = 0
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from official_music import mix
 rng = np.random.default_rng(53)
