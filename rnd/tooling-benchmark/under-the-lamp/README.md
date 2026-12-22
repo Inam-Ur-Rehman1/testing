@@ -23,7 +23,7 @@ will omit the sound and jaw motion. For timing checks alone run
 
 ## Inputs
 
-Dialogue follows the Dec 21 brief. The 32 MP3 files in `public/voiceovers/nobody-checks-*.mp3`
+Dialogue follows the Dec 21 brief. Turn 13 uses a local edit of Michael’s original stem with the vowel from turn 27 and the t release from turn 23. The 32 source MP3 files in `public/voiceovers/nobody-checks-*.mp3`
 are the existing Kokoro-82M recordings. Michael plays the left speaker and George the right.
 Speech text and clip-local word timings come from the licensed stem manifest in
 `config/fixtures/cg-nobody-checks-claude.json`. The timeline, grouping, and clip durations

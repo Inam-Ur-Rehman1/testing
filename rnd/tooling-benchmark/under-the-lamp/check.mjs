@@ -22,6 +22,8 @@ function audit(dialogue, pose, captions, widths) {
   dialogue.forEach((c,i)=>{
     check(c.speaker===(i%2 ? "B":"A") && c.voice===(i%2 ? "bm_george":"am_michael"), c.file);
     check(c.at>=0 && c.at+c.dur <= (dialogue[i+1]?.at ?? 104), "overlapping turns");
+    check(c.scene_id===String(i+1).padStart(2,"0") && c.tts_text===c.text && c.caption_text===c.text && c.at===c.start && c.duration_sec===c.dur && c.visual_cue.length>0, "lock "+i);
+    check((dialogue[i+1]?.at??104)-c.at-c.dur >= (i===31?1.5:0.3)-1e-6,"gap "+i);
     check(c.words.map(w=>w[0]).join(" ")===c.text, "missing text");
     for (const [j,[word,start,end]] of c.words.entries()) {
       check(start >= (c.words[j-1]?.[2] ?? 0) && start<end && end<=c.dur,word);
@@ -53,10 +55,23 @@ function audit(dialogue, pose, captions, widths) {
     check(!b.drop && Object.values(a).concat(Object.values(b)).every(Number.isFinite),"pose "+frame);
     if (!wet && a.drop) tears++;
     wet=a.drop>0;
-    if(wet)check((t>=31 && t<35)||(t>=95 && t<99),"tear timing");
+    if(wet)check([12,30].some(i=>t>=dialogue[i].at && t<dialogue[i].at+dialogue[i].dur+dialogue[i].buffer_sec),"tear timing");
   }
   check(tears===2 && total===248 && seen.size===total, "performance coverage");
   return {frames:6240,tears,words:total,pages:captions.length,maxWidth};
 }
 
 console.log(audit(dialogue, api.pose, api.captions, widths));
+
+const events=dialogue.filter(c=>c.sip);
+if(events.length!==1) throw Error("Expected one mug gesture");
+for(const c of events){
+  const s=c.sip;
+  if(c.speaker!=="A" || s.listener!=="B" || s.start<c.at+c.words[0][1] ||
+      s.return+.31>c.at+c.words.at(-1)[2] || s.sound+.34>s.return ||
+      Math.abs(s.sound-s.start-.98)>.001) throw Error("sip timing");
+  for(let f=Math.ceil(s.start*60); f<=(s.return+.31)*60; f++){
+    if(api.pose(f,false,1).open) throw Error("listener talking "+f);
+  }
+}
+console.log("Listener gesture and SFX window passed");

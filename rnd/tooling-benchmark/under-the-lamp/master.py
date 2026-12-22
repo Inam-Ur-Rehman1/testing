@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
+ROOT = next(p for p in HERE.parents if (p/'public/voiceovers').is_dir() and (p/'scripts/upload_meta.py').exists())
 SLUG = 'cg-nobody-checks-a1'
 RATE = 48000
 FRAMES = 6240
@@ -34,7 +34,7 @@ def ff(*args):
 def measure(*args):
     log = ff(*args, '-vn', '-af', 'loudnorm=I=-14:TP=-2.6:LRA=8:print_format=json',
              '-f', 'null', '-')
-    return json.loads(log[log.rindex('{'):])
+    return json.JSONDecoder().raw_decode(log[log.rindex('{'):])[0]
 
 
 def require(value, reason):
@@ -117,7 +117,7 @@ def main():
     picture = work / 'picture.mp4'
     run('npx', '--no-install', 'remotion', 'render', HERE / 'index.tsx', 'UnderTheLamp', picture,
         '--props='+str(work/'levels.json'), '--codec=h264', '--pixel-format=yuv420p', '--muted',
-        '--color-space=bt709', '--crf=16', '--image-format=png', '--concurrency=2')
+        '--color-space=bt709', '--crf=16', '--image-format=png', '--concurrency=1', '--timeout=120000')
     master = work / (SLUG+'.mp4')
     ff('-i', picture, '-i', track, '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy', '-movflags',
        '+faststart', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',

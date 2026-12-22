@@ -46,4 +46,25 @@ for(let i=0;i<voice.length;i++) {
   mix[2*i]=mix[2*i]*bed+voice[i];
   mix[2*i+1]=mix[2*i+1]*bed+voice[i];
 }
+// Original quiet intake and ceramic contact, both fixed to the gesture.
+function foley(at, seconds, contact) {
+  let seed=17691, low=0, slow=0;
+  for(let i=0;i<seconds*rate;i++) {
+    const t=i/rate, u=t/seconds;
+    seed=seed*16807%2147483647;
+    low+=.43*(2*seed/2147483647-1-low);
+    slow+=.07*(low-slow);
+    const z=contact
+      ? .017*Math.exp(-46*t)*(Math.sin(2*Math.PI*868*t)+.49*Math.sin(2*Math.PI*1447*t)+low)
+      : .046*(low-slow)*Math.sin(Math.PI*u)**1.5*(.76+.24*Math.sin(65*t));
+    const k=2*(Math.round(at*rate)+i);
+    mix[k]+=z*.85;
+    mix[k+1]+=z;
+  }
+}
+for(const {sip} of dialogue){
+  if(!sip)continue;
+  foley(sip.sound,.34,false);
+  foley(sip.return,.14,true);
+}
 fs.writeFileSync(path.join(dest,"mix.f32"),Buffer.from(mix.buffer));
