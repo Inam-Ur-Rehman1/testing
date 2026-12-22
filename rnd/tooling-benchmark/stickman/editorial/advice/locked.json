@@ -1,0 +1,120 @@
+{
+  "id": "cg-son-asks-father-a5",
+  "reference": "1115533334589289",
+  "seconds": 19,
+  "set": "Living room",
+  "cup": "B",
+  "sips": [
+    0.3
+  ],
+  "pace": {
+    "words": 37,
+    "speech_sec": 15.0,
+    "wpm": 148.0,
+    "target_wpm": 140,
+    "runtime_wpm": 116.8
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 3,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.4,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "start": 0.05,
+      "duration_sec": 3.2,
+      "tts_text": "Dad, what if I freeze at the interview again?",
+      "caption_text": "Dad, what if I freeze\nat the interview\nagain?",
+      "visual_cue": "Son lowers his eyes. Father raises the mug at frame 18, sound at 66.",
+      "buffer_sec": 0.4,
+      "start_frame": 3,
+      "speech_frames": 192
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "start": 3.65,
+      "duration_sec": 1.95,
+      "tts_text": "What did I teach you?",
+      "caption_text": "What did I teach you?",
+      "visual_cue": "Father inclines his head.",
+      "buffer_sec": 0.4,
+      "start_frame": 219,
+      "speech_frames": 117
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "start": 6.0,
+      "duration_sec": 2.683333333333333,
+      "tts_text": "Plant both feet. Take one slow breath.",
+      "caption_text": "Plant both feet.\nTake one slow breath.",
+      "visual_cue": "Son straightens and settles his feet.",
+      "buffer_sec": 0.4,
+      "start_frame": 360,
+      "speech_frames": 161
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "start": 9.083333333333334,
+      "duration_sec": 1.3,
+      "tts_text": "What comes next?",
+      "caption_text": "What comes next?",
+      "visual_cue": "Father waits.",
+      "buffer_sec": 0.4,
+      "start_frame": 545,
+      "speech_frames": 78
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "start": 10.783333333333333,
+      "duration_sec": 2.066666666666667,
+      "tts_text": "Say the first word anyway.",
+      "caption_text": "Say the first\nword anyway.",
+      "visual_cue": "Son looks up.",
+      "buffer_sec": 0.4,
+      "start_frame": 647,
+      "speech_frames": 124
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "start": 13.25,
+      "duration_sec": 2.033333333333333,
+      "tts_text": "There you go, kid.",
+      "caption_text": "There you go, kid.",
+      "visual_cue": "Father is revealed in a framed portrait. His voice trails off.",
+      "buffer_sec": 0.4,
+      "start_frame": 795,
+      "speech_frames": 122
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "start": 15.683333333333334,
+      "duration_sec": 1.7666666666666666,
+      "tts_text": "I miss you, Dad.",
+      "caption_text": "I miss you, Dad.",
+      "visual_cue": "Son smiles through a tear.",
+      "buffer_sec": 1.55,
+      "start_frame": 941,
+      "speech_frames": 106
+    }
+  ]
+}
