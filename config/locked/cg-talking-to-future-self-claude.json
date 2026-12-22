@@ -271,8 +271,8 @@
       "speaker": "A",
       "start": 76.87,
       "duration_sec": 1.44,
-      "tts_text": "Whoa. Who's that?",
-      "caption_text": "Whoa Who's that",
+      "tts_text": "Wait, who's that?",
+      "caption_text": "Wait who's that",
       "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
       "buffer_sec": 0.83
     },

@@ -27,7 +27,7 @@
 | 21 | B | It's the best. They're the best. | It's the best. They're the best. | PASS |
 | 22 | A | I bet they're really happy. | I bet they're really happy. | PASS |
 | 23 | B | This little one. | This Little One | PASS |
-| 24 | A | Whoa. Who's that? | Whoa, who's that? | PASS |
+| 24 | A | Wait, who's that? | Wait, who's that? | PASS |
 | 25 | B | That's my wife. | That's my wife. | PASS |
 | 26 | A | I guess she likes you because you've got everything. | I guess she likes you because you've got everything. | PASS |
 | 27 | B | When we met, I had nothing. | When we met, I had nothing. | PASS |

@@ -56,9 +56,9 @@
     {
       "id": "bare-whoa",
       "match": "whoa.",
-      "scope": "line",
-      "use": "That's amazing.",
-      "why": "A one-word 'Whoa.' line (af_sky) is heard as 'well', and 'Wow. Really?' as 'wow's release'. 'Whoa.' leading a longer line passed (scene 24).",
+      "scope": "phrase",
+      "use": "Wait, (or That's amazing. for a one-word line)",
+      "why": "af_sky's 'Whoa.' is heard as 'well' (scene 28 locally; scene 24 'Whoa. Who's that?' on the CI runner), and 'Wow. Really?' as 'wow's release'. Avoid 'Whoa.' in af_sky lines.",
       "found_in": "cg-talking-to-future-self-claude (#7)",
       "date": "2026-12-22",
       "voices": [

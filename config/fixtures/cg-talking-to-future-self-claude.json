@@ -1124,7 +1124,7 @@
       {
         "at": 76.87,
         "speaker": "A",
-        "text": "Whoa. Who's that?",
+        "text": "Wait, who's that?",
         "file": "future-self-24.mp3",
         "voice": "af_sky",
         "speed": 1.02,
@@ -1136,15 +1136,15 @@
         "dur": 1.44,
         "model": "kokoro-82m",
         "licence": "commercial:apache-2.0",
-        "hash": "a09fcfc364bb",
+        "hash": "160a411302f4",
         "words": [
           [
-            "Whoa",
+            "Wait",
             0.15,
             0.375
           ],
           [
-            "Who's",
+            "who's",
             0.425,
             0.675
           ],

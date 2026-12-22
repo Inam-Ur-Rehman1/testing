@@ -34,7 +34,7 @@ Reference @bencoleedwards "Talking to my future self" (`DgQq8d2O4uS`, 164.57 s, 
 | 68.61–70.80 | Grown-up (B) | It's the best. They're the best. | he talks with a small hand gesture, looking down at the kid |
 | 71.63–73.64 | Kid (A) | I bet they're really happy. | the kid talks, his open palm rises a little; a small smile |
 | 74.47–76.04 | Grown-up (B) | This little one. | he talks with a small hand gesture, looking down at the kid; **PHOTO**: he holds up a framed photo of one of his kids |
-| 76.87–78.31 | Kid (A) | Whoa. Who's that? | the kid talks, his open palm rises a little; the kid looks up at him |
+| 76.87–78.31 | Kid (A) | Wait, who's that? | the kid talks, his open palm rises a little; the kid looks up at him |
 | 79.14–80.71 | Grown-up (B) | That's my wife. | he talks with a small hand gesture, looking down at the kid; the photo becomes his wife's; he keeps it up through "I had nothing" |
 | 81.54–84.73 | Kid (A) | I guess she likes you because you've got everything. | the kid talks, his open palm rises a little |
 | 85.56–87.73 | Grown-up (B) | When we met, I had nothing. | he talks with a small hand gesture, looking down at the kid |
