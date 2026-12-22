@@ -3,7 +3,7 @@ set -euo pipefail
 cd "${1:?work directory}"
 slug=cg-always-sorry-first-a4
 test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 picture.mp4)" = 6600
-ffmpeg -nostdin -v error -i picture.mp4 -i "$slug.flac" -map 0:v -map 1:a -c:v copy -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 192k -ar 48000 -movflags +faststart -n "$slug.mp4"
+ffmpeg -nostdin -v error -i picture.mp4 -i "$slug.flac" -map 0:v -map 1:a -c:v copy -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 256k -ar 48000 -movflags +faststart -n "$slug.mp4"
 ffmpeg -v error -xerror -i "$slug.mp4" -map 0:v -map 0:a -f null -
 ffmpeg -nostats -i "$slug.mp4" -vf "blackdetect=d=0.05,freezedetect=n=-60dB:d=1.5" -af "loudnorm=I=-14:TP=-2:LRA=10:print_format=json" -f null - 2>measure.log
 ffprobe -v error -show_streams -of json "$slug.mp4" > streams.json

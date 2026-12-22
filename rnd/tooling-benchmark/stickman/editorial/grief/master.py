@@ -5,18 +5,18 @@ import sys
 import json
 import numpy as np
 from scipy.io.wavfile import read
-from scipy.signal import resample_poly, sosfilt
+from scipy.signal import sosfilt
 
 out = Path(sys.argv[1])
-rate, mono = read(out/'raw.wav')
-assert rate == 24000 and len(mono) == 104*rate
-sound = resample_poly(mono.astype(float),2,1)
+rate, sound = read(out/'raw.wav')
+assert rate == 48000 and sound.shape[1] == 2 and len(sound) == 104*rate
+sound = sound.astype(float)
 k = [[1.53512486,-2.69169619,1.19839281,1,-1.69065929,.73248077],
      [1,-2,1,1,-1.99004745,.99007225]]
 
 
 def loudness(samples):
-    energy = (2*sosfilt(k,samples)**2).reshape(-1,4800).mean(axis=1)
+    energy = (sosfilt(k,samples,axis=0)**2).sum(axis=1).reshape(-1,4800).mean(axis=1)
     blocks = np.convolve(energy,np.ones(4)/4,'valid')
     absolute = blocks[blocks>10**((-70+.691)/10)]
     gated = absolute[absolute>absolute.mean()/10]
@@ -30,8 +30,8 @@ for _ in range(5):
 # Small trim for the measured difference between the K filter and FFmpeg.
 track *= 10**(.08/20)
 target = out/'cg-dialogue-with-grief-a4.flac'
-subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','s16le','-ar','48000','-ac','1',
-                '-i','-','-af','pan=stereo|c0=c0|c1=c0',str(target)],
+subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-f','s16le','-ar','48000','-ac','2',
+                '-i','-',str(target)],
                input=np.rint(track*32767).astype('<i2').tobytes(),check=True)
 report = subprocess.run(['ffmpeg','-nostdin','-i',str(target),'-af',
     'loudnorm=I=-14:TP=-2:LRA=10:print_format=json','-f','null','-'],
