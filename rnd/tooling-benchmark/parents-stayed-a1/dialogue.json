@@ -1,0 +1,1071 @@
+[
+  {
+    "speaker": "A",
+    "voice": "af_heart",
+    "file": "parents-stayed-a1-01.mp3",
+    "at": 0.04,
+    "dur": 2.686,
+    "text": "I drew my parents holding hands once.",
+    "tts_text": "I drew my parents holding hands once.",
+    "caption_text": "I drew my parents holding hands once.",
+    "visual_cue": "smooth the paper",
+    "words": [
+      [
+        "I",
+        0.04,
+        0.166
+      ],
+      [
+        "drew",
+        0.166,
+        0.508
+      ],
+      [
+        "my",
+        0.508,
+        0.715
+      ],
+      [
+        "parents",
+        0.715,
+        1.226
+      ],
+      [
+        "holding",
+        1.226,
+        1.738
+      ],
+      [
+        "hands",
+        1.738,
+        2.139
+      ],
+      [
+        "once.",
+        2.139,
+        2.641
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "am_michael",
+    "file": "parents-stayed-a1-02.mp3",
+    "at": 3.126,
+    "dur": 1.918,
+    "text": "Why do you remember that?",
+    "tts_text": "Why do you remember that?",
+    "caption_text": "Why do you remember that?",
+    "visual_cue": "look down",
+    "words": [
+      [
+        "Why",
+        0.04,
+        0.335
+      ],
+      [
+        "do",
+        0.335,
+        0.555
+      ],
+      [
+        "you",
+        0.555,
+        0.85
+      ],
+      [
+        "remember",
+        0.85,
+        1.447
+      ],
+      [
+        "that?",
+        1.447,
+        1.873
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "af_heart",
+    "file": "parents-stayed-a1-03.mp3",
+    "at": 5.444,
+    "dur": 5.032,
+    "text": "It took me three tries. I had no idea what it looked like.",
+    "tts_text": "It took me three tries. I had no idea what it looked like.",
+    "caption_text": "It took me three tries. I had no idea what it looked like.",
+    "visual_cue": "trace the hands",
+    "words": [
+      [
+        "It",
+        0.04,
+        0.286
+      ],
+      [
+        "took",
+        0.286,
+        0.69
+      ],
+      [
+        "me",
+        0.69,
+        0.936
+      ],
+      [
+        "three",
+        0.936,
+        1.411
+      ],
+      [
+        "tries.",
+        1.411,
+        2.072
+      ],
+      [
+        "I",
+        2.072,
+        2.221
+      ],
+      [
+        "had",
+        2.221,
+        2.55
+      ],
+      [
+        "no",
+        2.55,
+        2.796
+      ],
+      [
+        "idea",
+        2.796,
+        3.2
+      ],
+      [
+        "what",
+        3.2,
+        3.605
+      ],
+      [
+        "it",
+        3.605,
+        3.851
+      ],
+      [
+        "looked",
+        3.851,
+        4.393
+      ],
+      [
+        "like.",
+        4.393,
+        4.987
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          5
+        ]
+      },
+      {
+        "first": 9,
+        "size": 58,
+        "lines": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "am_michael",
+    "file": "parents-stayed-a1-04.mp3",
+    "at": 10.876,
+    "dur": 1.526,
+    "text": "Did you show them?",
+    "tts_text": "Did you show them?",
+    "caption_text": "Did you show them?",
+    "visual_cue": "lean in",
+    "words": [
+      [
+        "Did",
+        0.04,
+        0.348
+      ],
+      [
+        "you",
+        0.348,
+        0.657
+      ],
+      [
+        "show",
+        0.657,
+        1.036
+      ],
+      [
+        "them?",
+        1.036,
+        1.481
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "af_heart",
+    "file": "parents-stayed-a1-05.mp3",
+    "at": 12.802,
+    "dur": 4.989,
+    "text": "Yeah. Mom put it on the fridge. Dad saw it when he got home.",
+    "tts_text": "Yeah. Mom put it on the fridge. Dad saw it when he got home.",
+    "caption_text": "Yeah. Mom put it on the fridge. Dad saw it when he got home.",
+    "visual_cue": "small smile",
+    "words": [
+      [
+        "Yeah.",
+        0.04,
+        0.593
+      ],
+      [
+        "Mom",
+        0.593,
+        0.899
+      ],
+      [
+        "put",
+        0.899,
+        1.204
+      ],
+      [
+        "it",
+        1.204,
+        1.433
+      ],
+      [
+        "on",
+        1.433,
+        1.661
+      ],
+      [
+        "the",
+        1.661,
+        1.967
+      ],
+      [
+        "fridge.",
+        1.967,
+        2.641
+      ],
+      [
+        "Dad",
+        2.641,
+        2.947
+      ],
+      [
+        "saw",
+        2.947,
+        3.252
+      ],
+      [
+        "it",
+        3.252,
+        3.481
+      ],
+      [
+        "when",
+        3.481,
+        3.857
+      ],
+      [
+        "he",
+        3.857,
+        4.085
+      ],
+      [
+        "got",
+        4.085,
+        4.391
+      ],
+      [
+        "home.",
+        4.391,
+        4.944
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          5,
+          4
+        ]
+      },
+      {
+        "first": 9,
+        "size": 58,
+        "lines": [
+          5
+        ]
+      }
+    ],
+    "sip": {
+      "start": 13.082,
+      "sound": 14.062,
+      "return": 15.182
+    }
+  },
+  {
+    "speaker": "A",
+    "voice": "af_heart",
+    "file": "parents-stayed-a1-06.mp3",
+    "at": 18.191,
+    "dur": 3.474,
+    "text": "At dinner I started this joke about a cat.",
+    "tts_text": "At dinner I started this joke about a cat.",
+    "caption_text": "At dinner I started this joke about a cat.",
+    "visual_cue": "look up",
+    "words": [
+      [
+        "At",
+        0.04,
+        0.278
+      ],
+      [
+        "dinner",
+        0.278,
+        0.803
+      ],
+      [
+        "I",
+        0.803,
+        0.947
+      ],
+      [
+        "started",
+        0.947,
+        1.533
+      ],
+      [
+        "this",
+        1.533,
+        1.925
+      ],
+      [
+        "joke",
+        1.925,
+        2.317
+      ],
+      [
+        "about",
+        2.317,
+        2.777
+      ],
+      [
+        "a",
+        2.777,
+        2.922
+      ],
+      [
+        "cat.",
+        2.922,
+        3.429
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "am_michael",
+    "file": "parents-stayed-a1-07.mp3",
+    "at": 22.065,
+    "dur": 1.532,
+    "text": "How did it go?",
+    "tts_text": "How did it go?",
+    "caption_text": "How did it go?",
+    "visual_cue": "smile",
+    "words": [
+      [
+        "How",
+        0.04,
+        0.426
+      ],
+      [
+        "did",
+        0.426,
+        0.812
+      ],
+      [
+        "it",
+        0.812,
+        1.101
+      ],
+      [
+        "go?",
+        1.101,
+        1.487
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "af_heart",
+    "file": "parents-stayed-a1-08.mp3",
+    "at": 23.997,
+    "dur": 3.857,
+    "text": "I never got to the funny part. They started yelling.",
+    "tts_text": "I never got to the funny part. They started yelling.",
+    "caption_text": "I never got to the funny part. They started yelling.",
+    "visual_cue": "lower gaze",
+    "words": [
+      [
+        "I",
+        0.04,
+        0.168
+      ],
+      [
+        "never",
+        0.168,
+        0.576
+      ],
+      [
+        "got",
+        0.576,
+        0.858
+      ],
+      [
+        "to",
+        0.858,
+        1.069
+      ],
+      [
+        "the",
+        1.069,
+        1.352
+      ],
+      [
+        "funny",
+        1.352,
+        1.76
+      ],
+      [
+        "part.",
+        1.76,
+        2.27
+      ],
+      [
+        "They",
+        2.27,
+        2.618
+      ],
+      [
+        "started",
+        2.618,
+        3.137
+      ],
+      [
+        "yelling.",
+        3.137,
+        3.812
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          5,
+          3
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "af_heart",
+    "file": "parents-stayed-a1-09.mp3",
+    "at": 28.254,
+    "dur": 2.796,
+    "text": "I could still hear them through my pillow.",
+    "tts_text": "I could still hear them through my pillow.",
+    "caption_text": "I could still hear them through my pillow.",
+    "visual_cue": "pause",
+    "words": [
+      [
+        "I",
+        0.04,
+        0.156
+      ],
+      [
+        "could",
+        0.156,
+        0.526
+      ],
+      [
+        "still",
+        0.526,
+        0.895
+      ],
+      [
+        "hear",
+        0.895,
+        1.21
+      ],
+      [
+        "them",
+        1.21,
+        1.525
+      ],
+      [
+        "through",
+        1.525,
+        1.996
+      ],
+      [
+        "my",
+        1.996,
+        2.187
+      ],
+      [
+        "pillow.",
+        2.187,
+        2.751
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          3
+        ]
+      },
+      {
+        "first": 7,
+        "size": 58,
+        "lines": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "af_heart",
+    "file": "parents-stayed-a1-10.mp3",
+    "at": 31.45,
+    "dur": 5.007,
+    "text": "At school I asked my friends where they hid when their parents fought.",
+    "tts_text": "At school I asked my friends where they hid when their parents fought.",
+    "caption_text": "At school I asked my friends where they hid when their parents fought.",
+    "visual_cue": "look away",
+    "words": [
+      [
+        "At",
+        0.04,
+        0.253
+      ],
+      [
+        "school",
+        0.253,
+        0.722
+      ],
+      [
+        "I",
+        0.722,
+        0.851
+      ],
+      [
+        "asked",
+        0.851,
+        1.263
+      ],
+      [
+        "my",
+        1.263,
+        1.476
+      ],
+      [
+        "friends",
+        1.476,
+        2.0
+      ],
+      [
+        "where",
+        2.0,
+        2.412
+      ],
+      [
+        "they",
+        2.412,
+        2.763
+      ],
+      [
+        "hid",
+        2.763,
+        3.047
+      ],
+      [
+        "when",
+        3.047,
+        3.398
+      ],
+      [
+        "their",
+        3.398,
+        3.81
+      ],
+      [
+        "parents",
+        3.81,
+        4.334
+      ],
+      [
+        "fought.",
+        4.334,
+        4.962
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          5,
+          3
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          3,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "am_michael",
+    "file": "parents-stayed-a1-11.mp3",
+    "at": 36.857,
+    "dur": 1.53,
+    "text": "What did they say?",
+    "tts_text": "What did they say?",
+    "caption_text": "What did they say?",
+    "visual_cue": "still",
+    "words": [
+      [
+        "What",
+        0.04,
+        0.419
+      ],
+      [
+        "did",
+        0.419,
+        0.727
+      ],
+      [
+        "they",
+        0.727,
+        1.106
+      ],
+      [
+        "say?",
+        1.106,
+        1.485
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "af_heart",
+    "file": "parents-stayed-a1-12.mp3",
+    "at": 38.787,
+    "dur": 3.85,
+    "text": "Nobody answered. So I laughed and said I was kidding.",
+    "tts_text": "Nobody answered. So I laughed and said I was kidding.",
+    "caption_text": "Nobody answered. So I laughed and said I was kidding.",
+    "visual_cue": "half smile",
+    "words": [
+      [
+        "Nobody",
+        0.04,
+        0.505
+      ],
+      [
+        "answered.",
+        0.505,
+        1.231
+      ],
+      [
+        "So",
+        1.231,
+        1.442
+      ],
+      [
+        "I",
+        1.442,
+        1.57
+      ],
+      [
+        "laughed",
+        1.57,
+        2.09
+      ],
+      [
+        "and",
+        2.09,
+        2.372
+      ],
+      [
+        "said",
+        2.372,
+        2.72
+      ],
+      [
+        "I",
+        2.72,
+        2.848
+      ],
+      [
+        "was",
+        2.848,
+        3.13
+      ],
+      [
+        "kidding.",
+        3.13,
+        3.805
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          3,
+          5
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "af_heart",
+    "file": "parents-stayed-a1-13.mp3",
+    "at": 43.037,
+    "dur": 3.857,
+    "text": "That night I tore the picture right down the middle.",
+    "tts_text": "That night I tore the picture right down the middle.",
+    "caption_text": "That night I tore the picture right down the middle.",
+    "visual_cue": "separate halves",
+    "words": [
+      [
+        "That",
+        0.04,
+        0.395
+      ],
+      [
+        "night",
+        0.395,
+        0.812
+      ],
+      [
+        "I",
+        0.812,
+        0.942
+      ],
+      [
+        "tore",
+        0.942,
+        1.297
+      ],
+      [
+        "the",
+        1.297,
+        1.586
+      ],
+      [
+        "picture",
+        1.586,
+        2.116
+      ],
+      [
+        "right",
+        2.116,
+        2.533
+      ],
+      [
+        "down",
+        2.533,
+        2.888
+      ],
+      [
+        "the",
+        2.888,
+        3.176
+      ],
+      [
+        "middle.",
+        3.176,
+        3.812
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          3
+        ]
+      },
+      {
+        "first": 7,
+        "size": 58,
+        "lines": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "am_michael",
+    "file": "parents-stayed-a1-14.mp3",
+    "at": 47.294,
+    "dur": 1.312,
+    "text": "Between your parents?",
+    "tts_text": "Between your parents?",
+    "caption_text": "Between your parents?",
+    "visual_cue": "look down",
+    "words": [
+      [
+        "Between",
+        0.04,
+        0.483
+      ],
+      [
+        "your",
+        0.483,
+        0.779
+      ],
+      [
+        "parents?",
+        0.779,
+        1.267
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          2,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "af_heart",
+    "file": "parents-stayed-a1-15.mp3",
+    "at": 49.006,
+    "dur": 2.303,
+    "text": "Yeah. They stayed together for me.",
+    "tts_text": "Yeah. They stayed together for me.",
+    "caption_text": "Yeah. They stayed together for me.",
+    "visual_cue": "look at paper",
+    "words": [
+      [
+        "Yeah.",
+        0.04,
+        0.482
+      ],
+      [
+        "They",
+        0.482,
+        0.782
+      ],
+      [
+        "stayed",
+        0.782,
+        1.185
+      ],
+      [
+        "together",
+        1.185,
+        1.68
+      ],
+      [
+        "for",
+        1.68,
+        1.925
+      ],
+      [
+        "me.",
+        1.925,
+        2.258
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          3,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "af_heart",
+    "file": "parents-stayed-a1-16.mp3",
+    "at": 51.709,
+    "dur": 2.495,
+    "text": "Guess who was standing in the middle.",
+    "tts_text": "Guess who was standing in the middle.",
+    "caption_text": "Guess who was standing in the middle.",
+    "visual_cue": "touch the seam",
+    "words": [
+      [
+        "Guess",
+        0.04,
+        0.41
+      ],
+      [
+        "who",
+        0.41,
+        0.665
+      ],
+      [
+        "was",
+        0.665,
+        0.921
+      ],
+      [
+        "standing",
+        0.921,
+        1.44
+      ],
+      [
+        "in",
+        1.44,
+        1.631
+      ],
+      [
+        "the",
+        1.631,
+        1.886
+      ],
+      [
+        "middle.",
+        1.886,
+        2.45
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          3,
+          3
+        ]
+      },
+      {
+        "first": 6,
+        "size": 58,
+        "lines": [
+          1
+        ]
+      }
+    ]
+  }
+]

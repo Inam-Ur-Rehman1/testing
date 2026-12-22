@@ -1,0 +1,196 @@
+{
+  "id": "cg-parents-stayed-a1",
+  "reference": "https://www.youtube.com/watch?v=DbgVrDBuKG8",
+  "seconds": 56,
+  "set": "Option 7",
+  "cup": "B",
+  "sips": [
+    13.082
+  ],
+  "pace": {
+    "words": 127,
+    "speech_sec": 48.16,
+    "wpm": 158.2,
+    "target_wpm": 140,
+    "runtime_wpm": 136.1
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 3,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.4,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "start": 0.04,
+      "duration_sec": 2.686,
+      "tts_text": "I drew my parents holding hands once.",
+      "caption_text": "I drew my parents holding hands once.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "start": 3.126,
+      "duration_sec": 1.918,
+      "tts_text": "Why do you remember that?",
+      "caption_text": "Why do you remember that?",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "start": 5.444,
+      "duration_sec": 5.032,
+      "tts_text": "It took me three tries. I had no idea what it looked like.",
+      "caption_text": "It took me three tries. I had no idea what it looked like.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "start": 10.876,
+      "duration_sec": 1.526,
+      "tts_text": "Did you show them?",
+      "caption_text": "Did you show them?",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "start": 12.802,
+      "duration_sec": 4.989,
+      "tts_text": "Yeah. Mom put it on the fridge. Dad saw it when he got home.",
+      "caption_text": "Yeah. Mom put it on the fridge. Dad saw it when he got home.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; B sips from the plain mug at 13.08 s (sip SFX 14.06 s)",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "start": 18.191,
+      "duration_sec": 3.474,
+      "tts_text": "At dinner I started this joke about a cat.",
+      "caption_text": "At dinner I started this joke about a cat.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "start": 22.065,
+      "duration_sec": 1.532,
+      "tts_text": "How did it go?",
+      "caption_text": "How did it go?",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "start": 23.997,
+      "duration_sec": 3.857,
+      "tts_text": "I never got to the funny part. They started yelling.",
+      "caption_text": "I never got to the funny part. They started yelling.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "start": 28.254,
+      "duration_sec": 2.796,
+      "tts_text": "I could still hear them through my pillow.",
+      "caption_text": "I could still hear them through my pillow.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "start": 31.45,
+      "duration_sec": 5.007,
+      "tts_text": "At school I asked my friends where they hid when their parents fought.",
+      "caption_text": "At school I asked my friends where they hid when their parents fought.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "start": 36.857,
+      "duration_sec": 1.53,
+      "tts_text": "What did they say?",
+      "caption_text": "What did they say?",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "start": 38.787,
+      "duration_sec": 3.85,
+      "tts_text": "Nobody answered. So I laughed and said I was kidding.",
+      "caption_text": "Nobody answered. So I laughed and said I was kidding.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "start": 43.037,
+      "duration_sec": 3.857,
+      "tts_text": "That night I tore the picture right down the middle.",
+      "caption_text": "That night I tore the picture right down the middle.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "start": 47.294,
+      "duration_sec": 1.312,
+      "tts_text": "Between your parents?",
+      "caption_text": "Between your parents?",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "start": 49.006,
+      "duration_sec": 2.303,
+      "tts_text": "Yeah. They stayed together for me.",
+      "caption_text": "Yeah. They stayed together for me.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "start": 51.709,
+      "duration_sec": 2.495,
+      "tts_text": "Guess who was standing in the middle.",
+      "caption_text": "Guess who was standing in the middle.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 1.796
+    }
+  ]
+}
