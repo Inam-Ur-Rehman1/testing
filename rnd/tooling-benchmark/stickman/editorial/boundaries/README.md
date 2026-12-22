@@ -25,9 +25,11 @@ The Option 7 scene reads locked.json and sync.json. To reproduce the dry track i
 ```bash
 python speech.py "$ASSETS"
 python verify.py "$ASSETS" "$WHISPER_SMALL_EN"
-python score.py "$ASSETS"
+python score.py "$ASSETS" "$OFFICIAL_MP3"
 python master.py "$ASSETS"
 ```
+
+OFFICIAL_MP3 points to [CoachFlow Official.mp3](https://drive.google.com/file/d/1JFxZPNEA_jUY_HnUP2XVjaRIKjb2Qlgi/view). The mixer checks its SHA-256 before use.
 
 WHISPER_SMALL_EN points to a local faster-whisper small.en model directory. Verification requires faster-whisper and FFmpeg. Compare transcript.json to the script and captions before using any replacement master.
 
