@@ -138,10 +138,14 @@ def actor(t,left,amp):
     reach+=clasp+openarm
     handx+=(268-handx)*clasp+(168-handx)*openarm+125*hug
     handy+=(-211+5*sin(t*4)-handy)*clasp+(-292-handy)*openarm+(48 if left else 4)*hug
+    if not left and t>64.5:
+        wrap=fade((t-64.5)/1.18)
+        handy+=wrap*(-211-handy)
+        handx+=wrap*(289+12*fade((t-65.68)/.54)-handx)
     if not left:
         oval(handx-26,handy+5,11,22,'eaf7f7')
         rod(handx-26,handy-7,handx-26,9+handy,'1789aa',5)
-    limb([(sx+8,sy),(sx+54,sy+82-74*hug),(42+53*reach+92*hug,-171-28*reach-66*hug),(handx,handy)],24)
+    limb([(sx+8,sy),(sx+54,sy+82-(74 if left else 9)*hug),(42+53*reach+92*hug,-171-28*reach-(66 if left else 24)*hug),(handx,handy)],24)
     c.save();c.translate(handx,handy);c.rotate(reach*-1.96)
     oval(0,3,15,21,edge);oval(0,3,13,19,body)
     if reach>.01:curve((5,0),(11,3),(12,8),(14*reach+6,10),body,9)
