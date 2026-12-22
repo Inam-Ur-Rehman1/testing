@@ -1,0 +1,24 @@
+{
+  "id": "cg-parents-stayed-a1",
+  "reference": "https://www.youtube.com/watch?v=DbgVrDBuKG8",
+  "title": "The Only Time My Parents Held Hands",
+  "description": "A daughter remembers the family picture she drew at school and the dinner she never got to finish.",
+  "lines": [
+    ["A", "I drew my parents holding hands once.", "smooth the paper"],
+    ["B", "Why do you remember that?", "look down"],
+    ["A", "It took me three tries. I had no idea what it looked like.", "trace the hands"],
+    ["B", "Did you show them?", "lean in"],
+    ["A", "Yeah. Mom put it on the fridge. Dad saw it when he got home.", "small smile"],
+    ["A", "At dinner I started this joke about a cat.", "look up"],
+    ["B", "How did it go?", "smile"],
+    ["A", "I never got to the funny part. They started yelling.", "lower gaze"],
+    ["A", "I could still hear them through my pillow.", "pause"],
+    ["A", "At school I asked my friends where they hid when their parents fought.", "look away"],
+    ["B", "What did they say?", "still"],
+    ["A", "Nobody answered. So I laughed and said I was kidding.", "half smile"],
+    ["A", "That night I tore the picture right down the middle.", "separate halves"],
+    ["B", "Between your parents?", "look down"],
+    ["A", "Yeah. They stayed together for me.", "look at paper"],
+    ["A", "Guess who was standing in the middle.", "touch the seam"]
+  ]
+}
