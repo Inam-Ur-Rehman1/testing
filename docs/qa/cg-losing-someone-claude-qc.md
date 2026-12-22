@@ -36,6 +36,25 @@ Gate 2 is then re-run on the delivered MP4 (see the Gate 2 section).
    - Pinned comment: "Who do you miss the most right now?"
    - `config/social/cg-losing-someone-claude.txt` has all 5 sections, with zero #shorts and zero episode numbering.
 
-## Gate 2 (delivered master)
+## Gate 2 (delivered master): PASS
 
-Pending until the production render on merge.
+PR #153 was squash-merged at 4:45 PM PKT on Dec 22 (30942db). The production run "Deliver ready videos 153"
+(https://github.com/Inam-Ur-Rehman1/testing/actions/runs/51049218720) succeeded at 5:12 PM PKT.
+
+- **Artifact `daily-video-cg-losing-someone-claude`:**
+  - `cg-losing-someone-claude.mp4`: 11,060,907 bytes.
+  - `.json`: 348 bytes.
+  - `.txt`: 387 bytes, byte-identical to `config/social/cg-losing-someone-claude.txt`.
+  - `voice-licence.txt`: `cg-losing-someone-claude commercial:apache-2.0`.
+- **Stream specs: PASS.**
+  - Video: H.264 High, 1080x1920, 60/1 fps (constant), yuv420p, bt709 primaries / transfer / matrix, 62.600 s.
+  - Audio: AAC LC.
+- **Audio: PASS.** -13.9 LUFS integrated, -3.0 dBTP true peak, no dead silence over 1.5 s. Same as the local master.
+- **Speech: PASS.** `gate1_dialogue_check.py --mp4` on the delivered file: 37/37 words, 3 turns, longest 21 words.
+- **Picture: PASS.**
+  - blackdetect (≥ 1 s) and freezedetect (≥ 3 s) found nothing.
+  - A scrub every ~3 s matches the storyboard: title from frame 0, the photo card, phone down, face in hands, the chat
+    bubbles, the colour drain and the curled ending.
+  - "CoachFlow" is legible in every frame. No reference handles or watermarks, and no debug overlays.
+- **Metadata: PASS.** Zero `#shorts`, zero episode or part numbering, and zero alcohol or religion words in the `.json`
+  and `.txt`.
