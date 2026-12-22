@@ -1,0 +1,102 @@
+{
+  "model": "faster-whisper small.en int8",
+  "words": 213,
+  "lock_sha256": "bc8977cf67a9af27d760a64798af0b8c019bae82b908b55caf918e8e5791b062",
+  "results": [
+    {
+      "scene_id": "01",
+      "transcript": "Why are you here again? I had a good day today.",
+      "passed": true
+    },
+    {
+      "scene_id": "02",
+      "transcript": "I'm Grief, I was here this morning too when you laughed in the kitchen.",
+      "passed": true
+    },
+    {
+      "scene_id": "03",
+      "transcript": "I sounded just like my dad for a second I thought he was there.",
+      "passed": true
+    },
+    {
+      "scene_id": "04",
+      "transcript": "Then you turned around and saw the empty chair.",
+      "passed": true
+    },
+    {
+      "scene_id": "05",
+      "transcript": "I almost called my sister, then I put my phone away and went to work.",
+      "passed": true
+    },
+    {
+      "scene_id": "06",
+      "transcript": "What would you have told her if she picked up?",
+      "passed": true
+    },
+    {
+      "scene_id": "07",
+      "transcript": "that I finally got his laugh right. I spent years trying to copy it.",
+      "passed": true
+    },
+    {
+      "scene_id": "08",
+      "transcript": "What did he sound like when something was really funny?",
+      "passed": true
+    },
+    {
+      "scene_id": "09",
+      "transcript": "He tried to keep quiet, then he made this little noise through his nose.",
+      "passed": true
+    },
+    {
+      "scene_id": "10",
+      "transcript": "There it is, a smile, what happens when you let yourself finish the story.",
+      "passed": true
+    },
+    {
+      "scene_id": "11",
+      "transcript": "It hurts, I want to hear him do it again, just once.",
+      "passed": true
+    },
+    {
+      "scene_id": "12",
+      "transcript": "Let's sit here together for a little while.",
+      "passed": true
+    },
+    {
+      "scene_id": "13",
+      "transcript": "How long before I can tell that story without falling apart?",
+      "passed": true
+    },
+    {
+      "scene_id": "14",
+      "transcript": "I don't know, it's okay to tell it with tears in your eyes.",
+      "passed": true
+    },
+    {
+      "scene_id": "15",
+      "transcript": "What if I call my sister and ruin a good day for her?",
+      "passed": true
+    },
+    {
+      "scene_id": "16",
+      "transcript": "Maybe she's been waiting for someone to say his name out loud.",
+      "passed": true
+    },
+    {
+      "scene_id": "17",
+      "transcript": "She does the laugh even better than I do.",
+      "passed": true
+    },
+    {
+      "scene_id": "18",
+      "transcript": "Then let her try.",
+      "passed": true
+    },
+    {
+      "scene_id": "19",
+      "transcript": "I think I'll call her now.",
+      "passed": true
+    }
+  ]
+}
