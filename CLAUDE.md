@@ -347,6 +347,10 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   speakers A / B / C, <= 28 words per turn (a turn = consecutive lines by one speaker), no duplicate lines, no banned words,
   Whisper word match >= 0.96 with the DIFF opcodes printed. CI runs it after `diff`; #3, #4 and #5 (delivered before the rule,
   longest turns 30–36 words) are listed under `delivered_before_gate1_check` and skip only this check.
+- **CoachFlow Official.mp3 swap (owner, Dec 22 2026, 6:23 / 6:25 PM PKT):** a queued, not-yet-uploaded dialogue MP4 gets the locked
+  track audio-only with `/tmp/kvenv/bin/python scripts/swap-music.py config/fixtures/<id>.json <old.mp4> <CoachFlow Official.mp3>
+  <new.mp4>` (picture `-c:v copy`; dry Kokoro clips + the set's SFX rebuilt at their fixture times; music −20 dB under speech,
+  −13 dB in pauses (`--pause-db -5` for a near-silent montage), looped past 113.2 s; −14 LUFS, −3.5 dBFS limiter, AAC 256k 48 kHz).
 - **Content (owner, Dec 21 2026, 2:35 PM PKT):** zero drinks / alcohol and zero religious content (no religious holidays) in
   scripts, captions, metadata, props or music; the mug is plain and never named. All `cg-first-christmas-*` cuts are cancelled
   (Claude's was replaced by the secular `cg-first-year-without-him-claude`).
