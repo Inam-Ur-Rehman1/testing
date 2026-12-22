@@ -318,7 +318,9 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   (`SCENE_BUFFER` 0.3–0.5 s target, `END_TAIL` 1.5 s after the last). Never run the unit tests while a temporary `scripts.json` is in place (a voice test prunes
   `public/voiceovers` against it). **CI:** `.github/workflows/dialogue-gates.yml` re-runs `lock` (the committed locked
   JSON must match) and the per-clip `diff` on every PR that touches a voiced dialogue fixture, its script, its locked JSON or one
-  of its clips (no render, no artifact); the `--master` checks stay local because they need the rendered MP4.
+  of its clips (no render, no artifact); the `--master` checks stay local because they need the rendered MP4. It diffs against the
+  merge commit's first parent (`HEAD^1`), never the frozen `pull_request.base.sha` (PR #128, Dec 22), and skips the dialogues
+  delivered before the gates existed (`config/dialogue-gates-legacy.json`: #1 nobody-checks, #2 phone-only-rings).
 - **Content (owner, Dec 21 2026, 2:35 PM PKT):** zero drinks / alcohol and zero religious content (no religious holidays) in
   scripts, captions, metadata, props or music; the mug is plain and never named. All `cg-first-christmas-*` cuts are cancelled
   (Claude's was replaced by the secular `cg-first-year-without-him-claude`).

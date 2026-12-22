@@ -19,6 +19,7 @@ on:
       - config/locked/**
       - config/dark-lamp/**
       - config/pronunciation_map.json
+      - config/dialogue-gates-legacy.json
       - public/voiceovers/**
       - scripts/dialogue-gates.py
       - .github/workflows/dialogue-gates.yml
@@ -50,25 +51,33 @@ jobs:
       - name: Pick the dialogue fixtures to check
         id: pick
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+          IS_PR: ${{ github.event_name == 'pull_request' }}
           INPUT: ${{ github.event.inputs.fixtures }}
         run: |
+          # Diff against the merge commit's first parent (today's base), never pull_request.base.sha: that sha is frozen
+          # when the PR is opened or last synced, so on an older PR every later commit on main looked like part of the PR
+          # (PR #128, run 51003690886, re-checked every dialogue on main).
+          BASE=""
+          if [ "$IS_PR" = "true" ]; then BASE=$(git rev-parse HEAD^1); fi
           if [ -n "$INPUT" ]; then files="$INPUT"
           elif [ -n "$BASE" ]; then
-            files=$(git diff --name-only "$BASE"...HEAD -- 'config/fixtures/*.json' 'config/locked/*.json' 'config/dark-lamp/*.json' \
+            files=$(git diff --name-only "$BASE" HEAD -- 'config/fixtures/*.json' 'config/locked/*.json' 'config/dark-lamp/*.json' \
               | sed -E 's#config/(locked|dark-lamp)/#config/fixtures/#')
             # a re-voiced clip re-checks every fixture that plays it
-            for clip in $(git diff --name-only "$BASE"...HEAD -- 'public/voiceovers/*.mp3'); do
+            for clip in $(git diff --name-only "$BASE" HEAD -- 'public/voiceovers/*.mp3'); do
               files="$files $(grep -l "\"$(basename "$clip")\"" config/fixtures/*.json || true)"
             done
             # a new pronunciation-map entry (or gate change) re-checks every locked dialogue against it
-            if ! git diff --quiet "$BASE"...HEAD -- config/pronunciation_map.json scripts/dialogue-gates.py; then
+            if ! git diff --quiet "$BASE" HEAD -- config/pronunciation_map.json scripts/dialogue-gates.py; then
               files="$files $(ls config/locked/*.json | sed 's#config/locked/#config/fixtures/#')"
             fi
             files=$(echo $files | tr ' ' '\n' | sort -u)
           else files=$(grep -l '"set": "option7"' config/fixtures/*.json || true); fi
           keep=""
+          legacy=$(python3 -c "import json; print(' '.join(json.load(open('config/dialogue-gates-legacy.json'))['delivered_before_gates']))")
           for f in $files; do
+            id=$(basename "$f" .json)
+            if [[ " $legacy " == *" $id "* ]]; then echo "::notice::$id was delivered before the gates existed (config/dialogue-gates-legacy.json): skipped"; continue; fi
             [ -f "$f" ] && python3 -c "import json,sys; r=json.load(open('$f')).get('race',{}); sys.exit(0 if any(l.get('speaker') for l in r.get('voiceover') or []) else 1)" && keep="$keep $f"
           done
           echo "fixtures=$keep" >> "$GITHUB_OUTPUT"

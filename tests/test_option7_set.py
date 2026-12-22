@@ -214,6 +214,24 @@ class PronunciationBufferTests(unittest.TestCase):
         self.assertTrue(gates.buffer_failures(tight, 6.0))
 
 
+class DialogueGatesCiTests(unittest.TestCase):
+    """PR #128 / run 51003690886 (Dec 22 2026): the validator must diff against today's base, and skip the two dialogues
+    delivered before the gates existed."""
+
+    def test_diff_base_is_the_merge_parent_not_the_frozen_base_sha(self):
+        wf = (ROOT / ".github/workflows/dialogue-gates.yml").read_text(encoding="utf-8")
+        self.assertNotIn("github.event.pull_request.base.sha", wf)
+        self.assertIn("git rev-parse HEAD^1", wf)
+        self.assertNotIn('"$BASE"...HEAD', wf)
+
+    def test_legacy_list_holds_only_delivered_pre_gate_dialogues(self):
+        legacy = json.loads((ROOT / "config/dialogue-gates-legacy.json").read_text(encoding="utf-8"))["delivered_before_gates"]
+        self.assertEqual(set(legacy), {"cg-nobody-checks-claude", "cg-phone-only-rings-claude"})
+        for i in legacy:
+            self.assertFalse((ROOT / "config/locked" / f"{i}.json").exists(), i)
+        self.assertIn("dialogue-gates-legacy.json", (ROOT / ".github/workflows/dialogue-gates.yml").read_text(encoding="utf-8"))
+
+
 class SocialTxtTests(unittest.TestCase):
     """Owner rule Dec 21 4:44 PM PKT: <slug>.txt with TITLE / CAPTION / DESCRIPTION / HASHTAGS / PINNED COMMENT, zero #shorts,
     zero episode numbering, zero alcohol / religion; written next to <slug>.json by upload_meta.write."""
