@@ -2,7 +2,7 @@
   {
     "scene_id": 1,
     "speaker": "A",
-    "duration_sec": 3.3,
+    "duration_sec": 2.7,
     "tts_text": "Does this look like a normal smile?",
     "caption_text": "Does this look like a normal smile?",
     "visual_cue": "Hold a strained grin"
@@ -18,7 +18,7 @@
   {
     "scene_id": 3,
     "speaker": "A",
-    "duration_sec": 4.3,
+    "duration_sec": 3.9,
     "tts_text": "I feel weird today. I don't want to ruin the party.",
     "caption_text": "I feel weird today. I don't want to ruin the party.",
     "visual_cue": "Drop gaze"
@@ -26,7 +26,7 @@
   {
     "scene_id": 4,
     "speaker": "B",
-    "duration_sec": 3.1,
+    "duration_sec": 3.5,
     "tts_text": "Everybody feels weird some days. Even me.",
     "caption_text": "Everybody feels weird some days. Even me.",
     "visual_cue": "Open hand"
@@ -34,7 +34,7 @@
   {
     "scene_id": 5,
     "speaker": "A",
-    "duration_sec": 1.7,
+    "duration_sec": 1.5,
     "tts_text": "You look fine.",
     "caption_text": "You look fine.",
     "visual_cue": "Look up"
@@ -50,7 +50,7 @@
   {
     "scene_id": 7,
     "speaker": "A",
-    "duration_sec": 2.4,
+    "duration_sec": 2.1,
     "tts_text": "Can we just sit here instead?",
     "caption_text": "Can we just sit here instead?",
     "visual_cue": "Palm out"
@@ -66,7 +66,7 @@
   {
     "scene_id": 9,
     "speaker": "A",
-    "duration_sec": 1.7,
+    "duration_sec": 1.5,
     "tts_text": "No smiling?",
     "caption_text": "No smiling?",
     "visual_cue": "Glance sideways"
@@ -74,7 +74,7 @@
   {
     "scene_id": 10,
     "speaker": "B",
-    "duration_sec": 2.7,
+    "duration_sec": 3.0,
     "tts_text": "Only if it happens.",
     "caption_text": "Only if it happens.",
     "visual_cue": "Relax and smile together"

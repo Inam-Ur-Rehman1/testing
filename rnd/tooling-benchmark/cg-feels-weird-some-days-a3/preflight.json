@@ -1,0 +1,14 @@
+{
+  "script_sha256": "a3b8665ef72797ccf2281a212dd98abcc9fc9e7c596aefbb7d78bdc9a14e6564",
+  "audio_sha256": "a2e5c7e0096308feafa12d1026e094e4e870cbdcd41a63727da5f658e264bddd",
+  "seconds": 26.5,
+  "words": 58,
+  "wpm": 131.32,
+  "lufs": "-14.02",
+  "peak": "-4.51",
+  "silence_over_1_5s": false,
+  "caption_match": true,
+  "transcript": "Does this look like a normal smile? Why are you practicing a smile? I feel weird today. I don't want to ruin the party. Everybody feels weird some days, even me. You look fine. I've been sitting out here for 20 minutes practicing my laugh. Can we just sit here instead? Absolutely. No smiling. Only if it happens.",
+  "differences": [],
+  "isolated": []
+}
