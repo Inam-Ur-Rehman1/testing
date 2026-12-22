@@ -57,6 +57,14 @@ for i, ((start, end, speaker, text), words) in enumerate(zip(lines, phones, stri
         pos += len(word)+1
     starts.append(cues)
     print(i,round(speed,2),round(len(sample)/rate,2),cues,flush=True)
+# Suppress the short synthetic hiss before Liam starts speaking. Keep every word cue fixed.
+for start, _, speaker, _ in lines:
+    if speaker == "B":
+        at = round(start * rate)
+        cut = at + round((.15 if start in (39, 50, 73, 85) else .18) * rate)
+        voice[at:cut] = 0
+        voice[cut:cut+720] *= np.linspace(0, 1, 720)
+
 env = np.sqrt(np.mean(voice.reshape(-1,400)**2, axis=1))
 levels = np.clip(np.convolve(env,[.2,.6,.2],mode='same')*8,0,1)
 Path('sync.json').write_text(json.dumps(dict(starts=starts, mouth=np.rint(levels*15).astype(int).tolist())))
