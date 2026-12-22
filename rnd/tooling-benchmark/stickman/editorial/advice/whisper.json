@@ -1,0 +1,34 @@
+{
+  "sha256": "e07d0b33b1d084063298e818cb57b3424f383f4f55c5817084199c915e9ca90c",
+  "full": "Dad, what if I freeze at the interview again? What did I teach you? Plant both feet, take one slow breath. What comes next? Say the first word anyway. There you go, kid. I miss you, Dad.",
+  "turns": [
+    {
+      "scene_id": "01",
+      "text": "Dad, what if I freeze at the interview again?"
+    },
+    {
+      "scene_id": "02",
+      "text": "What did I teach you?"
+    },
+    {
+      "scene_id": "03",
+      "text": "Plant both feet, take one slow breath."
+    },
+    {
+      "scene_id": "04",
+      "text": "What comes next?"
+    },
+    {
+      "scene_id": "05",
+      "text": "Say the first word anyway."
+    },
+    {
+      "scene_id": "06",
+      "text": "There you go, kid."
+    },
+    {
+      "scene_id": "07",
+      "text": "I miss you, Dad."
+    }
+  ]
+}
