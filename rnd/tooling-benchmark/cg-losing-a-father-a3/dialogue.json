@@ -31,7 +31,7 @@
     {
       "turn": 5,
       "speaker": "A",
-      "text": "You started coughing halfway through. I promised her the whole story.",
+      "text": "You started coughing halfway through. She wants the whole story.",
       "sfx": ""
     },
     {
@@ -67,7 +67,7 @@
     {
       "turn": 11,
       "speaker": "A",
-      "text": "She doesn't play them anymore. She says the bear never answers her.",
+      "text": "She stopped listening last week. She says the bear never answers her.",
       "sfx": ""
     },
     {
@@ -85,7 +85,7 @@
     {
       "turn": 14,
       "speaker": "B",
-      "text": "And what did I say when you asked me that question?",
+      "text": "Remember my answer when you were a kid? What was it?",
       "sfx": ""
     },
     {
@@ -109,7 +109,7 @@
     {
       "turn": 18,
       "speaker": "B",
-      "text": "Could you trade ten minutes of your dinner break for bedtime?",
+      "text": "Could you call her during your dinner break at the shop?",
       "sfx": ""
     },
     {

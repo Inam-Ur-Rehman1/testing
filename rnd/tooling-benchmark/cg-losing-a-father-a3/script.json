@@ -35,8 +35,8 @@
     "scene_id": 5,
     "speaker": "A",
     "duration_sec": 5.0,
-    "tts_text": "You started coughing halfway through. I promised her the whole story.",
-    "caption_text": "You started coughing halfway through. I promised her the whole story.",
+    "tts_text": "You started coughing halfway through. She wants the whole story.",
+    "caption_text": "You started coughing halfway through. She wants the whole story.",
     "visual_cue": "Son lowers his eyes."
   },
   {
@@ -83,8 +83,8 @@
     "scene_id": 11,
     "speaker": "A",
     "duration_sec": 5.0,
-    "tts_text": "She doesn't play them anymore. She says the bear never answers her.",
-    "caption_text": "She doesn't play them anymore. She says the bear never answers her.",
+    "tts_text": "She stopped listening last week. She says the bear never answers her.",
+    "caption_text": "She stopped listening last week. She says the bear never answers her.",
     "visual_cue": "Son shakes his head."
   },
   {
@@ -107,8 +107,8 @@
     "scene_id": 14,
     "speaker": "B",
     "duration_sec": 5.0,
-    "tts_text": "And what did I say when you asked me that question?",
-    "caption_text": "And what did I say when you asked me that question?",
+    "tts_text": "Remember my answer when you were a kid? What was it?",
+    "caption_text": "Remember my answer when you were a kid? What was it?",
     "visual_cue": "Father waits."
   },
   {
@@ -139,8 +139,8 @@
     "scene_id": 18,
     "speaker": "B",
     "duration_sec": 5.0,
-    "tts_text": "Could you trade ten minutes of your dinner break for bedtime?",
-    "caption_text": "Could you trade ten minutes of your dinner break for bedtime?",
+    "tts_text": "Could you call her during your dinner break at the shop?",
+    "caption_text": "Could you call her during your dinner break at the shop?",
     "visual_cue": "Father offers an idea."
   },
   {
