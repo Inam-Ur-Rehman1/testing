@@ -1,0 +1,247 @@
+{
+  "id": "cg-talking-to-future-self-claude",
+  "source": "per-clip",
+  "model": "faster-whisper small.en int8",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "C",
+      "text": "Remember, kiddo, you only get one wish."
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "text": "and it can be anything I want."
+    },
+    {
+      "scene_id": "03",
+      "speaker": "C",
+      "text": "anything at all."
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "text": "Can I talk to someone, anybody?"
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "text": "I want to talk to me."
+    },
+    {
+      "scene_id": "06",
+      "speaker": "C",
+      "text": "You could just find a mirror."
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "text": "Nope, the big me, the grown-up me."
+    },
+    {
+      "scene_id": "08",
+      "speaker": "C",
+      "text": "But why?"
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "text": "to see if it gets better."
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "text": "Wait what? Oh, it's me."
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "text": "It's you."
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "text": "So then I'm us."
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "text": "I used my wish so I could talk to you. Well, to me, so I could see if things get better."
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "text": "Wait, really."
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "text": "Oh, sorry about the mess. The playroom always looks like this, no matter how often I tidy it."
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "text": "You have a playroom."
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "text": "Well, my kids do."
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "text": "Kids."
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "text": "Yeah, I've got four kids."
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "text": "What's that like?"
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "text": "It's the best. They're the best."
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "text": "I bet they're really happy."
+    },
+    {
+      "scene_id": "23",
+      "speaker": "B",
+      "text": "This Little One"
+    },
+    {
+      "scene_id": "24",
+      "speaker": "A",
+      "text": "Whoa, who's that?"
+    },
+    {
+      "scene_id": "25",
+      "speaker": "B",
+      "text": "That's my wife."
+    },
+    {
+      "scene_id": "26",
+      "speaker": "A",
+      "text": "I guess she likes you because you've got everything."
+    },
+    {
+      "scene_id": "27",
+      "speaker": "B",
+      "text": "When we met, I had nothing."
+    },
+    {
+      "scene_id": "28",
+      "speaker": "A",
+      "text": "That's amazing."
+    },
+    {
+      "scene_id": "29",
+      "speaker": "A",
+      "text": "You got your kids so many building sets."
+    },
+    {
+      "scene_id": "30",
+      "speaker": "B",
+      "text": "Those are in my office. They're all mine."
+    },
+    {
+      "scene_id": "31",
+      "speaker": "A",
+      "text": "Oh, I'm too old for blocks. I'm the man of the house now."
+    },
+    {
+      "scene_id": "32",
+      "speaker": "B",
+      "text": "Hey, some of those sets say 18 and up."
+    },
+    {
+      "scene_id": "33",
+      "speaker": "B",
+      "text": "Sorry, my kids get really loud sometimes."
+    },
+    {
+      "scene_id": "34",
+      "speaker": "A",
+      "text": "Are they going to get in trouble?"
+    },
+    {
+      "scene_id": "35",
+      "speaker": "B",
+      "text": "Why would they? No, no, they're just kids. Kids are supposed to be loud."
+    },
+    {
+      "scene_id": "36",
+      "speaker": "A",
+      "text": "I guess so."
+    },
+    {
+      "scene_id": "37",
+      "speaker": "B",
+      "text": "And this one, catch."
+    },
+    {
+      "scene_id": "38",
+      "speaker": "A",
+      "text": "Got it."
+    },
+    {
+      "scene_id": "39",
+      "speaker": "A",
+      "text": "I think it's time for me to go back."
+    },
+    {
+      "scene_id": "40",
+      "speaker": "B",
+      "text": "Oh, okay. Sorry if this didn't help much."
+    },
+    {
+      "scene_id": "41",
+      "speaker": "A",
+      "text": "No, it did."
+    },
+    {
+      "scene_id": "42",
+      "speaker": "B",
+      "text": "Do you have any questions?"
+    },
+    {
+      "scene_id": "43",
+      "speaker": "A",
+      "text": "When did you get to be a kid again?"
+    },
+    {
+      "scene_id": "44",
+      "speaker": "B",
+      "text": "when I decided I could."
+    },
+    {
+      "scene_id": "45",
+      "speaker": "A",
+      "text": "Oh, do you have any questions for me?"
+    },
+    {
+      "scene_id": "46",
+      "speaker": "B",
+      "text": "How's Dad?"
+    },
+    {
+      "scene_id": "47",
+      "speaker": "A",
+      "text": "Dad's good, he's really funny."
+    },
+    {
+      "scene_id": "48",
+      "speaker": "B",
+      "text": "Yeah, he really is."
+    }
+  ]
+}

@@ -230,12 +230,13 @@ def diff(video, master=None):
     import numpy as np
     from faster_whisper import WhisperModel
     model = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=4)
-    rows, fails = [], []
+    rows, fails, heard = [], [], []
     for i, l in enumerate(video["race"]["voiceover"]):
         f = os.path.join(ROOT, "public", "voiceovers", l["file"])
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
         segs, _ = model.transcribe(np.frombuffer(raw, np.float32), beam_size=5, language="en", condition_on_previous_text=False)
         asr = " ".join(s.text.strip() for s in segs)
+        heard.append({"scene_id": f"{i + 1:02d}", "speaker": l["speaker"], "text": asr})
         cap = caption_of(l)
         a, b, c = norm(l["text"]), norm(asr), norm(cap)
         ok = a == b and spoken(c) == spoken(a)  # speech word for word; the caption may differ only by contractions
@@ -250,6 +251,12 @@ def diff(video, master=None):
         out += ["## Master", "", *[f"- {x}" for x in m], ""]
         fails += mf
     out += ["## Result", "", "PASS" if not fails else "FAIL", "", *[f"- {x}" for x in fails]]
+    # the per-clip transcript for scripts/gate1_dialogue_check.py (owner, Dec 22 2026, 1:25 PM PKT)
+    wpath = os.path.join(ROOT, "docs", "qa", f"{video['id']}-whisper.json")
+    os.makedirs(os.path.dirname(wpath), exist_ok=True)
+    with open(wpath, "w", encoding="utf-8") as fh:
+        fh.write(json.dumps({"id": video["id"], "source": "per-clip", "model": "faster-whisper small.en int8", "scenes": heard},
+                            indent=2, ensure_ascii=False) + "\n")
     path = os.path.join(ROOT, "docs", "qa", f"{video['id']}-stage35.md")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:

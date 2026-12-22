@@ -328,6 +328,11 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   of its clips (no render, no artifact); the `--master` checks stay local because they need the rendered MP4. It diffs against the
   merge commit's first parent (`HEAD^1`), never the frozen `pull_request.base.sha` (PR #128, Dec 22), and skips the dialogues
   delivered before the gates existed (`config/dialogue-gates-legacy.json`: #1 nobody-checks, #2 phone-only-rings).
+  **Gate 1 dialogue check (owner, Dec 22 2026, 1:25 PM PKT):** `scripts/gate1_dialogue_check.py config/locked/<id>.json
+  docs/qa/<id>-whisper.json` (written by `diff`) after Stage 3.5, and `--mp4 output/<id>.mp4` on the master at Gate 2: >= 2 turns,
+  speakers A / B / C, <= 28 words per turn (a turn = consecutive lines by one speaker), no duplicate lines, no banned words,
+  Whisper word match >= 0.96 with the DIFF opcodes printed. CI runs it after `diff`; #3, #4 and #5 (delivered before the rule,
+  longest turns 30–36 words) are listed under `delivered_before_gate1_check` and skip only this check.
 - **Content (owner, Dec 21 2026, 2:35 PM PKT):** zero drinks / alcohol and zero religious content (no religious holidays) in
   scripts, captions, metadata, props or music; the mug is plain and never named. All `cg-first-christmas-*` cuts are cancelled
   (Claude's was replaced by the secular `cg-first-year-without-him-claude`).

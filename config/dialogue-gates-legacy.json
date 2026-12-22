@@ -1,7 +1,12 @@
 {
-  "about": "Dialogues delivered to Drive before the Stage 2.5 / 3.5 gates existed (owner rule Dec 21 2026, 3:38 PM PKT). Their masters are delivered or uploaded and are never re-rendered, so the CI validator skips them instead of failing every PR that happens to list them. A rebuild of one of these must take it off this list and pass every gate.",
+  "about": "Dialogues delivered to Drive before the Stage 2.5 / 3.5 gates existed (owner rule Dec 21 2026, 3:38 PM PKT). Their masters are delivered or uploaded and are never re-rendered, so the CI validator skips them instead of failing every PR that happens to list them. A rebuild of one of these must take it off this list and pass every gate. delivered_before_gate1_check: dialogues delivered before the Dec 22 1:25 PM PKT gate1_dialogue_check.py rule that pass every other gate; CI skips only that check for them (never re-render a delivered video).",
   "delivered_before_gates": {
     "cg-nobody-checks-claude": "Dark-Lamp #1, delivered Dec 21 (PR #125, pin 20261221-22); 0.61 s tail is under today's 1.5 s END_TAIL",
     "cg-phone-only-rings-claude": "Dark-Lamp #2, delivered Dec 21 1:59 PM PKT (PR #131, pin 20261222-22); Whisper variants on turns 2, 9 and 13 predate Stage 3.5"
+  },
+  "delivered_before_gate1_check": {
+    "cg-parents-fighting-claude": "Dark-Lamp #4, delivered Dec 21 (PR #140); turn 23 has 36 words, over the 28-word cap added by the owner's Dec 22 1:25 PM PKT gate1_dialogue_check.py rule (Whisper match 311/311)",
+    "cg-first-year-without-him-claude": "Dark-Lamp #3, delivered Dec 21 (PR #139); turn 18 has 30 words, over the 28-word cap added Dec 22 1:25 PM PKT (Whisper match 255/255)",
+    "cg-always-sorry-first-claude": "Dark-Lamp #5, delivered Dec 21 (PR #138); turn 26 has 36 words, over the 28-word cap added Dec 22 1:25 PM PKT (Whisper match 260/260)"
   }
 }

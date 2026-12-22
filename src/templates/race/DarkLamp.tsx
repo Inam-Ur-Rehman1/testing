@@ -432,12 +432,27 @@ const Subtitle: React.FC<{ r: RaceSpec; t: number; box?: Box }> = ({ r, t, box =
     <div style={{ position: "absolute", left: box.left, top: box.top, width: box.width, display: "flex", flexWrap: "wrap", justifyContent: "center", alignContent: "flex-start", columnGap: "0.26em", rowGap: 4, fontFamily: sans, fontWeight: 800, fontSize: box.size, lineHeight: 1.12, textAlign: "center", opacity: appear, transform: `translateY(${(1 - appear) * 6}px)` }}>
       {p.words.map((w, k) => {
         const on = t >= w.at - 0.02;
+        const br = k > 0 && k === wrapAt(p.words, box);
         const color = on ? (accentWord(r, w.text) ? "#f6c978" : l.speaker === "C" ? "#cfe8ff" : "#ffffff") : "rgba(150,150,150,0.55)";
-        return <span key={k} style={{ color, textShadow: "0 2px 10px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9)" }}>{w.text}</span>;
+        const span = <span key={k} style={{ color, textShadow: "0 2px 10px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9)" }}>{w.text}</span>;
+        return br ? <React.Fragment key={k}><div style={{ flexBasis: "100%", height: 0 }} />{span}</React.Fragment> : span;
       })}
     </div>
   );
 };
+
+// a phrase wider than one line of a wide box (the bottom caption band) breaks into two balanced lines itself, so the
+// browser never leaves one word alone on the second line ("Do you have any questions for / me?"); -1 = one line
+const WIDE_LINE_CHARS = 24;
+function wrapAt(ws: Word[], box: Box) {
+  if (box.width < 600 || width(ws) <= WIDE_LINE_CHARS) return -1;
+  let best = -1, cost = Infinity;
+  for (let k = 1; k < ws.length; k++) {
+    const c = Math.max(width(ws.slice(0, k)), width(ws.slice(k))) + (WEAK.has(bare(ws[k - 1].text)) ? 4 : 0);
+    if (c < cost) { cost = c; best = k; }
+  }
+  return best;
+}
 
 // ── the scene ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
@@ -711,7 +726,7 @@ const KID = 0.72;
 const KID_X = 330;
 const BIG_X = 742;
 const MUG_AT: P2 = [884, 1064];
-const STAR_HOME: P2 = [560, 650];
+const STAR_HOME: P2 = [515, 615]; // clear of the grown-up's head (centre 734, 690, r 112) and the shelf
 const BIG_LOOK: Look = { body: "#1d1c1b", head: "#22211f", rim: "#7a7064", lid: "#22211f", dir: -1 };
 const kidPt = ([x, y]: P2): P2 => [KID_X + (x - KID_X) * KID, GROUND + (y - GROUND) * KID];
 

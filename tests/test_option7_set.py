@@ -316,3 +316,43 @@ class VideoSevenPlayroomTests(unittest.TestCase):
         script = json.loads((ROOT / "config" / "dark-lamp" / f"{self.ID}.json").read_text(encoding="utf-8"))
         self.assertEqual(gates.pretts(script), [])
         self.assertEqual(gates.pretts(fixture(self.ID)), [])
+
+
+class GateOneDialogueCheckTests(unittest.TestCase):
+    """scripts/gate1_dialogue_check.py (owner directive, Dec 22 2026, 1:25 PM PKT)."""
+
+    def setUp(self):
+        g = importlib.util.spec_from_file_location("g1", ROOT / "scripts" / "gate1_dialogue_check.py")
+        self.g1 = importlib.util.module_from_spec(g)
+        g.loader.exec_module(self.g1)
+
+    def test_video_seven_passes_on_its_whisper_transcript(self):
+        locked = json.loads((ROOT / "config" / "locked" / "cg-talking-to-future-self-claude.json").read_text(encoding="utf-8"))
+        heard = json.loads((ROOT / "docs" / "qa" / "cg-talking-to-future-self-claude-whisper.json").read_text(encoding="utf-8"))
+        fails, _ = self.g1.check(locked, heard)
+        self.assertEqual(fails, [])
+
+    def test_each_rule_fails(self):
+        sc = lambda i, who, text: {"scene_id": f"{i:02d}", "speaker": who, "tts_text": text}
+        ok = [sc(1, "A", "Where were you last night?"), sc(2, "B", "Out walking. Just walking.")]
+        heard = {"text": "Where were you last night? Out walking. Just walking."}
+        self.assertEqual(self.g1.check({"scenes": ok}, heard)[0], [])
+        cases = [
+            [sc(1, "A", "Hello there friend.")],                                            # one turn
+            [ok[0], sc(2, "Z", "Out walking. Just walking.")],                               # unknown speaker
+            [ok[0], sc(2, "B", " ".join(["word"] * 29))],                                   # turn over 28 words
+            [ok[0], ok[1], sc(3, "A", "Where were you last night?")],                        # duplicate line
+            [ok[0], sc(2, "B", "I was at church.")],                                         # banned word
+        ]
+        for scenes in cases:
+            text = " ".join(s["tts_text"] for s in scenes)
+            self.assertTrue(self.g1.check({"scenes": scenes}, {"text": text})[0], scenes)
+        self.assertTrue(self.g1.check({"scenes": ok}, {"text": "Where were you? Out."})[0])  # Whisper match < 0.96
+
+    def test_pre_rule_deliveries_are_listed_and_ci_runs_the_check(self):
+        legacy = json.loads((ROOT / "config" / "dialogue-gates-legacy.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(legacy["delivered_before_gate1_check"]),
+                         {"cg-parents-fighting-claude", "cg-first-year-without-him-claude", "cg-always-sorry-first-claude"})
+        wf = (ROOT / ".github" / "workflows" / "dialogue-gates.yml").read_text(encoding="utf-8")
+        self.assertIn("scripts/gate1_dialogue_check.py", wf)
+        self.assertIn("delivered_before_gate1_check", wf)

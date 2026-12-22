@@ -22,6 +22,7 @@ on:
       - config/dialogue-gates-legacy.json
       - public/voiceovers/**
       - scripts/dialogue-gates.py
+      - scripts/gate1_dialogue_check.py
       - .github/workflows/dialogue-gates.yml
   workflow_dispatch:
     inputs:
@@ -109,6 +110,12 @@ jobs:
               git --no-pager diff --stat -- "config/locked/$id.json"; fail=1
             fi
             python3 scripts/dialogue-gates.py diff "$f" || fail=1
+            # owner, Dec 22 2026, 1:25 PM PKT: the automated Gate 1 dialogue check on the per-clip Whisper transcript
+            if python3 -c "import json,sys; sys.exit(0 if sys.argv[1] in json.load(open('config/dialogue-gates-legacy.json')).get('delivered_before_gate1_check', {}) else 1)" "$id"; then
+              echo "::notice::$id was delivered before gate1_dialogue_check.py existed (config/dialogue-gates-legacy.json): Gate 1 dialogue check skipped"
+            else
+              python3 scripts/gate1_dialogue_check.py "config/locked/$id.json" "docs/qa/$id-whisper.json" || fail=1
+            fi
             cat "docs/qa/$id-stage35.md" >> "$GITHUB_STEP_SUMMARY"
             echo "::endgroup::"
           done
