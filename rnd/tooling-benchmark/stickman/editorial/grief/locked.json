@@ -1,0 +1,223 @@
+{
+  "seconds": 104,
+  "cup": "A",
+  "sips": [
+    6,
+    40,
+    74
+  ],
+  "setting": "Option 7. Two seated figures, green pendant, CoachFlow brass plaque, tiled wall, plain mug and folder.",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "start": 0,
+      "duration_sec": 5,
+      "speaker": "A",
+      "tts_text": "Why are you here again? I had a good day today.",
+      "caption_text": "Why are you here again? I had a good day today.",
+      "visual_cue": "A speaks at the desk. A's brows knit, a firmer open palm",
+      "acts": [
+        "protest"
+      ]
+    },
+    {
+      "scene_id": "02",
+      "start": 5,
+      "duration_sec": 6,
+      "speaker": "B",
+      "tts_text": "I'm grief. I was here this morning too, when you laughed in the kitchen.",
+      "caption_text": "I'm grief. I was here this morning too, when you laughed in the kitchen.",
+      "visual_cue": "B speaks at the desk.  A lifts mug at 6s and sips at 6.98s.",
+      "acts": []
+    },
+    {
+      "scene_id": "03",
+      "start": 11,
+      "duration_sec": 6,
+      "speaker": "A",
+      "tts_text": "I sounded just like my dad. For a second I thought he was there.",
+      "caption_text": "I sounded just like my dad. For a second I thought he was there.",
+      "visual_cue": "A speaks at the desk. A's sad face starts",
+      "acts": [
+        "sad"
+      ]
+    },
+    {
+      "scene_id": "04",
+      "start": 17,
+      "duration_sec": 5,
+      "speaker": "B",
+      "tts_text": "And then you turned around and saw the empty chair.",
+      "caption_text": "And then you turned around and saw the empty chair.",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "05",
+      "start": 22,
+      "duration_sec": 6,
+      "speaker": "A",
+      "tts_text": "I almost called my sister. Then I put my phone away and went to work.",
+      "caption_text": "I almost called my sister. Then I put my phone away and went to work.",
+      "visual_cue": "A speaks at the desk. A's gesture hand sinks to the desk",
+      "acts": [
+        "lower"
+      ]
+    },
+    {
+      "scene_id": "06",
+      "start": 28,
+      "duration_sec": 5,
+      "speaker": "B",
+      "tts_text": "What would you have told her if she picked up?",
+      "caption_text": "What would you have told her if she picked up?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "07",
+      "start": 33,
+      "duration_sec": 6,
+      "speaker": "A",
+      "tts_text": "That I finally got his laugh right. I spent years trying to copy it.",
+      "caption_text": "That I finally got his laugh right. I spent years trying to copy it.",
+      "visual_cue": "A speaks at the desk. A's open hand comes back up",
+      "acts": [
+        "raise"
+      ]
+    },
+    {
+      "scene_id": "08",
+      "start": 39,
+      "duration_sec": 5,
+      "speaker": "B",
+      "tts_text": "What did he sound like when something was really funny?",
+      "caption_text": "What did he sound like when something was really funny?",
+      "visual_cue": "B speaks at the desk.  A lifts mug at 40s and sips at 40.98s.",
+      "acts": []
+    },
+    {
+      "scene_id": "09",
+      "start": 44,
+      "duration_sec": 6,
+      "speaker": "A",
+      "tts_text": "He tried to keep quiet. Then he made this little noise through his nose.",
+      "caption_text": "He tried to keep quiet. Then he made this little noise through his nose.",
+      "visual_cue": "A speaks at the desk. a brief small smile on A",
+      "acts": [
+        "smile"
+      ]
+    },
+    {
+      "scene_id": "10",
+      "start": 50,
+      "duration_sec": 6,
+      "speaker": "B",
+      "tts_text": "I can see you smiling. What happens when you let yourself finish the story?",
+      "caption_text": "I can see you smiling. What happens when you let yourself finish the story?",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "11",
+      "start": 56,
+      "duration_sec": 6,
+      "speaker": "A",
+      "tts_text": "It hurts. I want to hear him do it again, just once.",
+      "caption_text": "It hurts. I want to hear him do it again, just once.",
+      "visual_cue": "A speaks at the desk. A looks down at the desk. a tear wells in A's eye and rolls",
+      "acts": [
+        "lookdown",
+        "tear"
+      ]
+    },
+    {
+      "scene_id": "12",
+      "start": 62,
+      "duration_sec": 5,
+      "speaker": "B",
+      "tts_text": "I know. We can sit here for a little while.",
+      "caption_text": "I know. We can sit here for a little while.",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "13",
+      "start": 67,
+      "duration_sec": 6,
+      "speaker": "A",
+      "tts_text": "How long before I can tell that story without falling apart?",
+      "caption_text": "How long before I can tell that story without falling apart?",
+      "visual_cue": "A speaks at the desk. A looks up, puzzled",
+      "acts": [
+        "lookup"
+      ]
+    },
+    {
+      "scene_id": "14",
+      "start": 73,
+      "duration_sec": 6,
+      "speaker": "B",
+      "tts_text": "I don't know. You can tell it with tears in your eyes too.",
+      "caption_text": "I don't know. You can tell it with tears in your eyes too.",
+      "visual_cue": "B speaks at the desk.  A lifts mug at 74s and sips at 74.98s.",
+      "acts": []
+    },
+    {
+      "scene_id": "15",
+      "start": 79,
+      "duration_sec": 6,
+      "speaker": "A",
+      "tts_text": "What if I call my sister and ruin a good day for her?",
+      "caption_text": "What if I call my sister and ruin a good day for her?",
+      "visual_cue": "A speaks at the desk. A's shoulders drop",
+      "acts": [
+        "sigh"
+      ]
+    },
+    {
+      "scene_id": "16",
+      "start": 85,
+      "duration_sec": 6,
+      "speaker": "B",
+      "tts_text": "Maybe she's been waiting for someone to say his name out loud.",
+      "caption_text": "Maybe she's been waiting for someone to say his name out loud.",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "17",
+      "start": 91,
+      "duration_sec": 5,
+      "speaker": "A",
+      "tts_text": "She does the laugh even better than I do.",
+      "caption_text": "She does the laugh even better than I do.",
+      "visual_cue": "A speaks at the desk. A settles",
+      "acts": [
+        "calm"
+      ]
+    },
+    {
+      "scene_id": "18",
+      "start": 96,
+      "duration_sec": 3,
+      "speaker": "B",
+      "tts_text": "Then let her try.",
+      "caption_text": "Then let her try.",
+      "visual_cue": "B speaks at the desk. ",
+      "acts": []
+    },
+    {
+      "scene_id": "19",
+      "start": 99,
+      "duration_sec": 5,
+      "speaker": "A",
+      "tts_text": "I think I'll call her now.",
+      "caption_text": "I think I'll call her now.",
+      "visual_cue": "A speaks at the desk. both smile, A's eyes soften",
+      "acts": [
+        "relief"
+      ]
+    }
+  ]
+}
