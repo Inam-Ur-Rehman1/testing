@@ -1,0 +1,14 @@
+{
+  "script_sha256": "908269c68c6066ad264befbc36ff48e9cf85133599a7eb70f67a29619d34d260",
+  "audio_sha256": "afa3eea2b90d20608559ba15e0e647efbca97d9b1a575a8f6062548fafc19cae",
+  "seconds": 68.0,
+  "words": 146,
+  "wpm": 128.82,
+  "lufs": "-13.99",
+  "peak": "-4.45",
+  "silence_over_1_5s": false,
+  "caption_match": true,
+  "transcript": "Dad, can you squeeze my hand again? That's the third time you've asked me. When the hospital called, I couldn't remember the last time we hugged. First day of high school, by the front gate. You opened your arms, I walked right past you. Your friends were watching. Then you stopped coming to my games, I thought you were mad at me. I watched every game from the parking lot. You were there. You missed both free throws and kicked the bench. I thought nobody saw that. I figured you needed space, so I kept giving you more. Last night you left dinner outside my door. I heard you stand there. I wanted to knock. I didn't. I was sitting on the floor on the other side, hoping you would. What do we do now? Can I have that hug from high school? Come here kid.",
+  "differences": [],
+  "isolated": []
+}
