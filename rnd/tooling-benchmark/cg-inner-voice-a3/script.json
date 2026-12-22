@@ -1,0 +1,138 @@
+[
+  {
+    "scene_id": 1,
+    "speaker": "A",
+    "duration_sec": 4.0,
+    "tts_text": "I got rejected again. Same job. Third year in a row.",
+    "caption_text": "I got rejected again. Same job. Third year in a row.",
+    "visual_cue": "Shoulders down"
+  },
+  {
+    "scene_id": 2,
+    "speaker": "B",
+    "duration_sec": 1.8,
+    "tts_text": "What did they say?",
+    "caption_text": "What did they say?",
+    "visual_cue": "Lean in"
+  },
+  {
+    "scene_id": 3,
+    "speaker": "A",
+    "duration_sec": 2.6,
+    "tts_text": "They want somebody with more experience.",
+    "caption_text": "They want somebody with more experience.",
+    "visual_cue": "Look away"
+  },
+  {
+    "scene_id": 4,
+    "speaker": "B",
+    "duration_sec": 2.3,
+    "tts_text": "Let me see the email.",
+    "caption_text": "Let me see the email.",
+    "visual_cue": "Open palm"
+  },
+  {
+    "scene_id": 5,
+    "speaker": "A",
+    "duration_sec": 2.8,
+    "tts_text": "I already know what it says.",
+    "caption_text": "I already know what it says.",
+    "visual_cue": "Avoid eye contact"
+  },
+  {
+    "scene_id": 6,
+    "speaker": "B",
+    "duration_sec": 2.3,
+    "tts_text": "Then why are you hiding it?",
+    "caption_text": "Then why are you hiding it?",
+    "visual_cue": "Lean closer"
+  },
+  {
+    "scene_id": 7,
+    "speaker": "A",
+    "duration_sec": 5.2,
+    "tts_text": "Everybody I know is moving up. I'm still editing my cover letter at midnight.",
+    "caption_text": "Everybody I know is moving up. I'm still editing my cover letter at midnight.",
+    "visual_cue": "Sink forward"
+  },
+  {
+    "scene_id": 8,
+    "speaker": "B",
+    "duration_sec": 2.3,
+    "tts_text": "Read me the first line.",
+    "caption_text": "Read me the first line.",
+    "visual_cue": "Wait"
+  },
+  {
+    "scene_id": 9,
+    "speaker": "A",
+    "duration_sec": 3.3,
+    "tts_text": "Dear hiring manager, I'm writing to apply.",
+    "caption_text": "Dear hiring manager, I'm writing to apply.",
+    "visual_cue": "Glance down"
+  },
+  {
+    "scene_id": 10,
+    "speaker": "B",
+    "duration_sec": 3.4,
+    "tts_text": "That's your email. You never sent it.",
+    "caption_text": "That's your email. You never sent it.",
+    "visual_cue": "Gesture to draft"
+  },
+  {
+    "scene_id": 11,
+    "speaker": "A",
+    "duration_sec": 3.7,
+    "tts_text": "If I send it and they say no, that's it.",
+    "caption_text": "If I send it and they say no, that's it.",
+    "visual_cue": "Pull back"
+  },
+  {
+    "scene_id": 12,
+    "speaker": "B",
+    "duration_sec": 4.3,
+    "tts_text": "So you said no for them. Three years in a row.",
+    "caption_text": "So you said no for them. Three years in a row.",
+    "visual_cue": "Hold eye contact"
+  },
+  {
+    "scene_id": 13,
+    "speaker": "A",
+    "duration_sec": 3.2,
+    "tts_text": "I'm scared they'll tell me I'm not good enough.",
+    "caption_text": "I'm scared they'll tell me I'm not good enough.",
+    "visual_cue": "Chin drops"
+  },
+  {
+    "scene_id": 14,
+    "speaker": "B",
+    "duration_sec": 4.1,
+    "tts_text": "I'm your inner voice. Why do I get their vote?",
+    "caption_text": "I'm your inner voice. Why do I get their vote?",
+    "visual_cue": "Open palm"
+  },
+  {
+    "scene_id": 15,
+    "speaker": "A",
+    "duration_sec": 2.2,
+    "tts_text": "You sound just like me.",
+    "caption_text": "You sound just like me.",
+    "visual_cue": "Look up"
+  },
+  {
+    "scene_id": 16,
+    "speaker": "B",
+    "duration_sec": 1.7,
+    "tts_text": "I get that a lot.",
+    "caption_text": "I get that a lot.",
+    "visual_cue": "Small smile"
+  },
+  {
+    "scene_id": 17,
+    "speaker": "A",
+    "duration_sec": 4.8,
+    "tts_text": "I sent it. Now they have to reject me themselves.",
+    "caption_text": "I sent it. Now they have to reject me themselves.",
+    "visual_cue": "Press send and smile"
+  }
+]

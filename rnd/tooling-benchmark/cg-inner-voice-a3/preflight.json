@@ -1,0 +1,14 @@
+{
+  "script_sha256": "547791e2fa554d3580ad7c29000a1fc845b79674f3396befeb2c7caa592cbed2",
+  "audio_sha256": "75926b43f0cf34a8ce24377130dd957541cc507e487935dae458ad76a897da94",
+  "seconds": 54.0,
+  "words": 131,
+  "wpm": 145.56,
+  "lufs": "-13.99",
+  "peak": "-4.47",
+  "silence_over_1_5s": false,
+  "caption_match": true,
+  "transcript": "I got rejected again, same job, third year in a row. What did they say? They want somebody with more experience. Let me see the email. I already know what it says. Then why are you hiding it? Everybody I know is moving up. I'm still editing my cover letter at midnight. Read me the first line. Dear hiring manager, I'm writing to apply. That's your email. You never sent it. If I send it and they say no, that's it. So you said no for them. Three years in a row. I'm scared they'll tell me I'm not good enough. I'm your inner voice. Why do I get their vote? You sound just like me. I get that a lot. I sent it. Now they have to reject me themselves.",
+  "differences": [],
+  "isolated": []
+}
