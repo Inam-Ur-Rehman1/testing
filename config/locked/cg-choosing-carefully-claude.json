@@ -1,0 +1,276 @@
+{
+  "id": "cg-choosing-carefully-claude",
+  "reference": null,
+  "seconds": 120.0,
+  "set": "kitchen",
+  "cup": "B",
+  "sips": [
+    72.38
+  ],
+  "pace": {
+    "words": 290,
+    "speech_sec": 107.59,
+    "wpm": 161.7,
+    "target_wpm": 140,
+    "runtime_wpm": 145.0
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 14,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.39,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "start": 0.4,
+      "duration_sec": 4.13,
+      "tts_text": "So, are you seeing anybody yet? It's been almost a year.",
+      "caption_text": "So are you seeing anybody yet It's been almost a year",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "start": 4.92,
+      "duration_sec": 4.08,
+      "tts_text": "Single sounds so sad. I prefer to call it drama-free.",
+      "caption_text": "Single sounds so sad I prefer to call it drama-free",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "start": 9.39,
+      "duration_sec": 4.15,
+      "tts_text": "Drama-free? Single makes it sound like you're missing something.",
+      "caption_text": "Drama-free Single makes it sound like you're missing something",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "start": 13.93,
+      "duration_sec": 4.68,
+      "tts_text": "I am missing something. A few specific problems I never want back.",
+      "caption_text": "I am missing something A few specific problems I never want back",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "start": 19.0,
+      "duration_sec": 2.3,
+      "tts_text": "Like what? Sounds like a list.",
+      "caption_text": "Like what Sounds like a list",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "start": 21.69,
+      "duration_sec": 4.21,
+      "tts_text": "Nobody ruins my morning with a suspicious text anymore.",
+      "caption_text": "Nobody ruins my morning with a suspicious text anymore",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "start": 26.29,
+      "duration_sec": 4.91,
+      "tts_text": "Speaking of which, your ex just followed a personal trainer from Miami.",
+      "caption_text": "Speaking of which your ex just followed a personal trainer from Miami",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "start": 31.59,
+      "duration_sec": 3.68,
+      "tts_text": "See? That used to be my whole evening. Now it's yours.",
+      "caption_text": "See That used to be my whole evening Now it's yours",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "start": 35.66,
+      "duration_sec": 3.84,
+      "tts_text": "He also posted that he sleeps great these days.",
+      "caption_text": "He also posted that he sleeps great these days",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "start": 39.89,
+      "duration_sec": 4.91,
+      "tts_text": "Good for him. He'd tell me to sleep, then give me seventeen reasons not to.",
+      "caption_text": "Good for him He'd tell me to sleep then give me seventeen reasons not to",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "start": 45.19,
+      "duration_sec": 5.51,
+      "tts_text": "Okay, forget him. My friend from work is single, funny, and he cooks. Friday?",
+      "caption_text": "Okay forget him My friend from work is single funny and he cooks Friday",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "start": 51.09,
+      "duration_sec": 6.11,
+      "tts_text": "My evenings are peaceful. My appetite is steady. My screen time isn't detective work.",
+      "caption_text": "My evenings are peaceful My appetite is steady My screen time isn't detective work",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "start": 57.59,
+      "duration_sec": 4.88,
+      "tts_text": "People keep asking me if you're seeing anybody. What do I tell them?",
+      "caption_text": "People keep asking me if you're seeing anybody What do I tell them",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "start": 62.86,
+      "duration_sec": 3.94,
+      "tts_text": "Tell them I'm seeing big improvements in my quality of life.",
+      "caption_text": "Tell them I'm seeing big improvements in my quality of life",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.45
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "start": 67.25,
+      "duration_sec": 4.39,
+      "tts_text": "You joke. But I worry you'll wake up alone with nobody to blame.",
+      "caption_text": "You joke But I worry you'll wake up alone with nobody to blame",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's sad face starts",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "start": 72.03,
+      "duration_sec": 5.15,
+      "tts_text": "That's the beautiful part. If my day goes wrong, it's probably my own fault.",
+      "caption_text": "That's the beautiful part If my day goes wrong it's probably my own fault",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles; B sips from the plain mug at 72.38 s (sip SFX 73.36 s)",
+      "buffer_sec": 1.19
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "start": 78.37,
+      "duration_sec": 5.28,
+      "tts_text": "So you spill something, forget an appointment, waste money on something silly.",
+      "caption_text": "So you spill something forget an appointment waste money on something silly",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "start": 84.04,
+      "duration_sec": 4.21,
+      "tts_text": "Sure. But I'm not at work decoding what do whatever you want means.",
+      "caption_text": "Sure But I'm not at work decoding what do whatever you want means",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.45
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "start": 88.7,
+      "duration_sec": 4.75,
+      "tts_text": "Honestly, I got one of those this morning. I still don't know the answer.",
+      "caption_text": "Honestly I got one of those this morning I still don't know the answer",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks down at the desk",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "start": 93.84,
+      "duration_sec": 5.17,
+      "tts_text": "I spent whole evenings on one argument. Now I paint, and I sleep by ten.",
+      "caption_text": "I spent whole evenings on one argument Now I paint and I sleep by ten",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "start": 99.4,
+      "duration_sec": 2.53,
+      "tts_text": "You were always a night owl, though.",
+      "caption_text": "You were always a night owl though",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "start": 102.32,
+      "duration_sec": 4.23,
+      "tts_text": "Turns out I wasn't. I was just dating someone who kept me up.",
+      "caption_text": "Turns out I wasn't I was just dating someone who kept me up",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "23",
+      "speaker": "B",
+      "start": 106.94,
+      "duration_sec": 4.41,
+      "tts_text": "So you've given up on love? No travel buddy, no dinner for two?",
+      "caption_text": "So you've given up on love No travel buddy no dinner for two",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.45
+    },
+    {
+      "scene_id": "24",
+      "speaker": "A",
+      "start": 111.8,
+      "duration_sec": 6.14,
+      "tts_text": "I still believe in love. I just like my new blood pressure. So this time, I choose carefully.",
+      "caption_text": "I still believe in love I just like my new blood pressure So this time I choose carefully",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; both smile, A's eyes soften",
+      "buffer_sec": 2.06
+    }
+  ]
+}

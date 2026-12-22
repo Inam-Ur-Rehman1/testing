@@ -505,6 +505,65 @@ class VideoTenGateTests(unittest.TestCase):
         self.assertEqual(g1.check(locked, heard)[0], [])
 
 
+class VideoElevenKitchenTests(unittest.TestCase):
+    """Video #11 cg-choosing-carefully-claude (Gemini Live Sync Dec 22 2026, 11:10 PM PKT): Claude Code's @davi87dp reference
+    #3 (Dg5ge15yYbm, a one-person monologue on being single) built to the owner's Peak 120 s 6-act standard with CoachFlow
+    Official.mp3, on the new "kitchen" set (a CoachFlow chalkboard and a kitchen timer that rings as the last line ends)."""
+    ID = "cg-choosing-carefully-claude"
+
+    def test_peak_120_six_act_shape(self):
+        v = fixture(self.ID)
+        self.assertEqual(v["original"]["adapted_from"]["id"], "Dg5ge15yYbm")
+        self.assertEqual(race_studio.runtime_failures(v), [])
+        lines = v["race"]["voiceover"]
+        self.assertTrue(20 <= len(lines) <= 24)
+        self.assertTrue(all(a["speaker"] != b["speaker"] for a, b in zip(lines, lines[1:])))
+        words = [len(l["text"].split()) for l in lines]
+        self.assertTrue(260 <= sum(words) <= 310, sum(words))
+        self.assertLessEqual(max(words), 28)
+        self.assertGreaterEqual(v["race"]["seconds"] - (lines[-1]["at"] + lines[-1]["dur"]), 2.0)
+        # the opening question comes back mid-video, and the hero closes on the reference payoff
+        self.assertIn("seeing anybody", lines[0]["text"].lower())
+        self.assertIn("seeing anybody", lines[12]["text"].lower())
+        self.assertEqual(lines[-1]["speaker"], "A")
+        self.assertIn("choose carefully", lines[-1]["text"].lower())
+
+    def test_one_listener_sip_by_b_in_turn_sixteen(self):
+        v = fixture(self.ID)
+        r = v["race"]
+        self.assertEqual((r["set"], r["cup"]), ("kitchen", "B"))
+        l16 = r["voiceover"][15]
+        self.assertEqual(l16["speaker"], "A")
+        self.assertEqual(len(r["sips"]), 1)
+        self.assertTrue(l16["at"] <= r["sips"][0] <= l16["at"] + l16["dur"])
+        self.assertEqual(race_studio.sip_failures(v), [])
+
+    def test_kitchen_set_and_content_rule(self):
+        tsx = (ROOT / "src" / "templates" / "race" / "Kitchen.tsx").read_text(encoding="utf-8")
+        self.assertIn(">CoachFlow</text>", tsx)
+        self.assertIn('r.set === "kitchen"', (ROOT / "src" / "templates" / "race" / "DarkLamp.tsx").read_text(encoding="utf-8"))
+        self.assertIn('"cg-choosing-carefully-claude": darkLamp', (ROOT / "src" / "templates" / "race" / "RaceStudio.tsx").read_text(encoding="utf-8"))
+        v = fixture(self.ID)
+        self.assertTrue(v["race"]["music"]["official"])
+        self.assertEqual(race_studio.music_pool_failures(v), [])
+        text = " ".join(l["text"].lower() for l in v["race"]["voiceover"])
+        for word in ("coffee", "wine", "drink", "evil"):  # the reference's drink and its catchphrase are not used
+            self.assertNotIn(word, text)
+
+    def test_gate_one_on_the_clip_transcript(self):
+        g = importlib.util.spec_from_file_location("g1v11", ROOT / "scripts" / "gate1_dialogue_check.py")
+        g1 = importlib.util.module_from_spec(g)
+        g.loader.exec_module(g1)
+        gd = importlib.util.spec_from_file_location("dg11", ROOT / "scripts" / "dialogue-gates.py")
+        gates = importlib.util.module_from_spec(gd)
+        gd.loader.exec_module(gates)
+        script = json.loads((ROOT / "config" / "dark-lamp" / f"{self.ID}.json").read_text(encoding="utf-8"))
+        self.assertEqual(gates.pretts(script), [])
+        locked = json.loads((ROOT / "config" / "locked" / f"{self.ID}.json").read_text(encoding="utf-8"))
+        heard = json.loads((ROOT / "docs" / "qa" / f"{self.ID}-whisper.json").read_text(encoding="utf-8"))
+        self.assertEqual(g1.check(locked, heard)[0], [])
+
+
 class GateOneDialogueCheckTests(unittest.TestCase):
     """scripts/gate1_dialogue_check.py (owner directive, Dec 22 2026, 1:25 PM PKT)."""
 

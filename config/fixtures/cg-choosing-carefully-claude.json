@@ -1,0 +1,1975 @@
+{
+  "id": "cg-choosing-carefully-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-choosing-carefully-claude.mp3",
+  "title": "CHOOSING CAREFULLY",
+  "original": {
+    "assigned_by": "gemini",
+    "at": "2026-12-22T23:10+05:00",
+    "seconds": [
+      118,
+      122
+    ],
+    "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+    "adapted_from": {
+      "id": "Dg5ge15yYbm",
+      "platform": "instagram",
+      "creator": "@davi87dp",
+      "seconds": 90.68,
+      "note": "a one-person talking-head monologue; its beats (single is the wrong word for it, not missing anything but a few specific problems, no suspicious morning texts, the ex following a trainer from Miami, told to sleep plus seventeen reasons not to, peaceful evenings / steady appetite / screen time that is no longer detective work, people asking if I'm seeing anybody answered with quality-of-life improvements, a bad day is now my own fault (spills, appointments, money), no decoding 'do whatever you want' at work, whole evenings on one unresolved argument replaced by hobbies and sleep, not a night owl after all, still believing in love but keeping the new blood pressure, so choosing more carefully) are kept in order and rewritten as a two-person dialogue in our own words"
+    }
+  },
+  "race": {
+    "layout": "cg-choosing-carefully-claude",
+    "seconds": 120.0,
+    "header": "",
+    "finish": 115.0,
+    "prompt_at": 115.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2211,
+      "track": "score-cg-choosing-carefully-claude.mp3",
+      "official": true
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.3,
+    "accent": [
+      "drama-free",
+      "missing",
+      "peaceful",
+      "improvements",
+      "fault",
+      "paint",
+      "sleep",
+      "love",
+      "carefully"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "B",
+        "text": "So, are you seeing anybody yet? It's been almost a year.",
+        "file": "choosing-01.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.13,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "4620efe7cdcb",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.4
+          ],
+          [
+            "are",
+            0.438,
+            0.525
+          ],
+          [
+            "you",
+            0.525,
+            0.662
+          ],
+          [
+            "seeing",
+            0.662,
+            1.037
+          ],
+          [
+            "anybody",
+            1.037,
+            1.65
+          ],
+          [
+            "yet",
+            1.65,
+            2.15
+          ],
+          [
+            "It's",
+            2.25,
+            2.425
+          ],
+          [
+            "been",
+            2.425,
+            2.65
+          ],
+          [
+            "almost",
+            2.65,
+            3.125
+          ],
+          [
+            "a",
+            3.125,
+            3.25
+          ],
+          [
+            "year",
+            3.25,
+            3.95
+          ]
+        ]
+      },
+      {
+        "at": 4.92,
+        "speaker": "A",
+        "text": "Single sounds so sad. I prefer to call it drama-free.",
+        "file": "choosing-02.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.08,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e1ad0c1d1770",
+        "words": [
+          [
+            "Single",
+            0.15,
+            0.512
+          ],
+          [
+            "sounds",
+            0.512,
+            0.95
+          ],
+          [
+            "so",
+            0.95,
+            1.225
+          ],
+          [
+            "sad",
+            1.225,
+            1.85
+          ],
+          [
+            "I",
+            1.975,
+            2.125
+          ],
+          [
+            "prefer",
+            2.125,
+            2.487
+          ],
+          [
+            "to",
+            2.487,
+            2.575
+          ],
+          [
+            "call",
+            2.575,
+            2.812
+          ],
+          [
+            "it",
+            2.812,
+            2.9
+          ],
+          [
+            "drama-free",
+            2.9,
+            3.875
+          ]
+        ]
+      },
+      {
+        "at": 9.39,
+        "speaker": "B",
+        "text": "Drama-free? Single makes it sound like you're missing something.",
+        "file": "choosing-03.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.15,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "30866037c9a3",
+        "words": [
+          [
+            "Drama-free",
+            0.15,
+            1.0
+          ],
+          [
+            "Single",
+            1.125,
+            1.55
+          ],
+          [
+            "makes",
+            1.55,
+            1.825
+          ],
+          [
+            "it",
+            1.825,
+            1.988
+          ],
+          [
+            "sound",
+            1.988,
+            2.425
+          ],
+          [
+            "like",
+            2.425,
+            2.625
+          ],
+          [
+            "you're",
+            2.625,
+            2.8
+          ],
+          [
+            "missing",
+            2.8,
+            3.15
+          ],
+          [
+            "something",
+            3.15,
+            3.975
+          ]
+        ]
+      },
+      {
+        "at": 13.93,
+        "speaker": "A",
+        "text": "I am missing something. A few specific problems I never want back.",
+        "file": "choosing-04.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 4.68,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "3a25cd354736",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.3
+          ],
+          [
+            "am",
+            0.3,
+            0.45
+          ],
+          [
+            "missing",
+            0.45,
+            0.788
+          ],
+          [
+            "something",
+            0.788,
+            1.55
+          ],
+          [
+            "A",
+            1.688,
+            1.813
+          ],
+          [
+            "few",
+            1.813,
+            2.125
+          ],
+          [
+            "specific",
+            2.125,
+            2.625
+          ],
+          [
+            "problems",
+            2.625,
+            3.175
+          ],
+          [
+            "I",
+            3.175,
+            3.325
+          ],
+          [
+            "never",
+            3.325,
+            3.625
+          ],
+          [
+            "want",
+            3.625,
+            3.85
+          ],
+          [
+            "back",
+            3.85,
+            4.475
+          ]
+        ]
+      },
+      {
+        "at": 19.0,
+        "speaker": "B",
+        "text": "Like what? Sounds like a list.",
+        "file": "choosing-05.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.3,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b612ada266f9",
+        "words": [
+          [
+            "Like",
+            0.15,
+            0.375
+          ],
+          [
+            "what",
+            0.375,
+            0.75
+          ],
+          [
+            "Sounds",
+            0.838,
+            1.162
+          ],
+          [
+            "like",
+            1.162,
+            1.337
+          ],
+          [
+            "a",
+            1.337,
+            1.425
+          ],
+          [
+            "list",
+            1.425,
+            2.1
+          ]
+        ]
+      },
+      {
+        "at": 21.69,
+        "speaker": "A",
+        "text": "Nobody ruins my morning with a suspicious text anymore.",
+        "file": "choosing-06.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.21,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "78c78b6ad079",
+        "words": [
+          [
+            "Nobody",
+            0.15,
+            0.7
+          ],
+          [
+            "ruins",
+            0.7,
+            1.175
+          ],
+          [
+            "my",
+            1.175,
+            1.375
+          ],
+          [
+            "morning",
+            1.375,
+            2.025
+          ],
+          [
+            "with",
+            2.025,
+            2.163
+          ],
+          [
+            "a",
+            2.163,
+            2.25
+          ],
+          [
+            "suspicious",
+            2.25,
+            2.862
+          ],
+          [
+            "text",
+            2.862,
+            3.188
+          ],
+          [
+            "anymore",
+            3.188,
+            4.025
+          ]
+        ]
+      },
+      {
+        "at": 26.29,
+        "speaker": "B",
+        "text": "Speaking of which, your ex just followed a personal trainer from Miami.",
+        "file": "choosing-07.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.91,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "14d04921fa73",
+        "words": [
+          [
+            "Speaking",
+            0.15,
+            0.575
+          ],
+          [
+            "of",
+            0.575,
+            0.725
+          ],
+          [
+            "which",
+            0.725,
+            1.225
+          ],
+          [
+            "your",
+            1.35,
+            1.562
+          ],
+          [
+            "ex",
+            1.562,
+            2.025
+          ],
+          [
+            "just",
+            2.025,
+            2.288
+          ],
+          [
+            "followed",
+            2.288,
+            2.612
+          ],
+          [
+            "a",
+            2.612,
+            2.675
+          ],
+          [
+            "personal",
+            2.675,
+            3.188
+          ],
+          [
+            "trainer",
+            3.188,
+            3.65
+          ],
+          [
+            "from",
+            3.65,
+            3.85
+          ],
+          [
+            "Miami",
+            3.85,
+            4.725
+          ]
+        ]
+      },
+      {
+        "at": 31.59,
+        "speaker": "A",
+        "text": "See? That used to be my whole evening. Now it's yours.",
+        "file": "choosing-08.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 3.68,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "82c2442097bd",
+        "words": [
+          [
+            "See",
+            0.15,
+            0.35
+          ],
+          [
+            "That",
+            0.388,
+            0.575
+          ],
+          [
+            "used",
+            0.575,
+            0.738
+          ],
+          [
+            "to",
+            0.738,
+            0.813
+          ],
+          [
+            "be",
+            0.813,
+            0.95
+          ],
+          [
+            "my",
+            0.95,
+            1.125
+          ],
+          [
+            "whole",
+            1.125,
+            1.412
+          ],
+          [
+            "evening",
+            1.412,
+            2.1
+          ],
+          [
+            "Now",
+            2.237,
+            2.475
+          ],
+          [
+            "it's",
+            2.475,
+            2.675
+          ],
+          [
+            "yours",
+            2.675,
+            3.5
+          ]
+        ]
+      },
+      {
+        "at": 35.66,
+        "speaker": "B",
+        "text": "He also posted that he sleeps great these days.",
+        "file": "choosing-09.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.84,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d74f80eff14f",
+        "words": [
+          [
+            "He",
+            0.15,
+            0.275
+          ],
+          [
+            "also",
+            0.275,
+            0.688
+          ],
+          [
+            "posted",
+            0.688,
+            1.488
+          ],
+          [
+            "that",
+            1.488,
+            1.637
+          ],
+          [
+            "he",
+            1.637,
+            1.762
+          ],
+          [
+            "sleeps",
+            1.762,
+            2.212
+          ],
+          [
+            "great",
+            2.212,
+            2.575
+          ],
+          [
+            "these",
+            2.575,
+            2.85
+          ],
+          [
+            "days",
+            2.85,
+            3.65
+          ]
+        ]
+      },
+      {
+        "at": 39.89,
+        "speaker": "A",
+        "text": "Good for him. He'd tell me to sleep, then give me seventeen reasons not to.",
+        "file": "choosing-10.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.91,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ab7619241e5a",
+        "words": [
+          [
+            "Good",
+            0.15,
+            0.388
+          ],
+          [
+            "for",
+            0.388,
+            0.575
+          ],
+          [
+            "him",
+            0.575,
+            0.925
+          ],
+          [
+            "He'd",
+            1.0,
+            1.175
+          ],
+          [
+            "tell",
+            1.175,
+            1.387
+          ],
+          [
+            "me",
+            1.387,
+            1.488
+          ],
+          [
+            "to",
+            1.488,
+            1.625
+          ],
+          [
+            "sleep",
+            1.625,
+            2.275
+          ],
+          [
+            "then",
+            2.375,
+            2.575
+          ],
+          [
+            "give",
+            2.575,
+            2.787
+          ],
+          [
+            "me",
+            2.787,
+            2.938
+          ],
+          [
+            "seventeen",
+            2.938,
+            3.575
+          ],
+          [
+            "reasons",
+            3.575,
+            4.025
+          ],
+          [
+            "not",
+            4.025,
+            4.287
+          ],
+          [
+            "to",
+            4.287,
+            4.725
+          ]
+        ]
+      },
+      {
+        "at": 45.19,
+        "speaker": "B",
+        "text": "Okay, forget him. My friend from work is single, funny, and he cooks. Friday?",
+        "file": "choosing-11.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 5.51,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "3ff38fbc5020",
+        "words": [
+          [
+            "Okay",
+            0.15,
+            0.525
+          ],
+          [
+            "forget",
+            0.575,
+            0.938
+          ],
+          [
+            "him",
+            0.938,
+            1.3
+          ],
+          [
+            "My",
+            1.375,
+            1.55
+          ],
+          [
+            "friend",
+            1.55,
+            1.825
+          ],
+          [
+            "from",
+            1.825,
+            2.025
+          ],
+          [
+            "work",
+            2.025,
+            2.325
+          ],
+          [
+            "is",
+            2.325,
+            2.5
+          ],
+          [
+            "single",
+            2.5,
+            3.0
+          ],
+          [
+            "funny",
+            3.087,
+            3.45
+          ],
+          [
+            "and",
+            3.5,
+            3.612
+          ],
+          [
+            "he",
+            3.612,
+            3.737
+          ],
+          [
+            "cooks",
+            3.737,
+            4.4
+          ],
+          [
+            "Friday",
+            4.513,
+            5.325
+          ]
+        ]
+      },
+      {
+        "at": 51.09,
+        "speaker": "A",
+        "text": "My evenings are peaceful. My appetite is steady. My screen time isn't detective work.",
+        "file": "choosing-12.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 6.11,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a3d8f19930d9",
+        "words": [
+          [
+            "My",
+            0.15,
+            0.363
+          ],
+          [
+            "evenings",
+            0.363,
+            0.825
+          ],
+          [
+            "are",
+            0.825,
+            0.987
+          ],
+          [
+            "peaceful",
+            0.987,
+            1.725
+          ],
+          [
+            "My",
+            1.825,
+            2.012
+          ],
+          [
+            "appetite",
+            2.012,
+            2.55
+          ],
+          [
+            "is",
+            2.55,
+            2.688
+          ],
+          [
+            "steady",
+            2.688,
+            3.375
+          ],
+          [
+            "My",
+            3.512,
+            3.712
+          ],
+          [
+            "screen",
+            3.712,
+            4.163
+          ],
+          [
+            "time",
+            4.163,
+            4.55
+          ],
+          [
+            "isn't",
+            4.55,
+            4.8
+          ],
+          [
+            "detective",
+            4.8,
+            5.3
+          ],
+          [
+            "work",
+            5.3,
+            5.925
+          ]
+        ]
+      },
+      {
+        "at": 57.59,
+        "speaker": "B",
+        "text": "People keep asking me if you're seeing anybody. What do I tell them?",
+        "file": "choosing-13.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.88,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b1bf3bb9806c",
+        "words": [
+          [
+            "People",
+            0.15,
+            0.512
+          ],
+          [
+            "keep",
+            0.512,
+            0.875
+          ],
+          [
+            "asking",
+            0.875,
+            1.35
+          ],
+          [
+            "me",
+            1.35,
+            1.663
+          ],
+          [
+            "if",
+            1.663,
+            1.825
+          ],
+          [
+            "you're",
+            1.825,
+            2.05
+          ],
+          [
+            "seeing",
+            2.05,
+            2.462
+          ],
+          [
+            "anybody",
+            2.462,
+            3.375
+          ],
+          [
+            "What",
+            3.475,
+            3.612
+          ],
+          [
+            "do",
+            3.612,
+            3.737
+          ],
+          [
+            "I",
+            3.737,
+            3.887
+          ],
+          [
+            "tell",
+            3.887,
+            4.15
+          ],
+          [
+            "them",
+            4.15,
+            4.7
+          ]
+        ]
+      },
+      {
+        "at": 62.86,
+        "speaker": "A",
+        "text": "Tell them I'm seeing big improvements in my quality of life.",
+        "file": "choosing-14.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 3.94,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "898716ce199d",
+        "words": [
+          [
+            "Tell",
+            0.15,
+            0.362
+          ],
+          [
+            "them",
+            0.362,
+            0.487
+          ],
+          [
+            "I'm",
+            0.487,
+            0.688
+          ],
+          [
+            "seeing",
+            0.688,
+            1.15
+          ],
+          [
+            "big",
+            1.15,
+            1.425
+          ],
+          [
+            "improvements",
+            1.425,
+            2.125
+          ],
+          [
+            "in",
+            2.125,
+            2.225
+          ],
+          [
+            "my",
+            2.225,
+            2.413
+          ],
+          [
+            "quality",
+            2.413,
+            2.938
+          ],
+          [
+            "of",
+            2.938,
+            3.05
+          ],
+          [
+            "life",
+            3.05,
+            3.75
+          ]
+        ]
+      },
+      {
+        "at": 67.25,
+        "speaker": "B",
+        "text": "You joke. But I worry you'll wake up alone with nobody to blame.",
+        "file": "choosing-15.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "sad"
+        ],
+        "dur": 4.39,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "0baa39ff00c7",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.287
+          ],
+          [
+            "joke",
+            0.287,
+            0.775
+          ],
+          [
+            "But",
+            0.85,
+            0.988
+          ],
+          [
+            "I",
+            0.988,
+            1.137
+          ],
+          [
+            "worry",
+            1.137,
+            1.45
+          ],
+          [
+            "you'll",
+            1.45,
+            1.6
+          ],
+          [
+            "wake",
+            1.6,
+            1.812
+          ],
+          [
+            "up",
+            1.812,
+            2.0
+          ],
+          [
+            "alone",
+            2.0,
+            2.6
+          ],
+          [
+            "with",
+            2.6,
+            2.775
+          ],
+          [
+            "nobody",
+            2.775,
+            3.275
+          ],
+          [
+            "to",
+            3.275,
+            3.4
+          ],
+          [
+            "blame",
+            3.4,
+            4.2
+          ]
+        ]
+      },
+      {
+        "at": 72.03,
+        "speaker": "A",
+        "text": "That's the beautiful part. If my day goes wrong, it's probably my own fault.",
+        "file": "choosing-16.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "pause_after": 0.8,
+        "dur": 5.15,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "20a2a88b29d1",
+        "words": [
+          [
+            "That's",
+            0.15,
+            0.45
+          ],
+          [
+            "the",
+            0.45,
+            0.55
+          ],
+          [
+            "beautiful",
+            0.55,
+            1.025
+          ],
+          [
+            "part",
+            1.025,
+            1.625
+          ],
+          [
+            "If",
+            1.725,
+            1.925
+          ],
+          [
+            "my",
+            1.925,
+            2.1
+          ],
+          [
+            "day",
+            2.1,
+            2.325
+          ],
+          [
+            "goes",
+            2.325,
+            2.612
+          ],
+          [
+            "wrong",
+            2.612,
+            3.025
+          ],
+          [
+            "it's",
+            3.075,
+            3.275
+          ],
+          [
+            "probably",
+            3.275,
+            3.75
+          ],
+          [
+            "my",
+            3.75,
+            3.962
+          ],
+          [
+            "own",
+            3.962,
+            4.25
+          ],
+          [
+            "fault",
+            4.25,
+            4.95
+          ]
+        ]
+      },
+      {
+        "at": 78.37,
+        "speaker": "B",
+        "text": "So you spill something, forget an appointment, waste money on something silly.",
+        "file": "choosing-17.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 5.28,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "07ce5144e739",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.3
+          ],
+          [
+            "you",
+            0.3,
+            0.438
+          ],
+          [
+            "spill",
+            0.438,
+            0.812
+          ],
+          [
+            "something",
+            0.812,
+            1.5
+          ],
+          [
+            "forget",
+            1.612,
+            1.962
+          ],
+          [
+            "an",
+            1.962,
+            2.05
+          ],
+          [
+            "appointment",
+            2.05,
+            2.85
+          ],
+          [
+            "waste",
+            2.962,
+            3.325
+          ],
+          [
+            "money",
+            3.325,
+            3.675
+          ],
+          [
+            "on",
+            3.675,
+            3.887
+          ],
+          [
+            "something",
+            3.887,
+            4.35
+          ],
+          [
+            "silly",
+            4.35,
+            5.1
+          ]
+        ]
+      },
+      {
+        "at": 84.04,
+        "speaker": "A",
+        "text": "Sure. But I'm not at work decoding what do whatever you want means.",
+        "file": "choosing-18.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.21,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ab9d1f9de1dd",
+        "words": [
+          [
+            "Sure",
+            0.15,
+            0.55
+          ],
+          [
+            "But",
+            0.6,
+            0.738
+          ],
+          [
+            "I'm",
+            0.738,
+            0.9
+          ],
+          [
+            "not",
+            0.9,
+            1.087
+          ],
+          [
+            "at",
+            1.087,
+            1.175
+          ],
+          [
+            "work",
+            1.175,
+            1.425
+          ],
+          [
+            "decoding",
+            1.425,
+            1.925
+          ],
+          [
+            "what",
+            1.925,
+            2.15
+          ],
+          [
+            "do",
+            2.15,
+            2.475
+          ],
+          [
+            "whatever",
+            2.475,
+            2.825
+          ],
+          [
+            "you",
+            2.825,
+            2.975
+          ],
+          [
+            "want",
+            2.975,
+            3.2
+          ],
+          [
+            "means",
+            3.2,
+            4.025
+          ]
+        ]
+      },
+      {
+        "at": 88.7,
+        "speaker": "B",
+        "text": "Honestly, I got one of those this morning. I still don't know the answer.",
+        "file": "choosing-19.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 4.75,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "acce1b63aecc",
+        "words": [
+          [
+            "Honestly",
+            0.15,
+            0.7
+          ],
+          [
+            "I",
+            0.775,
+            0.925
+          ],
+          [
+            "got",
+            0.925,
+            1.088
+          ],
+          [
+            "one",
+            1.088,
+            1.213
+          ],
+          [
+            "of",
+            1.213,
+            1.325
+          ],
+          [
+            "those",
+            1.325,
+            1.675
+          ],
+          [
+            "this",
+            1.675,
+            1.913
+          ],
+          [
+            "morning",
+            1.913,
+            2.625
+          ],
+          [
+            "I",
+            2.725,
+            2.875
+          ],
+          [
+            "still",
+            2.875,
+            3.175
+          ],
+          [
+            "don't",
+            3.175,
+            3.425
+          ],
+          [
+            "know",
+            3.425,
+            3.625
+          ],
+          [
+            "the",
+            3.625,
+            3.775
+          ],
+          [
+            "answer",
+            3.775,
+            4.575
+          ]
+        ]
+      },
+      {
+        "at": 93.84,
+        "speaker": "A",
+        "text": "I spent whole evenings on one argument. Now I paint, and I sleep by ten.",
+        "file": "choosing-20.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 5.17,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "cc0306790392",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.275
+          ],
+          [
+            "spent",
+            0.275,
+            0.5
+          ],
+          [
+            "whole",
+            0.5,
+            0.788
+          ],
+          [
+            "evenings",
+            0.788,
+            1.213
+          ],
+          [
+            "on",
+            1.213,
+            1.4
+          ],
+          [
+            "one",
+            1.4,
+            1.625
+          ],
+          [
+            "argument",
+            1.625,
+            2.4
+          ],
+          [
+            "Now",
+            2.537,
+            2.775
+          ],
+          [
+            "I",
+            2.775,
+            2.938
+          ],
+          [
+            "paint",
+            2.938,
+            3.375
+          ],
+          [
+            "and",
+            3.45,
+            3.562
+          ],
+          [
+            "I",
+            3.562,
+            3.725
+          ],
+          [
+            "sleep",
+            3.725,
+            4.05
+          ],
+          [
+            "by",
+            4.05,
+            4.263
+          ],
+          [
+            "ten",
+            4.263,
+            4.975
+          ]
+        ]
+      },
+      {
+        "at": 99.4,
+        "speaker": "B",
+        "text": "You were always a night owl, though.",
+        "file": "choosing-21.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.53,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "cdc57cdaee23",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.263
+          ],
+          [
+            "were",
+            0.263,
+            0.375
+          ],
+          [
+            "always",
+            0.375,
+            0.875
+          ],
+          [
+            "a",
+            0.875,
+            0.988
+          ],
+          [
+            "night",
+            0.988,
+            1.312
+          ],
+          [
+            "owl",
+            1.312,
+            1.675
+          ],
+          [
+            "though",
+            1.725,
+            2.35
+          ]
+        ]
+      },
+      {
+        "at": 102.32,
+        "speaker": "A",
+        "text": "Turns out I wasn't. I was just dating someone who kept me up.",
+        "file": "choosing-22.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.23,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "0a4162926aa5",
+        "words": [
+          [
+            "Turns",
+            0.15,
+            0.525
+          ],
+          [
+            "out",
+            0.525,
+            0.725
+          ],
+          [
+            "I",
+            0.725,
+            0.887
+          ],
+          [
+            "wasn't",
+            0.887,
+            1.55
+          ],
+          [
+            "I",
+            1.65,
+            1.762
+          ],
+          [
+            "was",
+            1.762,
+            1.925
+          ],
+          [
+            "just",
+            1.925,
+            2.188
+          ],
+          [
+            "dating",
+            2.188,
+            2.613
+          ],
+          [
+            "someone",
+            2.613,
+            2.938
+          ],
+          [
+            "who",
+            2.938,
+            3.075
+          ],
+          [
+            "kept",
+            3.075,
+            3.35
+          ],
+          [
+            "me",
+            3.35,
+            3.525
+          ],
+          [
+            "up",
+            3.525,
+            4.05
+          ]
+        ]
+      },
+      {
+        "at": 106.94,
+        "speaker": "B",
+        "text": "So you've given up on love? No travel buddy, no dinner for two?",
+        "file": "choosing-23.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.41,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c795d3a922c7",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.3
+          ],
+          [
+            "you've",
+            0.3,
+            0.5
+          ],
+          [
+            "given",
+            0.5,
+            0.8
+          ],
+          [
+            "up",
+            0.8,
+            1.0
+          ],
+          [
+            "on",
+            1.0,
+            1.212
+          ],
+          [
+            "love",
+            1.212,
+            1.825
+          ],
+          [
+            "No",
+            1.938,
+            2.15
+          ],
+          [
+            "travel",
+            2.15,
+            2.525
+          ],
+          [
+            "buddy",
+            2.525,
+            2.875
+          ],
+          [
+            "no",
+            2.95,
+            3.15
+          ],
+          [
+            "dinner",
+            3.15,
+            3.4
+          ],
+          [
+            "for",
+            3.4,
+            3.562
+          ],
+          [
+            "two",
+            3.562,
+            4.225
+          ]
+        ]
+      },
+      {
+        "at": 111.8,
+        "speaker": "A",
+        "text": "I still believe in love. I just like my new blood pressure. So this time, I choose carefully.",
+        "file": "choosing-24.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "relief"
+        ],
+        "dur": 6.14,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "be6899f8347b",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.275
+          ],
+          [
+            "still",
+            0.275,
+            0.55
+          ],
+          [
+            "believe",
+            0.55,
+            1.0
+          ],
+          [
+            "in",
+            1.0,
+            1.163
+          ],
+          [
+            "love",
+            1.163,
+            1.8
+          ],
+          [
+            "I",
+            1.9,
+            2.025
+          ],
+          [
+            "just",
+            2.025,
+            2.188
+          ],
+          [
+            "like",
+            2.188,
+            2.4
+          ],
+          [
+            "my",
+            2.4,
+            2.575
+          ],
+          [
+            "new",
+            2.575,
+            2.762
+          ],
+          [
+            "blood",
+            2.762,
+            3.05
+          ],
+          [
+            "pressure",
+            3.05,
+            3.725
+          ],
+          [
+            "So",
+            3.862,
+            4.025
+          ],
+          [
+            "this",
+            4.025,
+            4.225
+          ],
+          [
+            "time",
+            4.225,
+            4.525
+          ],
+          [
+            "I",
+            4.562,
+            4.725
+          ],
+          [
+            "choose",
+            4.725,
+            5.062
+          ],
+          [
+            "carefully",
+            5.062,
+            5.95
+          ]
+        ]
+      }
+    ],
+    "set": "kitchen",
+    "cup": "B",
+    "sip_lines": [
+      16
+    ],
+    "sips": [
+      72.38
+    ]
+  },
+  "seo_title": "Why Being Single Feels Like a Quiet Upgrade",
+  "pinned_comment": "What is the best part of your peaceful season?",
+  "scenes": [],
+  "hashtags": [
+    "#single",
+    "#selflove",
+    "#relatable"
+  ],
+  "upload_meta": {
+    "title": "Why Being Single Feels Like a Quiet Upgrade",
+    "description": "A best friend keeps asking if you're seeing anybody. The honest answer: peaceful evenings, real sleep and a heart that chooses carefully now. #single #selflove #relatable",
+    "tags": [
+      "single",
+      "self love",
+      "relatable",
+      "peace of mind"
+    ],
+    "pinned_comment": "What is the best part of your peaceful season?"
+  },
+  "description": "A best friend keeps asking if you're seeing anybody. The honest answer: peaceful evenings, real sleep and a heart that chooses carefully now. #single #selflove #relatable"
+}

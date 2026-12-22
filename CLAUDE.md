@@ -324,6 +324,10 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   seating at a gate-café table in `Airport.tsx` (a window on a parked plane at dawn, a terminal clock at 8:58, the stranger's red
   suitcase, a departures board that reads "CoachFlow" over "GATE 12 · ON TIME" and flips to a green BOARDING + a two-note
   chime (`boardingAt`) on the last line); `"cup": "A"` (the listener sips during B's turn 16); CoachFlow Official score.
+- **Kitchen set (#11 `cg-choosing-carefully-claude`, same dispatch and standard):** script `"set": "kitchen"` → the Option 7
+  seating at the kitchen table in `Kitchen.tsx` (a dusky city window with a plant on the sill, the hero's small sunset painting, a
+  chalkboard that reads "CoachFlow" / DINNER FOR ONE, a stove behind B with a simmering pot and a kitchen timer that runs down all
+  video and rings with three soft chimes as the last line ends, `timerAt`); `"cup": "B"`; CoachFlow Official score.
 - **Option 7 set (owner, Dec 21 2026, 2:46–2:50 PM PKT) — deep confessions (was: every dialogue):** script
   `"set": "option7"` + `"cup": "A" | "B"` → `Basement.tsx` (seated side-on across a worn desk, green metal pendant, legible brass
   "CoachFlow" plaque below it, burgundy paint over aged cream tiles, pipes, a fan on a filing cabinet, a folder and a plain mug).
