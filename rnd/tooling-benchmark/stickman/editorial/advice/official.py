@@ -17,7 +17,8 @@ def master(voice, lock, music, out):
         fade = np.linspace(0, 1, 48000)[:, None]
         bridge = track[-48000:] * (1 - fade) + track[:48000] * fade
         track = np.concatenate([track[:-48000], bridge, track[48000:]])
-    track = track[:n]
+    track = track[:n].astype('<f4', copy=False)
+    assert track.shape == (n, 2)
     # Smooth per-frame gain around dialogue and equalise the recording over each phrase.
     energy = np.mean(track.reshape(-1, 800, 2)**2, axis=(1, 2))
     rms = np.sqrt(np.convolve(energy, np.ones(120)/120, mode='same'))

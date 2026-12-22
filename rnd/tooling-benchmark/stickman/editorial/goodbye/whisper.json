@@ -1,0 +1,109 @@
+{
+  "sha256": "d62ca0fa12f202ad45e5d30474ce906c4d1b72e192fb6a1c4abe98778dd5d9da",
+  "chunks": [
+    "Dad, I checked the box that says I walk home alone. Then why am I parked outside your school with two warm sandwiches? Because yesterday you shouted that you loved me across the whole parking lot. And today you want to walk three miles because I said that.",
+    "They kept saying it back to me every time I opened my locker. Who did that? Give me a name and we can talk to somebody. My closest friend did it. I laughed too so nobody would notice. Notice what? You were halfway down the steps before I finished talking.",
+    "that I almost answered you. I always say those words at home, Dad. What if I park around the corner tomorrow, behind the little bakery? Then I still have to check who can see us through the window. Would it help if I just waved and kept the window closed?",
+    "You waited for me to answer while everybody stood there watching me. I thought you couldn't hear me. Is that why you looked down? I could hear you perfectly. I just wanted you to let me go. I wanted to hear it back so badly that I made you perform.",
+    "Sometimes I want to say it first. You never leave me any room. What should I do tomorrow when you open your door at school? Keep both hands on the wheel. I'll tap the glass twice before I leave. Two taps? Do you want me to tap back or just listen?",
+    "Tap back if you want, and Dad, I love you. I love you too, son. Can I borrow your pencil for a second? Cross that box out, Dad. There is another one right below it. Ride home with family. I'll check that one and leave the rest to you."
+  ],
+  "turns": [
+    {
+      "scene_id": "01",
+      "text": "dad i checked the box that says i walk home alone"
+    },
+    {
+      "scene_id": "02",
+      "text": "then why am i parked outside your school with two warm sandwiches"
+    },
+    {
+      "scene_id": "03",
+      "text": "because yesterday you shouted that you loved me across the whole parking lot"
+    },
+    {
+      "scene_id": "04",
+      "text": "and today you want to walk three miles because i said that"
+    },
+    {
+      "scene_id": "05",
+      "text": "they kept saying it back to me every time i opened my locker"
+    },
+    {
+      "scene_id": "06",
+      "text": "who did that give me a name and we can talk to somebody"
+    },
+    {
+      "scene_id": "07",
+      "text": "my closest friend did it i laughed too so nobody would notice"
+    },
+    {
+      "scene_id": "08",
+      "text": "notice what you were halfway down the steps before i finished talking"
+    },
+    {
+      "scene_id": "09",
+      "text": "that i almost answered you i always say those words at home dad"
+    },
+    {
+      "scene_id": "10",
+      "text": "what if i park around the corner tomorrow behind the little bakery"
+    },
+    {
+      "scene_id": "11",
+      "text": "then i still have to check who can see us through the window"
+    },
+    {
+      "scene_id": "12",
+      "text": "would it help if i just waved and kept the window closed"
+    },
+    {
+      "scene_id": "13",
+      "text": "you waited for me to answer while everybody stood there watching me"
+    },
+    {
+      "scene_id": "14",
+      "text": "i thought you couldn't hear me is that why you looked down"
+    },
+    {
+      "scene_id": "15",
+      "text": "i could hear you perfectly i just wanted you to let me go"
+    },
+    {
+      "scene_id": "16",
+      "text": "i wanted to hear it back so badly that i made you perform"
+    },
+    {
+      "scene_id": "17",
+      "text": "sometimes i want to say it first you never leave me any room"
+    },
+    {
+      "scene_id": "18",
+      "text": "what should i do tomorrow when you open your door at school"
+    },
+    {
+      "scene_id": "19",
+      "text": "keep both hands on the wheel i'll tap the glass twice before i leave"
+    },
+    {
+      "scene_id": "20",
+      "text": "two taps do you want me to tap back or just listen"
+    },
+    {
+      "scene_id": "21",
+      "text": "tap back if you want and dad i love you"
+    },
+    {
+      "scene_id": "22",
+      "text": "i love you too son can i borrow your pencil for a second"
+    },
+    {
+      "scene_id": "23",
+      "text": "cross that box out dad there is another one right below it"
+    },
+    {
+      "scene_id": "24",
+      "text": "ride home with family i'll check that one and leave the rest to you"
+    }
+  ]
+}
