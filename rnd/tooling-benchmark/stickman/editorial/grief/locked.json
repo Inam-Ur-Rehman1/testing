@@ -3,8 +3,8 @@
   "cup": "A",
   "sips": [
     6,
-    40,
-    74
+    39.2,
+    73.2
   ],
   "setting": "Option 7. Two seated figures, green pendant, CoachFlow brass plaque, tiled wall, plain mug and folder.",
   "scenes": [
@@ -93,7 +93,7 @@
       "speaker": "B",
       "tts_text": "What did he sound like when something was really funny?",
       "caption_text": "What did he sound like when something was really funny?",
-      "visual_cue": "B speaks at the desk.  A lifts mug at 40s and sips at 40.98s.",
+      "visual_cue": "B speaks at the desk.  A lifts mug at 39.2s and sips at 40.18s.",
       "acts": []
     },
     {
@@ -160,7 +160,7 @@
       "speaker": "B",
       "tts_text": "I don't know. You can tell it with tears in your eyes too.",
       "caption_text": "I don't know. You can tell it with tears in your eyes too.",
-      "visual_cue": "B speaks at the desk.  A lifts mug at 74s and sips at 74.98s.",
+      "visual_cue": "B speaks at the desk.  A lifts mug at 73.2s and sips at 74.18s.",
       "acts": []
     },
     {
