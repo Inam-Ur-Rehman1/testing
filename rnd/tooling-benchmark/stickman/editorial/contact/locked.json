@@ -1,0 +1,221 @@
+{
+  "seconds": 120,
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "start": 0,
+      "duration_sec": 4.79,
+      "tts_text": "I put your name down today. Then I rubbed it out.",
+      "caption_text": "I put your name down today. Then I rubbed it out.",
+      "act": "erasure"
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "start": 4.79,
+      "duration_sec": 4.78,
+      "tts_text": "On what? Please tell me you finally joined the swimming pool.",
+      "caption_text": "On what? Please tell me you finally joined the swimming pool.",
+      "act": "erasure"
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "start": 9.57,
+      "duration_sec": 5.13,
+      "tts_text": "I did. They wanted somebody to call if anything happened to me.",
+      "caption_text": "I did. They wanted somebody to call if anything happened to me.",
+      "act": "erasure"
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "start": 14.7,
+      "duration_sec": 4.79,
+      "tts_text": "And you took my name off? I can swim pretty well.",
+      "caption_text": "And you took my name off? I can swim pretty well.",
+      "act": "erasure"
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "start": 19.49,
+      "duration_sec": 5.13,
+      "tts_text": "They asked how we were related. I held up the whole line.",
+      "caption_text": "They asked how we were related. I held up the whole line.",
+      "act": "relationship"
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "start": 24.62,
+      "duration_sec": 4.78,
+      "tts_text": "You could have written friend. I think we qualify by now.",
+      "caption_text": "You could have written friend. I think we qualify by now.",
+      "act": "relationship"
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "start": 29.4,
+      "duration_sec": 5.13,
+      "tts_text": "I know. But that means somebody might actually call you at work.",
+      "caption_text": "I know. But that means somebody might actually call you at work.",
+      "act": "relationship"
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "start": 34.53,
+      "duration_sec": 5.13,
+      "tts_text": "Last week you called me at work about a very long dog.",
+      "caption_text": "Last week you called me at work about a very long dog.",
+      "act": "relationship"
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "start": 39.66,
+      "duration_sec": 5.13,
+      "tts_text": "You should have seen him trying to turn around in that elevator.",
+      "caption_text": "You should have seen him trying to turn around in that elevator.",
+      "act": "dog"
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "start": 44.79,
+      "duration_sec": 5.47,
+      "tts_text": "I did see him. You sent me the whole thing in slow motion.",
+      "caption_text": "I did see him. You sent me the whole thing in slow motion.",
+      "act": "dog"
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "start": 50.26,
+      "duration_sec": 5.47,
+      "tts_text": "See, that costs you thirty seconds. This could cost you a whole night.",
+      "caption_text": "See, that costs you thirty seconds. This could cost you a whole night.",
+      "act": "dog"
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "start": 55.73,
+      "duration_sec": 5.12,
+      "tts_text": "Is that why you walked home alone after you hurt your ankle?",
+      "caption_text": "Is that why you walked home alone after you hurt your ankle?",
+      "act": "dog"
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "start": 60.85,
+      "duration_sec": 4.79,
+      "tts_text": "I got as far as the bakery before I sat down.",
+      "caption_text": "I got as far as the bakery before I sat down.",
+      "act": "bench"
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "start": 65.64,
+      "duration_sec": 4.45,
+      "tts_text": "I remember. You sent me a picture of the bread.",
+      "caption_text": "I remember. You sent me a picture of the bread.",
+      "act": "bench"
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "start": 70.09,
+      "duration_sec": 5.12,
+      "tts_text": "I was sitting on that little blue bench for nearly an hour.",
+      "caption_text": "I was sitting on that little blue bench for nearly an hour.",
+      "act": "bench"
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "start": 75.21,
+      "duration_sec": 5.13,
+      "tts_text": "I was across the street buying a light bulb for my kitchen.",
+      "caption_text": "I was across the street buying a light bulb for my kitchen.",
+      "act": "bench"
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "start": 80.34,
+      "duration_sec": 4.79,
+      "tts_text": "Look at all those windows. I could have waved at yours.",
+      "caption_text": "Look at all those windows. I could have waved at yours.",
+      "act": "windows"
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "start": 85.13,
+      "duration_sec": 4.78,
+      "tts_text": "Do you know what I did when I got my new job?",
+      "caption_text": "Do you know what I did when I got my new job?",
+      "act": "windows"
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "start": 89.91,
+      "duration_sec": 5.13,
+      "tts_text": "Bought that horrible brown tie with the tiny yellow ducks on it?",
+      "caption_text": "Bought that horrible brown tie with the tiny yellow ducks on it?",
+      "act": "windows"
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "start": 95.04,
+      "duration_sec": 4.79,
+      "tts_text": "Before that. I put your number on my emergency contact form.",
+      "caption_text": "Before that. I put your number on my emergency contact form.",
+      "act": "windows"
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "start": 99.83,
+      "duration_sec": 4.79,
+      "tts_text": "You never asked me. What if I had been miles away?",
+      "caption_text": "You never asked me. What if I had been miles away?",
+      "act": "return"
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "start": 104.62,
+      "duration_sec": 5.12,
+      "tts_text": "I knew you would answer. I could hear you saying my name.",
+      "caption_text": "I knew you would answer. I could hear you saying my name.",
+      "act": "return"
+    },
+    {
+      "scene_id": "23",
+      "speaker": "A",
+      "start": 109.74,
+      "duration_sec": 5.13,
+      "tts_text": "Can we go back tomorrow? I want to change that blank space.",
+      "caption_text": "Can we go back tomorrow? I want to change that blank space.",
+      "act": "return"
+    },
+    {
+      "scene_id": "24",
+      "speaker": "B",
+      "start": 114.87,
+      "duration_sec": 5.13,
+      "tts_text": "Sure. And if you see that dog again, call me right away.",
+      "caption_text": "Sure. And if you see that dog again, call me right away.",
+      "act": "return"
+    }
+  ]
+}

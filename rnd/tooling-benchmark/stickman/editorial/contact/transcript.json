@@ -1,0 +1,127 @@
+{
+  "model": "faster-whisper small.en int8",
+  "words": 280,
+  "lock_sha256": "d0dfaf63c4808b79057a2a4ae558d10732f3c2eba15b83d8623e4caabfd2ab6a",
+  "results": [
+    {
+      "scene_id": "01",
+      "transcript": "I put your name down today, then I rubbed it out.",
+      "passed": true
+    },
+    {
+      "scene_id": "02",
+      "transcript": "On what, please tell me you finally joined the swimming pool.",
+      "passed": true
+    },
+    {
+      "scene_id": "03",
+      "transcript": "I did, they wanted somebody to call if anything happened to me.",
+      "passed": true
+    },
+    {
+      "scene_id": "04",
+      "transcript": "And you took my name off. I can swim pretty well.",
+      "passed": true
+    },
+    {
+      "scene_id": "05",
+      "transcript": "They asked how we were related. I held up the whole line.",
+      "passed": true
+    },
+    {
+      "scene_id": "06",
+      "transcript": "You could have written friend, I think we qualify by now.",
+      "passed": true
+    },
+    {
+      "scene_id": "07",
+      "transcript": "I know, but that means somebody might actually call you at work.",
+      "passed": true
+    },
+    {
+      "scene_id": "08",
+      "transcript": "Last week, you called me at work about a very long dog.",
+      "passed": true
+    },
+    {
+      "scene_id": "09",
+      "transcript": "You should have seen him trying to turn around in that elevator.",
+      "passed": true
+    },
+    {
+      "scene_id": "10",
+      "transcript": "I did see him. You sent me the whole thing in slow motion.",
+      "passed": true
+    },
+    {
+      "scene_id": "11",
+      "transcript": "See that costs you 30 seconds. This could cost you a whole night.",
+      "passed": true
+    },
+    {
+      "scene_id": "12",
+      "transcript": "Is that why you walked home alone after you hurt your ankle?",
+      "passed": true
+    },
+    {
+      "scene_id": "13",
+      "transcript": "I got as far as the bakery before I sat down.",
+      "passed": true
+    },
+    {
+      "scene_id": "14",
+      "transcript": "I remember you sent me a picture of the bread.",
+      "passed": true
+    },
+    {
+      "scene_id": "15",
+      "transcript": "I was sitting on that little blue bench for nearly an hour.",
+      "passed": true
+    },
+    {
+      "scene_id": "16",
+      "transcript": "I was across the street buying a light bulb for my kitchen.",
+      "passed": true
+    },
+    {
+      "scene_id": "17",
+      "transcript": "Look at all those windows I could have waved at yours.",
+      "passed": true
+    },
+    {
+      "scene_id": "18",
+      "transcript": "Do you know what I did when I got my new job?",
+      "passed": true
+    },
+    {
+      "scene_id": "19",
+      "transcript": "Bought that horrible brown tie with the tiny yellow ducks on it.",
+      "passed": true
+    },
+    {
+      "scene_id": "20",
+      "transcript": "Before that, I put your number on my emergency contact form.",
+      "passed": true
+    },
+    {
+      "scene_id": "21",
+      "transcript": "You never asked me what if I had been miles away.",
+      "passed": true
+    },
+    {
+      "scene_id": "22",
+      "transcript": "I knew you would answer. I could hear you saying my name.",
+      "passed": true
+    },
+    {
+      "scene_id": "23",
+      "transcript": "Can we go back tomorrow? I want to change that blank space.",
+      "passed": true
+    },
+    {
+      "scene_id": "24",
+      "transcript": "Sure, and if you see that dog again, call me right away.",
+      "passed": true
+    }
+  ]
+}
