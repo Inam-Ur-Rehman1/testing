@@ -1,0 +1,101 @@
+{
+  "model": "Whisper tiny ONNX, per clip",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "text": "that yellow sheet in your hand is the reason I quit swimming."
+    },
+    {
+      "scene_id": "02",
+      "text": "Our last race, you won by almost a whole second."
+    },
+    {
+      "scene_id": "03",
+      "text": "I only knew that because you told me, same as every Saturday."
+    },
+    {
+      "scene_id": "04",
+      "text": "You used to make me read every single name on here."
+    },
+    {
+      "scene_id": "05",
+      "text": "even the little kids in the shallow end. Remember why."
+    },
+    {
+      "scene_id": "06",
+      "text": "You said the chlorine made your eyes sting too much."
+    },
+    {
+      "scene_id": "07",
+      "text": "I could see the letters just fine. I couldn't put them together."
+    },
+    {
+      "scene_id": "08",
+      "text": "But you knew the whole team list off by heart."
+    },
+    {
+      "scene_id": "09",
+      "text": "You'd say a name and I'd count down the page. Fourth line was me."
+    },
+    {
+      "scene_id": "10",
+      "text": "I could have kept doing that. I like calling the races."
+    },
+    {
+      "scene_id": "11",
+      "text": "then they asked me to write the results on the board at the summer finals."
+    },
+    {
+      "scene_id": "12",
+      "text": "That was the week you came in with your wrist wrapped up."
+    },
+    {
+      "scene_id": "13",
+      "text": "I wrapped it myself. Took three tries to make it look right."
+    },
+    {
+      "scene_id": "14",
+      "text": "You wore that bandage all summer, even down here by the water."
+    },
+    {
+      "scene_id": "15",
+      "text": "I was scared you'd find out and start using that slow voice."
+    },
+    {
+      "scene_id": "16",
+      "text": "What's the slow voice?"
+    },
+    {
+      "scene_id": "17",
+      "text": "The one grown-ups use when they think you're still 6."
+    },
+    {
+      "scene_id": "18",
+      "text": "is that why you brought me back here tonight?"
+    },
+    {
+      "scene_id": "19",
+      "text": "I've been going to the library on Tuesdays. Give me the sheet."
+    },
+    {
+      "scene_id": "20",
+      "text": "Here, want me to hold this corner down."
+    },
+    {
+      "scene_id": "21",
+      "text": "Just give me a minute if I get stuck."
+    },
+    {
+      "scene_id": "22",
+      "text": "We've got all night. I'll keep my thumb right here so the wind can't take it."
+    },
+    {
+      "scene_id": "23",
+      "text": "In lane number 4, Daniel Price. First place, that's me."
+    },
+    {
+      "scene_id": "24",
+      "text": "Go on, Danny. I want to hear how the little kids did."
+    }
+  ]
+}
