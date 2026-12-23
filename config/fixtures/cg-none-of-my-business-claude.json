@@ -1,0 +1,2009 @@
+{
+  "id": "cg-none-of-my-business-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-none-of-my-business-claude.mp3",
+  "title": "NONE OF MY BUSINESS",
+  "original": {
+    "assigned_by": "gemini (Meta Muse FOR CLAUDE CODE queue, Dec 23 6:30 AM PKT; dispatch Dec 22 11:10 PM PKT)",
+    "at": "2026-12-23T06:30+05:00",
+    "seconds": [
+      118,
+      122
+    ],
+    "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+    "adapted_from": {
+      "id": "DhOc5DQy2Zq",
+      "platform": "instagram",
+      "creator": "@davi87dp",
+      "seconds": 72.35,
+      "note": "a one-person talking-head monologue; its beats (no interest in other people's lives, which is why I mind people stepping into mine, I give everyone freedom and ask the same courtesy back, I don't care who you date, what you spend on or why you changed careers, unless you ask I assume you have it handled, meanwhile people react emotionally to my decisions that don't touch their lives, why are you upset when you're not involved, imagine getting worked up in your own house over a choice someone made in theirs, people act like you must justify what needs nobody's approval, why would you spend your money on that, because the money came from hours of my own work and I decided my enjoyment was a good use of it) are kept in order and rewritten as a two-person dialogue in our own words"
+    }
+  },
+  "race": {
+    "layout": "cg-none-of-my-business-claude",
+    "seconds": 120.0,
+    "header": "",
+    "finish": 115.0,
+    "prompt_at": 115.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2214,
+      "track": "score-cg-none-of-my-business-claude.mp3",
+      "official": true
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.3,
+    "accent": [
+      "interest",
+      "freedom",
+      "courtesy",
+      "handled",
+      "involved",
+      "approval",
+      "work",
+      "fun",
+      "player"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "B",
+        "text": "You bought an arcade machine? And you're dating a drummer now?",
+        "file": "arcade-01.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.31,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "4be4b1bd565c",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.275
+          ],
+          [
+            "bought",
+            0.275,
+            0.6
+          ],
+          [
+            "an",
+            0.6,
+            0.738
+          ],
+          [
+            "arcade",
+            0.738,
+            1.25
+          ],
+          [
+            "machine",
+            1.25,
+            2.05
+          ],
+          [
+            "And",
+            2.15,
+            2.287
+          ],
+          [
+            "you're",
+            2.287,
+            2.487
+          ],
+          [
+            "dating",
+            2.487,
+            2.975
+          ],
+          [
+            "a",
+            2.975,
+            3.087
+          ],
+          [
+            "drummer",
+            3.087,
+            3.475
+          ],
+          [
+            "now",
+            3.475,
+            4.125
+          ]
+        ]
+      },
+      {
+        "at": 5.2,
+        "speaker": "A",
+        "text": "Funny. I have zero interest in other people's lives. That's why I hate it when people step into mine.",
+        "file": "arcade-02.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 6.66,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "82e6cb986358",
+        "words": [
+          [
+            "Funny",
+            0.15,
+            0.575
+          ],
+          [
+            "I",
+            0.65,
+            0.775
+          ],
+          [
+            "have",
+            0.775,
+            1.0
+          ],
+          [
+            "zero",
+            1.0,
+            1.462
+          ],
+          [
+            "interest",
+            1.462,
+            1.9
+          ],
+          [
+            "in",
+            1.9,
+            2.025
+          ],
+          [
+            "other",
+            2.025,
+            2.275
+          ],
+          [
+            "people's",
+            2.275,
+            2.712
+          ],
+          [
+            "lives",
+            2.712,
+            3.525
+          ],
+          [
+            "That's",
+            3.663,
+            3.975
+          ],
+          [
+            "why",
+            3.975,
+            4.175
+          ],
+          [
+            "I",
+            4.175,
+            4.338
+          ],
+          [
+            "hate",
+            4.338,
+            4.575
+          ],
+          [
+            "it",
+            4.575,
+            4.688
+          ],
+          [
+            "when",
+            4.688,
+            4.825
+          ],
+          [
+            "people",
+            4.825,
+            5.2
+          ],
+          [
+            "step",
+            5.2,
+            5.463
+          ],
+          [
+            "into",
+            5.463,
+            5.725
+          ],
+          [
+            "mine",
+            5.725,
+            6.475
+          ]
+        ]
+      },
+      {
+        "at": 12.35,
+        "speaker": "B",
+        "text": "I'm not stepping in. I'm your friend. Friends say things.",
+        "file": "arcade-03.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.15,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "937f70e6681c",
+        "words": [
+          [
+            "I'm",
+            0.15,
+            0.287
+          ],
+          [
+            "not",
+            0.287,
+            0.5
+          ],
+          [
+            "stepping",
+            0.5,
+            0.925
+          ],
+          [
+            "in",
+            0.925,
+            1.325
+          ],
+          [
+            "I'm",
+            1.425,
+            1.6
+          ],
+          [
+            "your",
+            1.6,
+            1.812
+          ],
+          [
+            "friend",
+            1.812,
+            2.4
+          ],
+          [
+            "Friends",
+            2.512,
+            2.887
+          ],
+          [
+            "say",
+            2.887,
+            3.162
+          ],
+          [
+            "things",
+            3.162,
+            3.975
+          ]
+        ]
+      },
+      {
+        "at": 16.99,
+        "speaker": "A",
+        "text": "Think how much freedom I give everyone. Do whatever you want. All I ask is the same courtesy back.",
+        "file": "arcade-04.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 6.64,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "249ab7c67aae",
+        "words": [
+          [
+            "Think",
+            0.15,
+            0.325
+          ],
+          [
+            "how",
+            0.325,
+            0.5
+          ],
+          [
+            "much",
+            0.5,
+            0.775
+          ],
+          [
+            "freedom",
+            0.775,
+            1.163
+          ],
+          [
+            "I",
+            1.163,
+            1.3
+          ],
+          [
+            "give",
+            1.3,
+            1.525
+          ],
+          [
+            "everyone",
+            1.525,
+            2.35
+          ],
+          [
+            "Do",
+            2.462,
+            2.65
+          ],
+          [
+            "whatever",
+            2.65,
+            3.025
+          ],
+          [
+            "you",
+            3.025,
+            3.188
+          ],
+          [
+            "want",
+            3.188,
+            3.8
+          ],
+          [
+            "All",
+            3.938,
+            4.175
+          ],
+          [
+            "I",
+            4.175,
+            4.337
+          ],
+          [
+            "ask",
+            4.337,
+            4.7
+          ],
+          [
+            "is",
+            4.7,
+            4.85
+          ],
+          [
+            "the",
+            4.85,
+            4.987
+          ],
+          [
+            "same",
+            4.987,
+            5.337
+          ],
+          [
+            "courtesy",
+            5.337,
+            5.825
+          ],
+          [
+            "back",
+            5.825,
+            6.45
+          ]
+        ]
+      },
+      {
+        "at": 24.12,
+        "speaker": "B",
+        "text": "So I just stay quiet while you do this?",
+        "file": "arcade-05.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.93,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "cd7e507b838a",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.287
+          ],
+          [
+            "I",
+            0.287,
+            0.4
+          ],
+          [
+            "just",
+            0.4,
+            0.6
+          ],
+          [
+            "stay",
+            0.6,
+            0.912
+          ],
+          [
+            "quiet",
+            0.912,
+            1.587
+          ],
+          [
+            "while",
+            1.587,
+            1.8
+          ],
+          [
+            "you",
+            1.8,
+            1.925
+          ],
+          [
+            "do",
+            1.925,
+            2.1
+          ],
+          [
+            "this",
+            2.1,
+            2.725
+          ]
+        ]
+      },
+      {
+        "at": 27.54,
+        "speaker": "A",
+        "text": "That's what I do for you. I don't care who you're dating, or where your money goes.",
+        "file": "arcade-06.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.94,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "2aa33a5712ac",
+        "words": [
+          [
+            "That's",
+            0.15,
+            0.438
+          ],
+          [
+            "what",
+            0.438,
+            0.562
+          ],
+          [
+            "I",
+            0.562,
+            0.713
+          ],
+          [
+            "do",
+            0.713,
+            0.988
+          ],
+          [
+            "for",
+            0.988,
+            1.188
+          ],
+          [
+            "you",
+            1.188,
+            1.625
+          ],
+          [
+            "I",
+            1.775,
+            1.887
+          ],
+          [
+            "don't",
+            1.887,
+            2.087
+          ],
+          [
+            "care",
+            2.087,
+            2.375
+          ],
+          [
+            "who",
+            2.375,
+            2.5
+          ],
+          [
+            "you're",
+            2.5,
+            2.662
+          ],
+          [
+            "dating",
+            2.662,
+            3.15
+          ],
+          [
+            "or",
+            3.2,
+            3.35
+          ],
+          [
+            "where",
+            3.35,
+            3.5
+          ],
+          [
+            "your",
+            3.5,
+            3.65
+          ],
+          [
+            "money",
+            3.65,
+            3.938
+          ],
+          [
+            "goes",
+            3.938,
+            4.75
+          ]
+        ]
+      },
+      {
+        "at": 33.14,
+        "speaker": "B",
+        "text": "Okay, last summer I bought a boat. You never said a word.",
+        "file": "arcade-07.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 4.1,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a230e70fc7d5",
+        "words": [
+          [
+            "Okay",
+            0.15,
+            0.525
+          ],
+          [
+            "last",
+            0.575,
+            0.938
+          ],
+          [
+            "summer",
+            0.938,
+            1.325
+          ],
+          [
+            "I",
+            1.325,
+            1.475
+          ],
+          [
+            "bought",
+            1.475,
+            1.688
+          ],
+          [
+            "a",
+            1.688,
+            1.788
+          ],
+          [
+            "boat",
+            1.788,
+            2.325
+          ],
+          [
+            "You",
+            2.425,
+            2.575
+          ],
+          [
+            "never",
+            2.575,
+            2.862
+          ],
+          [
+            "said",
+            2.862,
+            3.087
+          ],
+          [
+            "a",
+            3.087,
+            3.188
+          ],
+          [
+            "word",
+            3.188,
+            3.925
+          ]
+        ]
+      },
+      {
+        "at": 37.74,
+        "speaker": "A",
+        "text": "Or why you changed careers twice. Unless you ask me, I just assume you've got it handled.",
+        "file": "arcade-08.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 6.19,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9e0257334b2d",
+        "words": [
+          [
+            "Or",
+            0.15,
+            0.325
+          ],
+          [
+            "why",
+            0.325,
+            0.525
+          ],
+          [
+            "you",
+            0.525,
+            0.688
+          ],
+          [
+            "changed",
+            0.688,
+            1.163
+          ],
+          [
+            "careers",
+            1.163,
+            1.688
+          ],
+          [
+            "twice",
+            1.688,
+            2.525
+          ],
+          [
+            "Unless",
+            2.662,
+            3.0
+          ],
+          [
+            "you",
+            3.0,
+            3.162
+          ],
+          [
+            "ask",
+            3.162,
+            3.525
+          ],
+          [
+            "me",
+            3.525,
+            3.85
+          ],
+          [
+            "I",
+            3.95,
+            4.1
+          ],
+          [
+            "just",
+            4.1,
+            4.325
+          ],
+          [
+            "assume",
+            4.325,
+            4.775
+          ],
+          [
+            "you've",
+            4.775,
+            4.9
+          ],
+          [
+            "got",
+            4.9,
+            5.087
+          ],
+          [
+            "it",
+            5.087,
+            5.175
+          ],
+          [
+            "handled",
+            5.175,
+            6.0
+          ]
+        ]
+      },
+      {
+        "at": 44.42,
+        "speaker": "B",
+        "text": "I don't think you've got this handled. You left the bank to bake bread.",
+        "file": "arcade-09.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.41,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "4a2b85eece1a",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.237
+          ],
+          [
+            "don't",
+            0.237,
+            0.437
+          ],
+          [
+            "think",
+            0.437,
+            0.675
+          ],
+          [
+            "you've",
+            0.675,
+            0.875
+          ],
+          [
+            "got",
+            0.875,
+            1.125
+          ],
+          [
+            "this",
+            1.125,
+            1.35
+          ],
+          [
+            "handled",
+            1.35,
+            2.125
+          ],
+          [
+            "You",
+            2.225,
+            2.375
+          ],
+          [
+            "left",
+            2.375,
+            2.625
+          ],
+          [
+            "the",
+            2.625,
+            2.725
+          ],
+          [
+            "bank",
+            2.725,
+            3.075
+          ],
+          [
+            "to",
+            3.075,
+            3.2
+          ],
+          [
+            "bake",
+            3.2,
+            3.512
+          ],
+          [
+            "bread",
+            3.512,
+            4.225
+          ]
+        ]
+      },
+      {
+        "at": 49.32,
+        "speaker": "A",
+        "text": "That's the part that fascinates me. My choices don't touch your life, and you still get upset.",
+        "file": "arcade-10.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 5.85,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "8f9bf3951782",
+        "words": [
+          [
+            "That's",
+            0.15,
+            0.45
+          ],
+          [
+            "the",
+            0.45,
+            0.55
+          ],
+          [
+            "part",
+            0.55,
+            0.85
+          ],
+          [
+            "that",
+            0.85,
+            1.062
+          ],
+          [
+            "fascinates",
+            1.062,
+            1.75
+          ],
+          [
+            "me",
+            1.75,
+            2.2
+          ],
+          [
+            "My",
+            2.362,
+            2.562
+          ],
+          [
+            "choices",
+            2.562,
+            3.025
+          ],
+          [
+            "don't",
+            3.025,
+            3.25
+          ],
+          [
+            "touch",
+            3.25,
+            3.5
+          ],
+          [
+            "your",
+            3.5,
+            3.65
+          ],
+          [
+            "life",
+            3.65,
+            4.1
+          ],
+          [
+            "and",
+            4.15,
+            4.275
+          ],
+          [
+            "you",
+            4.275,
+            4.412
+          ],
+          [
+            "still",
+            4.412,
+            4.7
+          ],
+          [
+            "get",
+            4.7,
+            4.837
+          ],
+          [
+            "upset",
+            4.837,
+            5.65
+          ]
+        ]
+      },
+      {
+        "at": 55.66,
+        "speaker": "B",
+        "text": "I'm not upset. I'm concerned. There's a difference.",
+        "file": "arcade-11.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.66,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "912678e74b46",
+        "words": [
+          [
+            "I'm",
+            0.15,
+            0.287
+          ],
+          [
+            "not",
+            0.287,
+            0.462
+          ],
+          [
+            "upset",
+            0.462,
+            1.075
+          ],
+          [
+            "I'm",
+            1.15,
+            1.325
+          ],
+          [
+            "concerned",
+            1.325,
+            2.225
+          ],
+          [
+            "There's",
+            2.325,
+            2.537
+          ],
+          [
+            "a",
+            2.537,
+            2.637
+          ],
+          [
+            "difference",
+            2.637,
+            3.475
+          ]
+        ]
+      },
+      {
+        "at": 59.81,
+        "speaker": "A",
+        "text": "Your face went red when you walked in. You're not even involved.",
+        "file": "arcade-12.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.05,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "307091349335",
+        "words": [
+          [
+            "Your",
+            0.15,
+            0.312
+          ],
+          [
+            "face",
+            0.312,
+            0.65
+          ],
+          [
+            "went",
+            0.65,
+            0.825
+          ],
+          [
+            "red",
+            0.825,
+            1.088
+          ],
+          [
+            "when",
+            1.088,
+            1.213
+          ],
+          [
+            "you",
+            1.213,
+            1.325
+          ],
+          [
+            "walked",
+            1.325,
+            1.675
+          ],
+          [
+            "in",
+            1.675,
+            2.15
+          ],
+          [
+            "You're",
+            2.275,
+            2.412
+          ],
+          [
+            "not",
+            2.412,
+            2.625
+          ],
+          [
+            "even",
+            2.625,
+            2.875
+          ],
+          [
+            "involved",
+            2.875,
+            3.85
+          ]
+        ]
+      },
+      {
+        "at": 64.52,
+        "speaker": "B",
+        "text": "I lost sleep over the drummer, you know. Two whole nights.",
+        "file": "arcade-13.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "sad"
+        ],
+        "dur": 3.81,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c3ef580f6231",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.25
+          ],
+          [
+            "lost",
+            0.25,
+            0.512
+          ],
+          [
+            "sleep",
+            0.512,
+            0.875
+          ],
+          [
+            "over",
+            0.875,
+            1.1
+          ],
+          [
+            "the",
+            1.1,
+            1.238
+          ],
+          [
+            "drummer",
+            1.238,
+            1.75
+          ],
+          [
+            "you",
+            1.85,
+            1.963
+          ],
+          [
+            "know",
+            1.963,
+            2.275
+          ],
+          [
+            "Two",
+            2.387,
+            2.625
+          ],
+          [
+            "whole",
+            2.625,
+            2.875
+          ],
+          [
+            "nights",
+            2.875,
+            3.625
+          ]
+        ]
+      },
+      {
+        "at": 68.82,
+        "speaker": "A",
+        "text": "Picture it. Sitting in your own house, pulse racing, over a decision someone else made in theirs.",
+        "file": "arcade-14.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 6.3,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "2370032f55cd",
+        "words": [
+          [
+            "Picture",
+            0.15,
+            0.55
+          ],
+          [
+            "it",
+            0.55,
+            0.825
+          ],
+          [
+            "Sitting",
+            0.925,
+            1.25
+          ],
+          [
+            "in",
+            1.25,
+            1.337
+          ],
+          [
+            "your",
+            1.337,
+            1.488
+          ],
+          [
+            "own",
+            1.488,
+            1.75
+          ],
+          [
+            "house",
+            1.75,
+            2.25
+          ],
+          [
+            "pulse",
+            2.363,
+            2.738
+          ],
+          [
+            "racing",
+            2.738,
+            3.475
+          ],
+          [
+            "over",
+            3.6,
+            3.812
+          ],
+          [
+            "a",
+            3.812,
+            3.875
+          ],
+          [
+            "decision",
+            3.875,
+            4.438
+          ],
+          [
+            "someone",
+            4.438,
+            4.713
+          ],
+          [
+            "else",
+            4.713,
+            4.95
+          ],
+          [
+            "made",
+            4.95,
+            5.163
+          ],
+          [
+            "in",
+            5.163,
+            5.3
+          ],
+          [
+            "theirs",
+            5.3,
+            6.1
+          ]
+        ]
+      },
+      {
+        "at": 75.62,
+        "speaker": "B",
+        "text": "Somebody has to worry about you. You never explain anything.",
+        "file": "arcade-15.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.26,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b5af72d18064",
+        "words": [
+          [
+            "Somebody",
+            0.15,
+            0.6
+          ],
+          [
+            "has",
+            0.6,
+            0.8
+          ],
+          [
+            "to",
+            0.8,
+            0.938
+          ],
+          [
+            "worry",
+            0.938,
+            1.275
+          ],
+          [
+            "about",
+            1.275,
+            1.612
+          ],
+          [
+            "you",
+            1.612,
+            2.075
+          ],
+          [
+            "You",
+            2.175,
+            2.325
+          ],
+          [
+            "never",
+            2.325,
+            2.6
+          ],
+          [
+            "explain",
+            2.6,
+            3.188
+          ],
+          [
+            "anything",
+            3.188,
+            4.075
+          ]
+        ]
+      },
+      {
+        "at": 80.37,
+        "speaker": "A",
+        "text": "Here's what gets me. People act like I owe them a reason for things that need nobody's approval.",
+        "file": "arcade-16.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "pause_after": 0.8,
+        "dur": 6.3,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ae682e89787b",
+        "words": [
+          [
+            "Here's",
+            0.15,
+            0.425
+          ],
+          [
+            "what",
+            0.425,
+            0.575
+          ],
+          [
+            "gets",
+            0.575,
+            0.825
+          ],
+          [
+            "me",
+            0.825,
+            1.3
+          ],
+          [
+            "People",
+            1.462,
+            1.863
+          ],
+          [
+            "act",
+            1.863,
+            2.113
+          ],
+          [
+            "like",
+            2.113,
+            2.288
+          ],
+          [
+            "I",
+            2.288,
+            2.438
+          ],
+          [
+            "owe",
+            2.438,
+            2.675
+          ],
+          [
+            "them",
+            2.675,
+            3.062
+          ],
+          [
+            "a",
+            3.062,
+            3.188
+          ],
+          [
+            "reason",
+            3.188,
+            3.625
+          ],
+          [
+            "for",
+            3.625,
+            3.788
+          ],
+          [
+            "things",
+            3.788,
+            4.125
+          ],
+          [
+            "that",
+            4.125,
+            4.338
+          ],
+          [
+            "need",
+            4.338,
+            4.638
+          ],
+          [
+            "nobody's",
+            4.638,
+            5.225
+          ],
+          [
+            "approval",
+            5.225,
+            6.1
+          ]
+        ]
+      },
+      {
+        "at": 87.96,
+        "speaker": "B",
+        "text": "Fine. Then explain this one. Why would you spend your money on that?",
+        "file": "arcade-17.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.6,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d9cfb779e295",
+        "words": [
+          [
+            "Fine",
+            0.15,
+            0.6
+          ],
+          [
+            "Then",
+            0.675,
+            0.9
+          ],
+          [
+            "explain",
+            0.9,
+            1.45
+          ],
+          [
+            "this",
+            1.45,
+            1.675
+          ],
+          [
+            "one",
+            1.675,
+            2.175
+          ],
+          [
+            "Why",
+            2.275,
+            2.5
+          ],
+          [
+            "would",
+            2.5,
+            2.625
+          ],
+          [
+            "you",
+            2.625,
+            2.762
+          ],
+          [
+            "spend",
+            2.762,
+            3.087
+          ],
+          [
+            "your",
+            3.087,
+            3.25
+          ],
+          [
+            "money",
+            3.25,
+            3.55
+          ],
+          [
+            "on",
+            3.55,
+            3.75
+          ],
+          [
+            "that",
+            3.75,
+            4.4
+          ]
+        ]
+      },
+      {
+        "at": 93.05,
+        "speaker": "A",
+        "text": "Because that money landed in my account after long hours of my own work.",
+        "file": "arcade-18.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 5.09,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "f8274e243f28",
+        "words": [
+          [
+            "Because",
+            0.15,
+            0.475
+          ],
+          [
+            "that",
+            0.475,
+            0.737
+          ],
+          [
+            "money",
+            0.737,
+            1.087
+          ],
+          [
+            "landed",
+            1.087,
+            1.55
+          ],
+          [
+            "in",
+            1.55,
+            1.65
+          ],
+          [
+            "my",
+            1.65,
+            1.825
+          ],
+          [
+            "account",
+            1.825,
+            2.513
+          ],
+          [
+            "after",
+            2.513,
+            2.888
+          ],
+          [
+            "long",
+            2.888,
+            3.288
+          ],
+          [
+            "hours",
+            3.288,
+            3.713
+          ],
+          [
+            "of",
+            3.713,
+            3.8
+          ],
+          [
+            "my",
+            3.8,
+            3.987
+          ],
+          [
+            "own",
+            3.987,
+            4.25
+          ],
+          [
+            "work",
+            4.25,
+            4.9
+          ]
+        ]
+      },
+      {
+        "at": 98.63,
+        "speaker": "B",
+        "text": "Exactly. Long hours. You could have saved it.",
+        "file": "arcade-19.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.55,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "1315b72008ac",
+        "words": [
+          [
+            "Exactly",
+            0.15,
+            0.825
+          ],
+          [
+            "Long",
+            0.938,
+            1.288
+          ],
+          [
+            "hours",
+            1.288,
+            1.9
+          ],
+          [
+            "You",
+            2.0,
+            2.15
+          ],
+          [
+            "could",
+            2.15,
+            2.312
+          ],
+          [
+            "have",
+            2.312,
+            2.462
+          ],
+          [
+            "saved",
+            2.462,
+            2.887
+          ],
+          [
+            "it",
+            2.887,
+            3.375
+          ]
+        ]
+      },
+      {
+        "at": 102.84,
+        "speaker": "A",
+        "text": "My rent is paid. My savings are full. Then I decided my own fun was a good use of the rest.",
+        "file": "arcade-20.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "relief"
+        ],
+        "dur": 6.69,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "09915c490763",
+        "words": [
+          [
+            "My",
+            0.15,
+            0.312
+          ],
+          [
+            "rent",
+            0.312,
+            0.6
+          ],
+          [
+            "is",
+            0.6,
+            0.763
+          ],
+          [
+            "paid",
+            0.763,
+            1.475
+          ],
+          [
+            "My",
+            1.6,
+            1.8
+          ],
+          [
+            "savings",
+            1.8,
+            2.325
+          ],
+          [
+            "are",
+            2.325,
+            2.5
+          ],
+          [
+            "full",
+            2.5,
+            3.125
+          ],
+          [
+            "Then",
+            3.225,
+            3.362
+          ],
+          [
+            "I",
+            3.362,
+            3.475
+          ],
+          [
+            "decided",
+            3.475,
+            3.975
+          ],
+          [
+            "my",
+            3.975,
+            4.188
+          ],
+          [
+            "own",
+            4.188,
+            4.475
+          ],
+          [
+            "fun",
+            4.475,
+            4.825
+          ],
+          [
+            "was",
+            4.825,
+            5.0
+          ],
+          [
+            "a",
+            5.0,
+            5.112
+          ],
+          [
+            "good",
+            5.112,
+            5.362
+          ],
+          [
+            "use",
+            5.362,
+            5.612
+          ],
+          [
+            "of",
+            5.612,
+            5.688
+          ],
+          [
+            "the",
+            5.688,
+            5.8
+          ],
+          [
+            "rest",
+            5.8,
+            6.5
+          ]
+        ]
+      },
+      {
+        "at": 110.19,
+        "speaker": "B",
+        "text": "And if I'd bought it? You'd have said something.",
+        "file": "arcade-21.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 3.08,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9729528e917e",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.3
+          ],
+          [
+            "if",
+            0.3,
+            0.45
+          ],
+          [
+            "I'd",
+            0.45,
+            0.688
+          ],
+          [
+            "bought",
+            0.688,
+            1.037
+          ],
+          [
+            "it",
+            1.037,
+            1.375
+          ],
+          [
+            "You'd",
+            1.475,
+            1.637
+          ],
+          [
+            "have",
+            1.637,
+            1.787
+          ],
+          [
+            "said",
+            1.787,
+            2.05
+          ],
+          [
+            "something",
+            2.05,
+            2.9
+          ]
+        ]
+      },
+      {
+        "at": 113.76,
+        "speaker": "A",
+        "text": "I would. I'd have asked to play. Speaking of which... player two. You in?",
+        "file": "arcade-22.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.23,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "2ce101cf60a4",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.3
+          ],
+          [
+            "would",
+            0.3,
+            0.5
+          ],
+          [
+            "I'd",
+            0.538,
+            0.663
+          ],
+          [
+            "have",
+            0.663,
+            0.775
+          ],
+          [
+            "asked",
+            0.775,
+            1.038
+          ],
+          [
+            "to",
+            1.038,
+            1.125
+          ],
+          [
+            "play",
+            1.125,
+            1.425
+          ],
+          [
+            "Speaking",
+            1.475,
+            1.813
+          ],
+          [
+            "of",
+            1.813,
+            1.925
+          ],
+          [
+            "which",
+            1.925,
+            2.4
+          ],
+          [
+            "player",
+            2.575,
+            2.938
+          ],
+          [
+            "two",
+            2.938,
+            3.225
+          ],
+          [
+            "You",
+            3.3,
+            3.475
+          ],
+          [
+            "in",
+            3.475,
+            4.05
+          ]
+        ]
+      }
+    ],
+    "set": "arcade",
+    "cup": "B",
+    "sip_lines": [
+      16
+    ],
+    "sips": [
+      80.72
+    ]
+  },
+  "seo_title": "Why My Choices Don't Need Your Approval",
+  "pinned_comment": "Do you explain your choices, or let them speak for themselves?",
+  "scenes": [],
+  "hashtags": [
+    "#boundaries",
+    "#relatable",
+    "#funny"
+  ],
+  "upload_meta": {
+    "title": "Why My Choices Don't Need Your Approval",
+    "description": "A friend can't believe the arcade machine, the drummer or the career change. The calm answer: give people freedom and expect the same back. #boundaries #relatable #funny",
+    "tags": [
+      "boundaries",
+      "relatable",
+      "funny",
+      "minding your own business"
+    ],
+    "pinned_comment": "Do you explain your choices, or let them speak for themselves?"
+  },
+  "description": "A friend can't believe the arcade machine, the drummer or the career change. The calm answer: give people freedom and expect the same back. #boundaries #relatable #funny"
+}

@@ -681,6 +681,100 @@ class VideoThirteenHotelTests(unittest.TestCase):
         self.assertEqual(g1.check(locked, heard)[0], [])
 
 
+class DavidQueueTwoMixin:
+    """Videos #14–#17 (Meta Muse's FOR CLAUDE CODE queue, Daily Brief Dec 23 2026 6:30 AM PKT; Gemini Live Sync dispatch
+    Dec 22, 11:10 PM PKT): four more @davi87dp one-person monologues built to the owner's Peak 120 s 6-act standard with
+    CoachFlow Official.mp3, each on its own new set with a legible CoachFlow sign and an end beat on the last line."""
+    ID = REF = SET = TSX = ""
+    HOOK = PAYOFF = ()
+
+    def test_peak_120_six_act_shape(self):
+        v = fixture(self.ID)
+        self.assertEqual(v["original"]["adapted_from"]["id"], self.REF)
+        self.assertEqual(v["original"]["adapted_from"]["creator"], "@davi87dp")
+        self.assertEqual(race_studio.runtime_failures(v), [])
+        lines = v["race"]["voiceover"]
+        self.assertTrue(20 <= len(lines) <= 24)
+        self.assertTrue(all(a["speaker"] != b["speaker"] for a, b in zip(lines, lines[1:])))
+        words = [len(l["text"].split()) for l in lines]
+        self.assertTrue(260 <= sum(words) <= 310, sum(words))
+        self.assertLessEqual(max(words), 28)
+        self.assertGreaterEqual(v["race"]["seconds"] - (lines[-1]["at"] + lines[-1]["dur"]), 2.0)
+        # the hero (A) opens on the reference's first beat and closes on its ending
+        for w in self.HOOK:
+            self.assertIn(w, lines[1]["text"].lower())
+        self.assertEqual(lines[-1]["speaker"], "A")
+        for w in self.PAYOFF:
+            self.assertIn(w, lines[-1]["text"].lower())
+
+    def test_one_listener_sip_by_b_in_turn_sixteen(self):
+        v = fixture(self.ID)
+        r = v["race"]
+        self.assertEqual((r["set"], r["cup"]), (self.SET, "B"))
+        l16 = r["voiceover"][15]
+        self.assertEqual(l16["speaker"], "A")
+        self.assertEqual(len(r["sips"]), 1)
+        self.assertTrue(l16["at"] <= r["sips"][0] <= l16["at"] + l16["dur"])
+        self.assertEqual(race_studio.sip_failures(v), [])
+
+    def test_set_and_content_rule(self):
+        tsx = (ROOT / "src" / "templates" / "race" / self.TSX).read_text(encoding="utf-8")
+        self.assertIn("CoachFlow", tsx)
+        self.assertIn(f'r.set === "{self.SET}"', (ROOT / "src" / "templates" / "race" / "DarkLamp.tsx").read_text(encoding="utf-8"))
+        self.assertIn(f'"{self.ID}": darkLamp', (ROOT / "src" / "templates" / "race" / "RaceStudio.tsx").read_text(encoding="utf-8"))
+        v = fixture(self.ID)
+        self.assertTrue(v["race"]["music"]["official"])
+        self.assertEqual(race_studio.music_pool_failures(v), [])
+        social = (ROOT / "config" / "social" / f"{self.ID}.txt").read_text(encoding="utf-8")
+        for head in ("TITLE", "CAPTION", "DESCRIPTION", "HASHTAGS", "PINNED COMMENT"):
+            self.assertIn(head, social)
+        self.assertNotIn("#shorts", social.lower())
+        blob = " ".join(l["text"].lower() for l in v["race"]["voiceover"]) + " " + social.lower()
+        for word in ("coffee", "blood", "$", "episode", "part 1"):  # no drink named, the violence / money gates, no numbering
+            self.assertNotIn(word, blob)
+
+    def test_gate_one_on_the_clip_transcript(self):
+        g = importlib.util.spec_from_file_location(f"g1{self.SET}", ROOT / "scripts" / "gate1_dialogue_check.py")
+        g1 = importlib.util.module_from_spec(g)
+        g.loader.exec_module(g1)
+        gd = importlib.util.spec_from_file_location(f"dg{self.SET}", ROOT / "scripts" / "dialogue-gates.py")
+        gates = importlib.util.module_from_spec(gd)
+        gd.loader.exec_module(gates)
+        script = json.loads((ROOT / "config" / "dark-lamp" / f"{self.ID}.json").read_text(encoding="utf-8"))
+        self.assertEqual(gates.pretts(script), [])
+        locked = json.loads((ROOT / "config" / "locked" / f"{self.ID}.json").read_text(encoding="utf-8"))
+        heard = json.loads((ROOT / "docs" / "qa" / f"{self.ID}-whisper.json").read_text(encoding="utf-8"))
+        self.assertEqual(g1.check(locked, heard)[0], [])
+
+
+class VideoFourteenArcadeTests(DavidQueueTwoMixin, unittest.TestCase):
+    """#14 cg-none-of-my-business-claude (DhOc5DQy2Zq): the hero's den, a neon CoachFlow sign, the arcade cabinet that
+    asks for player 2 and flashes READY! as the last line ends."""
+    ID, REF, SET, TSX = "cg-none-of-my-business-claude", "DhOc5DQy2Zq", "arcade", "Arcade.tsx"
+    HOOK, PAYOFF = ("interest in other people's lives",), ("player two",)
+
+
+class VideoFifteenDinerTests(DavidQueueTwoMixin, unittest.TestCase):
+    """#15 cg-one-clear-sentence-claude (DhQ-WNQSlN6): a late-night diner, a CoachFlow menu board, the window neon flips
+    from OPEN to CLOSED as the last line ends."""
+    ID, REF, SET, TSX = "cg-one-clear-sentence-claude", "DhQ-WNQSlN6", "diner", "Diner.tsx"
+    HOOK, PAYOFF = ("direct communication", "one clear sentence"), ("delete your number", "groceries")
+
+
+class VideoSixteenDeadlineTests(DavidQueueTwoMixin, unittest.TestCase):
+    """#16 cg-four-hours-left-claude (DhQuVQTSunz): the spotless study before a deadline, a CoachFlow plan board, the
+    blank page fills with "Chapter 1" as the hero finally starts."""
+    ID, REF, SET, TSX = "cg-four-hours-left-claude", "DhQuVQTSunz", "deadline", "Deadline.tsx"
+    HOOK, PAYOFF = ("perfectionist", "procrastinator"), ("four hours", "now")
+
+
+class VideoSeventeenFamilyTests(DavidQueueTwoMixin, unittest.TestCase):
+    """#17 cg-six-times-claude (DhIpzMesSkl): the family dining room after a birthday dinner, THE CoachFlow FAMILY house
+    sign, the red balloon pops as the last line ends."""
+    ID, REF, SET, TSX = "cg-six-times-claude", "DhIpzMesSkl", "family", "Family.tsx"
+    HOOK, PAYOFF = ("fascinating",), ("why are we even having this conversation",)
+
+
 class GateOneDialogueCheckTests(unittest.TestCase):
     """scripts/gate1_dialogue_check.py (owner directive, Dec 22 2026, 1:25 PM PKT)."""
 

@@ -339,6 +339,17 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   "CoachFlow", a faded floral bedspread on the right; the tube flickers on the lines about it with a soft tick (`flickers`) and
   dies with a pop as the last line ends, `lightsOutAt`); `"cup": "B"`; CoachFlow Official score. `--layout` now floors each
   line start from the unrounded running time, so 2-decimal rounding can no longer eat into the 2 s tail.
+- **#14–#17 (Meta Muse's FOR CLAUDE CODE queue, Dec 23 2026; same dispatch and standard, `"cup": "B"`, CoachFlow Official
+  score), one new set each, all on the Option 7 seating:** `"arcade"` → `Arcade.tsx` (#14 `cg-none-of-my-business-claude`: the
+  hero's den, a neon "CoachFlow" sign, a record shelf, a retro arcade cabinet that shows PLAYER 2 / JOIN? on "player two" and
+  flashes READY! with a coin clank + chime as the last line ends, `coinAt`) · `"diner"` → `Diner.tsx` (#15
+  `cg-one-clear-sentence-claude`: a late-night diner, a "CoachFlow" / DINER menu board, a night window whose neon flips from
+  OPEN to CLOSED with a tick + soft pop, `closedAt`, a counter with a pie case) · `"deadline"` → `Deadline.tsx` (#16
+  `cg-four-hours-left-claude`: a spotless study, a crossed-out DEADLINE calendar, a "CoachFlow" plan board of sticky notes, a
+  monitor whose blank page fills with "Chapter 1" under ten key taps, `typingTaps`; `Study.tsx` is the unrelated study-haters
+  race) · `"family"` → `Family.tsx` (#17 `cg-six-times-claude`: a dining room after a birthday dinner, a portrait gallery, a
+  THE "CoachFlow" FAMILY house sign, a sideboard with cake and balloons, the red one pops, `popAt`). Tests:
+  `DavidQueueTwoMixin` in `tests/test_option7_set.py`.
 - **Option 7 set (owner, Dec 21 2026, 2:46–2:50 PM PKT) — deep confessions (was: every dialogue):** script
   `"set": "option7"` + `"cup": "A" | "B"` → `Basement.tsx` (seated side-on across a worn desk, green metal pendant, legible brass
   "CoachFlow" plaque below it, burgundy paint over aged cream tiles, pipes, a fan on a filing cabinet, a folder and a plain mug).

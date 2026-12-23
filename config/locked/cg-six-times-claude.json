@@ -1,0 +1,256 @@
+{
+  "id": "cg-six-times-claude",
+  "reference": null,
+  "seconds": 120.0,
+  "set": "family",
+  "cup": "B",
+  "sips": [
+    81.52
+  ],
+  "pace": {
+    "words": 271,
+    "speech_sec": 101.67,
+    "wpm": 159.9,
+    "target_wpm": 140,
+    "runtime_wpm": 135.5
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 16,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.68,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "start": 0.4,
+      "duration_sec": 5.62,
+      "tts_text": "You've changed. You're clearly unhappy, and you're hiding it from everyone at this table.",
+      "caption_text": "You've changed You're clearly unhappy and you're hiding it from everyone at this table",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.68
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "start": 6.7,
+      "duration_sec": 6.4,
+      "tts_text": "That's fascinating. You think your read on me is more accurate than my own experience of being me.",
+      "caption_text": "That's fascinating You think your read on me is more accurate than my own experience of being me",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.68
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "start": 13.78,
+      "duration_sec": 4.86,
+      "tts_text": "I'm just saying what I see. You're stressed. I can feel it from over here.",
+      "caption_text": "I'm just saying what I see You're stressed I can feel it from over here",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.68
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "start": 19.32,
+      "duration_sec": 5.04,
+      "tts_text": "Imagine telling someone how they feel, then getting annoyed when they don't agree.",
+      "caption_text": "Imagine telling someone how they feel then getting annoyed when they don't agree",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.68
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "start": 25.04,
+      "duration_sec": 2.8,
+      "tts_text": "Because I know you. I can see it.",
+      "caption_text": "Because I know you I can see it",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.69
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "start": 28.53,
+      "duration_sec": 3.06,
+      "tts_text": "I live here. I've been in this head since birth.",
+      "caption_text": "I live here I've been in this head since birth",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.68
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "start": 32.27,
+      "duration_sec": 3.47,
+      "tts_text": "And I've known you for years. Since you were tiny.",
+      "caption_text": "And I've known you for years Since you were tiny",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.68
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "start": 36.42,
+      "duration_sec": 7.78,
+      "tts_text": "We've met six times. Birthdays, mostly. Somehow that gave you a fuller picture of my personality than I have.",
+      "caption_text": "We've met six times Birthdays mostly Somehow that gave you a fuller picture of my personality than I have",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.68
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "start": 44.88,
+      "duration_sec": 4.96,
+      "tts_text": "Six times is plenty. I'm very good with people. Everyone says so.",
+      "caption_text": "Six times is plenty I'm very good with people Everyone says so",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.69
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "start": 50.53,
+      "duration_sec": 5.9,
+      "tts_text": "Please, tell me more about myself. I love hearing about intentions I didn't know I had.",
+      "caption_text": "Please tell me more about myself I love hearing about intentions I didn't know I had",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.68
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "start": 57.11,
+      "duration_sec": 4.21,
+      "tts_text": "Like at the last party. You left early just to make a point.",
+      "caption_text": "Like at the last party You left early just to make a point",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.68
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "start": 62.0,
+      "duration_sec": 3.11,
+      "tts_text": "I left early because I start work at seven.",
+      "caption_text": "I left early because I start work at seven",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.68
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "start": 65.79,
+      "duration_sec": 2.8,
+      "tts_text": "See, now you're getting defensive.",
+      "caption_text": "See now you're getting defensive",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.69
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "start": 69.28,
+      "duration_sec": 5.93,
+      "tts_text": "And there it is. Once you decide who someone is, everything they do becomes evidence.",
+      "caption_text": "And there it is Once you decide who someone is everything they do becomes evidence",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.68
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "start": 75.89,
+      "duration_sec": 4.6,
+      "tts_text": "That's not true. I'm very open-minded. Ask anyone here.",
+      "caption_text": "That's not true I'm very open-minded Ask anyone here",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.68
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "start": 81.17,
+      "duration_sec": 4.78,
+      "tts_text": "If I defend myself, I'm defensive. If I stay quiet, I'm guilty.",
+      "caption_text": "If I defend myself I'm defensive If I stay quiet I'm guilty",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles; B sips from the plain mug at 81.52 s (sip SFX 82.50 s)",
+      "buffer_sec": 1.48
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "start": 87.43,
+      "duration_sec": 3.55,
+      "tts_text": "Well, you do go quiet a lot. That says something.",
+      "caption_text": "Well you do go quiet a lot That says something",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.09
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "start": 92.07,
+      "duration_sec": 5.28,
+      "tts_text": "And if I explain myself, I'm making excuses. There's no answer that fits.",
+      "caption_text": "And if I explain myself I'm making excuses There's no answer that fits",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 0.68
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "start": 98.03,
+      "duration_sec": 3.97,
+      "tts_text": "Then say something that changes my mind. Go on.",
+      "caption_text": "Then say something that changes my mind Go on",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.68
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "start": 102.68,
+      "duration_sec": 4.7,
+      "tts_text": "Nothing I say can get past the verdict you reached before I said a word.",
+      "caption_text": "Nothing I say can get past the verdict you reached before I said a word",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.68
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "start": 108.06,
+      "duration_sec": 3.68,
+      "tts_text": "I just think you'd be much happier if you listened to me.",
+      "caption_text": "I just think you'd be much happier if you listened to me",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 1.08
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "start": 112.82,
+      "duration_sec": 5.17,
+      "tts_text": "I'm happy right now. So honestly... why are we even having this conversation?",
+      "caption_text": "I'm happy right now So honestly why are we even having this conversation",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; both smile, A's eyes soften",
+      "buffer_sec": 2.01
+    }
+  ]
+}

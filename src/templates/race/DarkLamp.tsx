@@ -10,6 +10,10 @@ import { GateDefs, GateRoom, boardingAt } from "./Airport";
 import { KitchenDefs, KitchenRoom, timerAt } from "./Kitchen";
 import { RunnerDefs, RunnerRoom, doorbellAt } from "./Runner";
 import { HotelDefs, HotelRoom, lightsOutAt, flickers } from "./Hotel";
+import { ArcadeDefs, ArcadeRoom, coinAt } from "./Arcade";
+import { DinerDefs, DinerRoom, closedAt } from "./Diner";
+import { DeadlineDefs, DeadlineRoom, typingTaps } from "./Deadline";
+import { FamilyDefs, FamilyRoom, popAt } from "./Family";
 import { BasementDefs, BasementLight, BasementRoom, Desk, FLOOR7, Folder, Pendant } from "./Basement";
 
 // Dark-lamp two-figure dialogue (Gemini assignment, Dec 21 2026, 3:46 AM PKT): one static 1× wide shot of a dark concrete
@@ -526,7 +530,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   if (r.set === "playroom") {
     return <Playroom r={r} t={t} aPose={aPose} bPose={bPose} aFace={aFace} bFace={bFace} sad={sad} relief={relief} />;
   }
-  if (r.set === "option7" || r.set === "printer" || r.set === "gate" || r.set === "kitchen" || r.set === "runner" || r.set === "hotel") {
+  if (r.set === "option7" || r.set === "printer" || r.set === "gate" || r.set === "kitchen" || r.set === "runner" || r.set === "hotel" || r.set === "arcade" || r.set === "diner" || r.set === "deadline" || r.set === "family") {
     return <Option7 r={r} t={t} aPose={aPose} bPose={bPose} aFace={aFace} bFace={bFace} raise={clamp(armRaise) * (1 - 0.6 * lookWin) + 0.3 * protest} sad={sad} tears={tears} />;
   }
   const aHeadY = HEAD_Y + breatheA * 2.5 + slump * 12 + 6 * sad;
@@ -705,7 +709,7 @@ const Option7: React.FC<{ r: RaceSpec; t: number; aPose: Pose; bPose: Pose; aFac
     <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, overflow: "hidden", background: "#0b0a09" }}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0 }}>
         <BasementDefs t={t} />
-        {r.set === "printer" ? <><OfficeDefs /><OfficeRoom t={t} lines={lines(r)} /></> : r.set === "gate" ? <><GateDefs /><GateRoom t={t} lines={lines(r)} /></> : r.set === "kitchen" ? <><KitchenDefs /><KitchenRoom t={t} lines={lines(r)} /></> : r.set === "runner" ? <><RunnerDefs /><RunnerRoom t={t} lines={lines(r)} /></> : r.set === "hotel" ? <><HotelDefs /><HotelRoom t={t} lines={lines(r)} /></> : <BasementRoom t={t} />}
+        {r.set === "printer" ? <><OfficeDefs /><OfficeRoom t={t} lines={lines(r)} /></> : r.set === "gate" ? <><GateDefs /><GateRoom t={t} lines={lines(r)} /></> : r.set === "kitchen" ? <><KitchenDefs /><KitchenRoom t={t} lines={lines(r)} /></> : r.set === "runner" ? <><RunnerDefs /><RunnerRoom t={t} lines={lines(r)} /></> : r.set === "hotel" ? <><HotelDefs /><HotelRoom t={t} lines={lines(r)} /></> : r.set === "arcade" ? <><ArcadeDefs /><ArcadeRoom t={t} lines={lines(r)} /></> : r.set === "diner" ? <><DinerDefs /><DinerRoom t={t} lines={lines(r)} /></> : r.set === "deadline" ? <><DeadlineDefs /><DeadlineRoom t={t} lines={lines(r)} /></> : r.set === "family" ? <><FamilyDefs /><FamilyRoom t={t} lines={lines(r)} /></> : <BasementRoom t={t} />}
         <ellipse cx={540} cy={FLOOR7 + 6} rx={420} ry={24} fill="#000" opacity={0.55} filter="url(#b7Soft)" />
         {A.back}
         {B.back}
@@ -1043,11 +1047,35 @@ const Playroom: React.FC<{ r: RaceSpec; t: number; aPose: Pose; aFace: Face; bPo
 // and a soft chime as the star comes back for the kid
 function contacts(r: RaceSpec): Sfx[] {
   if (r.set === "alone") return aloneSfx(r);
-  if (r.set !== "option7" && r.set !== "playroom" && r.set !== "printer" && r.set !== "gate" && r.set !== "kitchen" && r.set !== "runner" && r.set !== "hotel") return [];
+  if (r.set !== "option7" && r.set !== "playroom" && r.set !== "printer" && r.set !== "gate" && r.set !== "kitchen" && r.set !== "runner" && r.set !== "hotel" && r.set !== "arcade" && r.set !== "diner" && r.set !== "deadline" && r.set !== "family") return [];
   const out: Sfx[] = (r.sips ?? []).flatMap((s) => [
     { name: "sip", at: fr(s + SIP.sound), volume: 0.3 },
     { name: "mug-down", at: fr(s + SIP.set), volume: 0.22 },
   ]);
+  if (r.set === "family") {
+    // the red birthday balloon pops as the last line ends
+    out.push({ name: "soft-pop", at: fr(popAt(lines(r))), volume: 0.2 });
+    return out;
+  }
+  if (r.set === "deadline") {
+    // the hero finally starts as the last line ends: ten soft key taps
+    for (const k of typingTaps(lines(r))) out.push({ name: "tap", at: fr(k), volume: 0.06 });
+    return out;
+  }
+  if (r.set === "diner") {
+    // the window's neon flips from OPEN to CLOSED as the last line ends: a tick and a soft pop
+    const c = closedAt(lines(r));
+    out.push({ name: "tick", at: fr(c), volume: 0.08 });
+    out.push({ name: "soft-pop", at: fr(c + 0.12), volume: 0.15 });
+    return out;
+  }
+  if (r.set === "arcade") {
+    // the coin drops into the cabinet as the last line ends (a soft clank), then the READY chime
+    const c = coinAt(lines(r));
+    out.push({ name: "clank", at: fr(c), volume: 0.09 });
+    out.push({ name: "chime", at: fr(c + 0.25), volume: 0.16 });
+    return out;
+  }
   if (r.set === "hotel") {
     // the bathroom's tube light ticks as it flickers, then dies with a soft pop as the last line ends
     for (const f of flickers(lines(r))) out.push({ name: "tick", at: fr(f), volume: 0.07 });

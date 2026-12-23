@@ -207,5 +207,21 @@
   "20270102-22": {
     "fixture": "config/fixtures/cg-simple-until-the-hotel-claude.json",
     "why": "Dark-lamp #13 (Gemini Live Sync Dec 22 2026, 11:10 PM PKT): Claude Code's @davi87dp reference #5 Dgu8bsLxCi1 built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #12"
+  },
+  "20270103-22": {
+    "fixture": "config/fixtures/cg-none-of-my-business-claude.json",
+    "why": "Dark-lamp #14 (Meta Muse FOR CLAUDE CODE queue Dec 23 2026, dispatch Gemini Live Sync Dec 22, 11:10 PM PKT): Claude Code's @davi87dp reference DhOc5DQy2Zq built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #13"
+  },
+  "20270104-22": {
+    "fixture": "config/fixtures/cg-one-clear-sentence-claude.json",
+    "why": "Dark-lamp #15 (Meta Muse FOR CLAUDE CODE queue Dec 23 2026, dispatch Gemini Live Sync Dec 22, 11:10 PM PKT): Claude Code's @davi87dp reference DhQ-WNQSlN6 built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #14"
+  },
+  "20270105-22": {
+    "fixture": "config/fixtures/cg-four-hours-left-claude.json",
+    "why": "Dark-lamp #16 (Meta Muse FOR CLAUDE CODE queue Dec 23 2026, dispatch Gemini Live Sync Dec 22, 11:10 PM PKT): Claude Code's @davi87dp reference DhQuVQTSunz built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #15"
+  },
+  "20270106-22": {
+    "fixture": "config/fixtures/cg-six-times-claude.json",
+    "why": "Dark-lamp #17 (Meta Muse FOR CLAUDE CODE queue Dec 23 2026, dispatch Gemini Live Sync Dec 22, 11:10 PM PKT): Claude Code's @davi87dp reference DhIpzMesSkl built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #16"
   }
 }

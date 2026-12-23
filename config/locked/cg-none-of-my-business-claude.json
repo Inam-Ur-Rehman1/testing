@@ -1,0 +1,256 @@
+{
+  "id": "cg-none-of-my-business-claude",
+  "reference": null,
+  "seconds": 120.0,
+  "set": "arcade",
+  "cup": "B",
+  "sips": [
+    80.72
+  ],
+  "pace": {
+    "words": 300,
+    "speech_sec": 105.8,
+    "wpm": 170.1,
+    "target_wpm": 140,
+    "runtime_wpm": 150.0
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 16,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.49,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "start": 0.4,
+      "duration_sec": 4.31,
+      "tts_text": "You bought an arcade machine? And you're dating a drummer now?",
+      "caption_text": "You bought an arcade machine And you're dating a drummer now",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "start": 5.2,
+      "duration_sec": 6.66,
+      "tts_text": "Funny. I have zero interest in other people's lives. That's why I hate it when people step into mine.",
+      "caption_text": "Funny I have zero interest in other people's lives That's why I hate it when people step into mine",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "start": 12.35,
+      "duration_sec": 4.15,
+      "tts_text": "I'm not stepping in. I'm your friend. Friends say things.",
+      "caption_text": "I'm not stepping in I'm your friend Friends say things",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "start": 16.99,
+      "duration_sec": 6.64,
+      "tts_text": "Think how much freedom I give everyone. Do whatever you want. All I ask is the same courtesy back.",
+      "caption_text": "Think how much freedom I give everyone Do whatever you want All I ask is the same courtesy back",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "start": 24.12,
+      "duration_sec": 2.93,
+      "tts_text": "So I just stay quiet while you do this?",
+      "caption_text": "So I just stay quiet while you do this",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "start": 27.54,
+      "duration_sec": 4.94,
+      "tts_text": "That's what I do for you. I don't care who you're dating, or where your money goes.",
+      "caption_text": "That's what I do for you I don't care who you're dating or where your money goes",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.66
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "start": 33.14,
+      "duration_sec": 4.1,
+      "tts_text": "Okay, last summer I bought a boat. You never said a word.",
+      "caption_text": "Okay last summer I bought a boat You never said a word",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks down at the desk",
+      "buffer_sec": 0.5
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "start": 37.74,
+      "duration_sec": 6.19,
+      "tts_text": "Or why you changed careers twice. Unless you ask me, I just assume you've got it handled.",
+      "caption_text": "Or why you changed careers twice Unless you ask me I just assume you've got it handled",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "start": 44.42,
+      "duration_sec": 4.41,
+      "tts_text": "I don't think you've got this handled. You left the bank to bake bread.",
+      "caption_text": "I don't think you've got this handled You left the bank to bake bread",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "start": 49.32,
+      "duration_sec": 5.85,
+      "tts_text": "That's the part that fascinates me. My choices don't touch your life, and you still get upset.",
+      "caption_text": "That's the part that fascinates me My choices don't touch your life and you still get upset",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "start": 55.66,
+      "duration_sec": 3.66,
+      "tts_text": "I'm not upset. I'm concerned. There's a difference.",
+      "caption_text": "I'm not upset I'm concerned There's a difference",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "start": 59.81,
+      "duration_sec": 4.05,
+      "tts_text": "Your face went red when you walked in. You're not even involved.",
+      "caption_text": "Your face went red when you walked in You're not even involved",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.66
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "start": 64.52,
+      "duration_sec": 3.81,
+      "tts_text": "I lost sleep over the drummer, you know. Two whole nights.",
+      "caption_text": "I lost sleep over the drummer you know Two whole nights",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's sad face starts",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "start": 68.82,
+      "duration_sec": 6.3,
+      "tts_text": "Picture it. Sitting in your own house, pulse racing, over a decision someone else made in theirs.",
+      "caption_text": "Picture it Sitting in your own house pulse racing over a decision someone else made in theirs",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.5
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "start": 75.62,
+      "duration_sec": 4.26,
+      "tts_text": "Somebody has to worry about you. You never explain anything.",
+      "caption_text": "Somebody has to worry about you You never explain anything",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "start": 80.37,
+      "duration_sec": 6.3,
+      "tts_text": "Here's what gets me. People act like I owe them a reason for things that need nobody's approval.",
+      "caption_text": "Here's what gets me People act like I owe them a reason for things that need nobody's approval",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles; B sips from the plain mug at 80.72 s (sip SFX 81.70 s)",
+      "buffer_sec": 1.29
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "start": 87.96,
+      "duration_sec": 4.6,
+      "tts_text": "Fine. Then explain this one. Why would you spend your money on that?",
+      "caption_text": "Fine Then explain this one Why would you spend your money on that",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "start": 93.05,
+      "duration_sec": 5.09,
+      "tts_text": "Because that money landed in my account after long hours of my own work.",
+      "caption_text": "Because that money landed in my account after long hours of my own work",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "start": 98.63,
+      "duration_sec": 3.55,
+      "tts_text": "Exactly. Long hours. You could have saved it.",
+      "caption_text": "Exactly Long hours You could have saved it",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.66
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "start": 102.84,
+      "duration_sec": 6.69,
+      "tts_text": "My rent is paid. My savings are full. Then I decided my own fun was a good use of the rest.",
+      "caption_text": "My rent is paid My savings are full Then I decided my own fun was a good use of the rest",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; both smile, A's eyes soften",
+      "buffer_sec": 0.66
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "start": 110.19,
+      "duration_sec": 3.08,
+      "tts_text": "And if I'd bought it? You'd have said something.",
+      "caption_text": "And if I'd bought it You'd have said something",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks down at the desk",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "start": 113.76,
+      "duration_sec": 4.23,
+      "tts_text": "I would. I'd have asked to play. Speaking of which... player two. You in?",
+      "caption_text": "I would I'd have asked to play Speaking of which player two You in",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 2.01
+    }
+  ]
+}
