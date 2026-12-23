@@ -41,3 +41,10 @@ test('Audio matches transcript provenance and the delivery is clean', () => {
     );
   }
 });
+test('Delivery metadata has exactly the four YouTube fields', () => {
+  const metadata = read(lock.id);
+  assert.deepEqual(Object.keys(metadata).sort(), ['description', 'pinned_comment', 'tags', 'title']);
+  const text = file(lock.id + '.txt').toString();
+  for (const value of Object.values(metadata).flat()) assert.ok(text.includes(value));
+  assert.match(text, /CAPTION\n\S/);
+});
