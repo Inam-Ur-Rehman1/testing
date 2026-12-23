@@ -1,0 +1,324 @@
+{
+  "id": "cg-one-extra-star-a5",
+  "reference": "Original planetarium story",
+  "seconds": 120,
+  "set": "Closed planetarium",
+  "cup": "B",
+  "sips": [
+    72.35
+  ],
+  "pace": {
+    "words": 263,
+    "speech_sec": 104.02,
+    "wpm": 151.7,
+    "target_wpm": 140,
+    "runtime_wpm": 131.5
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 7,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.533,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "start": 0.05,
+      "duration_sec": 4.35,
+      "tts_text": "See that little star above the door? I made that one.",
+      "caption_text": "See that little star\nabove the door? I\n\nmade that one.",
+      "visual_cue": "Friend listens",
+      "buffer_sec": 0.533,
+      "start_frame": 3,
+      "speech_frames": 261
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "start": 4.933333333333334,
+      "duration_sec": 4.733333333333333,
+      "tts_text": "You told me the machine came with every star in the sky.",
+      "caption_text": "You told me the\nmachine came with\n\nevery star in the\nsky.",
+      "visual_cue": "Operator listens",
+      "buffer_sec": 0.533,
+      "start_frame": 296,
+      "speech_frames": 284
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "start": 10.2,
+      "duration_sec": 3.966666666666667,
+      "tts_text": "It did. I put one extra hole in the metal.",
+      "caption_text": "It did. I put one\nextra hole in the\n\nmetal.",
+      "visual_cue": "Friend listens",
+      "buffer_sec": 0.533,
+      "start_frame": 612,
+      "speech_frames": 238
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "start": 14.7,
+      "duration_sec": 3.966666666666667,
+      "tts_text": "With that tiny drill we used to fix our glasses?",
+      "caption_text": "With that tiny drill\nwe used to fix our\n\nglasses?",
+      "visual_cue": "Operator listens",
+      "buffer_sec": 0.533,
+      "start_frame": 882,
+      "speech_frames": 238
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "start": 19.2,
+      "duration_sec": 5.5,
+      "tts_text": "Yes. My brother always sat right there in the front row by the door.",
+      "caption_text": "Yes. My brother\nalways sat right\n\nthere in the front\nrow by the door.",
+      "visual_cue": "Friend listens",
+      "buffer_sec": 0.533,
+      "start_frame": 1152,
+      "speech_frames": 330
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "start": 25.233333333333334,
+      "duration_sec": 4.35,
+      "tts_text": "He used to come to every show you gave on Saturdays.",
+      "caption_text": "He used to come to\nevery show you gave\n\non Saturdays.",
+      "visual_cue": "Operator listens",
+      "buffer_sec": 0.533,
+      "start_frame": 1514,
+      "speech_frames": 261
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "start": 30.116666666666667,
+      "duration_sec": 3.5833333333333335,
+      "tts_text": "Even after he knew the whole thing by heart.",
+      "caption_text": "Even after he knew\nthe whole thing by\n\nheart.",
+      "visual_cue": "Friend listens",
+      "buffer_sec": 0.533,
+      "start_frame": 1807,
+      "speech_frames": 215
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "start": 34.233333333333334,
+      "duration_sec": 4.35,
+      "tts_text": "I remember him saying the names a second before you did.",
+      "caption_text": "I remember him saying\nthe names a second\n\nbefore you did.",
+      "visual_cue": "Operator listens",
+      "buffer_sec": 0.533,
+      "start_frame": 2054,
+      "speech_frames": 261
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "start": 39.11666666666667,
+      "duration_sec": 4.35,
+      "tts_text": "He was reading them to me. I kept forgetting the words.",
+      "caption_text": "He was reading them\nto me. I kept\n\nforgetting the words.",
+      "visual_cue": "Friend listens",
+      "buffer_sec": 0.533,
+      "start_frame": 2347,
+      "speech_frames": 261
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "start": 44.0,
+      "duration_sec": 3.5833333333333335,
+      "tts_text": "You could name every single star from our backyard.",
+      "caption_text": "You could name every\nsingle star from our\n\nbackyard.",
+      "visual_cue": "Operator listens",
+      "buffer_sec": 0.533,
+      "start_frame": 2640,
+      "speech_frames": 215
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "start": 48.11666666666667,
+      "duration_sec": 5.116666666666666,
+      "tts_text": "Sure. Put me in front of thirty people and my throat would close.",
+      "caption_text": "Sure. Put me in front\nof thirty people and\n\nmy throat would\nclose.",
+      "visual_cue": "Friend listens",
+      "buffer_sec": 0.533,
+      "start_frame": 2887,
+      "speech_frames": 307
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "start": 53.766666666666666,
+      "duration_sec": 4.35,
+      "tts_text": "So he sat down there and gave you the first word.",
+      "caption_text": "So he sat down there\nand gave you the\n\nfirst word.",
+      "visual_cue": "Operator listens",
+      "buffer_sec": 0.533,
+      "start_frame": 3226,
+      "speech_frames": 261
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "start": 58.65,
+      "duration_sec": 5.116666666666666,
+      "tts_text": "Every time. Then one Saturday I walked in and his seat was empty.",
+      "caption_text": "Every time. Then one\nSaturday I walked in\n\nand his seat was\nempty.",
+      "visual_cue": "Friend listens",
+      "buffer_sec": 0.533,
+      "start_frame": 3519,
+      "speech_frames": 307
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "start": 64.3,
+      "duration_sec": 3.5833333333333335,
+      "tts_text": "Was that the week he moved away for work?",
+      "caption_text": "Was that the week he\nmoved away for work?",
+      "visual_cue": "Operator listens",
+      "buffer_sec": 0.533,
+      "start_frame": 3858,
+      "speech_frames": 215
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "start": 68.41666666666667,
+      "duration_sec": 4.733333333333333,
+      "tts_text": "No. I asked him to stop coming. I said he embarrassed me.",
+      "caption_text": "No. I asked him to\nstop coming. I said\n\nhe embarrassed me.",
+      "visual_cue": "Listener takes a sip of water.",
+      "buffer_sec": 1.667,
+      "start_frame": 4105,
+      "speech_frames": 284
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "start": 74.81666666666666,
+      "duration_sec": 3.2,
+      "tts_text": "Oh. How much of that did you mean?",
+      "caption_text": "Oh. How much of that\ndid you mean?",
+      "visual_cue": "Operator listens",
+      "buffer_sec": 0.533,
+      "start_frame": 4489,
+      "speech_frames": 192
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "start": 78.55,
+      "duration_sec": 5.5,
+      "tts_text": "I wanted one person to think I was good at this on my own.",
+      "caption_text": "I wanted one person\nto think I was good\n\nat this on my own.",
+      "visual_cue": "Friend listens",
+      "buffer_sec": 0.533,
+      "start_frame": 4713,
+      "speech_frames": 330
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "start": 84.58333333333333,
+      "duration_sec": 3.966666666666667,
+      "tts_text": "And you still had a whole show to get through.",
+      "caption_text": "And you still had a\nwhole show to get\n\nthrough.",
+      "visual_cue": "Operator listens",
+      "buffer_sec": 0.533,
+      "start_frame": 5075,
+      "speech_frames": 238
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "start": 89.08333333333333,
+      "duration_sec": 4.733333333333333,
+      "tts_text": "I spent eleven minutes in the dark pretending the machine was broken.",
+      "caption_text": "I spent eleven\nminutes in the dark\n\npretending the\nmachine was broken.",
+      "visual_cue": "Friend listens",
+      "buffer_sec": 0.533,
+      "start_frame": 5345,
+      "speech_frames": 284
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "start": 94.35,
+      "duration_sec": 3.966666666666667,
+      "tts_text": "Is that when you made the hole above the door?",
+      "caption_text": "Is that when you made\nthe hole above the\n\ndoor?",
+      "visual_cue": "Operator listens",
+      "buffer_sec": 0.533,
+      "start_frame": 5661,
+      "speech_frames": 238
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "start": 98.85,
+      "duration_sec": 5.116666666666666,
+      "tts_text": "That night. I put it right where his voice used to come from.",
+      "caption_text": "That night. I put it\nright where his voice\n\nused to come from.",
+      "visual_cue": "Friend listens",
+      "buffer_sec": 0.533,
+      "start_frame": 5931,
+      "speech_frames": 307
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "start": 104.5,
+      "duration_sec": 3.966666666666667,
+      "tts_text": "What did you call it when the kids asked you?",
+      "caption_text": "What did you call it\nwhen the kids asked\n\nyou?",
+      "visual_cue": "Operator listens",
+      "buffer_sec": 0.533,
+      "start_frame": 6270,
+      "speech_frames": 238
+    },
+    {
+      "scene_id": "23",
+      "speaker": "A",
+      "start": 109.0,
+      "duration_sec": 5.116666666666666,
+      "tts_text": "I never gave it a name. Can we leave it on a minute?",
+      "caption_text": "I never gave it a\nname. Can we leave it\n\non a minute?",
+      "visual_cue": "Friend listens",
+      "buffer_sec": 0.533,
+      "start_frame": 6540,
+      "speech_frames": 307
+    },
+    {
+      "scene_id": "24",
+      "speaker": "B",
+      "start": 114.65,
+      "duration_sec": 2.816666666666667,
+      "tts_text": "Yeah. I can see it from here.",
+      "caption_text": "Yeah. I can see it\nfrom here.",
+      "visual_cue": "Operator listens",
+      "buffer_sec": 2.533,
+      "start_frame": 6879,
+      "speech_frames": 169
+    }
+  ]
+}
