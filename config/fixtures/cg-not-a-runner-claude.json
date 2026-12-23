@@ -1,0 +1,1965 @@
+{
+  "id": "cg-not-a-runner-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-not-a-runner-claude.mp3",
+  "title": "NOT A RUNNER",
+  "original": {
+    "assigned_by": "gemini",
+    "at": "2026-12-22T23:10+05:00",
+    "seconds": [
+      118,
+      122
+    ],
+    "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+    "adapted_from": {
+      "id": "DbylFjNsVNs",
+      "platform": "instagram",
+      "creator": "@davi87dp",
+      "seconds": 79.25,
+      "note": "a one-person talking-head monologue; its beats (not getting into running however hard life gets, one hard life event and suddenly people train for a half marathon, I'll recover differently, dumped and up at 5:30 for eight miles in the rain vs dumped and ordering food, different methods, runners describe it like an ancient secret to happiness, it clears my head / my head is fine, it's my lungs, the first mile is the hardest / an easier mile is the one I don't run, the runner's high vs 45 minutes of runner's low, respect: a warm bed left at 6 a.m. on a Saturday, a tiny vest full of snacks, 14 miles for no clear reason, then a map uploaded of escaping nothing and returning to the same house, and if you ever see me running don't ask my pace, look behind me) are kept in order and rewritten as a two-person dialogue in our own words"
+    }
+  },
+  "race": {
+    "layout": "cg-not-a-runner-claude",
+    "seconds": 120.0,
+    "header": "",
+    "finish": 115.0,
+    "prompt_at": 115.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2212,
+      "track": "score-cg-not-a-runner-claude.mp3",
+      "official": true
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.2,
+    "accent": [
+      "running",
+      "recover",
+      "food",
+      "lungs",
+      "easier",
+      "soup",
+      "respect",
+      "map",
+      "chasing"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "B",
+        "text": "Rough month? Come running with me tomorrow. It honestly changed my life.",
+        "file": "runner-01.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.73,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ea9cc912c60d",
+        "words": [
+          [
+            "Rough",
+            0.15,
+            0.425
+          ],
+          [
+            "month",
+            0.425,
+            0.85
+          ],
+          [
+            "Come",
+            0.95,
+            1.2
+          ],
+          [
+            "running",
+            1.2,
+            1.512
+          ],
+          [
+            "with",
+            1.512,
+            1.637
+          ],
+          [
+            "me",
+            1.637,
+            1.775
+          ],
+          [
+            "tomorrow",
+            1.775,
+            2.475
+          ],
+          [
+            "It",
+            2.575,
+            2.737
+          ],
+          [
+            "honestly",
+            2.737,
+            3.237
+          ],
+          [
+            "changed",
+            3.237,
+            3.675
+          ],
+          [
+            "my",
+            3.675,
+            3.85
+          ],
+          [
+            "life",
+            3.85,
+            4.55
+          ]
+        ]
+      },
+      {
+        "at": 5.54,
+        "speaker": "A",
+        "text": "Life can get as hard as it likes. I'm still not getting into running.",
+        "file": "runner-02.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.52,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "40967a98dfe9",
+        "words": [
+          [
+            "Life",
+            0.15,
+            0.45
+          ],
+          [
+            "can",
+            0.45,
+            0.625
+          ],
+          [
+            "get",
+            0.625,
+            0.8
+          ],
+          [
+            "as",
+            0.8,
+            0.962
+          ],
+          [
+            "hard",
+            0.962,
+            1.288
+          ],
+          [
+            "as",
+            1.288,
+            1.4
+          ],
+          [
+            "it",
+            1.4,
+            1.525
+          ],
+          [
+            "likes",
+            1.525,
+            2.2
+          ],
+          [
+            "I'm",
+            2.3,
+            2.513
+          ],
+          [
+            "still",
+            2.513,
+            2.8
+          ],
+          [
+            "not",
+            2.8,
+            3.05
+          ],
+          [
+            "getting",
+            3.05,
+            3.362
+          ],
+          [
+            "into",
+            3.362,
+            3.612
+          ],
+          [
+            "running",
+            3.612,
+            4.325
+          ]
+        ]
+      },
+      {
+        "at": 10.47,
+        "speaker": "B",
+        "text": "That's exactly what I said before my first race.",
+        "file": "runner-03.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 3.81,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a1e5278a20a9",
+        "words": [
+          [
+            "That's",
+            0.15,
+            0.4
+          ],
+          [
+            "exactly",
+            0.4,
+            1.225
+          ],
+          [
+            "what",
+            1.225,
+            1.363
+          ],
+          [
+            "I",
+            1.363,
+            1.525
+          ],
+          [
+            "said",
+            1.525,
+            1.925
+          ],
+          [
+            "before",
+            1.925,
+            2.35
+          ],
+          [
+            "my",
+            2.35,
+            2.562
+          ],
+          [
+            "first",
+            2.562,
+            2.925
+          ],
+          [
+            "race",
+            2.925,
+            3.625
+          ]
+        ]
+      },
+      {
+        "at": 14.69,
+        "speaker": "A",
+        "text": "One hard thing happens, and suddenly people are training for a half marathon.",
+        "file": "runner-04.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 5.07,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "8a0569c5c474",
+        "words": [
+          [
+            "One",
+            0.15,
+            0.387
+          ],
+          [
+            "hard",
+            0.387,
+            0.762
+          ],
+          [
+            "thing",
+            0.762,
+            1.0
+          ],
+          [
+            "happens",
+            1.0,
+            1.8
+          ],
+          [
+            "and",
+            1.9,
+            2.05
+          ],
+          [
+            "suddenly",
+            2.05,
+            2.475
+          ],
+          [
+            "people",
+            2.475,
+            2.812
+          ],
+          [
+            "are",
+            2.812,
+            2.938
+          ],
+          [
+            "training",
+            2.938,
+            3.45
+          ],
+          [
+            "for",
+            3.45,
+            3.562
+          ],
+          [
+            "a",
+            3.562,
+            3.625
+          ],
+          [
+            "half",
+            3.625,
+            3.925
+          ],
+          [
+            "marathon",
+            3.925,
+            4.875
+          ]
+        ]
+      },
+      {
+        "at": 20.17,
+        "speaker": "B",
+        "text": "Because it works. You should try it.",
+        "file": "runner-05.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.74,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c5ef1babd07f",
+        "words": [
+          [
+            "Because",
+            0.15,
+            0.5
+          ],
+          [
+            "it",
+            0.5,
+            0.663
+          ],
+          [
+            "works",
+            0.663,
+            1.25
+          ],
+          [
+            "You",
+            1.325,
+            1.475
+          ],
+          [
+            "should",
+            1.475,
+            1.688
+          ],
+          [
+            "try",
+            1.688,
+            2.062
+          ],
+          [
+            "it",
+            2.062,
+            2.55
+          ]
+        ]
+      },
+      {
+        "at": 23.32,
+        "speaker": "A",
+        "text": "Absolutely not. I'll recover a different way.",
+        "file": "runner-06.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 3.42,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "3d505609075a",
+        "words": [
+          [
+            "Absolutely",
+            0.15,
+            0.8
+          ],
+          [
+            "not",
+            0.8,
+            1.35
+          ],
+          [
+            "I'll",
+            1.475,
+            1.65
+          ],
+          [
+            "recover",
+            1.65,
+            2.1
+          ],
+          [
+            "a",
+            2.1,
+            2.212
+          ],
+          [
+            "different",
+            2.212,
+            2.575
+          ],
+          [
+            "way",
+            2.575,
+            3.225
+          ]
+        ]
+      },
+      {
+        "at": 27.15,
+        "speaker": "B",
+        "text": "After my breakup, I started running eight miles at five thirty, in the rain.",
+        "file": "runner-07.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 5.46,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "cc9a91e6a8f8",
+        "words": [
+          [
+            "After",
+            0.15,
+            0.475
+          ],
+          [
+            "my",
+            0.475,
+            0.65
+          ],
+          [
+            "breakup",
+            0.65,
+            1.4
+          ],
+          [
+            "I",
+            1.5,
+            1.65
+          ],
+          [
+            "started",
+            1.65,
+            2.075
+          ],
+          [
+            "running",
+            2.075,
+            2.4
+          ],
+          [
+            "eight",
+            2.4,
+            2.65
+          ],
+          [
+            "miles",
+            2.65,
+            3.1
+          ],
+          [
+            "at",
+            3.1,
+            3.262
+          ],
+          [
+            "five",
+            3.262,
+            3.612
+          ],
+          [
+            "thirty",
+            3.612,
+            4.2
+          ],
+          [
+            "in",
+            4.3,
+            4.412
+          ],
+          [
+            "the",
+            4.412,
+            4.525
+          ],
+          [
+            "rain",
+            4.525,
+            5.275
+          ]
+        ]
+      },
+      {
+        "at": 33.02,
+        "speaker": "A",
+        "text": "After mine, I ordered food. We all have our methods.",
+        "file": "runner-08.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 3.79,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "f781d9eb78ab",
+        "words": [
+          [
+            "After",
+            0.15,
+            0.45
+          ],
+          [
+            "mine",
+            0.45,
+            0.775
+          ],
+          [
+            "I",
+            0.813,
+            0.963
+          ],
+          [
+            "ordered",
+            0.963,
+            1.375
+          ],
+          [
+            "food",
+            1.375,
+            1.975
+          ],
+          [
+            "We",
+            2.1,
+            2.25
+          ],
+          [
+            "all",
+            2.25,
+            2.45
+          ],
+          [
+            "have",
+            2.45,
+            2.637
+          ],
+          [
+            "our",
+            2.637,
+            2.775
+          ],
+          [
+            "methods",
+            2.775,
+            3.6
+          ]
+        ]
+      },
+      {
+        "at": 37.22,
+        "speaker": "B",
+        "text": "Running is different. It's a secret to happiness nobody told you about.",
+        "file": "runner-09.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 5.07,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ed1cb4b24326",
+        "words": [
+          [
+            "Running",
+            0.15,
+            0.588
+          ],
+          [
+            "is",
+            0.588,
+            0.812
+          ],
+          [
+            "different",
+            0.812,
+            1.525
+          ],
+          [
+            "It's",
+            1.625,
+            1.812
+          ],
+          [
+            "a",
+            1.812,
+            1.913
+          ],
+          [
+            "secret",
+            1.913,
+            2.325
+          ],
+          [
+            "to",
+            2.325,
+            2.45
+          ],
+          [
+            "happiness",
+            2.45,
+            3.188
+          ],
+          [
+            "nobody",
+            3.188,
+            3.737
+          ],
+          [
+            "told",
+            3.737,
+            4.025
+          ],
+          [
+            "you",
+            4.025,
+            4.175
+          ],
+          [
+            "about",
+            4.175,
+            4.875
+          ]
+        ]
+      },
+      {
+        "at": 42.7,
+        "speaker": "A",
+        "text": "Every runner says that. Like they found an ancient scroll in a cave.",
+        "file": "runner-10.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.49,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "86364c9345a5",
+        "words": [
+          [
+            "Every",
+            0.15,
+            0.45
+          ],
+          [
+            "runner",
+            0.45,
+            0.8
+          ],
+          [
+            "says",
+            0.8,
+            1.05
+          ],
+          [
+            "that",
+            1.05,
+            1.525
+          ],
+          [
+            "Like",
+            1.625,
+            1.8
+          ],
+          [
+            "they",
+            1.8,
+            1.963
+          ],
+          [
+            "found",
+            1.963,
+            2.262
+          ],
+          [
+            "an",
+            2.262,
+            2.387
+          ],
+          [
+            "ancient",
+            2.387,
+            2.837
+          ],
+          [
+            "scroll",
+            2.837,
+            3.312
+          ],
+          [
+            "in",
+            3.312,
+            3.387
+          ],
+          [
+            "a",
+            3.387,
+            3.487
+          ],
+          [
+            "cave",
+            3.487,
+            4.3
+          ]
+        ]
+      },
+      {
+        "at": 47.6,
+        "speaker": "B",
+        "text": "Just come once. It clears your head. That's all I'm asking.",
+        "file": "runner-11.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.23,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "0c5aefa2786c",
+        "words": [
+          [
+            "Just",
+            0.15,
+            0.4
+          ],
+          [
+            "come",
+            0.4,
+            0.65
+          ],
+          [
+            "once",
+            0.65,
+            1.15
+          ],
+          [
+            "It",
+            1.225,
+            1.375
+          ],
+          [
+            "clears",
+            1.375,
+            1.75
+          ],
+          [
+            "your",
+            1.75,
+            1.95
+          ],
+          [
+            "head",
+            1.95,
+            2.425
+          ],
+          [
+            "That's",
+            2.525,
+            2.8
+          ],
+          [
+            "all",
+            2.8,
+            2.987
+          ],
+          [
+            "I'm",
+            2.987,
+            3.188
+          ],
+          [
+            "asking",
+            3.188,
+            4.05
+          ]
+        ]
+      },
+      {
+        "at": 52.24,
+        "speaker": "A",
+        "text": "My head is fine. It's my lungs I'm worried about.",
+        "file": "runner-12.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 3.53,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "19d52f920878",
+        "words": [
+          [
+            "My",
+            0.15,
+            0.325
+          ],
+          [
+            "head",
+            0.325,
+            0.513
+          ],
+          [
+            "is",
+            0.513,
+            0.663
+          ],
+          [
+            "fine",
+            0.663,
+            1.225
+          ],
+          [
+            "It's",
+            1.35,
+            1.575
+          ],
+          [
+            "my",
+            1.575,
+            1.788
+          ],
+          [
+            "lungs",
+            1.788,
+            2.162
+          ],
+          [
+            "I'm",
+            2.162,
+            2.362
+          ],
+          [
+            "worried",
+            2.362,
+            2.688
+          ],
+          [
+            "about",
+            2.688,
+            3.325
+          ]
+        ]
+      },
+      {
+        "at": 56.18,
+        "speaker": "B",
+        "text": "Everyone knows the first mile is the hardest. Then it gets easier.",
+        "file": "runner-13.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.94,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "47801d886628",
+        "words": [
+          [
+            "Everyone",
+            0.15,
+            0.65
+          ],
+          [
+            "knows",
+            0.65,
+            1.025
+          ],
+          [
+            "the",
+            1.025,
+            1.163
+          ],
+          [
+            "first",
+            1.163,
+            1.525
+          ],
+          [
+            "mile",
+            1.525,
+            1.963
+          ],
+          [
+            "is",
+            1.963,
+            2.125
+          ],
+          [
+            "the",
+            2.125,
+            2.262
+          ],
+          [
+            "hardest",
+            2.262,
+            3.125
+          ],
+          [
+            "Then",
+            3.225,
+            3.425
+          ],
+          [
+            "it",
+            3.425,
+            3.525
+          ],
+          [
+            "gets",
+            3.525,
+            3.9
+          ],
+          [
+            "easier",
+            3.9,
+            4.75
+          ]
+        ]
+      },
+      {
+        "at": 61.53,
+        "speaker": "A",
+        "text": "I found an even easier mile. It's the one I don't run.",
+        "file": "runner-14.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.05,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "306fe2fdc86d",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.287
+          ],
+          [
+            "found",
+            0.287,
+            0.588
+          ],
+          [
+            "an",
+            0.588,
+            0.713
+          ],
+          [
+            "even",
+            0.713,
+            1.1
+          ],
+          [
+            "easier",
+            1.1,
+            1.588
+          ],
+          [
+            "mile",
+            1.588,
+            2.225
+          ],
+          [
+            "It's",
+            2.325,
+            2.55
+          ],
+          [
+            "the",
+            2.55,
+            2.65
+          ],
+          [
+            "one",
+            2.65,
+            2.812
+          ],
+          [
+            "I",
+            2.812,
+            2.912
+          ],
+          [
+            "don't",
+            2.912,
+            3.162
+          ],
+          [
+            "run",
+            3.162,
+            3.85
+          ]
+        ]
+      },
+      {
+        "at": 66.07,
+        "speaker": "B",
+        "text": "I just hate picturing you stuck at home, sad, while the sun comes up.",
+        "file": "runner-15.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "sad"
+        ],
+        "dur": 4.73,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "cf2b0fb923ef",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.275
+          ],
+          [
+            "just",
+            0.275,
+            0.525
+          ],
+          [
+            "hate",
+            0.525,
+            0.812
+          ],
+          [
+            "picturing",
+            0.812,
+            1.325
+          ],
+          [
+            "you",
+            1.325,
+            1.488
+          ],
+          [
+            "stuck",
+            1.488,
+            1.788
+          ],
+          [
+            "at",
+            1.788,
+            1.875
+          ],
+          [
+            "home",
+            1.875,
+            2.25
+          ],
+          [
+            "sad",
+            2.337,
+            3.0
+          ],
+          [
+            "while",
+            3.1,
+            3.287
+          ],
+          [
+            "the",
+            3.287,
+            3.412
+          ],
+          [
+            "sun",
+            3.412,
+            3.7
+          ],
+          [
+            "comes",
+            3.7,
+            4.025
+          ],
+          [
+            "up",
+            4.025,
+            4.55
+          ]
+        ]
+      },
+      {
+        "at": 71.21,
+        "speaker": "A",
+        "text": "I'm not stuck. I'm resting on the couch, with soup. And I've heard runners talk about a high.",
+        "file": "runner-16.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "pause_after": 0.8,
+        "dur": 5.72,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "97a7e870a461",
+        "words": [
+          [
+            "I'm",
+            0.15,
+            0.287
+          ],
+          [
+            "not",
+            0.287,
+            0.538
+          ],
+          [
+            "stuck",
+            0.538,
+            1.175
+          ],
+          [
+            "I'm",
+            1.275,
+            1.45
+          ],
+          [
+            "resting",
+            1.45,
+            1.788
+          ],
+          [
+            "on",
+            1.788,
+            1.887
+          ],
+          [
+            "the",
+            1.887,
+            1.988
+          ],
+          [
+            "couch",
+            1.988,
+            2.325
+          ],
+          [
+            "with",
+            2.362,
+            2.55
+          ],
+          [
+            "soup",
+            2.55,
+            3.125
+          ],
+          [
+            "And",
+            3.225,
+            3.362
+          ],
+          [
+            "I've",
+            3.362,
+            3.525
+          ],
+          [
+            "heard",
+            3.525,
+            3.862
+          ],
+          [
+            "runners",
+            3.862,
+            4.237
+          ],
+          [
+            "talk",
+            4.237,
+            4.513
+          ],
+          [
+            "about",
+            4.513,
+            4.737
+          ],
+          [
+            "a",
+            4.737,
+            4.837
+          ],
+          [
+            "high",
+            4.837,
+            5.525
+          ]
+        ]
+      },
+      {
+        "at": 78.14,
+        "speaker": "B",
+        "text": "It's real. Around forty-five minutes in, everything just lifts.",
+        "file": "runner-17.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.7,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a0ff15a74a8c",
+        "words": [
+          [
+            "It's",
+            0.15,
+            0.388
+          ],
+          [
+            "real",
+            0.388,
+            0.975
+          ],
+          [
+            "Around",
+            1.088,
+            1.463
+          ],
+          [
+            "forty-five",
+            1.463,
+            2.15
+          ],
+          [
+            "minutes",
+            2.15,
+            2.45
+          ],
+          [
+            "in",
+            2.45,
+            2.825
+          ],
+          [
+            "everything",
+            2.925,
+            3.45
+          ],
+          [
+            "just",
+            3.45,
+            3.737
+          ],
+          [
+            "lifts",
+            3.737,
+            4.5
+          ]
+        ]
+      },
+      {
+        "at": 83.25,
+        "speaker": "A",
+        "text": "Forty-five minutes of lows, just to check? No thanks.",
+        "file": "runner-18.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 3.92,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "4daeddd5f556",
+        "words": [
+          [
+            "Forty-five",
+            0.15,
+            0.825
+          ],
+          [
+            "minutes",
+            0.825,
+            1.112
+          ],
+          [
+            "of",
+            1.112,
+            1.225
+          ],
+          [
+            "lows",
+            1.225,
+            1.575
+          ],
+          [
+            "just",
+            1.625,
+            1.825
+          ],
+          [
+            "to",
+            1.825,
+            1.962
+          ],
+          [
+            "check",
+            1.962,
+            2.525
+          ],
+          [
+            "No",
+            2.688,
+            2.95
+          ],
+          [
+            "thanks",
+            2.95,
+            3.725
+          ]
+        ]
+      },
+      {
+        "at": 87.66,
+        "speaker": "B",
+        "text": "Fine. But you have to admit, runners are committed.",
+        "file": "runner-19.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 3.53,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b93ff948090d",
+        "words": [
+          [
+            "Fine",
+            0.15,
+            0.525
+          ],
+          [
+            "But",
+            0.562,
+            0.7
+          ],
+          [
+            "you",
+            0.7,
+            0.825
+          ],
+          [
+            "have",
+            0.825,
+            1.025
+          ],
+          [
+            "to",
+            1.025,
+            1.175
+          ],
+          [
+            "admit",
+            1.175,
+            1.775
+          ],
+          [
+            "runners",
+            1.913,
+            2.375
+          ],
+          [
+            "are",
+            2.375,
+            2.475
+          ],
+          [
+            "committed",
+            2.475,
+            3.35
+          ]
+        ]
+      },
+      {
+        "at": 91.6,
+        "speaker": "A",
+        "text": "I respect it completely. You leave a warm bed at six on a Saturday. On purpose.",
+        "file": "runner-20.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 5.77,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "680393751939",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.275
+          ],
+          [
+            "respect",
+            0.275,
+            0.713
+          ],
+          [
+            "it",
+            0.713,
+            0.8
+          ],
+          [
+            "completely",
+            0.8,
+            1.725
+          ],
+          [
+            "You",
+            1.863,
+            2.0
+          ],
+          [
+            "leave",
+            2.0,
+            2.188
+          ],
+          [
+            "a",
+            2.188,
+            2.287
+          ],
+          [
+            "warm",
+            2.287,
+            2.7
+          ],
+          [
+            "bed",
+            2.7,
+            2.938
+          ],
+          [
+            "at",
+            2.938,
+            3.075
+          ],
+          [
+            "six",
+            3.075,
+            3.387
+          ],
+          [
+            "on",
+            3.387,
+            3.512
+          ],
+          [
+            "a",
+            3.512,
+            3.625
+          ],
+          [
+            "Saturday",
+            3.625,
+            4.375
+          ],
+          [
+            "On",
+            4.5,
+            4.712
+          ],
+          [
+            "purpose",
+            4.712,
+            5.575
+          ]
+        ]
+      },
+      {
+        "at": 97.78,
+        "speaker": "B",
+        "text": "With my little vest full of snacks. Fourteen miles.",
+        "file": "runner-21.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.1,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c9e1f1727e2e",
+        "words": [
+          [
+            "With",
+            0.15,
+            0.325
+          ],
+          [
+            "my",
+            0.325,
+            0.5
+          ],
+          [
+            "little",
+            0.5,
+            0.812
+          ],
+          [
+            "vest",
+            0.812,
+            1.3
+          ],
+          [
+            "full",
+            1.3,
+            1.538
+          ],
+          [
+            "of",
+            1.538,
+            1.663
+          ],
+          [
+            "snacks",
+            1.663,
+            2.375
+          ],
+          [
+            "Fourteen",
+            2.487,
+            3.05
+          ],
+          [
+            "miles",
+            3.05,
+            3.925
+          ]
+        ]
+      },
+      {
+        "at": 102.29,
+        "speaker": "A",
+        "text": "For no clear reason. Then you come home and post a map of it.",
+        "file": "runner-22.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.15,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "5d76bcc3a022",
+        "words": [
+          [
+            "For",
+            0.15,
+            0.275
+          ],
+          [
+            "no",
+            0.275,
+            0.538
+          ],
+          [
+            "clear",
+            0.538,
+            0.825
+          ],
+          [
+            "reason",
+            0.825,
+            1.55
+          ],
+          [
+            "Then",
+            1.688,
+            1.85
+          ],
+          [
+            "you",
+            1.85,
+            1.975
+          ],
+          [
+            "come",
+            1.975,
+            2.237
+          ],
+          [
+            "home",
+            2.237,
+            2.612
+          ],
+          [
+            "and",
+            2.612,
+            2.725
+          ],
+          [
+            "post",
+            2.725,
+            3.037
+          ],
+          [
+            "a",
+            3.037,
+            3.125
+          ],
+          [
+            "map",
+            3.125,
+            3.412
+          ],
+          [
+            "of",
+            3.412,
+            3.525
+          ],
+          [
+            "it",
+            3.525,
+            3.975
+          ]
+        ]
+      },
+      {
+        "at": 106.85,
+        "speaker": "B",
+        "text": "The map is the best part. It shows where I went.",
+        "file": "runner-23.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 3.76,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "3677c3e354b9",
+        "words": [
+          [
+            "The",
+            0.15,
+            0.25
+          ],
+          [
+            "map",
+            0.25,
+            0.663
+          ],
+          [
+            "is",
+            0.663,
+            0.825
+          ],
+          [
+            "the",
+            0.825,
+            0.963
+          ],
+          [
+            "best",
+            0.963,
+            1.312
+          ],
+          [
+            "part",
+            1.312,
+            1.875
+          ],
+          [
+            "It",
+            1.975,
+            2.188
+          ],
+          [
+            "shows",
+            2.188,
+            2.575
+          ],
+          [
+            "where",
+            2.575,
+            2.737
+          ],
+          [
+            "I",
+            2.737,
+            2.887
+          ],
+          [
+            "went",
+            2.887,
+            3.575
+          ]
+        ]
+      },
+      {
+        "at": 111.1,
+        "speaker": "A",
+        "text": "You ran in a circle back home. If you ever see me running, don't ask my pace. Check what's chasing me.",
+        "file": "runner-24.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "relief"
+        ],
+        "dur": 6.87,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e1e381c5b554",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.312
+          ],
+          [
+            "ran",
+            0.312,
+            0.675
+          ],
+          [
+            "in",
+            0.675,
+            0.763
+          ],
+          [
+            "a",
+            0.763,
+            0.862
+          ],
+          [
+            "circle",
+            0.862,
+            1.225
+          ],
+          [
+            "back",
+            1.225,
+            1.5
+          ],
+          [
+            "home",
+            1.5,
+            2.125
+          ],
+          [
+            "If",
+            2.225,
+            2.375
+          ],
+          [
+            "you",
+            2.375,
+            2.5
+          ],
+          [
+            "ever",
+            2.5,
+            2.788
+          ],
+          [
+            "see",
+            2.788,
+            3.0
+          ],
+          [
+            "me",
+            3.0,
+            3.163
+          ],
+          [
+            "running",
+            3.163,
+            3.55
+          ],
+          [
+            "don't",
+            3.6,
+            3.837
+          ],
+          [
+            "ask",
+            3.837,
+            4.15
+          ],
+          [
+            "my",
+            4.15,
+            4.338
+          ],
+          [
+            "pace",
+            4.338,
+            5.0
+          ],
+          [
+            "Check",
+            5.15,
+            5.425
+          ],
+          [
+            "what's",
+            5.425,
+            5.663
+          ],
+          [
+            "chasing",
+            5.663,
+            6.15
+          ],
+          [
+            "me",
+            6.15,
+            6.675
+          ]
+        ]
+      }
+    ],
+    "set": "runner",
+    "cup": "B",
+    "sip_lines": [
+      16
+    ],
+    "sips": [
+      71.56
+    ]
+  },
+  "seo_title": "Why I Will Never Get Into Running",
+  "pinned_comment": "Runner or proud non-runner, which one are you?",
+  "scenes": [],
+  "hashtags": [
+    "#running",
+    "#relatable",
+    "#funny"
+  ],
+  "upload_meta": {
+    "title": "Why I Will Never Get Into Running",
+    "description": "A friend found running after a breakup and wants you up at 5:30 tomorrow. The honest answer: get through it your own way, and respect the people who run. #running #relatable #funny",
+    "tags": [
+      "running",
+      "relatable",
+      "funny",
+      "non runner"
+    ],
+    "pinned_comment": "Runner or proud non-runner, which one are you?"
+  },
+  "description": "A friend found running after a breakup and wants you up at 5:30 tomorrow. The honest answer: get through it your own way, and respect the people who run. #running #relatable #funny"
+}

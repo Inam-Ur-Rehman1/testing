@@ -1,0 +1,127 @@
+{
+  "id": "cg-not-a-runner-claude",
+  "source": "per-clip",
+  "model": "faster-whisper small.en int8",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "text": "Rough month, come running with me tomorrow, it honestly changed my life."
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "text": "Life can get as hard as it likes. I'm still not getting into running."
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "text": "That's exactly what I said before my first race."
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "text": "One hard thing happens, and suddenly people are training for a half-marathon."
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "text": "Because it works, you should try it."
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "text": "Absolutely not. I'll recover a different way."
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "text": "After my breakup, I started running 8 miles at 5.30 in the rain."
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "text": "After mine, I ordered food. We all have our methods."
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "text": "Running is different. It's a secret to happiness. Nobody told you about"
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "text": "Every runner says that, like they found an ancient scroll in a cave."
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "text": "Just come once, it clears your head, that's all I'm asking."
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "text": "My head is fine. It's my lungs I'm worried about."
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "text": "Everyone knows the first mile is the hardest, then it gets easier."
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "text": "I found an even easier mile. It's the one I don't run."
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "text": "I just hate picturing you stuck at home sad while the sun comes up."
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "text": "I'm not stuck, I'm resting on the couch with soup, and I've heard runners talk about a high."
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "text": "It's real. Around 45 minutes in, everything just lifts."
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "text": "45 minutes of lows just to check. No thanks."
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "text": "Fine, but you have to admit, runners are committed."
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "text": "I respect it completely. You leave a warm bed at 6 on a Saturday, on purpose."
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "text": "with my little vest full of snacks, 14 miles."
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "text": "for no clear reason, then you come home and post a map of it."
+    },
+    {
+      "scene_id": "23",
+      "speaker": "B",
+      "text": "The map is the best part. It shows where I went."
+    },
+    {
+      "scene_id": "24",
+      "speaker": "A",
+      "text": "You ran in a circle back home. If you ever see me running, don't ask my pace. Check what's chasing me."
+    }
+  ]
+}

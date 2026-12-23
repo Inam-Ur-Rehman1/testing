@@ -139,6 +139,15 @@
       "why": "bm_george's quick 'buy' in a list is heard as 'by' (#11 scene 17).",
       "found_in": "cg-choosing-carefully-claude (#11)",
       "date": "2026-12-23"
+    },
+    {
+      "id": "runners-possessive",
+      "match": "runner's",
+      "scope": "phrase",
+      "use": "runners talk about / lows (no possessive)",
+      "why": "Kokoro's 'runner's' sounds the same as 'runners', so the per-clip diff reads the plural (#12 scenes 16 and 18).",
+      "found_in": "cg-not-a-runner-claude (#12)",
+      "date": "2026-12-23"
     }
   ]
 }
