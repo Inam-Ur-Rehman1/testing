@@ -151,7 +151,7 @@ const Cabinet: React.FC<{ t: number; lines: Line[] }> = ({ t, lines }) => {
   const blink = Math.floor(t * 1.6) % 2 === 0;
   const sx = s.x - s.w / 2, sy = s.y - s.h / 2;
   // a little ship drifting across the attract screen
-  const ship = (t * 38) % (s.w - 20);
+  const ship = (t * 38) % (s.w - 40);
   return (
     <g>
       <ellipse cx={s.x} cy={s.y} rx={170} ry={150} fill="url(#arScreenGlow)" opacity={0.8 + 0.6 * flash} />
