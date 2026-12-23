@@ -64,6 +64,13 @@ export const ConvoDefs: React.FC<{ scene: ConvoScene }> = ({ scene }) => (
       <stop offset="0.4" stopColor="#ffb85c" stopOpacity={0.22} />
       <stop offset="1" stopColor="#ff9a3c" stopOpacity={0} />
     </radialGradient>
+    {/* a soft dark band behind the captions, so dim upcoming words still read over the bright scenes */}
+    <linearGradient id="cvCapScrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stopColor="#000" stopOpacity={0} />
+      <stop offset="0.3" stopColor="#000" stopOpacity={0.5} />
+      <stop offset="0.7" stopColor="#000" stopOpacity={0.5} />
+      <stop offset="1" stopColor="#000" stopOpacity={0} />
+    </linearGradient>
     <radialGradient id="cvVignette" cx="0.5" cy="0.48" r="0.75">
       <stop offset="0.55" stopColor="#000" stopOpacity={0} />
       <stop offset="1" stopColor="#000" stopOpacity={0.62} />
@@ -149,7 +156,12 @@ const Sign: React.FC<{ x: number; y: number; size: number; color: string; stroke
   </text>
 );
 
-const Vignette: React.FC = () => <rect x={0} y={0} width={W} height={H} fill="url(#cvVignette)" />;
+const Vignette: React.FC = () => (
+  <>
+    <rect x={0} y={0} width={W} height={H} fill="url(#cvVignette)" />
+    <rect x={0} y={1380} width={W} height={300} fill="url(#cvCapScrim)" />
+  </>
+);
 
 // ── 01 between the fog and the lantern: a rowboat on a still misty lake ───────────────────────────────────────────────────
 const FogBoatBack: React.FC<{ t: number }> = ({ t }) => {
@@ -176,9 +188,10 @@ const FogBoatBack: React.FC<{ t: number }> = ({ t }) => {
       {/* slow drifting cloud bands */}
       <g filter="url(#cvBlur30)" opacity={0.55}>
         {[300, 470, 640, 820].map((y, i) => (
-          <ellipse key={i} cx={540 + 160 * Math.sin(t * 0.05 + i * 2) + (i % 2 ? 200 : -200)} cy={y} rx={620} ry={46} fill={i % 2 ? "#a8c1ba" : "#8fb0aa"} />
+          <ellipse key={i} cx={540 + 220 * Math.sin(t * 0.12 + i * 2) + (i % 2 ? 200 : -200)} cy={y} rx={620} ry={46} fill={i % 2 ? "#a8c1ba" : "#8fb0aa"} />
         ))}
       </g>
+      <Birds pts={[[300, 520], [372, 560], [820, 470]]} t={t} c="#2f4a48" />
       {/* warm light behind the boat */}
       <Glow x={560} y={L - 40} r={300} o={0.85} />
       {/* misty pine line on the far shore */}
@@ -192,6 +205,9 @@ const FogBoatBack: React.FC<{ t: number }> = ({ t }) => {
       </g>
       <rect x={0} y={horizon - 60} width={W} height={70} fill="#c7d6c9" opacity={0.6} filter="url(#cvBlur14)" />
       <rect x={0} y={horizon} width={W} height={H - horizon} fill="url(#cvFogWater)" />
+      <g filter="url(#cvBlur14)" opacity={0.35}>
+        {[0, 1, 2].map((i) => <ellipse key={i} cx={((t * (22 + i * 8) + i * 420) % 1600) - 260} cy={horizon + 6 + i * 18} rx={300} ry={16} fill="#e2ece4" />)}
+      </g>
       {/* reflections: the glow and the boat */}
       <Glow x={560} y={horizon + 140} r={240} o={0.45} />
       <g opacity={0.3} filter="url(#cvBlur6)" transform={`translate(0 ${2 * horizon + 36}) scale(1 -1)`}>
@@ -321,6 +337,12 @@ const BusBack: React.FC<{ t: number }> = ({ t }) => {
         <ellipse cx={620} cy={660} rx={600} ry={22} fill="#1a1236" opacity={0.45} filter="url(#cvBlur14)" />
       </g>
       <Stars n={170} y0={0} y1={1150} t={t} seed={5} />
+      {(() => {
+        const u = (t % 9) / 0.9; // a shooting star crosses the sky in 0.9 s, every 9 s
+        if (u > 1) return null;
+        const x = 960 - 520 * u, y = 160 + 260 * u;
+        return <path d={`M ${x} ${y} l 120 -60`} stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={Math.sin(Math.PI * u)} />;
+      })()}
       {/* the far plain and a mirror-still pool */}
       <path d="M 0 1250 Q 300 1200 620 1240 T 1080 1220 L 1080 1920 L 0 1920 Z" fill="#3e2b52" />
       <rect x={0} y={1300} width={W} height={70} fill="#c58f7a" opacity={0.25} filter="url(#cvBlur14)" />
@@ -341,6 +363,9 @@ const BusBack: React.FC<{ t: number }> = ({ t }) => {
       {/* the plain swallows the wheels */}
       <path d={`M 0 ${L + 292} Q 320 ${L + 268} 600 ${L + 300} T 1080 ${L + 284} L 1080 1920 L 0 1920 Z`} fill="#2b1d40" />
       <path d={`M 0 ${L + 470} Q 400 ${L + 420} 1080 ${L + 480} L 1080 1920 L 0 1920 Z`} fill="#1a1029" />
+      <g filter="url(#cvBlur14)" opacity={0.3}>
+        {[0, 1].map((i) => <ellipse key={i} cx={((t * (18 + i * 10) + i * 600) % 1700) - 300} cy={L + 300 + i * 40} rx={380} ry={24} fill="#b99ac8" />)}
+      </g>
     </>
   );
 };
@@ -408,8 +433,8 @@ const StepwellBack: React.FC<{ t: number }> = ({ t }) => {
         <rect x={0} y={L} width={W} height={50} fill="#4a5375" />
         <rect x={0} y={L} width={W} height={5} fill="#d4d9ea" opacity={0.55} />
         <rect x={0} y={L + 50} width={W} height={H - L - 50} fill="url(#cvStepWater)" />
-        <ellipse cx={680} cy={L + 300} rx={64} ry={34} fill="#f3f4ff" opacity={0.9} />
-        {[0, 1, 2].map((i) => <rect key={i} x={600 - i * 30} y={L + 350 + i * 24} width={160 + i * 60} height={4} fill="#c7cbe4" opacity={0.5} />)}
+        <ellipse cx={680 + 4 * Math.sin(t * 1.1)} cy={L + 300} rx={64 + 3 * Math.sin(t * 1.7)} ry={34} fill="#f3f4ff" opacity={0.85 + 0.1 * Math.sin(t * 2.3)} />
+        {[0, 1, 2].map((i) => <rect key={i} x={600 - i * 30 + 14 * Math.sin(t * 0.9 + i)} y={L + 350 + i * 24} width={160 + i * 60} height={4} fill="#c7cbe4" opacity={0.35 + 0.2 * Math.sin(t * 1.4 + i)} />)}
         {Array.from({ length: 26 }, (_, i) => {
           const x = 130 + rnd(i * 3 + 2) * 820;
           const y = L + 110 + rnd(i * 5 + 1) * 520;
@@ -457,7 +482,7 @@ const SnowBack: React.FC<{ t: number }> = ({ t }) => {
       </defs>
       <rect x={0} y={0} width={W} height={H} fill="url(#cvSnowSky)" />
       <g filter="url(#cvBlur30)" opacity={0.4}>
-        {[330, 520, 700].map((y, i) => <ellipse key={i} cx={540 + 120 * Math.sin(t * 0.04 + i)} cy={y} rx={640} ry={60} fill="#4a6a92" />)}
+        {[330, 520, 700].map((y, i) => <ellipse key={i} cx={540 + 180 * Math.sin(t * 0.11 + i)} cy={y} rx={640} ry={60} fill="#4a6a92" />)}
       </g>
       {/* three layers of pines, far to near */}
       {[
@@ -483,7 +508,7 @@ const SnowBack: React.FC<{ t: number }> = ({ t }) => {
         </g>
       ))}
       {/* the lamp's cone of light over the bench */}
-      <polygon points={`770,610 820,610 1010,1330 330,1330`} fill="url(#cvCone)" />
+      <polygon points={`770,610 820,610 1010,1330 330,1330`} fill="url(#cvCone)" opacity={flick(t, 3)} />
       <rect x={0} y={1310} width={W} height={H - 1310} fill="url(#cvSnowGround)" />
       <path d="M 0 1330 Q 300 1290 600 1320 T 1080 1300 L 1080 1380 L 0 1380 Z" fill="#dbe8f4" />
       <ellipse cx={560} cy={1440} rx={360} ry={70} fill="#fff2c4" opacity={0.3} filter="url(#cvBlur30)" />
@@ -492,7 +517,7 @@ const SnowBack: React.FC<{ t: number }> = ({ t }) => {
       <path d="M 944 548 Q 944 500 900 500 L 800 500 Q 786 500 786 516 L 786 536" stroke="#0d1628" strokeWidth={14} fill="none" />
       <path d="M 744 560 Q 786 512 828 560 Z" fill="#0d1628" />
       <ellipse cx={786} cy={562} rx={40} ry={10} fill="#fff6d6" />
-      <circle cx={786} cy={566} r={90} fill="#ffe9a8" opacity={0.35} filter="url(#cvBlur14)" />
+      <circle cx={786} cy={566} r={90} fill="#ffe9a8" opacity={0.35 * flick(t, 3)} filter="url(#cvBlur14)" />
       <ellipse cx={944} cy={1398} rx={40} ry={10} fill="#e6eef8" />
       {/* the bench: snow on the seat, a brass plate on the front rail */}
       <rect x={250} y={L} width={620} height={18} rx={4} fill="#1a2236" />
@@ -514,7 +539,7 @@ const SnowFront: React.FC<{ t: number }> = ({ t }) => (
     <g filter="url(#cvBlur14)" opacity={0.85}>
       <path d="M -20 110 Q 300 80 640 360" stroke="#061224" strokeWidth={22} fill="none" />
       {Array.from({ length: 12 }, (_, i) => (
-        <path key={i} d={`M ${30 + i * 48} ${110 + i * 20} q 10 70 -6 ${120 + rnd(i) * 80}`} stroke="#061224" strokeWidth={14} fill="none" strokeLinecap="round" />
+        <path key={i} d={`M ${30 + i * 48} ${110 + i * 20} q ${10 + 6 * Math.sin(t * 0.7 + i)} 70 ${-6 + 8 * Math.sin(t * 0.5 + i)} ${120 + rnd(i) * 80}`} stroke="#061224" strokeWidth={14} fill="none" strokeLinecap="round" />
       ))}
     </g>
     {/* falling snow: small sharp flakes and big soft near ones */}
@@ -554,9 +579,10 @@ const TowerBack: React.FC<{ t: number }> = ({ t }) => {
       </defs>
       <rect x={0} y={0} width={W} height={H} fill="url(#cvDusk)" />
       <Stars n={110} y0={0} y1={700} t={t} seed={13} />
+      <circle cx={((t * 34) % 1400) - 160} cy={300 - 0.04 * ((t * 34) % 1400)} r={4} fill={Math.floor(t * 1.5) % 2 ? "#ff6a5a" : "#ffffff"} opacity={0.9} />
       <g filter="url(#cvBlur14)" opacity={0.4}>
-        <ellipse cx={240 + 30 * Math.sin(t * 0.05)} cy={560} rx={420} ry={20} fill="#d58aa8" />
-        <ellipse cx={840 - 30 * Math.sin(t * 0.05)} cy={640} rx={380} ry={18} fill="#e0a0b0" />
+        <ellipse cx={240 + 140 * Math.sin(t * 0.1)} cy={560} rx={420} ry={20} fill="#d58aa8" />
+        <ellipse cx={840 - 140 * Math.sin(t * 0.09)} cy={640} rx={380} ry={18} fill="#e0a0b0" />
       </g>
       {/* the skyline with lit windows */}
       {Array.from({ length: 16 }, (_, i) => {
@@ -648,7 +674,7 @@ const LighthouseBack: React.FC<{ t: number }> = ({ t }) => {
       </defs>
       <rect x={0} y={0} width={W} height={H} fill="url(#cvNightSea)" />
       <g filter="url(#cvBlur30)" opacity={0.45}>
-        {[260, 420, 700].map((y, i) => <ellipse key={i} cx={540 + 140 * Math.sin(t * 0.06 + i)} cy={y} rx={640} ry={50} fill="#4d6f72" />)}
+        {[260, 420, 700].map((y, i) => <ellipse key={i} cx={540 + 200 * Math.sin(t * 0.12 + i)} cy={y} rx={640} ry={50} fill="#4d6f72" />)}
       </g>
       <polygon points={`${bx},${by} ${bx + reach * Math.cos(a1)},${by + reach * Math.sin(a1)} ${bx + reach * Math.cos(a2)},${by + reach * Math.sin(a2)}`} fill="url(#cvBeam)" filter="url(#cvBlur6)" />
       <circle cx={bx} cy={by} r={170} fill="#fff3c4" opacity={0.18} filter="url(#cvBlur30)" />
@@ -724,7 +750,7 @@ const RailwayBack: React.FC<{ t: number }> = ({ t }) => {
         ))}
       </g>
       <g filter="url(#cvBlur14)" opacity={0.55}>
-        {[220, 360, 520, 660].map((y, i) => <ellipse key={i} cx={540 + 160 * Math.sin(t * 0.04 + i * 2)} cy={y} rx={560} ry={18} fill="#ffe0e6" />)}
+        {[220, 360, 520, 660].map((y, i) => <ellipse key={i} cx={540 + 220 * Math.sin(t * 0.1 + i * 2)} cy={y} rx={560} ry={18} fill="#ffe0e6" />)}
       </g>
       <Birds pts={[[350, 560], [430, 610]]} t={t} c="#4a3a66" />
       <circle cx={vx} cy={vy - 30} r={140} fill="#fff4dc" opacity={0.4} filter="url(#cvBlur30)" />
@@ -733,6 +759,11 @@ const RailwayBack: React.FC<{ t: number }> = ({ t }) => {
       <path d={`M 0 ${vy} Q 180 ${vy - 14} 380 ${vy} Z`} fill="#6c4d72" />
       <path d={`M 700 ${vy} Q 900 ${vy - 14} 1080 ${vy} Z`} fill="#6c4d72" />
       <rect x={0} y={vy} width={W} height={4} fill="#fff0d8" opacity={0.6} />
+      {Array.from({ length: 8 }, (_, i) => {
+        const y = vy + 16 + i * 22;
+        const dx = 26 * Math.sin(t * 0.8 + i * 1.3);
+        return <path key={i} d={`M ${60 + dx} ${y} h ${180 - i * 10} M ${800 - dx} ${y + 6} h ${180 - i * 10}`} stroke="#fff4e2" strokeWidth={2} opacity={0.3 + 0.15 * Math.sin(t * 1.6 + i)} />;
+      })}
       {/* telegraph poles and sagging wires on both sides */}
       {([-1, 1] as const).map((s) => (
         <g key={s} stroke="#3b2b4c" strokeWidth={5} fill="none">
