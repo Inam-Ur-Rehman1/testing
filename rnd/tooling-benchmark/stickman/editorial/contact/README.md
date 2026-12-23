@@ -22,5 +22,6 @@ Use the grief study Kokoro assets, phonemizer and Python dependencies. Give the 
     python lock.py
     node prepare.cjs
     python speech.py "$workspace"
+    python clean.py "$workspace"
     python verify.py "$workspace" "$model"
     bash master.sh "$workspace" "$music"

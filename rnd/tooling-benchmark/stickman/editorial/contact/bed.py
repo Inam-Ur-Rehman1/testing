@@ -35,4 +35,4 @@ if __name__ == '__main__':
     import sys
     stereo = mix(np.load(sys.argv[1]), sys.argv[2])
     assert stereo.shape == (120*48000,2)
-    stereo.astype('<f4').tofile(sys.stdout.buffer)
+    sys.stdout.buffer.write(stereo.astype('<f4').tobytes())
