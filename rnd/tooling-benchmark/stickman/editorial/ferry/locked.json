@@ -1,0 +1,221 @@
+{
+  "seconds": 120,
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "start": 0,
+      "duration_sec": 4.97,
+      "tts_text": "Could you call me by my old name just once tonight?",
+      "caption_text": "Could you call me by my old name just once tonight?",
+      "act": "request"
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "start": 4.97,
+      "duration_sec": 4.97,
+      "tts_text": "You made me promise never to say that name in public.",
+      "caption_text": "You made me promise never to say that name in public.",
+      "act": "request"
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "start": 9.94,
+      "duration_sec": 4.97,
+      "tts_text": "The last boat left an hour ago. Nobody can hear us.",
+      "caption_text": "The last boat left an hour ago. Nobody can hear us.",
+      "act": "request"
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "start": 14.91,
+      "duration_sec": 4.97,
+      "tts_text": "The man in the ticket office can. He has excellent hearing.",
+      "caption_text": "The man in the ticket office can. He has excellent hearing.",
+      "act": "request"
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "start": 19.88,
+      "duration_sec": 4.97,
+      "tts_text": "I saw him lock up. He went home on his bicycle.",
+      "caption_text": "I saw him lock up. He went home on his bicycle.",
+      "act": "captain"
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "start": 24.85,
+      "duration_sec": 4.97,
+      "tts_text": "All right, Captain. Are we expecting any more passengers this evening?",
+      "caption_text": "All right, Captain. Are we expecting any more passengers this evening?",
+      "act": "captain"
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "start": 29.82,
+      "duration_sec": 5.33,
+      "tts_text": "I forgot you used to stand up straight when you said it.",
+      "caption_text": "I forgot you used to stand up straight when you said it.",
+      "act": "captain"
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "start": 35.15,
+      "duration_sec": 4.97,
+      "tts_text": "You were six. You took that job very seriously back then.",
+      "caption_text": "You were six. You took that job very seriously back then.",
+      "act": "captain"
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "start": 40.12,
+      "duration_sec": 4.97,
+      "tts_text": "I had a cardboard wheel and a chair from the kitchen.",
+      "caption_text": "I had a cardboard wheel and a chair from the kitchen.",
+      "act": "wheel"
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "start": 45.09,
+      "duration_sec": 4.97,
+      "tts_text": "And every afternoon you drove that chair across the living room.",
+      "caption_text": "And every afternoon you drove that chair across the living room.",
+      "act": "wheel"
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "start": 50.06,
+      "duration_sec": 4.97,
+      "tts_text": "My sister found a picture of us in a drawer yesterday.",
+      "caption_text": "My sister found a picture of us in a drawer yesterday.",
+      "act": "wheel"
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "start": 55.03,
+      "duration_sec": 4.97,
+      "tts_text": "Was I wearing that orange jacket with the broken silver buttons?",
+      "caption_text": "Was I wearing that orange jacket with the broken silver buttons?",
+      "act": "wheel"
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "start": 60.0,
+      "duration_sec": 4.97,
+      "tts_text": "You were holding two paper tickets. I could see the price.",
+      "caption_text": "You were holding two paper tickets. I could see the price.",
+      "act": "tickets"
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "start": 64.97,
+      "duration_sec": 4.97,
+      "tts_text": "A penny each. You charged me twice to bring my lunch.",
+      "caption_text": "A penny each. You charged me twice to bring my lunch.",
+      "act": "tickets"
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "start": 69.94,
+      "duration_sec": 4.97,
+      "tts_text": "I showed my little boy. He pointed right at my face.",
+      "caption_text": "I showed my little boy. He pointed right at my face.",
+      "act": "tickets"
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "start": 74.91,
+      "duration_sec": 4.97,
+      "tts_text": "Did he think it was him? You have the same ears.",
+      "caption_text": "Did he think it was him? You have the same ears.",
+      "act": "tickets"
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "start": 79.88,
+      "duration_sec": 4.97,
+      "tts_text": "He asked me who the happy kid behind the wheel was.",
+      "caption_text": "He asked me who the happy kid behind the wheel was.",
+      "act": "photo"
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "start": 84.85,
+      "duration_sec": 4.97,
+      "tts_text": "What did you tell him when he asked you that question?",
+      "caption_text": "What did you tell him when he asked you that question?",
+      "act": "photo"
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "start": 89.82,
+      "duration_sec": 5.33,
+      "tts_text": "I told him it was me. He looked at me for ages.",
+      "caption_text": "I told him it was me. He looked at me for ages.",
+      "act": "photo"
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "start": 95.15,
+      "duration_sec": 4.61,
+      "tts_text": "I wish you could see your face right now, Captain.",
+      "caption_text": "I wish you could see your face right now, Captain.",
+      "act": "photo"
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "start": 99.76,
+      "duration_sec": 4.97,
+      "tts_text": "Do you still have that orange jacket somewhere in your house?",
+      "caption_text": "Do you still have that orange jacket somewhere in your house?",
+      "act": "passenger"
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "start": 104.73,
+      "duration_sec": 4.62,
+      "tts_text": "Somewhere. Why? Do I need to wear it again tomorrow?",
+      "caption_text": "Somewhere. Why? Do I need to wear it again tomorrow?",
+      "act": "passenger"
+    },
+    {
+      "scene_id": "23",
+      "speaker": "A",
+      "start": 109.35,
+      "duration_sec": 5.32,
+      "tts_text": "He built a boat out of cushions. We need one more passenger.",
+      "caption_text": "He built a boat out of cushions. We need one more passenger.",
+      "act": "passenger"
+    },
+    {
+      "scene_id": "24",
+      "speaker": "B",
+      "start": 114.67,
+      "duration_sec": 5.33,
+      "tts_text": "I have two pennies in my pocket. Can I bring my lunch?",
+      "caption_text": "I have two pennies in my pocket. Can I bring my lunch?",
+      "act": "passenger"
+    }
+  ]
+}
