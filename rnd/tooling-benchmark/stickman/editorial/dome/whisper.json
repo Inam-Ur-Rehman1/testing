@@ -1,12 +1,12 @@
 {
-  "sha256": "abcc6b5b45f580e5ce38726279060e68aa1d4024b8adf406cbd2330a1e31499f",
+  "sha256": "c9142f8e95a18d0e69898e2d3f582432d17b673ad1430dfdc9dcf8d8b714bc7d",
   "chunks": [
     "See that little star above the door? I made that one. You told me the machine came with every star in the sky. It did. I put one extra hole in the metal. With that tiny drill, we used to fix our glasses.",
     "Yes, my brother always sat right there in the front row by the door. He used to come to every show you gave on Saturdays. Even after he knew the whole thing by heart. I remember him saying the names a second before you did.",
-    "But he was reading them to me. I kept forgetting the words. You could name every single star from our backyard. Sure put me in front of thirty people and my throat would close. So he sat down there and gave you the first word.",
+    "But he was reading them to me. I kept forgetting the words. You could name every single star from our backyard. Sure put me in front of 30 people and my throat would close. So he sat down there and gave you the first word.",
     "Every time then one Saturday I walked in and his seat was empty Was that the week he moved away for work? No, I asked him to stop coming. I said he embarrassed me. Oh How much of that did you mean?",
     "I wanted one person to think I was good at this on my own. And you still had a whole show to get through. I spent 11 minutes in the dark pretending the machine was broken. Is that when you made the hole above the door?",
-    "That night, I put it right where his voice used to come from. What did you call it when the kids asked you? I never gave it a name. Can we leave it on a minutes? Yeah, I can see it from here."
+    "That night, I put it right where his voice used to come from. What did you call it when the kids asked you? I never gave it a name. Can we leave it on a minute? Yeah, I can see it from here."
   ],
   "scenes": [
     {
@@ -99,7 +99,7 @@
     },
     {
       "scene_id": "23",
-      "text": "I never gave it a name. Can we leave it on a minute?"
+      "text": "i never gave it a name can we leave it on a minute"
     },
     {
       "scene_id": "24",
