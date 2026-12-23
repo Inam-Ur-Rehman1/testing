@@ -1,0 +1,146 @@
+{
+  "slug": "cg-eleven-seconds-a3",
+  "title": "Eleven Seconds of Silence",
+  "description": "Two old friends play their first school radio show again. One of them finally learns what was cut from the tape. #Friendship #SchoolRadio #ShortFilm",
+  "brand_watermark": "CoachFlow",
+  "dialogue": [
+    {
+      "turn": 1,
+      "speaker": "A",
+      "text": "You left eleven seconds of silence on our first school radio tape.",
+      "sfx": ""
+    },
+    {
+      "turn": 2,
+      "speaker": "B",
+      "text": "You timed it? We were twelve. I barely knew how to record.",
+      "sfx": ""
+    },
+    {
+      "turn": 3,
+      "speaker": "A",
+      "text": "My daughter wants to play this for her class tomorrow. Cut that part.",
+      "sfx": ""
+    },
+    {
+      "turn": 4,
+      "speaker": "B",
+      "text": "She asked for the whole show. What am I supposed to tell her?",
+      "sfx": ""
+    },
+    {
+      "turn": 5,
+      "speaker": "A",
+      "text": "Tell her the tape broke. Tell her anything except what actually happened.",
+      "sfx": ""
+    },
+    {
+      "turn": 6,
+      "speaker": "B",
+      "text": "You got through the weather report without even looking at the paper.",
+      "sfx": ""
+    },
+    {
+      "turn": 7,
+      "speaker": "A",
+      "text": "I wrote that report myself. I picked words I could actually say.",
+      "sfx": ""
+    },
+    {
+      "turn": 8,
+      "speaker": "B",
+      "text": "Is that why you called every single day warm and sunny?",
+      "sfx": ""
+    },
+    {
+      "turn": 9,
+      "speaker": "A",
+      "text": "Friday brought heavy snow. I still couldn't get the word cold out.",
+      "sfx": ""
+    },
+    {
+      "turn": 10,
+      "speaker": "B",
+      "text": "I can start the tape right after you introduce yourself. Nobody will notice.",
+      "sfx": ""
+    },
+    {
+      "turn": 11,
+      "speaker": "A",
+      "text": "That's the only part she wants. She wants to hear my name.",
+      "sfx": ""
+    },
+    {
+      "turn": 12,
+      "speaker": "B",
+      "text": "What does she think happened during those eleven seconds before you said it?",
+      "sfx": ""
+    },
+    {
+      "turn": 13,
+      "speaker": "A",
+      "text": "She thinks I was waiting for the little red light to come on.",
+      "sfx": ""
+    },
+    {
+      "turn": 14,
+      "speaker": "B",
+      "text": "And what were you waiting for? You kept looking straight at me.",
+      "sfx": ""
+    },
+    {
+      "turn": 15,
+      "speaker": "A",
+      "text": "I wanted you to say my name for me. Everybody else did.",
+      "sfx": ""
+    },
+    {
+      "turn": 16,
+      "speaker": "B",
+      "text": "I almost did. Our teacher was standing behind me with her hand out.",
+      "sfx": "Water sip before reply at 76.05 s"
+    },
+    {
+      "turn": 17,
+      "speaker": "A",
+      "text": "I thought you were laughing at me on the other side of that glass.",
+      "sfx": ""
+    },
+    {
+      "turn": 18,
+      "speaker": "B",
+      "text": "I was trying to keep her hand away from your microphone switch.",
+      "sfx": ""
+    },
+    {
+      "turn": 19,
+      "speaker": "A",
+      "text": "Then why can't I hear her on the tape? She was right there.",
+      "sfx": ""
+    },
+    {
+      "turn": 20,
+      "speaker": "B",
+      "text": "I cut the part where she told me to turn your microphone off.",
+      "sfx": ""
+    },
+    {
+      "turn": 21,
+      "speaker": "A",
+      "text": "So those eleven seconds are just you keeping my microphone on?",
+      "sfx": ""
+    },
+    {
+      "turn": 22,
+      "speaker": "B",
+      "text": "Plus you saying your own name. Should I still cut the silence?",
+      "sfx": ""
+    },
+    {
+      "turn": 23,
+      "speaker": "A",
+      "text": "Leave it in. Go back eleven seconds. I want to hear you waiting.",
+      "sfx": "Rewind at 115.70 s, play at 118.24 s"
+    }
+  ]
+}

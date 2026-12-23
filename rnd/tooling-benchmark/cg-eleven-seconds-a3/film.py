@@ -4,8 +4,8 @@ from math import sin,cos,pi
 import cairocffi as ca
 from PIL import Image
 import numpy as np
-length=55
-count=3300
+length=120
+count=7200
 scene="After hours at the ridge transmitter"
 rng=random.Random(75)
 def rgb(h):return tuple(x/255 for x in bytes.fromhex(h))
@@ -88,7 +88,7 @@ rain=[(rng.random()*360,rng.random()*360,rng.uniform(.3,1)) for i in range(165)]
 def ease(t,a,b):return .5-.5*cos(pi*max(0,min(1,(t-a)/(b-a))))
 def frame(t):
     c.save()
-    z=1.025+.12*ease(t,0,13)+.155*ease(t,15,33)-.19*ease(t,40,55)
+    z=1.025+.12*ease(t,0,13)+.155*ease(t,35,74)-.16*ease(t,80,97)+.24*ease(t,109,118)
     c.translate(180,320);c.scale(z,z);c.translate(-180+11*sin(t*.175)*(z-1)*4,-320)
     c.set_source_surface(back);c.get_source().set_filter(ca.FILTER_BILINEAR);c.paint()
     pulse=max(0,cos(3.3*t))**8
@@ -96,19 +96,25 @@ def frame(t):
     for u,v,d in rain:
         y=118+(v+t*150*d)%242;x=31+(u-t*22*d)%293
         line(x,y,x-1.2*d,y+7*d,.6,'b9ebff',.32*d)
-    glow(180,331,88,'ffb35b',.26+.15*ease(t,32,48))
+    glow(180,331,88,'ffb35b',.26+.15*ease(t,88,108))
     for i in range(38):
         box((13+67*i)%288+33,315+(i*71)%46,1.4,1,'ffd487',.48+.39*sin(t*2+i))
+    reverse=115.70<=t<118.24
     draw(c,t,'A',106,378,1.35)
     draw(c,t,'B',249,378,1.35)
     box(48,378,264,4,'120f1b')
     for x in (153,207):
-        c.save();c.translate(x,420);c.rotate(t*1.5+8*ease(t,47,52))
+        c.save();c.translate(x,420);c.rotate(t*1.5-32*max(0,min(2.54,t-115.70)))
         dot(0,0,21,'080b17');dot(0,0,19,'95705b');dot(0,0,18,'3b3040')
         for j in range(3):
             c.rotate(2*pi/3);dot(0,11,5,'0c101b')
         dot(0,0,4,'ba8e6c');dot(0,0,2,'100d1b');c.restore()
-    dot(180,437,1.7,'ff6a36');glow(180,437,8,'ff732e',.6)
+    box(148,383,64,14,'080b17')
+    for x,d,col in [(165,-1,'ffab46'),(173,-1,'ffab46'),(193,1,'57ffc1')]:
+        lit=reverse==(d<0)
+        if lit:glow(x,390,10,col,.58)
+        color(col,1 if lit else .22)
+        c.move_to(x-3*d,386);c.line_to(x+4*d,390);c.line_to(x-3*d,394);c.close_path();c.fill()
     c.restore()
 def render(target,width):
     global c,back

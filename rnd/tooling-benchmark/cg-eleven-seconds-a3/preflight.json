@@ -1,14 +1,14 @@
 {
-  "script_sha256": "ab3b4eebc6ed3fd3e32beac5c7c97e0a04b5073b0af29ec83b9bc94276e3478d",
-  "audio_sha256": "31df4f85069c290b9ffd8c6724cb3c3d0f61f10fe17d8d5812b9fcb2d62f0dd8",
-  "seconds": 55.0,
-  "words": 112,
-  "wpm": 122.18,
-  "lufs": "-14.01",
-  "peak": "-4.42",
+  "script_sha256": "f62878e76c96b140e06a12957ff3e03952c16b45006695849e8397cd2adb62b6",
+  "audio_sha256": "1960f08c4c982438f1154c9a15afb6b41f0b2adbbe7358701623f1e36d6ae68d",
+  "seconds": 120.0,
+  "words": 285,
+  "wpm": 142.5,
+  "lufs": "-14.00",
+  "peak": "-4.47",
   "silence_over_1_5s": false,
   "caption_match": true,
-  "transcript": "You left 11 seconds of silence on the tape. You timed it. Our first school radio show, all I had to say was my name. I remember. My mouth just locked up. I could hear the clock in the hall. You kept looking at me through the glass. I was begging you to say it for me. I know. So why didn't you cut that part out? I did cut something. What? The part where our teacher told me to turn your microphone off. You left it on that whole time. You were halfway through telling us your name. Can we play it again? From the beginning. No from the quiet part.",
+  "transcript": "You left 11 seconds of silence on our first school radio tape. You timed it. We were 12. I barely knew how to record. My daughter wants to play this for her class tomorrow. Cut that part. She asked for the whole show. What am I supposed to tell her? Tell her the tape broke. Tell her anything except what actually happened. You got through the weather report, without even looking at the paper. I wrote that report myself. I picked words I could actually say. Is that why you called every single day warm and sunny? Friday brought heavy snow. I still couldn't get the word cold out. I can start the tape right after you introduce yourself. Nobody will notice. That's the only part she wants. She wants to hear my name. What does she think happened during those 11 seconds before you said it? She thinks I was waiting for the little red light to come on. And what were you waiting for? You kept looking straight at me. I wanted you to say my name for me, everybody else did. I almost did. Our teacher was standing behind me with her hand out. I thought you were laughing at me on the other side of that glass. I was trying to keep her hand away from your microphone switch. Then why can't I hear her on the tape she was right there? I cut the part where she told me to turn your microphone off. So those 11 seconds are just you keeping my microphone on. Plus you saying your own name. Should I still cut the silence? Leave it in. Go back 11 seconds. I want to hear you waiting.",
   "differences": [],
   "isolated": []
 }

@@ -1,6 +1,6 @@
 """Render SVG parts in local joint coordinates. Feet and hips stay planted."""
 import json, re, xml.etree.ElementTree as ET
-from math import sin, cos, pi, exp
+from math import sin, cos, pi, exp, atan2, acos, hypot
 import cairocffi as ca
 parts={p.get('id'):re.findall('[MLCZ]|-?[0-9]+',p.get('d')) for p in ET.parse('rig.svg').getroot()}
 levels=json.load(open('mouth.json'))
@@ -57,6 +57,14 @@ def layer(c,t,side,x,y,scale,shadow):
     c.translate(1,-12);c.rotate(jaw*.34);path('jaw');c.restore()
     c.restore()
     path('leg')
+    if side=='B':
+        c.save();c.scale(-1/scale,1/scale)
+        for key,at,col in [(-39,115.70,(1,.67,.27)),(-59,118.24,(.34,1,.76))]:
+            h=6-2*max(0,1-abs(t-at)/.14)
+            ink();c.rectangle(key-8,-h,16,h);c.fill()
+            c.set_source_rgba(*col,1 if (115.70<=t<118.24)==(key==-39) else .48)
+            c.rectangle(key-7,-h,14,2);c.fill()
+        c.restore()
     # Rotate the upper arm at the moving shoulder and the lower arm at its elbow.
     c.save();c.translate(-6+lean*43,-43-lift)
     gest=talk*(.76+.18*sin(3.8*t))+.23*beat
@@ -66,11 +74,33 @@ def layer(c,t,side,x,y,scale,shadow):
     else:
         upper=.76+.35*gest+.05*sin(1.3*t)
         fore=-1.49+1.07*gest+.032*sin(t*2)
+    def ease(a,b):return .5-.5*cos(pi*max(0,min(1,(t-a)/(b-a))))
+    sip=ease(75.25,76.04)-ease(76.46,77.2)
+    press=ease(114.34,115.7)-ease(118.24,119.35)
+    transfer=ease(116.0,118.24)
+    cx,cy=7+15*sip,-10-39*sip
+    if side=='B':
+        # Solve a two-link arm to keep the wrist on the cup or transport key.
+        reach=ease(74.48,75.25)-ease(77.2,77.95)
+        for a,u,v in [(reach,cx-5,cy),(press,29+14.8*transfer,-12-9*sin(pi*transfer))]:
+            dx,dy=u+6-lean*43,v+43+lift
+            r=min(51.99,hypot(dx,dy))
+            bend=acos((r*r-27**2-25**2)/(2*27*25))
+            angle=atan2(dy,dx)+atan2(25*sin(bend),27+25*cos(bend))
+            upper+=(angle-upper)*a
+            fore+=(angle-bend-fore)*a
+        c.save();c.translate(cx+6-lean*43,cy+43+lift)
+        c.set_source_rgb(.24,.5,.58)
+        c.move_to(-7,-10);c.line_to(7,-10);c.line_to(5,9);c.line_to(-5,9);c.close_path();c.fill()
+        c.set_source_rgb(.9,.87,.73);c.set_line_width(1.5)
+        c.move_to(-7,-10);c.line_to(7,-10);c.stroke()
+        c.move_to(0,-10);c.line_to(-2,-16);c.line_to(-8,-16);c.stroke();c.restore()
     elbow=(27*cos(upper),27*sin(upper))
     bone((0,0),elbow,13)
     c.translate(*elbow);c.rotate(fore)
     bone((0,0),(25,0),9)
     c.translate(25,0);c.rotate(.12*sin(3*t)+.13*beat)
+    if side=='B':c.rotate(press*(pi/2-fore)-reach*fore)
     path('palm')
     for i in range(4):
         ang=(i-1.5)*(.14+.22*gest)

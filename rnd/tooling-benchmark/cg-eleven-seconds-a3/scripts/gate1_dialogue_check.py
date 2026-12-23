@@ -3,6 +3,7 @@ import sys,json,re,difflib
 from pathlib import Path
 
 def words(s):
+    s=re.sub(r'\b12\b','twelve',s)
     return re.findall("[a-z]+(?:'[a-z]+)?",re.sub(r'\b20\b','twenty',re.sub(r'\b11\b','eleven',s.lower()).replace('’',"'")))
 
 def check(scenes,report):

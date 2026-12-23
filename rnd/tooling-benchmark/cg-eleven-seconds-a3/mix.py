@@ -34,11 +34,11 @@ def align(x,words):
     return [round(np.argmax(np.array(path[::-1])>=2*m.start()+1)*.02,3) for m in re.finditer("[^|]+",letters)]
 from locked import script
 lines=script('tts_text')
-vo=np.zeros(round(55*R))
+vo=np.zeros(round(120*R))
 timing=[]
 for i,l in enumerate(lines):
     start=l['start']+.06
-    duration=l['end']-start-(1.55 if i==16 else .36)
+    duration=l['end']-start-(1.55 if i==22 else .36)
     rate,x=wavfile.read(folder/f'{i:02}.wav')
     speed=max(.87,len(x)/rate/duration)
     x=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',str(folder/f'{i:02}.wav'),'-af',f'atempo={speed},highpass=f=80','-f','f32le','-']),np.float32).copy()
@@ -61,7 +61,18 @@ bed=np.zeros((len(vo),2))
 t=np.arange(len(vo))/R
 rain=signal.sosfilt(signal.butter(2,[200,2200],fs=R,btype='bandpass',output='sos'),rng.normal(size=len(vo)))
 bed+=rain[:,None]*.0007
-bed*=np.minimum(1,(55-t)/.43)[:,None]
+bed*=np.minimum(1,(120-t)/.43)[:,None]
+# Water sip between turns 15 and 16, deck controls and reverse transport.
+for at,seconds in [(76.05,.4),(115.7,.1),(118.24,.1)]:
+    p=round(at*R); u=np.arange(round(seconds*R))/R
+    hiss=signal.sosfilt(signal.butter(2,[730,3300],fs=R,btype="bandpass",output="sos"),rng.normal(size=len(u)))
+    if at<80:
+        y=(.031*hiss+.012*np.sin(2*np.pi*(440*u+170*u*u)+2*np.sin(72*u)))*np.sin(np.pi*u/seconds)**2
+    else:
+        y=(.071*hiss+.055*np.sin(2*np.pi*790*u))*np.exp(-75*u)
+    bed[p:p+len(u)]+=y[:,None]
+u=np.arange(round(2.54*R))/R
+bed[round(115.7*R):round(115.7*R)+len(u)]+=(.009*np.sin(2*np.pi*(170*u+56*u*u))*np.sin(np.pi*u/2.54)**2)[:,None]
 import hashlib
 music=folder/'official.mp3'
 assert hashlib.sha256(music.read_bytes()).hexdigest()=='436b3bed4173cb373cba2fe07624cbda9b2b1a64c8a0cd35a6b3a543567bb730'

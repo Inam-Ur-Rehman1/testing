@@ -2,137 +2,185 @@
   {
     "scene_id": 1,
     "speaker": "A",
-    "duration_sec": 3.8,
-    "tts_text": "You left eleven seconds of silence on the tape.",
-    "caption_text": "You left eleven seconds of silence on the tape.",
-    "visual_cue": "Open on spinning reels"
+    "duration_sec": 4.98,
+    "tts_text": "You left eleven seconds of silence on our first school radio tape.",
+    "caption_text": "You left eleven seconds of silence on our first school radio tape.",
+    "visual_cue": "Old tape turning"
   },
   {
     "scene_id": 2,
     "speaker": "B",
-    "duration_sec": 1.8,
-    "tts_text": "You timed it?",
-    "caption_text": "You timed it?",
-    "visual_cue": "Radio tower blinks"
+    "duration_sec": 4.98,
+    "tts_text": "You timed it? We were twelve. I barely knew how to record.",
+    "caption_text": "You timed it? We were twelve. I barely knew how to record.",
+    "visual_cue": "Tower pulse"
   },
   {
     "scene_id": 3,
     "speaker": "A",
-    "duration_sec": 4.3,
-    "tts_text": "Our first school radio show. All I had to say was my name.",
-    "caption_text": "Our first school radio show. All I had to say was my name.",
-    "visual_cue": "Approach the window"
+    "duration_sec": 5.36,
+    "tts_text": "My daughter wants to play this for her class tomorrow. Cut that part.",
+    "caption_text": "My daughter wants to play this for her class tomorrow. Cut that part.",
+    "visual_cue": "Push toward A"
   },
   {
     "scene_id": 4,
     "speaker": "B",
-    "duration_sec": 2.1,
-    "tts_text": "I remember.",
-    "caption_text": "I remember.",
-    "visual_cue": "Hold the listener"
+    "duration_sec": 5.36,
+    "tts_text": "She asked for the whole show. What am I supposed to tell her?",
+    "caption_text": "She asked for the whole show. What am I supposed to tell her?",
+    "visual_cue": "Listener turns"
   },
   {
     "scene_id": 5,
     "speaker": "A",
-    "duration_sec": 4.8,
-    "tts_text": "My mouth just locked up. I could hear the clock in the hall.",
-    "caption_text": "My mouth just locked up. I could hear the clock in the hall.",
-    "visual_cue": "Drift toward the speaker"
+    "duration_sec": 4.98,
+    "tts_text": "Tell her the tape broke. Tell her anything except what actually happened.",
+    "caption_text": "Tell her the tape broke. Tell her anything except what actually happened.",
+    "visual_cue": "Open palm"
   },
   {
     "scene_id": 6,
     "speaker": "B",
-    "duration_sec": 3.1,
-    "tts_text": "You kept looking at me through the glass.",
-    "caption_text": "You kept looking at me through the glass.",
-    "visual_cue": "Light on glass"
+    "duration_sec": 4.98,
+    "tts_text": "You got through the weather report without even looking at the paper.",
+    "caption_text": "You got through the weather report without even looking at the paper.",
+    "visual_cue": "Weather memory"
   },
   {
     "scene_id": 7,
     "speaker": "A",
-    "duration_sec": 3.5,
-    "tts_text": "I was begging you to say it for me.",
-    "caption_text": "I was begging you to say it for me.",
-    "visual_cue": "Both figures share the amber pool"
+    "duration_sec": 4.98,
+    "tts_text": "I wrote that report myself. I picked words I could actually say.",
+    "caption_text": "I wrote that report myself. I picked words I could actually say.",
+    "visual_cue": "Hand lifts"
   },
   {
     "scene_id": 8,
     "speaker": "B",
-    "duration_sec": 2.2,
-    "tts_text": "I know.",
-    "caption_text": "I know.",
-    "visual_cue": "Let the storm breathe"
+    "duration_sec": 4.61,
+    "tts_text": "Is that why you called every single day warm and sunny?",
+    "caption_text": "Is that why you called every single day warm and sunny?",
+    "visual_cue": "Question"
   },
   {
     "scene_id": 9,
     "speaker": "A",
-    "duration_sec": 3.3,
-    "tts_text": "So why didn't you cut that part out?",
-    "caption_text": "So why didn't you cut that part out?",
-    "visual_cue": "Reels turn beneath them"
+    "duration_sec": 4.98,
+    "tts_text": "Friday brought heavy snow. I still couldn't get the word cold out.",
+    "caption_text": "Friday brought heavy snow. I still couldn't get the word cold out.",
+    "visual_cue": "Snow memory"
   },
   {
     "scene_id": 10,
     "speaker": "B",
-    "duration_sec": 2.4,
-    "tts_text": "I did cut something.",
-    "caption_text": "I did cut something.",
-    "visual_cue": "Slow the push"
+    "duration_sec": 5.36,
+    "tts_text": "I can start the tape right after you introduce yourself. Nobody will notice.",
+    "caption_text": "I can start the tape right after you introduce yourself. Nobody will notice.",
+    "visual_cue": "Offer a cut"
   },
   {
     "scene_id": 11,
     "speaker": "A",
-    "duration_sec": 1.8,
-    "tts_text": "What?",
-    "caption_text": "What?",
-    "visual_cue": "Hold"
+    "duration_sec": 4.98,
+    "tts_text": "That's the only part she wants. She wants to hear my name.",
+    "caption_text": "That's the only part she wants. She wants to hear my name.",
+    "visual_cue": "Refusal"
   },
   {
     "scene_id": 12,
     "speaker": "B",
-    "duration_sec": 4.8,
-    "tts_text": "The part where our teacher told me to turn your microphone off.",
-    "caption_text": "The part where our teacher told me to turn your microphone off.",
-    "visual_cue": "Hold the close two shot"
+    "duration_sec": 5.36,
+    "tts_text": "What does she think happened during those eleven seconds before you said it?",
+    "caption_text": "What does she think happened during those eleven seconds before you said it?",
+    "visual_cue": "Listener nod"
   },
   {
     "scene_id": 13,
     "speaker": "A",
-    "duration_sec": 3.2,
-    "tts_text": "You left it on that whole time?",
-    "caption_text": "You left it on that whole time?",
-    "visual_cue": "Return to the two shot"
+    "duration_sec": 5.36,
+    "tts_text": "She thinks I was waiting for the little red light to come on.",
+    "caption_text": "She thinks I was waiting for the little red light to come on.",
+    "visual_cue": "Red light"
   },
   {
     "scene_id": 14,
     "speaker": "B",
-    "duration_sec": 3.9,
-    "tts_text": "You were halfway through telling us your name.",
-    "caption_text": "You were halfway through telling us your name.",
-    "visual_cue": "Amber light deepens"
+    "duration_sec": 4.98,
+    "tts_text": "And what were you waiting for? You kept looking straight at me.",
+    "caption_text": "And what were you waiting for? You kept looking straight at me.",
+    "visual_cue": "Look across"
   },
   {
     "scene_id": 15,
     "speaker": "A",
-    "duration_sec": 2.6,
-    "tts_text": "Can we play it again?",
-    "caption_text": "Can we play it again?",
-    "visual_cue": "Ease back"
+    "duration_sec": 5.68,
+    "tts_text": "I wanted you to say my name for me. Everybody else did.",
+    "caption_text": "I wanted you to say my name for me. Everybody else did.",
+    "visual_cue": "Admission"
   },
   {
     "scene_id": 16,
     "speaker": "B",
-    "duration_sec": 2.9,
-    "tts_text": "From the beginning?",
-    "caption_text": "From the beginning?",
-    "visual_cue": "Reels accelerate"
+    "duration_sec": 5.36,
+    "tts_text": "I almost did. Our teacher was standing behind me with her hand out.",
+    "caption_text": "I almost did. Our teacher was standing behind me with her hand out.",
+    "visual_cue": "Water sip before reply"
   },
   {
     "scene_id": 17,
     "speaker": "A",
-    "duration_sec": 4.5,
-    "tts_text": "No. From the quiet part.",
-    "caption_text": "No. From the quiet part.",
-    "visual_cue": "Reels settle back to playback speed"
+    "duration_sec": 5.73,
+    "tts_text": "I thought you were laughing at me on the other side of that glass.",
+    "caption_text": "I thought you were laughing at me on the other side of that glass.",
+    "visual_cue": "Glass between them"
+  },
+  {
+    "scene_id": 18,
+    "speaker": "B",
+    "duration_sec": 4.98,
+    "tts_text": "I was trying to keep her hand away from your microphone switch.",
+    "caption_text": "I was trying to keep her hand away from your microphone switch.",
+    "visual_cue": "Switch gesture"
+  },
+  {
+    "scene_id": 19,
+    "speaker": "A",
+    "duration_sec": 5.36,
+    "tts_text": "Then why can't I hear her on the tape? She was right there.",
+    "caption_text": "Then why can't I hear her on the tape? She was right there.",
+    "visual_cue": "Push toward deck"
+  },
+  {
+    "scene_id": 20,
+    "speaker": "B",
+    "duration_sec": 5.36,
+    "tts_text": "I cut the part where she told me to turn your microphone off.",
+    "caption_text": "I cut the part where she told me to turn your microphone off.",
+    "visual_cue": "Reveal"
+  },
+  {
+    "scene_id": 21,
+    "speaker": "A",
+    "duration_sec": 4.61,
+    "tts_text": "So those eleven seconds are just you keeping my microphone on?",
+    "caption_text": "So those eleven seconds are just you keeping my microphone on?",
+    "visual_cue": "Warm light"
+  },
+  {
+    "scene_id": 22,
+    "speaker": "B",
+    "duration_sec": 4.98,
+    "tts_text": "Plus you saying your own name. Should I still cut the silence?",
+    "caption_text": "Plus you saying your own name. Should I still cut the silence?",
+    "visual_cue": "Hand approaches deck"
+  },
+  {
+    "scene_id": 23,
+    "speaker": "A",
+    "duration_sec": 6.69,
+    "tts_text": "Leave it in. Go back eleven seconds. I want to hear you waiting.",
+    "caption_text": "Leave it in. Go back eleven seconds. I want to hear you waiting.",
+    "visual_cue": "Rewind and play"
   }
 ]
