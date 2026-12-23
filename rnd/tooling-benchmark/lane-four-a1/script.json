@@ -15,7 +15,7 @@
  ["B","I could have kept doing that. I liked calling the races.","offer"],
  ["A","Then they asked me to write the results on the board at the summer finals.","quiet"],
  ["B","That was the week you came in with your wrist wrapped up.","recognize"],
- ["A","I wrapped it myself. Took three goes to make it look right.","admit"],
+ ["A","I wrapped it myself. Took three tries to make it look right.","admit"],
  ["B","You wore that bandage all summer. Even down here by the water.","listen"],
  ["A","I was scared you'd find out and start using that slow voice.","rest"],
  ["B","What slow voice?","sip"],
@@ -25,7 +25,7 @@
  ["B","Here. Want me to hold this corner down?","settle"],
  ["A","Just give me a minute if I get stuck.","breath"],
  ["B","We've got all night. I'll keep my thumb right here so the wind can't take it.","still"],
- ["A","Lane four. Daniel Price. First place. That's me.","read"],
+ ["A","In lane number four, Daniel Price. First place. That's me.","read"],
  ["B","Go on, Danny. I want to hear how the little kids did.","glow"]
  ]
 }
