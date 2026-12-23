@@ -4821,3 +4821,68 @@ console.log(JSON.stringify({{ takes: TAKES.map((x: any) => [x.t0, x.kind, x.real
 
 
 L_HEAD_PX = 23 * 1.9
+
+
+class EgoTalentPlanTests(unittest.TestCase):
+    """EGO vs TALENT (1G5zOofL_Xo → 40.5 s / 2,430 frames): the build plan from Codex's Section 5 READY package — 14 shots that
+    cover every frame once, the six storyboard panels, two bodies only, every prop staged from frame 0 and Codex's measured
+    output boxes inside the safe zones."""
+
+    def plan(self):
+        D = (ROOT / RACE_DIR).as_posix()
+        return run_bundled(f"""import * as P from "{D}/EgoTalentPlan.ts"; console.log(JSON.stringify(P));""")
+
+    def test_shots_and_panels_cover_every_frame_once(self):
+        p = self.plan()
+        self.assertEqual((p["EGO_TALENT"]["frames"], p["EGO_TALENT"]["seconds"]), (2430, 40.5))
+        shots = p["SHOTS"]
+        self.assertEqual([s["n"] for s in shots], list(range(1, 15)))
+        self.assertEqual(shots[0]["f0"], 0)
+        self.assertEqual(shots[-1]["f1"], 2429)
+        for a, b in zip(shots, shots[1:]):
+            self.assertEqual(b["f0"], a["f1"] + 1, (a["key"], b["key"]))
+        panels = p["PANELS"]
+        self.assertEqual([x["id"] for x in panels], [f"P{i}" for i in range(1, 7)])
+        self.assertEqual(sorted(n for x in panels for n in x["shots"]), list(range(1, 15)))
+        for x in panels:
+            first, last = shots[x["shots"][0] - 1], shots[x["shots"][-1] - 1]
+            self.assertAlmostEqual(x["t0"], first["f0"] / 60, delta=0.02)
+            self.assertAlmostEqual(x["t1"], (last["f1"] + 1) / 60, delta=0.02)
+            self.assertTrue(x["t0"] <= x["at"] <= x["t1"], x["id"])
+
+    def test_two_bodies_staged_props_and_safe_zones(self):
+        p = self.plan()
+        self.assertEqual(p["LABELS"], ["EGO", "TALENT"])
+        props = {x["id"]: x for x in p["PROPS"]}
+        for s in p["SHOTS"]:
+            self.assertTrue(set(s["actors"]) <= {0, 1}, s["key"])
+            self.assertTrue(set(s["props"]) <= set(props), (s["key"], set(s["props"]) - set(props)))
+            self.assertTrue(set(s["frames"]) <= set(p["FRAMES"]), s["key"])
+            if s["callout"]:
+                self.assertTrue(2 <= len(s["callout"].split()) <= 3, s["callout"])
+        for x in p["PROPS"]:  # on set from frame 0, inside the frame, used by a shot that lists it
+            self.assertTrue(0 <= x["at"][0] < x["at"][2] <= 1080 and 430 <= x["at"][1] < x["at"][3] <= 1920, x["id"])
+            for n in x["usedIn"]:
+                self.assertIn(x["id"], p["SHOTS"][n - 1]["props"] + ["pen", "aplusStand", "retest", "c"], (x["id"], n))
+        lo, hi = p["SAFE"]["x"]
+        T = p["TARGETS"]
+        h0, h1 = p["SAFE"]["hud"]
+        self.assertTrue(h0 <= T["header"][1] and T["header"][3] <= h1)
+        self.assertTrue(h0 <= p["END_PROMPT"]["box"][1] and p["END_PROMPT"]["box"][3] <= h1)
+        for k, b in T.items():
+            if k == "header":
+                continue
+            self.assertTrue(lo <= b[0] and b[2] <= hi and b[1] >= p["SAFE"]["actionY"], (k, b))
+        self.assertLessEqual(T["egoLabel"][3], T["egoBody"][1])  # labels sit above the heads, never on the faces
+        self.assertLessEqual(T["talentLabel"][3], T["talentBody"][1])
+        cb = p["CALLOUT_BOX"]
+        self.assertTrue(lo <= cb[0] and cb[2] <= hi and all(cb[1] > d["legs"][1] for d in p["DESKS"]))
+
+    def test_adam_cues_fit_the_runtime(self):
+        cues = self.plan()["CUES"]
+        self.assertEqual(len(cues), 18)
+        self.assertEqual(sum(len(c["text"].split()) for c in cues), 80)
+        self.assertLessEqual(cues[0]["at"], 0.30)
+        self.assertEqual([c["at"] for c in cues], sorted(c["at"] for c in cues))
+        self.assertLess(cues[-1]["at"], 40.0)
+        self.assertEqual(cues[-1]["text"], "What drives you?")
