@@ -1,4 +1,4 @@
-"""Render SVG parts in local joint coordinates. Feet and hips stay planted."""
+"""Render SVG parts in local joint coordinates. Reach, squeeze and embrace."""
 import json, re, xml.etree.ElementTree as ET
 from math import sin, cos, pi, exp
 import cairocffi as ca
@@ -24,12 +24,25 @@ def pose(t,side):
     jaw=levels[f] if speaking else 0
     lean=.045*sin(u*1.26)+.055*sin(.52*u)+.07*active
     return jaw,lean,.044*sin(2*u)+.19*nod-.09*beat,active,beat,1.05*sin(3*u)+.6*beat
+def ease(t,a,b):
+    return .5-.5*cos(pi*max(0,min(1,(t-a)/(b-a))))
+
+def contact(t):
+    hold=ease(t,.32,1.58)*(1-ease(t,4.65,5.52))
+    grip=ease(t,1.6,1.99)-ease(t,2.45,2.84)+.7*(ease(t,3.1,3.5)-ease(t,3.9,4.5))
+    close=ease(t,64.65,65.69)
+    return hold,grip,close
+
 def draw(c,t,side,x,y,scale,shadow=False):
     if not shadow: layer(c,t,side,x,y,scale,False)
     layer(c,t,side,x,y,scale,True)
 
 def layer(c,t,side,x,y,scale,shadow):
     jaw,lean,nod,talk,beat,lift=pose(t,side)
+    hold,grip,close=contact(t)
+    invite=ease(t,61.18,62.13) if side=='A' else ease(t,64.45,65.14)
+    lean=lean*(1-close)+close*(.043+.006*sin(4*t))
+    nod=nod*(1-close)+close*(.14 if side=='A' else .09)
     flip=1 if side=='A' else -1
     c.save();c.translate(x,y);c.scale(flip*scale,scale)
     c.set_line_cap(ca.LINE_CAP_ROUND);c.set_line_join(ca.LINE_JOIN_ROUND)
@@ -50,13 +63,13 @@ def layer(c,t,side,x,y,scale,shadow):
             c.set_source_rgba(1,.80,.56,.73);c.set_line_width(w+1);c.stroke_preserve()
         ink();c.set_line_width(w);c.stroke()
     c.save();c.rotate(lean);c.scale(1,1+lift/55)
-    path('torso')
+    c.save();c.translate(8*close,0);c.scale(1+.10*close,1);path('torso');c.restore()
     bone((0,-46),(0,-59),14)
     c.save();c.translate(0,-54);c.rotate(nod)
     path('quiff' if side=='A' else 'curls')
     c.translate(1,-12);c.rotate(jaw*.34);path('jaw');c.restore()
     c.restore()
-    path('leg')
+    c.save();c.scale(1-.27*close,1);path('leg');c.restore()
     # Rotate the upper arm at the moving shoulder and the lower arm at its elbow.
     c.save();c.translate(-6+lean*43,-43-lift)
     gest=talk*(.76+.18*sin(3.8*t))+.23*beat
@@ -67,13 +80,36 @@ def layer(c,t,side,x,y,scale,shadow):
         upper=.76+.35*gest+.05*sin(1.3*t)
         fore=-1.49+1.07*gest+.032*sin(t*2)
     elbow=(27*cos(upper),27*sin(upper))
+    wrist=(elbow[0]+25*cos(fore),elbow[1]+25*sin(fore))
+    angle=fore+.12*sin(3*t)+.13*beat
+    def blend(a,b,u):return tuple(x*(1-u)+y*u for x,y in zip(a,b))
+    # World space clasp at the midpoint. Cancel shoulder motion at the wrists.
+    sx=-6+lean*43
+    sy=-43-lift
+    wrist=blend(wrist,(49-sx,-32-sy-4*grip+(1 if side=='A' else -1)),hold)
+    elbow=blend(elbow,(26,13-5*grip),hold)
+    angle=angle*(1-hold)+hold*(.2 if side=='A' else -.2)
+    elbow=blend(elbow,(24,11),invite)
+    wrist=blend(wrist,(46,-1),invite)
+    angle=angle*(1-invite)-.24*invite
+    # Arms wrap at different heights, reaching across the other shoulder.
+    reach=close
+    high=side=='B'
+    elbow=blend(elbow,(24,3 if high else 15),reach)
+    wrist=blend(wrist,(53,-2 if high else 7),reach)
+    angle=angle*(1-reach)+.16*reach
     bone((0,0),elbow,13)
-    c.translate(*elbow);c.rotate(fore)
-    bone((0,0),(25,0),9)
-    c.translate(25,0);c.rotate(.12*sin(3*t)+.13*beat)
+    bone(elbow,wrist,9)
+    if shadow and (close or hold):
+        c.set_source_rgba(1,.76,.45,.48*max(hold,close))
+        c.move_to(elbow[0],elbow[1]-4.5)
+        c.line_to(wrist[0],wrist[1]-4.5)
+        c.set_line_width(.7);c.stroke()
+    c.translate(*wrist);c.rotate(angle)
+    c.scale(1-.33*grip,1+.22*grip)
     path('palm')
     for i in range(4):
-        ang=(i-1.5)*(.14+.22*gest)
-        bone((4,i-1.5),(5+(7-abs(i-1))*cos(ang),i-1.5+7*sin(ang)),1.9)
-    bone((1,-1),(4,-7-gest),2.6)
+        ang=(i-1.5)*(.14+.22*gest)*(1-.8*hold-.6*close)
+        bone((4,i-1.5),(5+(7-abs(i-1))*cos(ang),i-1.5+7*sin(ang)+grip*2),1.9)
+    bone((1,-1),(4,-7-gest+3*grip),2.6)
     c.restore();c.restore()

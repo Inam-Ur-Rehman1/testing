@@ -1,6 +1,6 @@
 import cairocffi as ca
 from math import sin,cos,pi
-from actors import draw
+from actors import draw,contact
 import random
 def rgb(h):return tuple(v/255 for v in bytes.fromhex(h))
 def world(c,t,n):
@@ -100,7 +100,9 @@ def world(c,t,n):
             x=rng.uniform(20,280);y=rng.uniform(370,537)
             line(x+5*sin(t+i),y,x+12+7*sin(t+i),y,.6,'b8d7fc',.16+.08*sin(t*2+i))
         glow(124,345,95,122,'ffb361',.82+.05*sin(t*4))
-        pair(69,170,356,.94)
+        hold,grip,close=contact(t)
+        # Shift closer on the ledge, maintaining clear head profiles.
+        pair(69+29*close,170-29*close,356,.94)
         for x in (39,211,79,156):
             line(x,359,x-7*sin(t),408,20,'10152b',.12)
         for i in range(2):
