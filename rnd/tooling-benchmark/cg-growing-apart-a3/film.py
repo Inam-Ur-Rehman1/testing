@@ -56,13 +56,6 @@ for xx in [48,980]:
     brass(xx,0,36,1200,['101728','486677','0c1927'])
 for yy in [325,352,940]:
     box(0,yy,W,18,'122035')
-box(339,396,362,102,'180d0a',.8)
-brass(344,391,352,96,['6c431e','f0cb77','ad7132','f9de95','81501e'])
-ink('593517');c.rectangle(351,398,338,82);c.set_line_width(2);c.stroke()
-for xx in [361,679]:
-    for yy in [408,470]:oval(xx,yy,4,4,'442915')
-c.select_font_face('Liberation Serif',ca.FONT_SLANT_NORMAL,ca.FONT_WEIGHT_BOLD)
-c.set_font_size(57);ink('30190e');c.move_to(520-c.text_extents('CoachFlow')[4]/2,457);c.show_text('CoachFlow')
 for xx in (155,853):
     box(xx,995,33,265,'161826')
 for yy in [849,908,967]:

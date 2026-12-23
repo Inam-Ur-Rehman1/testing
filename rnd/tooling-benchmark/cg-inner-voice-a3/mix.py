@@ -73,20 +73,19 @@ def note(t,key,amp,pad=False):
         y=(1-np.exp(-u*220))*sum(v*np.sin(w*h*(1+.00012*h*h))*np.exp(-u*h*.66) for h,v in enumerate([0,1,.42,.16,.09,.035]) if h)
     pos=(key-55)/70
     bed[p:p+len(u)]+=amp*y[:,None]*[1-pos,1+pos]
-chords=[[38,45,53,57,64],[34,41,53,57,62],[41,48,52,57,60],[36,43,52,55,62],[38,45,53,60,65],[34,41,50,57,60],[31,38,50,53,57],[33,40,52,55,61]]
-for i in range(14):
-    c=chords[(i+4)%8] if i<12 else [[34,41,53,57,62],[41,48,53,57,60]][i-12]
-    for k in c[:4]: note(4*i,k,.004,True)
-    for j,k in enumerate([0,2,3,4]):
-        if i==13:note(52.1,65,.008);break
-        if j==3 and i%3==0:continue
-        note(4*i+[0,.74,1.48,2.62][j],c[k],.013 if j==0 else .009)
-    if i in [0,4,8,14,19,21]:
-        for j,k in enumerate([69,67,65]):note(i*4+.18+1.24*j,k,.006)
-t=np.arange(len(vo))/R
-bed*=((.85+.49*np.clip((t-35)/17,0,1))*np.minimum(1,(54-t)/.21))[:,None]
 # Send confirmation, after the tap
 note(49.57,79,.019)
 note(49.73,86,.016)
-mix=bed+vo[:,None]
-wavfile.write(folder/'mix.wav',48000,signal.resample_poly(mix,2,1,axis=0).astype('f'))
+import hashlib
+music=folder/'official.mp3'
+assert hashlib.sha256(music.read_bytes()).hexdigest()=='436b3bed4173cb373cba2fe07624cbda9b2b1a64c8a0cd35a6b3a543567bb730'
+src=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',str(music),'-ar','48000','-ac','2','-f','f32le','-']),np.float32).reshape(-1,2)
+dry=signal.resample_poly(bed+vo[:,None],2,1,axis=0).astype('f')
+cross=48000*2
+w=np.linspace(0,np.pi/2,cross)[:,None]
+loop=np.concatenate([src[:-cross],src[-cross:]*np.cos(w)+src[:cross]*np.sin(w),src[cross:]])[:len(dry)]
+t=np.arange(len(dry))/48000
+duck=np.interp(t,np.arange(len(env))/60,signal.fftconvolve((env>.011).astype(float),np.ones(25)/25,mode='same'))
+gain=.009*(1.42-.47*np.clip(duck*1.7,0,1))*np.clip(t/.5,0,1)*np.clip((len(dry)/48000-t)/1.25,0,1)
+mix=dry+loop*gain[:,None]/np.sqrt(np.mean(src**2))
+wavfile.write(folder/'mix.wav',48000,mix.astype('f'))
