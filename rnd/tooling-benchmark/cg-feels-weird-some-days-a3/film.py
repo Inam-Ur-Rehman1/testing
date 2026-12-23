@@ -1,173 +1,92 @@
-"""Render from the scene folder with python3 film.py FILE.mp4 or python3 film.py frame.png SECONDS."""
-from math import *
-from functools import lru_cache
-import json,sys,subprocess as sp
-import numpy as np
+"""Locked Drive plate, continuous camera, scene-specific light and weather."""
+import json, math, random, subprocess, sys
+from pathlib import Path
 import cairocffi as ca
-from PIL import Image,ImageDraw,ImageFont
-W,H=1080,1920
-from locked import script
-lines=script('caption_text')
-times,energy=[json.load(open(n+'.json')) for n in ('timing','mouth')]
-def color(h):
-    return tuple(bytes.fromhex(h)[j]/255 for j in range(3))
-def ink(h,a=1): c.set_source_rgba(*color(h),a)
-def oval(x,y,w,h,col=None,a=1):
-    c.save();c.translate(x,y);c.scale(w,h);c.arc(0,0,1,0,2*pi);c.restore()
-    if col: ink(col,a)
-    c.fill()
-def curve(p,q,r,s,col,width,a=1):
-    ink(col,a);c.set_line_width(width);c.move_to(*p);c.curve_to(*q,*r,*s);c.stroke()
-def fade(t):return .5-.5*cos(pi*max(0,min(1,t)))
-def pulse(t,a,b,k=.6):return fade((t-a)/k)*fade((b-t)/k)
-def room():
-    rng=np.random.default_rng(38)
-    y,x=np.mgrid[:H,:W].astype('f')
-    x-=520
-    def texture(n):
-        return np.array(Image.fromarray(rng.normal(size=(H//n,W//n)).astype('f')).resize((W,H),Image.Resampling.BICUBIC))
-    dust=texture(2)*1.3+texture(6)*1.1+texture(40)*1.9+texture(118)*1.6
-    glow=np.exp(-((y-730)/420)**2-(x/740)**2)
-    rgb=np.array([13.,19.,36.])+glow[:,:,None]*[125,119,146]
-    for j in range(36):
-        dx=x-rng.uniform(-520,530);dy=y-rng.uniform(520,940)
-        r=rng.uniform(8,48)
-        rgb+=np.exp(-((dx*dx+dy*dy)/r**2)**3)[:,:,None]*rng.choice([[65,44,9],[28,50,69],[81,12,18]])
-    rgb*=1-.68*np.clip((y-955)/180,0,1)[:,:,None]
-    rgb+=dust[:,:,None]*(.2+glow[:,:,None])
-    for pos in (-240,240):
-        rgb*=1-.63*np.exp(-((y-1114)/19)**2-((x-pos)/128)**2)[:,:,None]
-    bg=np.zeros((H,W,4),np.uint8)
-    bg[:,:,:3]=np.clip(rgb[:,:,::-1],0,255)
-    return bg
-bg=room()
-buf=bg.copy()
-surf=ca.ImageSurface.create_for_data(buf,ca.FORMAT_RGB24,W,H)
-c=ca.Context(surf);c.set_line_cap(ca.LINE_CAP_ROUND)
-def box(x,y,w,h,col,a=1):
-    ink(col,a);c.rectangle(x,y,w,h);c.fill()
-def rod(x,y,x2,y2,col,width):
-    curve((x,y),(x,y),(x2,y2),(x2,y2),col,width)
-def brass(x,y,w,h,colors):
-    g=ca.LinearGradient(x,y,x+w,y+h)
-    for i,v in enumerate(colors):g.add_color_stop_rgb(i/(len(colors)-1),*color(v))
-    c.set_source(g);c.rectangle(x,y,w,h);c.fill()
-for xx in [48,980]:
-    brass(xx,0,36,1200,['101728','486677','0c1927'])
-for yy in [325,352,940]:
-    box(0,yy,W,18,'122035')
-for xx in (155,853):
-    box(xx,995,33,265,'161826')
-for yy in [849,908,967]:
-    brass(96,yy,888,53,['462d35','c4875d','563036'])
-    for xx in (121,958):oval(xx,yy+25,6,6,'393041')
-box(92,1017,898,22,'201626')
-surf.flush();bg[:]=buf
-font=ImageFont.truetype('/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',53)
-phrases=[]
-for i,(l,m) in enumerate(zip(lines,times)):
-    words=l['words'].split()
-    # Split on speech boundaries before balancing each card
-    groups=[]
-    start=0
-    while font.getlength(' '.join(words[start:]))>1190 or len(words)-start>10:
-        choices=[j for j in range(start+3,min(start+11,len(words)-1)) if font.getlength(' '.join(words[start:j]))<1170]
-        cut=max(choices,key=lambda j: (4 if words[j-1][-1] in '.!?,;' else 0)-abs(j-start-7))
-        groups.append(cut);start=cut
-    if i==5: groups=[6]  # Keep the time phrase together.
-    for a,b in zip([0]+groups,groups+[len(words)]):
-        group=words[a:b]
-        def width(w):return font.getlength(' '.join(w))
-        rows=[group]
-        if width(group)>695:
-            k=min(range(1,len(group)),key=lambda j:max(width(group[:j]),width(group[j:])))
-            rows=[group[:k],group[k:]]
-        assert max(map(width,rows))<=735,(i,rows)
-        phrases.append((m['times'][a]-.05,rows,m['times'][a:b]))
-@lru_cache(None)
-def card(p,n):
-    _,rows,_=phrases[p]
-    img=Image.new('RGBA',(760,150));draw=ImageDraw.Draw(img)
-    j=0
-    for r,row in enumerate(rows):
-        x=380-font.getlength(' '.join(row))/2
-        for word in row:
-            draw.text((x,13+63*r),word,font=font,fill='#ffffff' if j==n else '#949399',stroke_width=2,stroke_fill='#101014')
-            x+=font.getlength(word+' ');j+=1
-    data=bytearray(img.tobytes('raw','BGRA'))
-    return ca.ImageSurface.create_for_data(data,ca.FORMAT_ARGB32,760,150)
-def actor(t,left,amp):
-    slide=fade((t-20.45)/1.26)
-    c.save();c.translate(264+74*slide if left else 806-80*slide,1115);c.scale(1 if left else -1,1)
-    breath=sin(2*pi*t/4.7+(0 if left else 2))
-    low=pulse(t,3,10.4)+pulse(t,18,20.4) if left else pulse(t,14.15,18.8)
-    reach=pulse(t,0,3)+pulse(t,12.6,14)+pulse(t,18.35,20.4) if left else pulse(t,2.8,5.15)+pulse(t,9.3,12.4)+pulse(t,16.5,18.2)
-    lean=6*sin(.87*t)+12*low+6*reach
-    sx,sy=lean,-295+breath*3+low*16
-    body='393940' if left else '101015'
-    edge='121218' if left else '09090b'
-    def limb(points,w,base=body):
-        curve(*points,edge,w+5);curve(*points,base,w)
-    for s in [-1,1]:
-        limb([(0,-147),(131+17*s,-147),(90+17*s,-141),(84+13*s,175)],29)
-        oval(100+13*s,178,32,12,edge)
-        oval(100+13*s,176,29,9,body)
-    limb([(sx,sy),(sx-70,sy+38),(-57,-179),(-41,-130)],23, '27272f' if left else edge)
-    limb([(sx,sy-33),(sx-10,-255),(-4,-178),(0,-144)],48)
-    curve((sx+19,sy),(sx+18,-246),(18,-199),(20,-156),'eabe80',3,.35)
-    handx=45+reach*101+low*13
-    handy=-131-125*reach+breath*4+amp*reach*5
-    fake=(1-fade((t-2.7)/.38)) if left else 0
-    handx+=(7-handx)*fake
-    handy+=(-344-handy)*fake
-    limb([(sx+8,sy),(sx+54,sy+82),(42+53*reach,-171-28*reach),(handx,handy)],24)
-    c.save();c.translate(handx,handy);c.rotate(reach*-1.96)
-    oval(0,3,15,21,edge);oval(0,3,13,19,body)
-    if reach>.01:curve((5,0),(11,3),(12,8),(14*reach+6,10),body,9)
-    c.restore()
-    nod=.017*sin(2.18*t)+.13*low+(.045 if left else -.04)+.025*sin(4*t)*amp
-    c.translate(sx+12,-429+breath*4+low*20);c.rotate(nod)
-    oval(0,0,143,148,edge)
-    g=ca.RadialGradient(84,-106,4,22,-18,172)
-    for u,h in [(0,'8b8172' if left else '39322b'),(.46,'575457' if left else '19181a'),(1,'303038' if left else '08090c')]:g.add_color_stop_rgb(u,*color(h))
-    c.set_source(g);oval(0,0,139,144)
-    curve((-43,-137),(42,-162),(124,-110),(137,-22),'ffdb9d',3,.74)
-    blink=1-.97*max([pulse(t,z,z+.21,.098) for z in ([3.9,9.7,15,22.8,28.6,34,40,47,53,58,64,71,75,80,86,92.8,99,105,113,121,127,132,138,144] if left else [2.4,6.9,12,17,24,30,37.7,43,49,56,61,68,74,82,88,93,98,103,108,117,125,134,139,143])])
-    for ex,w in [(12,32),(93,24)]:
-        ey=8+low*8
-        h=(47 if left else 33)*blink
-        c.save();c.translate(ex,ey);c.scale(1,blink)
+from PIL import Image
+from math import sin, cos, pi
 
-        c.save();c.scale(w,47 if left else 39);c.arc(0,0,1,0,2*pi);c.restore();c.clip()
-        ink('fff4dd');c.rectangle(-40,-50 if left else -17,80,107);c.fill()
-        gaze=10-16*low+2*sin(t*1.7)
-        oval(gaze,4+18*low,13,22,'151218');oval(gaze+4,-4+18*low,4,5,'ffffff')
+scene = next(Path('.').glob('0?.jpg'))
+num = int(scene.stem)
+length = json.load(open('preflight.json'))['seconds']
+count = round(length*60)
+takes = json.load(open('timing.json'))
+# Time, magnification, optical centre in a 300-wide frame
+keys = {
+ 5: [(0,1.025,150,270),(5.2,1.12,146,290),(14,1.24,139,307),(20.45,1.29,156,309),(26.5,1.16,153,294)],
+ 2: [(0,1.03,148,264),(11,1.17,133,250),(23.36,1.34,120,245),(33,1.24,126,242),(41.2,1.35,140,237),(49.57,1.39,120,238),(54,1.24,130,244)],
+ 4: [(0,1.04,149,274),(12,1.18,135,293),(25.3,1.29,143,312),(38.7,1.36,129,325),(53,1.28,137,319),(64.95,1.43,122,318),(68,1.41,122,319)]
+}[num]
+def camera(t):
+    for a,b in zip(keys,keys[1:]):
+        if t<=b[0]:
+            w=.5-.5*cos(pi*(t-a[0])/(b[0]-a[0]))
+            return [x+(y-x)*w for x,y in zip(a[1:],b[1:])]
+rng=random.Random(901)
+dust=[(rng.uniform(0,320),rng.uniform(0,560),rng.uniform(.25,1),rng.uniform(0,7)) for _ in range(96)]
+lamps=[(122,354),(54,388),(75,413),(101,405),(114,402),(196,395),(210,399),(215,418),(45,431),(55,436),(67,466),(50,481),(94,491),(146,440),(214,476),(236,446)]
+def glow(c,x,y,r,alpha):
+    g=ca.RadialGradient(x,y,0,x,y,r)
+    g.add_color_stop_rgba(0,1,.78,.41,alpha)
+    g.add_color_stop_rgba(1,1,.62,.25,0)
+    c.set_source(g)
+    c.rectangle(x-r,y-r,2*r,2*r)
+    c.fill()
+def render(target,width):
+    height=width*16//9
+    raw=bytearray(Image.open(scene).convert('RGB').resize((1152,2048),Image.Resampling.LANCZOS).tobytes('raw','BGRX'))
+    photo=ca.ImageSurface.create_for_data(raw,ca.FORMAT_RGB24,1152,2048)
+    buf=bytearray(width*height*4)
+    surface=ca.ImageSurface.create_for_data(buf,ca.FORMAT_RGB24,width,height)
+    c=ca.Context(surface)
+    cmd=f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr0 -s {width}x{height} -r 60 -i - -i master.m4a -vf scale=out_color_matrix=bt709,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -threads 3 -preset veryfast -crf 15 -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1 -c:a copy -movflags +faststart'
+    enc=subprocess.Popen(cmd.split()+[target],stdin=subprocess.PIPE)
+    for frame in range(count):
+        t=frame/60
+        z,x,y=camera(t)
+        c.save()
+        c.translate(width/2,height/2)
+        c.scale(width*z/300,width*z/300)
+        c.translate(-x,-y)
+        c.save()
+        c.scale(300/1152,300/1152)
+        c.set_source_surface(photo)
+        c.get_source().set_filter(ca.FILTER_BILINEAR)
+        c.paint()
         c.restore()
-        slope=(-12 if ex==12 else 9) if left else -2
-        curve((ex-w,-50-slope),(ex-7,-54),(ex+9,-55),(ex+w,-50+slope),'18151a' if left else '645648',6)
-    smile=1.5*fake+fade((t-(24.94 if left else 25.20))/.58)
-    curve((22-12*fake,81-12*smile),(38,71+smile*33),(67,70+smile*33),(83+10*fake,79-12*smile),'050510' if left else 'ffdab6',7)
-    if amp>.03:
-        oval(52,76+amp*6+smile*6,15+4*amp,2+amp*11,'100e11' if left else 'c4a992')
-    c.restore()
-def frame(f):
-    surf.flush();buf[:]=bg;surf.mark_dirty()
-    t=f/60
-    for j in range(145):
-        y=(j*103+t*(220+j%9*31))%940
-        x=(j*347-y*.11)%1080
-        if 325<y<505:continue
-        curve((x,y),(x-.5,y+5),(x-1,y+10),(x-2,y+18),'d8efff',2,.18)
-    i=max([0]+[j for j,m in enumerate(times) if m['start']<=t])
-    for left in [True,False]:actor(t,left,energy[f] if left==(i%2==0) else 0)
-    p=max([0]+[j for j,v in enumerate(phrases) if v[0]<=t])
-    n=max(0,sum(z<=t+.015 for z in phrases[p][2])-1)
-    c.set_source_surface(card(p,n),113,1300);c.paint();surf.flush()
-if __name__ != "__main__": pass
-elif len(sys.argv)>2:
-    frame(round(float(sys.argv[2])*60));surf.write_to_png(sys.argv[1])
-else:
-    enc=sp.Popen('ffmpeg -v error -y -f rawvideo -pix_fmt bgr0 -s 1080x1920 -r 60 -i - -i master.m4a -vf scale=out_color_matrix=bt709,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -threads 3 -preset veryfast -crf 16 -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1 -c:a copy -movflags +faststart'.split()+[sys.argv[1]],stdin=sp.PIPE)
-    for f in range(1590):
-        frame(f);enc.stdin.write(buf)
-    enc.stdin.close();assert enc.wait()==0
+        if num==4:
+            for i,(u,v) in enumerate(lamps):
+                a=.5+.22*sin(7*t+i)+.16*sin(13*t+i*7)+.1*sin(19*t+i*3)
+                glow(c,u,v,7+6*a,.34*a)
+                c.set_source_rgba(1,.93,.63,.83)
+                c.move_to(u-.62,v+1)
+                c.line_to(u+.55*sin(10*t+i),v-1-2*a)
+                c.line_to(u+.62,v+1)
+                c.fill()
+                for k in range(4):
+                    c.rectangle(u-2+sin(t*4+i+k),v+5+k*2,2+a*3,.34)
+                    c.set_source_rgba(1,.72,.33,.32*a)
+                    c.fill()
+        if num==5:
+            glow(c,217,167,42,.13+.02*sin(t*2))
+        if num==2:
+            glow(c,116,232,87,.11+.055*sin(.55*t))
+        for u,v,d,p in dust:
+            if num==4: break
+            if num==5:
+                xx=(u+6*d*t+6*sin(t*.84+p))%320-10
+                yy=(v+(17+32*d)*t)%560-12
+                c.set_source_rgba(.91,.96,1,.3+.35*d)
+                c.arc(xx,yy,.24+d**3,0,2*pi)
+            else:
+                xx=(u+t*4*d)%320-10
+                yy=315+v*.32-7*sin(p+t*.32)
+                c.set_source_rgba(1,.96,.83,.22+.16*sin(t+p))
+                c.arc(xx,yy,.3+d*.57,0,2*pi)
+            c.fill()
+        c.restore()
+        surface.flush()
+        enc.stdin.write(buf)
+    enc.stdin.close()
+    if enc.wait(): raise RuntimeError("encode failed")
+if __name__=='__main__':
+    render(sys.argv[1],1080)
