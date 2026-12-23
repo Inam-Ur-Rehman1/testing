@@ -25,5 +25,12 @@ Use the grief study Kokoro assets, phonemizer and Python dependencies. Give the 
     node prepare.cjs
     python speech.py "$workspace"
     python clean.py "$workspace"
+    python onsets.py "$workspace"
     python verify.py "$workspace" "$model"
     bash master.sh "$workspace" "$music"
+
+## Audio correction for the existing #160 picture
+
+Keep all 7,200 picture packets. In a fresh directory, copy the existing picture.mp4 and the revised FLAC (SHA-256 98c22bba42c66aa0f74dd8212bd060e57948f47e235e1e3136a2e638e7326562). Run only mux.sh with that directory as argument. If only the old master is available, extract its video using ffmpeg -i old.mp4 -map 0:v:0 -c:v copy -an picture.mp4. Do not transcode the image or reuse the old AAC.
+
+Turns 04 and 22 had residual noise immediately before the vowels. The new dry edit preserves all offsets. Local 256 kbps AAC playback and small.en both resolve “And you took my name off” and “I knew you would answer”. Local AAC measured −14.06 LUFS and −2.31 dBTP. Independently listen through the actual remux and verify packet identity, decoding, timing and metadata before delivery.
