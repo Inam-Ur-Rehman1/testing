@@ -203,5 +203,9 @@
   "20270101-22": {
     "fixture": "config/fixtures/cg-not-a-runner-claude.json",
     "why": "Dark-lamp #12 (Gemini Live Sync Dec 22 2026, 11:10 PM PKT): Claude Code's @davi87dp reference #4 DbylFjNsVNs built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #11"
+  },
+  "20270102-22": {
+    "fixture": "config/fixtures/cg-simple-until-the-hotel-claude.json",
+    "why": "Dark-lamp #13 (Gemini Live Sync Dec 22 2026, 11:10 PM PKT): Claude Code's @davi87dp reference #5 Dgu8bsLxCi1 built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #12"
   }
 }

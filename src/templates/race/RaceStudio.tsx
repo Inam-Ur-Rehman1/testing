@@ -103,6 +103,7 @@ export const KITS: Record<RaceLayout, LayoutKit> = {
   "cg-early-to-the-gate-claude": darkLamp,
   "cg-choosing-carefully-claude": darkLamp,
   "cg-not-a-runner-claude": darkLamp,
+  "cg-simple-until-the-hotel-claude": darkLamp,
   "cg-stopped-asking-help-claude": darkLamp,
   "cg-heavy-reps": heavyReps,
 };

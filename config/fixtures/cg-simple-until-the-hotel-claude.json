@@ -1,0 +1,1903 @@
+{
+  "id": "cg-simple-until-the-hotel-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-simple-until-the-hotel-claude.mp3",
+  "title": "SIMPLE PERSON",
+  "original": {
+    "assigned_by": "gemini",
+    "at": "2026-12-22T23:10+05:00",
+    "seconds": [
+      118,
+      122
+    ],
+    "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+    "adapted_from": {
+      "id": "Dgu8bsLxCi1",
+      "platform": "instagram",
+      "creator": "@davi87dp",
+      "seconds": 85.94,
+      "note": "a one-person talking-head monologue; its beats (I think I'm a simple person until someone books an awful hotel, normally reasonable and low maintenance with no designer clothes or jewelry and happy with pizza on the couch, then brown carpet, fluorescent lighting and an old floral bedspread make me extremely difficult, absolutely not, 'we're only there to sleep' / exactly, sleep matters to me, enjoying the day while knowing the room waits like a mystery scene, a bathroom like a public swimming pool and one wooden chair facing the bed, reading seven-year-old reviews and zoomed-in photos from a retired couple, Margaret's strange smell in the hallway, that's enough, we're not going, happily paying a hundred more for a nicer hotel while refusing a small delivery fee, situational money principles, not needing luxury, just somewhere that feels like a vacation instead of somewhere I've been placed while people look for me) are kept in order and rewritten as a two-person dialogue in our own words; the friend has booked the room and they have just checked in, so 'we're not going' becomes 'we're not staying'"
+    }
+  },
+  "race": {
+    "layout": "cg-simple-until-the-hotel-claude",
+    "seconds": 120.0,
+    "header": "",
+    "finish": 115.0,
+    "prompt_at": 115.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2213,
+      "track": "score-cg-simple-until-the-hotel-claude.mp3",
+      "official": true
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.3,
+    "accent": [
+      "simple",
+      "pizza",
+      "carpet",
+      "sleep",
+      "pool",
+      "chair",
+      "reviews",
+      "staying",
+      "situational",
+      "vacation"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "B",
+        "text": "Here we are. Cheap, close to everything, and honestly, it's just a room.",
+        "file": "hotel-01.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 5.02,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "f89053df40ba",
+        "words": [
+          [
+            "Here",
+            0.15,
+            0.375
+          ],
+          [
+            "we",
+            0.375,
+            0.6
+          ],
+          [
+            "are",
+            0.6,
+            0.875
+          ],
+          [
+            "Cheap",
+            1.0,
+            1.475
+          ],
+          [
+            "close",
+            1.575,
+            1.875
+          ],
+          [
+            "to",
+            1.875,
+            2.0
+          ],
+          [
+            "everything",
+            2.0,
+            2.675
+          ],
+          [
+            "and",
+            2.75,
+            2.912
+          ],
+          [
+            "honestly",
+            2.912,
+            3.5
+          ],
+          [
+            "it's",
+            3.575,
+            3.775
+          ],
+          [
+            "just",
+            3.775,
+            4.025
+          ],
+          [
+            "a",
+            4.025,
+            4.138
+          ],
+          [
+            "room",
+            4.138,
+            4.825
+          ]
+        ]
+      },
+      {
+        "at": 5.89,
+        "speaker": "A",
+        "text": "I always thought I was a simple person. Then you booked this hotel.",
+        "file": "hotel-02.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.55,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "6b68ec7fe181",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.312
+          ],
+          [
+            "always",
+            0.312,
+            0.738
+          ],
+          [
+            "thought",
+            0.738,
+            0.988
+          ],
+          [
+            "I",
+            0.988,
+            1.125
+          ],
+          [
+            "was",
+            1.125,
+            1.262
+          ],
+          [
+            "a",
+            1.262,
+            1.375
+          ],
+          [
+            "simple",
+            1.375,
+            1.75
+          ],
+          [
+            "person",
+            1.75,
+            2.475
+          ],
+          [
+            "Then",
+            2.587,
+            2.825
+          ],
+          [
+            "you",
+            2.825,
+            2.987
+          ],
+          [
+            "booked",
+            2.987,
+            3.275
+          ],
+          [
+            "this",
+            3.275,
+            3.475
+          ],
+          [
+            "hotel",
+            3.475,
+            4.35
+          ]
+        ]
+      },
+      {
+        "at": 10.92,
+        "speaker": "B",
+        "text": "What's wrong with it? You're the most easygoing person I know.",
+        "file": "hotel-03.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.05,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "0a8b1af70ddc",
+        "words": [
+          [
+            "What's",
+            0.15,
+            0.412
+          ],
+          [
+            "wrong",
+            0.412,
+            0.725
+          ],
+          [
+            "with",
+            0.725,
+            0.938
+          ],
+          [
+            "it",
+            0.938,
+            1.3
+          ],
+          [
+            "You're",
+            1.4,
+            1.538
+          ],
+          [
+            "the",
+            1.538,
+            1.625
+          ],
+          [
+            "most",
+            1.625,
+            1.938
+          ],
+          [
+            "easygoing",
+            1.938,
+            2.575
+          ],
+          [
+            "person",
+            2.575,
+            3.025
+          ],
+          [
+            "I",
+            3.025,
+            3.2
+          ],
+          [
+            "know",
+            3.2,
+            3.85
+          ]
+        ]
+      },
+      {
+        "at": 15.45,
+        "speaker": "A",
+        "text": "I am. No designer clothes, no jewelry. Pizza on the couch makes me happy.",
+        "file": "hotel-04.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 5.41,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "da75e5053ce8",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.35
+          ],
+          [
+            "am",
+            0.35,
+            0.675
+          ],
+          [
+            "No",
+            0.763,
+            0.95
+          ],
+          [
+            "designer",
+            0.95,
+            1.462
+          ],
+          [
+            "clothes",
+            1.462,
+            1.95
+          ],
+          [
+            "no",
+            1.987,
+            2.163
+          ],
+          [
+            "jewelry",
+            2.163,
+            2.875
+          ],
+          [
+            "Pizza",
+            3.012,
+            3.425
+          ],
+          [
+            "on",
+            3.425,
+            3.562
+          ],
+          [
+            "the",
+            3.562,
+            3.663
+          ],
+          [
+            "couch",
+            3.663,
+            4.025
+          ],
+          [
+            "makes",
+            4.025,
+            4.3
+          ],
+          [
+            "me",
+            4.3,
+            4.45
+          ],
+          [
+            "happy",
+            4.45,
+            5.225
+          ]
+        ]
+      },
+      {
+        "at": 21.34,
+        "speaker": "B",
+        "text": "So what's the problem? It's clean.",
+        "file": "hotel-05.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.72,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "cb49339309a9",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.325
+          ],
+          [
+            "what's",
+            0.325,
+            0.6
+          ],
+          [
+            "the",
+            0.6,
+            0.7
+          ],
+          [
+            "problem",
+            0.7,
+            1.3
+          ],
+          [
+            "It's",
+            1.4,
+            1.662
+          ],
+          [
+            "clean",
+            1.662,
+            2.525
+          ]
+        ]
+      },
+      {
+        "at": 24.54,
+        "speaker": "A",
+        "text": "Brown carpet. Buzzing lights. And a flowery bedspread that's older than you.",
+        "file": "hotel-06.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 5.41,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "eecc01427f7d",
+        "words": [
+          [
+            "Brown",
+            0.15,
+            0.475
+          ],
+          [
+            "carpet",
+            0.475,
+            1.025
+          ],
+          [
+            "Buzzing",
+            1.137,
+            1.525
+          ],
+          [
+            "lights",
+            1.525,
+            2.25
+          ],
+          [
+            "And",
+            2.35,
+            2.487
+          ],
+          [
+            "a",
+            2.487,
+            2.575
+          ],
+          [
+            "flowery",
+            2.575,
+            3.112
+          ],
+          [
+            "bedspread",
+            3.112,
+            3.775
+          ],
+          [
+            "that's",
+            3.775,
+            4.062
+          ],
+          [
+            "older",
+            4.062,
+            4.475
+          ],
+          [
+            "than",
+            4.475,
+            4.688
+          ],
+          [
+            "you",
+            4.688,
+            5.225
+          ]
+        ]
+      },
+      {
+        "at": 30.43,
+        "speaker": "B",
+        "text": "It's vintage. It has character.",
+        "file": "hotel-07.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.66,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "eff6f3fd0e90",
+        "words": [
+          [
+            "It's",
+            0.15,
+            0.375
+          ],
+          [
+            "vintage",
+            0.375,
+            1.05
+          ],
+          [
+            "It",
+            1.15,
+            1.3
+          ],
+          [
+            "has",
+            1.3,
+            1.562
+          ],
+          [
+            "character",
+            1.562,
+            2.475
+          ]
+        ]
+      },
+      {
+        "at": 33.56,
+        "speaker": "A",
+        "text": "It turned me into the most difficult guest alive. Absolutely not.",
+        "file": "hotel-08.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.55,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "fe76151a0cf8",
+        "words": [
+          [
+            "It",
+            0.15,
+            0.275
+          ],
+          [
+            "turned",
+            0.275,
+            0.587
+          ],
+          [
+            "me",
+            0.587,
+            0.737
+          ],
+          [
+            "into",
+            0.737,
+            0.938
+          ],
+          [
+            "the",
+            0.938,
+            1.025
+          ],
+          [
+            "most",
+            1.025,
+            1.312
+          ],
+          [
+            "difficult",
+            1.312,
+            1.775
+          ],
+          [
+            "guest",
+            1.775,
+            2.075
+          ],
+          [
+            "alive",
+            2.075,
+            2.825
+          ],
+          [
+            "Absolutely",
+            2.975,
+            3.7
+          ],
+          [
+            "not",
+            3.7,
+            4.35
+          ]
+        ]
+      },
+      {
+        "at": 38.59,
+        "speaker": "B",
+        "text": "Relax. We're only here to sleep.",
+        "file": "hotel-09.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.59,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "45f706da32e6",
+        "words": [
+          [
+            "Relax",
+            0.15,
+            0.775
+          ],
+          [
+            "We're",
+            0.85,
+            1.0
+          ],
+          [
+            "only",
+            1.0,
+            1.3
+          ],
+          [
+            "here",
+            1.3,
+            1.575
+          ],
+          [
+            "to",
+            1.575,
+            1.712
+          ],
+          [
+            "sleep",
+            1.712,
+            2.4
+          ]
+        ]
+      },
+      {
+        "at": 41.66,
+        "speaker": "A",
+        "text": "Exactly. Do you know how much sleep means to me?",
+        "file": "hotel-10.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 3.29,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ae32bb90e562",
+        "words": [
+          [
+            "Exactly",
+            0.15,
+            0.9
+          ],
+          [
+            "Do",
+            1.0,
+            1.113
+          ],
+          [
+            "you",
+            1.113,
+            1.188
+          ],
+          [
+            "know",
+            1.188,
+            1.35
+          ],
+          [
+            "how",
+            1.35,
+            1.525
+          ],
+          [
+            "much",
+            1.525,
+            1.762
+          ],
+          [
+            "sleep",
+            1.762,
+            2.075
+          ],
+          [
+            "means",
+            2.075,
+            2.425
+          ],
+          [
+            "to",
+            2.425,
+            2.55
+          ],
+          [
+            "me",
+            2.55,
+            3.1
+          ]
+        ]
+      },
+      {
+        "at": 45.43,
+        "speaker": "B",
+        "text": "So we stay out all day, see everything, and only come back at night.",
+        "file": "hotel-11.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.81,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c43f4c3523a2",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.287
+          ],
+          [
+            "we",
+            0.287,
+            0.4
+          ],
+          [
+            "stay",
+            0.4,
+            0.675
+          ],
+          [
+            "out",
+            0.675,
+            0.95
+          ],
+          [
+            "all",
+            0.95,
+            1.188
+          ],
+          [
+            "day",
+            1.188,
+            1.625
+          ],
+          [
+            "see",
+            1.762,
+            2.0
+          ],
+          [
+            "everything",
+            2.0,
+            2.775
+          ],
+          [
+            "and",
+            2.875,
+            3.0
+          ],
+          [
+            "only",
+            3.0,
+            3.3
+          ],
+          [
+            "come",
+            3.3,
+            3.55
+          ],
+          [
+            "back",
+            3.55,
+            3.812
+          ],
+          [
+            "at",
+            3.812,
+            3.925
+          ],
+          [
+            "night",
+            3.925,
+            4.625
+          ]
+        ]
+      },
+      {
+        "at": 50.72,
+        "speaker": "A",
+        "text": "And enjoy myself, knowing this room is waiting for me like the set of a mystery show.",
+        "file": "hotel-12.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 5.77,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "57bd57e7b262",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.3
+          ],
+          [
+            "enjoy",
+            0.3,
+            0.725
+          ],
+          [
+            "myself",
+            0.725,
+            1.575
+          ],
+          [
+            "knowing",
+            1.713,
+            2.1
+          ],
+          [
+            "this",
+            2.1,
+            2.337
+          ],
+          [
+            "room",
+            2.337,
+            2.65
+          ],
+          [
+            "is",
+            2.65,
+            2.812
+          ],
+          [
+            "waiting",
+            2.812,
+            3.2
+          ],
+          [
+            "for",
+            3.2,
+            3.312
+          ],
+          [
+            "me",
+            3.312,
+            3.475
+          ],
+          [
+            "like",
+            3.475,
+            3.7
+          ],
+          [
+            "the",
+            3.7,
+            3.85
+          ],
+          [
+            "set",
+            3.85,
+            4.15
+          ],
+          [
+            "of",
+            4.15,
+            4.237
+          ],
+          [
+            "a",
+            4.237,
+            4.337
+          ],
+          [
+            "mystery",
+            4.337,
+            4.85
+          ],
+          [
+            "show",
+            4.85,
+            5.575
+          ]
+        ]
+      },
+      {
+        "at": 56.97,
+        "speaker": "B",
+        "text": "Okay, fine. The bathroom is a little rough.",
+        "file": "hotel-13.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.53,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "448d4ea7270f",
+        "words": [
+          [
+            "Okay",
+            0.15,
+            0.625
+          ],
+          [
+            "fine",
+            0.712,
+            1.3
+          ],
+          [
+            "The",
+            1.425,
+            1.55
+          ],
+          [
+            "bathroom",
+            1.55,
+            2.162
+          ],
+          [
+            "is",
+            2.162,
+            2.287
+          ],
+          [
+            "a",
+            2.287,
+            2.35
+          ],
+          [
+            "little",
+            2.35,
+            2.662
+          ],
+          [
+            "rough",
+            2.662,
+            3.35
+          ]
+        ]
+      },
+      {
+        "at": 60.98,
+        "speaker": "A",
+        "text": "It looks like a public swimming pool. And why is one wooden chair facing the bed?",
+        "file": "hotel-14.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 5.04,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "391b317e2c94",
+        "words": [
+          [
+            "It",
+            0.15,
+            0.275
+          ],
+          [
+            "looks",
+            0.275,
+            0.512
+          ],
+          [
+            "like",
+            0.512,
+            0.662
+          ],
+          [
+            "a",
+            0.662,
+            0.762
+          ],
+          [
+            "public",
+            0.762,
+            1.175
+          ],
+          [
+            "swimming",
+            1.175,
+            1.525
+          ],
+          [
+            "pool",
+            1.525,
+            2.15
+          ],
+          [
+            "And",
+            2.25,
+            2.4
+          ],
+          [
+            "why",
+            2.4,
+            2.675
+          ],
+          [
+            "is",
+            2.675,
+            2.825
+          ],
+          [
+            "one",
+            2.825,
+            3.05
+          ],
+          [
+            "wooden",
+            3.05,
+            3.338
+          ],
+          [
+            "chair",
+            3.338,
+            3.675
+          ],
+          [
+            "facing",
+            3.675,
+            4.088
+          ],
+          [
+            "the",
+            4.088,
+            4.175
+          ],
+          [
+            "bed",
+            4.175,
+            4.85
+          ]
+        ]
+      },
+      {
+        "at": 66.65,
+        "speaker": "B",
+        "text": "I thought you'd be happy I saved us money. Now I feel terrible.",
+        "file": "hotel-15.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "sad"
+        ],
+        "dur": 4.73,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c554d594684e",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.287
+          ],
+          [
+            "thought",
+            0.287,
+            0.55
+          ],
+          [
+            "you'd",
+            0.55,
+            0.7
+          ],
+          [
+            "be",
+            0.7,
+            0.85
+          ],
+          [
+            "happy",
+            0.85,
+            1.4
+          ],
+          [
+            "I",
+            1.4,
+            1.6
+          ],
+          [
+            "saved",
+            1.6,
+            1.963
+          ],
+          [
+            "us",
+            1.963,
+            2.125
+          ],
+          [
+            "money",
+            2.125,
+            2.75
+          ],
+          [
+            "Now",
+            2.887,
+            3.275
+          ],
+          [
+            "I",
+            3.275,
+            3.438
+          ],
+          [
+            "feel",
+            3.438,
+            3.712
+          ],
+          [
+            "terrible",
+            3.712,
+            4.55
+          ]
+        ]
+      },
+      {
+        "at": 71.86,
+        "speaker": "A",
+        "text": "Don't feel bad. I just read the reviews. Seven years of them, with zoomed in photos.",
+        "file": "hotel-16.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "pause_after": 0.8,
+        "dur": 5.64,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "bbb83b8e8da2",
+        "words": [
+          [
+            "Don't",
+            0.15,
+            0.325
+          ],
+          [
+            "feel",
+            0.325,
+            0.575
+          ],
+          [
+            "bad",
+            0.575,
+            1.05
+          ],
+          [
+            "I",
+            1.125,
+            1.25
+          ],
+          [
+            "just",
+            1.25,
+            1.45
+          ],
+          [
+            "read",
+            1.45,
+            1.637
+          ],
+          [
+            "the",
+            1.637,
+            1.725
+          ],
+          [
+            "reviews",
+            1.725,
+            2.625
+          ],
+          [
+            "Seven",
+            2.775,
+            3.15
+          ],
+          [
+            "years",
+            3.15,
+            3.438
+          ],
+          [
+            "of",
+            3.438,
+            3.575
+          ],
+          [
+            "them",
+            3.575,
+            3.775
+          ],
+          [
+            "with",
+            3.812,
+            4.0
+          ],
+          [
+            "zoomed",
+            4.0,
+            4.4
+          ],
+          [
+            "in",
+            4.4,
+            4.562
+          ],
+          [
+            "photos",
+            4.562,
+            5.45
+          ]
+        ]
+      },
+      {
+        "at": 78.78,
+        "speaker": "B",
+        "text": "Seven years? From who?",
+        "file": "hotel-17.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.32,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "cd543cd97701",
+        "words": [
+          [
+            "Seven",
+            0.15,
+            0.488
+          ],
+          [
+            "years",
+            0.488,
+            1.075
+          ],
+          [
+            "From",
+            1.175,
+            1.45
+          ],
+          [
+            "who",
+            1.45,
+            2.125
+          ]
+        ]
+      },
+      {
+        "at": 81.57,
+        "speaker": "A",
+        "text": "A retired couple. Margaret says the hallway has a strange smell. That's enough. We're not staying.",
+        "file": "hotel-18.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 6.48,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e814017d16c7",
+        "words": [
+          [
+            "A",
+            0.15,
+            0.225
+          ],
+          [
+            "retired",
+            0.225,
+            0.825
+          ],
+          [
+            "couple",
+            0.825,
+            1.45
+          ],
+          [
+            "Margaret",
+            1.587,
+            2.025
+          ],
+          [
+            "says",
+            2.025,
+            2.275
+          ],
+          [
+            "the",
+            2.275,
+            2.375
+          ],
+          [
+            "hallway",
+            2.375,
+            2.825
+          ],
+          [
+            "has",
+            2.825,
+            2.987
+          ],
+          [
+            "a",
+            2.987,
+            3.05
+          ],
+          [
+            "strange",
+            3.05,
+            3.538
+          ],
+          [
+            "smell",
+            3.538,
+            4.0
+          ],
+          [
+            "That's",
+            4.075,
+            4.363
+          ],
+          [
+            "enough",
+            4.363,
+            4.95
+          ],
+          [
+            "We're",
+            5.05,
+            5.2
+          ],
+          [
+            "not",
+            5.2,
+            5.463
+          ],
+          [
+            "staying",
+            5.463,
+            6.3
+          ]
+        ]
+      },
+      {
+        "at": 88.69,
+        "speaker": "B",
+        "text": "But the nicer place down the street costs a hundred more.",
+        "file": "hotel-19.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 4.08,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "1ac636f6a333",
+        "words": [
+          [
+            "But",
+            0.15,
+            0.262
+          ],
+          [
+            "the",
+            0.262,
+            0.375
+          ],
+          [
+            "nicer",
+            0.375,
+            0.862
+          ],
+          [
+            "place",
+            0.862,
+            1.2
+          ],
+          [
+            "down",
+            1.2,
+            1.438
+          ],
+          [
+            "the",
+            1.438,
+            1.525
+          ],
+          [
+            "street",
+            1.525,
+            1.887
+          ],
+          [
+            "costs",
+            1.887,
+            2.575
+          ],
+          [
+            "a",
+            2.575,
+            2.713
+          ],
+          [
+            "hundred",
+            2.713,
+            3.15
+          ],
+          [
+            "more",
+            3.15,
+            3.875
+          ]
+        ]
+      },
+      {
+        "at": 93.25,
+        "speaker": "A",
+        "text": "Fine. I'll happily pay a hundred more for that.",
+        "file": "hotel-20.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 3.06,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b58bcc0617b0",
+        "words": [
+          [
+            "Fine",
+            0.15,
+            0.575
+          ],
+          [
+            "I'll",
+            0.65,
+            0.8
+          ],
+          [
+            "happily",
+            0.8,
+            1.225
+          ],
+          [
+            "pay",
+            1.225,
+            1.438
+          ],
+          [
+            "a",
+            1.438,
+            1.5
+          ],
+          [
+            "hundred",
+            1.5,
+            1.925
+          ],
+          [
+            "more",
+            1.925,
+            2.15
+          ],
+          [
+            "for",
+            2.15,
+            2.275
+          ],
+          [
+            "that",
+            2.275,
+            2.875
+          ]
+        ]
+      },
+      {
+        "at": 96.78,
+        "speaker": "B",
+        "text": "You won't even pay four dollars for delivery.",
+        "file": "hotel-21.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.47,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "21c3c7fcbae3",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.275
+          ],
+          [
+            "won't",
+            0.275,
+            0.475
+          ],
+          [
+            "even",
+            0.475,
+            0.812
+          ],
+          [
+            "pay",
+            0.812,
+            1.213
+          ],
+          [
+            "four",
+            1.213,
+            1.525
+          ],
+          [
+            "dollars",
+            1.525,
+            2.175
+          ],
+          [
+            "for",
+            2.175,
+            2.325
+          ],
+          [
+            "delivery",
+            2.325,
+            3.275
+          ]
+        ]
+      },
+      {
+        "at": 100.73,
+        "speaker": "A",
+        "text": "Because that's irresponsible. My money rules are very situational.",
+        "file": "hotel-22.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.78,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c9755de5598c",
+        "words": [
+          [
+            "Because",
+            0.15,
+            0.475
+          ],
+          [
+            "that's",
+            0.475,
+            0.8
+          ],
+          [
+            "irresponsible",
+            0.8,
+            1.925
+          ],
+          [
+            "My",
+            2.062,
+            2.25
+          ],
+          [
+            "money",
+            2.25,
+            2.513
+          ],
+          [
+            "rules",
+            2.513,
+            2.95
+          ],
+          [
+            "are",
+            2.95,
+            3.113
+          ],
+          [
+            "very",
+            3.113,
+            3.463
+          ],
+          [
+            "situational",
+            3.463,
+            4.6
+          ]
+        ]
+      },
+      {
+        "at": 105.99,
+        "speaker": "B",
+        "text": "So now you need a luxury suite?",
+        "file": "hotel-23.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 2.85,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7ef19f250168",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.325
+          ],
+          [
+            "now",
+            0.325,
+            0.713
+          ],
+          [
+            "you",
+            0.713,
+            0.85
+          ],
+          [
+            "need",
+            0.85,
+            1.237
+          ],
+          [
+            "a",
+            1.237,
+            1.362
+          ],
+          [
+            "luxury",
+            1.362,
+            1.925
+          ],
+          [
+            "suite",
+            1.925,
+            2.65
+          ]
+        ]
+      },
+      {
+        "at": 109.47,
+        "speaker": "A",
+        "text": "No. I'm still a simple person. I just want a room that feels like a vacation, not a place they hide me while everyone searches.",
+        "file": "hotel-24.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "relief"
+        ],
+        "dur": 8.52,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "0247d873fb67",
+        "words": [
+          [
+            "No",
+            0.15,
+            0.475
+          ],
+          [
+            "I'm",
+            0.55,
+            0.762
+          ],
+          [
+            "still",
+            0.762,
+            1.075
+          ],
+          [
+            "a",
+            1.075,
+            1.2
+          ],
+          [
+            "simple",
+            1.2,
+            1.575
+          ],
+          [
+            "person",
+            1.575,
+            2.425
+          ],
+          [
+            "I",
+            2.562,
+            2.725
+          ],
+          [
+            "just",
+            2.725,
+            2.9
+          ],
+          [
+            "want",
+            2.9,
+            3.087
+          ],
+          [
+            "a",
+            3.087,
+            3.188
+          ],
+          [
+            "room",
+            3.188,
+            3.55
+          ],
+          [
+            "that",
+            3.55,
+            3.775
+          ],
+          [
+            "feels",
+            3.775,
+            4.2
+          ],
+          [
+            "like",
+            4.2,
+            4.388
+          ],
+          [
+            "a",
+            4.388,
+            4.45
+          ],
+          [
+            "vacation",
+            4.45,
+            5.425
+          ],
+          [
+            "not",
+            5.525,
+            5.688
+          ],
+          [
+            "a",
+            5.688,
+            5.75
+          ],
+          [
+            "place",
+            5.75,
+            6.025
+          ],
+          [
+            "they",
+            6.025,
+            6.188
+          ],
+          [
+            "hide",
+            6.188,
+            6.525
+          ],
+          [
+            "me",
+            6.525,
+            6.7
+          ],
+          [
+            "while",
+            6.7,
+            6.938
+          ],
+          [
+            "everyone",
+            6.938,
+            7.438
+          ],
+          [
+            "searches",
+            7.438,
+            8.325
+          ]
+        ]
+      }
+    ],
+    "set": "hotel",
+    "cup": "B",
+    "sip_lines": [
+      16
+    ],
+    "sips": [
+      72.21
+    ]
+  },
+  "seo_title": "I Am Low Maintenance Until I See the Hotel",
+  "pinned_comment": "What is the one thing that makes you high maintenance?",
+  "scenes": [],
+  "hashtags": [
+    "#travel",
+    "#relatable",
+    "#funny"
+  ],
+  "upload_meta": {
+    "title": "I Am Low Maintenance Until I See the Hotel",
+    "description": "A friend books the cheapest hotel in town and says you're only there to sleep. The honest answer: simple tastes, one firm rule about where you sleep. #travel #relatable #funny",
+    "tags": [
+      "travel",
+      "relatable",
+      "funny",
+      "hotel"
+    ],
+    "pinned_comment": "What is the one thing that makes you high maintenance?"
+  },
+  "description": "A friend books the cheapest hotel in town and says you're only there to sleep. The honest answer: simple tastes, one firm rule about where you sleep. #travel #relatable #funny"
+}

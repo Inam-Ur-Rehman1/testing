@@ -1,0 +1,276 @@
+{
+  "id": "cg-simple-until-the-hotel-claude",
+  "reference": null,
+  "seconds": 120.0,
+  "set": "hotel",
+  "cup": "B",
+  "sips": [
+    72.21
+  ],
+  "pace": {
+    "words": 274,
+    "speech_sec": 105.33,
+    "wpm": 156.1,
+    "target_wpm": 140,
+    "runtime_wpm": 137.0
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 15,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.47,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "start": 0.4,
+      "duration_sec": 5.02,
+      "tts_text": "Here we are. Cheap, close to everything, and honestly, it's just a room.",
+      "caption_text": "Here we are Cheap close to everything and honestly it's just a room",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "start": 5.89,
+      "duration_sec": 4.55,
+      "tts_text": "I always thought I was a simple person. Then you booked this hotel.",
+      "caption_text": "I always thought I was a simple person Then you booked this hotel",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "start": 10.92,
+      "duration_sec": 4.05,
+      "tts_text": "What's wrong with it? You're the most easygoing person I know.",
+      "caption_text": "What's wrong with it You're the most easygoing person I know",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "start": 15.45,
+      "duration_sec": 5.41,
+      "tts_text": "I am. No designer clothes, no jewelry. Pizza on the couch makes me happy.",
+      "caption_text": "I am No designer clothes no jewelry Pizza on the couch makes me happy",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "start": 21.34,
+      "duration_sec": 2.72,
+      "tts_text": "So what's the problem? It's clean.",
+      "caption_text": "So what's the problem It's clean",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "start": 24.54,
+      "duration_sec": 5.41,
+      "tts_text": "Brown carpet. Buzzing lights. And a flowery bedspread that's older than you.",
+      "caption_text": "Brown carpet Buzzing lights And a flowery bedspread that's older than you",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "start": 30.43,
+      "duration_sec": 2.66,
+      "tts_text": "It's vintage. It has character.",
+      "caption_text": "It's vintage It has character",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "start": 33.56,
+      "duration_sec": 4.55,
+      "tts_text": "It turned me into the most difficult guest alive. Absolutely not.",
+      "caption_text": "It turned me into the most difficult guest alive Absolutely not",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "start": 38.59,
+      "duration_sec": 2.59,
+      "tts_text": "Relax. We're only here to sleep.",
+      "caption_text": "Relax We're only here to sleep",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "start": 41.66,
+      "duration_sec": 3.29,
+      "tts_text": "Exactly. Do you know how much sleep means to me?",
+      "caption_text": "Exactly Do you know how much sleep means to me",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "start": 45.43,
+      "duration_sec": 4.81,
+      "tts_text": "So we stay out all day, see everything, and only come back at night.",
+      "caption_text": "So we stay out all day see everything and only come back at night",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "start": 50.72,
+      "duration_sec": 5.77,
+      "tts_text": "And enjoy myself, knowing this room is waiting for me like the set of a mystery show.",
+      "caption_text": "And enjoy myself knowing this room is waiting for me like the set of a mystery show",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "start": 56.97,
+      "duration_sec": 3.53,
+      "tts_text": "Okay, fine. The bathroom is a little rough.",
+      "caption_text": "Okay fine The bathroom is a little rough",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "start": 60.98,
+      "duration_sec": 5.04,
+      "tts_text": "It looks like a public swimming pool. And why is one wooden chair facing the bed?",
+      "caption_text": "It looks like a public swimming pool And why is one wooden chair facing the bed",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.63
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "start": 66.65,
+      "duration_sec": 4.73,
+      "tts_text": "I thought you'd be happy I saved us money. Now I feel terrible.",
+      "caption_text": "I thought you'd be happy I saved us money Now I feel terrible",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's sad face starts",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "start": 71.86,
+      "duration_sec": 5.64,
+      "tts_text": "Don't feel bad. I just read the reviews. Seven years of them, with zoomed in photos.",
+      "caption_text": "Don't feel bad I just read the reviews Seven years of them with zoomed in photos",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles; B sips from the plain mug at 72.21 s (sip SFX 73.19 s)",
+      "buffer_sec": 1.28
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "start": 78.78,
+      "duration_sec": 2.32,
+      "tts_text": "Seven years? From who?",
+      "caption_text": "Seven years From who",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "start": 81.57,
+      "duration_sec": 6.48,
+      "tts_text": "A retired couple. Margaret says the hallway has a strange smell. That's enough. We're not staying.",
+      "caption_text": "A retired couple Margaret says the hallway has a strange smell That's enough We're not staying",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.64
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "start": 88.69,
+      "duration_sec": 4.08,
+      "tts_text": "But the nicer place down the street costs a hundred more.",
+      "caption_text": "But the nicer place down the street costs a hundred more",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks down at the desk",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "start": 93.25,
+      "duration_sec": 3.06,
+      "tts_text": "Fine. I'll happily pay a hundred more for that.",
+      "caption_text": "Fine I'll happily pay a hundred more for that",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "start": 96.78,
+      "duration_sec": 3.47,
+      "tts_text": "You won't even pay four dollars for delivery.",
+      "caption_text": "You won't even pay four dollars for delivery",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "start": 100.73,
+      "duration_sec": 4.78,
+      "tts_text": "Because that's irresponsible. My money rules are very situational.",
+      "caption_text": "Because that's irresponsible My money rules are very situational",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "23",
+      "speaker": "B",
+      "start": 105.99,
+      "duration_sec": 2.85,
+      "tts_text": "So now you need a luxury suite?",
+      "caption_text": "So now you need a luxury suite",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.63
+    },
+    {
+      "scene_id": "24",
+      "speaker": "A",
+      "start": 109.47,
+      "duration_sec": 8.52,
+      "tts_text": "No. I'm still a simple person. I just want a room that feels like a vacation, not a place they hide me while everyone searches.",
+      "caption_text": "No I'm still a simple person I just want a room that feels like a vacation not a place they hide me while everyone searches",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; both smile, A's eyes soften",
+      "buffer_sec": 2.01
+    }
+  ]
+}

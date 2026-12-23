@@ -9,6 +9,7 @@ import { OfficeDefs, OfficeRoom, printWindow } from "./Office";
 import { GateDefs, GateRoom, boardingAt } from "./Airport";
 import { KitchenDefs, KitchenRoom, timerAt } from "./Kitchen";
 import { RunnerDefs, RunnerRoom, doorbellAt } from "./Runner";
+import { HotelDefs, HotelRoom, lightsOutAt, flickers } from "./Hotel";
 import { BasementDefs, BasementLight, BasementRoom, Desk, FLOOR7, Folder, Pendant } from "./Basement";
 
 // Dark-lamp two-figure dialogue (Gemini assignment, Dec 21 2026, 3:46 AM PKT): one static 1× wide shot of a dark concrete
@@ -525,7 +526,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   if (r.set === "playroom") {
     return <Playroom r={r} t={t} aPose={aPose} bPose={bPose} aFace={aFace} bFace={bFace} sad={sad} relief={relief} />;
   }
-  if (r.set === "option7" || r.set === "printer" || r.set === "gate" || r.set === "kitchen" || r.set === "runner") {
+  if (r.set === "option7" || r.set === "printer" || r.set === "gate" || r.set === "kitchen" || r.set === "runner" || r.set === "hotel") {
     return <Option7 r={r} t={t} aPose={aPose} bPose={bPose} aFace={aFace} bFace={bFace} raise={clamp(armRaise) * (1 - 0.6 * lookWin) + 0.3 * protest} sad={sad} tears={tears} />;
   }
   const aHeadY = HEAD_Y + breatheA * 2.5 + slump * 12 + 6 * sad;
@@ -704,7 +705,7 @@ const Option7: React.FC<{ r: RaceSpec; t: number; aPose: Pose; bPose: Pose; aFac
     <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, overflow: "hidden", background: "#0b0a09" }}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0 }}>
         <BasementDefs t={t} />
-        {r.set === "printer" ? <><OfficeDefs /><OfficeRoom t={t} lines={lines(r)} /></> : r.set === "gate" ? <><GateDefs /><GateRoom t={t} lines={lines(r)} /></> : r.set === "kitchen" ? <><KitchenDefs /><KitchenRoom t={t} lines={lines(r)} /></> : r.set === "runner" ? <><RunnerDefs /><RunnerRoom t={t} lines={lines(r)} /></> : <BasementRoom t={t} />}
+        {r.set === "printer" ? <><OfficeDefs /><OfficeRoom t={t} lines={lines(r)} /></> : r.set === "gate" ? <><GateDefs /><GateRoom t={t} lines={lines(r)} /></> : r.set === "kitchen" ? <><KitchenDefs /><KitchenRoom t={t} lines={lines(r)} /></> : r.set === "runner" ? <><RunnerDefs /><RunnerRoom t={t} lines={lines(r)} /></> : r.set === "hotel" ? <><HotelDefs /><HotelRoom t={t} lines={lines(r)} /></> : <BasementRoom t={t} />}
         <ellipse cx={540} cy={FLOOR7 + 6} rx={420} ry={24} fill="#000" opacity={0.55} filter="url(#b7Soft)" />
         {A.back}
         {B.back}
@@ -1042,11 +1043,17 @@ const Playroom: React.FC<{ r: RaceSpec; t: number; aPose: Pose; aFace: Face; bPo
 // and a soft chime as the star comes back for the kid
 function contacts(r: RaceSpec): Sfx[] {
   if (r.set === "alone") return aloneSfx(r);
-  if (r.set !== "option7" && r.set !== "playroom" && r.set !== "printer" && r.set !== "gate" && r.set !== "kitchen" && r.set !== "runner") return [];
+  if (r.set !== "option7" && r.set !== "playroom" && r.set !== "printer" && r.set !== "gate" && r.set !== "kitchen" && r.set !== "runner" && r.set !== "hotel") return [];
   const out: Sfx[] = (r.sips ?? []).flatMap((s) => [
     { name: "sip", at: fr(s + SIP.sound), volume: 0.3 },
     { name: "mug-down", at: fr(s + SIP.set), volume: 0.22 },
   ]);
+  if (r.set === "hotel") {
+    // the bathroom's tube light ticks as it flickers, then dies with a soft pop as the last line ends
+    for (const f of flickers(lines(r))) out.push({ name: "tick", at: fr(f), volume: 0.07 });
+    out.push({ name: "soft-pop", at: fr(lightsOutAt(lines(r))), volume: 0.16 });
+    return out;
+  }
   if (r.set === "runner") {
     // the food delivery arrives as the last line ends: a two-tone doorbell
     const d = doorbellAt(lines(r));

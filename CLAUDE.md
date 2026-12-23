@@ -333,6 +333,12 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   with a race bib that reads "CoachFlow" / HALF MARATHON, three finisher medals, the front door with running shoes on the mat;
   as the last line ends the porch light comes on, a courier's silhouette appears behind the frosted glass and the bell rings
   twice, `doorbellAt`); `"cup": "B"`; CoachFlow Official score.
+- **Hotel set (#13 `cg-simple-until-the-hotel-claude`, same dispatch and standard):** script `"set": "hotel"` → the Option 7
+  seating at the room's little table in `Hotel.tsx` (the tired budget room the friend booked: striped wallpaper, brown patterned
+  carpet, the open bathroom on the left with pool-blue tiles under a buzzing tube light, an old wall TV whose welcome screen reads
+  "CoachFlow", a faded floral bedspread on the right; the tube flickers on the lines about it with a soft tick (`flickers`) and
+  dies with a pop as the last line ends, `lightsOutAt`); `"cup": "B"`; CoachFlow Official score. `--layout` now floors each
+  line start from the unrounded running time, so 2-decimal rounding can no longer eat into the 2 s tail.
 - **Option 7 set (owner, Dec 21 2026, 2:46–2:50 PM PKT) — deep confessions (was: every dialogue):** script
   `"set": "option7"` + `"cup": "A" | "B"` → `Basement.tsx` (seated side-on across a worn desk, green metal pendant, legible brass
   "CoachFlow" plaque below it, burgundy paint over aged cream tiles, pipes, a fan on a filing cabinet, a folder and a plain mug).
