@@ -1,0 +1,138 @@
+[
+  {
+    "scene_id": 1,
+    "speaker": "A",
+    "duration_sec": 3.8,
+    "tts_text": "You left eleven seconds of silence on the tape.",
+    "caption_text": "You left eleven seconds of silence on the tape.",
+    "visual_cue": "Open on spinning reels"
+  },
+  {
+    "scene_id": 2,
+    "speaker": "B",
+    "duration_sec": 1.8,
+    "tts_text": "You timed it?",
+    "caption_text": "You timed it?",
+    "visual_cue": "Radio tower blinks"
+  },
+  {
+    "scene_id": 3,
+    "speaker": "A",
+    "duration_sec": 4.3,
+    "tts_text": "Our first school radio show. All I had to say was my name.",
+    "caption_text": "Our first school radio show. All I had to say was my name.",
+    "visual_cue": "Approach the window"
+  },
+  {
+    "scene_id": 4,
+    "speaker": "B",
+    "duration_sec": 2.1,
+    "tts_text": "I remember.",
+    "caption_text": "I remember.",
+    "visual_cue": "Hold the listener"
+  },
+  {
+    "scene_id": 5,
+    "speaker": "A",
+    "duration_sec": 4.8,
+    "tts_text": "My mouth just locked up. I could hear the clock in the hall.",
+    "caption_text": "My mouth just locked up. I could hear the clock in the hall.",
+    "visual_cue": "Drift toward the speaker"
+  },
+  {
+    "scene_id": 6,
+    "speaker": "B",
+    "duration_sec": 3.1,
+    "tts_text": "You kept looking at me through the glass.",
+    "caption_text": "You kept looking at me through the glass.",
+    "visual_cue": "Light on glass"
+  },
+  {
+    "scene_id": 7,
+    "speaker": "A",
+    "duration_sec": 3.5,
+    "tts_text": "I was begging you to say it for me.",
+    "caption_text": "I was begging you to say it for me.",
+    "visual_cue": "Both figures share the amber pool"
+  },
+  {
+    "scene_id": 8,
+    "speaker": "B",
+    "duration_sec": 2.2,
+    "tts_text": "I know.",
+    "caption_text": "I know.",
+    "visual_cue": "Let the storm breathe"
+  },
+  {
+    "scene_id": 9,
+    "speaker": "A",
+    "duration_sec": 3.3,
+    "tts_text": "So why didn't you cut that part out?",
+    "caption_text": "So why didn't you cut that part out?",
+    "visual_cue": "Reels turn beneath them"
+  },
+  {
+    "scene_id": 10,
+    "speaker": "B",
+    "duration_sec": 2.4,
+    "tts_text": "I did cut something.",
+    "caption_text": "I did cut something.",
+    "visual_cue": "Slow the push"
+  },
+  {
+    "scene_id": 11,
+    "speaker": "A",
+    "duration_sec": 1.8,
+    "tts_text": "What?",
+    "caption_text": "What?",
+    "visual_cue": "Hold"
+  },
+  {
+    "scene_id": 12,
+    "speaker": "B",
+    "duration_sec": 4.8,
+    "tts_text": "The part where our teacher told me to turn your microphone off.",
+    "caption_text": "The part where our teacher told me to turn your microphone off.",
+    "visual_cue": "Hold the close two shot"
+  },
+  {
+    "scene_id": 13,
+    "speaker": "A",
+    "duration_sec": 3.2,
+    "tts_text": "You left it on that whole time?",
+    "caption_text": "You left it on that whole time?",
+    "visual_cue": "Return to the two shot"
+  },
+  {
+    "scene_id": 14,
+    "speaker": "B",
+    "duration_sec": 3.9,
+    "tts_text": "You were halfway through telling us your name.",
+    "caption_text": "You were halfway through telling us your name.",
+    "visual_cue": "Amber light deepens"
+  },
+  {
+    "scene_id": 15,
+    "speaker": "A",
+    "duration_sec": 2.6,
+    "tts_text": "Can we play it again?",
+    "caption_text": "Can we play it again?",
+    "visual_cue": "Ease back"
+  },
+  {
+    "scene_id": 16,
+    "speaker": "B",
+    "duration_sec": 2.9,
+    "tts_text": "From the beginning?",
+    "caption_text": "From the beginning?",
+    "visual_cue": "Reels accelerate"
+  },
+  {
+    "scene_id": 17,
+    "speaker": "A",
+    "duration_sec": 4.5,
+    "tts_text": "No. From the quiet part.",
+    "caption_text": "No. From the quiet part.",
+    "visual_cue": "Reels settle back to playback speed"
+  }
+]

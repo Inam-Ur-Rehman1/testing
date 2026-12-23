@@ -1,0 +1,14 @@
+{
+  "script_sha256": "ab3b4eebc6ed3fd3e32beac5c7c97e0a04b5073b0af29ec83b9bc94276e3478d",
+  "audio_sha256": "31df4f85069c290b9ffd8c6724cb3c3d0f61f10fe17d8d5812b9fcb2d62f0dd8",
+  "seconds": 55.0,
+  "words": 112,
+  "wpm": 122.18,
+  "lufs": "-14.01",
+  "peak": "-4.42",
+  "silence_over_1_5s": false,
+  "caption_match": true,
+  "transcript": "You left 11 seconds of silence on the tape. You timed it. Our first school radio show, all I had to say was my name. I remember. My mouth just locked up. I could hear the clock in the hall. You kept looking at me through the glass. I was begging you to say it for me. I know. So why didn't you cut that part out? I did cut something. What? The part where our teacher told me to turn your microphone off. You left it on that whole time. You were halfway through telling us your name. Can we play it again? From the beginning. No from the quiet part.",
+  "differences": [],
+  "isolated": []
+}
