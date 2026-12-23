@@ -1,0 +1,31 @@
+{
+ "id":"cg-lane-four-a1",
+ "title":"Why I Always Asked You Who Won",
+ "description":"Two old friends, a faded swimming result and a question that took twenty years to answer.",
+ "lines":[
+ ["A","That yellow sheet in your hand is the reason I quit swimming.","paper"],
+ ["B","Our last race? You won by almost a whole second.","turn"],
+ ["A","I only knew that because you told me. Same as every Saturday.","pause"],
+ ["B","You used to make me read every single name on here.","remember"],
+ ["A","Even the little kids in the shallow end. Remember why?","ask"],
+ ["B","You said the chlorine made your eyes sting too much.","recall"],
+ ["A","I could see the letters just fine. I couldn't put them together.","still"],
+ ["B","But you knew the whole team list off by heart.","wonder"],
+ ["A","You'd say a name and I'd count down the page. Fourth line was me.","count"],
+ ["B","I could have kept doing that. I liked calling the races.","offer"],
+ ["A","Then they asked me to write the results on the board at the summer finals.","quiet"],
+ ["B","That was the week you came in with your wrist wrapped up.","recognize"],
+ ["A","I wrapped it myself. Took three goes to make it look right.","admit"],
+ ["B","You wore that bandage all summer. Even down here by the water.","listen"],
+ ["A","I was scared you'd find out and start using that slow voice.","rest"],
+ ["B","What slow voice?","sip"],
+ ["A","The one grown ups use when they think you're still six.","wait"],
+ ["B","Is that why you brought me back here tonight?","ask"],
+ ["A","I've been going to the library on Tuesdays. Give me the sheet.","paper"],
+ ["B","Here. Want me to hold this corner down?","settle"],
+ ["A","Just give me a minute if I get stuck.","breath"],
+ ["B","We've got all night.","still"],
+ ["A","Lane four. Daniel Price. First place. That's me.","read"],
+ ["B","Go on, Danny. I want to hear how the little kids did.","glow"]
+ ]
+}
