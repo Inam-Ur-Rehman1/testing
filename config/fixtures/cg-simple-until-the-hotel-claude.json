@@ -152,7 +152,7 @@
         ]
       },
       {
-        "at": 5.89,
+        "at": 5.9,
         "speaker": "A",
         "text": "I always thought I was a simple person. Then you booked this hotel.",
         "file": "hotel-02.mp3",
@@ -236,18 +236,18 @@
         ]
       },
       {
-        "at": 10.92,
+        "at": 10.94,
         "speaker": "B",
-        "text": "What's wrong with it? You're the most easygoing person I know.",
+        "text": "What's wrong with it? You're the most relaxed person I know.",
         "file": "hotel-03.mp3",
         "voice": "bm_george",
         "speed": 1.0,
         "voice_name": "Kokoro George",
         "gain": 3.0,
-        "dur": 4.05,
+        "dur": 3.81,
         "model": "kokoro-82m",
         "licence": "commercial:apache-2.0",
-        "hash": "0a8b1af70ddc",
+        "hash": "69ef04aee7a9",
         "words": [
           [
             "What's",
@@ -267,11 +267,11 @@
           [
             "it",
             0.938,
-            1.3
+            1.275
           ],
           [
             "You're",
-            1.4,
+            1.375,
             1.538
           ],
           [
@@ -282,32 +282,32 @@
           [
             "most",
             1.625,
-            1.938
+            1.9
           ],
           [
-            "easygoing",
-            1.938,
-            2.575
+            "relaxed",
+            1.9,
+            2.4
           ],
           [
             "person",
-            2.575,
-            3.025
+            2.4,
+            2.85
           ],
           [
             "I",
-            3.025,
-            3.2
+            2.85,
+            3.0
           ],
           [
             "know",
-            3.2,
-            3.85
+            3.0,
+            3.625
           ]
         ]
       },
       {
-        "at": 15.45,
+        "at": 15.24,
         "speaker": "A",
         "text": "I am. No designer clothes, no jewelry. Pizza on the couch makes me happy.",
         "file": "hotel-04.mp3",
@@ -396,7 +396,7 @@
         ]
       },
       {
-        "at": 21.34,
+        "at": 21.14,
         "speaker": "B",
         "text": "So what's the problem? It's clean.",
         "file": "hotel-05.mp3",
@@ -442,7 +442,7 @@
         ]
       },
       {
-        "at": 24.54,
+        "at": 24.34,
         "speaker": "A",
         "text": "Brown carpet. Buzzing lights. And a flowery bedspread that's older than you.",
         "file": "hotel-06.mp3",
@@ -521,7 +521,7 @@
         ]
       },
       {
-        "at": 30.43,
+        "at": 30.24,
         "speaker": "B",
         "text": "It's vintage. It has character.",
         "file": "hotel-07.mp3",
@@ -562,7 +562,7 @@
         ]
       },
       {
-        "at": 33.56,
+        "at": 33.39,
         "speaker": "A",
         "text": "It turned me into the most difficult guest alive. Absolutely not.",
         "file": "hotel-08.mp3",
@@ -636,7 +636,7 @@
         ]
       },
       {
-        "at": 38.59,
+        "at": 38.43,
         "speaker": "B",
         "text": "Relax. We're only here to sleep.",
         "file": "hotel-09.mp3",
@@ -682,7 +682,7 @@
         ]
       },
       {
-        "at": 41.66,
+        "at": 41.5,
         "speaker": "A",
         "text": "Exactly. Do you know how much sleep means to me?",
         "file": "hotel-10.mp3",
@@ -751,7 +751,7 @@
         ]
       },
       {
-        "at": 45.43,
+        "at": 45.28,
         "speaker": "B",
         "text": "So we stay out all day, see everything, and only come back at night.",
         "file": "hotel-11.mp3",
@@ -837,7 +837,7 @@
         ]
       },
       {
-        "at": 50.72,
+        "at": 50.58,
         "speaker": "A",
         "text": "And enjoy myself, knowing this room is waiting for me like the set of a mystery show.",
         "file": "hotel-12.mp3",
@@ -941,7 +941,7 @@
         ]
       },
       {
-        "at": 56.97,
+        "at": 56.84,
         "speaker": "B",
         "text": "Okay, fine. The bathroom is a little rough.",
         "file": "hotel-13.mp3",
@@ -997,7 +997,7 @@
         ]
       },
       {
-        "at": 60.98,
+        "at": 60.85,
         "speaker": "A",
         "text": "It looks like a public swimming pool. And why is one wooden chair facing the bed?",
         "file": "hotel-14.mp3",
@@ -1096,7 +1096,7 @@
         ]
       },
       {
-        "at": 66.65,
+        "at": 66.55,
         "speaker": "B",
         "text": "I thought you'd be happy I saved us money. Now I feel terrible.",
         "file": "hotel-15.mp3",
@@ -1180,7 +1180,7 @@
         ]
       },
       {
-        "at": 71.86,
+        "at": 71.76,
         "speaker": "A",
         "text": "Don't feel bad. I just read the reviews. Seven years of them, with zoomed in photos.",
         "file": "hotel-16.mp3",
@@ -1280,7 +1280,7 @@
         ]
       },
       {
-        "at": 78.78,
+        "at": 78.69,
         "speaker": "B",
         "text": "Seven years? From who?",
         "file": "hotel-17.mp3",
@@ -1316,7 +1316,7 @@
         ]
       },
       {
-        "at": 81.57,
+        "at": 81.5,
         "speaker": "A",
         "text": "A retired couple. Margaret says the hallway has a strange smell. That's enough. We're not staying.",
         "file": "hotel-18.mp3",
@@ -1415,7 +1415,7 @@
         ]
       },
       {
-        "at": 88.69,
+        "at": 88.63,
         "speaker": "B",
         "text": "But the nicer place down the street costs a hundred more.",
         "file": "hotel-19.mp3",
@@ -1489,7 +1489,7 @@
         ]
       },
       {
-        "at": 93.25,
+        "at": 93.2,
         "speaker": "A",
         "text": "Fine. I'll happily pay a hundred more for that.",
         "file": "hotel-20.mp3",
@@ -1553,7 +1553,7 @@
         ]
       },
       {
-        "at": 96.78,
+        "at": 96.75,
         "speaker": "B",
         "text": "You won't even pay four dollars for delivery.",
         "file": "hotel-21.mp3",
@@ -1609,7 +1609,7 @@
         ]
       },
       {
-        "at": 100.73,
+        "at": 100.7,
         "speaker": "A",
         "text": "Because that's irresponsible. My money rules are very situational.",
         "file": "hotel-22.mp3",
@@ -1673,7 +1673,7 @@
         ]
       },
       {
-        "at": 105.99,
+        "at": 105.97,
         "speaker": "B",
         "text": "So now you need a luxury suite?",
         "file": "hotel-23.mp3",
@@ -1877,7 +1877,7 @@
       16
     ],
     "sips": [
-      72.21
+      72.11
     ]
   },
   "seo_title": "I Am Low Maintenance Until I See the Hotel",

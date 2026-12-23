@@ -44,27 +44,27 @@ The 6-act arc adds these turns:
 | Time (s) | Turn | Act | Who | Line | Picture / acting |
 |---|---|---|---|---|---|
 | 0.40–5.42 | 1 | 1 Hook | B | Here we are. Cheap, close to everything, and honestly, it's just a room. | Frame 0: both seated at the little table of the budget hotel room the friend booked, under the warm pendant. A, the grey hero, sits upright and wary; B, the black friend, relaxed beside a plain mug. Behind them: dated striped wallpaper, the open bathroom on the left with pool-blue tiles under a buzzing tube light, an old wall TV on the hotel's blue welcome screen reading CoachFlow, and the bed on the right under a faded floral bedspread; brown patterned carpet underfoot. |
-| 5.89–10.44 | 2 | 1 Hook | A | I always thought I was a simple person. Then you booked this hotel. | A protests: this hotel. Reference beat: a simple person until someone books an awful hotel (ref, rewritten) |
-| 10.92–14.97 | 3 | 1 Hook | B | What's wrong with it? You're the most easygoing person I know. |  |
-| 15.45–20.86 | 4 | 2 Rising tension | A | I am. No designer clothes, no jewelry. Pizza on the couch makes me happy. | A, calm: genuinely low maintenance. Reference beat: no designer clothes, no jewelry, pizza on the couch (ref) |
-| 21.34–24.06 | 5 | 2 Rising tension | B | So what's the problem? It's clean. |  |
-| 24.54–29.95 | 6 | 2 Rising tension | A | Brown carpet. Buzzing lights. And a flowery bedspread that's older than you. | A protests; the tube light flickers (soft ticks) as A names the buzzing lights. Reference beat: brown carpet, fluorescent lighting, an old floral bedspread (ref) |
-| 30.43–33.09 | 7 | 2 Rising tension | B | It's vintage. It has character. |  |
-| 33.56–38.11 | 8 | 2 Rising tension | A | It turned me into the most difficult guest alive. Absolutely not. | A smiles at himself. Reference beat: suddenly extremely difficult; absolutely not (ref) |
-| 38.59–41.18 | 9 | 2 Rising tension | B | Relax. We're only here to sleep. |  Reference beat: "we're only there to sleep" (ref) |
-| 41.66–44.95 | 10 | 3 False fix | A | Exactly. Do you know how much sleep means to me? | A protests: sleep matters. Reference beat: exactly, sleep matters to me (ref) |
-| 45.43–50.24 | 11 | 3 False fix | B | So we stay out all day, see everything, and only come back at night. | False fix: B's plan, stay out all day. |
-| 50.72–56.49 | 12 | 3 False fix | A | And enjoy myself, knowing this room is waiting for me like the set of a mystery show. | A smiles: the mystery-show room. Reference beat: enjoying the day knowing the room waits like a mystery scene (ref) |
-| 56.97–60.50 | 13 | 3 False fix | B | Okay, fine. The bathroom is a little rough. | The tube light flickers as B mentions the bathroom. |
-| 60.98–66.02 | 14 | 3 False fix | A | It looks like a public swimming pool. And why is one wooden chair facing the bed? | A looks up: the pool tiles, and the chair question. Reference beat: a bathroom like a public swimming pool; one wooden chair facing the bed (ref) |
-| 66.65–71.38 | 15 | 4 Low point | B | I thought you'd be happy I saved us money. Now I feel terrible. | Low point: B feels terrible about trying to save money. |
-| 71.86–77.50 | 16 | 4 Low point | A | Don't feel bad. I just read the reviews. Seven years of them, with zoomed in photos. | A, calm and kind: don't feel bad. **SIP**: B lifts the plain mug while A talks (72.21 s; sip SFX 73.19 s, mug down 74.33 s). A 0.8 s pause follows. Reference beat: reading seven-year-old reviews and zooming into photos (ref) |
-| 78.78–81.10 | 17 | 4 Low point | B | Seven years? From who? |  |
-| 81.57–88.05 | 18 | 5 Choice | A | A retired couple. Margaret says the hallway has a strange smell. That's enough. We're not staying. | Choice: A protests. We're not staying. Reference beat: a retired couple; Margaret's strange smell in the hallway; that's enough; we're not going (ref; "staying" here) |
-| 88.69–92.77 | 19 | 5 Choice | B | But the nicer place down the street costs a hundred more. | B looks down at the price. |
-| 93.25–96.31 | 20 | 5 Choice | A | Fine. I'll happily pay a hundred more for that. | A smiles: worth every bit. Reference beat: happily paying a hundred more for a nicer hotel (ref) |
-| 96.78–100.25 | 21 | 6 Callback | B | You won't even pay four dollars for delivery. |  Reference beat: while refusing a small delivery fee (ref) |
-| 100.73–105.51 | 22 | 6 Callback | A | Because that's irresponsible. My money rules are very situational. | A smiles: situational money rules. Reference beat: situational money principles (ref) |
-| 105.99–108.84 | 23 | 6 Callback | B | So now you need a luxury suite? | B protests. |
+| 5.90–10.45 | 2 | 1 Hook | A | I always thought I was a simple person. Then you booked this hotel. | A protests: this hotel. Reference beat: a simple person until someone books an awful hotel (ref, rewritten) |
+| 10.94–14.75 | 3 | 1 Hook | B | What's wrong with it? You're the most relaxed person I know. |  |
+| 15.24–20.65 | 4 | 2 Rising tension | A | I am. No designer clothes, no jewelry. Pizza on the couch makes me happy. | A, calm: genuinely low maintenance. Reference beat: no designer clothes, no jewelry, pizza on the couch (ref) |
+| 21.14–23.86 | 5 | 2 Rising tension | B | So what's the problem? It's clean. |  |
+| 24.34–29.75 | 6 | 2 Rising tension | A | Brown carpet. Buzzing lights. And a flowery bedspread that's older than you. | A protests; the tube light flickers (soft ticks) as A names the buzzing lights. Reference beat: brown carpet, fluorescent lighting, an old floral bedspread (ref) |
+| 30.24–32.90 | 7 | 2 Rising tension | B | It's vintage. It has character. |  |
+| 33.39–37.94 | 8 | 2 Rising tension | A | It turned me into the most difficult guest alive. Absolutely not. | A smiles at himself. Reference beat: suddenly extremely difficult; absolutely not (ref) |
+| 38.43–41.02 | 9 | 2 Rising tension | B | Relax. We're only here to sleep. |  Reference beat: "we're only there to sleep" (ref) |
+| 41.50–44.79 | 10 | 3 False fix | A | Exactly. Do you know how much sleep means to me? | A protests: sleep matters. Reference beat: exactly, sleep matters to me (ref) |
+| 45.28–50.09 | 11 | 3 False fix | B | So we stay out all day, see everything, and only come back at night. | False fix: B's plan, stay out all day. |
+| 50.58–56.35 | 12 | 3 False fix | A | And enjoy myself, knowing this room is waiting for me like the set of a mystery show. | A smiles: the mystery-show room. Reference beat: enjoying the day knowing the room waits like a mystery scene (ref) |
+| 56.84–60.37 | 13 | 3 False fix | B | Okay, fine. The bathroom is a little rough. | The tube light flickers as B mentions the bathroom. |
+| 60.85–65.89 | 14 | 3 False fix | A | It looks like a public swimming pool. And why is one wooden chair facing the bed? | A looks up: the pool tiles, and the chair question. Reference beat: a bathroom like a public swimming pool; one wooden chair facing the bed (ref) |
+| 66.55–71.28 | 15 | 4 Low point | B | I thought you'd be happy I saved us money. Now I feel terrible. | Low point: B feels terrible about trying to save money. |
+| 71.76–77.40 | 16 | 4 Low point | A | Don't feel bad. I just read the reviews. Seven years of them, with zoomed in photos. | A, calm and kind: don't feel bad. **SIP**: B lifts the plain mug while A talks (72.11 s; sip SFX 73.09 s, mug down 74.23 s). A 0.8 s pause follows. Reference beat: reading seven-year-old reviews and zooming into photos (ref) |
+| 78.69–81.01 | 17 | 4 Low point | B | Seven years? From who? |  |
+| 81.50–87.98 | 18 | 5 Choice | A | A retired couple. Margaret says the hallway has a strange smell. That's enough. We're not staying. | Choice: A protests. We're not staying. Reference beat: a retired couple; Margaret's strange smell in the hallway; that's enough; we're not going (ref; "staying" here) |
+| 88.63–92.71 | 19 | 5 Choice | B | But the nicer place down the street costs a hundred more. | B looks down at the price. |
+| 93.20–96.26 | 20 | 5 Choice | A | Fine. I'll happily pay a hundred more for that. | A smiles: worth every bit. Reference beat: happily paying a hundred more for a nicer hotel (ref) |
+| 96.75–100.22 | 21 | 6 Callback | B | You won't even pay four dollars for delivery. |  Reference beat: while refusing a small delivery fee (ref) |
+| 100.70–105.48 | 22 | 6 Callback | A | Because that's irresponsible. My money rules are very situational. | A smiles: situational money rules. Reference beat: situational money principles (ref) |
+| 105.97–108.82 | 23 | 6 Callback | B | So now you need a luxury suite? | B protests. |
 | 109.47–117.99 | 24 | 6 Callback | A | No. I'm still a simple person. I just want a room that feels like a vacation, not a place they hide me while everyone searches. | Payoff: A, relieved and warm, still a simple person. As the line ends the bathroom tube light dies with a soft pop and the tiles go dark: the room agrees. Reference beat: not needing luxury, just somewhere that feels like a vacation instead of somewhere I've been placed while people look for me (ref ending) |
 | 118.00–120.00 | — | tail | — | (music tail) | The bathroom stays dark, both smile; the music fades over the last 1.5 s. |

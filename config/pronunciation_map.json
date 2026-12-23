@@ -148,6 +148,15 @@
       "why": "Kokoro's 'runner's' sounds the same as 'runners', so the per-clip diff reads the plural (#12 scenes 16 and 18).",
       "found_in": "cg-not-a-runner-claude (#12)",
       "date": "2026-12-23"
+    },
+    {
+      "id": "easygoing",
+      "match": "easygoing",
+      "scope": "phrase",
+      "use": "relaxed",
+      "why": "Whisper splits bm_george's 'easygoing' into 'easy going' on some runs (#13 scene 3 failed the CI per-clip diff while it passed locally).",
+      "found_in": "cg-simple-until-the-hotel-claude (#13)",
+      "date": "2026-12-23"
     }
   ]
 }

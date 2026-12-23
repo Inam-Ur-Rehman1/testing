@@ -1,6 +1,6 @@
 # 7-point pre-release QC: cg-simple-until-the-hotel-claude (#13)
 
-This is the Gate 1 build check, run on the local master render (SHA-256 f23f6984…6ce12, 17,673,895 bytes). The same
+This is the Gate 1 build check, run on the local master render (SHA-256 deea80f3…73732, 17,644,211 bytes). The same
 commit renders in production on merge, and Gate 2 is then re-run on the delivered MP4.
 
 1. **Script lock (Stage 2.5): PASS.**
@@ -10,12 +10,12 @@ commit renders in production on merge, and Gate 2 is then re-run on the delivere
      - 24 strictly alternating B/A turns (260–310 words), longest turn 25 words (cap 28).
      - B, the listener, sips once during A's turn 16, followed by a 0.8 s pause.
      - The hook ("I always thought I was a simple person") comes back in the hero's last line, on the reference's ending.
-   - No contradictions and no duplicated lines. The pre-TTS pronunciation map is clean (15 entries).
+   - No contradictions and no duplicated lines. The pre-TTS pronunciation map is clean (16 entries).
 2. **Whisper 3-way diff (Stage 3.5): PASS.**
-   - Per clip: 24/24 clips match on the first voicing.
-   - `gate1_dialogue_check.py` on the clip transcript: 24 turns, 285/285 words = 1.00.
-   - On the master: 284/285 = 0.9965 (need ≥ 0.96). The one difference is spelling only: the full mix is transcribed as
-     "easy going" where the clip was "easygoing" (turn 3); the word is spoken correctly.
+   - Per clip: 24/24 clips match.
+   - One fix after the first build: CI's Whisper run split B's "easygoing" (turn 3) into "easy going", so the line became
+     "You're the most relaxed person I know." Logged in `config/pronunciation_map.json` as `easygoing` (16 entries).
+   - `gate1_dialogue_check.py` on the clip transcript: 24 turns, 285/285 words = 1.00, and again on the master (285/285).
 3. **Voice and SFX: PASS.**
    - Kokoro-82M am_michael (A, the low-maintenance hero) and bm_george (B, the friend who booked the room).
    - Sip + mug-down under A's turn 16.
@@ -29,7 +29,7 @@ commit renders in production on merge, and Gate 2 is then re-run on the delivere
 5. **Technical: PASS.**
    - Video: H.264, 1080x1920, 60/1 fps CFR, yuv420p, bt709, 7,200 frames, 120.000 s.
    - Audio: AAC 48 kHz stereo at ~252 kbps.
-   - Loudness: -14.0 LUFS integrated, -2.6 dBTP true peak, LRA 2.8 LU (+0.3 dB master trim, the same as #9–#11).
+   - Loudness: -14.0 LUFS integrated, -3.6 dBTP true peak, LRA 2.7 LU (+0.3 dB master trim, the same as #9–#11).
    - blackdetect (≥ 0.5 s), freezedetect (≥ 3 s) and silencedetect (≥ 1.5 s at -50 dB) found nothing.
 6. **Captions, graphics and safe zones: PASS.**
    - Word-by-word subtitles sit between the figures, at most 2 balanced lines, with amber accent words.

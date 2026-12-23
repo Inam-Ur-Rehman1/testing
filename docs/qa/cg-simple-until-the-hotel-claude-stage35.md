@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | 01 | B | Here we are. Cheap, close to everything, and honestly, it's just a room. | Here we are, cheap, close to everything, and honestly it's just a room. | PASS |
 | 02 | A | I always thought I was a simple person. Then you booked this hotel. | I always thought I was a simple person. Then you booked this hotel. | PASS |
-| 03 | B | What's wrong with it? You're the most easygoing person I know. | What's wrong with it? You're the most easygoing person I know. | PASS |
+| 03 | B | What's wrong with it? You're the most relaxed person I know. | What's wrong with it? You're the most relaxed person I know. | PASS |
 | 04 | A | I am. No designer clothes, no jewelry. Pizza on the couch makes me happy. | I am no designer clothes. No jewelry pizza on the couch makes me happy | PASS |
 | 05 | B | So what's the problem? It's clean. | So what's the problem? It's clean. | PASS |
 | 06 | A | Brown carpet. Buzzing lights. And a flowery bedspread that's older than you. | brown carpet, buzzing lights, and a flowery bedspread that's older than you. | PASS |
@@ -32,7 +32,7 @@
 ## Master
 
 - ffprobe: 1080x1920, 60/1 fps, yuv420p, bt709, 7200 frames, 120.000 s
-- loudness: -14.0 LUFS integrated, true peak -2.6 dBTP, dead silence > 1.5 s: 0
+- loudness: -14.0 LUFS integrated, true peak -3.6 dBTP, dead silence > 1.5 s: 0
 
 ## Result
 
