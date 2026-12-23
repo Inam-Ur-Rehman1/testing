@@ -775,6 +775,46 @@ class VideoSeventeenFamilyTests(DavidQueueTwoMixin, unittest.TestCase):
     HOOK, PAYOFF = ("fascinating",), ("why are we even having this conversation",)
 
 
+class ConvoSceneSetTests(unittest.TestCase):
+    """The "convo" set (#18+, owner VISUAL SPLIT, Dec 23 2026, 12:35 PM PKT): the 8 "Two Person Convo Scenes" backgrounds
+    redrawn without silhouettes (Outdoor.tsx), the same seated stickman rig, CoachFlow in every scene, sips kept."""
+
+    SCENES = ["fog-boat", "unfinished-bridge", "dead-bus", "stepwell", "snow-lamp", "water-tower", "lighthouse", "railway-end"]
+
+    def setUp(self):
+        self.tsx = (ROOT / "src" / "templates" / "race" / "Outdoor.tsx").read_text(encoding="utf-8")
+        self.dl = (ROOT / "src" / "templates" / "race" / "DarkLamp.tsx").read_text(encoding="utf-8")
+
+    def test_all_eight_scenes_with_geometry(self):
+        listed = re.search(r"CONVO_SCENES = \[(.*?)\] as const", self.tsx, re.S).group(1)
+        self.assertEqual(re.findall(r'"([a-z-]+)"', listed), self.SCENES)
+        for sc in self.SCENES:
+            m = re.search(r'"?%s"?: \{ ledge: (\d+), k: ([\d.]+),' % re.escape(sc), self.tsx)
+            self.assertIsNotNone(m, sc)
+            ledge, k = int(m.group(1)), float(m.group(2))
+            self.assertLessEqual(ledge, 1300, f"{sc}: the figures must sit clear of the caption band (y 1440)")
+            self.assertGreaterEqual(ledge - (1180 - 720) * k, 430, f"{sc}: heads below the HUD band")
+
+    def test_coachflow_in_every_scene_and_no_silhouette_pack(self):
+        backs = [b for b in re.findall(r"const (\w+Back): React\.FC", self.tsx) if b != "ConvoBack"]
+        self.assertEqual(len(backs), 8)
+        for name in backs:
+            body = re.search(r"const %s: React\.FC.*?\n\};\n" % name, self.tsx, re.S).group(0)
+            self.assertIn("<Sign", body, f"{name} has no CoachFlow signage")
+        self.assertNotIn(".jpg", self.tsx)  # redrawn, never the reference images with the two silhouetted men
+
+    def test_same_rig_and_sips(self):
+        self.assertIn('r.set === "convo"', self.dl)
+        self.assertIn("ConvoBack", self.dl)
+        self.assertIn('r.set !== "convo") return [];', self.dl)  # sip + mug-down SFX still play
+        self.assertIn("convo", race_studio.sip_failures.__code__.co_consts + tuple(
+            c for k in race_studio.sip_failures.__code__.co_consts if isinstance(k, tuple) for c in k))
+        fx = importlib.util.spec_from_file_location("dlf", ROOT / "scripts" / "dark-lamp-fixture.py")
+        dlf = importlib.util.module_from_spec(fx)
+        fx.loader.exec_module(dlf)
+        self.assertIn("convo", dlf.SIP_SETS)
+
+
 class GateOneDialogueCheckTests(unittest.TestCase):
     """scripts/gate1_dialogue_check.py (owner directive, Dec 22 2026, 1:25 PM PKT)."""
 

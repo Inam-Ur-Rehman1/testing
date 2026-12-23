@@ -350,6 +350,14 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   race) · `"family"` → `Family.tsx` (#17 `cg-six-times-claude`: a dining room after a birthday dinner, a portrait gallery, a
   THE "CoachFlow" FAMILY house sign, a sideboard with cake and balloons, the red one pops, `popAt`). Tests:
   `DavidQueueTwoMixin` in `tests/test_option7_set.py`.
+- **Convo set, #18+ (owner VISUAL SPLIT, Dec 23 2026, 12:35 PM PKT; ZERO IDLE 12:57 PM):** every new CoachFlow dialogue
+  after PR #156 uses `"set": "convo"` + `"scene"` = one of the owner's 8 "Two Person Convo Scenes (No Subtitles)" backgrounds
+  (CoachFlow References) — `fog-boat`, `unfinished-bridge`, `dead-bus`, `stepwell`, `snow-lamp`, `water-tower`, `lighthouse`,
+  `railway-end` — redrawn at 1080x1920 in `Outdoor.tsx` WITHOUT the two silhouetted men (never the JPGs, never the silhouette
+  pack). The same stickman rig (12:13 PM PKT visual lock: same head, limbs, line weight) sits cross-legged on each scene's
+  ledge (`CONVO_GEO`: ledge <= 1300, k 0.72) with a warm rim light, a lantern (stepwell: a candle) between them and the plain
+  mug beside the listener (sips as Option 7). "CoachFlow" is part of every scene: boat hull, bridge fascia, bus livery, carved
+  stepwell tablet, bench plate, tank lettering, lighthouse signpost, hanging station board. `ConvoSceneSetTests`.
 - **Option 7 set (owner, Dec 21 2026, 2:46–2:50 PM PKT) — deep confessions (was: every dialogue):** script
   `"set": "option7"` + `"cup": "A" | "B"` → `Basement.tsx` (seated side-on across a worn desk, green metal pendant, legible brass
   "CoachFlow" plaque below it, burgundy paint over aged cream tiles, pipes, a fan on a filing cabinet, a folder and a plain mug).

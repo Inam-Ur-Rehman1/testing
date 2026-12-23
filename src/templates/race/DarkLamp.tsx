@@ -14,6 +14,7 @@ import { ArcadeDefs, ArcadeRoom, coinAt } from "./Arcade";
 import { DinerDefs, DinerRoom, closedAt } from "./Diner";
 import { DeadlineDefs, DeadlineRoom, typingTaps } from "./Deadline";
 import { FamilyDefs, FamilyRoom, popAt } from "./Family";
+import { CONVO_GEO, CONVO_GROUND, ConvoBack, ConvoDefs, ConvoFront, isConvoScene } from "./Outdoor";
 import { BasementDefs, BasementLight, BasementRoom, Desk, FLOOR7, Folder, Pendant } from "./Basement";
 
 // Dark-lamp two-figure dialogue (Gemini assignment, Dec 21 2026, 3:46 AM PKT): one static 1× wide shot of a dark concrete
@@ -530,7 +531,7 @@ const Scene: React.FC<{ race: RaceSpec }> = ({ race: r }) => {
   if (r.set === "playroom") {
     return <Playroom r={r} t={t} aPose={aPose} bPose={bPose} aFace={aFace} bFace={bFace} sad={sad} relief={relief} />;
   }
-  if (r.set === "option7" || r.set === "printer" || r.set === "gate" || r.set === "kitchen" || r.set === "runner" || r.set === "hotel" || r.set === "arcade" || r.set === "diner" || r.set === "deadline" || r.set === "family") {
+  if (r.set === "option7" || r.set === "printer" || r.set === "gate" || r.set === "kitchen" || r.set === "runner" || r.set === "hotel" || r.set === "arcade" || r.set === "diner" || r.set === "deadline" || r.set === "family" || r.set === "convo") {
     return <Option7 r={r} t={t} aPose={aPose} bPose={bPose} aFace={aFace} bFace={bFace} raise={clamp(armRaise) * (1 - 0.6 * lookWin) + 0.3 * protest} sad={sad} tears={tears} />;
   }
   const aHeadY = HEAD_Y + breatheA * 2.5 + slump * 12 + 6 * sad;
@@ -620,6 +621,7 @@ const Option7: React.FC<{ r: RaceSpec; t: number; aPose: Pose; bPose: Pose; aFac
   const beat = cue ? t - cue.at : -10;
   const mirror = win(beat, -0.65, 3.42, 0.45);
   const lift = win(beat, -0.2, 1.05, 0.55) + 0.84 * win(beat, 1.78, 2.85, 0.48);
+  const convo = r.set === "convo" && isConvoScene(r.scene) ? CONVO_GEO[r.scene] : null;
   const fig = (who: "A" | "B") => {
     const look = who === "A" ? A_LOOK : B_LOOK;
     const pose0 = who === "A" ? aPose : bPose;
@@ -637,9 +639,10 @@ const Option7: React.FC<{ r: RaceSpec; t: number; aPose: Pose; bPose: Pose; aFac
     const shoulderB: P2 = [x - d * 4, 952 + by * 1.2];
     // the front hand: resting on the desk, gesturing while this figure talks, or lifting the mug
     const g = who === "A" ? clamp(talk("A") * raise) : 0.6 * talk("B");
-    const rest: P2 = [x + d * 200, 1009];
+    // at the desk the front hand rests on the desk top; sitting cross-legged on a ledge (convo) it rests on the knee
+    const rest: P2 = convo ? [x + d * 118, 1106] : [x + d * 200, 1009];
     const gest: P2 = who === "A" ? [x + d * 215, 930] : [x + d * 200, 975 + 6 * Math.sin(t * 2.1)];
-    const cupRest: P2 = [x + d * 240, 1004];
+    const cupRest: P2 = convo ? [x + d * 165, CONVO_GROUND - 33] : [x + d * 240, 1004];
     const gripRest: P2 = [cupRest[0] - d * 27, cupRest[1] + 6];
     const tilt = -d * (46 + 8 * s.drink);
     const rimOff = rot([0, -31], tilt);
@@ -655,12 +658,26 @@ const Option7: React.FC<{ r: RaceSpec; t: number; aPose: Pose; bPose: Pose; aFac
     if (holds) hand = s.lift > 0 ? lerp2(gripRest, handSip, s.lift) : lerp2(hand, gripRest, s.grip);
     const cupC: P2 = holds ? lerp2(cupRest, cupSip, s.lift) : cupRest;
     const elbowF = elbowOf(shoulderF, hand, d);
-    const backHand: P2 = [x + d * 96, 1116];
+    const backHand: P2 = convo ? [x + d * 74, 1118] : [x + d * 96, 1116];
     const elbowB = elbowOf(shoulderB, backHand, d);
     const stroke = { stroke: look.body, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
     const chair = "#1b1a1a";
-    const scale = `translate(${x * (1 - S7)} ${FLOOR7 - FIG_FLOOR * S7}) scale(${S7})`;
-    const back = (
+    const scale = convo
+      ? `translate(${540 * (1 - convo.k)} ${convo.ledge - CONVO_GROUND * convo.k}) scale(${convo.k})`
+      : `translate(${x * (1 - S7)} ${FLOOR7 - FIG_FLOOR * S7}) scale(${S7})`;
+    const far = look.dir === 1 ? "#2f2e2d" : "#050505";
+    const back = convo ? (
+      <g transform={scale}>
+        {/* sitting cross-legged on the ledge: the far shin tucked under, the near thigh forward to the knee, the near
+            shin folded back under it (the same 46 / 48 px limbs as the seated pose) */}
+        <path d={limb([[hip[0] + d * 8, hip[1] + 6], [x + d * 108, 1136], [x + d * 52, CONVO_GROUND - 22]])} {...stroke} stroke={far} strokeWidth={46} />
+        <ellipse cx={x + d * 46} cy={CONVO_GROUND - 14} rx={28} ry={12} fill={far} />
+        <path d={limb([[hip[0], hip[1] + 14], [x + d * 128, 1144], [x + d * 34, CONVO_GROUND - 24]])} {...stroke} strokeWidth={48} />
+        <ellipse cx={x + d * 26} cy={CONVO_GROUND - 14} rx={30} ry={13} fill={look.body} />
+        <path d={limb([shoulderB, elbowB, backHand])} {...stroke} stroke={far} strokeWidth={38} />
+        <path d={limb([neck, [x + d * 4, 1012 + by * 0.6], hip])} {...stroke} strokeWidth={96} />
+      </g>
+    ) : (
       <g transform={scale}>
         {/* chair: seat, back post with a top rail, two legs */}
         <rect x={Math.min(x - d * 82, x + d * 56)} y={1146} width={138} height={18} rx={4} fill={chair} />
@@ -705,6 +722,25 @@ const Option7: React.FC<{ r: RaceSpec; t: number; aPose: Pose; bPose: Pose; aFac
   };
   const A = fig("A");
   const B = fig("B");
+  if (convo && isConvoScene(r.scene)) {
+    return (
+      <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, overflow: "hidden", background: "#05060a" }}>
+        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0 }}>
+          <BasementDefs t={t} />
+          <ConvoDefs scene={r.scene} />
+          <ConvoBack scene={r.scene} t={t} />
+          <g filter="url(#cvRim)">
+            {A.back}
+            {B.back}
+            {A.front}
+            {B.front}
+          </g>
+          <ConvoFront scene={r.scene} t={t} />
+        </svg>
+        <Subtitle r={r} t={t} box={{ left: 130, top: 1440, width: 820, size: 54 }} />
+      </div>
+    );
+  }
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, overflow: "hidden", background: "#0b0a09" }}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0 }}>
@@ -1047,7 +1083,7 @@ const Playroom: React.FC<{ r: RaceSpec; t: number; aPose: Pose; aFace: Face; bPo
 // and a soft chime as the star comes back for the kid
 function contacts(r: RaceSpec): Sfx[] {
   if (r.set === "alone") return aloneSfx(r);
-  if (r.set !== "option7" && r.set !== "playroom" && r.set !== "printer" && r.set !== "gate" && r.set !== "kitchen" && r.set !== "runner" && r.set !== "hotel" && r.set !== "arcade" && r.set !== "diner" && r.set !== "deadline" && r.set !== "family") return [];
+  if (r.set !== "option7" && r.set !== "playroom" && r.set !== "printer" && r.set !== "gate" && r.set !== "kitchen" && r.set !== "runner" && r.set !== "hotel" && r.set !== "arcade" && r.set !== "diner" && r.set !== "deadline" && r.set !== "family" && r.set !== "convo") return [];
   const out: Sfx[] = (r.sips ?? []).flatMap((s) => [
     { name: "sip", at: fr(s + SIP.sound), volume: 0.3 },
     { name: "mug-down", at: fr(s + SIP.set), volume: 0.22 },

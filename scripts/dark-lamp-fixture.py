@@ -30,7 +30,7 @@ HEAVY = {"tear", "sad", "sigh", "lookdown", "relief"}
 SIP_DUR, SIP_LEAD, SIP_MIN, SIPS = 2.4, 0.35, 3.0, 4
 NO_SIP = HEAVY | {"lower", "protest"}
 # the sets that carry the plain mug: Option 7 (seated at the desk) and the playroom (#7: the grown-up's mug on the toy cabinet)
-SIP_SETS = ("option7", "playroom", "printer", "gate", "kitchen", "runner", "hotel", "arcade", "diner", "deadline", "family")
+SIP_SETS = ("option7", "playroom", "printer", "gate", "kitchen", "runner", "hotel", "arcade", "diner", "deadline", "family", "convo")
 
 
 def _norm(w):
@@ -97,6 +97,7 @@ def build(spec, old):
                  "master_trim_db": (old or {}).get("race", {}).get("master_trim_db", 0.0),
                  "accent": spec["accent"], "voiceover": lines,
                  **({"set": spec["set"]} if spec.get("set") else {}),
+                 **({"scene": spec["scene"]} if spec.get("scene") else {}),
                  **({"cup": spec.get("cup", "A")} if spec.get("set") in SIP_SETS else {}),
                  **({"sip_lines": spec["sip_lines"]} if spec.get("sip_lines") else {})},
         "seo_title": spec["seo_title"], "pinned_comment": spec["pinned_comment"], "scenes": [],
