@@ -37,25 +37,25 @@ Every reference beat is kept in order and rewritten in our own words; no line, t
 | Time (s) | Turn | Act | Who | Line | Picture / acting |
 |---|---|---|---|---|---|
 | 0.40–6.02 | 1 | 1 Hook | B | You've changed. You're clearly unhappy, and you're hiding it from everyone at this table. | Frame 0: both seated at the dining table under the warm pendant after a birthday dinner. A, the grey hero, relaxed; B, the black relative, leaning in beside a plain mug. Behind them: the portrait gallery on the left, THE CoachFlow FAMILY house sign under the lamp, and on the right the sideboard with the birthday cake under three balloons. B protests: you've changed. |
-| 6.70–13.10 | 2 | 1 Hook | A | That's fascinating. You think your read on me is more accurate than my own experience of being me. | A smiles: fascinating. Reference beat: my own experience of myself is more accurate than your reading of me (ref) |
-| 13.78–18.64 | 3 | 1 Hook | B | I'm just saying what I see. You're stressed. I can feel it from over here. |  |
-| 19.32–24.36 | 4 | 2 Rising tension | A | Imagine telling someone how they feel, then getting annoyed when they don't agree. | A, calm. Reference beat: telling me how I feel, then getting frustrated when I disagree (ref) |
-| 25.04–27.84 | 5 | 2 Rising tension | B | Because I know you. I can see it. | B protests. |
-| 28.53–31.59 | 6 | 2 Rising tension | A | I live here. I've been in this head since birth. | A smiles: I live here. Reference beat: I live here; in this head since birth (ref) |
-| 32.27–35.74 | 7 | 2 Rising tension | B | And I've known you for years. Since you were tiny. |  |
-| 36.42–44.20 | 8 | 2 Rising tension | A | We've met six times. Birthdays, mostly. Somehow that gave you a fuller picture of my personality than I have. | A looks up: six times. Reference beat: someone who met me six times understands my personality better (ref) |
-| 44.88–49.84 | 9 | 3 False fix | B | Six times is plenty. I'm very good with people. Everyone says so. |  |
-| 50.53–56.43 | 10 | 3 False fix | A | Please, tell me more about myself. I love hearing about intentions I didn't know I had. | A smiles: intentions I didn't know I had. Reference beat: tell me more about myself; intentions I didn't know I had (ref) |
-| 57.11–61.32 | 11 | 3 False fix | B | Like at the last party. You left early just to make a point. | B protests: the party. |
-| 62.00–65.11 | 12 | 3 False fix | A | I left early because I start work at seven. | A, calm: work at seven. |
-| 65.79–68.59 | 13 | 3 False fix | B | See, now you're getting defensive. | B protests: defensive. |
-| 69.28–75.21 | 14 | 4 Low point | A | And there it is. Once you decide who someone is, everything they do becomes evidence. | A, calm: everything becomes evidence. Reference beat: once someone decides who you are, everything becomes evidence (ref) |
-| 75.89–80.49 | 15 | 4 Low point | B | That's not true. I'm very open-minded. Ask anyone here. |  |
-| 81.17–85.95 | 16 | 4 Low point | A | If I defend myself, I'm defensive. If I stay quiet, I'm guilty. | A, calm. **SIP**: B lifts the plain mug while A talks (81.52 s). A 0.8 s pause follows. Reference beat: defend yourself, you're defensive; stay quiet, you're guilty (ref) |
-| 87.43–90.98 | 17 | 4 Low point | B | Well, you do go quiet a lot. That says something. |  |
-| 92.07–97.35 | 18 | 5 Choice | A | And if I explain myself, I'm making excuses. There's no answer that fits. | A looks down: no answer fits. Reference beat: explain yourself, you're making excuses (ref) |
-| 98.03–102.00 | 19 | 5 Choice | B | Then say something that changes my mind. Go on. | B protests: go on. |
-| 102.68–107.38 | 20 | 5 Choice | A | Nothing I say can get past the verdict you reached before I said a word. | A, calm. Reference beat: no answer can get past the conclusion already made (ref) |
-| 108.06–111.74 | 21 | 6 Callback | B | I just think you'd be much happier if you listened to me. |  |
-| 112.82–117.99 | 22 | 6 Callback | A | I'm happy right now. So honestly... why are we even having this conversation? | Payoff: A, relieved and warm. As the line ends the red balloon on the sideboard pops with a soft pop. Reference beat: why are we even having this conversation? — the reference ending (ref) |
-| 117.99–120.00 | — | tail | — | (music tail) | Two balloons left, A smiling at the table; the music fades over the last 1.5 s. |
+| 6.69–13.09 | 2 | 1 Hook | A | That's fascinating. You think your read on me is more accurate than my own experience of being me. | A smiles: fascinating. Reference beat: my own experience of myself is more accurate than your reading of me (ref) |
+| 13.77–18.63 | 3 | 1 Hook | B | I'm just saying what I see. You're stressed. I can feel it from over here. |  |
+| 19.31–24.35 | 4 | 2 Rising tension | A | Imagine telling someone how they feel, then getting annoyed when they don't agree. | A, calm. Reference beat: telling me how I feel, then getting frustrated when I disagree (ref) |
+| 25.02–27.82 | 5 | 2 Rising tension | B | Because I know you. I can see it. | B protests. |
+| 28.50–31.56 | 6 | 2 Rising tension | A | I live here. I've been in this head since birth. | A smiles: I live here. Reference beat: I live here; in this head since birth (ref) |
+| 32.24–35.71 | 7 | 2 Rising tension | B | And I've known you for years. Since you were tiny. |  |
+| 36.38–44.16 | 8 | 2 Rising tension | A | We've met six times. Birthdays, mostly. Somehow that gave you a fuller picture of my personality than I have. | A looks up: six times. Reference beat: someone who met me six times understands my personality better (ref) |
+| 44.84–49.80 | 9 | 3 False fix | B | Six times is plenty. I'm very good with people. Everyone says so. |  |
+| 50.48–56.38 | 10 | 3 False fix | A | Please, tell me more about myself. I love hearing about intentions I didn't know I had. | A smiles: intentions I didn't know I had. Reference beat: tell me more about myself; intentions I didn't know I had (ref) |
+| 57.05–61.26 | 11 | 3 False fix | B | Like at the last party. You left early just to make a point. | B protests: the party. |
+| 61.94–65.05 | 12 | 3 False fix | A | I left early because I start work at seven. | A, calm: work at seven. |
+| 65.73–68.53 | 13 | 3 False fix | B | See, now you're getting defensive. | B protests: defensive. |
+| 69.20–75.13 | 14 | 4 Low point | A | And there it is. Once you decide who someone is, everything they do becomes evidence. | A, calm: everything becomes evidence. Reference beat: once someone decides who you are, everything becomes evidence (ref) |
+| 75.81–80.41 | 15 | 4 Low point | B | That's not true. I'm very open-minded. Ask anyone here. |  |
+| 81.09–85.87 | 16 | 4 Low point | A | If I defend myself, I'm defensive. If I stay quiet, I'm guilty. | A, calm. **SIP**: B lifts the plain mug while A talks (81.44 s). A 0.8 s pause follows. Reference beat: defend yourself, you're defensive; stay quiet, you're guilty (ref) |
+| 87.35–90.90 | 17 | 4 Low point | B | Well, you do go quiet a lot. That says something. |  |
+| 91.97–97.25 | 18 | 5 Choice | A | And if I explain myself, I'm making excuses. There's no answer that fits. | A looks down: no answer fits. Reference beat: explain yourself, you're making excuses (ref) |
+| 97.92–101.89 | 19 | 5 Choice | B | Then say something that changes my mind. Go on. | B protests: go on. |
+| 102.57–107.27 | 20 | 5 Choice | A | Nothing I say can get past the verdict you reached before I said a word. | A, calm. Reference beat: no answer can get past the conclusion already made (ref) |
+| 107.95–111.76 | 21 | 6 Callback | B | I just think you'd be much happier if you took my advice. |  |
+| 112.83–118.00 | 22 | 6 Callback | A | I'm happy right now. So honestly... why are we even having this conversation? | Payoff: A, relieved and warm. As the line ends the red balloon on the sideboard pops with a soft pop. Reference beat: why are we even having this conversation? — the reference ending (ref) |
+| 118.00–120.00 | — | tail | — | (music tail) | Two balloons left, A smiling at the table; the music fades over the last 1.5 s. |

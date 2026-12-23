@@ -160,7 +160,7 @@
         ]
       },
       {
-        "at": 6.7,
+        "at": 6.69,
         "speaker": "A",
         "text": "That's fascinating. You think your read on me is more accurate than my own experience of being me.",
         "file": "family-02.mp3",
@@ -269,7 +269,7 @@
         ]
       },
       {
-        "at": 13.78,
+        "at": 13.77,
         "speaker": "B",
         "text": "I'm just saying what I see. You're stressed. I can feel it from over here.",
         "file": "family-03.mp3",
@@ -360,7 +360,7 @@
         ]
       },
       {
-        "at": 19.32,
+        "at": 19.31,
         "speaker": "A",
         "text": "Imagine telling someone how they feel, then getting annoyed when they don't agree.",
         "file": "family-04.mp3",
@@ -444,7 +444,7 @@
         ]
       },
       {
-        "at": 25.04,
+        "at": 25.02,
         "speaker": "B",
         "text": "Because I know you. I can see it.",
         "file": "family-05.mp3",
@@ -503,7 +503,7 @@
         ]
       },
       {
-        "at": 28.53,
+        "at": 28.5,
         "speaker": "A",
         "text": "I live here. I've been in this head since birth.",
         "file": "family-06.mp3",
@@ -572,7 +572,7 @@
         ]
       },
       {
-        "at": 32.27,
+        "at": 32.24,
         "speaker": "B",
         "text": "And I've known you for years. Since you were tiny.",
         "file": "family-07.mp3",
@@ -638,7 +638,7 @@
         ]
       },
       {
-        "at": 36.42,
+        "at": 36.38,
         "speaker": "A",
         "text": "We've met six times. Birthdays, mostly. Somehow that gave you a fuller picture of my personality than I have.",
         "file": "family-08.mp3",
@@ -752,7 +752,7 @@
         ]
       },
       {
-        "at": 44.88,
+        "at": 44.84,
         "speaker": "B",
         "text": "Six times is plenty. I'm very good with people. Everyone says so.",
         "file": "family-09.mp3",
@@ -828,7 +828,7 @@
         ]
       },
       {
-        "at": 50.53,
+        "at": 50.48,
         "speaker": "A",
         "text": "Please, tell me more about myself. I love hearing about intentions I didn't know I had.",
         "file": "family-10.mp3",
@@ -927,7 +927,7 @@
         ]
       },
       {
-        "at": 57.11,
+        "at": 57.05,
         "speaker": "B",
         "text": "Like at the last party. You left early just to make a point.",
         "file": "family-11.mp3",
@@ -1011,7 +1011,7 @@
         ]
       },
       {
-        "at": 62.0,
+        "at": 61.94,
         "speaker": "A",
         "text": "I left early because I start work at seven.",
         "file": "family-12.mp3",
@@ -1075,7 +1075,7 @@
         ]
       },
       {
-        "at": 65.79,
+        "at": 65.73,
         "speaker": "B",
         "text": "See, now you're getting defensive.",
         "file": "family-13.mp3",
@@ -1119,7 +1119,7 @@
         ]
       },
       {
-        "at": 69.28,
+        "at": 69.2,
         "speaker": "A",
         "text": "And there it is. Once you decide who someone is, everything they do becomes evidence.",
         "file": "family-14.mp3",
@@ -1213,7 +1213,7 @@
         ]
       },
       {
-        "at": 75.89,
+        "at": 75.81,
         "speaker": "B",
         "text": "That's not true. I'm very open-minded. Ask anyone here.",
         "file": "family-15.mp3",
@@ -1274,7 +1274,7 @@
         ]
       },
       {
-        "at": 81.17,
+        "at": 81.09,
         "speaker": "A",
         "text": "If I defend myself, I'm defensive. If I stay quiet, I'm guilty.",
         "file": "family-16.mp3",
@@ -1354,7 +1354,7 @@
         ]
       },
       {
-        "at": 87.43,
+        "at": 87.35,
         "speaker": "B",
         "text": "Well, you do go quiet a lot. That says something.",
         "file": "family-17.mp3",
@@ -1420,7 +1420,7 @@
         ]
       },
       {
-        "at": 92.07,
+        "at": 91.97,
         "speaker": "A",
         "text": "And if I explain myself, I'm making excuses. There's no answer that fits.",
         "file": "family-18.mp3",
@@ -1504,7 +1504,7 @@
         ]
       },
       {
-        "at": 98.03,
+        "at": 97.92,
         "speaker": "B",
         "text": "Then say something that changes my mind. Go on.",
         "file": "family-19.mp3",
@@ -1568,7 +1568,7 @@
         ]
       },
       {
-        "at": 102.68,
+        "at": 102.57,
         "speaker": "A",
         "text": "Nothing I say can get past the verdict you reached before I said a word.",
         "file": "family-20.mp3",
@@ -1662,18 +1662,18 @@
         ]
       },
       {
-        "at": 108.06,
+        "at": 107.95,
         "speaker": "B",
-        "text": "I just think you'd be much happier if you listened to me.",
+        "text": "I just think you'd be much happier if you took my advice.",
         "file": "family-21.mp3",
         "voice": "bm_george",
         "speed": 1.0,
         "voice_name": "Kokoro George",
         "gain": 3.0,
-        "dur": 3.68,
+        "dur": 3.81,
         "model": "kokoro-82m",
         "licence": "commercial:apache-2.0",
-        "hash": "2a7d7c262a30",
+        "hash": "7e6b591ae9e1",
         "words": [
           [
             "I",
@@ -1713,32 +1713,32 @@
           [
             "if",
             2.05,
-            2.225
+            2.2
           ],
           [
             "you",
-            2.225,
-            2.35
+            2.2,
+            2.325
           ],
           [
-            "listened",
-            2.35,
-            2.775
+            "took",
+            2.325,
+            2.575
           ],
           [
-            "to",
-            2.775,
-            2.9
+            "my",
+            2.575,
+            2.75
           ],
           [
-            "me",
-            2.9,
-            3.5
+            "advice",
+            2.75,
+            3.625
           ]
         ]
       },
       {
-        "at": 112.82,
+        "at": 112.83,
         "speaker": "A",
         "text": "I'm happy right now. So honestly... why are we even having this conversation?",
         "file": "family-22.mp3",
@@ -1828,7 +1828,7 @@
       16
     ],
     "sips": [
-      81.52
+      81.44
     ]
   },
   "seo_title": "Why People Who Barely Know You Think They Do",

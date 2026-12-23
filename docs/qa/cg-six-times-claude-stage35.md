@@ -24,7 +24,7 @@
 | 18 | A | And if I explain myself, I'm making excuses. There's no answer that fits. | And if I explain myself, I'm making excuses. There's no answer that fits. | PASS |
 | 19 | B | Then say something that changes my mind. Go on. | then say something that changes my mind, go on. | PASS |
 | 20 | A | Nothing I say can get past the verdict you reached before I said a word. | Nothing I say can get past the verdict you reached before I said a word. | PASS |
-| 21 | B | I just think you'd be much happier if you listened to me. | I just think you'd be much happier if you listened to me. | PASS |
+| 21 | B | I just think you'd be much happier if you took my advice. | I just think you'd be much happier if you took my advice." | PASS |
 | 22 | A | I'm happy right now. So honestly... why are we even having this conversation? | I'm happy right now, so honestly, why are we even having this conversation? | PASS |
 
 ## Master
