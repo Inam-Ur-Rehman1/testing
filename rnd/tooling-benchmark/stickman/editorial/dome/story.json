@@ -1,0 +1,151 @@
+{
+  "slug": "cg-one-extra-star-a5",
+  "title": "One Extra Star",
+  "description": "Two friends switch on an old planetarium projector. One star hangs too low, just above the door where his brother used to sit.",
+  "dialogue": [
+    {
+      "turn": 1,
+      "speaker": "A",
+      "text": "See that little star above the door? I made that one.",
+      "sfx": ""
+    },
+    {
+      "turn": 2,
+      "speaker": "B",
+      "text": "You told me the machine came with every star in the sky.",
+      "sfx": ""
+    },
+    {
+      "turn": 3,
+      "speaker": "A",
+      "text": "It did. I put one extra hole in the metal.",
+      "sfx": ""
+    },
+    {
+      "turn": 4,
+      "speaker": "B",
+      "text": "With that tiny drill we used to fix our glasses?",
+      "sfx": ""
+    },
+    {
+      "turn": 5,
+      "speaker": "A",
+      "text": "Yes. My brother always sat right there in the front row by the door.",
+      "sfx": ""
+    },
+    {
+      "turn": 6,
+      "speaker": "B",
+      "text": "He used to come to every show you gave on Saturdays.",
+      "sfx": ""
+    },
+    {
+      "turn": 7,
+      "speaker": "A",
+      "text": "Even after he knew the whole thing by heart.",
+      "sfx": ""
+    },
+    {
+      "turn": 8,
+      "speaker": "B",
+      "text": "I remember him saying the names a second before you did.",
+      "sfx": ""
+    },
+    {
+      "turn": 9,
+      "speaker": "A",
+      "text": "He was reading them to me. I kept forgetting the words.",
+      "sfx": ""
+    },
+    {
+      "turn": 10,
+      "speaker": "B",
+      "text": "You could name every single star from our backyard.",
+      "sfx": ""
+    },
+    {
+      "turn": 11,
+      "speaker": "A",
+      "text": "Sure. Put me in front of thirty people and my throat would close.",
+      "sfx": ""
+    },
+    {
+      "turn": 12,
+      "speaker": "B",
+      "text": "So he sat down there and gave you the first word.",
+      "sfx": ""
+    },
+    {
+      "turn": 13,
+      "speaker": "A",
+      "text": "Every time. Then one Saturday I walked in and his seat was empty.",
+      "sfx": ""
+    },
+    {
+      "turn": 14,
+      "speaker": "B",
+      "text": "Was that the week he moved away for work?",
+      "sfx": ""
+    },
+    {
+      "turn": 15,
+      "speaker": "A",
+      "text": "No. I asked him to stop coming. I said he embarrassed me.",
+      "sfx": "sip"
+    },
+    {
+      "turn": 16,
+      "speaker": "B",
+      "text": "Oh. How much of that did you mean?",
+      "sfx": ""
+    },
+    {
+      "turn": 17,
+      "speaker": "A",
+      "text": "I wanted one person to think I was good at this on my own.",
+      "sfx": ""
+    },
+    {
+      "turn": 18,
+      "speaker": "B",
+      "text": "And you still had a whole show to get through.",
+      "sfx": ""
+    },
+    {
+      "turn": 19,
+      "speaker": "A",
+      "text": "I spent eleven minutes in the dark pretending the machine was broken.",
+      "sfx": ""
+    },
+    {
+      "turn": 20,
+      "speaker": "B",
+      "text": "Is that when you made the hole above the door?",
+      "sfx": ""
+    },
+    {
+      "turn": 21,
+      "speaker": "A",
+      "text": "That night. I put it right where his voice used to come from.",
+      "sfx": ""
+    },
+    {
+      "turn": 22,
+      "speaker": "B",
+      "text": "What did you call it when the kids asked you?",
+      "sfx": ""
+    },
+    {
+      "turn": 23,
+      "speaker": "A",
+      "text": "I never gave it a name. Can we leave it on a minute?",
+      "sfx": ""
+    },
+    {
+      "turn": 24,
+      "speaker": "B",
+      "text": "Yeah. I can see it from here.",
+      "sfx": ""
+    }
+  ]
+}

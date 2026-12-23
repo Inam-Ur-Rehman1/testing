@@ -1,0 +1,110 @@
+{
+  "sha256": "abcc6b5b45f580e5ce38726279060e68aa1d4024b8adf406cbd2330a1e31499f",
+  "chunks": [
+    "See that little star above the door? I made that one. You told me the machine came with every star in the sky. It did. I put one extra hole in the metal. With that tiny drill, we used to fix our glasses.",
+    "Yes, my brother always sat right there in the front row by the door. He used to come to every show you gave on Saturdays. Even after he knew the whole thing by heart. I remember him saying the names a second before you did.",
+    "But he was reading them to me. I kept forgetting the words. You could name every single star from our backyard. Sure put me in front of thirty people and my throat would close. So he sat down there and gave you the first word.",
+    "Every time then one Saturday I walked in and his seat was empty Was that the week he moved away for work? No, I asked him to stop coming. I said he embarrassed me. Oh How much of that did you mean?",
+    "I wanted one person to think I was good at this on my own. And you still had a whole show to get through. I spent 11 minutes in the dark pretending the machine was broken. Is that when you made the hole above the door?",
+    "That night, I put it right where his voice used to come from. What did you call it when the kids asked you? I never gave it a name. Can we leave it on a minutes? Yeah, I can see it from here."
+  ],
+  "scenes": [
+    {
+      "scene_id": "01",
+      "text": "see that little star above the door i made that one"
+    },
+    {
+      "scene_id": "02",
+      "text": "you told me the machine came with every star in the sky"
+    },
+    {
+      "scene_id": "03",
+      "text": "it did i put one extra hole in the metal"
+    },
+    {
+      "scene_id": "04",
+      "text": "with that tiny drill we used to fix our glasses"
+    },
+    {
+      "scene_id": "05",
+      "text": "yes my brother always sat right there in the front row by the door"
+    },
+    {
+      "scene_id": "06",
+      "text": "he used to come to every show you gave on saturdays"
+    },
+    {
+      "scene_id": "07",
+      "text": "even after he knew the whole thing by heart"
+    },
+    {
+      "scene_id": "08",
+      "text": "i remember him saying the names a second before you did"
+    },
+    {
+      "scene_id": "09",
+      "text": "he was reading them to me i kept forgetting the words"
+    },
+    {
+      "scene_id": "10",
+      "text": "you could name every single star from our backyard"
+    },
+    {
+      "scene_id": "11",
+      "text": "sure put me in front of thirty people and my throat would close"
+    },
+    {
+      "scene_id": "12",
+      "text": "so he sat down there and gave you the first word"
+    },
+    {
+      "scene_id": "13",
+      "text": "every time then one saturday i walked in and his seat was empty"
+    },
+    {
+      "scene_id": "14",
+      "text": "was that the week he moved away for work"
+    },
+    {
+      "scene_id": "15",
+      "text": "no i asked him to stop coming i said he embarrassed me"
+    },
+    {
+      "scene_id": "16",
+      "text": "oh how much of that did you mean"
+    },
+    {
+      "scene_id": "17",
+      "text": "i wanted one person to think i was good at this on my own"
+    },
+    {
+      "scene_id": "18",
+      "text": "and you still had a whole show to get through"
+    },
+    {
+      "scene_id": "19",
+      "text": "i spent eleven minutes in the dark pretending the machine was broken"
+    },
+    {
+      "scene_id": "20",
+      "text": "is that when you made the hole above the door"
+    },
+    {
+      "scene_id": "21",
+      "text": "that night i put it right where his voice used to come from"
+    },
+    {
+      "scene_id": "22",
+      "text": "what did you call it when the kids asked you"
+    },
+    {
+      "scene_id": "23",
+      "text": "I never gave it a name. Can we leave it on a minute?"
+    },
+    {
+      "scene_id": "24",
+      "text": "yeah i can see it from here"
+    }
+  ],
+  "model": "faster-whisper small int8, English, four-turn groups, isolated fallback"
+}
