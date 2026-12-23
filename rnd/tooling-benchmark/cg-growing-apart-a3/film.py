@@ -33,8 +33,7 @@ def glow(c,x,y,r,alpha):
     c.fill()
 def render(target,width):
     height=width*16//9
-    raw=bytearray(Image.open(scene).convert('RGB').resize((1152,2048),Image.Resampling.LANCZOS).tobytes('raw','BGRX'))
-    photo=ca.ImageSurface.create_for_data(raw,ca.FORMAT_RGB24,1152,2048)
+    from world import world
     buf=bytearray(width*height*4)
     surface=ca.ImageSurface.create_for_data(buf,ca.FORMAT_RGB24,width,height)
     c=ca.Context(surface)
@@ -47,23 +46,22 @@ def render(target,width):
         c.translate(width/2,height/2)
         c.scale(width*z/300,width*z/300)
         c.translate(-x,-y)
-        c.save()
-        c.scale(300/1152,300/1152)
-        c.set_source_surface(photo)
-        c.get_source().set_filter(ca.FILTER_BILINEAR)
-        c.paint()
-        c.restore()
+        world(c,t,num)
         if num==4:
-            for i,(u,v) in enumerate(lamps):
+            for i,(x,y) in enumerate(lamps):
+                u=x+1.4*sin(t*.7+i) if i else x
+                v=y+.7*sin(t*1.25+i) if i else y
+                c.set_source_rgb(.18,.09,.06)
+                c.arc(u,v+1,4,0,pi);c.fill()
                 a=.5+.22*sin(7*t+i)+.16*sin(13*t+i*7)+.1*sin(19*t+i*3)
-                glow(c,u,v,7+6*a,.34*a)
+                glow(c,u,v,13+9*a,.46+.41*a)
                 c.set_source_rgba(1,.93,.63,.83)
-                c.move_to(u-.62,v+1)
-                c.line_to(u+.55*sin(10*t+i),v-1-2*a)
-                c.line_to(u+.62,v+1)
+                c.move_to(u-1.25,v+1)
+                c.line_to(u+.55*sin(10*t+i),v-3-3*a)
+                c.line_to(u+1.25,v+1)
                 c.fill()
                 for k in range(4):
-                    c.rectangle(u-2+sin(t*4+i+k),v+5+k*2,2+a*3,.34)
+                    c.rectangle(u-2+sin(t*4+i+k),v+6+k*2+.65*sin(t*2+k),2+a*5,.72)
                     c.set_source_rgba(1,.72,.33,.32*a)
                     c.fill()
         if num==5:

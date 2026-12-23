@@ -83,13 +83,7 @@ def background():
         box(-4,-10,8,12,'0d1121');dot(0,-10,4,'0d1121')
         for j in range(4):box(-3,-10+j*2,6,.6,'84615a')
         c.restore()
-# Preserve both original reference outlines, including hair and hand positions.
-src=np.asarray(Image.open('identity.jpg').convert('RGB'))[350:540,60:400]
-mask=np.clip((120-src[:,:,0].astype(float))*4,0,255).astype('uint8')
-mask[:,:16]=0;mask[138:143,:17]=0
-mask[:,310:]=0
-data=bytearray(mask.tobytes())
-actors=ca.ImageSurface.create_for_data(data,ca.FORMAT_A8,340,190)
+from actors import draw
 rain=[(rng.random()*360,rng.random()*360,rng.uniform(.3,1)) for i in range(165)]
 def ease(t,a,b):return .5-.5*cos(pi*max(0,min(1,(t-a)/(b-a))))
 def frame(t):
@@ -103,9 +97,10 @@ def frame(t):
         y=118+(v+t*150*d)%242;x=31+(u-t*22*d)%293
         line(x,y,x-1.2*d,y+7*d,.6,'b9ebff',.32*d)
     glow(180,331,88,'ffb35b',.26+.15*ease(t,32,48))
-    c.save();c.translate(54,238);c.scale(.74,.74)
-    color('ffbf76',.94);c.mask_surface(actors,.35,-1.05)
-    color('0e0d20');c.mask_surface(actors,0,0);c.restore()
+    for i in range(38):
+        box((13+67*i)%288+33,315+(i*71)%46,1.4,1,'ffd487',.48+.39*sin(t*2+i))
+    draw(c,t,'A',106,378,1.35)
+    draw(c,t,'B',249,378,1.35)
     box(48,378,264,4,'120f1b')
     for x in (153,207):
         c.save();c.translate(x,420);c.rotate(t*1.5+8*ease(t,47,52))

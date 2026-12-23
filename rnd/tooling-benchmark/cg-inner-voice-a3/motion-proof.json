@@ -1,0 +1,121 @@
+[
+  {
+    "turn": 1,
+    "speaker": "A",
+    "open_frame": 15,
+    "speaking_frames": 192,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 2,
+    "speaker": "B",
+    "open_frame": 251,
+    "speaking_frames": 67,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 3,
+    "speaker": "A",
+    "open_frame": 363,
+    "speaking_frames": 120,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 4,
+    "speaker": "B",
+    "open_frame": 513,
+    "speaking_frames": 79,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 5,
+    "speaker": "A",
+    "open_frame": 657,
+    "speaking_frames": 85,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 6,
+    "speaker": "B",
+    "open_frame": 819,
+    "speaking_frames": 93,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 7,
+    "speaker": "A",
+    "open_frame": 972,
+    "speaking_frames": 252,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 8,
+    "speaker": "B",
+    "open_frame": 1273,
+    "speaking_frames": 87,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 9,
+    "speaker": "A",
+    "open_frame": 1408,
+    "speaking_frames": 146,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 10,
+    "speaker": "B",
+    "open_frame": 1605,
+    "speaking_frames": 121,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 11,
+    "speaker": "A",
+    "open_frame": 1811,
+    "speaking_frames": 125,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 12,
+    "speaker": "B",
+    "open_frame": 2033,
+    "speaking_frames": 167,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 13,
+    "speaker": "A",
+    "open_frame": 2306,
+    "speaking_frames": 125,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 14,
+    "speaker": "B",
+    "open_frame": 2485,
+    "speaking_frames": 150,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 15,
+    "speaker": "A",
+    "open_frame": 2735,
+    "speaking_frames": 74,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 16,
+    "speaker": "B",
+    "open_frame": 2863,
+    "speaking_frames": 60,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 17,
+    "speaker": "A",
+    "open_frame": 2972,
+    "speaking_frames": 158,
+    "listener_open_frames": 0
+  }
+]

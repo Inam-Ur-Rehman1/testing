@@ -1,0 +1,72 @@
+[
+  {
+    "turn": 1,
+    "speaker": "A",
+    "open_frame": 8,
+    "speaking_frames": 114,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 2,
+    "speaker": "B",
+    "open_frame": 172,
+    "speaking_frames": 110,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 3,
+    "speaker": "A",
+    "open_frame": 337,
+    "speaking_frames": 179,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 4,
+    "speaker": "B",
+    "open_frame": 556,
+    "speaking_frames": 155,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 5,
+    "speaker": "A",
+    "open_frame": 769,
+    "speaking_frames": 48,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 6,
+    "speaker": "B",
+    "open_frame": 856,
+    "speaking_frames": 191,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 7,
+    "speaker": "A",
+    "open_frame": 1111,
+    "speaking_frames": 87,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 8,
+    "speaker": "B",
+    "open_frame": 1236,
+    "speaking_frames": 58,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 9,
+    "speaker": "A",
+    "open_frame": 1331,
+    "speaking_frames": 51,
+    "listener_open_frames": 0
+  },
+  {
+    "turn": 10,
+    "speaker": "B",
+    "open_frame": 1416,
+    "speaking_frames": 73,
+    "listener_open_frames": 0
+  }
+]
