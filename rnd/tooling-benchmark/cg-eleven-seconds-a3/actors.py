@@ -54,8 +54,12 @@ def layer(c,t,side,x,y,scale,shadow):
     bone((0,-46),(0,-59),14)
     c.save();c.translate(0,-54);c.rotate(nod)
     path('quiff' if side=='A' else 'curls')
-    c.translate(1,-12);c.rotate(jaw*.34);path('jaw');c.restore()
+    c.translate(1,-12);c.rotate(jaw*.34);path('jaw')
+    # Top front corner of the SVG jaw, mapped through the full head rig.
+    lip_device=c.user_to_device(11,-1)
     c.restore()
+    c.restore()
+    lip=c.device_to_user(*lip_device)
     path('leg')
     if side=='B':
         c.save();c.scale(-1/scale,1/scale)
@@ -78,7 +82,9 @@ def layer(c,t,side,x,y,scale,shadow):
     sip=ease(75.25,76.04)-ease(76.46,77.2)
     press=ease(114.34,115.7)-ease(118.24,119.35)
     transfer=ease(116.0,118.24)
-    cx,cy=7+15*sip,-10-39*sip
+    # Clear the chin on approach and withdrawal. The straw ends at (-8,-16).
+    cx=7+(lip[0]+8-7)*sip+9*sin(pi*sip)
+    cy=-10+(lip[1]+16+10)*sip
     if side=='B':
         # Solve a two-link arm to keep the wrist on the cup or transport key.
         reach=ease(74.48,75.25)-ease(77.2,77.95)
@@ -99,7 +105,7 @@ def layer(c,t,side,x,y,scale,shadow):
     bone((0,0),elbow,13)
     c.translate(*elbow);c.rotate(fore)
     bone((0,0),(25,0),9)
-    c.translate(25,0);c.rotate(.12*sin(3*t)+.13*beat)
+    c.translate(25,0);c.rotate((.12*sin(3*t)+.13*beat)*(1-reach if side=="B" else 1))
     if side=='B':c.rotate(press*(pi/2-fore)-reach*fore)
     path('palm')
     for i in range(4):

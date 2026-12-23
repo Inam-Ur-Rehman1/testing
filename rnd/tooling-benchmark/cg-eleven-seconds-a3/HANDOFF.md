@@ -21,6 +21,8 @@ The first cut skipped the cost of letting a daughter hear the tape. Here the sam
 
 ## Gate 1 evidence
 
+Sip correction, December 23. Run python3 sip_test.py to trace the lip, straw and wrist in rendered path coordinates. Frames 4563–4587 cover the full sip. The straw clears before the reply at 76.99 s. See sip.jpg for full-resolution detail at 75.80, 76.05, 76.20, 76.45, 76.66 and 76.99 s. The source audio, locked script and delivery metadata are unchanged from a11b4d3.
+
 Local US Kokoro voices am_fenrir and am_michael alternate across 23 turns. The 285 words match the decoded AAC transcript after numeral and punctuation normalization. The master measures −14.00 LUFS and −4.47 dBTP. The shortest gap between takes is 424 ms. The last voice ends at 117.41 seconds.
 
 Run python3 scripts/gate1_dialogue_check.py script.json preflight.json for exact word comparison. Run python3 motion_test.py for jaw isolation and listener reactions. Run python3 preview.py to check the 7,200 frames of the 360×640 CFR60 review-only.mp4 and regenerate proof.jpg. contact.jpg shows the cup and tape keys at 0, 75.35, 76.2, 76.9, 110, 115.7, 116.9, 118.24 and 119.9 seconds.
