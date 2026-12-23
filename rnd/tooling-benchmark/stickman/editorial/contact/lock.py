@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 lines=Path('lines').read_text().splitlines()
 weights=[len(x.split())+3 for x in lines]
+weights[17] -= 1  # Preserve the approved timing of the other 23 turns.
 t=0
 rows=[]
 for i,x in enumerate(lines):
