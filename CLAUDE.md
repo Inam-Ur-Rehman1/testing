@@ -312,6 +312,55 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   card). Only the reference's own text beats are voiced, each pinned to its timecode (row option `{"at": s}` → `pin_at`,
   `--layout` places it exactly): the hero's inner voice A (mouth still, HUD band) and the loved one's old message B (chat
   bubble). No mug or sips (one figure on screen); the title is `race.header`, on screen only.
+- **Printer set + CoachFlow Official.mp3 (#9 `cg-one-page-by-eight-claude`, Gemini Live Sync Dec 22 2026, 11:10 PM PKT):** the
+  owner's Peak 120 s 6-act standard (5:27 PM PKT: 20–24 alternating turns, 260–310 words, a sip around turn 16) built from a
+  one-person @davi87dp reference, so the script carries `"original"` + `adapted_from` and `ORIGINAL_RUNTIME` 118–122 s. Script
+  `"set": "printer"` → the Option 7 seating in `Office.tsx`'s midnight home office (rainy window, wall clock, a felt "CoachFlow"
+  letter board, the friend's printer on the cabinet that wakes and prints the page before the last line). `"music": {"official":
+  true}` → `scripts/official-score.py` writes `score-<id>.mp3` from `public/audio/coachflow-official.mp3` (SHA-256 checked;
+  looped with 1 s cross-fades, 1 s fade-in, 1.5 s fade-out; an `owner:coachflow-official` manifest row) and RaceStudio's
+  `OFFICIAL` level puts it ≈ −12 dB below the speech in pauses and −20 dB under every line. The final AAC is 256 kbps 48 kHz.
+- **Gate set (#10 `cg-early-to-the-gate-claude`, same dispatch and standard as #9):** script `"set": "gate"` → the Option 7
+  seating at a gate-café table in `Airport.tsx` (a window on a parked plane at dawn, a terminal clock at 8:58, the stranger's red
+  suitcase, a departures board that reads "CoachFlow" over "GATE 12 · ON TIME" and flips to a green BOARDING + a two-note
+  chime (`boardingAt`) on the last line); `"cup": "A"` (the listener sips during B's turn 16); CoachFlow Official score.
+- **Kitchen set (#11 `cg-choosing-carefully-claude`, same dispatch and standard):** script `"set": "kitchen"` → the Option 7
+  seating at the kitchen table in `Kitchen.tsx` (a dusky city window with a plant on the sill, the hero's small sunset painting, a
+  chalkboard that reads "CoachFlow" / DINNER FOR ONE, a stove behind B with a simmering pot and a kitchen timer that runs down all
+  video and rings with three soft chimes as the last line ends, `timerAt`); `"cup": "B"`; CoachFlow Official score.
+- **Runner set (#12 `cg-not-a-runner-claude`, same dispatch and standard):** script `"set": "runner"` → the Option 7 seating
+  at the dining table in `Runner.tsx` (the runner friend's flat before dawn: a rainy window on a sleeping street, a cork board
+  with a race bib that reads "CoachFlow" / HALF MARATHON, three finisher medals, the front door with running shoes on the mat;
+  as the last line ends the porch light comes on, a courier's silhouette appears behind the frosted glass and the bell rings
+  twice, `doorbellAt`); `"cup": "B"`; CoachFlow Official score.
+- **Hotel set (#13 `cg-simple-until-the-hotel-claude`, same dispatch and standard):** script `"set": "hotel"` → the Option 7
+  seating at the room's little table in `Hotel.tsx` (the tired budget room the friend booked: striped wallpaper, brown patterned
+  carpet, the open bathroom on the left with pool-blue tiles under a buzzing tube light, an old wall TV whose welcome screen reads
+  "CoachFlow", a faded floral bedspread on the right; the tube flickers on the lines about it with a soft tick (`flickers`) and
+  dies with a pop as the last line ends, `lightsOutAt`); `"cup": "B"`; CoachFlow Official score. `--layout` now floors each
+  line start from the unrounded running time, so 2-decimal rounding can no longer eat into the 2 s tail.
+- **#14–#17 (Meta Muse's FOR CLAUDE CODE queue, Dec 23 2026; same dispatch and standard, `"cup": "B"`, CoachFlow Official
+  score), one new set each, all on the Option 7 seating:** `"arcade"` → `Arcade.tsx` (#14 `cg-none-of-my-business-claude`: the
+  hero's den, a neon "CoachFlow" sign, a record shelf, a retro arcade cabinet that shows PLAYER 2 / JOIN? on "player two" and
+  flashes READY! with a coin clank + chime as the last line ends, `coinAt`) · `"diner"` → `Diner.tsx` (#15
+  `cg-one-clear-sentence-claude`: a late-night diner, a "CoachFlow" / DINER menu board, a night window whose neon flips from
+  OPEN to CLOSED with a tick + soft pop, `closedAt`, a counter with a pie case) · `"deadline"` → `Deadline.tsx` (#16
+  `cg-four-hours-left-claude`: a spotless study, a crossed-out DEADLINE calendar, a "CoachFlow" plan board of sticky notes, a
+  monitor whose blank page fills with "Chapter 1" under ten key taps, `typingTaps`; `Study.tsx` is the unrelated study-haters
+  race) · `"family"` → `Family.tsx` (#17 `cg-six-times-claude`: a dining room after a birthday dinner, a portrait gallery, a
+  THE "CoachFlow" FAMILY house sign, a sideboard with cake and balloons, the red one pops, `popAt`). Tests:
+  `DavidQueueTwoMixin` in `tests/test_option7_set.py`.
+- **Convo set, #18+ (owner VISUAL SPLIT, Dec 23 2026, 12:35 PM PKT; ZERO IDLE 12:57 PM):** every new CoachFlow dialogue
+  after PR #156 uses `"set": "convo"` + `"scene"` = one of the owner's 8 "Two Person Convo Scenes (No Subtitles)" backgrounds
+  (CoachFlow References) — `fog-boat`, `unfinished-bridge`, `dead-bus`, `stepwell`, `snow-lamp`, `water-tower`, `lighthouse`,
+  `railway-end` — redrawn at 1080x1920 in `Outdoor.tsx` WITHOUT the two silhouetted men (never the JPGs, never the silhouette
+  pack). The same stickman rig (12:13 PM PKT visual lock: same head, limbs, line weight) sits cross-legged on each scene's
+  ledge (`CONVO_GEO`: ledge <= 1300, k 0.72) with a warm rim light, a lantern (stepwell: a candle) between them and the plain
+  mug beside the listener (sips as Option 7). "CoachFlow" is part of every scene: boat hull, bridge fascia, bus livery, carved
+  stepwell tablet, bench plate, tank lettering, lighthouse signpost, hanging station board. `ConvoSceneSetTests`.
+  #18 `cg-long-story-short-claude` (DhT7rWDMA7y, `dead-bus`) and #19 `cg-hour-away-claude` (DhTIjQlyjLc, `railway-end`),
+  Meta Muse's Dec 24 6:25 AM PKT queue: Peak 120 s standard, `"cup": "B"`, CoachFlow Official score, no set event
+  (`ConvoQueueMixin` in `tests/test_option7_set.py`).
 - **Option 7 set (owner, Dec 21 2026, 2:46–2:50 PM PKT) — deep confessions (was: every dialogue):** script
   `"set": "option7"` + `"cup": "A" | "B"` → `Basement.tsx` (seated side-on across a worn desk, green metal pendant, legible brass
   "CoachFlow" plaque below it, burgundy paint over aged cream tiles, pipes, a fan on a filing cabinet, a folder and a plain mug).
@@ -339,6 +388,10 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   speakers A / B / C, <= 28 words per turn (a turn = consecutive lines by one speaker), no duplicate lines, no banned words,
   Whisper word match >= 0.96 with the DIFF opcodes printed. CI runs it after `diff`; #3, #4 and #5 (delivered before the rule,
   longest turns 30–36 words) are listed under `delivered_before_gate1_check` and skip only this check.
+- **CoachFlow Official.mp3 swap (owner, Dec 22 2026, 6:23 / 6:25 PM PKT):** a queued, not-yet-uploaded dialogue MP4 gets the locked
+  track audio-only with `/tmp/kvenv/bin/python scripts/swap-music.py config/fixtures/<id>.json <old.mp4> <CoachFlow Official.mp3>
+  <new.mp4>` (picture `-c:v copy`; dry Kokoro clips + the set's SFX rebuilt at their fixture times; music −20 dB under speech,
+  −13 dB in pauses (`--pause-db -5` for a near-silent montage), looped past 113.2 s; −14 LUFS, −3.5 dBFS limiter, AAC 256k 48 kHz).
 - **Content (owner, Dec 21 2026, 2:35 PM PKT):** zero drinks / alcohol and zero religious content (no religious holidays) in
   scripts, captions, metadata, props or music; the mug is plain and never named. All `cg-first-christmas-*` cuts are cancelled
   (Claude's was replaced by the secular `cg-first-year-without-him-claude`).

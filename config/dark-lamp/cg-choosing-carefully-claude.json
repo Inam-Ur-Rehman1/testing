@@ -1,0 +1,213 @@
+{
+  "id": "cg-choosing-carefully-claude",
+  "short": "choosing",
+  "original": {
+    "assigned_by": "gemini",
+    "at": "2026-12-22T23:10+05:00",
+    "seconds": [
+      118,
+      122
+    ],
+    "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+    "adapted_from": {
+      "id": "Dg5ge15yYbm",
+      "platform": "instagram",
+      "creator": "@davi87dp",
+      "seconds": 90.68,
+      "note": "a one-person talking-head monologue; its beats (single is the wrong word for it, not missing anything but a few specific problems, no suspicious morning texts, the ex following a trainer from Miami, told to sleep plus seventeen reasons not to, peaceful evenings / steady appetite / screen time that is no longer detective work, people asking if I'm seeing anybody answered with quality-of-life improvements, a bad day is now my own fault (spills, appointments, money), no decoding 'do whatever you want' at work, whole evenings on one unresolved argument replaced by hobbies and sleep, not a night owl after all, still believing in love but keeping the new blood pressure, so choosing more carefully) are kept in order and rewritten as a two-person dialogue in our own words"
+    }
+  },
+  "seconds": 120.0,
+  "title": "CHOOSING CAREFULLY",
+  "seo_title": "Why Being Single Feels Like a Quiet Upgrade",
+  "description": "A best friend keeps asking if you're seeing anybody. The honest answer: peaceful evenings, real sleep and a heart that chooses carefully now. #single #selflove #relatable",
+  "hashtags": [
+    "#single",
+    "#selflove",
+    "#relatable"
+  ],
+  "tags": [
+    "single",
+    "self love",
+    "relatable",
+    "peace of mind"
+  ],
+  "pinned_comment": "What is the best part of your peaceful season?",
+  "music": {
+    "official": true,
+    "seed": 2211
+  },
+  "set": "kitchen",
+  "cup": "B",
+  "sip_lines": [
+    16
+  ],
+  "accent": [
+    "drama-free",
+    "missing",
+    "peaceful",
+    "improvements",
+    "fault",
+    "paint",
+    "sleep",
+    "love",
+    "carefully"
+  ],
+  "lines": [
+    [
+      "B",
+      "So, are you seeing anybody yet? It's been almost a year.",
+      []
+    ],
+    [
+      "A",
+      "Single sounds so sad. I prefer to call it drama-free.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "Drama-free? Single makes it sound like you're missing something.",
+      [
+        "protest"
+      ]
+    ],
+    [
+      "A",
+      "I am missing something. A few specific problems I never want back.",
+      [
+        "calm"
+      ]
+    ],
+    [
+      "B",
+      "Like what? Sounds like a list.",
+      []
+    ],
+    [
+      "A",
+      "Nobody ruins my morning with a suspicious text anymore.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "Speaking of which, your ex just followed a personal trainer from Miami.",
+      []
+    ],
+    [
+      "A",
+      "See? That used to be my whole evening. Now it's yours.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "He also posted that he sleeps great these days.",
+      []
+    ],
+    [
+      "A",
+      "Good for him. He'd tell me to sleep, then give me seventeen reasons not to.",
+      [
+        "protest"
+      ]
+    ],
+    [
+      "B",
+      "Okay, forget him. My friend from work is single, funny, and he cooks. Friday?",
+      []
+    ],
+    [
+      "A",
+      "My evenings are peaceful. My appetite is steady. My screen time isn't detective work.",
+      [
+        "calm"
+      ]
+    ],
+    [
+      "B",
+      "People keep asking me if you're seeing anybody. What do I tell them?",
+      []
+    ],
+    [
+      "A",
+      "Tell them I'm seeing big improvements in my quality of life.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "You joke. But I worry you'll wake up alone with nobody to blame.",
+      [
+        "sad"
+      ]
+    ],
+    [
+      "A",
+      "That's the beautiful part. If my day goes wrong, it's probably my own fault.",
+      [
+        "calm"
+      ],
+      {
+        "pause_after": 0.8
+      }
+    ],
+    [
+      "B",
+      "So you spill something, forget an appointment, waste money on something silly.",
+      []
+    ],
+    [
+      "A",
+      "Sure. But I'm not at work decoding what do whatever you want means.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "Honestly, I got one of those this morning. I still don't know the answer.",
+      [
+        "lookdown"
+      ]
+    ],
+    [
+      "A",
+      "I spent whole evenings on one argument. Now I paint, and I sleep by ten.",
+      [
+        "lookup"
+      ]
+    ],
+    [
+      "B",
+      "You were always a night owl, though.",
+      []
+    ],
+    [
+      "A",
+      "Turns out I wasn't. I was just dating someone who kept me up.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "So you've given up on love? No travel buddy, no dinner for two?",
+      [
+        "protest"
+      ]
+    ],
+    [
+      "A",
+      "I still believe in love. I just like my new blood pressure. So this time, I choose carefully.",
+      [
+        "relief"
+      ]
+    ]
+  ]
+}

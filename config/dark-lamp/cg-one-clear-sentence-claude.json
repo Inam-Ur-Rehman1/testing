@@ -1,0 +1,205 @@
+{
+ "id": "cg-one-clear-sentence-claude",
+ "short": "diner",
+ "original": {
+  "assigned_by": "gemini (Meta Muse FOR CLAUDE CODE queue, Dec 23 6:30 AM PKT; dispatch Dec 22 11:10 PM PKT)",
+  "at": "2026-12-23T06:30+05:00",
+  "seconds": [
+   118,
+   122
+  ],
+  "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+  "adapted_from": {
+   "id": "DhQ-WNQSlN6",
+   "platform": "instagram",
+   "creator": "@davi87dp",
+   "seconds": 92.25,
+   "note": "a one-person talking-head monologue; its beats (I love direct communication, disappoint me in one clear sentence so I can get on with my day, I handle rejection better than confusion, you don't like me anymore? thanks for the update, you don't see this going anywhere? I'll make other arrangements, you changed your mind about our plans? pajamas back on, look how much time we saved, what I can't stand is someone changing gradually and leaving me to work it out through more and more disappointing chats, comparing today's conversation to Tuesday's, examining punctuation, consulting unqualified people, a friend reading meaning into a missing second greeting, look what we've become, one uncomfortable sentence would have avoided it, vague isn't kinder, you spare my feelings by giving me new ones every morning, disappointed on Monday and recovering on Tuesday beats three weeks of wondering, no beautifully worded explanations that say nothing, so do I delete your number or keep Thursday free, I have groceries to buy) are kept in order and rewritten as a two-person dialogue in our own words"
+  }
+ },
+ "seconds": 120.0,
+ "title": "ONE CLEAR SENTENCE",
+ "seo_title": "Why I'd Rather Hear the Hard Truth Today",
+ "description": "A friend has been slowly pulling back and finally says there's a lot going on. The calm answer: one clear sentence beats three weeks of guessing. #communication #relatable #funny",
+ "hashtags": [
+  "#communication",
+  "#relatable",
+  "#funny"
+ ],
+ "tags": [
+  "communication",
+  "relatable",
+  "funny",
+  "direct communication"
+ ],
+ "pinned_comment": "One clear sentence or three weeks of guessing, which would you pick?",
+ "music": {
+  "official": true,
+  "seed": 2215
+ },
+ "set": "diner",
+ "cup": "B",
+ "sip_lines": [
+  16
+ ],
+ "accent": [
+  "direct",
+  "clear",
+  "confusion",
+  "update",
+  "saved",
+  "punctuation",
+  "uncomfortable",
+  "Monday",
+  "groceries"
+ ],
+ "lines": [
+  [
+   "B",
+   "So... I've been thinking. There's just a lot going on right now.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "A",
+   "Good. I love direct communication. Disappoint me in one clear sentence, so I can get on with my day.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "It's not that simple. I don't want to hurt you.",
+   [
+    "sad"
+   ]
+  ],
+  [
+   "A",
+   "I promise I handle rejection far better than I handle confusion.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "What if I said I'm not sure I like this anymore?",
+   []
+  ],
+  [
+   "A",
+   "Beautiful. Thank you for the update. See? That took four seconds.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "And if I'd changed my mind about Friday's plans?",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "A",
+   "Fantastic. Pajamas back on. Look how much time we just saved.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "You're taking this well. I thought slowly pulling back was easier.",
+   []
+  ],
+  [
+   "A",
+   "That's what I can't stand. You change bit by bit, and I'm supposed to work it out.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "B",
+   "I figured you'd notice eventually.",
+   []
+  ],
+  [
+   "A",
+   "Through more and more disappointing chats. I compared today's messages to Tuesday's. I examined punctuation.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "Punctuation? Really?",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "I consulted people with no qualifications. My friend explained that a missing second hello meant you were pulling away.",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "B",
+   "Well... that one was actually true.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "A",
+   "Look at what we've become. All of it could have been avoided with one uncomfortable sentence.",
+   [
+    "calm"
+   ],
+   {
+    "pause_after": 0.8
+   }
+  ],
+  [
+   "B",
+   "I thought being vague was kinder.",
+   []
+  ],
+  [
+   "A",
+   "You spared my feelings by handing me a brand new set of feelings every morning.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "So you'd rather hear the hard truth right away?",
+   []
+  ],
+  [
+   "A",
+   "I'd rather be disappointed on Monday and start recovering Tuesday than spend three weeks wondering if I should be disappointed yet.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "Okay. I'm just trying to navigate where I'm at emotionally right now.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "A",
+   "That says nothing, beautifully. So do I delete your number, or keep Thursday free? I have groceries to buy.",
+   [
+    "relief"
+   ]
+  ]
+ ]
+}

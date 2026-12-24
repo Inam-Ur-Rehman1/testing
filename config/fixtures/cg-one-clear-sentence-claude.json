@@ -1,0 +1,1841 @@
+{
+  "id": "cg-one-clear-sentence-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-one-clear-sentence-claude.mp3",
+  "title": "ONE CLEAR SENTENCE",
+  "original": {
+    "assigned_by": "gemini (Meta Muse FOR CLAUDE CODE queue, Dec 23 6:30 AM PKT; dispatch Dec 22 11:10 PM PKT)",
+    "at": "2026-12-23T06:30+05:00",
+    "seconds": [
+      118,
+      122
+    ],
+    "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+    "adapted_from": {
+      "id": "DhQ-WNQSlN6",
+      "platform": "instagram",
+      "creator": "@davi87dp",
+      "seconds": 92.25,
+      "note": "a one-person talking-head monologue; its beats (I love direct communication, disappoint me in one clear sentence so I can get on with my day, I handle rejection better than confusion, you don't like me anymore? thanks for the update, you don't see this going anywhere? I'll make other arrangements, you changed your mind about our plans? pajamas back on, look how much time we saved, what I can't stand is someone changing gradually and leaving me to work it out through more and more disappointing chats, comparing today's conversation to Tuesday's, examining punctuation, consulting unqualified people, a friend reading meaning into a missing second greeting, look what we've become, one uncomfortable sentence would have avoided it, vague isn't kinder, you spare my feelings by giving me new ones every morning, disappointed on Monday and recovering on Tuesday beats three weeks of wondering, no beautifully worded explanations that say nothing, so do I delete your number or keep Thursday free, I have groceries to buy) are kept in order and rewritten as a two-person dialogue in our own words"
+    }
+  },
+  "race": {
+    "layout": "cg-one-clear-sentence-claude",
+    "seconds": 120.0,
+    "header": "",
+    "finish": 115.0,
+    "prompt_at": 115.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2215,
+      "track": "score-cg-one-clear-sentence-claude.mp3",
+      "official": true
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.3,
+    "accent": [
+      "direct",
+      "clear",
+      "confusion",
+      "update",
+      "saved",
+      "punctuation",
+      "uncomfortable",
+      "Monday",
+      "groceries"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "B",
+        "text": "So... I've been thinking. There's just a lot going on right now.",
+        "file": "diner-01.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 4.23,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7e7f1e4a4852",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.45
+          ],
+          [
+            "I've",
+            0.537,
+            0.7
+          ],
+          [
+            "been",
+            0.7,
+            0.938
+          ],
+          [
+            "thinking",
+            0.938,
+            1.65
+          ],
+          [
+            "There's",
+            1.75,
+            1.975
+          ],
+          [
+            "just",
+            1.975,
+            2.2
+          ],
+          [
+            "a",
+            2.2,
+            2.312
+          ],
+          [
+            "lot",
+            2.312,
+            2.625
+          ],
+          [
+            "going",
+            2.625,
+            2.913
+          ],
+          [
+            "on",
+            2.913,
+            3.1
+          ],
+          [
+            "right",
+            3.1,
+            3.4
+          ],
+          [
+            "now",
+            3.4,
+            4.05
+          ]
+        ]
+      },
+      {
+        "at": 5.08,
+        "speaker": "A",
+        "text": "Good. I love direct communication. Disappoint me in one clear sentence, so I can get on with my day.",
+        "file": "diner-02.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 7.58,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d1deb356ae87",
+        "words": [
+          [
+            "Good",
+            0.15,
+            0.5
+          ],
+          [
+            "I",
+            0.575,
+            0.763
+          ],
+          [
+            "love",
+            0.763,
+            1.137
+          ],
+          [
+            "direct",
+            1.137,
+            1.6
+          ],
+          [
+            "communication",
+            1.6,
+            2.75
+          ],
+          [
+            "Disappoint",
+            2.887,
+            3.462
+          ],
+          [
+            "me",
+            3.462,
+            3.625
+          ],
+          [
+            "in",
+            3.625,
+            3.775
+          ],
+          [
+            "one",
+            3.775,
+            4.013
+          ],
+          [
+            "clear",
+            4.013,
+            4.375
+          ],
+          [
+            "sentence",
+            4.375,
+            5.05
+          ],
+          [
+            "so",
+            5.15,
+            5.525
+          ],
+          [
+            "I",
+            5.525,
+            5.7
+          ],
+          [
+            "can",
+            5.7,
+            5.9
+          ],
+          [
+            "get",
+            5.9,
+            6.075
+          ],
+          [
+            "on",
+            6.075,
+            6.312
+          ],
+          [
+            "with",
+            6.312,
+            6.475
+          ],
+          [
+            "my",
+            6.475,
+            6.688
+          ],
+          [
+            "day",
+            6.688,
+            7.375
+          ]
+        ]
+      },
+      {
+        "at": 13.23,
+        "speaker": "B",
+        "text": "It's not that simple. I don't want to hurt you.",
+        "file": "diner-03.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "sad"
+        ],
+        "dur": 3.16,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "72011eefc05a",
+        "words": [
+          [
+            "It's",
+            0.15,
+            0.375
+          ],
+          [
+            "not",
+            0.375,
+            0.575
+          ],
+          [
+            "that",
+            0.575,
+            0.812
+          ],
+          [
+            "simple",
+            0.812,
+            1.475
+          ],
+          [
+            "I",
+            1.575,
+            1.688
+          ],
+          [
+            "don't",
+            1.688,
+            1.863
+          ],
+          [
+            "want",
+            1.863,
+            2.013
+          ],
+          [
+            "to",
+            2.013,
+            2.125
+          ],
+          [
+            "hurt",
+            2.125,
+            2.413
+          ],
+          [
+            "you",
+            2.413,
+            2.975
+          ]
+        ]
+      },
+      {
+        "at": 16.84,
+        "speaker": "A",
+        "text": "I promise I handle rejection far better than I handle confusion.",
+        "file": "diner-04.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 5.12,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "085dc9c029ce",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.312
+          ],
+          [
+            "promise",
+            0.312,
+            0.85
+          ],
+          [
+            "I",
+            0.85,
+            1.0
+          ],
+          [
+            "handle",
+            1.0,
+            1.4
+          ],
+          [
+            "rejection",
+            1.4,
+            2.237
+          ],
+          [
+            "far",
+            2.237,
+            2.562
+          ],
+          [
+            "better",
+            2.562,
+            3.162
+          ],
+          [
+            "than",
+            3.162,
+            3.3
+          ],
+          [
+            "I",
+            3.3,
+            3.45
+          ],
+          [
+            "handle",
+            3.45,
+            3.85
+          ],
+          [
+            "confusion",
+            3.85,
+            4.925
+          ]
+        ]
+      },
+      {
+        "at": 22.41,
+        "speaker": "B",
+        "text": "What if I said I'm not sure I like this anymore?",
+        "file": "diner-05.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.55,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "6c6a45ecd1be",
+        "words": [
+          [
+            "What",
+            0.15,
+            0.3
+          ],
+          [
+            "if",
+            0.3,
+            0.412
+          ],
+          [
+            "I",
+            0.412,
+            0.562
+          ],
+          [
+            "said",
+            0.562,
+            0.8
+          ],
+          [
+            "I'm",
+            0.8,
+            1.262
+          ],
+          [
+            "not",
+            1.262,
+            1.512
+          ],
+          [
+            "sure",
+            1.512,
+            1.775
+          ],
+          [
+            "I",
+            1.775,
+            1.925
+          ],
+          [
+            "like",
+            1.925,
+            2.225
+          ],
+          [
+            "this",
+            2.225,
+            2.512
+          ],
+          [
+            "anymore",
+            2.512,
+            3.375
+          ]
+        ]
+      },
+      {
+        "at": 26.41,
+        "speaker": "A",
+        "text": "Beautiful. Thank you for the update. See? That took four seconds.",
+        "file": "diner-06.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.26,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "49a969837d43",
+        "words": [
+          [
+            "Beautiful",
+            0.15,
+            0.65
+          ],
+          [
+            "Thank",
+            0.7,
+            0.9
+          ],
+          [
+            "you",
+            0.9,
+            1.0
+          ],
+          [
+            "for",
+            1.0,
+            1.112
+          ],
+          [
+            "the",
+            1.112,
+            1.25
+          ],
+          [
+            "update",
+            1.25,
+            1.675
+          ],
+          [
+            "See",
+            1.775,
+            2.25
+          ],
+          [
+            "That",
+            2.487,
+            2.75
+          ],
+          [
+            "took",
+            2.75,
+            2.962
+          ],
+          [
+            "four",
+            2.962,
+            3.262
+          ],
+          [
+            "seconds",
+            3.262,
+            4.075
+          ]
+        ]
+      },
+      {
+        "at": 31.24,
+        "speaker": "B",
+        "text": "And if I'd changed my mind about Friday's plans?",
+        "file": "diner-07.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 3.74,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "23105edcfabe",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.262
+          ],
+          [
+            "if",
+            0.262,
+            0.375
+          ],
+          [
+            "I'd",
+            0.375,
+            0.625
+          ],
+          [
+            "changed",
+            0.625,
+            1.125
+          ],
+          [
+            "my",
+            1.125,
+            1.3
+          ],
+          [
+            "mind",
+            1.3,
+            1.812
+          ],
+          [
+            "about",
+            1.812,
+            2.163
+          ],
+          [
+            "Friday's",
+            2.163,
+            2.663
+          ],
+          [
+            "plans",
+            2.663,
+            3.55
+          ]
+        ]
+      },
+      {
+        "at": 35.44,
+        "speaker": "A",
+        "text": "Fantastic. Pajamas back on. Look how much time we just saved.",
+        "file": "diner-08.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.57,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b25c1bf2069c",
+        "words": [
+          [
+            "Fantastic",
+            0.15,
+            0.875
+          ],
+          [
+            "Pajamas",
+            0.925,
+            1.425
+          ],
+          [
+            "back",
+            1.425,
+            1.725
+          ],
+          [
+            "on",
+            1.725,
+            2.225
+          ],
+          [
+            "Look",
+            2.35,
+            2.525
+          ],
+          [
+            "how",
+            2.525,
+            2.7
+          ],
+          [
+            "much",
+            2.7,
+            2.925
+          ],
+          [
+            "time",
+            2.925,
+            3.225
+          ],
+          [
+            "we",
+            3.225,
+            3.375
+          ],
+          [
+            "just",
+            3.375,
+            3.612
+          ],
+          [
+            "saved",
+            3.612,
+            4.375
+          ]
+        ]
+      },
+      {
+        "at": 40.46,
+        "speaker": "B",
+        "text": "You're taking this well. I thought slowly pulling back was easier.",
+        "file": "diner-09.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.39,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "4f1ed9080dcb",
+        "words": [
+          [
+            "You're",
+            0.15,
+            0.312
+          ],
+          [
+            "taking",
+            0.312,
+            0.775
+          ],
+          [
+            "this",
+            0.775,
+            1.0
+          ],
+          [
+            "well",
+            1.0,
+            1.475
+          ],
+          [
+            "I",
+            1.575,
+            1.725
+          ],
+          [
+            "thought",
+            1.725,
+            1.988
+          ],
+          [
+            "slowly",
+            1.988,
+            2.45
+          ],
+          [
+            "pulling",
+            2.45,
+            2.8
+          ],
+          [
+            "back",
+            2.8,
+            3.125
+          ],
+          [
+            "was",
+            3.125,
+            3.337
+          ],
+          [
+            "easier",
+            3.337,
+            4.2
+          ]
+        ]
+      },
+      {
+        "at": 45.3,
+        "speaker": "A",
+        "text": "That's what I can't stand. You change bit by bit, and I'm supposed to work it out.",
+        "file": "diner-10.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 5.28,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7f5941981066",
+        "words": [
+          [
+            "That's",
+            0.15,
+            0.413
+          ],
+          [
+            "what",
+            0.413,
+            0.538
+          ],
+          [
+            "I",
+            0.538,
+            0.65
+          ],
+          [
+            "can't",
+            0.65,
+            0.963
+          ],
+          [
+            "stand",
+            0.963,
+            1.775
+          ],
+          [
+            "You",
+            1.912,
+            2.087
+          ],
+          [
+            "change",
+            2.087,
+            2.45
+          ],
+          [
+            "bit",
+            2.45,
+            2.675
+          ],
+          [
+            "by",
+            2.675,
+            2.887
+          ],
+          [
+            "bit",
+            2.887,
+            3.275
+          ],
+          [
+            "and",
+            3.35,
+            3.462
+          ],
+          [
+            "I'm",
+            3.462,
+            3.65
+          ],
+          [
+            "supposed",
+            3.65,
+            4.1
+          ],
+          [
+            "to",
+            4.1,
+            4.225
+          ],
+          [
+            "work",
+            4.225,
+            4.412
+          ],
+          [
+            "it",
+            4.412,
+            4.5
+          ],
+          [
+            "out",
+            4.5,
+            5.075
+          ]
+        ]
+      },
+      {
+        "at": 51.03,
+        "speaker": "B",
+        "text": "I figured you'd notice eventually.",
+        "file": "diner-11.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.13,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "4f7c5fd6878c",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.325
+          ],
+          [
+            "figured",
+            0.325,
+            0.788
+          ],
+          [
+            "you'd",
+            0.788,
+            1.062
+          ],
+          [
+            "notice",
+            1.062,
+            1.838
+          ],
+          [
+            "eventually",
+            1.838,
+            2.95
+          ]
+        ]
+      },
+      {
+        "at": 54.61,
+        "speaker": "A",
+        "text": "Through more and more disappointing chats. I compared today's messages to Tuesday's. I examined punctuation.",
+        "file": "diner-12.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 7.68,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "6a801ede1ba8",
+        "words": [
+          [
+            "Through",
+            0.15,
+            0.4
+          ],
+          [
+            "more",
+            0.4,
+            0.775
+          ],
+          [
+            "and",
+            0.775,
+            0.9
+          ],
+          [
+            "more",
+            0.9,
+            1.125
+          ],
+          [
+            "disappointing",
+            1.125,
+            1.812
+          ],
+          [
+            "chats",
+            1.812,
+            2.55
+          ],
+          [
+            "I",
+            2.65,
+            2.775
+          ],
+          [
+            "compared",
+            2.775,
+            3.2
+          ],
+          [
+            "today's",
+            3.2,
+            3.688
+          ],
+          [
+            "messages",
+            3.688,
+            4.225
+          ],
+          [
+            "to",
+            4.225,
+            4.363
+          ],
+          [
+            "Tuesday's",
+            4.363,
+            5.325
+          ],
+          [
+            "I",
+            5.463,
+            5.65
+          ],
+          [
+            "examined",
+            5.65,
+            6.288
+          ],
+          [
+            "punctuation",
+            6.288,
+            7.5
+          ]
+        ]
+      },
+      {
+        "at": 62.74,
+        "speaker": "B",
+        "text": "Punctuation? Really?",
+        "file": "diner-13.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 2.3,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "78b191ec773b",
+        "words": [
+          [
+            "Punctuation",
+            0.15,
+            1.175
+          ],
+          [
+            "Really",
+            1.312,
+            2.1
+          ]
+        ]
+      },
+      {
+        "at": 65.49,
+        "speaker": "A",
+        "text": "I consulted people with no qualifications. My friend explained that a missing second hello meant you were pulling away.",
+        "file": "diner-14.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 7.84,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "5d20291eda61",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.3
+          ],
+          [
+            "consulted",
+            0.3,
+            0.9
+          ],
+          [
+            "people",
+            0.9,
+            1.275
+          ],
+          [
+            "with",
+            1.275,
+            1.463
+          ],
+          [
+            "no",
+            1.463,
+            1.762
+          ],
+          [
+            "qualifications",
+            1.762,
+            3.125
+          ],
+          [
+            "My",
+            3.262,
+            3.462
+          ],
+          [
+            "friend",
+            3.462,
+            3.725
+          ],
+          [
+            "explained",
+            3.725,
+            4.325
+          ],
+          [
+            "that",
+            4.325,
+            4.525
+          ],
+          [
+            "a",
+            4.525,
+            4.65
+          ],
+          [
+            "missing",
+            4.65,
+            5.087
+          ],
+          [
+            "second",
+            5.087,
+            5.425
+          ],
+          [
+            "hello",
+            5.425,
+            6.075
+          ],
+          [
+            "meant",
+            6.075,
+            6.3
+          ],
+          [
+            "you",
+            6.3,
+            6.412
+          ],
+          [
+            "were",
+            6.412,
+            6.55
+          ],
+          [
+            "pulling",
+            6.55,
+            6.9
+          ],
+          [
+            "away",
+            6.9,
+            7.65
+          ]
+        ]
+      },
+      {
+        "at": 73.9,
+        "speaker": "B",
+        "text": "Well... that one was actually true.",
+        "file": "diner-15.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 2.46,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "de9955042136",
+        "words": [
+          [
+            "Well",
+            0.15,
+            0.45
+          ],
+          [
+            "that",
+            0.537,
+            0.688
+          ],
+          [
+            "one",
+            0.688,
+            0.812
+          ],
+          [
+            "was",
+            0.812,
+            0.987
+          ],
+          [
+            "actually",
+            0.987,
+            1.537
+          ],
+          [
+            "true",
+            1.537,
+            2.275
+          ]
+        ]
+      },
+      {
+        "at": 76.82,
+        "speaker": "A",
+        "text": "Look at what we've become. All of it could have been avoided with one uncomfortable sentence.",
+        "file": "diner-16.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "pause_after": 0.8,
+        "dur": 5.8,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e566fe378fa1",
+        "words": [
+          [
+            "Look",
+            0.15,
+            0.375
+          ],
+          [
+            "at",
+            0.375,
+            0.5
+          ],
+          [
+            "what",
+            0.5,
+            0.675
+          ],
+          [
+            "we've",
+            0.675,
+            0.875
+          ],
+          [
+            "become",
+            0.875,
+            1.725
+          ],
+          [
+            "All",
+            1.888,
+            2.138
+          ],
+          [
+            "of",
+            2.138,
+            2.225
+          ],
+          [
+            "it",
+            2.225,
+            2.35
+          ],
+          [
+            "could",
+            2.35,
+            2.487
+          ],
+          [
+            "have",
+            2.487,
+            2.587
+          ],
+          [
+            "been",
+            2.587,
+            2.725
+          ],
+          [
+            "avoided",
+            2.725,
+            3.25
+          ],
+          [
+            "with",
+            3.25,
+            3.475
+          ],
+          [
+            "one",
+            3.475,
+            3.9
+          ],
+          [
+            "uncomfortable",
+            3.9,
+            4.713
+          ],
+          [
+            "sentence",
+            4.713,
+            5.6
+          ]
+        ]
+      },
+      {
+        "at": 83.87,
+        "speaker": "B",
+        "text": "I thought being vague was kinder.",
+        "file": "diner-17.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.61,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "efdedb0cdf70",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.287
+          ],
+          [
+            "thought",
+            0.287,
+            0.55
+          ],
+          [
+            "being",
+            0.55,
+            0.862
+          ],
+          [
+            "vague",
+            0.862,
+            1.438
+          ],
+          [
+            "was",
+            1.438,
+            1.662
+          ],
+          [
+            "kinder",
+            1.662,
+            2.425
+          ]
+        ]
+      },
+      {
+        "at": 86.93,
+        "speaker": "A",
+        "text": "You spared my feelings by handing me a brand new set of feelings every morning.",
+        "file": "diner-18.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 5.28,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9fc3fa50290a",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.287
+          ],
+          [
+            "spared",
+            0.287,
+            0.65
+          ],
+          [
+            "my",
+            0.65,
+            0.838
+          ],
+          [
+            "feelings",
+            0.838,
+            1.35
+          ],
+          [
+            "by",
+            1.35,
+            1.538
+          ],
+          [
+            "handing",
+            1.538,
+            1.975
+          ],
+          [
+            "me",
+            1.975,
+            2.425
+          ],
+          [
+            "a",
+            2.425,
+            2.562
+          ],
+          [
+            "brand",
+            2.562,
+            2.95
+          ],
+          [
+            "new",
+            2.95,
+            3.137
+          ],
+          [
+            "set",
+            3.137,
+            3.337
+          ],
+          [
+            "of",
+            3.337,
+            3.438
+          ],
+          [
+            "feelings",
+            3.438,
+            3.987
+          ],
+          [
+            "every",
+            3.987,
+            4.325
+          ],
+          [
+            "morning",
+            4.325,
+            5.1
+          ]
+        ]
+      },
+      {
+        "at": 92.66,
+        "speaker": "B",
+        "text": "So you'd rather hear the hard truth right away?",
+        "file": "diner-19.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.55,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "fe006c515df7",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.325
+          ],
+          [
+            "you'd",
+            0.325,
+            0.55
+          ],
+          [
+            "rather",
+            0.55,
+            0.925
+          ],
+          [
+            "hear",
+            0.925,
+            1.412
+          ],
+          [
+            "the",
+            1.412,
+            1.525
+          ],
+          [
+            "hard",
+            1.525,
+            1.862
+          ],
+          [
+            "truth",
+            1.862,
+            2.375
+          ],
+          [
+            "right",
+            2.375,
+            2.65
+          ],
+          [
+            "away",
+            2.65,
+            3.375
+          ]
+        ]
+      },
+      {
+        "at": 96.66,
+        "speaker": "A",
+        "text": "I'd rather be disappointed on Monday and start recovering Tuesday than spend three weeks wondering if I should be disappointed yet.",
+        "file": "diner-20.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 8.28,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "150f15c0f618",
+        "words": [
+          [
+            "I'd",
+            0.15,
+            0.325
+          ],
+          [
+            "rather",
+            0.325,
+            0.65
+          ],
+          [
+            "be",
+            0.65,
+            0.812
+          ],
+          [
+            "disappointed",
+            0.812,
+            1.525
+          ],
+          [
+            "on",
+            1.525,
+            1.725
+          ],
+          [
+            "Monday",
+            1.725,
+            2.6
+          ],
+          [
+            "and",
+            2.6,
+            2.75
+          ],
+          [
+            "start",
+            2.75,
+            3.075
+          ],
+          [
+            "recovering",
+            3.075,
+            3.637
+          ],
+          [
+            "Tuesday",
+            3.637,
+            4.4
+          ],
+          [
+            "than",
+            4.4,
+            4.525
+          ],
+          [
+            "spend",
+            4.525,
+            4.9
+          ],
+          [
+            "three",
+            4.9,
+            5.175
+          ],
+          [
+            "weeks",
+            5.175,
+            5.475
+          ],
+          [
+            "wondering",
+            5.475,
+            6.162
+          ],
+          [
+            "if",
+            6.162,
+            6.3
+          ],
+          [
+            "I",
+            6.3,
+            6.475
+          ],
+          [
+            "should",
+            6.475,
+            6.625
+          ],
+          [
+            "be",
+            6.625,
+            6.775
+          ],
+          [
+            "disappointed",
+            6.775,
+            7.487
+          ],
+          [
+            "yet",
+            7.487,
+            8.1
+          ]
+        ]
+      },
+      {
+        "at": 105.51,
+        "speaker": "B",
+        "text": "Okay. I'm just trying to navigate where I'm at emotionally right now.",
+        "file": "diner-21.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 4.7,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "844c0e88fea8",
+        "words": [
+          [
+            "Okay",
+            0.15,
+            0.75
+          ],
+          [
+            "I'm",
+            0.825,
+            1.0
+          ],
+          [
+            "just",
+            1.0,
+            1.175
+          ],
+          [
+            "trying",
+            1.175,
+            1.475
+          ],
+          [
+            "to",
+            1.475,
+            1.6
+          ],
+          [
+            "navigate",
+            1.6,
+            2.362
+          ],
+          [
+            "where",
+            2.362,
+            2.55
+          ],
+          [
+            "I'm",
+            2.55,
+            2.725
+          ],
+          [
+            "at",
+            2.725,
+            2.825
+          ],
+          [
+            "emotionally",
+            2.825,
+            3.537
+          ],
+          [
+            "right",
+            3.537,
+            3.85
+          ],
+          [
+            "now",
+            3.85,
+            4.5
+          ]
+        ]
+      },
+      {
+        "at": 110.79,
+        "speaker": "A",
+        "text": "That says nothing, beautifully. So do I delete your number, or keep Thursday free? I have groceries to buy.",
+        "file": "diner-22.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "relief"
+        ],
+        "dur": 7.21,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b4b490970cf9",
+        "words": [
+          [
+            "That",
+            0.15,
+            0.4
+          ],
+          [
+            "says",
+            0.4,
+            0.663
+          ],
+          [
+            "nothing",
+            0.663,
+            1.075
+          ],
+          [
+            "beautifully",
+            1.125,
+            2.0
+          ],
+          [
+            "So",
+            2.137,
+            2.275
+          ],
+          [
+            "do",
+            2.275,
+            2.4
+          ],
+          [
+            "I",
+            2.4,
+            2.55
+          ],
+          [
+            "delete",
+            2.55,
+            2.925
+          ],
+          [
+            "your",
+            2.925,
+            3.075
+          ],
+          [
+            "number",
+            3.075,
+            3.425
+          ],
+          [
+            "or",
+            3.475,
+            3.637
+          ],
+          [
+            "keep",
+            3.637,
+            3.938
+          ],
+          [
+            "Thursday",
+            3.938,
+            4.475
+          ],
+          [
+            "free",
+            4.475,
+            5.05
+          ],
+          [
+            "I",
+            5.2,
+            5.35
+          ],
+          [
+            "have",
+            5.35,
+            5.587
+          ],
+          [
+            "groceries",
+            5.587,
+            6.225
+          ],
+          [
+            "to",
+            6.225,
+            6.35
+          ],
+          [
+            "buy",
+            6.35,
+            7.025
+          ]
+        ]
+      }
+    ],
+    "set": "diner",
+    "cup": "B",
+    "sip_lines": [
+      16
+    ],
+    "sips": [
+      77.17
+    ]
+  },
+  "seo_title": "Why I'd Rather Hear the Hard Truth Today",
+  "pinned_comment": "One clear sentence or three weeks of guessing, which would you pick?",
+  "scenes": [],
+  "hashtags": [
+    "#communication",
+    "#relatable",
+    "#funny"
+  ],
+  "upload_meta": {
+    "title": "Why I'd Rather Hear the Hard Truth Today",
+    "description": "A friend has been slowly pulling back and finally says there's a lot going on. The calm answer: one clear sentence beats three weeks of guessing. #communication #relatable #funny",
+    "tags": [
+      "communication",
+      "relatable",
+      "funny",
+      "direct communication"
+    ],
+    "pinned_comment": "One clear sentence or three weeks of guessing, which would you pick?"
+  },
+  "description": "A friend has been slowly pulling back and finally says there's a lot going on. The calm answer: one clear sentence beats three weeks of guessing. #communication #relatable #funny"
+}

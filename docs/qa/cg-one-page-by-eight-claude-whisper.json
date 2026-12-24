@@ -1,0 +1,127 @@
+{
+  "id": "cg-one-page-by-eight-claude",
+  "source": "per-clip",
+  "model": "faster-whisper small.en int8",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "text": "One page, printed, signed, and handed in by 8 tomorrow."
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "text": "midnight on a Sunday and you drove 55 minutes for one page."
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "text": "For this page, my new job doesn't start until they hold it."
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "text": "It's on your phone, why can't they take the phone?"
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "text": "That office trusts paper more than people. I can't argue tonight."
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "text": "Your TV talks to the internet, your lights listen, no printer."
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "text": "I texted eight people, five don't own one, two have no ink."
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "text": "and number eight"
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "text": "Hasn't touched the Wi-Fi since 2018, so here I am."
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "text": "Your text said, random question, do you have a printer, not even a hello."
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "text": "It was an emergency. Tomorrow I'm buying my own printer."
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "text": "You said that two and a half years ago at this desk."
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "text": "Then I'll buy it. It's only $80, no more midnight calls."
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "text": "That's what hurts. A printer is the only reason you ever call."
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "text": "You're right. Every month I didn't call, it got harder."
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "text": "So you waited for an emergency. Emergencies don't need an apology."
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "text": "You were the first one I texted. The other eight were in case you said no."
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "text": "Then, why write random question instead of that?"
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "text": "Asking for a printer felt easier than asking for my friend back."
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "text": "No printer, what about the next emergency?"
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "text": "So no printer. I'll drive here every Tuesday afternoon with nothing to print."
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "text": "Every Tuesday, nothing is due on a Tuesday afternoon."
+    },
+    {
+      "scene_id": "23",
+      "speaker": "A",
+      "text": "That's the point. No deadlines, just the drive and I say hello first."
+    },
+    {
+      "scene_id": "24",
+      "speaker": "B",
+      "text": "Done, one page, still warm. See you Tuesday, not in two and a half years."
+    }
+  ]
+}

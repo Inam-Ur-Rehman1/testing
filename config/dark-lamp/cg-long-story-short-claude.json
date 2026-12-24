@@ -1,0 +1,208 @@
+{
+ "id": "cg-long-story-short-claude",
+ "short": "voice-notes",
+ "original": {
+  "assigned_by": "gemini (Meta Muse FOR CLAUDE CODE queue, Dec 24 6:25 AM PKT; dispatch Dec 22 11:10 PM PKT)",
+  "at": "2026-12-24T06:25+05:00",
+  "seconds": [
+   118,
+   122
+  ],
+  "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+  "adapted_from": {
+   "id": "DhT7rWDMA7y",
+   "platform": "instagram",
+   "creator": "@davi87dp",
+   "seconds": 73.56,
+   "note": "a one-person talking-head monologue; its beats (sending a voice note, saying sorry this is already over three minutes, then talking for another ten; the apology isn't a sign I'm stopping, just an acknowledgement of the trouble I'm about to keep causing; I can't tell a story without an unreasonable amount of background; a story about work this morning turns, six minutes later, into the personality of a woman from work who left in 2021, it's relevant, you'll understand eventually; every time I get close to finishing I remember another detail that opens a new storyline, did I ever tell you about her sister; long story short means the longest possible version, with details even the people involved would call unnecessary; little interruptions where I forget I'm recording for a person: looking for my keys, why is this person parked like that, opening a snack, anyway back to what I was saying; an audio documentary of my afternoon with occasional mentions of the original subject) are kept in order and rewritten as a two-person dialogue in our own words; the reference's 'oh my God' and 'God forbid' are dropped (zero religion)"
+  }
+ },
+ "seconds": 120.0,
+ "title": "LONG STORY SHORT",
+ "seo_title": "Why My Voice Notes Are Always Fourteen Minutes Long",
+ "description": "A friend complains about your fourteen-minute voice note. The honest answer: every story needs its background, and the best part is always at minute twelve. #relatable #funny #friends",
+ "hashtags": [
+  "#relatable",
+  "#funny",
+  "#friends"
+ ],
+ "tags": [
+  "relatable",
+  "funny",
+  "friends",
+  "voice notes"
+ ],
+ "pinned_comment": "Be honest, how long was the longest voice note you ever sent?",
+ "music": {
+  "official": true,
+  "seed": 2218
+ },
+ "set": "convo",
+ "cup": "B",
+ "sip_lines": [
+  16
+ ],
+ "accent": [
+  "fourteen",
+  "apology",
+  "background",
+  "relevant",
+  "storyline",
+  "short",
+  "documentary",
+  "twelve",
+  "dinner"
+ ],
+ "lines": [
+  [
+   "B",
+   "You sent me a fourteen-minute voice note last night. Fourteen minutes. I timed it.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "I know. Three minutes in, I said sorry, this is already too long. Then I kept going for another ten.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "So why say sorry at all, if you're not going to stop?",
+   []
+  ],
+  [
+   "A",
+   "The apology doesn't mean I'm wrapping up. It's a quick note about the trouble I'm about to keep causing you.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "Just tell me what happened. That's all a story needs.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "That's the problem. I can't tell a story without a huge amount of background first.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "You started with something that happened at work this morning.",
+   []
+  ],
+  [
+   "A",
+   "Six minutes later, I'm explaining the personality of a woman from work who left in twenty twenty-one.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "Why would I ever need to know about her?",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "It's relevant. You'll understand why, eventually.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "But you never get back to the first story.",
+   []
+  ],
+  [
+   "A",
+   "Every time I get close to the end, I remember another detail, and it opens a whole new storyline.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "Like the part where you asked if you ever told me about her sister.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "And if I ever say long story short, get comfortable. You're getting the longest version there is.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "With details even the people involved would call unnecessary.",
+   []
+  ],
+  [
+   "A",
+   "Then come the little breaks where I forget I'm talking to an actual person.",
+   [
+    "calm"
+   ],
+   {
+    "pause_after": 0.8
+   }
+  ],
+  [
+   "B",
+   "Hold on, I'm looking for my keys. I heard that part. Twice.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "Then, why is this person parked like that? Sorry, I'm opening a snack. Anyway, back to what I was saying.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "That's not a voice note. It's a whole documentary about your afternoon.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "With the odd mention of the thing we were actually talking about. I know.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "I gave up at minute six. I'm not wasting my evening on that.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "That's a shame. Minute twelve is where I said I'd already paid for your dinner tonight.",
+   [
+    "relief"
+   ]
+  ]
+ ],
+ "scene": "dead-bus"
+}

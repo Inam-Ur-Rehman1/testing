@@ -1,0 +1,2007 @@
+{
+  "id": "cg-hour-away-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-hour-away-claude.mp3",
+  "title": "AN HOUR AWAY",
+  "original": {
+    "assigned_by": "gemini (Meta Muse FOR CLAUDE CODE queue, Dec 24 6:25 AM PKT; dispatch Dec 22 11:10 PM PKT)",
+    "at": "2026-12-24T06:25+05:00",
+    "seconds": [
+      118,
+      122
+    ],
+    "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+    "adapted_from": {
+      "id": "DhTIjQlyjLc",
+      "platform": "instagram",
+      "creator": "@davi87dp",
+      "seconds": 81.57,
+      "note": "a one-person talking-head monologue; its beats (a coworker who lives an hour from the job, why do you work here, did you not pass any other jobs on the way; three towns, two shopping centers, a hospital, about 400 businesses to come here and be miserable with us; fascinated by your commitment when neither of us wants to be here; I complain about waking at 7:30, they've been up since 4:45; we answer emails and update spreadsheets, we're not launching a satellite; they know too much about the traffic of several counties, leave before 6:15 to avoid the highway construction, describe it like a supply chain, make a left at the coffee shop; imagine a terrible day and another hour in the car thinking about it; by the time you get home you've forgiven everybody, gotten angry again, considered resigning and prepared for tomorrow; meanwhile I'm home in my pajamas eating dinner with a completely unrelated set of problems) are kept in order and rewritten as a two-person dialogue in our own words; the reference's speaker becomes B, and the commuter answers as the hero A; the reference's first name and coffee brand are dropped"
+    }
+  },
+  "race": {
+    "layout": "cg-hour-away-claude",
+    "seconds": 120.0,
+    "header": "",
+    "finish": 115.0,
+    "prompt_at": 115.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2219,
+      "track": "score-cg-hour-away-claude.mp3",
+      "official": true
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.2,
+    "accent": [
+      "hour",
+      "miserable",
+      "commitment",
+      "chose",
+      "satellite",
+      "planning",
+      "donut",
+      "forgiven",
+      "calm",
+      "highway"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "B",
+        "text": "You live an hour from this job. Why do you even work here?",
+        "file": "hour-away-01.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 3.94,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "3d044ba2e8b5",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.275
+          ],
+          [
+            "live",
+            0.275,
+            0.487
+          ],
+          [
+            "an",
+            0.487,
+            0.675
+          ],
+          [
+            "hour",
+            0.675,
+            1.075
+          ],
+          [
+            "from",
+            1.075,
+            1.275
+          ],
+          [
+            "this",
+            1.275,
+            1.538
+          ],
+          [
+            "job",
+            1.538,
+            2.125
+          ],
+          [
+            "Why",
+            2.225,
+            2.362
+          ],
+          [
+            "do",
+            2.362,
+            2.487
+          ],
+          [
+            "you",
+            2.487,
+            2.587
+          ],
+          [
+            "even",
+            2.587,
+            2.85
+          ],
+          [
+            "work",
+            2.85,
+            3.125
+          ],
+          [
+            "here",
+            3.125,
+            3.75
+          ]
+        ]
+      },
+      {
+        "at": 4.73,
+        "speaker": "A",
+        "text": "Good morning to you too. I like it here.",
+        "file": "hour-away-02.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 2.85,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "20eefb22c278",
+        "words": [
+          [
+            "Good",
+            0.15,
+            0.35
+          ],
+          [
+            "morning",
+            0.35,
+            0.725
+          ],
+          [
+            "to",
+            0.725,
+            0.85
+          ],
+          [
+            "you",
+            0.85,
+            1.05
+          ],
+          [
+            "too",
+            1.05,
+            1.45
+          ],
+          [
+            "I",
+            1.575,
+            1.725
+          ],
+          [
+            "like",
+            1.725,
+            1.988
+          ],
+          [
+            "it",
+            1.988,
+            2.1
+          ],
+          [
+            "here",
+            2.1,
+            2.65
+          ]
+        ]
+      },
+      {
+        "at": 7.98,
+        "speaker": "B",
+        "text": "Did you not pass any other jobs on your way over?",
+        "file": "hour-away-03.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.81,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d2c797b85a77",
+        "words": [
+          [
+            "Did",
+            0.15,
+            0.263
+          ],
+          [
+            "you",
+            0.263,
+            0.362
+          ],
+          [
+            "not",
+            0.362,
+            0.55
+          ],
+          [
+            "pass",
+            0.55,
+            1.012
+          ],
+          [
+            "any",
+            1.012,
+            1.275
+          ],
+          [
+            "other",
+            1.275,
+            1.538
+          ],
+          [
+            "jobs",
+            1.538,
+            2.212
+          ],
+          [
+            "on",
+            2.212,
+            2.4
+          ],
+          [
+            "your",
+            2.4,
+            2.6
+          ],
+          [
+            "way",
+            2.6,
+            2.887
+          ],
+          [
+            "over",
+            2.887,
+            3.625
+          ]
+        ]
+      },
+      {
+        "at": 12.19,
+        "speaker": "A",
+        "text": "I passed a few. Three towns, two shopping centers, a hospital.",
+        "file": "hour-away-04.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 4.49,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "0acfa4b6ff15",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.275
+          ],
+          [
+            "passed",
+            0.275,
+            0.588
+          ],
+          [
+            "a",
+            0.588,
+            0.663
+          ],
+          [
+            "few",
+            0.663,
+            1.225
+          ],
+          [
+            "Three",
+            1.387,
+            1.637
+          ],
+          [
+            "towns",
+            1.637,
+            2.125
+          ],
+          [
+            "two",
+            2.188,
+            2.425
+          ],
+          [
+            "shopping",
+            2.425,
+            2.85
+          ],
+          [
+            "centers",
+            2.85,
+            3.275
+          ],
+          [
+            "a",
+            3.312,
+            3.375
+          ],
+          [
+            "hospital",
+            3.375,
+            4.3
+          ]
+        ]
+      },
+      {
+        "at": 17.08,
+        "speaker": "B",
+        "text": "About four hundred businesses, just to come here and be miserable with us.",
+        "file": "hour-away-05.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 5.3,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a41ece3bee3c",
+        "words": [
+          [
+            "About",
+            0.15,
+            0.475
+          ],
+          [
+            "four",
+            0.475,
+            0.775
+          ],
+          [
+            "hundred",
+            0.775,
+            1.2
+          ],
+          [
+            "businesses",
+            1.2,
+            2.1
+          ],
+          [
+            "just",
+            2.2,
+            2.475
+          ],
+          [
+            "to",
+            2.475,
+            2.6
+          ],
+          [
+            "come",
+            2.6,
+            2.862
+          ],
+          [
+            "here",
+            2.862,
+            3.45
+          ],
+          [
+            "and",
+            3.45,
+            3.6
+          ],
+          [
+            "be",
+            3.6,
+            3.787
+          ],
+          [
+            "miserable",
+            3.787,
+            4.325
+          ],
+          [
+            "with",
+            4.325,
+            4.5
+          ],
+          [
+            "us",
+            4.5,
+            5.125
+          ]
+        ]
+      },
+      {
+        "at": 22.78,
+        "speaker": "A",
+        "text": "I'm not miserable. You're the one who looks miserable.",
+        "file": "hour-away-06.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 3.4,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "3308f84cfbd3",
+        "words": [
+          [
+            "I'm",
+            0.15,
+            0.325
+          ],
+          [
+            "not",
+            0.325,
+            0.588
+          ],
+          [
+            "miserable",
+            0.588,
+            1.325
+          ],
+          [
+            "You're",
+            1.463,
+            1.613
+          ],
+          [
+            "the",
+            1.613,
+            1.7
+          ],
+          [
+            "one",
+            1.7,
+            1.9
+          ],
+          [
+            "who",
+            1.9,
+            2.05
+          ],
+          [
+            "looks",
+            2.05,
+            2.312
+          ],
+          [
+            "miserable",
+            2.312,
+            3.2
+          ]
+        ]
+      },
+      {
+        "at": 26.58,
+        "speaker": "B",
+        "text": "Your commitment to this place fascinates me. Neither of us wants to be here.",
+        "file": "hour-away-07.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.99,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7319f2af2f64",
+        "words": [
+          [
+            "Your",
+            0.15,
+            0.35
+          ],
+          [
+            "commitment",
+            0.35,
+            0.875
+          ],
+          [
+            "to",
+            0.875,
+            1.0
+          ],
+          [
+            "this",
+            1.0,
+            1.2
+          ],
+          [
+            "place",
+            1.2,
+            1.662
+          ],
+          [
+            "fascinates",
+            1.662,
+            2.35
+          ],
+          [
+            "me",
+            2.35,
+            2.8
+          ],
+          [
+            "Neither",
+            2.913,
+            3.275
+          ],
+          [
+            "of",
+            3.275,
+            3.387
+          ],
+          [
+            "us",
+            3.387,
+            3.575
+          ],
+          [
+            "wants",
+            3.575,
+            3.85
+          ],
+          [
+            "to",
+            3.85,
+            3.95
+          ],
+          [
+            "be",
+            3.95,
+            4.15
+          ],
+          [
+            "here",
+            4.15,
+            4.8
+          ]
+        ]
+      },
+      {
+        "at": 31.97,
+        "speaker": "A",
+        "text": "Speak for yourself. I chose this place. It's the best team I've ever worked with.",
+        "file": "hour-away-08.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 5.33,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d3b742f28299",
+        "words": [
+          [
+            "Speak",
+            0.15,
+            0.45
+          ],
+          [
+            "for",
+            0.45,
+            0.575
+          ],
+          [
+            "yourself",
+            0.575,
+            1.4
+          ],
+          [
+            "I",
+            1.5,
+            1.663
+          ],
+          [
+            "chose",
+            1.663,
+            2.0
+          ],
+          [
+            "this",
+            2.0,
+            2.212
+          ],
+          [
+            "place",
+            2.212,
+            2.85
+          ],
+          [
+            "It's",
+            2.95,
+            3.137
+          ],
+          [
+            "the",
+            3.137,
+            3.225
+          ],
+          [
+            "best",
+            3.225,
+            3.512
+          ],
+          [
+            "team",
+            3.512,
+            3.812
+          ],
+          [
+            "I've",
+            3.812,
+            4.013
+          ],
+          [
+            "ever",
+            4.013,
+            4.3
+          ],
+          [
+            "worked",
+            4.3,
+            4.625
+          ],
+          [
+            "with",
+            4.625,
+            5.15
+          ]
+        ]
+      },
+      {
+        "at": 37.69,
+        "speaker": "B",
+        "text": "I complain about waking up at seven thirty, and you casually say you've been up since four forty-five.",
+        "file": "hour-away-09.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 6.56,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7ab50530a29f",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.275
+          ],
+          [
+            "complain",
+            0.275,
+            0.85
+          ],
+          [
+            "about",
+            0.85,
+            1.175
+          ],
+          [
+            "waking",
+            1.175,
+            1.525
+          ],
+          [
+            "up",
+            1.525,
+            1.725
+          ],
+          [
+            "at",
+            1.725,
+            1.887
+          ],
+          [
+            "seven",
+            1.887,
+            2.262
+          ],
+          [
+            "thirty",
+            2.262,
+            2.975
+          ],
+          [
+            "and",
+            3.075,
+            3.188
+          ],
+          [
+            "you",
+            3.188,
+            3.312
+          ],
+          [
+            "casually",
+            3.312,
+            3.837
+          ],
+          [
+            "say",
+            3.837,
+            4.175
+          ],
+          [
+            "you've",
+            4.175,
+            4.325
+          ],
+          [
+            "been",
+            4.325,
+            4.5
+          ],
+          [
+            "up",
+            4.5,
+            4.712
+          ],
+          [
+            "since",
+            4.712,
+            5.013
+          ],
+          [
+            "four",
+            5.013,
+            5.287
+          ],
+          [
+            "forty-five",
+            5.287,
+            6.375
+          ]
+        ]
+      },
+      {
+        "at": 44.65,
+        "speaker": "A",
+        "text": "I like the quiet roads. I listen to a book and watch the sun come up.",
+        "file": "hour-away-10.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.7,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "8e0934c8410a",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.275
+          ],
+          [
+            "like",
+            0.275,
+            0.488
+          ],
+          [
+            "the",
+            0.488,
+            0.575
+          ],
+          [
+            "quiet",
+            0.575,
+            1.0
+          ],
+          [
+            "roads",
+            1.0,
+            1.725
+          ],
+          [
+            "I",
+            1.85,
+            2.0
+          ],
+          [
+            "listen",
+            2.0,
+            2.325
+          ],
+          [
+            "to",
+            2.325,
+            2.45
+          ],
+          [
+            "a",
+            2.45,
+            2.562
+          ],
+          [
+            "book",
+            2.562,
+            2.9
+          ],
+          [
+            "and",
+            2.9,
+            3.025
+          ],
+          [
+            "watch",
+            3.025,
+            3.35
+          ],
+          [
+            "the",
+            3.35,
+            3.487
+          ],
+          [
+            "sun",
+            3.487,
+            3.775
+          ],
+          [
+            "come",
+            3.775,
+            4.0
+          ],
+          [
+            "up",
+            4.0,
+            4.525
+          ]
+        ]
+      },
+      {
+        "at": 49.75,
+        "speaker": "B",
+        "text": "For what? We answer emails and update spreadsheets. We're not launching a satellite.",
+        "file": "hour-away-11.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 5.62,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b30b74e337d9",
+        "words": [
+          [
+            "For",
+            0.15,
+            0.312
+          ],
+          [
+            "what",
+            0.312,
+            0.725
+          ],
+          [
+            "We",
+            0.8,
+            0.95
+          ],
+          [
+            "answer",
+            0.95,
+            1.338
+          ],
+          [
+            "emails",
+            1.338,
+            1.85
+          ],
+          [
+            "and",
+            1.85,
+            2.012
+          ],
+          [
+            "update",
+            2.012,
+            2.475
+          ],
+          [
+            "spreadsheets",
+            2.475,
+            3.5
+          ],
+          [
+            "We're",
+            3.6,
+            3.737
+          ],
+          [
+            "not",
+            3.737,
+            3.95
+          ],
+          [
+            "launching",
+            3.95,
+            4.425
+          ],
+          [
+            "a",
+            4.425,
+            4.537
+          ],
+          [
+            "satellite",
+            4.537,
+            5.425
+          ]
+        ]
+      },
+      {
+        "at": 55.77,
+        "speaker": "A",
+        "text": "Maybe not. But the people who read those spreadsheets still need them done right.",
+        "file": "hour-away-12.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 4.88,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "436588adfa4b",
+        "words": [
+          [
+            "Maybe",
+            0.15,
+            0.45
+          ],
+          [
+            "not",
+            0.45,
+            1.075
+          ],
+          [
+            "But",
+            1.175,
+            1.312
+          ],
+          [
+            "the",
+            1.312,
+            1.4
+          ],
+          [
+            "people",
+            1.4,
+            1.737
+          ],
+          [
+            "who",
+            1.737,
+            1.887
+          ],
+          [
+            "read",
+            1.887,
+            2.15
+          ],
+          [
+            "those",
+            2.15,
+            2.375
+          ],
+          [
+            "spreadsheets",
+            2.375,
+            3.012
+          ],
+          [
+            "still",
+            3.012,
+            3.3
+          ],
+          [
+            "need",
+            3.3,
+            3.575
+          ],
+          [
+            "them",
+            3.575,
+            3.775
+          ],
+          [
+            "done",
+            3.775,
+            4.062
+          ],
+          [
+            "right",
+            4.062,
+            4.7
+          ]
+        ]
+      },
+      {
+        "at": 61.05,
+        "speaker": "B",
+        "text": "And you know way too much about the traffic in three different counties.",
+        "file": "hour-away-13.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.68,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e53dfa13ac79",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.263
+          ],
+          [
+            "you",
+            0.263,
+            0.375
+          ],
+          [
+            "know",
+            0.375,
+            0.663
+          ],
+          [
+            "way",
+            0.663,
+            0.95
+          ],
+          [
+            "too",
+            0.95,
+            1.2
+          ],
+          [
+            "much",
+            1.2,
+            1.5
+          ],
+          [
+            "about",
+            1.5,
+            1.788
+          ],
+          [
+            "the",
+            1.788,
+            1.875
+          ],
+          [
+            "traffic",
+            1.875,
+            2.675
+          ],
+          [
+            "in",
+            2.675,
+            2.875
+          ],
+          [
+            "three",
+            2.875,
+            3.2
+          ],
+          [
+            "different",
+            3.2,
+            3.525
+          ],
+          [
+            "counties",
+            3.525,
+            4.475
+          ]
+        ]
+      },
+      {
+        "at": 66.13,
+        "speaker": "A",
+        "text": "If I leave before quarter past six, I miss the construction on the highway. That's just planning.",
+        "file": "hour-away-14.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 6.37,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "1d443dda1f20",
+        "words": [
+          [
+            "If",
+            0.15,
+            0.287
+          ],
+          [
+            "I",
+            0.287,
+            0.438
+          ],
+          [
+            "leave",
+            0.438,
+            0.775
+          ],
+          [
+            "before",
+            0.775,
+            1.125
+          ],
+          [
+            "quarter",
+            1.125,
+            1.525
+          ],
+          [
+            "past",
+            1.525,
+            1.863
+          ],
+          [
+            "six",
+            1.863,
+            2.375
+          ],
+          [
+            "I",
+            2.45,
+            2.612
+          ],
+          [
+            "miss",
+            2.612,
+            2.85
+          ],
+          [
+            "the",
+            2.85,
+            2.95
+          ],
+          [
+            "construction",
+            2.95,
+            3.587
+          ],
+          [
+            "on",
+            3.587,
+            3.712
+          ],
+          [
+            "the",
+            3.712,
+            3.8
+          ],
+          [
+            "highway",
+            3.8,
+            4.6
+          ],
+          [
+            "That's",
+            4.763,
+            5.1
+          ],
+          [
+            "just",
+            5.1,
+            5.337
+          ],
+          [
+            "planning",
+            5.337,
+            6.175
+          ]
+        ]
+      },
+      {
+        "at": 72.9,
+        "speaker": "B",
+        "text": "After that, you describe it like a supply chain. Make a left at the donut shop.",
+        "file": "hour-away-15.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 5.72,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "810e6aa1bb2f",
+        "words": [
+          [
+            "After",
+            0.15,
+            0.475
+          ],
+          [
+            "that",
+            0.475,
+            0.875
+          ],
+          [
+            "you",
+            0.95,
+            1.075
+          ],
+          [
+            "describe",
+            1.075,
+            1.65
+          ],
+          [
+            "it",
+            1.65,
+            1.8
+          ],
+          [
+            "like",
+            1.8,
+            1.988
+          ],
+          [
+            "a",
+            1.988,
+            2.087
+          ],
+          [
+            "supply",
+            2.087,
+            2.6
+          ],
+          [
+            "chain",
+            2.6,
+            3.3
+          ],
+          [
+            "Make",
+            3.4,
+            3.587
+          ],
+          [
+            "a",
+            3.587,
+            3.688
+          ],
+          [
+            "left",
+            3.688,
+            4.15
+          ],
+          [
+            "at",
+            4.15,
+            4.25
+          ],
+          [
+            "the",
+            4.25,
+            4.388
+          ],
+          [
+            "donut",
+            4.388,
+            4.875
+          ],
+          [
+            "shop",
+            4.875,
+            5.525
+          ]
+        ]
+      },
+      {
+        "at": 79.01,
+        "speaker": "A",
+        "text": "It's a good donut shop. I'd bring you one, if you said please.",
+        "file": "hour-away-16.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "pause_after": 0.8,
+        "dur": 4.15,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "14946f1669cd",
+        "words": [
+          [
+            "It's",
+            0.15,
+            0.312
+          ],
+          [
+            "a",
+            0.312,
+            0.375
+          ],
+          [
+            "good",
+            0.375,
+            0.612
+          ],
+          [
+            "donut",
+            0.612,
+            1.062
+          ],
+          [
+            "shop",
+            1.062,
+            1.65
+          ],
+          [
+            "I'd",
+            1.775,
+            1.975
+          ],
+          [
+            "bring",
+            1.975,
+            2.225
+          ],
+          [
+            "you",
+            2.225,
+            2.388
+          ],
+          [
+            "one",
+            2.388,
+            2.625
+          ],
+          [
+            "if",
+            2.663,
+            2.763
+          ],
+          [
+            "you",
+            2.763,
+            2.888
+          ],
+          [
+            "said",
+            2.888,
+            3.163
+          ],
+          [
+            "please",
+            3.163,
+            3.975
+          ]
+        ]
+      },
+      {
+        "at": 84.36,
+        "speaker": "B",
+        "text": "Imagine a terrible day at work, then sitting in your car another hour, thinking about it.",
+        "file": "hour-away-17.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 6.01,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "dac0fc798494",
+        "words": [
+          [
+            "Imagine",
+            0.15,
+            0.688
+          ],
+          [
+            "a",
+            0.688,
+            0.812
+          ],
+          [
+            "terrible",
+            0.812,
+            1.312
+          ],
+          [
+            "day",
+            1.312,
+            1.575
+          ],
+          [
+            "at",
+            1.575,
+            1.737
+          ],
+          [
+            "work",
+            1.737,
+            2.35
+          ],
+          [
+            "then",
+            2.45,
+            2.688
+          ],
+          [
+            "sitting",
+            2.688,
+            3.05
+          ],
+          [
+            "in",
+            3.05,
+            3.175
+          ],
+          [
+            "your",
+            3.175,
+            3.387
+          ],
+          [
+            "car",
+            3.387,
+            3.675
+          ],
+          [
+            "another",
+            3.675,
+            4.038
+          ],
+          [
+            "hour",
+            4.038,
+            4.5
+          ],
+          [
+            "thinking",
+            4.613,
+            4.975
+          ],
+          [
+            "about",
+            4.975,
+            5.325
+          ],
+          [
+            "it",
+            5.325,
+            5.825
+          ]
+        ]
+      },
+      {
+        "at": 90.83,
+        "speaker": "A",
+        "text": "That hour is the best part. By the time I get home, I've forgiven everybody.",
+        "file": "hour-away-18.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "relief"
+        ],
+        "dur": 5.3,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "57830545e670",
+        "words": [
+          [
+            "That",
+            0.15,
+            0.412
+          ],
+          [
+            "hour",
+            0.412,
+            0.775
+          ],
+          [
+            "is",
+            0.775,
+            0.925
+          ],
+          [
+            "the",
+            0.925,
+            1.05
+          ],
+          [
+            "best",
+            1.05,
+            1.35
+          ],
+          [
+            "part",
+            1.35,
+            1.975
+          ],
+          [
+            "By",
+            2.1,
+            2.262
+          ],
+          [
+            "the",
+            2.262,
+            2.35
+          ],
+          [
+            "time",
+            2.35,
+            2.637
+          ],
+          [
+            "I",
+            2.637,
+            2.775
+          ],
+          [
+            "get",
+            2.775,
+            2.95
+          ],
+          [
+            "home",
+            2.95,
+            3.45
+          ],
+          [
+            "I've",
+            3.55,
+            3.75
+          ],
+          [
+            "forgiven",
+            3.75,
+            4.213
+          ],
+          [
+            "everybody",
+            4.213,
+            5.125
+          ]
+        ]
+      },
+      {
+        "at": 96.53,
+        "speaker": "B",
+        "text": "Or gotten angry again, thought about quitting, and started dreading tomorrow.",
+        "file": "hour-away-19.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 5.17,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "f78a9fa58587",
+        "words": [
+          [
+            "Or",
+            0.15,
+            0.275
+          ],
+          [
+            "gotten",
+            0.275,
+            0.637
+          ],
+          [
+            "angry",
+            0.637,
+            1.025
+          ],
+          [
+            "again",
+            1.025,
+            1.575
+          ],
+          [
+            "thought",
+            1.688,
+            1.938
+          ],
+          [
+            "about",
+            1.938,
+            2.262
+          ],
+          [
+            "quitting",
+            2.262,
+            2.925
+          ],
+          [
+            "and",
+            3.025,
+            3.162
+          ],
+          [
+            "started",
+            3.162,
+            3.688
+          ],
+          [
+            "dreading",
+            3.688,
+            4.125
+          ],
+          [
+            "tomorrow",
+            4.125,
+            4.975
+          ]
+        ]
+      },
+      {
+        "at": 102.1,
+        "speaker": "A",
+        "text": "Sometimes. Then I'm ready for tomorrow, and I walk in the door calm.",
+        "file": "hour-away-20.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 4.52,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b9880fd35d2b",
+        "words": [
+          [
+            "Sometimes",
+            0.15,
+            1.125
+          ],
+          [
+            "Then",
+            1.262,
+            1.412
+          ],
+          [
+            "I'm",
+            1.412,
+            1.6
+          ],
+          [
+            "ready",
+            1.6,
+            1.85
+          ],
+          [
+            "for",
+            1.85,
+            1.975
+          ],
+          [
+            "tomorrow",
+            1.975,
+            2.55
+          ],
+          [
+            "and",
+            2.587,
+            2.688
+          ],
+          [
+            "I",
+            2.688,
+            2.837
+          ],
+          [
+            "walk",
+            2.837,
+            3.137
+          ],
+          [
+            "in",
+            3.137,
+            3.212
+          ],
+          [
+            "the",
+            3.212,
+            3.3
+          ],
+          [
+            "door",
+            3.3,
+            3.562
+          ],
+          [
+            "calm",
+            3.562,
+            4.325
+          ]
+        ]
+      },
+      {
+        "at": 107.02,
+        "speaker": "B",
+        "text": "Meanwhile, I'm home in my pajamas eating dinner before you've left the parking lot.",
+        "file": "hour-away-21.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 5.56,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "73d4356be570",
+        "words": [
+          [
+            "Meanwhile",
+            0.15,
+            0.725
+          ],
+          [
+            "I'm",
+            0.8,
+            1.0
+          ],
+          [
+            "home",
+            1.0,
+            1.4
+          ],
+          [
+            "in",
+            1.4,
+            1.487
+          ],
+          [
+            "my",
+            1.487,
+            1.65
+          ],
+          [
+            "pajamas",
+            1.65,
+            2.312
+          ],
+          [
+            "eating",
+            2.312,
+            2.712
+          ],
+          [
+            "dinner",
+            2.712,
+            3.325
+          ],
+          [
+            "before",
+            3.325,
+            3.7
+          ],
+          [
+            "you've",
+            3.7,
+            3.9
+          ],
+          [
+            "left",
+            3.9,
+            4.15
+          ],
+          [
+            "the",
+            4.15,
+            4.263
+          ],
+          [
+            "parking",
+            4.263,
+            4.75
+          ],
+          [
+            "lot",
+            4.75,
+            5.375
+          ]
+        ]
+      },
+      {
+        "at": 112.97,
+        "speaker": "A",
+        "text": "And still bringing today's problems to the table. I leave mine on the highway.",
+        "file": "hour-away-22.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 5.02,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "032cda784f89",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.275
+          ],
+          [
+            "still",
+            0.275,
+            0.55
+          ],
+          [
+            "bringing",
+            0.55,
+            0.875
+          ],
+          [
+            "today's",
+            0.875,
+            1.287
+          ],
+          [
+            "problems",
+            1.287,
+            1.85
+          ],
+          [
+            "to",
+            1.85,
+            1.937
+          ],
+          [
+            "the",
+            1.937,
+            2.038
+          ],
+          [
+            "table",
+            2.038,
+            2.775
+          ],
+          [
+            "I",
+            2.913,
+            3.1
+          ],
+          [
+            "leave",
+            3.1,
+            3.413
+          ],
+          [
+            "mine",
+            3.413,
+            3.763
+          ],
+          [
+            "on",
+            3.763,
+            3.862
+          ],
+          [
+            "the",
+            3.862,
+            3.95
+          ],
+          [
+            "highway",
+            3.95,
+            4.825
+          ]
+        ]
+      }
+    ],
+    "set": "convo",
+    "scene": "railway-end",
+    "cup": "B",
+    "sip_lines": [
+      16
+    ],
+    "sips": [
+      79.36
+    ]
+  },
+  "seo_title": "Why My Coworker Drives an Hour to Work Here",
+  "pinned_comment": "How long is your drive to work, and do you secretly love it?",
+  "scenes": [],
+  "hashtags": [
+    "#relatable",
+    "#funny",
+    "#work"
+  ],
+  "upload_meta": {
+    "title": "Why My Coworker Drives an Hour to Work Here",
+    "description": "A coworker mocks your hour-long drive to work. The calm answer: you chose this place, and the drive home is where you leave the day behind. #relatable #funny #work",
+    "tags": [
+      "relatable",
+      "funny",
+      "work",
+      "commute"
+    ],
+    "pinned_comment": "How long is your drive to work, and do you secretly love it?"
+  },
+  "description": "A coworker mocks your hour-long drive to work. The calm answer: you chose this place, and the drive home is where you leave the day behind. #relatable #funny #work"
+}

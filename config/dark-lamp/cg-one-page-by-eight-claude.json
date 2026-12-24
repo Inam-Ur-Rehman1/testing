@@ -1,0 +1,215 @@
+{
+  "id": "cg-one-page-by-eight-claude",
+  "short": "one-page",
+  "original": {
+    "assigned_by": "gemini",
+    "at": "2026-12-22T23:10+05:00",
+    "seconds": [
+      118,
+      122
+    ],
+    "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+    "adapted_from": {
+      "id": "Dgx39MjSlqE",
+      "platform": "instagram",
+      "creator": "@davi87dp",
+      "seconds": 84.17,
+      "note": "a one-person talking-head monologue; its beats (the printer you need every 2.5 years, the worst-timed deadline, the smart home that cannot make paper, texting people for a printer without a hello, no ink / no Wi-Fi since 2018, the one working printer 55 minutes away, the vow to buy one, see you in 2.5 years) are kept in order and rewritten as a two-person dialogue in our own words"
+    }
+  },
+  "seconds": 120.0,
+  "title": "ONE PAGE BY EIGHT",
+  "seo_title": "The Midnight Printer Run That Saved a Friendship",
+  "description": "One form, due at eight, and the only working printer belongs to the friend he stopped calling. A midnight drive turns into the hello he owed. #friendship #adulting #relatable",
+  "hashtags": [
+    "#friendship",
+    "#adulting",
+    "#relatable"
+  ],
+  "tags": [
+    "friendship",
+    "adulting",
+    "relatable",
+    "old friends"
+  ],
+  "pinned_comment": "Who do you only text when something breaks?",
+  "music": {
+    "official": true,
+    "seed": 2209
+  },
+  "set": "printer",
+  "cup": "B",
+  "sip_lines": [
+    15
+  ],
+  "accent": [
+    "page",
+    "eight",
+    "printer",
+    "hello",
+    "hurts",
+    "first",
+    "friend",
+    "Tuesday",
+    "warm"
+  ],
+  "lines": [
+    [
+      "A",
+      "One page. Printed, signed and handed in by eight tomorrow.",
+      [
+        "lookdown"
+      ]
+    ],
+    [
+      "B",
+      "Midnight on a Sunday, and you drove fifty-five minutes for one page?",
+      []
+    ],
+    [
+      "A",
+      "For this page. My new job doesn't start until they hold it.",
+      [
+        "protest"
+      ]
+    ],
+    [
+      "B",
+      "It's on your phone. Why can't they take the phone?",
+      []
+    ],
+    [
+      "A",
+      "That office trusts paper more than people. I can't argue tonight.",
+      [
+        "sigh"
+      ]
+    ],
+    [
+      "B",
+      "Your TV talks to the internet. Your lights listen. No printer?",
+      []
+    ],
+    [
+      "A",
+      "I texted eight people. Five don't own one. Two have no ink.",
+      []
+    ],
+    [
+      "B",
+      "And number eight?",
+      []
+    ],
+    [
+      "A",
+      "Hasn't touched the Wi-Fi since twenty eighteen. So here I am.",
+      [
+        "smile"
+      ],
+      {
+        "caption": "Hasn't touched the Wi-Fi since 2018. So here I am."
+      }
+    ],
+    [
+      "B",
+      "Your text said, random question, do you have a printer. Not even a hello.",
+      []
+    ],
+    [
+      "A",
+      "It was an emergency. Tomorrow I'm buying my own printer.",
+      [
+        "protest"
+      ]
+    ],
+    [
+      "B",
+      "You said that two and a half years ago, at this desk.",
+      [
+        "calm"
+      ]
+    ],
+    [
+      "A",
+      "Then I'll buy it. It's only eighty dollars. No more midnight calls.",
+      []
+    ],
+    [
+      "B",
+      "That's what hurts. A printer is the only reason you ever call.",
+      []
+    ],
+    [
+      "A",
+      "You're right. Every month I didn't call, it got harder.",
+      [],
+      {
+        "pause_after": 1.0
+      }
+    ],
+    [
+      "B",
+      "So you waited for an emergency. Emergencies don't need an apology.",
+      [
+        "calm"
+      ]
+    ],
+    [
+      "A",
+      "You were the first one I texted. The other eight were in case you said no.",
+      [
+        "tear"
+      ],
+      {
+        "pause_after": 0.8
+      }
+    ],
+    [
+      "B",
+      "Then why write random question, instead of that?",
+      [
+        "calm"
+      ]
+    ],
+    [
+      "A",
+      "Asking for a printer felt easier than asking for my friend back.",
+      [
+        "sad"
+      ]
+    ],
+    [
+      "B",
+      "No printer? What about the next emergency?",
+      [
+        "calm"
+      ]
+    ],
+    [
+      "A",
+      "So no printer. I'll drive here every Tuesday afternoon, with nothing to print.",
+      [
+        "lookup"
+      ]
+    ],
+    [
+      "B",
+      "Every Tuesday? Nothing is due on a Tuesday afternoon.",
+      []
+    ],
+    [
+      "A",
+      "That's the point. No deadlines. Just the drive, and I say hello first.",
+      [
+        "smile"
+      ]
+    ],
+    [
+      "B",
+      "Done. One page, still warm. See you Tuesday, not in two and a half years.",
+      [
+        "relief"
+      ]
+    ]
+  ]
+}

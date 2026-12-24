@@ -3,7 +3,7 @@
 import type { VideoSpec } from "../../types";
 
 export const RACE_LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine",
-  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes", "snake-pit", "trust-boulder", "life-boulder", "crushing-room", "one-bar", "cave", "study-haters", "fire", "ice-bath", "fake-friend", "comfort-climb", "pushup-500", "work-smart", "axe-sharpening", "underground-escape", "cg-20-second-rule", "cg-deep-foundation", "cg-the-tiny-crack", "cg-biosphere-stress-wood", "cg-heavy-reps", "escalator-vs-stairs", "cg-drop-the-rope", "cg-who-clapped-when-you-fell", "lift-the-gate", "cg-office-two-coins", "cg-zeigarnik-start", "cg-nobody-checks-claude", "cg-parkinsons-timer", "cg-phone-only-rings-claude", "cg-parents-fighting-claude", "cg-always-sorry-first-claude", "cg-first-year-without-him-claude", "cg-stopped-asking-help-claude", "cg-talking-to-future-self-claude", "cg-losing-someone-claude"] as const;
+  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes", "snake-pit", "trust-boulder", "life-boulder", "crushing-room", "one-bar", "cave", "study-haters", "fire", "ice-bath", "fake-friend", "comfort-climb", "pushup-500", "work-smart", "axe-sharpening", "underground-escape", "cg-20-second-rule", "cg-deep-foundation", "cg-the-tiny-crack", "cg-biosphere-stress-wood", "cg-heavy-reps", "escalator-vs-stairs", "cg-drop-the-rope", "cg-who-clapped-when-you-fell", "lift-the-gate", "cg-office-two-coins", "cg-zeigarnik-start", "cg-nobody-checks-claude", "cg-parkinsons-timer", "cg-phone-only-rings-claude", "cg-parents-fighting-claude", "cg-always-sorry-first-claude", "cg-first-year-without-him-claude", "cg-stopped-asking-help-claude", "cg-talking-to-future-self-claude", "cg-losing-someone-claude", "cg-one-page-by-eight-claude", "cg-early-to-the-gate-claude", "cg-choosing-carefully-claude", "cg-not-a-runner-claude", "cg-simple-until-the-hotel-claude", "cg-none-of-my-business-claude", "cg-one-clear-sentence-claude", "cg-four-hours-left-claude", "cg-six-times-claude", "cg-long-story-short-claude", "cg-hour-away-claude"] as const;
 // moving races: the camera follows the race, labels ride above the heads; stationary challenges: the Zone A scoreboard
 export type RaceLayout = (typeof RACE_LAYOUTS)[number];
 export const MOVING: readonly RaceLayout[] = ["rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine", "build-with-haters"];
@@ -43,12 +43,13 @@ export type RaceSpec = {
   false_peak?: number; // mountain: seconds when the leader hits the false peak
   weather?: Weather; // base weather
   resets?: RaceReset[]; // attention resets between the beats (the generator keeps a reset at least every 4 s)
-  music?: { seed?: number; track?: string; loop_s?: number }; // loop_s: where the cached track's music ends (its silent tail is skipped when a > 30 s video plays it twice); track = a cached ElevenLabs file in public/audio (race-track-N.mp3); none → procedural synth
+  music?: { seed?: number; track?: string; loop_s?: number; official?: boolean }; // loop_s: where the cached track's music ends (its silent tail is skipped when a > 30 s video plays it twice); track = a cached ElevenLabs file in public/audio (race-track-N.mp3); none → procedural synth
   trim?: [number, number, number]; // reference-led pins only: tighten one low-action stretch — scene seconds [from, to] play `cut` s faster (eased), everything after moves earlier (owner, Dec 10 2026)
   camera_keys?: [number, number, number, number][]; // reference-led pins only (owner via Gemini/Codex, Dec 10 2026): source-verified push-ins as [t s, z, scene x, scene y] keys, eased; z 1 at (540, 850) = the wide shot. Auto-rotation never has them (1× fixed)
   open_hit?: number; // volume of the frame-0 deep hit (default OPEN_HIT.volume 0.9)
   accent?: string[]; // dark-lamp dialogues: subtitle words shown in warm amber once spoken
-  set?: "option7" | "playroom" | "alone"; // "playroom" (#7, Dec 22 2026): a kid and his grown-up self standing in a dark playroom, a CoachFlow felt banner, the wishing star as a third voice; dark-lamp dialogues: the owner's Option 7 basement (Dec 21 2026, 2:46 PM PKT): seated side-on across a desk, green pendant, brass CoachFlow plaque
+  scene?: "fog-boat" | "unfinished-bridge" | "dead-bus" | "stepwell" | "snow-lamp" | "water-tower" | "lighthouse" | "railway-end"; // set "convo" only: which of the owner's 8 "Two Person Convo Scenes" backgrounds (Outdoor.tsx)
+  set?: "option7" | "playroom" | "alone" | "printer" | "gate" | "kitchen" | "runner" | "hotel" | "arcade" | "diner" | "deadline" | "family" | "convo"; // "convo" (#18+, owner VISUAL SPLIT Dec 23 2026, 12:35 PM PKT): the same seated stickman pair cross-legged in one of the 8 owner backgrounds (race.scene), a lantern between them, CoachFlow built into the scene; "family" (#17, Dec 23 2026): the family dining room after a birthday dinner, the Option 7 seating, a "The CoachFlow Family" house sign, a portrait gallery and a sideboard with cake and balloons, one of which pops at the end; "deadline" (#16, Dec 23 2026): the hero's spotless study before a deadline, the Option 7 seating, a CoachFlow plan board, a crossed-out calendar and a monitor whose blank page fills at the end; "diner" (#15, Dec 23 2026): a late-night diner, the Option 7 seating, a CoachFlow menu board, a night window whose neon flips from OPEN to CLOSED at the end and the counter with a pie case; "arcade" (#14, Dec 23 2026): the hero's den at night, the Option 7 seating, a neon CoachFlow sign, a record shelf and the retro arcade cabinet that asks for player 2 at the end; "hotel" (#13, Dec 23 2026): a tired budget hotel room at night, the Option 7 seating at the room's little table, a CoachFlow welcome screen on the wall TV, a pool-tiled bathroom under a buzzing tube light that dies at the end, a floral bedspread; "runner" (#12, Dec 23 2026): the runner friend's flat before dawn, the Option 7 seating at the dining table, a CoachFlow race bib, medals, a rainy window and a front door whose bell rings at the end; "kitchen" (#11, Dec 23 2026): a small apartment kitchen at night, the Option 7 seating at the kitchen table, a CoachFlow chalkboard, a pot on the stove and a timer that rings at the end; "gate" (#10, Dec 23 2026): an airport gate before dawn, the Option 7 seating at a cafe table, a CoachFlow departures board and a plane at the window; "printer" (#9, Dec 22 2026): the friend's home office at midnight, the Option 7 seating with an inkjet on the filing cabinet and a wall clock; // "playroom" (#7, Dec 22 2026): a kid and his grown-up self standing in a dark playroom, a CoachFlow felt banner, the wishing star as a third voice; dark-lamp dialogues: the owner's Option 7 basement (Dec 21 2026, 2:46 PM PKT): seated side-on across a desk, green pendant, brass CoachFlow plaque
   cup?: "A" | "B"; // Option 7 / playroom: who sits next to the plain mug (that figure sips only while the other one speaks)
   sips?: number[]; // Option 7: seconds each sip starts (1–5, scripts/dark-lamp-fixture.py places them inside the other speaker's lines)
   master_trim_db?: number; // optional measured post-limiter trim for a reviewed fixture, between -1 and 1 dB
@@ -169,6 +170,17 @@ export const CAM_STYLE: Record<RaceLayout, CamStyle> = {
   "cg-first-year-without-him-claude": FIXED_WIDE,
   "cg-talking-to-future-self-claude": FIXED_WIDE,
   "cg-losing-someone-claude": FIXED_WIDE,
+  "cg-one-page-by-eight-claude": FIXED_WIDE,
+  "cg-early-to-the-gate-claude": FIXED_WIDE,
+  "cg-choosing-carefully-claude": FIXED_WIDE,
+  "cg-not-a-runner-claude": FIXED_WIDE,
+  "cg-simple-until-the-hotel-claude": FIXED_WIDE,
+  "cg-none-of-my-business-claude": FIXED_WIDE,
+  "cg-one-clear-sentence-claude": FIXED_WIDE,
+  "cg-four-hours-left-claude": FIXED_WIDE,
+  "cg-six-times-claude": FIXED_WIDE,
+  "cg-long-story-short-claude": FIXED_WIDE,
+  "cg-hour-away-claude": FIXED_WIDE,
   "cg-stopped-asking-help-claude": FIXED_WIDE,
   "cg-heavy-reps": FIXED_WIDE,
 };

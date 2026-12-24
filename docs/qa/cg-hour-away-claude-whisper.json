@@ -1,0 +1,117 @@
+{
+  "id": "cg-hour-away-claude",
+  "source": "per-clip",
+  "model": "faster-whisper small.en int8",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "text": "You live an hour from this job. Why do you even work here?"
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "text": "Good morning to you too. I like it here."
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "text": "Did you not pass any other jobs on your way over?"
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "text": "I passed a few. Three towns, two shopping centers, a hospital."
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "text": "about 400 businesses just to come here and be miserable with us."
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "text": "I'm not miserable. You're the one who looks miserable."
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "text": "Your commitment to this place fascinates me. Neither of us wants to be here."
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "text": "Speak for yourself. I chose this place. It's the best team I've ever worked with."
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "text": "I complain about waking up at 7.30 and you casually say you've been up since 4.45."
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "text": "I like the quiet roads. I listen to a book and watch the sun come up."
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "text": "For what, we answer emails and update spreadsheets. We're not launching a satellite."
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "text": "Maybe not, but the people who read those spreadsheets still need them done right."
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "text": "and you know way too much about the traffic in three different counties."
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "text": "If I leave before quarter past six, I miss the construction on the highway. That's just planning."
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "text": "After that you describe it like a supply chain make a left at the donut shop"
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "text": "It's a good donut shop. I'd bring you one if you said please."
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "text": "Imagine a terrible day at work, then sitting in your car another hour, thinking about it."
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "text": "That hour is the best part. By the time I get home, I've forgiven everybody."
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "text": "or gotten angry again, thought about quitting and started dreading tomorrow."
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "text": "Sometimes, then I'm ready for tomorrow and I walk in the door calm."
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "text": "Meanwhile, I'm home in my pajamas eating dinner before you've left the parking lot."
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "text": "and still bringing today's problems to the table, I leave mine on the highway."
+    }
+  ]
+}

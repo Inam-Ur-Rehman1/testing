@@ -61,9 +61,10 @@ for (const [i, video] of list.entries()) {
   // Normalize loudness for TikTok/Reels (-14 LUFS); the video stream is copied untouched. With a full ffmpeg (the workflows
   // install one) the mix is also low-passed at 16 kHz and brick-wall limited at -4 dBFS after loudnorm: the AAC encoder
   // pushed bright synth hats up to +4.8 dBFS (2026-12-04 measurement), and this keeps every decoded peak ≤ -1 dBFS.
-  // Remotion's bundled ffmpeg has no lowpass / alimiter, so it keeps the plain loudnorm.
+  // Remotion's bundled ffmpeg has no lowpass / alimiter, so it keeps the plain loudnorm. The final AAC is 256 kbps stereo
+  // 48 kHz (owner master spec, Dec 22 2026, 6:25 PM PKT).
   const [bin, pre] = FULL_FFMPEG ? ["ffmpeg", []] : ["npx", ["remotion", "ffmpeg"]];
-  execFileSync(bin, [...pre, "-y", "-loglevel", "error", "-i", raw, "-c:v", "copy", "-af", audioFilter, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], { stdio: "inherit" });
+  execFileSync(bin, [...pre, "-y", "-loglevel", "error", "-i", raw, "-c:v", "copy", "-af", audioFilter, "-ar", "48000", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", out], { stdio: "inherit" });
   fs.rmSync(raw);
   console.log(`[${i + 1}/${list.length}] ${video.id} → ${out} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
 }

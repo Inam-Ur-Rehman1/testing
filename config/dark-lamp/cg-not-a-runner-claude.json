@@ -1,0 +1,213 @@
+{
+ "id": "cg-not-a-runner-claude",
+ "short": "runner",
+ "original": {
+  "assigned_by": "gemini",
+  "at": "2026-12-22T23:10+05:00",
+  "seconds": [
+   118,
+   122
+  ],
+  "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+  "adapted_from": {
+   "id": "DbylFjNsVNs",
+   "platform": "instagram",
+   "creator": "@davi87dp",
+   "seconds": 79.25,
+   "note": "a one-person talking-head monologue; its beats (not getting into running however hard life gets, one hard life event and suddenly people train for a half marathon, I'll recover differently, dumped and up at 5:30 for eight miles in the rain vs dumped and ordering food, different methods, runners describe it like an ancient secret to happiness, it clears my head / my head is fine, it's my lungs, the first mile is the hardest / an easier mile is the one I don't run, the runner's high vs 45 minutes of runner's low, respect: a warm bed left at 6 a.m. on a Saturday, a tiny vest full of snacks, 14 miles for no clear reason, then a map uploaded of escaping nothing and returning to the same house, and if you ever see me running don't ask my pace, look behind me) are kept in order and rewritten as a two-person dialogue in our own words"
+  }
+ },
+ "seconds": 120.0,
+ "title": "NOT A RUNNER",
+ "seo_title": "Why I Will Never Get Into Running",
+ "description": "A friend found running after a breakup and wants you up at 5:30 tomorrow. The honest answer: get through it your own way, and respect the people who run. #running #relatable #funny",
+ "hashtags": [
+  "#running",
+  "#relatable",
+  "#funny"
+ ],
+ "tags": [
+  "running",
+  "relatable",
+  "funny",
+  "non runner"
+ ],
+ "pinned_comment": "Runner or proud non-runner, which one are you?",
+ "music": {
+  "official": true,
+  "seed": 2212
+ },
+ "set": "runner",
+ "cup": "B",
+ "sip_lines": [
+  16
+ ],
+ "accent": [
+  "running",
+  "recover",
+  "food",
+  "lungs",
+  "easier",
+  "soup",
+  "respect",
+  "map",
+  "chasing"
+ ],
+ "lines": [
+  [
+   "B",
+   "Rough month? Come running with me tomorrow. It honestly changed my life.",
+   []
+  ],
+  [
+   "A",
+   "Life can get as hard as it likes. I'm still not getting into running.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "That's exactly what I said before my first race.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "One hard thing happens, and suddenly people are training for a half marathon.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "Because it works. You should try it.",
+   []
+  ],
+  [
+   "A",
+   "Absolutely not. I'll recover a different way.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "After my breakup, I started running eight miles at five thirty, in the rain.",
+   []
+  ],
+  [
+   "A",
+   "After mine, I ordered food. We all have our methods.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "Running is different. It's a secret to happiness nobody told you about.",
+   []
+  ],
+  [
+   "A",
+   "Every runner says that. Like they found an ancient scroll in a cave.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "B",
+   "Just come once. It clears your head. That's all I'm asking.",
+   []
+  ],
+  [
+   "A",
+   "My head is fine. It's my lungs I'm worried about.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "Everyone knows the first mile is the hardest. Then it gets easier.",
+   []
+  ],
+  [
+   "A",
+   "I found an even easier mile. It's the one I don't run.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "I just hate picturing you stuck at home, sad, while the sun comes up.",
+   [
+    "sad"
+   ]
+  ],
+  [
+   "A",
+   "I'm not stuck. I'm resting on the couch, with soup. And I've heard runners talk about a high.",
+   [
+    "calm"
+   ],
+   {
+    "pause_after": 0.8
+   }
+  ],
+  [
+   "B",
+   "It's real. Around forty-five minutes in, everything just lifts.",
+   []
+  ],
+  [
+   "A",
+   "Forty-five minutes of lows, just to check? No thanks.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "B",
+   "Fine. But you have to admit, runners are committed.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "A",
+   "I respect it completely. You leave a warm bed at six on a Saturday. On purpose.",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "B",
+   "With my little vest full of snacks. Fourteen miles.",
+   []
+  ],
+  [
+   "A",
+   "For no clear reason. Then you come home and post a map of it.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "The map is the best part. It shows where I went.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "You ran in a circle back home. If you ever see me running, don't ask my pace. Check what's chasing me.",
+   [
+    "relief"
+   ]
+  ]
+ ]
+}

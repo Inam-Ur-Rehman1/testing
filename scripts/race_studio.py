@@ -57,7 +57,21 @@ REF_TEMPO = {("life-doesnt-get-easier", "I_NoDX7v3ms"): 1.35}
 # Original dialogue scripts assigned with their own target length (no reference video): ONLY the ids listed here may use
 # `"original"` instead of `"reference"`, and only inside the assigned range. cg-stopped-asking-help-claude = Gemini's Dec 21
 # 2026 4:19 PM PKT assignment (video #6, "Target length: ~90-95 s").
-ORIGINAL_RUNTIME = {"cg-stopped-asking-help-claude": (90.0, 95.0)}
+ORIGINAL_RUNTIME = {"cg-stopped-asking-help-claude": (90.0, 95.0),
+                    # #9–#13: the owner's Peak 120 s standard (Dec 22, 5:27 PM PKT)
+                    "cg-one-page-by-eight-claude": (118.0, 122.0),
+                    "cg-early-to-the-gate-claude": (118.0, 122.0),
+                    "cg-choosing-carefully-claude": (118.0, 122.0),
+                    "cg-not-a-runner-claude": (118.0, 122.0),
+                    "cg-simple-until-the-hotel-claude": (118.0, 122.0),
+                    # #14–#17: Meta Muse's FOR CLAUDE CODE queue (Dec 23), same standard
+                    "cg-none-of-my-business-claude": (118.0, 122.0),
+                    "cg-one-clear-sentence-claude": (118.0, 122.0),
+                    "cg-four-hours-left-claude": (118.0, 122.0),
+                    "cg-six-times-claude": (118.0, 122.0),
+                    # #18–#19: Meta Muse's Dec 24 FOR CLAUDE CODE queue, convo set (owner VISUAL SPLIT), same standard
+                    "cg-long-story-short-claude": (118.0, 122.0),
+                    "cg-hour-away-claude": (118.0, 122.0)}
 
 
 def _duration(x):
@@ -102,7 +116,7 @@ def sip_failures(video):
         return ["race.sips needs race.set \"option7\""] if r.get("sips") else []
     if r.get("set") == "alone":  # #8 (Dec 22): one figure on screen, the loved one only a voice from the phone: no mug, no sips
         return ["the alone set has no mug: race.sips must be empty"] if r.get("sips") else []
-    if r.get("set") not in ("option7", "playroom"):
+    if r.get("set") not in ("option7", "playroom", "printer", "gate", "kitchen", "runner", "hotel", "arcade", "diner", "deadline", "family", "convo"):  # #9 home office, #10 airport gate, #11 kitchen, #12 runner flat, #13 hotel room, #14 den, #15 diner, #16 study, #17 dining room, #18+ the 8 owner backgrounds
         return [f"unknown dialogue set {r.get('set')!r}"]
     cup, sips, vo = r.get("cup"), r.get("sips") or [], r.get("voiceover") or []
     out = [] if cup in ("A", "B") else ["Option 7 needs race.cup A or B (who sits next to the mug)"]

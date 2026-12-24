@@ -1,0 +1,276 @@
+{
+  "id": "cg-not-a-runner-claude",
+  "reference": null,
+  "seconds": 120.0,
+  "set": "runner",
+  "cup": "B",
+  "sips": [
+    71.56
+  ],
+  "pace": {
+    "words": 288,
+    "speech_sec": 107.1,
+    "wpm": 161.3,
+    "target_wpm": 140,
+    "runtime_wpm": 144.0
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 19,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.41,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "start": 0.4,
+      "duration_sec": 4.73,
+      "tts_text": "Rough month? Come running with me tomorrow. It honestly changed my life.",
+      "caption_text": "Rough month Come running with me tomorrow It honestly changed my life",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "start": 5.54,
+      "duration_sec": 4.52,
+      "tts_text": "Life can get as hard as it likes. I'm still not getting into running.",
+      "caption_text": "Life can get as hard as it likes I'm still not getting into running",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "start": 10.47,
+      "duration_sec": 3.81,
+      "tts_text": "That's exactly what I said before my first race.",
+      "caption_text": "That's exactly what I said before my first race",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "start": 14.69,
+      "duration_sec": 5.07,
+      "tts_text": "One hard thing happens, and suddenly people are training for a half marathon.",
+      "caption_text": "One hard thing happens and suddenly people are training for a half marathon",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "start": 20.17,
+      "duration_sec": 2.74,
+      "tts_text": "Because it works. You should try it.",
+      "caption_text": "Because it works You should try it",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "start": 23.32,
+      "duration_sec": 3.42,
+      "tts_text": "Absolutely not. I'll recover a different way.",
+      "caption_text": "Absolutely not I'll recover a different way",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "start": 27.15,
+      "duration_sec": 5.46,
+      "tts_text": "After my breakup, I started running eight miles at five thirty, in the rain.",
+      "caption_text": "After my breakup I started running eight miles at five thirty in the rain",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "start": 33.02,
+      "duration_sec": 3.79,
+      "tts_text": "After mine, I ordered food. We all have our methods.",
+      "caption_text": "After mine I ordered food We all have our methods",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "start": 37.22,
+      "duration_sec": 5.07,
+      "tts_text": "Running is different. It's a secret to happiness nobody told you about.",
+      "caption_text": "Running is different It's a secret to happiness nobody told you about",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "start": 42.7,
+      "duration_sec": 4.49,
+      "tts_text": "Every runner says that. Like they found an ancient scroll in a cave.",
+      "caption_text": "Every runner says that Like they found an ancient scroll in a cave",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "start": 47.6,
+      "duration_sec": 4.23,
+      "tts_text": "Just come once. It clears your head. That's all I'm asking.",
+      "caption_text": "Just come once It clears your head That's all I'm asking",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "start": 52.24,
+      "duration_sec": 3.53,
+      "tts_text": "My head is fine. It's my lungs I'm worried about.",
+      "caption_text": "My head is fine It's my lungs I'm worried about",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "start": 56.18,
+      "duration_sec": 4.94,
+      "tts_text": "Everyone knows the first mile is the hardest. Then it gets easier.",
+      "caption_text": "Everyone knows the first mile is the hardest Then it gets easier",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "start": 61.53,
+      "duration_sec": 4.05,
+      "tts_text": "I found an even easier mile. It's the one I don't run.",
+      "caption_text": "I found an even easier mile It's the one I don't run",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "start": 66.07,
+      "duration_sec": 4.73,
+      "tts_text": "I just hate picturing you stuck at home, sad, while the sun comes up.",
+      "caption_text": "I just hate picturing you stuck at home sad while the sun comes up",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's sad face starts",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "start": 71.21,
+      "duration_sec": 5.72,
+      "tts_text": "I'm not stuck. I'm resting on the couch, with soup. And I've heard runners talk about a high.",
+      "caption_text": "I'm not stuck I'm resting on the couch with soup And I've heard runners talk about a high",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles; B sips from the plain mug at 71.56 s (sip SFX 72.54 s)",
+      "buffer_sec": 1.21
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "start": 78.14,
+      "duration_sec": 4.7,
+      "tts_text": "It's real. Around forty-five minutes in, everything just lifts.",
+      "caption_text": "It's real Around forty-five minutes in everything just lifts",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "start": 83.25,
+      "duration_sec": 3.92,
+      "tts_text": "Forty-five minutes of lows, just to check? No thanks.",
+      "caption_text": "Forty-five minutes of lows just to check No thanks",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "start": 87.66,
+      "duration_sec": 3.53,
+      "tts_text": "Fine. But you have to admit, runners are committed.",
+      "caption_text": "Fine But you have to admit runners are committed",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks down at the desk",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "start": 91.6,
+      "duration_sec": 5.77,
+      "tts_text": "I respect it completely. You leave a warm bed at six on a Saturday. On purpose.",
+      "caption_text": "I respect it completely You leave a warm bed at six on a Saturday On purpose",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "start": 97.78,
+      "duration_sec": 4.1,
+      "tts_text": "With my little vest full of snacks. Fourteen miles.",
+      "caption_text": "With my little vest full of snacks Fourteen miles",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "start": 102.29,
+      "duration_sec": 4.15,
+      "tts_text": "For no clear reason. Then you come home and post a map of it.",
+      "caption_text": "For no clear reason Then you come home and post a map of it",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.41
+    },
+    {
+      "scene_id": "23",
+      "speaker": "B",
+      "start": 106.85,
+      "duration_sec": 3.76,
+      "tts_text": "The map is the best part. It shows where I went.",
+      "caption_text": "The map is the best part It shows where I went",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.49
+    },
+    {
+      "scene_id": "24",
+      "speaker": "A",
+      "start": 111.1,
+      "duration_sec": 6.87,
+      "tts_text": "You ran in a circle back home. If you ever see me running, don't ask my pace. Check what's chasing me.",
+      "caption_text": "You ran in a circle back home If you ever see me running don't ask my pace Check what's chasing me",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; both smile, A's eyes soften",
+      "buffer_sec": 2.03
+    }
+  ]
+}

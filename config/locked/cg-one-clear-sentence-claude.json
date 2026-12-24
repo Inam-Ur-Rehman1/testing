@@ -1,0 +1,256 @@
+{
+  "id": "cg-one-clear-sentence-claude",
+  "reference": null,
+  "seconds": 120.0,
+  "set": "diner",
+  "cup": "B",
+  "sips": [
+    77.17
+  ],
+  "pace": {
+    "words": 267,
+    "speech_sec": 106.72,
+    "wpm": 150.1,
+    "target_wpm": 140,
+    "runtime_wpm": 133.5
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 19,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.45,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "start": 0.4,
+      "duration_sec": 4.23,
+      "tts_text": "So... I've been thinking. There's just a lot going on right now.",
+      "caption_text": "So I've been thinking There's just a lot going on right now",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks down at the desk",
+      "buffer_sec": 0.45
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "start": 5.08,
+      "duration_sec": 7.58,
+      "tts_text": "Good. I love direct communication. Disappoint me in one clear sentence, so I can get on with my day.",
+      "caption_text": "Good I love direct communication Disappoint me in one clear sentence so I can get on with my day",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.57
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "start": 13.23,
+      "duration_sec": 3.16,
+      "tts_text": "It's not that simple. I don't want to hurt you.",
+      "caption_text": "It's not that simple I don't want to hurt you",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's sad face starts",
+      "buffer_sec": 0.45
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "start": 16.84,
+      "duration_sec": 5.12,
+      "tts_text": "I promise I handle rejection far better than I handle confusion.",
+      "caption_text": "I promise I handle rejection far better than I handle confusion",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.45
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "start": 22.41,
+      "duration_sec": 3.55,
+      "tts_text": "What if I said I'm not sure I like this anymore?",
+      "caption_text": "What if I said I'm not sure I like this anymore",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.45
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "start": 26.41,
+      "duration_sec": 4.26,
+      "tts_text": "Beautiful. Thank you for the update. See? That took four seconds.",
+      "caption_text": "Beautiful Thank you for the update See That took four seconds",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.57
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "start": 31.24,
+      "duration_sec": 3.74,
+      "tts_text": "And if I'd changed my mind about Friday's plans?",
+      "caption_text": "And if I'd changed my mind about Friday's plans",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks down at the desk",
+      "buffer_sec": 0.46
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "start": 35.44,
+      "duration_sec": 4.57,
+      "tts_text": "Fantastic. Pajamas back on. Look how much time we just saved.",
+      "caption_text": "Fantastic Pajamas back on Look how much time we just saved",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.45
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "start": 40.46,
+      "duration_sec": 4.39,
+      "tts_text": "You're taking this well. I thought slowly pulling back was easier.",
+      "caption_text": "You're taking this well I thought slowly pulling back was easier",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.45
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "start": 45.3,
+      "duration_sec": 5.28,
+      "tts_text": "That's what I can't stand. You change bit by bit, and I'm supposed to work it out.",
+      "caption_text": "That's what I can't stand You change bit by bit and I'm supposed to work it out",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.45
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "start": 51.03,
+      "duration_sec": 3.13,
+      "tts_text": "I figured you'd notice eventually.",
+      "caption_text": "I figured you'd notice eventually",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.45
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "start": 54.61,
+      "duration_sec": 7.68,
+      "tts_text": "Through more and more disappointing chats. I compared today's messages to Tuesday's. I examined punctuation.",
+      "caption_text": "Through more and more disappointing chats I compared today's messages to Tuesday's I examined punctuation",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.45
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "start": 62.74,
+      "duration_sec": 2.3,
+      "tts_text": "Punctuation? Really?",
+      "caption_text": "Punctuation Really",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.45
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "start": 65.49,
+      "duration_sec": 7.84,
+      "tts_text": "I consulted people with no qualifications. My friend explained that a missing second hello meant you were pulling away.",
+      "caption_text": "I consulted people with no qualifications My friend explained that a missing second hello meant you were pulling away",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.57
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "start": 73.9,
+      "duration_sec": 2.46,
+      "tts_text": "Well... that one was actually true.",
+      "caption_text": "Well that one was actually true",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks down at the desk",
+      "buffer_sec": 0.46
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "start": 76.82,
+      "duration_sec": 5.8,
+      "tts_text": "Look at what we've become. All of it could have been avoided with one uncomfortable sentence.",
+      "caption_text": "Look at what we've become All of it could have been avoided with one uncomfortable sentence",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles; B sips from the plain mug at 77.17 s (sip SFX 78.15 s)",
+      "buffer_sec": 1.25
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "start": 83.87,
+      "duration_sec": 2.61,
+      "tts_text": "I thought being vague was kinder.",
+      "caption_text": "I thought being vague was kinder",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.45
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "start": 86.93,
+      "duration_sec": 5.28,
+      "tts_text": "You spared my feelings by handing me a brand new set of feelings every morning.",
+      "caption_text": "You spared my feelings by handing me a brand new set of feelings every morning",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.45
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "start": 92.66,
+      "duration_sec": 3.55,
+      "tts_text": "So you'd rather hear the hard truth right away?",
+      "caption_text": "So you'd rather hear the hard truth right away",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.45
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "start": 96.66,
+      "duration_sec": 8.28,
+      "tts_text": "I'd rather be disappointed on Monday and start recovering Tuesday than spend three weeks wondering if I should be disappointed yet.",
+      "caption_text": "I'd rather be disappointed on Monday and start recovering Tuesday than spend three weeks wondering if I should be disappointed yet",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.57
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "start": 105.51,
+      "duration_sec": 4.7,
+      "tts_text": "Okay. I'm just trying to navigate where I'm at emotionally right now.",
+      "caption_text": "Okay I'm just trying to navigate where I'm at emotionally right now",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks down at the desk",
+      "buffer_sec": 0.58
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "start": 110.79,
+      "duration_sec": 7.21,
+      "tts_text": "That says nothing, beautifully. So do I delete your number, or keep Thursday free? I have groceries to buy.",
+      "caption_text": "That says nothing beautifully So do I delete your number or keep Thursday free I have groceries to buy",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; both smile, A's eyes soften",
+      "buffer_sec": 2.0
+    }
+  ]
+}

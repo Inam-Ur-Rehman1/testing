@@ -76,6 +76,114 @@
       "voices": [
         "af_sky"
       ]
+    },
+    {
+      "id": "line-opening-there-here",
+      "match": "there. one page",
+      "scope": "phrase",
+      "use": "Done. One page",
+      "why": "am/bm voices: a line that opens on a bare 'There.' is heard as 'they're', and 'Here.' as 'hear' (#9 scene 24). Open on a word with no homophone.",
+      "found_in": "cg-one-page-by-eight-claude (#9)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "here-one-page",
+      "match": "here. one page",
+      "scope": "phrase",
+      "use": "Done. One page",
+      "why": "bm_george's line-opening 'Here.' is heard as 'hear' (#9 scene 24).",
+      "found_in": "cg-one-page-by-eight-claude (#9)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "no-hello",
+      "match": "no hello",
+      "scope": "phrase",
+      "use": "not even a hello",
+      "why": "bm_george's 'No hello.' is heard as 'know hello' (#9 scene 10).",
+      "found_in": "cg-one-page-by-eight-claude (#9)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "the-eighth",
+      "match": "and the eighth?",
+      "scope": "line",
+      "use": "And number eight?",
+      "why": "bm_george's 'eighth' at the end of a short line is heard as 'eight th' (#9 scene 08).",
+      "found_in": "cg-one-page-by-eight-claude (#9)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "gate-line-end",
+      "match": "guard the gate.",
+      "scope": "phrase",
+      "use": "guard the gate for them.",
+      "why": "bm_george's sentence-final 'gate' after 'the' is heard as 'gates' (#10 scene 04); give the word a following phrase.",
+      "found_in": "cg-early-to-the-gate-claude (#10)",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "coworker",
+      "match": "coworker",
+      "scope": "phrase",
+      "use": "friend from work",
+      "why": "Whisper writes Kokoro's 'coworker' as 'co worker', so the Stage 3.5 word diff fails (#11 scene 11).",
+      "found_in": "cg-choosing-carefully-claude (#11)",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "buy-something",
+      "match": "buy something",
+      "scope": "phrase",
+      "use": "waste money on something",
+      "why": "bm_george's quick 'buy' in a list is heard as 'by' (#11 scene 17).",
+      "found_in": "cg-choosing-carefully-claude (#11)",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "runners-possessive",
+      "match": "runner's",
+      "scope": "phrase",
+      "use": "runners talk about / lows (no possessive)",
+      "why": "Kokoro's 'runner's' sounds the same as 'runners', so the per-clip diff reads the plural (#12 scenes 16 and 18).",
+      "found_in": "cg-not-a-runner-claude (#12)",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "easygoing",
+      "match": "easygoing",
+      "scope": "phrase",
+      "use": "relaxed",
+      "why": "Whisper splits bm_george's 'easygoing' into 'easy going' on some runs (#13 scene 3 failed the CI per-clip diff while it passed locally).",
+      "found_in": "cg-simple-until-the-hotel-claude (#13)",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "roadwork",
+      "match": "roadwork",
+      "scope": "phrase",
+      "use": "construction",
+      "why": "Whisper writes am_michael's 'roadwork' as 'road work', so the Stage 3.5 word diff fails (#19 scene 14).",
+      "found_in": "cg-hour-away-claude (#19)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "six-fifteen",
+      "match": "six fifteen",
+      "scope": "phrase",
+      "use": "quarter past six",
+      "why": "Whisper heard am_michael's 'six fifteen' as 'six hundred fifteen' (#19 scene 14); clock times read cleaner as words like 'quarter past'.",
+      "found_in": "cg-hour-away-claude (#19)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "apologize",
+      "match": "apologize",
+      "scope": "phrase",
+      "use": "say sorry",
+      "why": "Whisper spells bm_george's 'apologize' the British way ('apologise'), so the Stage 3.5 word diff fails (#18 scene 3).",
+      "found_in": "cg-long-story-short-claude (#18)",
+      "date": "2026-12-24"
     }
   ]
 }

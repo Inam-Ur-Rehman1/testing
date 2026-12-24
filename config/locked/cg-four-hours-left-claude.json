@@ -1,0 +1,256 @@
+{
+  "id": "cg-four-hours-left-claude",
+  "reference": null,
+  "seconds": 120.0,
+  "set": "deadline",
+  "cup": "B",
+  "sips": [
+    78.41
+  ],
+  "pace": {
+    "words": 269,
+    "speech_sec": 102.61,
+    "wpm": 157.3,
+    "target_wpm": 140,
+    "runtime_wpm": 134.5
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 19,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.64,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "start": 0.4,
+      "duration_sec": 3.79,
+      "tts_text": "Your project is due Friday. Have you even started?",
+      "caption_text": "Your project is due Friday Have you even started",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.64
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "start": 4.83,
+      "duration_sec": 7.65,
+      "tts_text": "Not yet. I'm a perfectionist and a procrastinator, so I'm stressed about the quality of something that doesn't exist.",
+      "caption_text": "Not yet I'm a perfectionist and a procrastinator so I'm stressed about the quality of something that doesn't exist",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.64
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "start": 13.12,
+      "duration_sec": 3.63,
+      "tts_text": "That sounds exhausting. And kind of impossible.",
+      "caption_text": "That sounds exhausting And kind of impossible",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.64
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "start": 17.39,
+      "duration_sec": 6.37,
+      "tts_text": "It's incredible, really. I get all the stress of doing the work, and none of the benefits of doing it.",
+      "caption_text": "It's incredible really I get all the stress of doing the work and none of the benefits of doing it",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.64
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "start": 24.4,
+      "duration_sec": 3.34,
+      "tts_text": "You had three whole weeks for this one project.",
+      "caption_text": "You had three whole weeks for this one project",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 1.0
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "start": 28.74,
+      "duration_sec": 3.97,
+      "tts_text": "And I spent the first two worrying whether it would meet my standards.",
+      "caption_text": "And I spent the first two worrying whether it would meet my standards",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 0.64
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "start": 33.35,
+      "duration_sec": 2.72,
+      "tts_text": "So what's left for the actual work?",
+      "caption_text": "So what's left for the actual work",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.64
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "start": 36.71,
+      "duration_sec": 3.4,
+      "tts_text": "About four hours. To produce a masterpiece.",
+      "caption_text": "About four hours To produce a masterpiece",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.64
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "start": 40.75,
+      "duration_sec": 3.71,
+      "tts_text": "Four hours? Who on earth plans their time like that?",
+      "caption_text": "Four hours Who on earth plans their time like that",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.65
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "start": 45.11,
+      "duration_sec": 6.37,
+      "tts_text": "Nobody plans it. And somehow I'm still shocked by the working conditions I created for myself.",
+      "caption_text": "Nobody plans it And somehow I'm still shocked by the working conditions I created for myself",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.64
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "start": 52.12,
+      "duration_sec": 5.56,
+      "tts_text": "I saw you at the desk all evening, though. You looked incredibly busy from the hallway.",
+      "caption_text": "I saw you at the desk all evening though You looked incredibly busy from the hallway",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.64
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "start": 58.32,
+      "duration_sec": 4.52,
+      "tts_text": "That's the worst part. I spend ages getting ready to be productive.",
+      "caption_text": "That's the worst part I spend ages getting ready to be productive",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.64
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "start": 63.48,
+      "duration_sec": 3.58,
+      "tts_text": "Getting ready how, exactly? Walk me through it.",
+      "caption_text": "Getting ready how exactly Walk me through it",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.65
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "start": 67.71,
+      "duration_sec": 5.41,
+      "tts_text": "First I organize the desk. Every pen in a straight line. Then I make a snack.",
+      "caption_text": "First I organize the desk Every pen in a straight line Then I make a snack",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.64
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "start": 73.76,
+      "duration_sec": 3.66,
+      "tts_text": "Okay, that's one hour gone. Then what happens?",
+      "caption_text": "Okay that's one hour gone Then what happens",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.64
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "start": 78.06,
+      "duration_sec": 6.11,
+      "tts_text": "Then I find the perfect playlist. Then I research the most efficient way to do the whole task.",
+      "caption_text": "Then I find the perfect playlist Then I research the most efficient way to do the whole task",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles; B sips from the plain mug at 78.41 s (sip SFX 79.39 s)",
+      "buffer_sec": 1.44
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "start": 85.61,
+      "duration_sec": 4.1,
+      "tts_text": "Did you at least write the first page? Even one sentence?",
+      "caption_text": "Did you at least write the first page Even one sentence",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.65
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "start": 90.36,
+      "duration_sec": 6.43,
+      "tts_text": "No. I watched a video about beating procrastination. Then I decided I'd done enough for today.",
+      "caption_text": "No I watched a video about beating procrastination Then I decided I'd done enough for today",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.64
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "start": 97.43,
+      "duration_sec": 3.5,
+      "tts_text": "So after all that, nothing actually got done.",
+      "caption_text": "So after all that nothing actually got done",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.99
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "start": 101.92,
+      "duration_sec": 5.02,
+      "tts_text": "Not a single thing. But the room where something could get done is immaculate.",
+      "caption_text": "Not a single thing But the room where something could get done is immaculate",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; both smile, A's eyes soften",
+      "buffer_sec": 0.64
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "start": 107.58,
+      "duration_sec": 5.22,
+      "tts_text": "You're hopeless. Honestly, I'd have finished days ago and gone to bed early.",
+      "caption_text": "You're hopeless Honestly I'd have finished days ago and gone to bed early",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.65
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "start": 113.45,
+      "duration_sec": 4.55,
+      "tts_text": "Then you'd have missed the best part. Watch. Four hours, starting now.",
+      "caption_text": "Then you'd have missed the best part Watch Four hours starting now",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 2.0
+    }
+  ]
+}

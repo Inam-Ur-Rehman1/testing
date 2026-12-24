@@ -1,0 +1,1913 @@
+{
+  "id": "cg-one-page-by-eight-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-one-page-by-eight-claude.mp3",
+  "title": "ONE PAGE BY EIGHT",
+  "original": {
+    "assigned_by": "gemini",
+    "at": "2026-12-22T23:10+05:00",
+    "seconds": [
+      118,
+      122
+    ],
+    "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+    "adapted_from": {
+      "id": "Dgx39MjSlqE",
+      "platform": "instagram",
+      "creator": "@davi87dp",
+      "seconds": 84.17,
+      "note": "a one-person talking-head monologue; its beats (the printer you need every 2.5 years, the worst-timed deadline, the smart home that cannot make paper, texting people for a printer without a hello, no ink / no Wi-Fi since 2018, the one working printer 55 minutes away, the vow to buy one, see you in 2.5 years) are kept in order and rewritten as a two-person dialogue in our own words"
+    }
+  },
+  "race": {
+    "layout": "cg-one-page-by-eight-claude",
+    "seconds": 120.0,
+    "header": "",
+    "finish": 115.0,
+    "prompt_at": 115.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2209,
+      "track": "score-cg-one-page-by-eight-claude.mp3",
+      "official": true
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.3,
+    "accent": [
+      "page",
+      "eight",
+      "printer",
+      "hello",
+      "hurts",
+      "first",
+      "friend",
+      "Tuesday",
+      "warm"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "A",
+        "text": "One page. Printed, signed and handed in by eight tomorrow.",
+        "file": "one-page-01.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 4.28,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "0d5b1db3dc48",
+        "words": [
+          [
+            "One",
+            0.15,
+            0.388
+          ],
+          [
+            "page",
+            0.388,
+            1.05
+          ],
+          [
+            "Printed",
+            1.212,
+            1.675
+          ],
+          [
+            "signed",
+            1.762,
+            2.163
+          ],
+          [
+            "and",
+            2.163,
+            2.275
+          ],
+          [
+            "handed",
+            2.275,
+            2.675
+          ],
+          [
+            "in",
+            2.675,
+            2.875
+          ],
+          [
+            "by",
+            2.875,
+            3.087
+          ],
+          [
+            "eight",
+            3.087,
+            3.325
+          ],
+          [
+            "tomorrow",
+            3.325,
+            4.1
+          ]
+        ]
+      },
+      {
+        "at": 5.26,
+        "speaker": "B",
+        "text": "Midnight on a Sunday, and you drove fifty-five minutes for one page?",
+        "file": "one-page-02.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.7,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "928b355f4f4c",
+        "words": [
+          [
+            "Midnight",
+            0.15,
+            0.65
+          ],
+          [
+            "on",
+            0.65,
+            0.763
+          ],
+          [
+            "a",
+            0.763,
+            0.863
+          ],
+          [
+            "Sunday",
+            0.863,
+            1.575
+          ],
+          [
+            "and",
+            1.7,
+            1.812
+          ],
+          [
+            "you",
+            1.812,
+            1.925
+          ],
+          [
+            "drove",
+            1.925,
+            2.337
+          ],
+          [
+            "fifty-five",
+            2.337,
+            2.975
+          ],
+          [
+            "minutes",
+            2.975,
+            3.3
+          ],
+          [
+            "for",
+            3.3,
+            3.425
+          ],
+          [
+            "one",
+            3.425,
+            3.712
+          ],
+          [
+            "page",
+            3.712,
+            4.525
+          ]
+        ]
+      },
+      {
+        "at": 10.54,
+        "speaker": "A",
+        "text": "For this page. My new job doesn't start until they hold it.",
+        "file": "one-page-03.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.1,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c366c14294f3",
+        "words": [
+          [
+            "For",
+            0.15,
+            0.275
+          ],
+          [
+            "this",
+            0.275,
+            0.513
+          ],
+          [
+            "page",
+            0.513,
+            1.25
+          ],
+          [
+            "My",
+            1.413,
+            1.6
+          ],
+          [
+            "new",
+            1.6,
+            1.788
+          ],
+          [
+            "job",
+            1.788,
+            2.15
+          ],
+          [
+            "doesn't",
+            2.15,
+            2.425
+          ],
+          [
+            "start",
+            2.425,
+            2.762
+          ],
+          [
+            "until",
+            2.762,
+            3.0
+          ],
+          [
+            "they",
+            3.0,
+            3.162
+          ],
+          [
+            "hold",
+            3.162,
+            3.45
+          ],
+          [
+            "it",
+            3.45,
+            3.9
+          ]
+        ]
+      },
+      {
+        "at": 15.22,
+        "speaker": "B",
+        "text": "It's on your phone. Why can't they take the phone?",
+        "file": "one-page-04.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.42,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c286fc4f1a37",
+        "words": [
+          [
+            "It's",
+            0.15,
+            0.338
+          ],
+          [
+            "on",
+            0.338,
+            0.5
+          ],
+          [
+            "your",
+            0.5,
+            0.725
+          ],
+          [
+            "phone",
+            0.725,
+            1.325
+          ],
+          [
+            "Why",
+            1.425,
+            1.65
+          ],
+          [
+            "can't",
+            1.65,
+            1.9
+          ],
+          [
+            "they",
+            1.9,
+            2.062
+          ],
+          [
+            "take",
+            2.062,
+            2.325
+          ],
+          [
+            "the",
+            2.325,
+            2.463
+          ],
+          [
+            "phone",
+            2.463,
+            3.225
+          ]
+        ]
+      },
+      {
+        "at": 19.5,
+        "speaker": "A",
+        "text": "That office trusts paper more than people. I can't argue tonight.",
+        "file": "one-page-05.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sigh"
+        ],
+        "dur": 4.23,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "059ed278eb6c",
+        "words": [
+          [
+            "That",
+            0.15,
+            0.35
+          ],
+          [
+            "office",
+            0.35,
+            0.725
+          ],
+          [
+            "trusts",
+            0.725,
+            1.05
+          ],
+          [
+            "paper",
+            1.05,
+            1.425
+          ],
+          [
+            "more",
+            1.425,
+            1.637
+          ],
+          [
+            "than",
+            1.637,
+            1.775
+          ],
+          [
+            "people",
+            1.775,
+            2.375
+          ],
+          [
+            "I",
+            2.5,
+            2.65
+          ],
+          [
+            "can't",
+            2.65,
+            2.962
+          ],
+          [
+            "argue",
+            2.962,
+            3.35
+          ],
+          [
+            "tonight",
+            3.35,
+            4.05
+          ]
+        ]
+      },
+      {
+        "at": 24.5,
+        "speaker": "B",
+        "text": "Your TV talks to the internet. Your lights listen. No printer?",
+        "file": "one-page-06.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.73,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "664610e5712b",
+        "words": [
+          [
+            "Your",
+            0.15,
+            0.337
+          ],
+          [
+            "TV",
+            0.337,
+            0.863
+          ],
+          [
+            "talks",
+            0.863,
+            1.25
+          ],
+          [
+            "to",
+            1.25,
+            1.338
+          ],
+          [
+            "the",
+            1.338,
+            1.475
+          ],
+          [
+            "internet",
+            1.475,
+            2.15
+          ],
+          [
+            "Your",
+            2.25,
+            2.4
+          ],
+          [
+            "lights",
+            2.4,
+            2.75
+          ],
+          [
+            "listen",
+            2.75,
+            3.4
+          ],
+          [
+            "No",
+            3.537,
+            3.812
+          ],
+          [
+            "printer",
+            3.812,
+            4.55
+          ]
+        ]
+      },
+      {
+        "at": 29.81,
+        "speaker": "A",
+        "text": "I texted eight people. Five don't own one. Two have no ink.",
+        "file": "one-page-07.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 4.26,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "36e72d5873f2",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.275
+          ],
+          [
+            "texted",
+            0.275,
+            0.725
+          ],
+          [
+            "eight",
+            0.725,
+            0.95
+          ],
+          [
+            "people",
+            0.95,
+            1.425
+          ],
+          [
+            "Five",
+            1.538,
+            1.875
+          ],
+          [
+            "don't",
+            1.875,
+            2.112
+          ],
+          [
+            "own",
+            2.112,
+            2.325
+          ],
+          [
+            "one",
+            2.325,
+            2.625
+          ],
+          [
+            "Two",
+            2.712,
+            2.975
+          ],
+          [
+            "have",
+            2.975,
+            3.2
+          ],
+          [
+            "no",
+            3.2,
+            3.438
+          ],
+          [
+            "ink",
+            3.438,
+            4.075
+          ]
+        ]
+      },
+      {
+        "at": 34.65,
+        "speaker": "B",
+        "text": "And number eight?",
+        "file": "one-page-08.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 1.54,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ed9ce82729fc",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.337
+          ],
+          [
+            "number",
+            0.337,
+            0.712
+          ],
+          [
+            "eight",
+            0.712,
+            1.35
+          ]
+        ]
+      },
+      {
+        "at": 36.77,
+        "speaker": "A",
+        "text": "Hasn't touched the Wi-Fi since twenty eighteen. So here I am.",
+        "file": "one-page-09.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "caption": "Hasn't touched the Wi-Fi since 2018. So here I am.",
+        "dur": 4.1,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "34cc2d7797be",
+        "words": [
+          [
+            "Hasn't",
+            0.15,
+            0.45
+          ],
+          [
+            "touched",
+            0.45,
+            0.713
+          ],
+          [
+            "the",
+            0.713,
+            0.8
+          ],
+          [
+            "Wi-Fi",
+            0.8,
+            1.25
+          ],
+          [
+            "since",
+            1.25,
+            1.475
+          ],
+          [
+            "twenty",
+            1.475,
+            1.762
+          ],
+          [
+            "eighteen",
+            1.762,
+            2.5
+          ],
+          [
+            "So",
+            2.65,
+            2.887
+          ],
+          [
+            "here",
+            2.887,
+            3.125
+          ],
+          [
+            "I",
+            3.125,
+            3.337
+          ],
+          [
+            "am",
+            3.337,
+            3.925
+          ]
+        ],
+        "caption_words": [
+          [
+            "Hasn't",
+            0.15,
+            0.45
+          ],
+          [
+            "touched",
+            0.45,
+            0.713
+          ],
+          [
+            "the",
+            0.713,
+            0.8
+          ],
+          [
+            "Wi-Fi",
+            0.8,
+            1.25
+          ],
+          [
+            "since",
+            1.25,
+            1.475
+          ],
+          [
+            "2018.",
+            1.475,
+            2.5
+          ],
+          [
+            "So",
+            2.65,
+            2.887
+          ],
+          [
+            "here",
+            2.887,
+            3.125
+          ],
+          [
+            "I",
+            3.125,
+            3.337
+          ],
+          [
+            "am.",
+            3.337,
+            3.925
+          ]
+        ]
+      },
+      {
+        "at": 41.45,
+        "speaker": "B",
+        "text": "Your text said, random question, do you have a printer. Not even a hello.",
+        "file": "one-page-10.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 5.2,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c01717a43cf8",
+        "words": [
+          [
+            "Your",
+            0.15,
+            0.312
+          ],
+          [
+            "text",
+            0.312,
+            0.688
+          ],
+          [
+            "said",
+            0.688,
+            1.05
+          ],
+          [
+            "random",
+            1.15,
+            1.575
+          ],
+          [
+            "question",
+            1.575,
+            2.15
+          ],
+          [
+            "do",
+            2.225,
+            2.362
+          ],
+          [
+            "you",
+            2.362,
+            2.462
+          ],
+          [
+            "have",
+            2.462,
+            2.612
+          ],
+          [
+            "a",
+            2.612,
+            2.7
+          ],
+          [
+            "printer",
+            2.7,
+            3.4
+          ],
+          [
+            "Not",
+            3.587,
+            3.825
+          ],
+          [
+            "even",
+            3.825,
+            4.125
+          ],
+          [
+            "a",
+            4.125,
+            4.225
+          ],
+          [
+            "hello",
+            4.225,
+            5.0
+          ]
+        ]
+      },
+      {
+        "at": 47.23,
+        "speaker": "A",
+        "text": "It was an emergency. Tomorrow I'm buying my own printer.",
+        "file": "one-page-11.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.0,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ae3fd043084f",
+        "words": [
+          [
+            "It",
+            0.15,
+            0.262
+          ],
+          [
+            "was",
+            0.262,
+            0.387
+          ],
+          [
+            "an",
+            0.387,
+            0.475
+          ],
+          [
+            "emergency",
+            0.475,
+            1.425
+          ],
+          [
+            "Tomorrow",
+            1.562,
+            2.05
+          ],
+          [
+            "I'm",
+            2.05,
+            2.25
+          ],
+          [
+            "buying",
+            2.25,
+            2.575
+          ],
+          [
+            "my",
+            2.575,
+            2.788
+          ],
+          [
+            "own",
+            2.788,
+            3.05
+          ],
+          [
+            "printer",
+            3.05,
+            3.8
+          ]
+        ]
+      },
+      {
+        "at": 51.81,
+        "speaker": "B",
+        "text": "You said that two and a half years ago, at this desk.",
+        "file": "one-page-12.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 3.63,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e28162dfdfa8",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.275
+          ],
+          [
+            "said",
+            0.275,
+            0.55
+          ],
+          [
+            "that",
+            0.55,
+            0.762
+          ],
+          [
+            "two",
+            0.762,
+            0.988
+          ],
+          [
+            "and",
+            0.988,
+            1.088
+          ],
+          [
+            "a",
+            1.088,
+            1.15
+          ],
+          [
+            "half",
+            1.15,
+            1.45
+          ],
+          [
+            "years",
+            1.45,
+            1.775
+          ],
+          [
+            "ago",
+            1.775,
+            2.25
+          ],
+          [
+            "at",
+            2.35,
+            2.475
+          ],
+          [
+            "this",
+            2.475,
+            2.737
+          ],
+          [
+            "desk",
+            2.737,
+            3.45
+          ]
+        ]
+      },
+      {
+        "at": 56.02,
+        "speaker": "A",
+        "text": "Then I'll buy it. It's only eighty dollars. No more midnight calls.",
+        "file": "one-page-13.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "dur": 4.39,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a82aa9aa9941",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.262
+          ],
+          [
+            "I'll",
+            0.262,
+            0.462
+          ],
+          [
+            "buy",
+            0.462,
+            0.75
+          ],
+          [
+            "it",
+            0.75,
+            0.95
+          ],
+          [
+            "It's",
+            1.025,
+            1.2
+          ],
+          [
+            "only",
+            1.2,
+            1.537
+          ],
+          [
+            "eighty",
+            1.537,
+            1.863
+          ],
+          [
+            "dollars",
+            1.863,
+            2.475
+          ],
+          [
+            "No",
+            2.538,
+            2.75
+          ],
+          [
+            "more",
+            2.75,
+            2.975
+          ],
+          [
+            "midnight",
+            2.975,
+            3.413
+          ],
+          [
+            "calls",
+            3.413,
+            4.2
+          ]
+        ]
+      },
+      {
+        "at": 60.99,
+        "speaker": "B",
+        "text": "That's what hurts. A printer is the only reason you ever call.",
+        "file": "one-page-14.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.49,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "25bd1d6de0e1",
+        "words": [
+          [
+            "That's",
+            0.15,
+            0.425
+          ],
+          [
+            "what",
+            0.425,
+            0.613
+          ],
+          [
+            "hurts",
+            0.613,
+            1.275
+          ],
+          [
+            "A",
+            1.387,
+            1.5
+          ],
+          [
+            "printer",
+            1.5,
+            1.988
+          ],
+          [
+            "is",
+            1.988,
+            2.15
+          ],
+          [
+            "the",
+            2.15,
+            2.312
+          ],
+          [
+            "only",
+            2.312,
+            2.712
+          ],
+          [
+            "reason",
+            2.712,
+            3.15
+          ],
+          [
+            "you",
+            3.15,
+            3.325
+          ],
+          [
+            "ever",
+            3.325,
+            3.587
+          ],
+          [
+            "call",
+            3.587,
+            4.3
+          ]
+        ]
+      },
+      {
+        "at": 66.06,
+        "speaker": "A",
+        "text": "You're right. Every month I didn't call, it got harder.",
+        "file": "one-page-15.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "pause_after": 1.0,
+        "dur": 3.53,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "675f196051d2",
+        "words": [
+          [
+            "You're",
+            0.15,
+            0.312
+          ],
+          [
+            "right",
+            0.312,
+            0.725
+          ],
+          [
+            "Every",
+            0.838,
+            1.175
+          ],
+          [
+            "month",
+            1.175,
+            1.387
+          ],
+          [
+            "I",
+            1.387,
+            1.488
+          ],
+          [
+            "didn't",
+            1.488,
+            1.713
+          ],
+          [
+            "call",
+            1.713,
+            2.125
+          ],
+          [
+            "it",
+            2.2,
+            2.325
+          ],
+          [
+            "got",
+            2.325,
+            2.562
+          ],
+          [
+            "harder",
+            2.562,
+            3.325
+          ]
+        ]
+      },
+      {
+        "at": 71.17,
+        "speaker": "B",
+        "text": "So you waited for an emergency. Emergencies don't need an apology.",
+        "file": "one-page-16.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 4.86,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "f11dfec774f5",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.275
+          ],
+          [
+            "you",
+            0.275,
+            0.4
+          ],
+          [
+            "waited",
+            0.4,
+            0.825
+          ],
+          [
+            "for",
+            0.825,
+            0.975
+          ],
+          [
+            "an",
+            0.975,
+            1.075
+          ],
+          [
+            "emergency",
+            1.075,
+            2.1
+          ],
+          [
+            "Emergencies",
+            2.237,
+            3.112
+          ],
+          [
+            "don't",
+            3.112,
+            3.425
+          ],
+          [
+            "need",
+            3.425,
+            3.688
+          ],
+          [
+            "an",
+            3.688,
+            3.775
+          ],
+          [
+            "apology",
+            3.775,
+            4.675
+          ]
+        ]
+      },
+      {
+        "at": 76.89,
+        "speaker": "A",
+        "text": "You were the first one I texted. The other eight were in case you said no.",
+        "file": "one-page-17.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "tear"
+        ],
+        "pause_after": 0.8,
+        "dur": 4.65,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "0032ba22cf25",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.238
+          ],
+          [
+            "were",
+            0.238,
+            0.338
+          ],
+          [
+            "the",
+            0.338,
+            0.463
+          ],
+          [
+            "first",
+            0.463,
+            0.812
+          ],
+          [
+            "one",
+            0.812,
+            1.0
+          ],
+          [
+            "I",
+            1.0,
+            1.163
+          ],
+          [
+            "texted",
+            1.163,
+            1.95
+          ],
+          [
+            "The",
+            2.075,
+            2.225
+          ],
+          [
+            "other",
+            2.225,
+            2.525
+          ],
+          [
+            "eight",
+            2.525,
+            2.8
+          ],
+          [
+            "were",
+            2.8,
+            2.912
+          ],
+          [
+            "in",
+            2.912,
+            3.062
+          ],
+          [
+            "case",
+            3.062,
+            3.4
+          ],
+          [
+            "you",
+            3.4,
+            3.562
+          ],
+          [
+            "said",
+            3.562,
+            3.825
+          ],
+          [
+            "no",
+            3.825,
+            4.45
+          ]
+        ]
+      },
+      {
+        "at": 83.11,
+        "speaker": "B",
+        "text": "Then why write random question, instead of that?",
+        "file": "one-page-18.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 3.55,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d9230c5764a4",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.45
+          ],
+          [
+            "why",
+            0.45,
+            0.637
+          ],
+          [
+            "write",
+            0.637,
+            0.988
+          ],
+          [
+            "random",
+            0.988,
+            1.425
+          ],
+          [
+            "question",
+            1.425,
+            2.05
+          ],
+          [
+            "instead",
+            2.15,
+            2.587
+          ],
+          [
+            "of",
+            2.587,
+            2.7
+          ],
+          [
+            "that",
+            2.7,
+            3.375
+          ]
+        ]
+      },
+      {
+        "at": 87.52,
+        "speaker": "A",
+        "text": "Asking for a printer felt easier than asking for my friend back.",
+        "file": "one-page-19.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sad"
+        ],
+        "dur": 4.21,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e8787e461e8c",
+        "words": [
+          [
+            "Asking",
+            0.15,
+            0.575
+          ],
+          [
+            "for",
+            0.575,
+            0.688
+          ],
+          [
+            "a",
+            0.688,
+            0.75
+          ],
+          [
+            "printer",
+            0.75,
+            1.137
+          ],
+          [
+            "felt",
+            1.137,
+            1.5
+          ],
+          [
+            "easier",
+            1.5,
+            2.1
+          ],
+          [
+            "than",
+            2.1,
+            2.275
+          ],
+          [
+            "asking",
+            2.275,
+            2.725
+          ],
+          [
+            "for",
+            2.725,
+            2.837
+          ],
+          [
+            "my",
+            2.837,
+            3.012
+          ],
+          [
+            "friend",
+            3.012,
+            3.375
+          ],
+          [
+            "back",
+            3.375,
+            4.025
+          ]
+        ]
+      },
+      {
+        "at": 92.31,
+        "speaker": "B",
+        "text": "No printer? What about the next emergency?",
+        "file": "one-page-20.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 3.32,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "949b50bd9361",
+        "words": [
+          [
+            "No",
+            0.15,
+            0.387
+          ],
+          [
+            "printer",
+            0.387,
+            1.05
+          ],
+          [
+            "What",
+            1.175,
+            1.312
+          ],
+          [
+            "about",
+            1.312,
+            1.6
+          ],
+          [
+            "the",
+            1.6,
+            1.7
+          ],
+          [
+            "next",
+            1.7,
+            2.0
+          ],
+          [
+            "emergency",
+            2.0,
+            3.125
+          ]
+        ]
+      },
+      {
+        "at": 96.21,
+        "speaker": "A",
+        "text": "So no printer. I'll drive here every Tuesday afternoon, with nothing to print.",
+        "file": "one-page-21.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 5.3,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "cd72ce6f289a",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.325
+          ],
+          [
+            "no",
+            0.325,
+            0.562
+          ],
+          [
+            "printer",
+            0.562,
+            1.25
+          ],
+          [
+            "I'll",
+            1.4,
+            1.6
+          ],
+          [
+            "drive",
+            1.6,
+            1.925
+          ],
+          [
+            "here",
+            1.925,
+            2.163
+          ],
+          [
+            "every",
+            2.163,
+            2.512
+          ],
+          [
+            "Tuesday",
+            2.512,
+            3.05
+          ],
+          [
+            "afternoon",
+            3.05,
+            3.7
+          ],
+          [
+            "with",
+            3.737,
+            3.9
+          ],
+          [
+            "nothing",
+            3.9,
+            4.275
+          ],
+          [
+            "to",
+            4.275,
+            4.413
+          ],
+          [
+            "print",
+            4.413,
+            5.125
+          ]
+        ]
+      },
+      {
+        "at": 102.09,
+        "speaker": "B",
+        "text": "Every Tuesday? Nothing is due on a Tuesday afternoon.",
+        "file": "one-page-22.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.23,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ff3a2d2c1132",
+        "words": [
+          [
+            "Every",
+            0.15,
+            0.437
+          ],
+          [
+            "Tuesday",
+            0.437,
+            1.175
+          ],
+          [
+            "Nothing",
+            1.338,
+            1.75
+          ],
+          [
+            "is",
+            1.75,
+            1.913
+          ],
+          [
+            "due",
+            1.913,
+            2.212
+          ],
+          [
+            "on",
+            2.212,
+            2.312
+          ],
+          [
+            "a",
+            2.312,
+            2.412
+          ],
+          [
+            "Tuesday",
+            2.412,
+            3.012
+          ],
+          [
+            "afternoon",
+            3.012,
+            4.05
+          ]
+        ]
+      },
+      {
+        "at": 106.9,
+        "speaker": "A",
+        "text": "That's the point. No deadlines. Just the drive, and I say hello first.",
+        "file": "one-page-23.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.81,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "3faf5138ba5e",
+        "words": [
+          [
+            "That's",
+            0.15,
+            0.425
+          ],
+          [
+            "the",
+            0.425,
+            0.538
+          ],
+          [
+            "point",
+            0.538,
+            1.125
+          ],
+          [
+            "No",
+            1.238,
+            1.463
+          ],
+          [
+            "deadlines",
+            1.463,
+            2.15
+          ],
+          [
+            "Just",
+            2.212,
+            2.438
+          ],
+          [
+            "the",
+            2.438,
+            2.562
+          ],
+          [
+            "drive",
+            2.562,
+            3.0
+          ],
+          [
+            "and",
+            3.037,
+            3.137
+          ],
+          [
+            "I",
+            3.137,
+            3.287
+          ],
+          [
+            "say",
+            3.287,
+            3.525
+          ],
+          [
+            "hello",
+            3.525,
+            3.9
+          ],
+          [
+            "first",
+            3.9,
+            4.625
+          ]
+        ]
+      },
+      {
+        "at": 112.57,
+        "speaker": "B",
+        "text": "Done. One page, still warm. See you Tuesday, not in two and a half years.",
+        "file": "one-page-24.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "relief"
+        ],
+        "dur": 5.43,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "083b40cfbfb5",
+        "words": [
+          [
+            "Done",
+            0.15,
+            0.5
+          ],
+          [
+            "One",
+            0.55,
+            0.812
+          ],
+          [
+            "page",
+            0.812,
+            1.3
+          ],
+          [
+            "still",
+            1.4,
+            1.712
+          ],
+          [
+            "warm",
+            1.712,
+            2.325
+          ],
+          [
+            "See",
+            2.462,
+            2.65
+          ],
+          [
+            "you",
+            2.65,
+            2.788
+          ],
+          [
+            "Tuesday",
+            2.788,
+            3.35
+          ],
+          [
+            "not",
+            3.425,
+            3.625
+          ],
+          [
+            "in",
+            3.625,
+            3.788
+          ],
+          [
+            "two",
+            3.788,
+            4.013
+          ],
+          [
+            "and",
+            4.013,
+            4.113
+          ],
+          [
+            "a",
+            4.113,
+            4.175
+          ],
+          [
+            "half",
+            4.175,
+            4.475
+          ],
+          [
+            "years",
+            4.475,
+            5.25
+          ]
+        ]
+      }
+    ],
+    "set": "printer",
+    "cup": "B",
+    "sip_lines": [
+      15
+    ],
+    "sips": [
+      66.41
+    ]
+  },
+  "seo_title": "The Midnight Printer Run That Saved a Friendship",
+  "pinned_comment": "Who do you only text when something breaks?",
+  "scenes": [],
+  "hashtags": [
+    "#friendship",
+    "#adulting",
+    "#relatable"
+  ],
+  "upload_meta": {
+    "title": "The Midnight Printer Run That Saved a Friendship",
+    "description": "One form, due at eight, and the only working printer belongs to the friend he stopped calling. A midnight drive turns into the hello he owed. #friendship #adulting #relatable",
+    "tags": [
+      "friendship",
+      "adulting",
+      "relatable",
+      "old friends"
+    ],
+    "pinned_comment": "Who do you only text when something breaks?"
+  },
+  "description": "One form, due at eight, and the only working printer belongs to the friend he stopped calling. A midnight drive turns into the hello he owed. #friendship #adulting #relatable"
+}

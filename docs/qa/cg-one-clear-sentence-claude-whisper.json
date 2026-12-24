@@ -1,0 +1,117 @@
+{
+  "id": "cg-one-clear-sentence-claude",
+  "source": "per-clip",
+  "model": "faster-whisper small.en int8",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "text": "So, I've been thinking, there's just a lot going on right now."
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "text": "Good, I love direct communication. Disappoint me in one clear sentence so I can get on with my day."
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "text": "It's not that simple, I don't want to hurt you."
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "text": "I promise I handle rejection far better than I handle confusion."
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "text": "What if I said I'm not sure I like this anymore?"
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "text": "Beautiful, thank you for the update. See, that took four seconds."
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "text": "and if I'd changed my mind about Friday's plans."
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "text": "Fantastic, pajamas back on. Look how much time we just saved."
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "text": "You're taking this well, I thought slowly pulling back was easier."
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "text": "That's what I can't stand. You change bit by bit, and I'm supposed to work it out."
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "text": "I figured you'd notice, eventually."
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "text": "Through more and more disappointing chats, I compared today's messages to Tuesday's. I examined punctuation."
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "text": "Punctuation, really."
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "text": "I consulted people with no qualifications. My friend explained that a missing second hello meant you were pulling away."
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "text": "Well, that one was actually true."
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "text": "look at what we've become, all of it could have been avoided with one uncomfortable sentence."
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "text": "I thought being vague was kinder."
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "text": "You spared my feelings by handing me a brand new set of feelings every morning."
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "text": "So you'd rather hear the hard truth right away."
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "text": "I'd rather be disappointed on Monday, and start recovering Tuesday than spend three weeks wondering if I should be disappointed yet."
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "text": "Okay, I'm just trying to navigate where I'm at emotionally right now."
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "text": "That says nothing beautifully. So do I delete your number or keep Thursday free? I have groceries to buy."
+    }
+  ]
+}

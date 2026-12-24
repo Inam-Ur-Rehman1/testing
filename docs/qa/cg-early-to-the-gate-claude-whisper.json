@@ -1,0 +1,127 @@
+{
+  "id": "cg-early-to-the-gate-claude",
+  "source": "per-clip",
+  "model": "faster-whisper small.en int8",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "text": "Two hours early and nobody is yelling, is this allowed?"
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "text": "Two hours, that's cutting it close. I've been here since 4."
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "text": "Since 4, you sound like my dad, is your family here?"
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "text": "They're parking the car. I came ahead to guard the gate for them."
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "text": "My dad woke us at a quarter to four for a flight at noon."
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "text": "Smart man, traffic, security, weather, noon is basically morning."
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "text": "The airport wasn't even awake. He stood by the door, sighing."
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "text": "because somebody lost a passport and your mother was still packing."
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "text": "My brother took a shower, and Dad drove like the plane was rolling."
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "text": "Then you got there four hours early. Good thing we left when we did."
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "text": "They were still flying the plane in, then we stood at the gate."
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "text": "Boarding could start any minute. The time on the ticket is a suggestion."
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "text": "So now I travel alone. Nobody asks for my passport every seven seconds."
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "text": "Then who tells you you'll miss the flight while you're at the gate?"
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "text": "Nobody, I follow the signs and get on. It's suspiciously peaceful."
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "text": "Peaceful or just quiet, my kids still roll their eyes at me."
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "text": "Quiet. Last trip I checked my passport every seven seconds. For him."
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "text": "Then call him. He's probably been awake since 4."
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "text": "If I call, he'll ask where my passport is, twice."
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "text": "So let him ask, that question is how a dad says I love you."
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "text": "Fine, I'll call him, and tell him I got here three hours early."
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "text": "Three hours, he'll be proud. Good thing you left when you did.\""
+    },
+    {
+      "scene_id": "23",
+      "speaker": "A",
+      "text": "He isn't even traveling with me, and he's still managing the trip."
+    },
+    {
+      "scene_id": "24",
+      "speaker": "B",
+      "text": "From inside your head, now stand up. Boarding could start any minute."
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "cg-none-of-my-business-claude",
+  "source": "per-clip",
+  "model": "faster-whisper small.en int8",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "text": "You bought an arcade machine, and you're dating a drummer now."
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "text": "Funny, I have zero interest in other people's lives. That's why I hate it when people step into mine."
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "text": "I'm not stepping in, I'm your friend, friends say things."
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "text": "Think how much freedom I give everyone. Do whatever you want. All I ask is the same courtesy back."
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "text": "So I just stay quiet while you do this."
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "text": "That's what I do for you. I don't care who you're dating or where your money goes."
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "text": "Okay, last summer I bought a boat you never said a word"
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "text": "or why you changed careers twice, unless you ask me, I just assume you've got it handled."
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "text": "I don't think you've got this handled. You left the bank to bake bread."
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "text": "That's the part that fascinates me. My choices don't touch your life and you still get upset."
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "text": "I'm not upset. I'm concerned. There's a difference."
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "text": "Your face went red when you walked in. You're not even involved."
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "text": "I lost sleep over the drummer, you know, two whole nights."
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "text": "Picture it sitting in your own house pulse racing over a decision someone else made in theirs"
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "text": "Somebody has to worry about you. You never explain anything."
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "text": "Here's what gets me, people act like I owe them a reason for things that need nobody's approval."
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "text": "Fine, then explain this one. Why would you spend your money on that?"
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "text": "because that money landed in my account after long hours of my own work."
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "text": "Exactly, long hours, you could have saved it."
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "text": "My rent is paid, my savings are full, then I decided my own fun was a good use of the rest."
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "text": "And if I'd bought it, you'd have said something."
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "text": "I would I'd have asked to play speaking of which player two you in"
+    }
+  ]
+}

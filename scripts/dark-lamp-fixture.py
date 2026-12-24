@@ -16,7 +16,7 @@ each one exactly there and only checks the gaps (>= 0.3 s) and the tail (>= 2 s)
 are a silent reference's own text beats.
 Voiced clips are kept when a line's text, voice and speed are unchanged (generate-kokoro-vo.py hashes them).
 """
-import argparse, importlib.util, json, os, sys
+import argparse, importlib.util, json, math, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICES = {"A": ("am_michael", "Kokoro Michael"), "B": ("bm_george", "Kokoro George")}
@@ -30,7 +30,7 @@ HEAVY = {"tear", "sad", "sigh", "lookdown", "relief"}
 SIP_DUR, SIP_LEAD, SIP_MIN, SIPS = 2.4, 0.35, 3.0, 4
 NO_SIP = HEAVY | {"lower", "protest"}
 # the sets that carry the plain mug: Option 7 (seated at the desk) and the playroom (#7: the grown-up's mug on the toy cabinet)
-SIP_SETS = ("option7", "playroom")
+SIP_SETS = ("option7", "playroom", "printer", "gate", "kitchen", "runner", "hotel", "arcade", "diner", "deadline", "family", "convo")
 
 
 def _norm(w):
@@ -92,11 +92,12 @@ def build(spec, old):
                  "end_prompt": "", "resets": [],
                  "racers": [{"name": "YOU", "role": "steady", "color": "150,150,155", "winner": True},
                             {"name": "INNER VOICE", "role": "steady", "color": "20,20,24"}],
-                 "music": {"seed": spec["music"]["seed"], "track": f"score-{spec['id']}.mp3"},
+                 "music": {"seed": spec["music"]["seed"], "track": f"score-{spec['id']}.mp3", **({"official": True} if spec["music"].get("official") else {})},
                  "sfx_pack": {"swap": ["soft-pop", "chime", "air-whoosh"]}, "open_hit": 0,
                  "master_trim_db": (old or {}).get("race", {}).get("master_trim_db", 0.0),
                  "accent": spec["accent"], "voiceover": lines,
                  **({"set": spec["set"]} if spec.get("set") else {}),
+                 **({"scene": spec["scene"]} if spec.get("scene") else {}),
                  **({"cup": spec.get("cup", "A")} if spec.get("set") in SIP_SETS else {}),
                  **({"sip_lines": spec["sip_lines"]} if spec.get("sip_lines") else {})},
         "seo_title": spec["seo_title"], "pinned_comment": spec["pinned_comment"], "scenes": [],
@@ -180,9 +181,10 @@ def layout(video):
         sys.exit(f"too long by {-extra:.2f} s: raise the voice speed in the script file")
     t = START
     for i, l in enumerate(lines):
-        l["at"] = round(t, 2)
+        # round each start down from the unrounded running time, so 2-decimal rounding never piles up and eats the tail
+        l["at"] = math.floor(t * 100) / 100
         if i < n - 1:
-            t = l["at"] + l["dur"] + MIN_GAP + 0.05 + l.get("pause_after", 0) + extra * w[i] / sum(w)
+            t += l["dur"] + MIN_GAP + 0.05 + l.get("pause_after", 0) + extra * w[i] / sum(w)
     last = lines[-1]["at"] + lines[-1]["dur"]
     print(f"last line ends {last:.2f} s, tail {T - last:.2f} s")
 

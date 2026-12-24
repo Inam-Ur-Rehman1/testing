@@ -1,0 +1,117 @@
+{
+  "id": "cg-six-times-claude",
+  "source": "per-clip",
+  "model": "faster-whisper small.en int8",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "text": "You've changed, you're clearly unhappy and you're hiding it from everyone at this table."
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "text": "That's fascinating. You think your read on me is more accurate than my own experience of being me."
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "text": "I'm just saying what I see. You're stressed. I can feel it from over here."
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "text": "Imagine telling someone how they feel, then getting annoyed when they don't agree."
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "text": "Because I know you, I can see it."
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "text": "I live here. I've been in this head since birth."
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "text": "and I've known you for years since you were tiny."
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "text": "We've met six times. Birthdays, mostly. Somehow that gave you a fuller picture of my personality than I have."
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "text": "Six times is plenty. I'm very good with people. Everyone says so."
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "text": "Please tell me more about myself. I love hearing about intentions I didn't know I had."
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "text": "Like at the last party, you left early just to make a point."
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "text": "I left early because I start work at seven."
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "text": "See, now you're getting defensive."
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "text": "And there it is. Once you decide who someone is, everything they do becomes evidence."
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "text": "That's not true. I'm very open-minded. Ask anyone here."
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "text": "If I defend myself, I'm defensive. If I stay quiet, I'm guilty."
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "text": "Well, you do go quiet a lot, that says something."
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "text": "And if I explain myself, I'm making excuses. There's no answer that fits."
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "text": "then say something that changes my mind, go on."
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "text": "Nothing I say can get past the verdict you reached before I said a word."
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "text": "I just think you'd be much happier if you took my advice.\""
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "text": "I'm happy right now, so honestly, why are we even having this conversation?"
+    }
+  ]
+}

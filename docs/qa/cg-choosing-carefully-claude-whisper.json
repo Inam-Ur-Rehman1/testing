@@ -1,0 +1,127 @@
+{
+  "id": "cg-choosing-carefully-claude",
+  "source": "per-clip",
+  "model": "faster-whisper small.en int8",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "text": "So are you seeing anybody yet? It's been almost a year."
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "text": "Single sounds so sad. I prefer to call it drama free"
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "text": "Drama-free, single makes it sound like you're missing something."
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "text": "I am missing something, a few specific problems I never want back."
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "text": "Like what sounds like a list?"
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "text": "Nobody ruins my morning with a suspicious text anymore."
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "text": "Speaking of which, your ex just followed a personal trainer from Miami."
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "text": "See, that used to be my whole evening. Now it's yours."
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "text": "He also posted that he sleeps great these days."
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "text": "Good for him, he'd tell me to sleep. Then give me 17 reasons not to."
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "text": "Okay, forget him. My friend from work is single, funny, and he cooks. Friday."
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "text": "My evenings are peaceful. My appetite is steady. My screen time isn't detective work."
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "text": "People keep asking me if you're seeing anybody. What do I tell them?"
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "text": "Tell them I'm seeing big improvements in my quality of life."
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "text": "You joke, but I worry you'll wake up alone with nobody to blame."
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "text": "That's the beautiful part. If my day goes wrong, it's probably my own fault."
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "text": "So you spill something, forget an appointment, waste money on something silly."
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "text": "Sure, but I'm not at work decoding what do whatever you want means."
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "text": "Honestly, I got one of those this morning. I still don't know the answer."
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "text": "I spent whole evenings on one argument. Now I paint and I sleep by ten."
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "text": "You were always a night owl, though."
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "text": "Turns out I wasn't. I was just dating someone who kept me up."
+    },
+    {
+      "scene_id": "23",
+      "speaker": "B",
+      "text": "So you've given up on love. No travel buddy, no dinner for two."
+    },
+    {
+      "scene_id": "24",
+      "speaker": "A",
+      "text": "I still believe in love, I just like my new blood pressure, so this time I choose carefully."
+    }
+  ]
+}

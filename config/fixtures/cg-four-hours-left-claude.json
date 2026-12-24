@@ -1,0 +1,1847 @@
+{
+  "id": "cg-four-hours-left-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-four-hours-left-claude.mp3",
+  "title": "FOUR HOURS LEFT",
+  "original": {
+    "assigned_by": "gemini (Meta Muse FOR CLAUDE CODE queue, Dec 23 6:30 AM PKT; dispatch Dec 22 11:10 PM PKT)",
+    "at": "2026-12-23T06:30+05:00",
+    "seconds": [
+      118,
+      122
+    ],
+    "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+    "adapted_from": {
+      "id": "DhQuVQTSunz",
+      "platform": "instagram",
+      "creator": "@davi87dp",
+      "seconds": 62.44,
+      "note": "a one-person talking-head monologue; its beats (a perfectionist and a procrastinator, stressed about the quality of something not started yet, the stress of doing it without the benefits of doing it, an incredible system, three weeks for a project, two weeks worrying whether it meets my standards, then four hours to produce a masterpiece, somehow surprised by the working conditions I created, the worst part is the time spent preparing to be productive: organize the desk, make a snack, find the perfect playlist, research the most efficient way, watch a video about beating procrastination, then decide I've done enough for today, nothing accomplished but the place where something could be accomplished is immaculate) are kept in order and rewritten as a two-person dialogue in our own words; the reference's coffee is a snack here (no drinks named)"
+    }
+  },
+  "race": {
+    "layout": "cg-four-hours-left-claude",
+    "seconds": 120.0,
+    "header": "",
+    "finish": 115.0,
+    "prompt_at": 115.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2216,
+      "track": "score-cg-four-hours-left-claude.mp3",
+      "official": true
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.3,
+    "accent": [
+      "perfectionist",
+      "procrastinator",
+      "stress",
+      "masterpiece",
+      "productive",
+      "playlist",
+      "immaculate",
+      "now"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "B",
+        "text": "Your project is due Friday. Have you even started?",
+        "file": "deadline-01.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 3.79,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "786dc86c3e89",
+        "words": [
+          [
+            "Your",
+            0.15,
+            0.337
+          ],
+          [
+            "project",
+            0.337,
+            0.85
+          ],
+          [
+            "is",
+            0.85,
+            1.012
+          ],
+          [
+            "due",
+            1.012,
+            1.325
+          ],
+          [
+            "Friday",
+            1.325,
+            2.05
+          ],
+          [
+            "Have",
+            2.175,
+            2.312
+          ],
+          [
+            "you",
+            2.312,
+            2.412
+          ],
+          [
+            "even",
+            2.412,
+            2.688
+          ],
+          [
+            "started",
+            2.688,
+            3.6
+          ]
+        ]
+      },
+      {
+        "at": 4.83,
+        "speaker": "A",
+        "text": "Not yet. I'm a perfectionist and a procrastinator, so I'm stressed about the quality of something that doesn't exist.",
+        "file": "deadline-02.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 7.65,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "1eda8498c1ea",
+        "words": [
+          [
+            "Not",
+            0.15,
+            0.412
+          ],
+          [
+            "yet",
+            0.412,
+            1.1
+          ],
+          [
+            "I'm",
+            1.212,
+            1.387
+          ],
+          [
+            "a",
+            1.387,
+            1.45
+          ],
+          [
+            "perfectionist",
+            1.45,
+            2.225
+          ],
+          [
+            "and",
+            2.225,
+            2.337
+          ],
+          [
+            "a",
+            2.337,
+            2.4
+          ],
+          [
+            "procrastinator",
+            2.4,
+            3.6
+          ],
+          [
+            "so",
+            3.7,
+            4.038
+          ],
+          [
+            "I'm",
+            4.038,
+            4.263
+          ],
+          [
+            "stressed",
+            4.263,
+            4.638
+          ],
+          [
+            "about",
+            4.638,
+            4.9
+          ],
+          [
+            "the",
+            4.9,
+            5.013
+          ],
+          [
+            "quality",
+            5.013,
+            5.538
+          ],
+          [
+            "of",
+            5.538,
+            5.663
+          ],
+          [
+            "something",
+            5.663,
+            6.15
+          ],
+          [
+            "that",
+            6.15,
+            6.325
+          ],
+          [
+            "doesn't",
+            6.325,
+            6.613
+          ],
+          [
+            "exist",
+            6.613,
+            7.475
+          ]
+        ]
+      },
+      {
+        "at": 13.12,
+        "speaker": "B",
+        "text": "That sounds exhausting. And kind of impossible.",
+        "file": "deadline-03.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.63,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "86fb5ab123bf",
+        "words": [
+          [
+            "That",
+            0.15,
+            0.412
+          ],
+          [
+            "sounds",
+            0.412,
+            0.825
+          ],
+          [
+            "exhausting",
+            0.825,
+            1.775
+          ],
+          [
+            "And",
+            1.875,
+            2.05
+          ],
+          [
+            "kind",
+            2.05,
+            2.337
+          ],
+          [
+            "of",
+            2.337,
+            2.425
+          ],
+          [
+            "impossible",
+            2.425,
+            3.45
+          ]
+        ]
+      },
+      {
+        "at": 17.39,
+        "speaker": "A",
+        "text": "It's incredible, really. I get all the stress of doing the work, and none of the benefits of doing it.",
+        "file": "deadline-04.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 6.37,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "77c74bb8797d",
+        "words": [
+          [
+            "It's",
+            0.15,
+            0.387
+          ],
+          [
+            "incredible",
+            0.387,
+            1.075
+          ],
+          [
+            "really",
+            1.125,
+            1.85
+          ],
+          [
+            "I",
+            1.988,
+            2.15
+          ],
+          [
+            "get",
+            2.15,
+            2.312
+          ],
+          [
+            "all",
+            2.312,
+            2.562
+          ],
+          [
+            "the",
+            2.562,
+            2.688
+          ],
+          [
+            "stress",
+            2.688,
+            3.038
+          ],
+          [
+            "of",
+            3.038,
+            3.163
+          ],
+          [
+            "doing",
+            3.163,
+            3.475
+          ],
+          [
+            "the",
+            3.475,
+            3.6
+          ],
+          [
+            "work",
+            3.6,
+            4.075
+          ],
+          [
+            "and",
+            4.175,
+            4.312
+          ],
+          [
+            "none",
+            4.312,
+            4.513
+          ],
+          [
+            "of",
+            4.513,
+            4.588
+          ],
+          [
+            "the",
+            4.588,
+            4.713
+          ],
+          [
+            "benefits",
+            4.713,
+            5.263
+          ],
+          [
+            "of",
+            5.263,
+            5.388
+          ],
+          [
+            "doing",
+            5.388,
+            5.725
+          ],
+          [
+            "it",
+            5.725,
+            6.175
+          ]
+        ]
+      },
+      {
+        "at": 24.4,
+        "speaker": "B",
+        "text": "You had three whole weeks for this one project.",
+        "file": "deadline-05.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 3.34,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "addcc6c2631c",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.263
+          ],
+          [
+            "had",
+            0.263,
+            0.462
+          ],
+          [
+            "three",
+            0.462,
+            0.788
+          ],
+          [
+            "whole",
+            0.788,
+            1.088
+          ],
+          [
+            "weeks",
+            1.088,
+            1.688
+          ],
+          [
+            "for",
+            1.688,
+            1.825
+          ],
+          [
+            "this",
+            1.825,
+            2.062
+          ],
+          [
+            "one",
+            2.062,
+            2.325
+          ],
+          [
+            "project",
+            2.325,
+            3.15
+          ]
+        ]
+      },
+      {
+        "at": 28.74,
+        "speaker": "A",
+        "text": "And I spent the first two worrying whether it would meet my standards.",
+        "file": "deadline-06.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 3.97,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "dda6c0bf9a62",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.262
+          ],
+          [
+            "I",
+            0.262,
+            0.4
+          ],
+          [
+            "spent",
+            0.4,
+            0.662
+          ],
+          [
+            "the",
+            0.662,
+            0.762
+          ],
+          [
+            "first",
+            0.762,
+            1.087
+          ],
+          [
+            "two",
+            1.087,
+            1.412
+          ],
+          [
+            "worrying",
+            1.412,
+            1.875
+          ],
+          [
+            "whether",
+            1.875,
+            2.138
+          ],
+          [
+            "it",
+            2.138,
+            2.213
+          ],
+          [
+            "would",
+            2.213,
+            2.375
+          ],
+          [
+            "meet",
+            2.375,
+            2.6
+          ],
+          [
+            "my",
+            2.6,
+            2.788
+          ],
+          [
+            "standards",
+            2.788,
+            3.775
+          ]
+        ]
+      },
+      {
+        "at": 33.35,
+        "speaker": "B",
+        "text": "So what's left for the actual work?",
+        "file": "deadline-07.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.72,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b40e1f46ad96",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.325
+          ],
+          [
+            "what's",
+            0.325,
+            0.6
+          ],
+          [
+            "left",
+            0.6,
+            1.112
+          ],
+          [
+            "for",
+            1.112,
+            1.237
+          ],
+          [
+            "the",
+            1.237,
+            1.387
+          ],
+          [
+            "actual",
+            1.387,
+            1.875
+          ],
+          [
+            "work",
+            1.875,
+            2.525
+          ]
+        ]
+      },
+      {
+        "at": 36.71,
+        "speaker": "A",
+        "text": "About four hours. To produce a masterpiece.",
+        "file": "deadline-08.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 3.4,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "642fc09598a8",
+        "words": [
+          [
+            "About",
+            0.15,
+            0.463
+          ],
+          [
+            "four",
+            0.463,
+            0.763
+          ],
+          [
+            "hours",
+            0.763,
+            1.4
+          ],
+          [
+            "To",
+            1.5,
+            1.6
+          ],
+          [
+            "produce",
+            1.6,
+            2.0
+          ],
+          [
+            "a",
+            2.0,
+            2.1
+          ],
+          [
+            "masterpiece",
+            2.1,
+            3.2
+          ]
+        ]
+      },
+      {
+        "at": 40.75,
+        "speaker": "B",
+        "text": "Four hours? Who on earth plans their time like that?",
+        "file": "deadline-09.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 3.71,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "55951faf0d3c",
+        "words": [
+          [
+            "Four",
+            0.15,
+            0.412
+          ],
+          [
+            "hours",
+            0.412,
+            1.025
+          ],
+          [
+            "Who",
+            1.1,
+            1.237
+          ],
+          [
+            "on",
+            1.237,
+            1.412
+          ],
+          [
+            "earth",
+            1.412,
+            1.737
+          ],
+          [
+            "plans",
+            1.737,
+            2.1
+          ],
+          [
+            "their",
+            2.1,
+            2.3
+          ],
+          [
+            "time",
+            2.3,
+            2.625
+          ],
+          [
+            "like",
+            2.625,
+            2.85
+          ],
+          [
+            "that",
+            2.85,
+            3.525
+          ]
+        ]
+      },
+      {
+        "at": 45.11,
+        "speaker": "A",
+        "text": "Nobody plans it. And somehow I'm still shocked by the working conditions I created for myself.",
+        "file": "deadline-10.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 6.37,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e3a05710d0d1",
+        "words": [
+          [
+            "Nobody",
+            0.15,
+            0.562
+          ],
+          [
+            "plans",
+            0.562,
+            1.075
+          ],
+          [
+            "it",
+            1.075,
+            1.525
+          ],
+          [
+            "And",
+            1.625,
+            1.788
+          ],
+          [
+            "somehow",
+            1.788,
+            2.25
+          ],
+          [
+            "I'm",
+            2.25,
+            2.45
+          ],
+          [
+            "still",
+            2.45,
+            2.762
+          ],
+          [
+            "shocked",
+            2.762,
+            3.175
+          ],
+          [
+            "by",
+            3.175,
+            3.35
+          ],
+          [
+            "the",
+            3.35,
+            3.475
+          ],
+          [
+            "working",
+            3.475,
+            3.825
+          ],
+          [
+            "conditions",
+            3.825,
+            4.425
+          ],
+          [
+            "I",
+            4.425,
+            4.588
+          ],
+          [
+            "created",
+            4.588,
+            5.1
+          ],
+          [
+            "for",
+            5.1,
+            5.225
+          ],
+          [
+            "myself",
+            5.225,
+            6.175
+          ]
+        ]
+      },
+      {
+        "at": 52.12,
+        "speaker": "B",
+        "text": "I saw you at the desk all evening, though. You looked incredibly busy from the hallway.",
+        "file": "deadline-11.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 5.56,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "2cb81807e7d0",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.287
+          ],
+          [
+            "saw",
+            0.287,
+            0.525
+          ],
+          [
+            "you",
+            0.525,
+            0.637
+          ],
+          [
+            "at",
+            0.637,
+            0.725
+          ],
+          [
+            "the",
+            0.725,
+            0.863
+          ],
+          [
+            "desk",
+            0.863,
+            1.338
+          ],
+          [
+            "all",
+            1.338,
+            1.663
+          ],
+          [
+            "evening",
+            1.663,
+            2.1
+          ],
+          [
+            "though",
+            2.15,
+            2.7
+          ],
+          [
+            "You",
+            2.825,
+            2.962
+          ],
+          [
+            "looked",
+            2.962,
+            3.212
+          ],
+          [
+            "incredibly",
+            3.212,
+            3.912
+          ],
+          [
+            "busy",
+            3.912,
+            4.3
+          ],
+          [
+            "from",
+            4.3,
+            4.462
+          ],
+          [
+            "the",
+            4.462,
+            4.55
+          ],
+          [
+            "hallway",
+            4.55,
+            5.375
+          ]
+        ]
+      },
+      {
+        "at": 58.32,
+        "speaker": "A",
+        "text": "That's the worst part. I spend ages getting ready to be productive.",
+        "file": "deadline-12.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 4.52,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "0500600ba08e",
+        "words": [
+          [
+            "That's",
+            0.15,
+            0.45
+          ],
+          [
+            "the",
+            0.45,
+            0.575
+          ],
+          [
+            "worst",
+            0.575,
+            0.925
+          ],
+          [
+            "part",
+            0.925,
+            1.5
+          ],
+          [
+            "I",
+            1.625,
+            1.775
+          ],
+          [
+            "spend",
+            1.775,
+            2.1
+          ],
+          [
+            "ages",
+            2.1,
+            2.55
+          ],
+          [
+            "getting",
+            2.55,
+            2.875
+          ],
+          [
+            "ready",
+            2.875,
+            3.175
+          ],
+          [
+            "to",
+            3.175,
+            3.262
+          ],
+          [
+            "be",
+            3.262,
+            3.4
+          ],
+          [
+            "productive",
+            3.4,
+            4.325
+          ]
+        ]
+      },
+      {
+        "at": 63.48,
+        "speaker": "B",
+        "text": "Getting ready how, exactly? Walk me through it.",
+        "file": "deadline-13.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.58,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "31d306497fac",
+        "words": [
+          [
+            "Getting",
+            0.15,
+            0.475
+          ],
+          [
+            "ready",
+            0.475,
+            0.8
+          ],
+          [
+            "how",
+            0.8,
+            1.175
+          ],
+          [
+            "exactly",
+            1.275,
+            2.05
+          ],
+          [
+            "Walk",
+            2.175,
+            2.412
+          ],
+          [
+            "me",
+            2.412,
+            2.6
+          ],
+          [
+            "through",
+            2.6,
+            2.912
+          ],
+          [
+            "it",
+            2.912,
+            3.4
+          ]
+        ]
+      },
+      {
+        "at": 67.71,
+        "speaker": "A",
+        "text": "First I organize the desk. Every pen in a straight line. Then I make a snack.",
+        "file": "deadline-14.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 5.41,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e676daf53dbc",
+        "words": [
+          [
+            "First",
+            0.15,
+            0.412
+          ],
+          [
+            "I",
+            0.412,
+            0.562
+          ],
+          [
+            "organize",
+            0.562,
+            1.125
+          ],
+          [
+            "the",
+            1.125,
+            1.237
+          ],
+          [
+            "desk",
+            1.237,
+            1.825
+          ],
+          [
+            "Every",
+            1.962,
+            2.312
+          ],
+          [
+            "pen",
+            2.312,
+            2.637
+          ],
+          [
+            "in",
+            2.637,
+            2.712
+          ],
+          [
+            "a",
+            2.712,
+            2.775
+          ],
+          [
+            "straight",
+            2.775,
+            3.125
+          ],
+          [
+            "line",
+            3.125,
+            3.75
+          ],
+          [
+            "Then",
+            3.863,
+            4.05
+          ],
+          [
+            "I",
+            4.05,
+            4.2
+          ],
+          [
+            "make",
+            4.2,
+            4.388
+          ],
+          [
+            "a",
+            4.388,
+            4.5
+          ],
+          [
+            "snack",
+            4.5,
+            5.225
+          ]
+        ]
+      },
+      {
+        "at": 73.76,
+        "speaker": "B",
+        "text": "Okay, that's one hour gone. Then what happens?",
+        "file": "deadline-15.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.66,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c167f2048982",
+        "words": [
+          [
+            "Okay",
+            0.15,
+            0.6
+          ],
+          [
+            "that's",
+            0.65,
+            0.925
+          ],
+          [
+            "one",
+            0.925,
+            1.213
+          ],
+          [
+            "hour",
+            1.213,
+            1.512
+          ],
+          [
+            "gone",
+            1.512,
+            2.075
+          ],
+          [
+            "Then",
+            2.2,
+            2.425
+          ],
+          [
+            "what",
+            2.425,
+            2.6
+          ],
+          [
+            "happens",
+            2.6,
+            3.475
+          ]
+        ]
+      },
+      {
+        "at": 78.06,
+        "speaker": "A",
+        "text": "Then I find the perfect playlist. Then I research the most efficient way to do the whole task.",
+        "file": "deadline-16.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "pause_after": 0.8,
+        "dur": 6.11,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9ea56e0c4ffe",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.3
+          ],
+          [
+            "I",
+            0.3,
+            0.463
+          ],
+          [
+            "find",
+            0.463,
+            0.763
+          ],
+          [
+            "the",
+            0.763,
+            0.85
+          ],
+          [
+            "perfect",
+            0.85,
+            1.3
+          ],
+          [
+            "playlist",
+            1.3,
+            2.15
+          ],
+          [
+            "Then",
+            2.287,
+            2.475
+          ],
+          [
+            "I",
+            2.475,
+            2.637
+          ],
+          [
+            "research",
+            2.637,
+            3.2
+          ],
+          [
+            "the",
+            3.2,
+            3.3
+          ],
+          [
+            "most",
+            3.3,
+            3.575
+          ],
+          [
+            "efficient",
+            3.575,
+            4.125
+          ],
+          [
+            "way",
+            4.125,
+            4.475
+          ],
+          [
+            "to",
+            4.475,
+            4.6
+          ],
+          [
+            "do",
+            4.6,
+            4.775
+          ],
+          [
+            "the",
+            4.775,
+            4.875
+          ],
+          [
+            "whole",
+            4.875,
+            5.138
+          ],
+          [
+            "task",
+            5.138,
+            5.925
+          ]
+        ]
+      },
+      {
+        "at": 85.61,
+        "speaker": "B",
+        "text": "Did you at least write the first page? Even one sentence?",
+        "file": "deadline-17.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.1,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d75d534f682b",
+        "words": [
+          [
+            "Did",
+            0.15,
+            0.3
+          ],
+          [
+            "you",
+            0.3,
+            0.425
+          ],
+          [
+            "at",
+            0.425,
+            0.55
+          ],
+          [
+            "least",
+            0.55,
+            0.85
+          ],
+          [
+            "write",
+            0.85,
+            1.1
+          ],
+          [
+            "the",
+            1.1,
+            1.238
+          ],
+          [
+            "first",
+            1.238,
+            1.588
+          ],
+          [
+            "page",
+            1.588,
+            2.225
+          ],
+          [
+            "Even",
+            2.375,
+            2.7
+          ],
+          [
+            "one",
+            2.7,
+            3.0
+          ],
+          [
+            "sentence",
+            3.0,
+            3.925
+          ]
+        ]
+      },
+      {
+        "at": 90.36,
+        "speaker": "A",
+        "text": "No. I watched a video about beating procrastination. Then I decided I'd done enough for today.",
+        "file": "deadline-18.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 6.43,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ee81982ab3c0",
+        "words": [
+          [
+            "No",
+            0.15,
+            0.5
+          ],
+          [
+            "I",
+            0.575,
+            0.762
+          ],
+          [
+            "watched",
+            0.762,
+            1.113
+          ],
+          [
+            "a",
+            1.113,
+            1.188
+          ],
+          [
+            "video",
+            1.188,
+            1.625
+          ],
+          [
+            "about",
+            1.625,
+            1.938
+          ],
+          [
+            "beating",
+            1.938,
+            2.35
+          ],
+          [
+            "procrastination",
+            2.35,
+            3.7
+          ],
+          [
+            "Then",
+            3.812,
+            4.0
+          ],
+          [
+            "I",
+            4.0,
+            4.15
+          ],
+          [
+            "decided",
+            4.15,
+            4.7
+          ],
+          [
+            "I'd",
+            4.7,
+            4.9
+          ],
+          [
+            "done",
+            4.9,
+            5.062
+          ],
+          [
+            "enough",
+            5.062,
+            5.35
+          ],
+          [
+            "for",
+            5.35,
+            5.475
+          ],
+          [
+            "today",
+            5.475,
+            6.225
+          ]
+        ]
+      },
+      {
+        "at": 97.43,
+        "speaker": "B",
+        "text": "So after all that, nothing actually got done.",
+        "file": "deadline-19.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.5,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "78a1b4eb5ef8",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.35
+          ],
+          [
+            "after",
+            0.35,
+            0.675
+          ],
+          [
+            "all",
+            0.675,
+            0.912
+          ],
+          [
+            "that",
+            0.912,
+            1.425
+          ],
+          [
+            "nothing",
+            1.537,
+            1.938
+          ],
+          [
+            "actually",
+            1.938,
+            2.375
+          ],
+          [
+            "got",
+            2.375,
+            2.625
+          ],
+          [
+            "done",
+            2.625,
+            3.3
+          ]
+        ]
+      },
+      {
+        "at": 101.92,
+        "speaker": "A",
+        "text": "Not a single thing. But the room where something could get done is immaculate.",
+        "file": "deadline-20.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "relief"
+        ],
+        "dur": 5.02,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9c7dea71aa2d",
+        "words": [
+          [
+            "Not",
+            0.15,
+            0.363
+          ],
+          [
+            "a",
+            0.363,
+            0.463
+          ],
+          [
+            "single",
+            0.463,
+            0.875
+          ],
+          [
+            "thing",
+            0.875,
+            1.55
+          ],
+          [
+            "But",
+            1.675,
+            1.825
+          ],
+          [
+            "the",
+            1.825,
+            1.962
+          ],
+          [
+            "room",
+            1.962,
+            2.312
+          ],
+          [
+            "where",
+            2.312,
+            2.487
+          ],
+          [
+            "something",
+            2.487,
+            2.875
+          ],
+          [
+            "could",
+            2.875,
+            3.05
+          ],
+          [
+            "get",
+            3.05,
+            3.262
+          ],
+          [
+            "done",
+            3.262,
+            3.637
+          ],
+          [
+            "is",
+            3.637,
+            3.8
+          ],
+          [
+            "immaculate",
+            3.8,
+            4.825
+          ]
+        ]
+      },
+      {
+        "at": 107.58,
+        "speaker": "B",
+        "text": "You're hopeless. Honestly, I'd have finished days ago and gone to bed early.",
+        "file": "deadline-21.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 5.22,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d3014206ee84",
+        "words": [
+          [
+            "You're",
+            0.15,
+            0.325
+          ],
+          [
+            "hopeless",
+            0.325,
+            1.125
+          ],
+          [
+            "Honestly",
+            1.237,
+            1.85
+          ],
+          [
+            "I'd",
+            1.925,
+            2.087
+          ],
+          [
+            "have",
+            2.087,
+            2.2
+          ],
+          [
+            "finished",
+            2.2,
+            2.525
+          ],
+          [
+            "days",
+            2.525,
+            2.85
+          ],
+          [
+            "ago",
+            2.85,
+            3.362
+          ],
+          [
+            "and",
+            3.362,
+            3.512
+          ],
+          [
+            "gone",
+            3.512,
+            3.8
+          ],
+          [
+            "to",
+            3.8,
+            3.925
+          ],
+          [
+            "bed",
+            3.925,
+            4.25
+          ],
+          [
+            "early",
+            4.25,
+            5.025
+          ]
+        ]
+      },
+      {
+        "at": 113.45,
+        "speaker": "A",
+        "text": "Then you'd have missed the best part. Watch. Four hours, starting now.",
+        "file": "deadline-22.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.55,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "1930086011ed",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.275
+          ],
+          [
+            "you'd",
+            0.275,
+            0.388
+          ],
+          [
+            "have",
+            0.388,
+            0.525
+          ],
+          [
+            "missed",
+            0.525,
+            0.738
+          ],
+          [
+            "the",
+            0.738,
+            0.825
+          ],
+          [
+            "best",
+            0.825,
+            1.1
+          ],
+          [
+            "part",
+            1.1,
+            1.65
+          ],
+          [
+            "Watch",
+            1.788,
+            2.3
+          ],
+          [
+            "Four",
+            2.475,
+            2.787
+          ],
+          [
+            "hours",
+            2.787,
+            3.2
+          ],
+          [
+            "starting",
+            3.25,
+            3.7
+          ],
+          [
+            "now",
+            3.7,
+            4.35
+          ]
+        ]
+      }
+    ],
+    "set": "deadline",
+    "cup": "B",
+    "sip_lines": [
+      16
+    ],
+    "sips": [
+      78.41
+    ]
+  },
+  "seo_title": "Why Perfectionists Start Everything at the Last Minute",
+  "pinned_comment": "Be honest, how many hours before the deadline do you really start?",
+  "scenes": [],
+  "hashtags": [
+    "#perfectionism",
+    "#procrastination",
+    "#relatable"
+  ],
+  "upload_meta": {
+    "title": "Why Perfectionists Start Everything at the Last Minute",
+    "description": "Three weeks for one project, two of them spent worrying about it. The honest answer: the room is perfect, the page is blank, and four hours start now. #perfectionism #procrastination #relatable",
+    "tags": [
+      "perfectionism",
+      "procrastination",
+      "relatable",
+      "deadline"
+    ],
+    "pinned_comment": "Be honest, how many hours before the deadline do you really start?"
+  },
+  "description": "Three weeks for one project, two of them spent worrying about it. The honest answer: the room is perfect, the page is blank, and four hours start now. #perfectionism #procrastination #relatable"
+}

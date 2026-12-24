@@ -187,5 +187,49 @@
   "20261228-22": {
     "fixture": "config/fixtures/cg-losing-someone-claude.json",
     "why": "Claude Code Dark-Lamp video #8, The Quiet After Losing Someone You Love (Gemini dispatch Dec 22 3:57 PM PKT, owner ZERO WAIT 12:55 PM; reference DKsW7Bgsnw2 62.58 s, a silent one-figure montage adapted 1-to-1 at 62.6 s: the reference's own text beats voiced as the hero's inner voice + the loved one's old message, alone set with a CoachFlow print, no mug); delivered on merge per the owner's Dec 21 4:26 PM PKT no-pin-hold override."
+  },
+  "20261229-22": {
+    "fixture": "config/fixtures/cg-one-page-by-eight-claude.json",
+    "why": "Dark-lamp #9 (Gemini Live Sync Dec 22 2026, 11:10 PM PKT): Claude Code's @davi87dp reference #1 Dgx39MjSlqE built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #8"
+  },
+  "20261230-22": {
+    "fixture": "config/fixtures/cg-early-to-the-gate-claude.json",
+    "why": "Dark-lamp #10 (Gemini Live Sync Dec 22 2026, 11:10 PM PKT): Claude Code's @davi87dp reference #2 DexOB2dMZd3 built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #9"
+  },
+  "20261231-22": {
+    "fixture": "config/fixtures/cg-choosing-carefully-claude.json",
+    "why": "Dark-lamp #11 (Gemini Live Sync Dec 22 2026, 11:10 PM PKT): Claude Code's @davi87dp reference #3 Dg5ge15yYbm built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #10"
+  },
+  "20270101-22": {
+    "fixture": "config/fixtures/cg-not-a-runner-claude.json",
+    "why": "Dark-lamp #12 (Gemini Live Sync Dec 22 2026, 11:10 PM PKT): Claude Code's @davi87dp reference #4 DbylFjNsVNs built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #11"
+  },
+  "20270102-22": {
+    "fixture": "config/fixtures/cg-simple-until-the-hotel-claude.json",
+    "why": "Dark-lamp #13 (Gemini Live Sync Dec 22 2026, 11:10 PM PKT): Claude Code's @davi87dp reference #5 Dgu8bsLxCi1 built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #12"
+  },
+  "20270103-22": {
+    "fixture": "config/fixtures/cg-none-of-my-business-claude.json",
+    "why": "Dark-lamp #14 (Meta Muse FOR CLAUDE CODE queue Dec 23 2026, dispatch Gemini Live Sync Dec 22, 11:10 PM PKT): Claude Code's @davi87dp reference DhOc5DQy2Zq built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #13"
+  },
+  "20270104-22": {
+    "fixture": "config/fixtures/cg-one-clear-sentence-claude.json",
+    "why": "Dark-lamp #15 (Meta Muse FOR CLAUDE CODE queue Dec 23 2026, dispatch Gemini Live Sync Dec 22, 11:10 PM PKT): Claude Code's @davi87dp reference DhQ-WNQSlN6 built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #14"
+  },
+  "20270105-22": {
+    "fixture": "config/fixtures/cg-four-hours-left-claude.json",
+    "why": "Dark-lamp #16 (Meta Muse FOR CLAUDE CODE queue Dec 23 2026, dispatch Gemini Live Sync Dec 22, 11:10 PM PKT): Claude Code's @davi87dp reference DhQuVQTSunz built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #15"
+  },
+  "20270106-22": {
+    "fixture": "config/fixtures/cg-six-times-claude.json",
+    "why": "Dark-lamp #17 (Meta Muse FOR CLAUDE CODE queue Dec 23 2026, dispatch Gemini Live Sync Dec 22, 11:10 PM PKT): Claude Code's @davi87dp reference DhIpzMesSkl built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #16"
+  },
+  "20270107-22": {
+    "fixture": "config/fixtures/cg-long-story-short-claude.json",
+    "why": "Dark-lamp #18 (Meta Muse FOR CLAUDE CODE queue Dec 24 2026, 6:25 AM PKT; owner VISUAL SPLIT convo set, dead-bus scene): Claude Code's @davi87dp reference DhT7rWDMA7y built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #17"
+  },
+  "20270108-22": {
+    "fixture": "config/fixtures/cg-hour-away-claude.json",
+    "why": "Dark-lamp #19 (Meta Muse FOR CLAUDE CODE queue Dec 24 2026, 6:25 AM PKT; owner VISUAL SPLIT convo set, railway-end scene): Claude Code's @davi87dp reference DhTIjQlyjLc built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #18"
   }
 }

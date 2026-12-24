@@ -1,0 +1,207 @@
+{
+ "id": "cg-none-of-my-business-claude",
+ "short": "arcade",
+ "original": {
+  "assigned_by": "gemini (Meta Muse FOR CLAUDE CODE queue, Dec 23 6:30 AM PKT; dispatch Dec 22 11:10 PM PKT)",
+  "at": "2026-12-23T06:30+05:00",
+  "seconds": [
+   118,
+   122
+  ],
+  "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+  "adapted_from": {
+   "id": "DhOc5DQy2Zq",
+   "platform": "instagram",
+   "creator": "@davi87dp",
+   "seconds": 72.35,
+   "note": "a one-person talking-head monologue; its beats (no interest in other people's lives, which is why I mind people stepping into mine, I give everyone freedom and ask the same courtesy back, I don't care who you date, what you spend on or why you changed careers, unless you ask I assume you have it handled, meanwhile people react emotionally to my decisions that don't touch their lives, why are you upset when you're not involved, imagine getting worked up in your own house over a choice someone made in theirs, people act like you must justify what needs nobody's approval, why would you spend your money on that, because the money came from hours of my own work and I decided my enjoyment was a good use of it) are kept in order and rewritten as a two-person dialogue in our own words"
+  }
+ },
+ "seconds": 120.0,
+ "title": "NONE OF MY BUSINESS",
+ "seo_title": "Why My Choices Don't Need Your Approval",
+ "description": "A friend can't believe the arcade machine, the drummer or the career change. The calm answer: give people freedom and expect the same back. #boundaries #relatable #funny",
+ "hashtags": [
+  "#boundaries",
+  "#relatable",
+  "#funny"
+ ],
+ "tags": [
+  "boundaries",
+  "relatable",
+  "funny",
+  "minding your own business"
+ ],
+ "pinned_comment": "Do you explain your choices, or let them speak for themselves?",
+ "music": {
+  "official": true,
+  "seed": 2214
+ },
+ "set": "arcade",
+ "cup": "B",
+ "sip_lines": [
+  16
+ ],
+ "accent": [
+  "interest",
+  "freedom",
+  "courtesy",
+  "handled",
+  "involved",
+  "approval",
+  "work",
+  "fun",
+  "player"
+ ],
+ "lines": [
+  [
+   "B",
+   "You bought an arcade machine? And you're dating a drummer now?",
+   []
+  ],
+  [
+   "A",
+   "Funny. I have zero interest in other people's lives. That's why I hate it when people step into mine.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "I'm not stepping in. I'm your friend. Friends say things.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "Think how much freedom I give everyone. Do whatever you want. All I ask is the same courtesy back.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "So I just stay quiet while you do this?",
+   []
+  ],
+  [
+   "A",
+   "That's what I do for you. I don't care who you're dating, or where your money goes.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "Okay, last summer I bought a boat. You never said a word.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "A",
+   "Or why you changed careers twice. Unless you ask me, I just assume you've got it handled.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "I don't think you've got this handled. You left the bank to bake bread.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "That's the part that fascinates me. My choices don't touch your life, and you still get upset.",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "B",
+   "I'm not upset. I'm concerned. There's a difference.",
+   []
+  ],
+  [
+   "A",
+   "Your face went red when you walked in. You're not even involved.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "I lost sleep over the drummer, you know. Two whole nights.",
+   [
+    "sad"
+   ]
+  ],
+  [
+   "A",
+   "Picture it. Sitting in your own house, pulse racing, over a decision someone else made in theirs.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "Somebody has to worry about you. You never explain anything.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "Here's what gets me. People act like I owe them a reason for things that need nobody's approval.",
+   [
+    "calm"
+   ],
+   {
+    "pause_after": 0.8
+   }
+  ],
+  [
+   "B",
+   "Fine. Then explain this one. Why would you spend your money on that?",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "Because that money landed in my account after long hours of my own work.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "Exactly. Long hours. You could have saved it.",
+   []
+  ],
+  [
+   "A",
+   "My rent is paid. My savings are full. Then I decided my own fun was a good use of the rest.",
+   [
+    "relief"
+   ]
+  ],
+  [
+   "B",
+   "And if I'd bought it? You'd have said something.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "A",
+   "I would. I'd have asked to play. Speaking of which... player two. You in?",
+   [
+    "smile"
+   ]
+  ]
+ ]
+}

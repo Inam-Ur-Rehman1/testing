@@ -1,0 +1,127 @@
+{
+  "id": "cg-simple-until-the-hotel-claude",
+  "source": "per-clip",
+  "model": "faster-whisper small.en int8",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "text": "Here we are, cheap, close to everything, and honestly it's just a room."
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "text": "I always thought I was a simple person. Then you booked this hotel."
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "text": "What's wrong with it? You're the most relaxed person I know."
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "text": "I am no designer clothes. No jewelry pizza on the couch makes me happy"
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "text": "So what's the problem? It's clean."
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "text": "brown carpet, buzzing lights, and a flowery bedspread that's older than you."
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "text": "It's vintage, it has character."
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "text": "It turned me into the most difficult guest alive, absolutely not."
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "text": "Relax, we're only here to sleep."
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "text": "Exactly. Do you know how much sleep means to me?"
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "text": "So we stay out all day, see everything, and only come back at night."
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "text": "and enjoy myself, knowing this room is waiting for me like the set of a mystery show."
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "text": "Okay, fine. The bathroom is a little rough."
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "text": "It looks like a public swimming pool, and why is one wooden chair facing the bed?"
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "text": "I thought you'd be happy. I saved us money. Now I feel terrible.\""
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "text": "Don't feel bad, I just read the reviews. Seven years of them with zoomed in photos."
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "text": "Seven years from who?"
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "text": "A retired couple. Margaret says the hallway has a strange smell. That's enough. We're not staying."
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "text": "But the nicer place down the street costs a hundred more."
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "text": "Fine, I'll happily pay a hundred more for that."
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "text": "You won't even pay $4 for delivery."
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "text": "Because that's irresponsible. My money rules are very situational."
+    },
+    {
+      "scene_id": "23",
+      "speaker": "B",
+      "text": "So now you need a luxury suite."
+    },
+    {
+      "scene_id": "24",
+      "speaker": "A",
+      "text": "No, I'm still a simple person. I just want a room that feels like a vacation, not a place they hide me while everyone searches."
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+ "id": "cg-six-times-claude",
+ "short": "family",
+ "original": {
+  "assigned_by": "gemini (Meta Muse FOR CLAUDE CODE queue, Dec 23 6:30 AM PKT; dispatch Dec 22 11:10 PM PKT)",
+  "at": "2026-12-23T06:30+05:00",
+  "seconds": [
+   118,
+   122
+  ],
+  "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+  "adapted_from": {
+   "id": "DhIpzMesSkl",
+   "platform": "instagram",
+   "creator": "@davi87dp",
+   "seconds": 63.13,
+   "note": "a one-person talking-head monologue; its beats (fascinated by people who think their reading of me is more accurate than my own experience of myself, imagine telling me how I feel and getting frustrated when I disagree, I live here, I've been in this head since birth, yet someone who met me six times understands my personality better, please tell me more about myself, especially the intentions I didn't know I had, once someone decides who you are everything becomes evidence for it, defend yourself and you're defensive, stay quiet and you're guilty, explain yourself and you're making excuses, no answer can get past a conclusion already made, why are we even having this conversation) are kept in order and rewritten as a two-person dialogue in our own words"
+  }
+ },
+ "seconds": 120.0,
+ "title": "SIX TIMES",
+ "seo_title": "Why People Who Barely Know You Think They Do",
+ "description": "A relative who has met you six times explains how you really feel. The calm answer: you live in your own head, and no reply fits a conclusion made in advance. #relatable #funny #family",
+ "hashtags": [
+  "#relatable",
+  "#funny",
+  "#family"
+ ],
+ "tags": [
+  "relatable",
+  "funny",
+  "family",
+  "assumptions"
+ ],
+ "pinned_comment": "Who in your life thinks they know you better than you do?",
+ "music": {
+  "official": true,
+  "seed": 2217
+ },
+ "set": "family",
+ "cup": "B",
+ "sip_lines": [
+  16
+ ],
+ "accent": [
+  "fascinating",
+  "experience",
+  "birth",
+  "six",
+  "intentions",
+  "evidence",
+  "defensive",
+  "guilty",
+  "excuses",
+  "happy"
+ ],
+ "lines": [
+  [
+   "B",
+   "You've changed. You're clearly unhappy, and you're hiding it from everyone at this table.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "That's fascinating. You think your read on me is more accurate than my own experience of being me.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "I'm just saying what I see. You're stressed. I can feel it from over here.",
+   []
+  ],
+  [
+   "A",
+   "Imagine telling someone how they feel, then getting annoyed when they don't agree.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "Because I know you. I can see it.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "I live here. I've been in this head since birth.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "And I've known you for years. Since you were tiny.",
+   []
+  ],
+  [
+   "A",
+   "We've met six times. Birthdays, mostly. Somehow that gave you a fuller picture of my personality than I have.",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "B",
+   "Six times is plenty. I'm very good with people. Everyone says so.",
+   []
+  ],
+  [
+   "A",
+   "Please, tell me more about myself. I love hearing about intentions I didn't know I had.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "Like at the last party. You left early just to make a point.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "I left early because I start work at seven.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "See, now you're getting defensive.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "And there it is. Once you decide who someone is, everything they do becomes evidence.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "That's not true. I'm very open-minded. Ask anyone here.",
+   []
+  ],
+  [
+   "A",
+   "If I defend myself, I'm defensive. If I stay quiet, I'm guilty.",
+   [
+    "calm"
+   ],
+   {
+    "pause_after": 0.8
+   }
+  ],
+  [
+   "B",
+   "Well, you do go quiet a lot. That says something.",
+   []
+  ],
+  [
+   "A",
+   "And if I explain myself, I'm making excuses. There's no answer that fits.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "B",
+   "Then say something that changes my mind. Go on.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "Nothing I say can get past the verdict you reached before I said a word.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "I just think you'd be much happier if you took my advice.",
+   []
+  ],
+  [
+   "A",
+   "I'm happy right now. So honestly... why are we even having this conversation?",
+   [
+    "relief"
+   ]
+  ]
+ ]
+}

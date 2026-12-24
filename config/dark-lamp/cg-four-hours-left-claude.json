@@ -1,0 +1,202 @@
+{
+ "id": "cg-four-hours-left-claude",
+ "short": "deadline",
+ "original": {
+  "assigned_by": "gemini (Meta Muse FOR CLAUDE CODE queue, Dec 23 6:30 AM PKT; dispatch Dec 22 11:10 PM PKT)",
+  "at": "2026-12-23T06:30+05:00",
+  "seconds": [
+   118,
+   122
+  ],
+  "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+  "adapted_from": {
+   "id": "DhQuVQTSunz",
+   "platform": "instagram",
+   "creator": "@davi87dp",
+   "seconds": 62.44,
+   "note": "a one-person talking-head monologue; its beats (a perfectionist and a procrastinator, stressed about the quality of something not started yet, the stress of doing it without the benefits of doing it, an incredible system, three weeks for a project, two weeks worrying whether it meets my standards, then four hours to produce a masterpiece, somehow surprised by the working conditions I created, the worst part is the time spent preparing to be productive: organize the desk, make a snack, find the perfect playlist, research the most efficient way, watch a video about beating procrastination, then decide I've done enough for today, nothing accomplished but the place where something could be accomplished is immaculate) are kept in order and rewritten as a two-person dialogue in our own words; the reference's coffee is a snack here (no drinks named)"
+  }
+ },
+ "seconds": 120.0,
+ "title": "FOUR HOURS LEFT",
+ "seo_title": "Why Perfectionists Start Everything at the Last Minute",
+ "description": "Three weeks for one project, two of them spent worrying about it. The honest answer: the room is perfect, the page is blank, and four hours start now. #perfectionism #procrastination #relatable",
+ "hashtags": [
+  "#perfectionism",
+  "#procrastination",
+  "#relatable"
+ ],
+ "tags": [
+  "perfectionism",
+  "procrastination",
+  "relatable",
+  "deadline"
+ ],
+ "pinned_comment": "Be honest, how many hours before the deadline do you really start?",
+ "music": {
+  "official": true,
+  "seed": 2216
+ },
+ "set": "deadline",
+ "cup": "B",
+ "sip_lines": [
+  16
+ ],
+ "accent": [
+  "perfectionist",
+  "procrastinator",
+  "stress",
+  "masterpiece",
+  "productive",
+  "playlist",
+  "immaculate",
+  "now"
+ ],
+ "lines": [
+  [
+   "B",
+   "Your project is due Friday. Have you even started?",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "Not yet. I'm a perfectionist and a procrastinator, so I'm stressed about the quality of something that doesn't exist.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "That sounds exhausting. And kind of impossible.",
+   []
+  ],
+  [
+   "A",
+   "It's incredible, really. I get all the stress of doing the work, and none of the benefits of doing it.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "You had three whole weeks for this one project.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "And I spent the first two worrying whether it would meet my standards.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "B",
+   "So what's left for the actual work?",
+   []
+  ],
+  [
+   "A",
+   "About four hours. To produce a masterpiece.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "Four hours? Who on earth plans their time like that?",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "Nobody plans it. And somehow I'm still shocked by the working conditions I created for myself.",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "B",
+   "I saw you at the desk all evening, though. You looked incredibly busy from the hallway.",
+   []
+  ],
+  [
+   "A",
+   "That's the worst part. I spend ages getting ready to be productive.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "Getting ready how, exactly? Walk me through it.",
+   []
+  ],
+  [
+   "A",
+   "First I organize the desk. Every pen in a straight line. Then I make a snack.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "Okay, that's one hour gone. Then what happens?",
+   []
+  ],
+  [
+   "A",
+   "Then I find the perfect playlist. Then I research the most efficient way to do the whole task.",
+   [
+    "calm"
+   ],
+   {
+    "pause_after": 0.8
+   }
+  ],
+  [
+   "B",
+   "Did you at least write the first page? Even one sentence?",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "No. I watched a video about beating procrastination. Then I decided I'd done enough for today.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "So after all that, nothing actually got done.",
+   []
+  ],
+  [
+   "A",
+   "Not a single thing. But the room where something could get done is immaculate.",
+   [
+    "relief"
+   ]
+  ],
+  [
+   "B",
+   "You're hopeless. Honestly, I'd have finished days ago and gone to bed early.",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "Then you'd have missed the best part. Watch. Four hours, starting now.",
+   [
+    "smile"
+   ]
+  ]
+ ]
+}
