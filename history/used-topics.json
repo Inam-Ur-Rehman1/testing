@@ -1863,6 +1863,25 @@
       "slot": "20270102-22",
       "source": "daily",
       "pinned_fixture": "config/fixtures/cg-simple-until-the-hotel-claude.json"
+    },
+    {
+      "key": "cg-none-of-my-business-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-none-of-my-business-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-none-of-my-business-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-none-of-my-business-claude",
+      "date": "2027-01-03",
+      "slot": "20270103-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-none-of-my-business-claude.json"
     }
   ]
 }
