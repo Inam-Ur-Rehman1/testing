@@ -29,6 +29,11 @@
 | 23 | A | Can I add one more name? | Can I add one more name? | PASS |
 | 24 | B | Put it in pen. | Put it in pen. | PASS |
 
+## Master
+
+- ffprobe: 1080x1920, 60/1 fps, yuv420p, bt709, 5100 frames, 85.000 s
+- loudness: -14.2 LUFS integrated, true peak -4.0 dBTP, dead silence > 1.5 s: 0
+
 ## Result
 
 PASS
