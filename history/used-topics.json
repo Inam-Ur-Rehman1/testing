@@ -1844,6 +1844,25 @@
       "slot": "20270101-22",
       "source": "daily",
       "pinned_fixture": "config/fixtures/cg-not-a-runner-claude.json"
+    },
+    {
+      "key": "cg-simple-until-the-hotel-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-simple-until-the-hotel-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-simple-until-the-hotel-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-simple-until-the-hotel-claude",
+      "date": "2027-01-02",
+      "slot": "20270102-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-simple-until-the-hotel-claude.json"
     }
   ]
 }
