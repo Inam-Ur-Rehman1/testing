@@ -1825,6 +1825,25 @@
       "slot": "20261231-22",
       "source": "daily",
       "pinned_fixture": "config/fixtures/cg-choosing-carefully-claude.json"
+    },
+    {
+      "key": "cg-not-a-runner-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-not-a-runner-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-not-a-runner-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-not-a-runner-claude",
+      "date": "2027-01-01",
+      "slot": "20270101-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-not-a-runner-claude.json"
     }
   ]
 }
