@@ -775,6 +775,31 @@ class VideoSeventeenFamilyTests(DavidQueueTwoMixin, unittest.TestCase):
     HOOK, PAYOFF = ("fascinating",), ("why are we even having this conversation",)
 
 
+class ConvoQueueMixin(DavidQueueTwoMixin):
+    """#18+ (Meta Muse's FOR CLAUDE CODE queue, Daily Brief Dec 24 2026 6:25 AM PKT): @davi87dp monologues built to the same
+    Peak 120 s standard on the owner's VISUAL SPLIT convo set, each on one of the 8 backgrounds (Outdoor.tsx)."""
+    SET, TSX, SCENE = "convo", "Outdoor.tsx", ""
+
+    def test_convo_scene(self):
+        v = fixture(self.ID)
+        self.assertEqual(v["race"]["scene"], self.SCENE)
+        self.assertIn(f'"{self.SCENE}"', (ROOT / "src" / "templates" / "race" / "Outdoor.tsx").read_text(encoding="utf-8"))
+
+
+class VideoEighteenDeadBusTests(ConvoQueueMixin, unittest.TestCase):
+    """#18 cg-long-story-short-claude (DhT7rWDMA7y): the fourteen-minute voice note on the roof of the dead bus; the hero's
+    minute twelve said dinner was already paid for."""
+    ID, REF, SCENE = "cg-long-story-short-claude", "DhT7rWDMA7y", "dead-bus"
+    HOOK, PAYOFF = ("sorry", "another ten"), ("minute twelve", "dinner")
+
+
+class VideoNineteenRailwayTests(ConvoQueueMixin, unittest.TestCase):
+    """#19 cg-hour-away-claude (DhTIjQlyjLc): the hour-long commute at the end of the railway; the calm commuter leaves the
+    day's problems on the highway."""
+    ID, REF, SCENE = "cg-hour-away-claude", "DhTIjQlyjLc", "railway-end"
+    HOOK, PAYOFF = ("i like it here",), ("highway",)
+
+
 class ConvoSceneSetTests(unittest.TestCase):
     """The "convo" set (#18+, owner VISUAL SPLIT, Dec 23 2026, 12:35 PM PKT): the 8 "Two Person Convo Scenes" backgrounds
     redrawn without silhouettes (Outdoor.tsx), the same seated stickman rig, CoachFlow in every scene, sips kept."""

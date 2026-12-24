@@ -358,6 +358,9 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   ledge (`CONVO_GEO`: ledge <= 1300, k 0.72) with a warm rim light, a lantern (stepwell: a candle) between them and the plain
   mug beside the listener (sips as Option 7). "CoachFlow" is part of every scene: boat hull, bridge fascia, bus livery, carved
   stepwell tablet, bench plate, tank lettering, lighthouse signpost, hanging station board. `ConvoSceneSetTests`.
+  #18 `cg-long-story-short-claude` (DhT7rWDMA7y, `dead-bus`) and #19 `cg-hour-away-claude` (DhTIjQlyjLc, `railway-end`),
+  Meta Muse's Dec 24 6:25 AM PKT queue: Peak 120 s standard, `"cup": "B"`, CoachFlow Official score, no set event
+  (`ConvoQueueMixin` in `tests/test_option7_set.py`).
 - **Option 7 set (owner, Dec 21 2026, 2:46–2:50 PM PKT) — deep confessions (was: every dialogue):** script
   `"set": "option7"` + `"cup": "A" | "B"` → `Basement.tsx` (seated side-on across a worn desk, green metal pendant, legible brass
   "CoachFlow" plaque below it, burgundy paint over aged cream tiles, pipes, a fan on a filing cabinet, a folder and a plain mug).

@@ -67,8 +67,8 @@ export const ConvoDefs: React.FC<{ scene: ConvoScene }> = ({ scene }) => (
     {/* a soft dark band behind the captions, so dim upcoming words still read over the bright scenes */}
     <linearGradient id="cvCapScrim" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stopColor="#000" stopOpacity={0} />
-      <stop offset="0.3" stopColor="#000" stopOpacity={0.5} />
-      <stop offset="0.7" stopColor="#000" stopOpacity={0.5} />
+      <stop offset="0.22" stopColor="#000" stopOpacity={0.7} />
+      <stop offset="0.78" stopColor="#000" stopOpacity={0.7} />
       <stop offset="1" stopColor="#000" stopOpacity={0} />
     </linearGradient>
     <radialGradient id="cvVignette" cx="0.5" cy="0.48" r="0.75">

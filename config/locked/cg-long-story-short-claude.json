@@ -1,0 +1,256 @@
+{
+  "id": "cg-long-story-short-claude",
+  "reference": null,
+  "seconds": 120.0,
+  "set": "convo",
+  "cup": "B",
+  "sips": [
+    79.86
+  ],
+  "pace": {
+    "words": 304,
+    "speech_sec": 109.2,
+    "wpm": 167.0,
+    "target_wpm": 140,
+    "runtime_wpm": 152.0
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 19,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.36,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "start": 0.4,
+      "duration_sec": 5.62,
+      "tts_text": "You sent me a fourteen-minute voice note last night. Fourteen minutes. I timed it.",
+      "caption_text": "You sent me a fourteen-minute voice note last night Fourteen minutes I timed it",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "start": 6.38,
+      "duration_sec": 6.84,
+      "tts_text": "I know. Three minutes in, I said sorry, this is already too long. Then I kept going for another ten.",
+      "caption_text": "I know Three minutes in I said sorry this is already too long Then I kept going for another ten",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "start": 13.58,
+      "duration_sec": 3.63,
+      "tts_text": "So why say sorry at all, if you're not going to stop?",
+      "caption_text": "So why say sorry at all if you're not going to stop",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "start": 17.57,
+      "duration_sec": 6.3,
+      "tts_text": "The apology doesn't mean I'm wrapping up. It's a quick note about the trouble I'm about to keep causing you.",
+      "caption_text": "The apology doesn't mean I'm wrapping up It's a quick note about the trouble I'm about to keep causing you",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "start": 24.23,
+      "duration_sec": 3.66,
+      "tts_text": "Just tell me what happened. That's all a story needs.",
+      "caption_text": "Just tell me what happened That's all a story needs",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "start": 28.25,
+      "duration_sec": 5.46,
+      "tts_text": "That's the problem. I can't tell a story without a huge amount of background first.",
+      "caption_text": "That's the problem I can't tell a story without a huge amount of background first",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "start": 34.07,
+      "duration_sec": 4.05,
+      "tts_text": "You started with something that happened at work this morning.",
+      "caption_text": "You started with something that happened at work this morning",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "start": 38.48,
+      "duration_sec": 6.45,
+      "tts_text": "Six minutes later, I'm explaining the personality of a woman from work who left in twenty twenty-one.",
+      "caption_text": "Six minutes later I'm explaining the personality of a woman from work who left in twenty twenty-one",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.37
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "start": 45.3,
+      "duration_sec": 2.82,
+      "tts_text": "Why would I ever need to know about her?",
+      "caption_text": "Why would I ever need to know about her",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "start": 48.48,
+      "duration_sec": 3.37,
+      "tts_text": "It's relevant. You'll understand why, eventually.",
+      "caption_text": "It's relevant You'll understand why eventually",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "start": 52.21,
+      "duration_sec": 2.93,
+      "tts_text": "But you never get back to the first story.",
+      "caption_text": "But you never get back to the first story",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "start": 55.5,
+      "duration_sec": 7.03,
+      "tts_text": "Every time I get close to the end, I remember another detail, and it opens a whole new storyline.",
+      "caption_text": "Every time I get close to the end I remember another detail and it opens a whole new storyline",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "start": 62.89,
+      "duration_sec": 4.31,
+      "tts_text": "Like the part where you asked if you ever told me about her sister.",
+      "caption_text": "Like the part where you asked if you ever told me about her sister",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "start": 67.56,
+      "duration_sec": 6.4,
+      "tts_text": "And if I ever say long story short, get comfortable. You're getting the longest version there is.",
+      "caption_text": "And if I ever say long story short get comfortable You're getting the longest version there is",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "start": 74.32,
+      "duration_sec": 4.83,
+      "tts_text": "With details even the people involved would call unnecessary.",
+      "caption_text": "With details even the people involved would call unnecessary",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "start": 79.51,
+      "duration_sec": 4.73,
+      "tts_text": "Then come the little breaks where I forget I'm talking to an actual person.",
+      "caption_text": "Then come the little breaks where I forget I'm talking to an actual person",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles; B sips from the plain mug at 79.86 s (sip SFX 80.84 s)",
+      "buffer_sec": 1.17
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "start": 85.41,
+      "duration_sec": 4.55,
+      "tts_text": "Hold on, I'm looking for my keys. I heard that part. Twice.",
+      "caption_text": "Hold on I'm looking for my keys I heard that part Twice",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "start": 90.32,
+      "duration_sec": 6.95,
+      "tts_text": "Then, why is this person parked like that? Sorry, I'm opening a snack. Anyway, back to what I was saying.",
+      "caption_text": "Then why is this person parked like that Sorry I'm opening a snack Anyway back to what I was saying",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "start": 97.63,
+      "duration_sec": 5.09,
+      "tts_text": "That's not a voice note. It's a whole documentary about your afternoon.",
+      "caption_text": "That's not a voice note It's a whole documentary about your afternoon",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "start": 103.08,
+      "duration_sec": 4.62,
+      "tts_text": "With the odd mention of the thing we were actually talking about. I know.",
+      "caption_text": "With the odd mention of the thing we were actually talking about I know",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.36
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "start": 108.06,
+      "duration_sec": 4.26,
+      "tts_text": "I gave up at minute six. I'm not wasting my evening on that.",
+      "caption_text": "I gave up at minute six I'm not wasting my evening on that",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.38
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "start": 112.7,
+      "duration_sec": 5.3,
+      "tts_text": "That's a shame. Minute twelve is where I said I'd already paid for your dinner tonight.",
+      "caption_text": "That's a shame Minute twelve is where I said I'd already paid for your dinner tonight",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; both smile, A's eyes soften",
+      "buffer_sec": 2.0
+    }
+  ]
+}

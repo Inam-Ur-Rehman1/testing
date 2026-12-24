@@ -1,0 +1,256 @@
+{
+  "id": "cg-hour-away-claude",
+  "reference": null,
+  "seconds": 120.0,
+  "set": "convo",
+  "cup": "B",
+  "sips": [
+    79.36
+  ],
+  "pace": {
+    "words": 299,
+    "speech_sec": 108.37,
+    "wpm": 165.5,
+    "target_wpm": 140,
+    "runtime_wpm": 149.5
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 19,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.39,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "start": 0.4,
+      "duration_sec": 3.94,
+      "tts_text": "You live an hour from this job. Why do you even work here?",
+      "caption_text": "You live an hour from this job Why do you even work here",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "start": 4.73,
+      "duration_sec": 2.85,
+      "tts_text": "Good morning to you too. I like it here.",
+      "caption_text": "Good morning to you too I like it here",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "start": 7.98,
+      "duration_sec": 3.81,
+      "tts_text": "Did you not pass any other jobs on your way over?",
+      "caption_text": "Did you not pass any other jobs on your way over",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "start": 12.19,
+      "duration_sec": 4.49,
+      "tts_text": "I passed a few. Three towns, two shopping centers, a hospital.",
+      "caption_text": "I passed a few Three towns two shopping centers a hospital",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "start": 17.08,
+      "duration_sec": 5.3,
+      "tts_text": "About four hundred businesses, just to come here and be miserable with us.",
+      "caption_text": "About four hundred businesses just to come here and be miserable with us",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "start": 22.78,
+      "duration_sec": 3.4,
+      "tts_text": "I'm not miserable. You're the one who looks miserable.",
+      "caption_text": "I'm not miserable You're the one who looks miserable",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "start": 26.58,
+      "duration_sec": 4.99,
+      "tts_text": "Your commitment to this place fascinates me. Neither of us wants to be here.",
+      "caption_text": "Your commitment to this place fascinates me Neither of us wants to be here",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "start": 31.97,
+      "duration_sec": 5.33,
+      "tts_text": "Speak for yourself. I chose this place. It's the best team I've ever worked with.",
+      "caption_text": "Speak for yourself I chose this place It's the best team I've ever worked with",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "start": 37.69,
+      "duration_sec": 6.56,
+      "tts_text": "I complain about waking up at seven thirty, and you casually say you've been up since four forty-five.",
+      "caption_text": "I complain about waking up at seven thirty and you casually say you've been up since four forty-five",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "start": 44.65,
+      "duration_sec": 4.7,
+      "tts_text": "I like the quiet roads. I listen to a book and watch the sun come up.",
+      "caption_text": "I like the quiet roads I listen to a book and watch the sun come up",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "start": 49.75,
+      "duration_sec": 5.62,
+      "tts_text": "For what? We answer emails and update spreadsheets. We're not launching a satellite.",
+      "caption_text": "For what We answer emails and update spreadsheets We're not launching a satellite",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "start": 55.77,
+      "duration_sec": 4.88,
+      "tts_text": "Maybe not. But the people who read those spreadsheets still need them done right.",
+      "caption_text": "Maybe not But the people who read those spreadsheets still need them done right",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "start": 61.05,
+      "duration_sec": 4.68,
+      "tts_text": "And you know way too much about the traffic in three different counties.",
+      "caption_text": "And you know way too much about the traffic in three different counties",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "start": 66.13,
+      "duration_sec": 6.37,
+      "tts_text": "If I leave before quarter past six, I miss the construction on the highway. That's just planning.",
+      "caption_text": "If I leave before quarter past six I miss the construction on the highway That's just planning",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "start": 72.9,
+      "duration_sec": 5.72,
+      "tts_text": "After that, you describe it like a supply chain. Make a left at the donut shop.",
+      "caption_text": "After that you describe it like a supply chain Make a left at the donut shop",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "start": 79.01,
+      "duration_sec": 4.15,
+      "tts_text": "It's a good donut shop. I'd bring you one, if you said please.",
+      "caption_text": "It's a good donut shop I'd bring you one if you said please",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles; B sips from the plain mug at 79.36 s (sip SFX 80.34 s)",
+      "buffer_sec": 1.2
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "start": 84.36,
+      "duration_sec": 6.01,
+      "tts_text": "Imagine a terrible day at work, then sitting in your car another hour, thinking about it.",
+      "caption_text": "Imagine a terrible day at work then sitting in your car another hour thinking about it",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.46
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "start": 90.83,
+      "duration_sec": 5.3,
+      "tts_text": "That hour is the best part. By the time I get home, I've forgiven everybody.",
+      "caption_text": "That hour is the best part By the time I get home I've forgiven everybody",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; both smile, A's eyes soften",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "start": 96.53,
+      "duration_sec": 5.17,
+      "tts_text": "Or gotten angry again, thought about quitting, and started dreading tomorrow.",
+      "caption_text": "Or gotten angry again thought about quitting and started dreading tomorrow",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "start": 102.1,
+      "duration_sec": 4.52,
+      "tts_text": "Sometimes. Then I'm ready for tomorrow, and I walk in the door calm.",
+      "caption_text": "Sometimes Then I'm ready for tomorrow and I walk in the door calm",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "start": 107.02,
+      "duration_sec": 5.56,
+      "tts_text": "Meanwhile, I'm home in my pajamas eating dinner before you've left the parking lot.",
+      "caption_text": "Meanwhile I'm home in my pajamas eating dinner before you've left the parking lot",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.39
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "start": 112.97,
+      "duration_sec": 5.02,
+      "tts_text": "And still bringing today's problems to the table. I leave mine on the highway.",
+      "caption_text": "And still bringing today's problems to the table I leave mine on the highway",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 2.01
+    }
+  ]
+}

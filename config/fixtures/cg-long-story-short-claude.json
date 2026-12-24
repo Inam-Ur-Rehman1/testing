@@ -1,0 +1,2020 @@
+{
+  "id": "cg-long-story-short-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-long-story-short-claude.mp3",
+  "title": "LONG STORY SHORT",
+  "original": {
+    "assigned_by": "gemini (Meta Muse FOR CLAUDE CODE queue, Dec 24 6:25 AM PKT; dispatch Dec 22 11:10 PM PKT)",
+    "at": "2026-12-24T06:25+05:00",
+    "seconds": [
+      118,
+      122
+    ],
+    "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+    "adapted_from": {
+      "id": "DhT7rWDMA7y",
+      "platform": "instagram",
+      "creator": "@davi87dp",
+      "seconds": 73.56,
+      "note": "a one-person talking-head monologue; its beats (sending a voice note, saying sorry this is already over three minutes, then talking for another ten; the apology isn't a sign I'm stopping, just an acknowledgement of the trouble I'm about to keep causing; I can't tell a story without an unreasonable amount of background; a story about work this morning turns, six minutes later, into the personality of a woman from work who left in 2021, it's relevant, you'll understand eventually; every time I get close to finishing I remember another detail that opens a new storyline, did I ever tell you about her sister; long story short means the longest possible version, with details even the people involved would call unnecessary; little interruptions where I forget I'm recording for a person: looking for my keys, why is this person parked like that, opening a snack, anyway back to what I was saying; an audio documentary of my afternoon with occasional mentions of the original subject) are kept in order and rewritten as a two-person dialogue in our own words; the reference's 'oh my God' and 'God forbid' are dropped (zero religion)"
+    }
+  },
+  "race": {
+    "layout": "cg-long-story-short-claude",
+    "seconds": 120.0,
+    "header": "",
+    "finish": 115.0,
+    "prompt_at": 115.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2218,
+      "track": "score-cg-long-story-short-claude.mp3",
+      "official": true
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.3,
+    "accent": [
+      "fourteen",
+      "apology",
+      "background",
+      "relevant",
+      "storyline",
+      "short",
+      "documentary",
+      "twelve",
+      "dinner"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "B",
+        "text": "You sent me a fourteen-minute voice note last night. Fourteen minutes. I timed it.",
+        "file": "voice-notes-01.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 5.62,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "40b0012f8c46",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.275
+          ],
+          [
+            "sent",
+            0.275,
+            0.487
+          ],
+          [
+            "me",
+            0.487,
+            0.613
+          ],
+          [
+            "a",
+            0.613,
+            0.725
+          ],
+          [
+            "fourteen-minute",
+            0.725,
+            1.5
+          ],
+          [
+            "voice",
+            1.5,
+            1.913
+          ],
+          [
+            "note",
+            1.913,
+            2.2
+          ],
+          [
+            "last",
+            2.2,
+            2.55
+          ],
+          [
+            "night",
+            2.55,
+            3.025
+          ],
+          [
+            "Fourteen",
+            3.137,
+            3.675
+          ],
+          [
+            "minutes",
+            3.675,
+            4.3
+          ],
+          [
+            "I",
+            4.4,
+            4.562
+          ],
+          [
+            "timed",
+            4.562,
+            4.975
+          ],
+          [
+            "it",
+            4.975,
+            5.425
+          ]
+        ]
+      },
+      {
+        "at": 6.38,
+        "speaker": "A",
+        "text": "I know. Three minutes in, I said sorry, this is already too long. Then I kept going for another ten.",
+        "file": "voice-notes-02.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 6.84,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "86ce790e35a3",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.3
+          ],
+          [
+            "know",
+            0.3,
+            0.775
+          ],
+          [
+            "Three",
+            0.925,
+            1.175
+          ],
+          [
+            "minutes",
+            1.175,
+            1.5
+          ],
+          [
+            "in",
+            1.5,
+            1.7
+          ],
+          [
+            "I",
+            1.737,
+            1.875
+          ],
+          [
+            "said",
+            1.875,
+            2.137
+          ],
+          [
+            "sorry",
+            2.137,
+            2.575
+          ],
+          [
+            "this",
+            2.65,
+            2.85
+          ],
+          [
+            "is",
+            2.85,
+            3.012
+          ],
+          [
+            "already",
+            3.012,
+            3.438
+          ],
+          [
+            "too",
+            3.438,
+            3.663
+          ],
+          [
+            "long",
+            3.663,
+            4.4
+          ],
+          [
+            "Then",
+            4.5,
+            4.638
+          ],
+          [
+            "I",
+            4.638,
+            4.775
+          ],
+          [
+            "kept",
+            4.775,
+            5.05
+          ],
+          [
+            "going",
+            5.05,
+            5.4
+          ],
+          [
+            "for",
+            5.4,
+            5.525
+          ],
+          [
+            "another",
+            5.525,
+            5.913
+          ],
+          [
+            "ten",
+            5.913,
+            6.65
+          ]
+        ]
+      },
+      {
+        "at": 13.58,
+        "speaker": "B",
+        "text": "So why say sorry at all, if you're not going to stop?",
+        "file": "voice-notes-03.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 3.63,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "034718d4bf49",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.325
+          ],
+          [
+            "why",
+            0.325,
+            0.55
+          ],
+          [
+            "say",
+            0.55,
+            0.85
+          ],
+          [
+            "sorry",
+            0.85,
+            1.225
+          ],
+          [
+            "at",
+            1.225,
+            1.35
+          ],
+          [
+            "all",
+            1.35,
+            1.85
+          ],
+          [
+            "if",
+            1.95,
+            2.062
+          ],
+          [
+            "you're",
+            2.062,
+            2.175
+          ],
+          [
+            "not",
+            2.175,
+            2.375
+          ],
+          [
+            "going",
+            2.375,
+            2.6
+          ],
+          [
+            "to",
+            2.6,
+            2.737
+          ],
+          [
+            "stop",
+            2.737,
+            3.45
+          ]
+        ]
+      },
+      {
+        "at": 17.57,
+        "speaker": "A",
+        "text": "The apology doesn't mean I'm wrapping up. It's a quick note about the trouble I'm about to keep causing you.",
+        "file": "voice-notes-04.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 6.3,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c2bc1d76c8ec",
+        "words": [
+          [
+            "The",
+            0.15,
+            0.275
+          ],
+          [
+            "apology",
+            0.275,
+            0.85
+          ],
+          [
+            "doesn't",
+            0.85,
+            1.15
+          ],
+          [
+            "mean",
+            1.15,
+            1.387
+          ],
+          [
+            "I'm",
+            1.387,
+            1.587
+          ],
+          [
+            "wrapping",
+            1.587,
+            2.0
+          ],
+          [
+            "up",
+            2.0,
+            2.525
+          ],
+          [
+            "It's",
+            2.65,
+            2.838
+          ],
+          [
+            "a",
+            2.838,
+            2.938
+          ],
+          [
+            "quick",
+            2.938,
+            3.263
+          ],
+          [
+            "note",
+            3.263,
+            3.525
+          ],
+          [
+            "about",
+            3.525,
+            3.8
+          ],
+          [
+            "the",
+            3.8,
+            3.913
+          ],
+          [
+            "trouble",
+            3.913,
+            4.325
+          ],
+          [
+            "I'm",
+            4.325,
+            4.487
+          ],
+          [
+            "about",
+            4.487,
+            4.75
+          ],
+          [
+            "to",
+            4.75,
+            4.85
+          ],
+          [
+            "keep",
+            4.85,
+            5.112
+          ],
+          [
+            "causing",
+            5.112,
+            5.588
+          ],
+          [
+            "you",
+            5.588,
+            6.1
+          ]
+        ]
+      },
+      {
+        "at": 24.23,
+        "speaker": "B",
+        "text": "Just tell me what happened. That's all a story needs.",
+        "file": "voice-notes-05.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 3.66,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "fd3e72d67c0f",
+        "words": [
+          [
+            "Just",
+            0.15,
+            0.4
+          ],
+          [
+            "tell",
+            0.4,
+            0.613
+          ],
+          [
+            "me",
+            0.613,
+            0.738
+          ],
+          [
+            "what",
+            0.738,
+            0.9
+          ],
+          [
+            "happened",
+            0.9,
+            1.55
+          ],
+          [
+            "That's",
+            1.65,
+            1.975
+          ],
+          [
+            "all",
+            1.975,
+            2.162
+          ],
+          [
+            "a",
+            2.162,
+            2.25
+          ],
+          [
+            "story",
+            2.25,
+            2.7
+          ],
+          [
+            "needs",
+            2.7,
+            3.475
+          ]
+        ]
+      },
+      {
+        "at": 28.25,
+        "speaker": "A",
+        "text": "That's the problem. I can't tell a story without a huge amount of background first.",
+        "file": "voice-notes-06.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 5.46,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e831ac19d1c8",
+        "words": [
+          [
+            "That's",
+            0.15,
+            0.438
+          ],
+          [
+            "the",
+            0.438,
+            0.525
+          ],
+          [
+            "problem",
+            0.525,
+            1.375
+          ],
+          [
+            "I",
+            1.5,
+            1.65
+          ],
+          [
+            "can't",
+            1.65,
+            1.925
+          ],
+          [
+            "tell",
+            1.925,
+            2.137
+          ],
+          [
+            "a",
+            2.137,
+            2.212
+          ],
+          [
+            "story",
+            2.212,
+            2.7
+          ],
+          [
+            "without",
+            2.7,
+            2.987
+          ],
+          [
+            "a",
+            2.987,
+            3.1
+          ],
+          [
+            "huge",
+            3.1,
+            3.5
+          ],
+          [
+            "amount",
+            3.5,
+            3.837
+          ],
+          [
+            "of",
+            3.837,
+            3.95
+          ],
+          [
+            "background",
+            3.95,
+            4.562
+          ],
+          [
+            "first",
+            4.562,
+            5.275
+          ]
+        ]
+      },
+      {
+        "at": 34.07,
+        "speaker": "B",
+        "text": "You started with something that happened at work this morning.",
+        "file": "voice-notes-07.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.05,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "1d8f837d58af",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.287
+          ],
+          [
+            "started",
+            0.287,
+            0.825
+          ],
+          [
+            "with",
+            0.825,
+            1.038
+          ],
+          [
+            "something",
+            1.038,
+            1.675
+          ],
+          [
+            "that",
+            1.675,
+            1.838
+          ],
+          [
+            "happened",
+            1.838,
+            2.3
+          ],
+          [
+            "at",
+            2.3,
+            2.462
+          ],
+          [
+            "work",
+            2.462,
+            2.8
+          ],
+          [
+            "this",
+            2.8,
+            3.037
+          ],
+          [
+            "morning",
+            3.037,
+            3.85
+          ]
+        ]
+      },
+      {
+        "at": 38.48,
+        "speaker": "A",
+        "text": "Six minutes later, I'm explaining the personality of a woman from work who left in twenty twenty-one.",
+        "file": "voice-notes-08.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 6.45,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "00e87d73c8ea",
+        "words": [
+          [
+            "Six",
+            0.15,
+            0.4
+          ],
+          [
+            "minutes",
+            0.4,
+            0.738
+          ],
+          [
+            "later",
+            0.738,
+            1.425
+          ],
+          [
+            "I'm",
+            1.55,
+            1.725
+          ],
+          [
+            "explaining",
+            1.725,
+            2.337
+          ],
+          [
+            "the",
+            2.337,
+            2.425
+          ],
+          [
+            "personality",
+            2.425,
+            3.275
+          ],
+          [
+            "of",
+            3.275,
+            3.362
+          ],
+          [
+            "a",
+            3.362,
+            3.462
+          ],
+          [
+            "woman",
+            3.462,
+            3.825
+          ],
+          [
+            "from",
+            3.825,
+            4.038
+          ],
+          [
+            "work",
+            4.038,
+            4.325
+          ],
+          [
+            "who",
+            4.325,
+            4.488
+          ],
+          [
+            "left",
+            4.488,
+            4.825
+          ],
+          [
+            "in",
+            4.825,
+            4.975
+          ],
+          [
+            "twenty",
+            4.975,
+            5.3
+          ],
+          [
+            "twenty-one",
+            5.3,
+            6.275
+          ]
+        ]
+      },
+      {
+        "at": 45.3,
+        "speaker": "B",
+        "text": "Why would I ever need to know about her?",
+        "file": "voice-notes-09.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 2.82,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "823417f403a0",
+        "words": [
+          [
+            "Why",
+            0.15,
+            0.35
+          ],
+          [
+            "would",
+            0.35,
+            0.5
+          ],
+          [
+            "I",
+            0.5,
+            0.75
+          ],
+          [
+            "ever",
+            0.75,
+            1.025
+          ],
+          [
+            "need",
+            1.025,
+            1.387
+          ],
+          [
+            "to",
+            1.387,
+            1.525
+          ],
+          [
+            "know",
+            1.525,
+            1.75
+          ],
+          [
+            "about",
+            1.75,
+            2.075
+          ],
+          [
+            "her",
+            2.075,
+            2.625
+          ]
+        ]
+      },
+      {
+        "at": 48.48,
+        "speaker": "A",
+        "text": "It's relevant. You'll understand why, eventually.",
+        "file": "voice-notes-10.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 3.37,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "070fe8bf61ea",
+        "words": [
+          [
+            "It's",
+            0.15,
+            0.375
+          ],
+          [
+            "relevant",
+            0.375,
+            1.025
+          ],
+          [
+            "You'll",
+            1.125,
+            1.287
+          ],
+          [
+            "understand",
+            1.287,
+            1.875
+          ],
+          [
+            "why",
+            1.875,
+            2.175
+          ],
+          [
+            "eventually",
+            2.225,
+            3.175
+          ]
+        ]
+      },
+      {
+        "at": 52.21,
+        "speaker": "B",
+        "text": "But you never get back to the first story.",
+        "file": "voice-notes-11.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 2.93,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a8da8d9022df",
+        "words": [
+          [
+            "But",
+            0.15,
+            0.275
+          ],
+          [
+            "you",
+            0.275,
+            0.438
+          ],
+          [
+            "never",
+            0.438,
+            0.725
+          ],
+          [
+            "get",
+            0.725,
+            0.95
+          ],
+          [
+            "back",
+            0.95,
+            1.363
+          ],
+          [
+            "to",
+            1.363,
+            1.462
+          ],
+          [
+            "the",
+            1.462,
+            1.587
+          ],
+          [
+            "first",
+            1.587,
+            1.925
+          ],
+          [
+            "story",
+            1.925,
+            2.725
+          ]
+        ]
+      },
+      {
+        "at": 55.5,
+        "speaker": "A",
+        "text": "Every time I get close to the end, I remember another detail, and it opens a whole new storyline.",
+        "file": "voice-notes-12.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 7.03,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "46adc43066e2",
+        "words": [
+          [
+            "Every",
+            0.15,
+            0.45
+          ],
+          [
+            "time",
+            0.45,
+            0.738
+          ],
+          [
+            "I",
+            0.738,
+            0.85
+          ],
+          [
+            "get",
+            0.85,
+            1.025
+          ],
+          [
+            "close",
+            1.025,
+            1.325
+          ],
+          [
+            "to",
+            1.325,
+            1.413
+          ],
+          [
+            "the",
+            1.413,
+            1.562
+          ],
+          [
+            "end",
+            1.562,
+            2.2
+          ],
+          [
+            "I",
+            2.325,
+            2.475
+          ],
+          [
+            "remember",
+            2.475,
+            3.0
+          ],
+          [
+            "another",
+            3.0,
+            3.425
+          ],
+          [
+            "detail",
+            3.425,
+            4.25
+          ],
+          [
+            "and",
+            4.35,
+            4.462
+          ],
+          [
+            "it",
+            4.462,
+            4.562
+          ],
+          [
+            "opens",
+            4.562,
+            4.975
+          ],
+          [
+            "a",
+            4.975,
+            5.1
+          ],
+          [
+            "whole",
+            5.1,
+            5.487
+          ],
+          [
+            "new",
+            5.487,
+            5.737
+          ],
+          [
+            "storyline",
+            5.737,
+            6.825
+          ]
+        ]
+      },
+      {
+        "at": 62.89,
+        "speaker": "B",
+        "text": "Like the part where you asked if you ever told me about her sister.",
+        "file": "voice-notes-13.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.31,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b80fb8a8633e",
+        "words": [
+          [
+            "Like",
+            0.15,
+            0.375
+          ],
+          [
+            "the",
+            0.375,
+            0.513
+          ],
+          [
+            "part",
+            0.513,
+            0.85
+          ],
+          [
+            "where",
+            0.85,
+            1.025
+          ],
+          [
+            "you",
+            1.025,
+            1.188
+          ],
+          [
+            "asked",
+            1.188,
+            1.9
+          ],
+          [
+            "if",
+            1.9,
+            2.05
+          ],
+          [
+            "you",
+            2.05,
+            2.175
+          ],
+          [
+            "ever",
+            2.175,
+            2.438
+          ],
+          [
+            "told",
+            2.438,
+            2.712
+          ],
+          [
+            "me",
+            2.712,
+            2.9
+          ],
+          [
+            "about",
+            2.9,
+            3.188
+          ],
+          [
+            "her",
+            3.188,
+            3.337
+          ],
+          [
+            "sister",
+            3.337,
+            4.125
+          ]
+        ]
+      },
+      {
+        "at": 67.56,
+        "speaker": "A",
+        "text": "And if I ever say long story short, get comfortable. You're getting the longest version there is.",
+        "file": "voice-notes-14.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 6.4,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b2bdcb6149d9",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.262
+          ],
+          [
+            "if",
+            0.262,
+            0.362
+          ],
+          [
+            "I",
+            0.362,
+            0.512
+          ],
+          [
+            "ever",
+            0.512,
+            0.812
+          ],
+          [
+            "say",
+            0.812,
+            1.087
+          ],
+          [
+            "long",
+            1.087,
+            1.438
+          ],
+          [
+            "story",
+            1.438,
+            1.9
+          ],
+          [
+            "short",
+            1.9,
+            2.375
+          ],
+          [
+            "get",
+            2.45,
+            2.65
+          ],
+          [
+            "comfortable",
+            2.65,
+            3.6
+          ],
+          [
+            "You're",
+            3.738,
+            3.925
+          ],
+          [
+            "getting",
+            3.925,
+            4.275
+          ],
+          [
+            "the",
+            4.275,
+            4.413
+          ],
+          [
+            "longest",
+            4.413,
+            4.95
+          ],
+          [
+            "version",
+            4.95,
+            5.375
+          ],
+          [
+            "there",
+            5.375,
+            5.588
+          ],
+          [
+            "is",
+            5.588,
+            6.2
+          ]
+        ]
+      },
+      {
+        "at": 74.32,
+        "speaker": "B",
+        "text": "With details even the people involved would call unnecessary.",
+        "file": "voice-notes-15.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "dur": 4.83,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9bed5eb8b919",
+        "words": [
+          [
+            "With",
+            0.15,
+            0.362
+          ],
+          [
+            "details",
+            0.362,
+            0.938
+          ],
+          [
+            "even",
+            0.938,
+            1.238
+          ],
+          [
+            "the",
+            1.238,
+            1.325
+          ],
+          [
+            "people",
+            1.325,
+            1.7
+          ],
+          [
+            "involved",
+            1.7,
+            2.625
+          ],
+          [
+            "would",
+            2.625,
+            2.862
+          ],
+          [
+            "call",
+            2.862,
+            3.375
+          ],
+          [
+            "unnecessary",
+            3.375,
+            4.65
+          ]
+        ]
+      },
+      {
+        "at": 79.51,
+        "speaker": "A",
+        "text": "Then come the little breaks where I forget I'm talking to an actual person.",
+        "file": "voice-notes-16.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "pause_after": 0.8,
+        "dur": 4.73,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "6dd80c9b0ca8",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.388
+          ],
+          [
+            "come",
+            0.388,
+            0.638
+          ],
+          [
+            "the",
+            0.638,
+            0.725
+          ],
+          [
+            "little",
+            0.725,
+            0.987
+          ],
+          [
+            "breaks",
+            0.987,
+            1.65
+          ],
+          [
+            "where",
+            1.65,
+            1.812
+          ],
+          [
+            "I",
+            1.812,
+            1.962
+          ],
+          [
+            "forget",
+            1.962,
+            2.288
+          ],
+          [
+            "I'm",
+            2.288,
+            2.512
+          ],
+          [
+            "talking",
+            2.512,
+            2.975
+          ],
+          [
+            "to",
+            2.975,
+            3.1
+          ],
+          [
+            "an",
+            3.1,
+            3.25
+          ],
+          [
+            "actual",
+            3.25,
+            3.725
+          ],
+          [
+            "person",
+            3.725,
+            4.55
+          ]
+        ]
+      },
+      {
+        "at": 85.41,
+        "speaker": "B",
+        "text": "Hold on, I'm looking for my keys. I heard that part. Twice.",
+        "file": "voice-notes-17.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.55,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "dddce24da8fe",
+        "words": [
+          [
+            "Hold",
+            0.15,
+            0.4
+          ],
+          [
+            "on",
+            0.4,
+            0.65
+          ],
+          [
+            "I'm",
+            0.688,
+            0.85
+          ],
+          [
+            "looking",
+            0.85,
+            1.175
+          ],
+          [
+            "for",
+            1.175,
+            1.3
+          ],
+          [
+            "my",
+            1.3,
+            1.512
+          ],
+          [
+            "keys",
+            1.512,
+            2.175
+          ],
+          [
+            "I",
+            2.275,
+            2.425
+          ],
+          [
+            "heard",
+            2.425,
+            2.675
+          ],
+          [
+            "that",
+            2.675,
+            2.925
+          ],
+          [
+            "part",
+            2.925,
+            3.425
+          ],
+          [
+            "Twice",
+            3.537,
+            4.35
+          ]
+        ]
+      },
+      {
+        "at": 90.32,
+        "speaker": "A",
+        "text": "Then, why is this person parked like that? Sorry, I'm opening a snack. Anyway, back to what I was saying.",
+        "file": "voice-notes-18.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 6.95,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b840071c8de0",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.3
+          ],
+          [
+            "why",
+            0.35,
+            0.575
+          ],
+          [
+            "is",
+            0.575,
+            0.713
+          ],
+          [
+            "this",
+            0.713,
+            0.875
+          ],
+          [
+            "person",
+            0.875,
+            1.325
+          ],
+          [
+            "parked",
+            1.325,
+            1.637
+          ],
+          [
+            "like",
+            1.637,
+            1.85
+          ],
+          [
+            "that",
+            1.85,
+            2.4
+          ],
+          [
+            "Sorry",
+            2.562,
+            3.075
+          ],
+          [
+            "I'm",
+            3.15,
+            3.362
+          ],
+          [
+            "opening",
+            3.362,
+            3.75
+          ],
+          [
+            "a",
+            3.75,
+            3.862
+          ],
+          [
+            "snack",
+            3.862,
+            4.55
+          ],
+          [
+            "Anyway",
+            4.688,
+            5.15
+          ],
+          [
+            "back",
+            5.2,
+            5.475
+          ],
+          [
+            "to",
+            5.475,
+            5.575
+          ],
+          [
+            "what",
+            5.575,
+            5.712
+          ],
+          [
+            "I",
+            5.712,
+            5.85
+          ],
+          [
+            "was",
+            5.85,
+            5.987
+          ],
+          [
+            "saying",
+            5.987,
+            6.75
+          ]
+        ]
+      },
+      {
+        "at": 97.63,
+        "speaker": "B",
+        "text": "That's not a voice note. It's a whole documentary about your afternoon.",
+        "file": "voice-notes-19.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 5.09,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d60fe8b3fafd",
+        "words": [
+          [
+            "That's",
+            0.15,
+            0.4
+          ],
+          [
+            "not",
+            0.4,
+            0.6
+          ],
+          [
+            "a",
+            0.6,
+            0.712
+          ],
+          [
+            "voice",
+            0.712,
+            1.1
+          ],
+          [
+            "note",
+            1.1,
+            1.675
+          ],
+          [
+            "It's",
+            1.775,
+            1.975
+          ],
+          [
+            "a",
+            1.975,
+            2.087
+          ],
+          [
+            "whole",
+            2.087,
+            2.4
+          ],
+          [
+            "documentary",
+            2.4,
+            3.3
+          ],
+          [
+            "about",
+            3.3,
+            3.625
+          ],
+          [
+            "your",
+            3.625,
+            3.837
+          ],
+          [
+            "afternoon",
+            3.837,
+            4.9
+          ]
+        ]
+      },
+      {
+        "at": 103.08,
+        "speaker": "A",
+        "text": "With the odd mention of the thing we were actually talking about. I know.",
+        "file": "voice-notes-20.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.62,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "5818ff31b044",
+        "words": [
+          [
+            "With",
+            0.15,
+            0.312
+          ],
+          [
+            "the",
+            0.312,
+            0.475
+          ],
+          [
+            "odd",
+            0.475,
+            0.8
+          ],
+          [
+            "mention",
+            0.8,
+            1.137
+          ],
+          [
+            "of",
+            1.137,
+            1.212
+          ],
+          [
+            "the",
+            1.212,
+            1.35
+          ],
+          [
+            "thing",
+            1.35,
+            1.675
+          ],
+          [
+            "we",
+            1.675,
+            1.825
+          ],
+          [
+            "were",
+            1.825,
+            1.988
+          ],
+          [
+            "actually",
+            1.988,
+            2.425
+          ],
+          [
+            "talking",
+            2.425,
+            2.825
+          ],
+          [
+            "about",
+            2.825,
+            3.45
+          ],
+          [
+            "I",
+            3.588,
+            3.775
+          ],
+          [
+            "know",
+            3.775,
+            4.425
+          ]
+        ]
+      },
+      {
+        "at": 108.06,
+        "speaker": "B",
+        "text": "I gave up at minute six. I'm not wasting my evening on that.",
+        "file": "voice-notes-21.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 4.26,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a64d1556c80f",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.275
+          ],
+          [
+            "gave",
+            0.275,
+            0.512
+          ],
+          [
+            "up",
+            0.512,
+            0.688
+          ],
+          [
+            "at",
+            0.688,
+            0.775
+          ],
+          [
+            "minute",
+            0.775,
+            1.062
+          ],
+          [
+            "six",
+            1.062,
+            1.7
+          ],
+          [
+            "I'm",
+            1.8,
+            1.938
+          ],
+          [
+            "not",
+            1.938,
+            2.125
+          ],
+          [
+            "wasting",
+            2.125,
+            2.575
+          ],
+          [
+            "my",
+            2.575,
+            2.787
+          ],
+          [
+            "evening",
+            2.787,
+            3.225
+          ],
+          [
+            "on",
+            3.225,
+            3.425
+          ],
+          [
+            "that",
+            3.425,
+            4.075
+          ]
+        ]
+      },
+      {
+        "at": 112.7,
+        "speaker": "A",
+        "text": "That's a shame. Minute twelve is where I said I'd already paid for your dinner tonight.",
+        "file": "voice-notes-22.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "relief"
+        ],
+        "dur": 5.3,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "55c2ad309660",
+        "words": [
+          [
+            "That's",
+            0.15,
+            0.425
+          ],
+          [
+            "a",
+            0.425,
+            0.562
+          ],
+          [
+            "shame",
+            0.562,
+            1.325
+          ],
+          [
+            "Minute",
+            1.463,
+            1.738
+          ],
+          [
+            "twelve",
+            1.738,
+            2.25
+          ],
+          [
+            "is",
+            2.25,
+            2.4
+          ],
+          [
+            "where",
+            2.4,
+            2.587
+          ],
+          [
+            "I",
+            2.587,
+            2.737
+          ],
+          [
+            "said",
+            2.737,
+            2.962
+          ],
+          [
+            "I'd",
+            2.962,
+            3.1
+          ],
+          [
+            "already",
+            3.1,
+            3.487
+          ],
+          [
+            "paid",
+            3.487,
+            3.875
+          ],
+          [
+            "for",
+            3.875,
+            4.0
+          ],
+          [
+            "your",
+            4.0,
+            4.15
+          ],
+          [
+            "dinner",
+            4.15,
+            4.425
+          ],
+          [
+            "tonight",
+            4.425,
+            5.125
+          ]
+        ]
+      }
+    ],
+    "set": "convo",
+    "scene": "dead-bus",
+    "cup": "B",
+    "sip_lines": [
+      16
+    ],
+    "sips": [
+      79.86
+    ]
+  },
+  "seo_title": "Why My Voice Notes Are Always Fourteen Minutes Long",
+  "pinned_comment": "Be honest, how long was the longest voice note you ever sent?",
+  "scenes": [],
+  "hashtags": [
+    "#relatable",
+    "#funny",
+    "#friends"
+  ],
+  "upload_meta": {
+    "title": "Why My Voice Notes Are Always Fourteen Minutes Long",
+    "description": "A friend complains about your fourteen-minute voice note. The honest answer: every story needs its background, and the best part is always at minute twelve. #relatable #funny #friends",
+    "tags": [
+      "relatable",
+      "funny",
+      "friends",
+      "voice notes"
+    ],
+    "pinned_comment": "Be honest, how long was the longest voice note you ever sent?"
+  },
+  "description": "A friend complains about your fourteen-minute voice note. The honest answer: every story needs its background, and the best part is always at minute twelve. #relatable #funny #friends"
+}

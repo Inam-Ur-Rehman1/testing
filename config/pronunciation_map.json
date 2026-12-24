@@ -157,6 +157,33 @@
       "why": "Whisper splits bm_george's 'easygoing' into 'easy going' on some runs (#13 scene 3 failed the CI per-clip diff while it passed locally).",
       "found_in": "cg-simple-until-the-hotel-claude (#13)",
       "date": "2026-12-23"
+    },
+    {
+      "id": "roadwork",
+      "match": "roadwork",
+      "scope": "phrase",
+      "use": "construction",
+      "why": "Whisper writes am_michael's 'roadwork' as 'road work', so the Stage 3.5 word diff fails (#19 scene 14).",
+      "found_in": "cg-hour-away-claude (#19)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "six-fifteen",
+      "match": "six fifteen",
+      "scope": "phrase",
+      "use": "quarter past six",
+      "why": "Whisper heard am_michael's 'six fifteen' as 'six hundred fifteen' (#19 scene 14); clock times read cleaner as words like 'quarter past'.",
+      "found_in": "cg-hour-away-claude (#19)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "apologize",
+      "match": "apologize",
+      "scope": "phrase",
+      "use": "say sorry",
+      "why": "Whisper spells bm_george's 'apologize' the British way ('apologise'), so the Stage 3.5 word diff fails (#18 scene 3).",
+      "found_in": "cg-long-story-short-claude (#18)",
+      "date": "2026-12-24"
     }
   ]
 }

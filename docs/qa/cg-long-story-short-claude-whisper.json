@@ -1,0 +1,117 @@
+{
+  "id": "cg-long-story-short-claude",
+  "source": "per-clip",
+  "model": "faster-whisper small.en int8",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "B",
+      "text": "You sent me a 14-minute voice note last night. 14 minutes. I timed it."
+    },
+    {
+      "scene_id": "02",
+      "speaker": "A",
+      "text": "I know three minutes in I said sorry this is already too long then I kept going for another 10"
+    },
+    {
+      "scene_id": "03",
+      "speaker": "B",
+      "text": "So why say sorry at all, if you're not going to stop?"
+    },
+    {
+      "scene_id": "04",
+      "speaker": "A",
+      "text": "The apology doesn't mean I'm wrapping up. It's a quick note about the trouble I'm about to keep causing you."
+    },
+    {
+      "scene_id": "05",
+      "speaker": "B",
+      "text": "Just tell me what happened. That's all a story needs."
+    },
+    {
+      "scene_id": "06",
+      "speaker": "A",
+      "text": "That's the problem. I can't tell a story without a huge amount of background first."
+    },
+    {
+      "scene_id": "07",
+      "speaker": "B",
+      "text": "You started with something that happened at work this morning."
+    },
+    {
+      "scene_id": "08",
+      "speaker": "A",
+      "text": "Six minutes later, I'm explaining the personality of a woman from work who left in 2021."
+    },
+    {
+      "scene_id": "09",
+      "speaker": "B",
+      "text": "Why would I ever need to know about her?"
+    },
+    {
+      "scene_id": "10",
+      "speaker": "A",
+      "text": "It's relevant. You'll understand why eventually."
+    },
+    {
+      "scene_id": "11",
+      "speaker": "B",
+      "text": "But you never get back to the first story."
+    },
+    {
+      "scene_id": "12",
+      "speaker": "A",
+      "text": "Every time I get close to the end, I remember another detail, and it opens a whole new storyline."
+    },
+    {
+      "scene_id": "13",
+      "speaker": "B",
+      "text": "Like the part where you asked if you ever told me about her sister."
+    },
+    {
+      "scene_id": "14",
+      "speaker": "A",
+      "text": "And if I ever say long story short, get comfortable, you're getting the longest version there is."
+    },
+    {
+      "scene_id": "15",
+      "speaker": "B",
+      "text": "with details even the people involved would call unnecessary."
+    },
+    {
+      "scene_id": "16",
+      "speaker": "A",
+      "text": "Then come the little breaks, where I forget I'm talking to an actual person."
+    },
+    {
+      "scene_id": "17",
+      "speaker": "B",
+      "text": "Hold on, I'm looking for my keys. I heard that part twice."
+    },
+    {
+      "scene_id": "18",
+      "speaker": "A",
+      "text": "Then why is this person parked like that? Sorry, I'm opening a snack. Anyway, back to what I was saying."
+    },
+    {
+      "scene_id": "19",
+      "speaker": "B",
+      "text": "That's not a voice note, it's a whole documentary about your afternoon."
+    },
+    {
+      "scene_id": "20",
+      "speaker": "A",
+      "text": "With the odd mention of the thing we were actually talking about, I know."
+    },
+    {
+      "scene_id": "21",
+      "speaker": "B",
+      "text": "I gave up at minute six. I'm not wasting my evening on that."
+    },
+    {
+      "scene_id": "22",
+      "speaker": "A",
+      "text": "That's a shame. Minute 12 is where I said I'd already paid for your dinner tonight."
+    }
+  ]
+}
