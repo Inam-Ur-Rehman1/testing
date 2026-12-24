@@ -1977,6 +1977,25 @@
       "slot": "20270110-22",
       "source": "daily",
       "pinned_fixture": "config/fixtures/cg-moon-light-claude.json"
+    },
+    {
+      "key": "cg-long-story-short-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-long-story-short-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-long-story-short-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-long-story-short-claude",
+      "date": "2027-01-07",
+      "slot": "20270107-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-long-story-short-claude.json"
     }
   ]
 }
