@@ -1768,6 +1768,101 @@
       "slot": "20261228-22",
       "source": "daily",
       "pinned_fixture": "config/fixtures/cg-losing-someone-claude.json"
+    },
+    {
+      "key": "cg-one-page-by-eight-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-one-page-by-eight-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-one-page-by-eight-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-one-page-by-eight-claude",
+      "date": "2026-12-29",
+      "slot": "20261229-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-one-page-by-eight-claude.json"
+    },
+    {
+      "key": "cg-early-to-the-gate-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-early-to-the-gate-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-early-to-the-gate-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-early-to-the-gate-claude",
+      "date": "2026-12-30",
+      "slot": "20261230-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-early-to-the-gate-claude.json"
+    },
+    {
+      "key": "cg-choosing-carefully-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-choosing-carefully-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-choosing-carefully-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-choosing-carefully-claude",
+      "date": "2026-12-31",
+      "slot": "20261231-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-choosing-carefully-claude.json"
+    },
+    {
+      "key": "cg-not-a-runner-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-not-a-runner-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-not-a-runner-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-not-a-runner-claude",
+      "date": "2027-01-01",
+      "slot": "20270101-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-not-a-runner-claude.json"
+    },
+    {
+      "key": "cg-simple-until-the-hotel-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-simple-until-the-hotel-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-simple-until-the-hotel-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-simple-until-the-hotel-claude",
+      "date": "2027-01-02",
+      "slot": "20270102-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-simple-until-the-hotel-claude.json"
     }
   ]
 }
