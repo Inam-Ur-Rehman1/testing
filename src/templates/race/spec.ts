@@ -3,7 +3,7 @@
 import type { VideoSpec } from "../../types";
 
 export const RACE_LAYOUTS = ["pullup-bar-endurance", "rope-climb-race", "barbell-elimination", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine",
-  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes", "snake-pit", "trust-boulder", "life-boulder", "crushing-room", "one-bar", "cave", "study-haters", "fire", "ice-bath", "fake-friend", "comfort-climb", "pushup-500", "work-smart", "axe-sharpening", "underground-escape", "cg-20-second-rule", "cg-deep-foundation", "cg-the-tiny-crack", "cg-biosphere-stress-wood", "cg-heavy-reps", "escalator-vs-stairs", "cg-drop-the-rope", "cg-who-clapped-when-you-fell", "lift-the-gate", "cg-office-two-coins", "cg-zeigarnik-start", "cg-nobody-checks-claude", "cg-parkinsons-timer", "cg-phone-only-rings-claude", "cg-parents-fighting-claude", "cg-always-sorry-first-claude", "cg-first-year-without-him-claude", "cg-stopped-asking-help-claude", "cg-talking-to-future-self-claude", "cg-losing-someone-claude", "cg-one-page-by-eight-claude", "cg-early-to-the-gate-claude", "cg-choosing-carefully-claude", "cg-not-a-runner-claude", "cg-simple-until-the-hotel-claude", "cg-none-of-my-business-claude", "cg-one-clear-sentence-claude", "cg-four-hours-left-claude", "cg-six-times-claude", "cg-long-story-short-claude", "cg-hour-away-claude"] as const;
+  "build-with-haters", "timing-gates", "puck-target", "stone-roll", "stair-climb", "street-montage", "shredder-lanes", "snake-pit", "trust-boulder", "life-boulder", "crushing-room", "one-bar", "cave", "study-haters", "fire", "ice-bath", "fake-friend", "comfort-climb", "pushup-500", "work-smart", "axe-sharpening", "underground-escape", "cg-20-second-rule", "cg-deep-foundation", "cg-the-tiny-crack", "cg-biosphere-stress-wood", "cg-heavy-reps", "escalator-vs-stairs", "cg-drop-the-rope", "cg-who-clapped-when-you-fell", "lift-the-gate", "cg-office-two-coins", "cg-zeigarnik-start", "cg-nobody-checks-claude", "cg-parkinsons-timer", "cg-phone-only-rings-claude", "cg-parents-fighting-claude", "cg-always-sorry-first-claude", "cg-first-year-without-him-claude", "cg-stopped-asking-help-claude", "cg-talking-to-future-self-claude", "cg-losing-someone-claude", "cg-one-page-by-eight-claude", "cg-early-to-the-gate-claude", "cg-choosing-carefully-claude", "cg-not-a-runner-claude", "cg-simple-until-the-hotel-claude", "cg-none-of-my-business-claude", "cg-one-clear-sentence-claude", "cg-four-hours-left-claude", "cg-six-times-claude", "cg-long-story-short-claude", "cg-hour-away-claude", "cg-empty-page-claude", "cg-moon-light-claude", "cg-never-left-claude"] as const;
 // moving races: the camera follows the race, labels ride above the heads; stationary challenges: the Zone A scoreboard
 export type RaceLayout = (typeof RACE_LAYOUTS)[number];
 export const MOVING: readonly RaceLayout[] = ["rope-climb-race", "mountain-climb-race", "escape-chase", "smart-vs-hard", "the-mine", "build-with-haters"];
@@ -181,6 +181,9 @@ export const CAM_STYLE: Record<RaceLayout, CamStyle> = {
   "cg-six-times-claude": FIXED_WIDE,
   "cg-long-story-short-claude": FIXED_WIDE,
   "cg-hour-away-claude": FIXED_WIDE,
+  "cg-empty-page-claude": FIXED_WIDE,
+  "cg-moon-light-claude": FIXED_WIDE,
+  "cg-never-left-claude": FIXED_WIDE,
   "cg-stopped-asking-help-claude": FIXED_WIDE,
   "cg-heavy-reps": FIXED_WIDE,
 };

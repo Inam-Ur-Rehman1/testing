@@ -184,6 +184,42 @@
       "why": "Whisper spells bm_george's 'apologize' the British way ('apologise'), so the Stage 3.5 word diff fails (#18 scene 3).",
       "found_in": "cg-long-story-short-claude (#18)",
       "date": "2026-12-24"
+    },
+    {
+      "id": "moon-weak",
+      "match": "the moon weak",
+      "scope": "phrase",
+      "use": "thinks less of the moon",
+      "why": "Whisper heard bm_george's 'the moon weak' as 'the moon week' (#21 scene 18); a homophone at the end of a clause, so the Stage 3.5 word diff fails.",
+      "found_in": "cg-moon-light-claude (#21)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "on-too",
+      "match": "on too.",
+      "scope": "phrase",
+      "use": "on as well.",
+      "why": "Whisper heard bm_george's sentence-final 'on too.' as 'on two' (#21 scene 20); a homophone, so the Stage 3.5 word diff fails.",
+      "found_in": "cg-moon-light-claude (#21)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "you-were-never",
+      "match": "you were never",
+      "scope": "phrase",
+      "use": "you never had to",
+      "why": "Whisper heard bm_george's fast 'you were never' as 'you are never' (#21 scene 18).",
+      "found_in": "cg-moon-light-claude (#21)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "two-alone",
+      "match": "two. a",
+      "scope": "phrase",
+      "use": "only two names. a",
+      "why": "Whisper heard am_michael's clipped one-word answer 'Two.' as 'to' (#22 scene 9); a bare number before a full stop needs its noun.",
+      "found_in": "cg-never-left-claude (#22)",
+      "date": "2026-12-24"
     }
   ]
 }

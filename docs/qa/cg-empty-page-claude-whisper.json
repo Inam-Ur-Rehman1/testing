@@ -1,0 +1,127 @@
+{
+  "id": "cg-empty-page-claude",
+  "source": "per-clip",
+  "model": "faster-whisper small.en int8",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "text": "I'm not making any plans for next year."
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "text": "Why not?"
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "text": "Because I made a list for this year."
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "text": "What was on it?"
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "text": "A new job, some money saved asking her to marry me."
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "text": "And..."
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "text": "The job let me go. The savings ran out. She left in April."
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "text": "You kept telling me you were just busy."
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "text": "I didn't know how to say it. One night, I ended up sitting on the kitchen floor."
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "text": "Doing what?"
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "text": "Talking out loud to nobody. I hadn't done that since I was a kid."
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "text": "What did you say?"
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "text": "I can't do this on my own anymore."
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "text": "And then..."
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "text": "Nothing, just the fridge humming."
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "text": "What time was it?"
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "text": "3 in the morning, then you called and said you'd hit my name by accident."
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "text": "It wasn't an accident. I woke up with your name in my head and I didn't know why."
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "text": "So why say it was?"
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "text": "I felt silly so I lied. You asked for help and a phone rang. Maybe help isn't a plan, maybe it's a person."
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "text": "I thought nobody heard me."
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "text": "Somebody did."
+    },
+    {
+      "scene_id": "23",
+      "speaker": "A",
+      "text": "So what do I do about next year?"
+    },
+    {
+      "scene_id": "24",
+      "speaker": "B",
+      "text": "Leave the page empty, and when I call, pick up."
+    }
+  ]
+}
