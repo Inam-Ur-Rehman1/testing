@@ -2015,6 +2015,25 @@
       "slot": "20270111-22",
       "source": "daily",
       "pinned_fixture": "config/fixtures/cg-never-left-claude.json"
+    },
+    {
+      "key": "cg-hour-away-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-hour-away-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-hour-away-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-hour-away-claude",
+      "date": "2027-01-08",
+      "slot": "20270108-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-hour-away-claude.json"
     }
   ]
 }
