@@ -1939,6 +1939,25 @@
       "slot": "20270109-22",
       "source": "daily",
       "pinned_fixture": "config/fixtures/cg-empty-page-claude.json"
+    },
+    {
+      "key": "cg-six-times-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-six-times-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-six-times-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-six-times-claude",
+      "date": "2027-01-06",
+      "slot": "20270106-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-six-times-claude.json"
     }
   ]
 }
