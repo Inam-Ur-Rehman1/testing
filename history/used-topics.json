@@ -1958,6 +1958,25 @@
       "slot": "20270106-22",
       "source": "daily",
       "pinned_fixture": "config/fixtures/cg-six-times-claude.json"
+    },
+    {
+      "key": "cg-moon-light-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-moon-light-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-moon-light-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-moon-light-claude",
+      "date": "2027-01-10",
+      "slot": "20270110-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-moon-light-claude.json"
     }
   ]
 }
