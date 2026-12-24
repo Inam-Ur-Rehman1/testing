@@ -1920,6 +1920,25 @@
       "slot": "20270105-22",
       "source": "daily",
       "pinned_fixture": "config/fixtures/cg-four-hours-left-claude.json"
+    },
+    {
+      "key": "cg-empty-page-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-empty-page-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-empty-page-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-empty-page-claude",
+      "date": "2027-01-09",
+      "slot": "20270109-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-empty-page-claude.json"
     }
   ]
 }
