@@ -30,7 +30,7 @@
 ## Master
 
 - ffprobe: 1080x1920, 60/1 fps, yuv420p, bt709, 7200 frames, 120.000 s
-- loudness: -14.3 LUFS integrated, true peak -3.9 dBTP, dead silence > 1.5 s: 0
+- loudness: -14.0 LUFS integrated, true peak -3.3 dBTP, dead silence > 1.5 s: 0
 
 ## Result
 
