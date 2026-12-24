@@ -1,0 +1,127 @@
+{
+  "id": "cg-never-left-claude",
+  "source": "per-clip",
+  "model": "faster-whisper small.en int8",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "text": "I never ask for help, but I always notice who shows up."
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "text": "So who showed up this year?"
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "text": "I kept a list."
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "text": "Why a list?"
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "text": "In March, my dad had a stroke. I slept in a hospital chair for 11 nights."
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "text": "You never told me that."
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "text": "I didn't tell anyone. I just wrote down who checked on me."
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "text": "How many names?"
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "text": "Only two names, a night nurse and a stranger who bought me a sandwich."
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "text": "That's it."
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "text": "11 nights, not one friend asked."
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "text": "is my name on it."
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "text": "No, not yours."
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "text": "Who fed your dog?"
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "text": "My neighbor, I think."
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "text": "who left soup at your door every Tuesday."
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "text": "I figured that was my sister."
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "text": "It was me, I knew you'd say fine, so I just kept your life running."
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "text": "Then why didn't I see it?"
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "text": "Your brain stops noticing what never changes. The clock, the fridge. It's called habituation. Nobody left you. Some of us stayed so long we became the walls."
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "text": "I only counted the people who showed up."
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "text": "Count the ones who never left."
+    },
+    {
+      "scene_id": "23",
+      "speaker": "A",
+      "text": "Can I add one more name?"
+    },
+    {
+      "scene_id": "24",
+      "speaker": "B",
+      "text": "Put it in pen."
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+ "id": "cg-moon-light-claude",
+ "short": "moon-light",
+ "reference": {
+  "id": "DhN_kzSRz0C",
+  "seconds": 81.92
+ },
+ "seconds": 82.0,
+ "title": "THE MOON'S LIGHT",
+ "seo_title": "Why Nobody Ever Calls the Moon Weak",
+ "description": "A friend asks what the quiet nights are really like. The honest answer: the TV stays on so the house has voices, and nobody was ever meant to shine alone. #friendship #relatable #loneliness",
+ "hashtags": [
+  "#friendship",
+  "#relatable",
+  "#loneliness"
+ ],
+ "tags": [
+  "friendship",
+  "relatable",
+  "loneliness",
+  "living alone"
+ ],
+ "pinned_comment": "Whose light reaches you on the quiet nights?",
+ "music": {
+  "official": true,
+  "seed": 2221
+ },
+ "set": "convo",
+ "scene": "snow-lamp",
+ "cup": "B",
+ "sip_lines": [
+  5
+ ],
+ "accent": [
+  "sun",
+  "tv",
+  "voices",
+  "fork",
+  "cashier",
+  "home",
+  "quiet",
+  "moon",
+  "light",
+  "someone",
+  "weak",
+  "alone",
+  "mine"
+ ],
+ "lines": [
+  [
+   "A",
+   "Why does everyone say the sun is alone too, and it still shines?",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "B",
+   "Because it sounds nice.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "But I'm not the sun.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "B",
+   "So what's it like for you?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "I leave the TV on, so the house has voices.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "Do you watch it?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "No. I just hate how loud my fork is.",
+   [
+    "sigh"
+   ]
+  ],
+  [
+   "B",
+   "When did you last talk to someone?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "Yesterday. The cashier said, have a good one.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "B",
+   "And?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "I thought about it. The whole way home.",
+   [
+    "sad"
+   ]
+  ],
+  [
+   "B",
+   "Why didn't you tell me?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "Tell you what? That I'm a grown man scared of a quiet house?",
+   [
+    "protest",
+    "tear"
+   ]
+  ],
+  [
+   "B",
+   "Look up. What do you see?",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "A",
+   "The moon.",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "B",
+   "It doesn't make its own light. Not even a little. That's the sun shining on it.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "So it needs someone.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "B",
+   "Every single night. Nobody thinks less of the moon. You never had to be the sun. You don't have to shine alone. Let somebody's light reach you.",
+   [
+    "calm",
+    "smile"
+   ]
+  ],
+  [
+   "A",
+   "And if nobody comes?",
+   [
+    "sad"
+   ]
+  ],
+  [
+   "B",
+   "I leave my TV on as well.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "A",
+   "You?",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "B",
+   "Every night. So, your house or mine?",
+   [
+    "smile"
+   ]
+  ]
+ ]
+}

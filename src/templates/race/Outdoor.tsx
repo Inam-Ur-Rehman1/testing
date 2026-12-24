@@ -481,6 +481,12 @@ const SnowBack: React.FC<{ t: number }> = ({ t }) => {
         </linearGradient>
       </defs>
       <rect x={0} y={0} width={W} height={H} fill="url(#cvSnowSky)" />
+      {/* the moon over the wood (#21: "look up... the moon"), drawn behind the drifting cloud */}
+      <circle cx={700} cy={330} r={150} fill="#dbe7ff" opacity={0.16 + 0.03 * Math.sin(t * 0.5)} filter="url(#cvBlur30)" />
+      <circle cx={700} cy={330} r={62} fill="#f3f6ff" />
+      {[[-18, -14, 12], [16, 10, 9], [-6, 22, 6], [22, -20, 5]].map(([dx, dy, r], i) => (
+        <circle key={i} cx={700 + dx} cy={330 + dy} r={r} fill="#d5deef" opacity={0.7} />
+      ))}
       <g filter="url(#cvBlur30)" opacity={0.4}>
         {[330, 520, 700].map((y, i) => <ellipse key={i} cx={540 + 180 * Math.sin(t * 0.11 + i)} cy={y} rx={640} ry={60} fill="#4a6a92" />)}
       </g>

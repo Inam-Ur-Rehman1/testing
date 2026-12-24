@@ -1,0 +1,259 @@
+{
+  "id": "cg-moon-light-claude",
+  "reference": {
+    "id": "DhN_kzSRz0C",
+    "seconds": 81.92
+  },
+  "seconds": 82.0,
+  "set": "convo",
+  "cup": "B",
+  "sips": [
+    14.2
+  ],
+  "pace": {
+    "words": 167,
+    "speech_sec": 60.34,
+    "wpm": 166.1,
+    "target_wpm": 140,
+    "runtime_wpm": 122.2
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 23,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.71,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "start": 0.4,
+      "duration_sec": 4.31,
+      "tts_text": "Why does everyone say the sun is alone too, and it still shines?",
+      "caption_text": "Why does everyone say the sun is alone too and it still shines",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.71
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "start": 5.42,
+      "duration_sec": 2.06,
+      "tts_text": "Because it sounds nice.",
+      "caption_text": "Because it sounds nice",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 1.17
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "start": 8.65,
+      "duration_sec": 1.7,
+      "tts_text": "But I'm not the sun.",
+      "caption_text": "But I'm not the sun",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 0.72
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "start": 11.07,
+      "duration_sec": 2.06,
+      "tts_text": "So what's it like for you?",
+      "caption_text": "So what's it like for you",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 0.72
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "start": 13.85,
+      "duration_sec": 3.47,
+      "tts_text": "I leave the TV on, so the house has voices.",
+      "caption_text": "I leave the TV on so the house has voices",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles; B sips from the plain mug at 14.20 s (sip SFX 15.18 s)",
+      "buffer_sec": 0.72
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "start": 18.04,
+      "duration_sec": 1.52,
+      "tts_text": "Do you watch it?",
+      "caption_text": "Do you watch it",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 1.16
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "start": 20.72,
+      "duration_sec": 2.77,
+      "tts_text": "No. I just hate how loud my fork is.",
+      "caption_text": "No I just hate how loud my fork is",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's shoulders drop",
+      "buffer_sec": 1.02
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "start": 24.51,
+      "duration_sec": 2.64,
+      "tts_text": "When did you last talk to someone?",
+      "caption_text": "When did you last talk to someone",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 1.16
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "start": 28.31,
+      "duration_sec": 2.95,
+      "tts_text": "Yesterday. The cashier said, have a good one.",
+      "caption_text": "Yesterday The cashier said have a good one",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 0.72
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "start": 31.98,
+      "duration_sec": 0.94,
+      "tts_text": "And?",
+      "caption_text": "And",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 1.17
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "start": 34.09,
+      "duration_sec": 2.56,
+      "tts_text": "I thought about it. The whole way home.",
+      "caption_text": "I thought about it The whole way home",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's sad face starts",
+      "buffer_sec": 0.71
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "start": 37.36,
+      "duration_sec": 1.93,
+      "tts_text": "Why didn't you tell me?",
+      "caption_text": "Why didn't you tell me",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 1.17
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "start": 40.46,
+      "duration_sec": 4.0,
+      "tts_text": "Tell you what? That I'm a grown man scared of a quiet house?",
+      "caption_text": "Tell you what That I'm a grown man scared of a quiet house",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's brows knit, a firmer open palm; a tear wells in A's eye and rolls",
+      "buffer_sec": 1.01
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "start": 45.47,
+      "duration_sec": 2.04,
+      "tts_text": "Look up. What do you see?",
+      "caption_text": "Look up What do you see",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks up, puzzled",
+      "buffer_sec": 0.72
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "start": 48.23,
+      "duration_sec": 1.18,
+      "tts_text": "The moon.",
+      "caption_text": "The moon",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.72
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "start": 50.13,
+      "duration_sec": 5.17,
+      "tts_text": "It doesn't make its own light. Not even a little. That's the sun shining on it.",
+      "caption_text": "It doesn't make its own light Not even a little That's the sun shining on it",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 1.17
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "start": 56.47,
+      "duration_sec": 1.72,
+      "tts_text": "So it needs someone.",
+      "caption_text": "So it needs someone",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 0.72
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "start": 58.91,
+      "duration_sec": 8.86,
+      "tts_text": "Every single night. Nobody thinks less of the moon. You never had to be the sun. You don't have to shine alone. Let somebody's light reach you.",
+      "caption_text": "Every single night Nobody thinks less of the moon You never had to be the sun You don't have to shine alone Let somebody's light reach you",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles; a brief small smile on A",
+      "buffer_sec": 1.16
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "start": 68.93,
+      "duration_sec": 1.88,
+      "tts_text": "And if nobody comes?",
+      "caption_text": "And if nobody comes",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's sad face starts",
+      "buffer_sec": 1.17
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "start": 71.98,
+      "duration_sec": 2.72,
+      "tts_text": "I leave my TV on as well.",
+      "caption_text": "I leave my TV on as well",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks down at the desk",
+      "buffer_sec": 0.72
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "start": 75.42,
+      "duration_sec": 0.78,
+      "tts_text": "You?",
+      "caption_text": "You",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.71
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "start": 76.91,
+      "duration_sec": 3.08,
+      "tts_text": "Every night. So, your house or mine?",
+      "caption_text": "Every night So your house or mine",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; a brief small smile on A",
+      "buffer_sec": 2.01
+    }
+  ]
+}

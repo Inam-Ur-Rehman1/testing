@@ -361,6 +361,13 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   #18 `cg-long-story-short-claude` (DhT7rWDMA7y, `dead-bus`) and #19 `cg-hour-away-claude` (DhTIjQlyjLc, `railway-end`),
   Meta Muse's Dec 24 6:25 AM PKT queue: Peak 120 s standard, `"cup": "B"`, CoachFlow Official score, no set event
   (`ConvoQueueMixin` in `tests/test_option7_set.py`).
+  #20 `cg-empty-page-claude` (owner NON-STOP delivery, Dec 24 3:33 PM PKT; the @davi87dp queue was built out, so the next
+  clean general reference @heart41369 DhQtxTtT5ne, already two-person): 1-to-1 at a reference-matched 85 s on `water-tower`,
+  the praying beat reworded as talking out loud (`VideoTwentyEmptyPageTests`). #21 `cg-moon-light-claude` (@heart41369 DhN_kzSRz0C,
+  "the sun is alone too"): 1-to-1 at 82 s on `snow-lamp`, which now has a full moon over the pines for the reference's "look up" beat
+  (`VideoTwentyOneMoonLightTests`). #22 `cg-never-left-claude` (@heart41369 DhTicOczd3E, "I always notice who shows up"): 1-to-1 at
+  85 s on `lighthouse`, the stranger's coffee reworded as a sandwich (`VideoTwentyTwoNeverLeftTests`). Claude Code self-merges and delivers its
+  own QC-passed PRs (owner override, Dec 24 3:29 PM PKT).
 - **Option 7 set (owner, Dec 21 2026, 2:46–2:50 PM PKT) — deep confessions (was: every dialogue):** script
   `"set": "option7"` + `"cup": "A" | "B"` → `Basement.tsx` (seated side-on across a worn desk, green metal pendant, legible brass
   "CoachFlow" plaque below it, burgundy paint over aged cream tiles, pipes, a fan on a filing cabinet, a folder and a plain mug).

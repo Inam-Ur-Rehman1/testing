@@ -1,0 +1,117 @@
+{
+  "id": "cg-moon-light-claude",
+  "source": "per-clip",
+  "model": "faster-whisper small.en int8",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "text": "Why does everyone say the sun is alone too, and it still shines?"
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "text": "Because it sounds nice."
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "text": "But I'm not the sun."
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "text": "So what's it like for you?"
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "text": "I leave the TV on, so the house has voices."
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "text": "Do you watch it?"
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "text": "No, I just hate how loud my fork is."
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "text": "When did you last talk to someone?"
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "text": "Yesterday, the cashier said, have a good one."
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "text": "...and..."
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "text": "I thought about it the whole way home."
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "text": "Why didn't you tell me?"
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "text": "Tell you what, that I'm a grown man scared of a quiet house."
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "text": "Look up, what do you see?"
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "text": "The moon."
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "text": "It doesn't make its own light, not even a little, that's the sun shining on it."
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "text": "So it needs someone."
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "text": "Every single night, nobody thinks less of the moon, you never had to be the sun, you don't have to shine alone, let somebody's light reach you."
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "text": "and if nobody comes."
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "text": "I leave my TV on as well."
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "text": "You."
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "text": "Every night, so, your house or mine."
+    }
+  ]
+}

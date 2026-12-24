@@ -231,5 +231,17 @@
   "20270108-22": {
     "fixture": "config/fixtures/cg-hour-away-claude.json",
     "why": "Dark-lamp #19 (Meta Muse FOR CLAUDE CODE queue Dec 24 2026, 6:25 AM PKT; owner VISUAL SPLIT convo set, railway-end scene): Claude Code's @davi87dp reference DhTIjQlyjLc built to the owner's Peak 120 s 6-act standard with CoachFlow Official.mp3; one dark-lamp upload per day, after #18"
+  },
+  "20270109-22": {
+    "fixture": "config/fixtures/cg-empty-page-claude.json",
+    "why": "Dark-lamp #20 (owner NON-STOP VIDEO DELIVERY directive Dec 24 2026, 3:33 PM PKT; convo set, water-tower scene): Claude Code's next clean general reference @heart41369 DhQtxTtT5ne adapted 1-to-1 at a reference-matched 85 s with CoachFlow Official.mp3; one dark-lamp upload per day, after #19"
+  },
+  "20270110-22": {
+    "fixture": "config/fixtures/cg-moon-light-claude.json",
+    "why": "Dark-lamp #21 (owner NON-STOP VIDEO DELIVERY directive Dec 24 2026, 3:33 PM PKT; convo set, snow-lamp scene with the moon): Claude Code's next clean general reference @heart41369 DhN_kzSRz0C adapted 1-to-1 at a reference-matched 82 s with CoachFlow Official.mp3; one dark-lamp upload per day, after #20"
+  },
+  "20270111-22": {
+    "fixture": "config/fixtures/cg-never-left-claude.json",
+    "why": "Dark-lamp #22 (owner NON-STOP VIDEO DELIVERY directive Dec 24 2026, 3:33 PM PKT; convo set, lighthouse scene): Claude Code's next clean general reference @heart41369 DhTicOczd3E adapted 1-to-1 at a reference-matched 85 s with CoachFlow Official.mp3 (the stranger's coffee became a sandwich: zero drinks); one dark-lamp upload per day, after #21"
   }
 }

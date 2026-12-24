@@ -1,0 +1,1350 @@
+{
+  "id": "cg-moon-light-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-moon-light-claude.mp3",
+  "title": "THE MOON'S LIGHT",
+  "reference": {
+    "id": "DhN_kzSRz0C",
+    "seconds": 81.92
+  },
+  "race": {
+    "layout": "cg-moon-light-claude",
+    "seconds": 82.0,
+    "header": "",
+    "finish": 77.0,
+    "prompt_at": 77.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2221,
+      "track": "score-cg-moon-light-claude.mp3",
+      "official": true
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.2,
+    "accent": [
+      "sun",
+      "tv",
+      "voices",
+      "fork",
+      "cashier",
+      "home",
+      "quiet",
+      "moon",
+      "light",
+      "someone",
+      "weak",
+      "alone",
+      "mine"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "A",
+        "text": "Why does everyone say the sun is alone too, and it still shines?",
+        "file": "moon-light-01.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 4.31,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "255d6e7a13c2",
+        "words": [
+          [
+            "Why",
+            0.15,
+            0.312
+          ],
+          [
+            "does",
+            0.312,
+            0.475
+          ],
+          [
+            "everyone",
+            0.475,
+            0.95
+          ],
+          [
+            "say",
+            0.95,
+            1.175
+          ],
+          [
+            "the",
+            1.175,
+            1.312
+          ],
+          [
+            "sun",
+            1.312,
+            1.537
+          ],
+          [
+            "is",
+            1.537,
+            1.65
+          ],
+          [
+            "alone",
+            1.65,
+            2.1
+          ],
+          [
+            "too",
+            2.1,
+            2.625
+          ],
+          [
+            "and",
+            2.75,
+            2.862
+          ],
+          [
+            "it",
+            2.862,
+            2.95
+          ],
+          [
+            "still",
+            2.95,
+            3.25
+          ],
+          [
+            "shines",
+            3.25,
+            4.125
+          ]
+        ]
+      },
+      {
+        "at": 5.42,
+        "speaker": "B",
+        "text": "Because it sounds nice.",
+        "file": "moon-light-02.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 2.06,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "909daab2c49a",
+        "words": [
+          [
+            "Because",
+            0.15,
+            0.5
+          ],
+          [
+            "it",
+            0.5,
+            0.663
+          ],
+          [
+            "sounds",
+            0.663,
+            1.113
+          ],
+          [
+            "nice",
+            1.113,
+            1.875
+          ]
+        ]
+      },
+      {
+        "at": 8.65,
+        "speaker": "A",
+        "text": "But I'm not the sun.",
+        "file": "moon-light-03.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 1.7,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "4dff47e3303b",
+        "words": [
+          [
+            "But",
+            0.15,
+            0.262
+          ],
+          [
+            "I'm",
+            0.262,
+            0.412
+          ],
+          [
+            "not",
+            0.412,
+            0.625
+          ],
+          [
+            "the",
+            0.625,
+            0.775
+          ],
+          [
+            "sun",
+            0.775,
+            1.5
+          ]
+        ]
+      },
+      {
+        "at": 11.07,
+        "speaker": "B",
+        "text": "So what's it like for you?",
+        "file": "moon-light-04.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 2.06,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d371248fc82c",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.325
+          ],
+          [
+            "what's",
+            0.325,
+            0.575
+          ],
+          [
+            "it",
+            0.575,
+            0.7
+          ],
+          [
+            "like",
+            0.7,
+            1.012
+          ],
+          [
+            "for",
+            1.012,
+            1.237
+          ],
+          [
+            "you",
+            1.237,
+            1.875
+          ]
+        ]
+      },
+      {
+        "at": 13.85,
+        "speaker": "A",
+        "text": "I leave the TV on, so the house has voices.",
+        "file": "moon-light-05.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 3.47,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "8cc768378622",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.3
+          ],
+          [
+            "leave",
+            0.3,
+            0.588
+          ],
+          [
+            "the",
+            0.588,
+            0.688
+          ],
+          [
+            "TV",
+            0.688,
+            1.15
+          ],
+          [
+            "on",
+            1.15,
+            1.55
+          ],
+          [
+            "so",
+            1.65,
+            1.788
+          ],
+          [
+            "the",
+            1.788,
+            1.875
+          ],
+          [
+            "house",
+            1.875,
+            2.2
+          ],
+          [
+            "has",
+            2.2,
+            2.4
+          ],
+          [
+            "voices",
+            2.4,
+            3.275
+          ]
+        ]
+      },
+      {
+        "at": 18.04,
+        "speaker": "B",
+        "text": "Do you watch it?",
+        "file": "moon-light-06.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 1.52,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7d6897a1a9d8",
+        "words": [
+          [
+            "Do",
+            0.15,
+            0.275
+          ],
+          [
+            "you",
+            0.275,
+            0.438
+          ],
+          [
+            "watch",
+            0.438,
+            0.825
+          ],
+          [
+            "it",
+            0.825,
+            1.325
+          ]
+        ]
+      },
+      {
+        "at": 20.72,
+        "speaker": "A",
+        "text": "No. I just hate how loud my fork is.",
+        "file": "moon-light-07.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sigh"
+        ],
+        "dur": 2.77,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "08202c000463",
+        "words": [
+          [
+            "No",
+            0.15,
+            0.475
+          ],
+          [
+            "I",
+            0.55,
+            0.662
+          ],
+          [
+            "just",
+            0.662,
+            0.825
+          ],
+          [
+            "hate",
+            0.825,
+            1.037
+          ],
+          [
+            "how",
+            1.037,
+            1.2
+          ],
+          [
+            "loud",
+            1.2,
+            1.438
+          ],
+          [
+            "my",
+            1.438,
+            1.612
+          ],
+          [
+            "fork",
+            1.612,
+            1.987
+          ],
+          [
+            "is",
+            1.987,
+            2.575
+          ]
+        ]
+      },
+      {
+        "at": 24.51,
+        "speaker": "B",
+        "text": "When did you last talk to someone?",
+        "file": "moon-light-08.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 2.64,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "3d96f2386fdc",
+        "words": [
+          [
+            "When",
+            0.15,
+            0.375
+          ],
+          [
+            "did",
+            0.375,
+            0.525
+          ],
+          [
+            "you",
+            0.525,
+            0.65
+          ],
+          [
+            "last",
+            0.65,
+            1.2
+          ],
+          [
+            "talk",
+            1.2,
+            1.55
+          ],
+          [
+            "to",
+            1.55,
+            1.675
+          ],
+          [
+            "someone",
+            1.675,
+            2.45
+          ]
+        ]
+      },
+      {
+        "at": 28.31,
+        "speaker": "A",
+        "text": "Yesterday. The cashier said, have a good one.",
+        "file": "moon-light-09.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 2.95,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ad278bea196e",
+        "words": [
+          [
+            "Yesterday",
+            0.15,
+            0.725
+          ],
+          [
+            "The",
+            0.775,
+            0.875
+          ],
+          [
+            "cashier",
+            0.875,
+            1.337
+          ],
+          [
+            "said",
+            1.337,
+            1.675
+          ],
+          [
+            "have",
+            1.75,
+            1.913
+          ],
+          [
+            "a",
+            1.913,
+            1.987
+          ],
+          [
+            "good",
+            1.987,
+            2.225
+          ],
+          [
+            "one",
+            2.225,
+            2.775
+          ]
+        ]
+      },
+      {
+        "at": 31.98,
+        "speaker": "B",
+        "text": "And?",
+        "file": "moon-light-10.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 0.94,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "253ca5b99ed6",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.75
+          ]
+        ]
+      },
+      {
+        "at": 34.09,
+        "speaker": "A",
+        "text": "I thought about it. The whole way home.",
+        "file": "moon-light-11.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sad"
+        ],
+        "dur": 2.56,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "0984f150f31a",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.287
+          ],
+          [
+            "thought",
+            0.287,
+            0.513
+          ],
+          [
+            "about",
+            0.513,
+            0.8
+          ],
+          [
+            "it",
+            0.8,
+            0.95
+          ],
+          [
+            "The",
+            1.025,
+            1.125
+          ],
+          [
+            "whole",
+            1.125,
+            1.375
+          ],
+          [
+            "way",
+            1.375,
+            1.663
+          ],
+          [
+            "home",
+            1.663,
+            2.375
+          ]
+        ]
+      },
+      {
+        "at": 37.36,
+        "speaker": "B",
+        "text": "Why didn't you tell me?",
+        "file": "moon-light-12.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 1.93,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "3b497872b02d",
+        "words": [
+          [
+            "Why",
+            0.15,
+            0.375
+          ],
+          [
+            "didn't",
+            0.375,
+            0.637
+          ],
+          [
+            "you",
+            0.637,
+            0.875
+          ],
+          [
+            "tell",
+            0.875,
+            1.2
+          ],
+          [
+            "me",
+            1.2,
+            1.75
+          ]
+        ]
+      },
+      {
+        "at": 40.46,
+        "speaker": "A",
+        "text": "Tell you what? That I'm a grown man scared of a quiet house?",
+        "file": "moon-light-13.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "protest",
+          "tear"
+        ],
+        "dur": 4.0,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "716893d0b3fc",
+        "words": [
+          [
+            "Tell",
+            0.15,
+            0.375
+          ],
+          [
+            "you",
+            0.375,
+            0.537
+          ],
+          [
+            "what",
+            0.537,
+            1.075
+          ],
+          [
+            "That",
+            1.175,
+            1.337
+          ],
+          [
+            "I'm",
+            1.337,
+            1.488
+          ],
+          [
+            "a",
+            1.488,
+            1.55
+          ],
+          [
+            "grown",
+            1.55,
+            1.9
+          ],
+          [
+            "man",
+            1.9,
+            2.213
+          ],
+          [
+            "scared",
+            2.213,
+            2.538
+          ],
+          [
+            "of",
+            2.538,
+            2.613
+          ],
+          [
+            "a",
+            2.613,
+            2.675
+          ],
+          [
+            "quiet",
+            2.675,
+            3.1
+          ],
+          [
+            "house",
+            3.1,
+            3.8
+          ]
+        ]
+      },
+      {
+        "at": 45.47,
+        "speaker": "B",
+        "text": "Look up. What do you see?",
+        "file": "moon-light-14.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 2.04,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ed67dc47d18a",
+        "words": [
+          [
+            "Look",
+            0.15,
+            0.4
+          ],
+          [
+            "up",
+            0.4,
+            0.7
+          ],
+          [
+            "What",
+            0.75,
+            0.888
+          ],
+          [
+            "do",
+            0.888,
+            1.012
+          ],
+          [
+            "you",
+            1.012,
+            1.15
+          ],
+          [
+            "see",
+            1.15,
+            1.85
+          ]
+        ]
+      },
+      {
+        "at": 48.23,
+        "speaker": "A",
+        "text": "The moon.",
+        "file": "moon-light-15.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 1.18,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "812c50d3ff19",
+        "words": [
+          [
+            "The",
+            0.15,
+            0.287
+          ],
+          [
+            "moon",
+            0.287,
+            0.975
+          ]
+        ]
+      },
+      {
+        "at": 50.13,
+        "speaker": "B",
+        "text": "It doesn't make its own light. Not even a little. That's the sun shining on it.",
+        "file": "moon-light-16.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 5.17,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9050b5766cae",
+        "words": [
+          [
+            "It",
+            0.15,
+            0.275
+          ],
+          [
+            "doesn't",
+            0.275,
+            0.575
+          ],
+          [
+            "make",
+            0.575,
+            0.825
+          ],
+          [
+            "its",
+            0.825,
+            1.025
+          ],
+          [
+            "own",
+            1.025,
+            1.275
+          ],
+          [
+            "light",
+            1.275,
+            1.825
+          ],
+          [
+            "Not",
+            1.925,
+            2.138
+          ],
+          [
+            "even",
+            2.138,
+            2.4
+          ],
+          [
+            "a",
+            2.4,
+            2.5
+          ],
+          [
+            "little",
+            2.5,
+            3.0
+          ],
+          [
+            "That's",
+            3.1,
+            3.375
+          ],
+          [
+            "the",
+            3.375,
+            3.513
+          ],
+          [
+            "sun",
+            3.513,
+            3.888
+          ],
+          [
+            "shining",
+            3.888,
+            4.325
+          ],
+          [
+            "on",
+            4.325,
+            4.525
+          ],
+          [
+            "it",
+            4.525,
+            4.975
+          ]
+        ]
+      },
+      {
+        "at": 56.47,
+        "speaker": "A",
+        "text": "So it needs someone.",
+        "file": "moon-light-17.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 1.72,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "e04070ea6f81",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.3
+          ],
+          [
+            "it",
+            0.3,
+            0.4
+          ],
+          [
+            "needs",
+            0.4,
+            0.763
+          ],
+          [
+            "someone",
+            0.763,
+            1.525
+          ]
+        ]
+      },
+      {
+        "at": 58.91,
+        "speaker": "B",
+        "text": "Every single night. Nobody thinks less of the moon. You never had to be the sun. You don't have to shine alone. Let somebody's light reach you.",
+        "file": "moon-light-18.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm",
+          "smile"
+        ],
+        "dur": 8.86,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7208232ba793",
+        "words": [
+          [
+            "Every",
+            0.15,
+            0.5
+          ],
+          [
+            "single",
+            0.5,
+            0.925
+          ],
+          [
+            "night",
+            0.925,
+            1.525
+          ],
+          [
+            "Nobody",
+            1.637,
+            2.038
+          ],
+          [
+            "thinks",
+            2.038,
+            2.375
+          ],
+          [
+            "less",
+            2.375,
+            2.587
+          ],
+          [
+            "of",
+            2.587,
+            2.675
+          ],
+          [
+            "the",
+            2.675,
+            2.812
+          ],
+          [
+            "moon",
+            2.812,
+            3.325
+          ],
+          [
+            "You",
+            3.4,
+            3.55
+          ],
+          [
+            "never",
+            3.55,
+            3.825
+          ],
+          [
+            "had",
+            3.825,
+            4.0
+          ],
+          [
+            "to",
+            4.0,
+            4.1
+          ],
+          [
+            "be",
+            4.1,
+            4.25
+          ],
+          [
+            "the",
+            4.25,
+            4.4
+          ],
+          [
+            "sun",
+            4.4,
+            4.975
+          ],
+          [
+            "You",
+            5.075,
+            5.213
+          ],
+          [
+            "don't",
+            5.213,
+            5.4
+          ],
+          [
+            "have",
+            5.4,
+            5.6
+          ],
+          [
+            "to",
+            5.6,
+            5.738
+          ],
+          [
+            "shine",
+            5.738,
+            6.075
+          ],
+          [
+            "alone",
+            6.075,
+            6.75
+          ],
+          [
+            "Let",
+            6.85,
+            7.088
+          ],
+          [
+            "somebody's",
+            7.088,
+            7.625
+          ],
+          [
+            "light",
+            7.625,
+            7.85
+          ],
+          [
+            "reach",
+            7.85,
+            8.15
+          ],
+          [
+            "you",
+            8.15,
+            8.675
+          ]
+        ]
+      },
+      {
+        "at": 68.93,
+        "speaker": "A",
+        "text": "And if nobody comes?",
+        "file": "moon-light-19.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sad"
+        ],
+        "dur": 1.88,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9ac49bab1317",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.3
+          ],
+          [
+            "if",
+            0.3,
+            0.488
+          ],
+          [
+            "nobody",
+            0.488,
+            0.938
+          ],
+          [
+            "comes",
+            0.938,
+            1.7
+          ]
+        ]
+      },
+      {
+        "at": 71.98,
+        "speaker": "B",
+        "text": "I leave my TV on as well.",
+        "file": "moon-light-20.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 2.72,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9b5cd4731b7c",
+        "words": [
+          [
+            "I",
+            0.15,
+            0.3
+          ],
+          [
+            "leave",
+            0.3,
+            0.575
+          ],
+          [
+            "my",
+            0.575,
+            0.8
+          ],
+          [
+            "TV",
+            0.8,
+            1.325
+          ],
+          [
+            "on",
+            1.325,
+            1.663
+          ],
+          [
+            "as",
+            1.663,
+            1.838
+          ],
+          [
+            "well",
+            1.838,
+            2.525
+          ]
+        ]
+      },
+      {
+        "at": 75.42,
+        "speaker": "A",
+        "text": "You?",
+        "file": "moon-light-21.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 0.78,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "2ec147f4d29d",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.6
+          ]
+        ]
+      },
+      {
+        "at": 76.91,
+        "speaker": "B",
+        "text": "Every night. So, your house or mine?",
+        "file": "moon-light-22.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 3.08,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ff945a8aa1d4",
+        "words": [
+          [
+            "Every",
+            0.15,
+            0.45
+          ],
+          [
+            "night",
+            0.45,
+            0.825
+          ],
+          [
+            "So",
+            0.913,
+            1.3
+          ],
+          [
+            "your",
+            1.4,
+            1.6
+          ],
+          [
+            "house",
+            1.6,
+            1.988
+          ],
+          [
+            "or",
+            1.988,
+            2.15
+          ],
+          [
+            "mine",
+            2.15,
+            2.9
+          ]
+        ]
+      }
+    ],
+    "set": "convo",
+    "scene": "snow-lamp",
+    "cup": "B",
+    "sip_lines": [
+      5
+    ],
+    "sips": [
+      14.2
+    ]
+  },
+  "seo_title": "Why Nobody Ever Calls the Moon Weak",
+  "pinned_comment": "Whose light reaches you on the quiet nights?",
+  "scenes": [],
+  "hashtags": [
+    "#friendship",
+    "#relatable",
+    "#loneliness"
+  ],
+  "upload_meta": {
+    "title": "Why Nobody Ever Calls the Moon Weak",
+    "description": "A friend asks what the quiet nights are really like. The honest answer: the TV stays on so the house has voices, and nobody was ever meant to shine alone. #friendship #relatable #loneliness",
+    "tags": [
+      "friendship",
+      "relatable",
+      "loneliness",
+      "living alone"
+    ],
+    "pinned_comment": "Whose light reaches you on the quiet nights?"
+  },
+  "description": "A friend asks what the quiet nights are really like. The honest answer: the TV stays on so the house has voices, and nobody was ever meant to shine alone. #friendship #relatable #loneliness"
+}

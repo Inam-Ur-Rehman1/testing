@@ -800,6 +800,105 @@ class VideoNineteenRailwayTests(ConvoQueueMixin, unittest.TestCase):
     HOOK, PAYOFF = ("i like it here",), ("highway",)
 
 
+class VideoTwentyEmptyPageTests(unittest.TestCase):
+    """#20 cg-empty-page-claude (owner NON-STOP delivery, Dec 24 2026 3:33 PM PKT): the next clean general reference,
+    @heart41369 DhQtxTtT5ne, already a two-person talk, adapted 1-to-1 at a reference-matched runtime on the convo set
+    (water-tower), with the reference's praying beat reworded (zero religion)."""
+    ID = "cg-empty-page-claude"
+
+    def test_reference_matched_one_to_one(self):
+        v = fixture(self.ID)
+        self.assertEqual(v["reference"]["id"], "DhQtxTtT5ne")
+        self.assertEqual(race_studio.runtime_failures(v), [])
+        r = v["race"]
+        self.assertEqual((r["set"], r["scene"], r["cup"]), ("convo", "water-tower", "B"))
+        lines = r["voiceover"]
+        self.assertEqual(len(lines), 24)
+        self.assertTrue(all(a["speaker"] != b["speaker"] for a, b in zip(lines, lines[1:])))
+        self.assertLessEqual(max(len(l["text"].split()) for l in lines), 28)
+        self.assertIn("plans", lines[0]["text"].lower())
+        self.assertIn("pick up", lines[-1]["text"].lower())
+        self.assertGreaterEqual(r["seconds"] - (lines[-1]["at"] + lines[-1]["dur"]), 2.0)
+        self.assertTrue(r["music"]["official"])
+        self.assertEqual(race_studio.sip_failures(v), [])
+
+    def test_zero_religion_and_clean_social(self):
+        v = fixture(self.ID)
+        social = (ROOT / "config" / "social" / f"{self.ID}.txt").read_text(encoding="utf-8")
+        blob = " ".join(l["text"].lower() for l in v["race"]["voiceover"]) + " " + social.lower()
+        for word in ("pray", "god", "church", "christmas", "#shorts", "episode"):
+            self.assertNotIn(word, blob)
+        for head in ("TITLE", "CAPTION", "DESCRIPTION", "HASHTAGS", "PINNED COMMENT"):
+            self.assertIn(head, social)
+
+
+class VideoTwentyOneMoonLightTests(unittest.TestCase):
+    """#21 cg-moon-light-claude (owner NON-STOP delivery, Dec 24 2026 3:33 PM PKT): the next clean general reference,
+    @heart41369 DhN_kzSRz0C, already a two-person talk, adapted 1-to-1 at a reference-matched runtime on the convo set
+    (snow-lamp, which now carries the moon of the reference's "look up" beat)."""
+    ID = "cg-moon-light-claude"
+
+    def test_reference_matched_one_to_one(self):
+        v = fixture(self.ID)
+        self.assertEqual(v["reference"]["id"], "DhN_kzSRz0C")
+        self.assertEqual(race_studio.runtime_failures(v), [])
+        r = v["race"]
+        self.assertEqual((r["set"], r["scene"], r["cup"]), ("convo", "snow-lamp", "B"))
+        lines = r["voiceover"]
+        self.assertEqual(len(lines), 22)
+        self.assertTrue(all(a["speaker"] != b["speaker"] for a, b in zip(lines, lines[1:])))
+        self.assertLessEqual(max(len(l["text"].split()) for l in lines), 28)
+        self.assertIn("sun", lines[0]["text"].lower())
+        self.assertEqual(lines[14]["text"], "The moon.")
+        self.assertIn("your house or mine", lines[-1]["text"].lower())
+        self.assertGreaterEqual(r["seconds"] - (lines[-1]["at"] + lines[-1]["dur"]), 2.0)
+        self.assertTrue(r["music"]["official"])
+        self.assertEqual(race_studio.sip_failures(v), [])
+
+    def test_moon_in_the_snow_lamp_scene_and_clean_social(self):
+        tsx = (ROOT / "src" / "templates" / "race" / "Outdoor.tsx").read_text(encoding="utf-8")
+        snow = tsx[tsx.index("const SnowBack"):tsx.index("const SnowFront")]
+        self.assertIn("the moon over the wood", snow)
+        v = fixture(self.ID)
+        social = (ROOT / "config" / "social" / f"{self.ID}.txt").read_text(encoding="utf-8")
+        blob = " ".join(l["text"].lower() for l in v["race"]["voiceover"]) + " " + social.lower()
+        for word in ("pray", "god", "church", "christmas", "#shorts", "episode"):
+            self.assertNotIn(word, blob)
+        for head in ("TITLE", "CAPTION", "DESCRIPTION", "HASHTAGS", "PINNED COMMENT"):
+            self.assertIn(head, social)
+
+
+class VideoTwentyTwoNeverLeftTests(unittest.TestCase):
+    """#22 cg-never-left-claude (owner NON-STOP delivery, Dec 24 2026 3:33 PM PKT): @heart41369 DhTicOczd3E, already a
+    two-person talk, adapted 1-to-1 at a reference-matched runtime on the convo set (lighthouse), zero drinks."""
+    ID = "cg-never-left-claude"
+
+    def test_reference_matched_one_to_one(self):
+        v = fixture(self.ID)
+        self.assertEqual(v["reference"]["id"], "DhTicOczd3E")
+        self.assertEqual(race_studio.runtime_failures(v), [])
+        r = v["race"]
+        self.assertEqual((r["set"], r["scene"], r["cup"]), ("convo", "lighthouse", "B"))
+        lines = r["voiceover"]
+        self.assertEqual(len(lines), 24)
+        self.assertTrue(all(a["speaker"] != b["speaker"] for a, b in zip(lines, lines[1:])))
+        self.assertLessEqual(max(len(l["text"].split()) for l in lines), 28)
+        self.assertIn("who shows up", lines[0]["text"].lower())
+        self.assertEqual(lines[-1]["text"], "Put it in pen.")
+        self.assertGreaterEqual(r["seconds"] - (lines[-1]["at"] + lines[-1]["dur"]), 2.0)
+        self.assertTrue(r["music"]["official"])
+        self.assertEqual(race_studio.sip_failures(v), [])
+
+    def test_zero_drinks_and_clean_social(self):
+        v = fixture(self.ID)
+        social = (ROOT / "config" / "social" / f"{self.ID}.txt").read_text(encoding="utf-8")
+        blob = " ".join(l["text"].lower() for l in v["race"]["voiceover"]) + " " + social.lower()
+        for word in ("coffee", "tea", "pray", "god", "church", "christmas", "#shorts", "episode"):
+            self.assertNotIn(f" {word} ", f" {blob} ")
+        for head in ("TITLE", "CAPTION", "DESCRIPTION", "HASHTAGS", "PINNED COMMENT"):
+            self.assertIn(head, social)
+
+
 class ConvoSceneSetTests(unittest.TestCase):
     """The "convo" set (#18+, owner VISUAL SPLIT, Dec 23 2026, 12:35 PM PKT): the 8 "Two Person Convo Scenes" backgrounds
     redrawn without silhouettes (Outdoor.tsx), the same seated stickman rig, CoachFlow in every scene, sips kept."""

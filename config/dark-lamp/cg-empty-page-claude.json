@@ -1,0 +1,221 @@
+{
+ "id": "cg-empty-page-claude",
+ "short": "empty-page",
+ "reference": {
+  "id": "DhQtxTtT5ne",
+  "seconds": 84.52
+ },
+ "seconds": 85.0,
+ "title": "THE EMPTY PAGE",
+ "seo_title": "Why I'm Not Making Any Plans for Next Year",
+ "description": "A friend asks why there are no plans for next year. The honest answer: last year's list fell apart, and help came as a phone call at three in the morning. #friendship #relatable #mentalhealth",
+ "hashtags": [
+  "#friendship",
+  "#relatable",
+  "#mentalhealth"
+ ],
+ "tags": [
+  "friendship",
+  "relatable",
+  "mental health",
+  "new year"
+ ],
+ "pinned_comment": "Who is the person who picks up when you call?",
+ "music": {
+  "official": true,
+  "seed": 2220
+ },
+ "set": "convo",
+ "scene": "water-tower",
+ "cup": "B",
+ "sip_lines": [
+  17
+ ],
+ "accent": [
+  "plans",
+  "list",
+  "april",
+  "floor",
+  "alone",
+  "fridge",
+  "three",
+  "accident",
+  "person",
+  "heard",
+  "empty",
+  "pick"
+ ],
+ "lines": [
+  [
+   "A",
+   "I'm not making any plans for next year.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "B",
+   "Why not?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "Because I made a list for this year.",
+   [
+    "sad"
+   ]
+  ],
+  [
+   "B",
+   "What was on it?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "A new job. Some money saved. Asking her to marry me.",
+   [
+    "sigh"
+   ]
+  ],
+  [
+   "B",
+   "And?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "The job let me go. The savings ran out. She left in April.",
+   [
+    "sad"
+   ]
+  ],
+  [
+   "B",
+   "You kept telling me you were just busy.",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "A",
+   "I didn't know how to say it. One night, I ended up sitting on the kitchen floor.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "B",
+   "Doing what?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "Talking out loud, to nobody. I hadn't done that since I was a kid.",
+   [
+    "sad"
+   ]
+  ],
+  [
+   "B",
+   "What did you say?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "I can't do this on my own anymore.",
+   [
+    "tear"
+   ]
+  ],
+  [
+   "B",
+   "And then?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "Nothing. Just the fridge humming.",
+   [
+    "lookdown"
+   ],
+   {
+    "pause_after": 0.8
+   }
+  ],
+  [
+   "B",
+   "What time was it?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "Three in the morning. Then you called, and said you'd hit my name by accident.",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "B",
+   "It wasn't an accident. I woke up with your name in my head, and I didn't know why.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "So why say it was?",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "B",
+   "I felt silly, so I lied. You asked for help, and a phone rang. Maybe help isn't a plan. Maybe it's a person.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "A",
+   "I thought nobody heard me.",
+   [
+    "tear"
+   ]
+  ],
+  [
+   "B",
+   "Somebody did.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "A",
+   "So what do I do about next year?",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "B",
+   "Leave the page empty. And when I call, pick up.",
+   [
+    "smile"
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,279 @@
+{
+  "id": "cg-empty-page-claude",
+  "reference": {
+    "id": "DhQtxTtT5ne",
+    "seconds": 84.52
+  },
+  "seconds": 85.0,
+  "set": "convo",
+  "cup": "B",
+  "sips": [
+    50.76
+  ],
+  "pace": {
+    "words": 197,
+    "speech_sec": 69.4,
+    "wpm": 170.3,
+    "target_wpm": 140,
+    "runtime_wpm": 139.1
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 23,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.47,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "start": 0.4,
+      "duration_sec": 2.93,
+      "tts_text": "I'm not making any plans for next year.",
+      "caption_text": "I'm not making any plans for next year",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "start": 3.8,
+      "duration_sec": 1.23,
+      "tts_text": "Why not?",
+      "caption_text": "Why not",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 0.62
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "start": 5.65,
+      "duration_sec": 2.46,
+      "tts_text": "Because I made a list for this year.",
+      "caption_text": "Because I made a list for this year",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's sad face starts",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "start": 8.59,
+      "duration_sec": 1.59,
+      "tts_text": "What was on it?",
+      "caption_text": "What was on it",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 0.62
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "start": 10.8,
+      "duration_sec": 3.84,
+      "tts_text": "A new job. Some money saved. Asking her to marry me.",
+      "caption_text": "A new job Some money saved Asking her to marry me",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's shoulders drop",
+      "buffer_sec": 0.57
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "start": 15.21,
+      "duration_sec": 0.94,
+      "tts_text": "And?",
+      "caption_text": "And",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 0.63
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "start": 16.78,
+      "duration_sec": 4.41,
+      "tts_text": "The job let me go. The savings ran out. She left in April.",
+      "caption_text": "The job let me go The savings ran out She left in April",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's sad face starts",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "start": 21.66,
+      "duration_sec": 2.98,
+      "tts_text": "You kept telling me you were just busy.",
+      "caption_text": "You kept telling me you were just busy",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks up, puzzled",
+      "buffer_sec": 0.63
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "start": 25.27,
+      "duration_sec": 4.99,
+      "tts_text": "I didn't know how to say it. One night, I ended up sitting on the kitchen floor.",
+      "caption_text": "I didn't know how to say it One night I ended up sitting on the kitchen floor",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "start": 30.73,
+      "duration_sec": 1.38,
+      "tts_text": "Doing what?",
+      "caption_text": "Doing what",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 0.62
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "start": 32.73,
+      "duration_sec": 4.62,
+      "tts_text": "Talking out loud, to nobody. I hadn't done that since I was a kid.",
+      "caption_text": "Talking out loud to nobody I hadn't done that since I was a kid",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's sad face starts",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "start": 37.83,
+      "duration_sec": 1.46,
+      "tts_text": "What did you say?",
+      "caption_text": "What did you say",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 0.62
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "start": 39.91,
+      "duration_sec": 2.51,
+      "tts_text": "I can't do this on my own anymore.",
+      "caption_text": "I can't do this on my own anymore",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a tear wells in A's eye and rolls",
+      "buffer_sec": 0.57
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "start": 42.99,
+      "duration_sec": 1.2,
+      "tts_text": "And then?",
+      "caption_text": "And then",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 0.63
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "start": 44.82,
+      "duration_sec": 2.12,
+      "tts_text": "Nothing. Just the fridge humming.",
+      "caption_text": "Nothing Just the fridge humming",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks down at the desk",
+      "buffer_sec": 1.27
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "start": 48.21,
+      "duration_sec": 1.72,
+      "tts_text": "What time was it?",
+      "caption_text": "What time was it",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "start": 50.41,
+      "duration_sec": 4.88,
+      "tts_text": "Three in the morning. Then you called, and said you'd hit my name by accident.",
+      "caption_text": "Three in the morning Then you called and said you'd hit my name by accident",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled; B sips from the plain mug at 50.76 s (sip SFX 51.74 s)",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "start": 55.76,
+      "duration_sec": 5.51,
+      "tts_text": "It wasn't an accident. I woke up with your name in my head, and I didn't know why.",
+      "caption_text": "It wasn't an accident I woke up with your name in my head and I didn't know why",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A settles",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "start": 61.74,
+      "duration_sec": 1.7,
+      "tts_text": "So why say it was?",
+      "caption_text": "So why say it was",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "start": 63.92,
+      "duration_sec": 7.37,
+      "tts_text": "I felt silly, so I lied. You asked for help, and a phone rang. Maybe help isn't a plan. Maybe it's a person.",
+      "caption_text": "I felt silly so I lied You asked for help and a phone rang Maybe help isn't a plan Maybe it's a person",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; a brief small smile on A",
+      "buffer_sec": 0.62
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "start": 71.91,
+      "duration_sec": 2.04,
+      "tts_text": "I thought nobody heard me.",
+      "caption_text": "I thought nobody heard me",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a tear wells in A's eye and rolls",
+      "buffer_sec": 0.58
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "start": 74.53,
+      "duration_sec": 1.49,
+      "tts_text": "Somebody did.",
+      "caption_text": "Somebody did",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; a brief small smile on A",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "23",
+      "speaker": "A",
+      "start": 76.49,
+      "duration_sec": 2.32,
+      "tts_text": "So what do I do about next year?",
+      "caption_text": "So what do I do about next year",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A looks up, puzzled",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "24",
+      "speaker": "B",
+      "start": 79.28,
+      "duration_sec": 3.71,
+      "tts_text": "Leave the page empty. And when I call, pick up.",
+      "caption_text": "Leave the page empty And when I call pick up",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; a brief small smile on A",
+      "buffer_sec": 2.01
+    }
+  ]
+}
