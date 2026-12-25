@@ -28,6 +28,11 @@
 | 22 | B | And where's the real you while all that happens? | And where's the real you while all that happens? | PASS |
 | 23 | A | At home, eating pasta, watching TV. Where am I finding the time? | At home eating pasta, watching TV, where am I finding the time? | PASS |
 
+## Master
+
+- ffprobe: 1080x1920, 60/1 fps, yuv420p, bt709, 7200 frames, 120.000 s
+- loudness: -14.0 LUFS integrated, true peak -3.4 dBTP, dead silence > 1.5 s: 0
+
 ## Result
 
 PASS
