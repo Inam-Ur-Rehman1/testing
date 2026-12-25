@@ -2053,6 +2053,25 @@
       "slot": "20270112-22",
       "source": "daily",
       "pinned_fixture": "config/fixtures/cg-pretend-you-hate-me-claude.json"
+    },
+    {
+      "key": "cg-same-river-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-same-river-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-same-river-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-same-river-claude",
+      "date": "2027-01-13",
+      "slot": "20270113-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-same-river-claude.json"
     }
   ]
 }
