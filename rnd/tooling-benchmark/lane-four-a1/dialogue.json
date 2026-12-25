@@ -1,0 +1,2054 @@
+[
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "lane-four-a1-01.mp3",
+    "at": 0.04,
+    "dur": 4.747,
+    "text": "That yellow sheet in your hand is the reason I quit swimming.",
+    "tts_text": "That yellow sheet in your hand is the reason I quit swimming.",
+    "caption_text": "That yellow sheet in your hand is the reason I quit swimming.",
+    "visual_cue": "paper",
+    "words": [
+      [
+        "That",
+        0.04,
+        0.418
+      ],
+      [
+        "yellow",
+        0.418,
+        0.924
+      ],
+      [
+        "sheet",
+        0.924,
+        1.368
+      ],
+      [
+        "in",
+        1.368,
+        1.597
+      ],
+      [
+        "your",
+        1.597,
+        1.975
+      ],
+      [
+        "hand",
+        1.975,
+        2.353
+      ],
+      [
+        "is",
+        2.353,
+        2.582
+      ],
+      [
+        "the",
+        2.582,
+        2.89
+      ],
+      [
+        "reason",
+        2.89,
+        3.396
+      ],
+      [
+        "I",
+        3.396,
+        3.535
+      ],
+      [
+        "quit",
+        3.535,
+        3.913
+      ],
+      [
+        "swimming.",
+        3.913,
+        4.702
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          3,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "lane-four-a1-02.mp3",
+    "at": 5.187,
+    "dur": 4.462,
+    "text": "Our last race? You won by almost a whole second.",
+    "tts_text": "Our last race? You won by almost a whole second.",
+    "caption_text": "Our last race? You won by almost a whole second.",
+    "visual_cue": "turn",
+    "words": [
+      [
+        "Our",
+        0.04,
+        0.4
+      ],
+      [
+        "last",
+        0.4,
+        0.842
+      ],
+      [
+        "race?",
+        0.842,
+        1.362
+      ],
+      [
+        "You",
+        1.362,
+        1.721
+      ],
+      [
+        "won",
+        1.721,
+        2.081
+      ],
+      [
+        "by",
+        2.081,
+        2.35
+      ],
+      [
+        "almost",
+        2.35,
+        2.942
+      ],
+      [
+        "a",
+        2.942,
+        3.105
+      ],
+      [
+        "whole",
+        3.105,
+        3.625
+      ],
+      [
+        "second.",
+        3.625,
+        4.417
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "lane-four-a1-03.mp3",
+    "at": 10.049,
+    "dur": 5.057,
+    "text": "I only knew that because you told me. Same as every Saturday.",
+    "tts_text": "I only knew that because you told me. Same as every Saturday.",
+    "caption_text": "I only knew that because you told me. Same as every Saturday.",
+    "visual_cue": "pause",
+    "words": [
+      [
+        "I",
+        0.04,
+        0.185
+      ],
+      [
+        "only",
+        0.185,
+        0.578
+      ],
+      [
+        "knew",
+        0.578,
+        0.971
+      ],
+      [
+        "that",
+        0.971,
+        1.364
+      ],
+      [
+        "because",
+        1.364,
+        1.951
+      ],
+      [
+        "you",
+        1.951,
+        2.271
+      ],
+      [
+        "told",
+        2.271,
+        2.664
+      ],
+      [
+        "me.",
+        2.664,
+        3.099
+      ],
+      [
+        "Same",
+        3.099,
+        3.492
+      ],
+      [
+        "as",
+        3.492,
+        3.73
+      ],
+      [
+        "every",
+        3.73,
+        4.192
+      ],
+      [
+        "Saturday.",
+        4.192,
+        5.012
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          3,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "lane-four-a1-04.mp3",
+    "at": 15.506,
+    "dur": 4.543,
+    "text": "You used to make me read every single name on here.",
+    "tts_text": "You used to make me read every single name on here.",
+    "caption_text": "You used to make me read every single name on here.",
+    "visual_cue": "remember",
+    "words": [
+      [
+        "You",
+        0.04,
+        0.381
+      ],
+      [
+        "used",
+        0.381,
+        0.801
+      ],
+      [
+        "to",
+        0.801,
+        1.056
+      ],
+      [
+        "make",
+        1.056,
+        1.476
+      ],
+      [
+        "me",
+        1.476,
+        1.731
+      ],
+      [
+        "read",
+        1.731,
+        2.151
+      ],
+      [
+        "every",
+        2.151,
+        2.644
+      ],
+      [
+        "single",
+        2.644,
+        3.206
+      ],
+      [
+        "name",
+        3.206,
+        3.626
+      ],
+      [
+        "on",
+        3.626,
+        3.881
+      ],
+      [
+        "here.",
+        3.881,
+        4.498
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          5,
+          3
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "lane-four-a1-05.mp3",
+    "at": 20.449,
+    "dur": 4.42,
+    "text": "Even the little kids in the shallow end. Remember why?",
+    "tts_text": "Even the little kids in the shallow end. Remember why?",
+    "caption_text": "Even the little kids in the shallow end. Remember why?",
+    "visual_cue": "ask",
+    "words": [
+      [
+        "Even",
+        0.04,
+        0.434
+      ],
+      [
+        "the",
+        0.434,
+        0.754
+      ],
+      [
+        "little",
+        0.754,
+        1.281
+      ],
+      [
+        "kids",
+        1.281,
+        1.675
+      ],
+      [
+        "in",
+        1.675,
+        1.914
+      ],
+      [
+        "the",
+        1.914,
+        2.234
+      ],
+      [
+        "shallow",
+        2.234,
+        2.823
+      ],
+      [
+        "end.",
+        2.823,
+        3.333
+      ],
+      [
+        "Remember",
+        3.333,
+        3.981
+      ],
+      [
+        "why?",
+        3.981,
+        4.375
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "lane-four-a1-06.mp3",
+    "at": 25.269,
+    "dur": 4.447,
+    "text": "You said the chlorine made your eyes sting too much.",
+    "tts_text": "You said the chlorine made your eyes sting too much.",
+    "caption_text": "You said the chlorine made your eyes sting too much.",
+    "visual_cue": "recall",
+    "words": [
+      [
+        "You",
+        0.04,
+        0.37
+      ],
+      [
+        "said",
+        0.37,
+        0.777
+      ],
+      [
+        "the",
+        0.777,
+        1.108
+      ],
+      [
+        "chlorine",
+        1.108,
+        1.777
+      ],
+      [
+        "made",
+        1.777,
+        2.184
+      ],
+      [
+        "your",
+        2.184,
+        2.59
+      ],
+      [
+        "eyes",
+        2.59,
+        2.997
+      ],
+      [
+        "sting",
+        2.997,
+        3.474
+      ],
+      [
+        "too",
+        3.474,
+        3.805
+      ],
+      [
+        "much.",
+        3.805,
+        4.402
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          3,
+          3
+        ]
+      },
+      {
+        "first": 6,
+        "size": 58,
+        "lines": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "lane-four-a1-07.mp3",
+    "at": 30.116,
+    "dur": 4.852,
+    "text": "I could see the letters just fine. I couldn't put them together.",
+    "tts_text": "I could see the letters just fine. I couldn't put them together.",
+    "caption_text": "I could see the letters just fine. I couldn't put them together.",
+    "visual_cue": "still",
+    "words": [
+      [
+        "I",
+        0.04,
+        0.175
+      ],
+      [
+        "could",
+        0.175,
+        0.604
+      ],
+      [
+        "see",
+        0.604,
+        0.901
+      ],
+      [
+        "the",
+        0.901,
+        1.197
+      ],
+      [
+        "letters",
+        1.197,
+        1.744
+      ],
+      [
+        "just",
+        1.744,
+        2.109
+      ],
+      [
+        "fine.",
+        2.109,
+        2.646
+      ],
+      [
+        "I",
+        2.646,
+        2.78
+      ],
+      [
+        "couldn't",
+        2.78,
+        3.382
+      ],
+      [
+        "put",
+        3.382,
+        3.679
+      ],
+      [
+        "them",
+        3.679,
+        4.044
+      ],
+      [
+        "together.",
+        4.044,
+        4.807
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          3,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "lane-four-a1-08.mp3",
+    "at": 35.368,
+    "dur": 4.016,
+    "text": "But you knew the whole team list off by heart.",
+    "tts_text": "But you knew the whole team list off by heart.",
+    "caption_text": "But you knew the whole team list off by heart.",
+    "visual_cue": "wonder",
+    "words": [
+      [
+        "But",
+        0.04,
+        0.371
+      ],
+      [
+        "you",
+        0.371,
+        0.701
+      ],
+      [
+        "knew",
+        0.701,
+        1.108
+      ],
+      [
+        "the",
+        1.108,
+        1.438
+      ],
+      [
+        "whole",
+        1.438,
+        1.916
+      ],
+      [
+        "team",
+        1.916,
+        2.323
+      ],
+      [
+        "list",
+        2.323,
+        2.729
+      ],
+      [
+        "off",
+        2.729,
+        3.06
+      ],
+      [
+        "by",
+        3.06,
+        3.307
+      ],
+      [
+        "heart.",
+        3.307,
+        3.971
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "lane-four-a1-09.mp3",
+    "at": 39.784,
+    "dur": 5.558,
+    "text": "You'd say a name and I'd count down the page. Fourth line was me.",
+    "tts_text": "You'd say a name and I'd count down the page. Fourth line was me.",
+    "caption_text": "You'd say a name and I'd count down the page. Fourth line was me.",
+    "visual_cue": "count",
+    "words": [
+      [
+        "You'd",
+        0.04,
+        0.509
+      ],
+      [
+        "say",
+        0.509,
+        0.834
+      ],
+      [
+        "a",
+        0.834,
+        0.981
+      ],
+      [
+        "name",
+        0.981,
+        1.381
+      ],
+      [
+        "and",
+        1.381,
+        1.706
+      ],
+      [
+        "I'd",
+        1.706,
+        2.03
+      ],
+      [
+        "count",
+        2.03,
+        2.5
+      ],
+      [
+        "down",
+        2.5,
+        2.899
+      ],
+      [
+        "the",
+        2.899,
+        3.224
+      ],
+      [
+        "page.",
+        3.224,
+        3.811
+      ],
+      [
+        "Fourth",
+        3.811,
+        4.346
+      ],
+      [
+        "line",
+        4.346,
+        4.746
+      ],
+      [
+        "was",
+        4.746,
+        5.07
+      ],
+      [
+        "me.",
+        5.07,
+        5.513
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          5,
+          4
+        ]
+      },
+      {
+        "first": 9,
+        "size": 58,
+        "lines": [
+          3,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "lane-four-a1-10.mp3",
+    "at": 45.742,
+    "dur": 4.45,
+    "text": "I could have kept doing that. I liked calling the races.",
+    "tts_text": "I could have kept doing that. I liked calling the races.",
+    "caption_text": "I could have kept doing that. I liked calling the races.",
+    "visual_cue": "offer",
+    "words": [
+      [
+        "I",
+        0.04,
+        0.178
+      ],
+      [
+        "could",
+        0.178,
+        0.617
+      ],
+      [
+        "have",
+        0.617,
+        0.991
+      ],
+      [
+        "kept",
+        0.991,
+        1.365
+      ],
+      [
+        "doing",
+        1.365,
+        1.804
+      ],
+      [
+        "that.",
+        1.804,
+        2.353
+      ],
+      [
+        "I",
+        2.353,
+        2.491
+      ],
+      [
+        "liked",
+        2.491,
+        2.93
+      ],
+      [
+        "calling",
+        2.93,
+        3.49
+      ],
+      [
+        "the",
+        3.49,
+        3.794
+      ],
+      [
+        "races.",
+        3.794,
+        4.405
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "lane-four-a1-11.mp3",
+    "at": 50.592,
+    "dur": 5.43,
+    "text": "Then they asked me to write the results on the board at the summer finals.",
+    "tts_text": "Then they asked me to write the results on the board at the summer finals.",
+    "caption_text": "Then they asked me to write the results on the board at the summer finals.",
+    "visual_cue": "quiet",
+    "words": [
+      [
+        "Then",
+        0.04,
+        0.396
+      ],
+      [
+        "they",
+        0.396,
+        0.752
+      ],
+      [
+        "asked",
+        0.752,
+        1.17
+      ],
+      [
+        "me",
+        1.17,
+        1.386
+      ],
+      [
+        "to",
+        1.386,
+        1.602
+      ],
+      [
+        "write",
+        1.602,
+        2.02
+      ],
+      [
+        "the",
+        2.02,
+        2.309
+      ],
+      [
+        "results",
+        2.309,
+        2.842
+      ],
+      [
+        "on",
+        2.842,
+        3.058
+      ],
+      [
+        "the",
+        3.058,
+        3.347
+      ],
+      [
+        "board",
+        3.347,
+        3.765
+      ],
+      [
+        "at",
+        3.765,
+        3.982
+      ],
+      [
+        "the",
+        3.982,
+        4.271
+      ],
+      [
+        "summer",
+        4.271,
+        4.747
+      ],
+      [
+        "finals.",
+        4.747,
+        5.385
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          5,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "lane-four-a1-12.mp3",
+    "at": 56.422,
+    "dur": 4.7,
+    "text": "That was the week you came in with your wrist wrapped up.",
+    "tts_text": "That was the week you came in with your wrist wrapped up.",
+    "caption_text": "That was the week you came in with your wrist wrapped up.",
+    "visual_cue": "recognize",
+    "words": [
+      [
+        "That",
+        0.04,
+        0.43
+      ],
+      [
+        "was",
+        0.43,
+        0.748
+      ],
+      [
+        "the",
+        0.748,
+        1.065
+      ],
+      [
+        "week",
+        1.065,
+        1.455
+      ],
+      [
+        "you",
+        1.455,
+        1.772
+      ],
+      [
+        "came",
+        1.772,
+        2.163
+      ],
+      [
+        "in",
+        2.163,
+        2.4
+      ],
+      [
+        "with",
+        2.4,
+        2.79
+      ],
+      [
+        "your",
+        2.79,
+        3.18
+      ],
+      [
+        "wrist",
+        3.18,
+        3.639
+      ],
+      [
+        "wrapped",
+        3.639,
+        4.223
+      ],
+      [
+        "up.",
+        4.223,
+        4.655
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          3,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "lane-four-a1-13.mp3",
+    "at": 61.522,
+    "dur": 4.886,
+    "text": "I wrapped it myself. Took three tries to make it look right.",
+    "tts_text": "I wrapped it myself. Took three tries to make it look right.",
+    "caption_text": "I wrapped it myself. Took three tries to make it look right.",
+    "visual_cue": "admit",
+    "words": [
+      [
+        "I",
+        0.04,
+        0.182
+      ],
+      [
+        "wrapped",
+        0.182,
+        0.759
+      ],
+      [
+        "it",
+        0.759,
+        0.992
+      ],
+      [
+        "myself.",
+        0.992,
+        1.683
+      ],
+      [
+        "Took",
+        1.683,
+        2.068
+      ],
+      [
+        "three",
+        2.068,
+        2.52
+      ],
+      [
+        "tries",
+        2.52,
+        2.973
+      ],
+      [
+        "to",
+        2.973,
+        3.207
+      ],
+      [
+        "make",
+        3.207,
+        3.592
+      ],
+      [
+        "it",
+        3.592,
+        3.826
+      ],
+      [
+        "look",
+        3.826,
+        4.211
+      ],
+      [
+        "right.",
+        4.211,
+        4.841
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "lane-four-a1-14.mp3",
+    "at": 66.808,
+    "dur": 5.489,
+    "text": "You wore that bandage all summer. Even down here by the water.",
+    "tts_text": "You wore that bandage all summer. Even down here by the water.",
+    "caption_text": "You wore that bandage all summer. Even down here by the water.",
+    "visual_cue": "listen",
+    "words": [
+      [
+        "You",
+        0.04,
+        0.379
+      ],
+      [
+        "wore",
+        0.379,
+        0.796
+      ],
+      [
+        "that",
+        0.796,
+        1.212
+      ],
+      [
+        "bandage",
+        1.212,
+        1.836
+      ],
+      [
+        "all",
+        1.836,
+        2.175
+      ],
+      [
+        "summer.",
+        2.175,
+        2.921
+      ],
+      [
+        "Even",
+        2.921,
+        3.338
+      ],
+      [
+        "down",
+        3.338,
+        3.755
+      ],
+      [
+        "here",
+        3.755,
+        4.171
+      ],
+      [
+        "by",
+        4.171,
+        4.424
+      ],
+      [
+        "the",
+        4.424,
+        4.763
+      ],
+      [
+        "water.",
+        4.763,
+        5.444
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          3,
+          3
+        ]
+      },
+      {
+        "first": 6,
+        "size": 58,
+        "lines": [
+          4,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "lane-four-a1-15.mp3",
+    "at": 72.697,
+    "dur": 4.547,
+    "text": "I was scared you'd find out and start using that slow voice.",
+    "tts_text": "I was scared you'd find out and start using that slow voice.",
+    "caption_text": "I was scared you'd find out and start using that slow voice.",
+    "visual_cue": "rest",
+    "words": [
+      [
+        "I",
+        0.04,
+        0.174
+      ],
+      [
+        "was",
+        0.174,
+        0.468
+      ],
+      [
+        "scared",
+        0.468,
+        0.954
+      ],
+      [
+        "you'd",
+        0.954,
+        1.38
+      ],
+      [
+        "find",
+        1.38,
+        1.743
+      ],
+      [
+        "out",
+        1.743,
+        2.037
+      ],
+      [
+        "and",
+        2.037,
+        2.332
+      ],
+      [
+        "start",
+        2.332,
+        2.758
+      ],
+      [
+        "using",
+        2.758,
+        3.184
+      ],
+      [
+        "that",
+        3.184,
+        3.547
+      ],
+      [
+        "slow",
+        3.547,
+        3.909
+      ],
+      [
+        "voice.",
+        3.909,
+        4.502
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          3,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "lane-four-a1-16.mp3",
+    "at": 77.644,
+    "dur": 1.74,
+    "text": "What slow voice?",
+    "tts_text": "What slow voice?",
+    "caption_text": "What slow voice?",
+    "visual_cue": "sip",
+    "words": [
+      [
+        "What",
+        0.04,
+        0.536
+      ],
+      [
+        "slow",
+        0.536,
+        1.031
+      ],
+      [
+        "voice?",
+        1.031,
+        1.695
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          3
+        ]
+      }
+    ],
+    "sip": {
+      "start": 78.684,
+      "sound": 79.664,
+      "return": 80.684
+    }
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "lane-four-a1-17.mp3",
+    "at": 80.364,
+    "dur": 4.074,
+    "text": "The one grown ups use when they think you're still six.",
+    "tts_text": "The one grown ups use when they think you're still six.",
+    "caption_text": "The one grown ups use when they think you're still six.",
+    "visual_cue": "wait",
+    "words": [
+      [
+        "The",
+        0.04,
+        0.324
+      ],
+      [
+        "one",
+        0.324,
+        0.608
+      ],
+      [
+        "grown",
+        0.608,
+        1.019
+      ],
+      [
+        "ups",
+        1.019,
+        1.303
+      ],
+      [
+        "use",
+        1.303,
+        1.588
+      ],
+      [
+        "when",
+        1.588,
+        1.937
+      ],
+      [
+        "they",
+        1.937,
+        2.287
+      ],
+      [
+        "think",
+        2.287,
+        2.697
+      ],
+      [
+        "you're",
+        2.697,
+        3.166
+      ],
+      [
+        "still",
+        3.166,
+        3.576
+      ],
+      [
+        "six.",
+        3.576,
+        4.029
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "lane-four-a1-18.mp3",
+    "at": 84.838,
+    "dur": 3.64,
+    "text": "Is that why you brought me back here tonight?",
+    "tts_text": "Is that why you brought me back here tonight?",
+    "caption_text": "Is that why you brought me back here tonight?",
+    "visual_cue": "ask",
+    "words": [
+      [
+        "Is",
+        0.04,
+        0.28
+      ],
+      [
+        "that",
+        0.28,
+        0.676
+      ],
+      [
+        "why",
+        0.676,
+        0.998
+      ],
+      [
+        "you",
+        0.998,
+        1.319
+      ],
+      [
+        "brought",
+        1.319,
+        1.911
+      ],
+      [
+        "me",
+        1.911,
+        2.152
+      ],
+      [
+        "back",
+        2.152,
+        2.547
+      ],
+      [
+        "here",
+        2.547,
+        2.943
+      ],
+      [
+        "tonight?",
+        2.943,
+        3.595
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "lane-four-a1-19.mp3",
+    "at": 88.878,
+    "dur": 5.168,
+    "text": "I've been going to the library on Tuesdays. Give me the sheet.",
+    "tts_text": "I've been going to the library on Tuesdays. Give me the sheet.",
+    "caption_text": "I've been going to the library on Tuesdays. Give me the sheet.",
+    "visual_cue": "paper",
+    "words": [
+      [
+        "I've",
+        0.04,
+        0.436
+      ],
+      [
+        "been",
+        0.436,
+        0.832
+      ],
+      [
+        "going",
+        0.832,
+        1.297
+      ],
+      [
+        "to",
+        1.297,
+        1.537
+      ],
+      [
+        "the",
+        1.537,
+        1.859
+      ],
+      [
+        "library",
+        1.859,
+        2.451
+      ],
+      [
+        "on",
+        2.451,
+        2.692
+      ],
+      [
+        "Tuesdays.",
+        2.692,
+        3.518
+      ],
+      [
+        "Give",
+        3.518,
+        3.914
+      ],
+      [
+        "me",
+        3.914,
+        4.154
+      ],
+      [
+        "the",
+        4.154,
+        4.476
+      ],
+      [
+        "sheet.",
+        4.476,
+        5.123
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          3
+        ]
+      },
+      {
+        "first": 7,
+        "size": 58,
+        "lines": [
+          3,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "lane-four-a1-20.mp3",
+    "at": 94.446,
+    "dur": 3.19,
+    "text": "Here. Want me to hold this corner down?",
+    "tts_text": "Here. Want me to hold this corner down?",
+    "caption_text": "Here. Want me to hold this corner down?",
+    "visual_cue": "settle",
+    "words": [
+      [
+        "Here.",
+        0.04,
+        0.597
+      ],
+      [
+        "Want",
+        0.597,
+        0.975
+      ],
+      [
+        "me",
+        0.975,
+        1.205
+      ],
+      [
+        "to",
+        1.205,
+        1.435
+      ],
+      [
+        "hold",
+        1.435,
+        1.814
+      ],
+      [
+        "this",
+        1.814,
+        2.193
+      ],
+      [
+        "corner",
+        2.193,
+        2.7
+      ],
+      [
+        "down?",
+        2.7,
+        3.145
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          3
+        ]
+      },
+      {
+        "first": 7,
+        "size": 58,
+        "lines": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "lane-four-a1-21.mp3",
+    "at": 98.036,
+    "dur": 2.778,
+    "text": "Just give me a minute if I get stuck.",
+    "tts_text": "Just give me a minute if I get stuck.",
+    "caption_text": "Just give me a minute if I get stuck.",
+    "visual_cue": "breath",
+    "words": [
+      [
+        "Just",
+        0.04,
+        0.388
+      ],
+      [
+        "give",
+        0.388,
+        0.736
+      ],
+      [
+        "me",
+        0.736,
+        0.947
+      ],
+      [
+        "a",
+        0.947,
+        1.076
+      ],
+      [
+        "minute",
+        1.076,
+        1.542
+      ],
+      [
+        "if",
+        1.542,
+        1.753
+      ],
+      [
+        "I",
+        1.753,
+        1.881
+      ],
+      [
+        "get",
+        1.881,
+        2.164
+      ],
+      [
+        "stuck.",
+        2.164,
+        2.733
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "lane-four-a1-22.mp3",
+    "at": 101.214,
+    "dur": 6.102,
+    "text": "We've got all night. I'll keep my thumb right here so the wind can't take it.",
+    "tts_text": "We've got all night. I'll keep my thumb right here so the wind can't take it.",
+    "caption_text": "We've got all night. I'll keep my thumb right here so the wind can't take it.",
+    "visual_cue": "still",
+    "words": [
+      [
+        "We've",
+        0.04,
+        0.479
+      ],
+      [
+        "got",
+        0.479,
+        0.783
+      ],
+      [
+        "all",
+        0.783,
+        1.087
+      ],
+      [
+        "night.",
+        1.087,
+        1.698
+      ],
+      [
+        "I'll",
+        1.698,
+        2.072
+      ],
+      [
+        "keep",
+        2.072,
+        2.446
+      ],
+      [
+        "my",
+        2.446,
+        2.673
+      ],
+      [
+        "thumb",
+        2.673,
+        3.112
+      ],
+      [
+        "right",
+        3.112,
+        3.551
+      ],
+      [
+        "here",
+        3.551,
+        3.925
+      ],
+      [
+        "so",
+        3.925,
+        4.152
+      ],
+      [
+        "the",
+        4.152,
+        4.456
+      ],
+      [
+        "wind",
+        4.456,
+        4.83
+      ],
+      [
+        "can't",
+        4.83,
+        5.269
+      ],
+      [
+        "take",
+        5.269,
+        5.643
+      ],
+      [
+        "it.",
+        5.643,
+        6.057
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      },
+      {
+        "first": 8,
+        "size": 58,
+        "lines": [
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "lane-four-a1-23.mp3",
+    "at": 107.716,
+    "dur": 4.951,
+    "text": "In lane number four, Daniel Price. First place. That's me.",
+    "tts_text": "In lane number four, Daniel Price. First place. That's me.",
+    "caption_text": "In lane number four, Daniel Price. First place. That's me.",
+    "visual_cue": "read",
+    "words": [
+      [
+        "In",
+        0.04,
+        0.274
+      ],
+      [
+        "lane",
+        0.274,
+        0.659
+      ],
+      [
+        "number",
+        0.659,
+        1.174
+      ],
+      [
+        "four,",
+        1.174,
+        1.739
+      ],
+      [
+        "Daniel",
+        1.739,
+        2.255
+      ],
+      [
+        "Price.",
+        2.255,
+        2.884
+      ],
+      [
+        "First",
+        2.884,
+        3.335
+      ],
+      [
+        "place.",
+        3.335,
+        3.964
+      ],
+      [
+        "That's",
+        3.964,
+        4.48
+      ],
+      [
+        "me.",
+        4.48,
+        4.906
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          4,
+          3
+        ]
+      },
+      {
+        "first": 7,
+        "size": 58,
+        "lines": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "lane-four-a1-24.mp3",
+    "at": 113.067,
+    "dur": 4.456,
+    "text": "Go on, Danny. I want to hear how the little kids did.",
+    "tts_text": "Go on, Danny. I want to hear how the little kids did.",
+    "caption_text": "Go on, Danny. I want to hear how the little kids did.",
+    "visual_cue": "glow",
+    "words": [
+      [
+        "Go",
+        0.04,
+        0.269
+      ],
+      [
+        "on,",
+        0.269,
+        0.687
+      ],
+      [
+        "Danny.",
+        0.687,
+        1.304
+      ],
+      [
+        "I",
+        1.304,
+        1.443
+      ],
+      [
+        "want",
+        1.443,
+        1.82
+      ],
+      [
+        "to",
+        1.82,
+        2.049
+      ],
+      [
+        "hear",
+        2.049,
+        2.426
+      ],
+      [
+        "how",
+        2.426,
+        2.733
+      ],
+      [
+        "the",
+        2.733,
+        3.04
+      ],
+      [
+        "little",
+        3.04,
+        3.545
+      ],
+      [
+        "kids",
+        3.545,
+        3.922
+      ],
+      [
+        "did.",
+        3.922,
+        4.411
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "size": 58,
+        "lines": [
+          5,
+          4
+        ]
+      },
+      {
+        "first": 9,
+        "size": 58,
+        "lines": [
+          3
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,276 @@
+{
+  "id": "cg-lane-four-a1",
+  "reference": "Original",
+  "seconds": 120,
+  "set": "Lane Four",
+  "cup": "B",
+  "sips": [
+    78.684
+  ],
+  "pace": {
+    "words": 265,
+    "speech_sec": 107.7,
+    "wpm": 147.6,
+    "target_wpm": 140,
+    "runtime_wpm": 132.5
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 7,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.4,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "start": 0.04,
+      "duration_sec": 4.747,
+      "tts_text": "That yellow sheet in your hand is the reason I quit swimming.",
+      "caption_text": "That yellow sheet in your hand is the reason I quit swimming.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "start": 5.187,
+      "duration_sec": 4.462,
+      "tts_text": "Our last race? You won by almost a whole second.",
+      "caption_text": "Our last race? You won by almost a whole second.",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "start": 10.049,
+      "duration_sec": 5.057,
+      "tts_text": "I only knew that because you told me. Same as every Saturday.",
+      "caption_text": "I only knew that because you told me. Same as every Saturday.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "start": 15.506,
+      "duration_sec": 4.543,
+      "tts_text": "You used to make me read every single name on here.",
+      "caption_text": "You used to make me read every single name on here.",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "start": 20.449,
+      "duration_sec": 4.42,
+      "tts_text": "Even the little kids in the shallow end. Remember why?",
+      "caption_text": "Even the little kids in the shallow end. Remember why?",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "start": 25.269,
+      "duration_sec": 4.447,
+      "tts_text": "You said the chlorine made your eyes sting too much.",
+      "caption_text": "You said the chlorine made your eyes sting too much.",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "start": 30.116,
+      "duration_sec": 4.852,
+      "tts_text": "I could see the letters just fine. I couldn't put them together.",
+      "caption_text": "I could see the letters just fine. I couldn't put them together.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "start": 35.368,
+      "duration_sec": 4.016,
+      "tts_text": "But you knew the whole team list off by heart.",
+      "caption_text": "But you knew the whole team list off by heart.",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "start": 39.784,
+      "duration_sec": 5.558,
+      "tts_text": "You'd say a name and I'd count down the page. Fourth line was me.",
+      "caption_text": "You'd say a name and I'd count down the page. Fourth line was me.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "start": 45.742,
+      "duration_sec": 4.45,
+      "tts_text": "I could have kept doing that. I liked calling the races.",
+      "caption_text": "I could have kept doing that. I liked calling the races.",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "start": 50.592,
+      "duration_sec": 5.43,
+      "tts_text": "Then they asked me to write the results on the board at the summer finals.",
+      "caption_text": "Then they asked me to write the results on the board at the summer finals.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "start": 56.422,
+      "duration_sec": 4.7,
+      "tts_text": "That was the week you came in with your wrist wrapped up.",
+      "caption_text": "That was the week you came in with your wrist wrapped up.",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "start": 61.522,
+      "duration_sec": 4.886,
+      "tts_text": "I wrapped it myself. Took three tries to make it look right.",
+      "caption_text": "I wrapped it myself. Took three tries to make it look right.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "start": 66.808,
+      "duration_sec": 5.489,
+      "tts_text": "You wore that bandage all summer. Even down here by the water.",
+      "caption_text": "You wore that bandage all summer. Even down here by the water.",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "start": 72.697,
+      "duration_sec": 4.547,
+      "tts_text": "I was scared you'd find out and start using that slow voice.",
+      "caption_text": "I was scared you'd find out and start using that slow voice.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "start": 77.644,
+      "duration_sec": 1.74,
+      "tts_text": "What slow voice?",
+      "caption_text": "What slow voice?",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; B sips from the plain mug at 78.68 s (sip SFX 79.66 s)",
+      "buffer_sec": 0.98
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "start": 80.364,
+      "duration_sec": 4.074,
+      "tts_text": "The one grown ups use when they think you're still six.",
+      "caption_text": "The one grown ups use when they think you're still six.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "start": 84.838,
+      "duration_sec": 3.64,
+      "tts_text": "Is that why you brought me back here tonight?",
+      "caption_text": "Is that why you brought me back here tonight?",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "start": 88.878,
+      "duration_sec": 5.168,
+      "tts_text": "I've been going to the library on Tuesdays. Give me the sheet.",
+      "caption_text": "I've been going to the library on Tuesdays. Give me the sheet.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "start": 94.446,
+      "duration_sec": 3.19,
+      "tts_text": "Here. Want me to hold this corner down?",
+      "caption_text": "Here. Want me to hold this corner down?",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "start": 98.036,
+      "duration_sec": 2.778,
+      "tts_text": "Just give me a minute if I get stuck.",
+      "caption_text": "Just give me a minute if I get stuck.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "start": 101.214,
+      "duration_sec": 6.102,
+      "tts_text": "We've got all night. I'll keep my thumb right here so the wind can't take it.",
+      "caption_text": "We've got all night. I'll keep my thumb right here so the wind can't take it.",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "23",
+      "speaker": "A",
+      "start": 107.716,
+      "duration_sec": 4.951,
+      "tts_text": "In lane number four, Daniel Price. First place. That's me.",
+      "caption_text": "In lane number four, Daniel Price. First place. That's me.",
+      "visual_cue": "A (grey hero, left) speaks with an open palm",
+      "buffer_sec": 0.4
+    },
+    {
+      "scene_id": "24",
+      "speaker": "B",
+      "start": 113.067,
+      "duration_sec": 4.456,
+      "tts_text": "Go on, Danny. I want to hear how the little kids did.",
+      "caption_text": "Go on, Danny. I want to hear how the little kids did.",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture",
+      "buffer_sec": 2.477
+    }
+  ]
+}
