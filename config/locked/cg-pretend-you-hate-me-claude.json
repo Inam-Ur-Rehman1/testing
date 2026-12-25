@@ -1,0 +1,266 @@
+{
+  "id": "cg-pretend-you-hate-me-claude",
+  "reference": null,
+  "seconds": 120.0,
+  "set": "convo",
+  "cup": "A",
+  "sips": [
+    76.39
+  ],
+  "pace": {
+    "words": 279,
+    "speech_sec": 105.85,
+    "wpm": 158.1,
+    "target_wpm": 140,
+    "runtime_wpm": 139.5
+  },
+  "content_check": {
+    "banned_hits": []
+  },
+  "pronunciation_check": {
+    "map_entries": 23,
+    "hits": []
+  },
+  "buffer_check": {
+    "min_sec": 0.3,
+    "target_sec": [
+      0.3,
+      0.5
+    ],
+    "end_tail_sec": 1.5,
+    "shortest_sec": 0.47,
+    "fails": []
+  },
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "start": 0.4,
+      "duration_sec": 5.88,
+      "tts_text": "Promise me something. If anyone starts talking bad about me, pretend you hate me too.",
+      "caption_text": "Promise me something If anyone starts talking bad about me pretend you hate me too",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's open hand comes back up",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "start": 6.75,
+      "duration_sec": 3.58,
+      "tts_text": "Pretend I can't stand you? Why would I do that?",
+      "caption_text": "Pretend I can't stand you Why would I do that",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "start": 10.81,
+      "duration_sec": 5.56,
+      "tts_text": "So you get all the details. Please don't waste a perfect chance by defending my honor.",
+      "caption_text": "So you get all the details Please don't waste a perfect chance by defending my honor",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "start": 16.85,
+      "duration_sec": 3.32,
+      "tts_text": "You want me to just sit there and let them say it?",
+      "caption_text": "You want me to just sit there and let them say it",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "start": 20.65,
+      "duration_sec": 5.04,
+      "tts_text": "For fifteen minutes, put our friendship aside and give the performance of your life.",
+      "caption_text": "For fifteen minutes put our friendship aside and give the performance of your life",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's open hand comes back up",
+      "buffer_sec": 0.63
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "start": 26.32,
+      "duration_sec": 4.41,
+      "tts_text": "Fine. Let me try. Honestly, I've never really liked him either.",
+      "caption_text": "Fine Let me try Honestly I've never really liked him either",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks down at the desk",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "start": 31.21,
+      "duration_sec": 3.66,
+      "tts_text": "Beautiful. You're doing great. Now we're getting somewhere.",
+      "caption_text": "Beautiful You're doing great Now we're getting somewhere",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "start": 35.35,
+      "duration_sec": 3.29,
+      "tts_text": "What do I do while they talk? Just stand there?",
+      "caption_text": "What do I do while they talk Just stand there",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks up, puzzled",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "start": 39.12,
+      "duration_sec": 5.96,
+      "tts_text": "Nod now and then. Look a little disgusted. Ask follow-up questions, like you really care.",
+      "caption_text": "Nod now and then Look a little disgusted Ask follow-up questions like you really care",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "start": 45.56,
+      "duration_sec": 3.24,
+      "tts_text": "And if they start to get suspicious of me?",
+      "caption_text": "And if they start to get suspicious of me",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks up, puzzled",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "start": 49.28,
+      "duration_sec": 5.51,
+      "tts_text": "Bring up something annoying I actually do. It builds trust. I'll forgive you later.",
+      "caption_text": "Bring up something annoying I actually do It builds trust I'll forgive you later",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "start": 55.27,
+      "duration_sec": 4.08,
+      "tts_text": "Something annoying you actually do. That list is long.",
+      "caption_text": "Something annoying you actually do That list is long",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; a brief small smile on A",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "start": 59.83,
+      "duration_sec": 5.09,
+      "tts_text": "Pick one. We have a bigger goal here. And don't come back with some vague summary.",
+      "caption_text": "Pick one We have a bigger goal here And don't come back with some vague summary",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's open hand comes back up",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "start": 65.4,
+      "duration_sec": 3.08,
+      "tts_text": "What's wrong with, they were talking about you?",
+      "caption_text": "What's wrong with they were talking about you",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "start": 68.96,
+      "duration_sec": 6.61,
+      "tts_text": "Everything. What did they say, exactly? Who started it? Who agreed? Who stayed suspiciously quiet?",
+      "caption_text": "Everything What did they say exactly Who started it Who agreed Who stayed suspiciously quiet",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A settles",
+      "buffer_sec": 0.47
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "start": 76.04,
+      "duration_sec": 3.34,
+      "tts_text": "You want me to take notes on who stayed quiet?",
+      "caption_text": "You want me to take notes on who stayed quiet",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks up, puzzled; A sips from the plain mug at 76.39 s (sip SFX 77.37 s)",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "start": 79.86,
+      "duration_sec": 6.4,
+      "tts_text": "Yes. Was my name brought up naturally, or were they waiting for a chance? I need the whole transcript.",
+      "caption_text": "Yes Was my name brought up naturally or were they waiting for a chance I need the whole transcript",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's open hand comes back up",
+      "buffer_sec": 1.28
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "start": 87.54,
+      "duration_sec": 2.64,
+      "tts_text": "Even their facial expressions?",
+      "caption_text": "Even their facial expressions",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks up, puzzled",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "start": 90.66,
+      "duration_sec": 7.52,
+      "tts_text": "Facial expressions. Every unnecessary pause. And the things I've supposedly done that I don't remember doing.",
+      "caption_text": "Facial expressions Every unnecessary pause And the things I've supposedly done that I don't remember doing",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "start": 98.66,
+      "duration_sec": 2.59,
+      "tts_text": "Wait. What have you supposedly done?",
+      "caption_text": "Wait What have you supposedly done",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A's brows knit, a firmer open palm",
+      "buffer_sec": 0.63
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "start": 101.88,
+      "duration_sec": 7.16,
+      "tts_text": "Apparently there's a version of me out there who's way busier than I am. Running drama across three friend groups.",
+      "caption_text": "Apparently there's a version of me out there who's way busier than I am Running drama across three friend groups",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; A's shoulders drop",
+      "buffer_sec": 0.59
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "start": 109.63,
+      "duration_sec": 3.11,
+      "tts_text": "And where's the real you while all that happens?",
+      "caption_text": "And where's the real you while all that happens",
+      "visual_cue": "B (calm, right) speaks with a small hand gesture; A looks up, puzzled",
+      "buffer_sec": 0.48
+    },
+    {
+      "scene_id": "23",
+      "speaker": "A",
+      "start": 113.22,
+      "duration_sec": 4.78,
+      "tts_text": "At home, eating pasta, watching TV. Where am I finding the time?",
+      "caption_text": "At home eating pasta watching TV Where am I finding the time",
+      "visual_cue": "A (grey hero, left) speaks with an open palm; a brief small smile on A",
+      "buffer_sec": 2.0
+    }
+  ]
+}

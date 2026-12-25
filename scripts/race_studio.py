@@ -71,7 +71,9 @@ ORIGINAL_RUNTIME = {"cg-stopped-asking-help-claude": (90.0, 95.0),
                     "cg-six-times-claude": (118.0, 122.0),
                     # #18–#19: Meta Muse's Dec 24 FOR CLAUDE CODE queue, convo set (owner VISUAL SPLIT), same standard
                     "cg-long-story-short-claude": (118.0, 122.0),
-                    "cg-hour-away-claude": (118.0, 122.0)}
+                    "cg-hour-away-claude": (118.0, 122.0),
+                    # #23: Meta Muse FOR CLAUDE CODE upload Dec 25 6:13 AM PKT, same Peak 120 s standard
+                    "cg-pretend-you-hate-me-claude": (118.0, 122.0)}
 
 
 def _duration(x):
