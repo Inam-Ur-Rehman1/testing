@@ -1,0 +1,2162 @@
+[
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "nobody-checks-01.mp3",
+    "at": 0.04,
+    "dur": 2.85,
+    "text": "Why does nobody ever check in on me?",
+    "words": [
+      [
+        "Why",
+        0.15,
+        0.338
+      ],
+      [
+        "does",
+        0.338,
+        0.562
+      ],
+      [
+        "nobody",
+        0.562,
+        1.275
+      ],
+      [
+        "ever",
+        1.275,
+        1.587
+      ],
+      [
+        "check",
+        1.587,
+        1.837
+      ],
+      [
+        "in",
+        1.837,
+        1.95
+      ],
+      [
+        "on",
+        1.95,
+        2.175
+      ],
+      [
+        "me?",
+        2.175,
+        2.7
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          4
+        ],
+        "size": 60
+      },
+      {
+        "first": 4,
+        "lines": [
+          4
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "01",
+    "start": 0.04,
+    "duration_sec": 2.85,
+    "tts_text": "Why does nobody ever check in on me?",
+    "caption_text": "Why does nobody ever check in on me?",
+    "visual_cue": "Left speaker addresses the listener across the desk",
+    "buffer_sec": 0.31
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "nobody-checks-02.mp3",
+    "at": 3.2,
+    "dur": 1.77501,
+    "text": "How are you doing?",
+    "words": [
+      [
+        "How",
+        0.15,
+        0.437
+      ],
+      [
+        "are",
+        0.437,
+        0.587
+      ],
+      [
+        "you",
+        0.587,
+        0.8
+      ],
+      [
+        "doing?",
+        0.8,
+        1.625
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          4
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "02",
+    "start": 3.2,
+    "duration_sec": 1.77501,
+    "tts_text": "How are you doing?",
+    "caption_text": "How are you doing?",
+    "visual_cue": "Right speaker addresses the listener across the desk",
+    "buffer_sec": 0.31099
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "nobody-checks-03.mp3",
+    "at": 5.286,
+    "dur": 1.25,
+    "text": "I'm fine.",
+    "words": [
+      [
+        "I'm",
+        0.15,
+        0.375
+      ],
+      [
+        "fine.",
+        0.375,
+        1.1
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          2
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "03",
+    "start": 5.286,
+    "duration_sec": 1.25,
+    "tts_text": "I'm fine.",
+    "caption_text": "I'm fine.",
+    "visual_cue": "Left speaker addresses the listener across the desk",
+    "buffer_sec": 0.31
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "nobody-checks-04.mp3",
+    "at": 6.846,
+    "dur": 1.22501,
+    "text": "That's why.",
+    "words": [
+      [
+        "That's",
+        0.15,
+        0.462
+      ],
+      [
+        "why.",
+        0.462,
+        1.075
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          2
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "04",
+    "start": 6.846,
+    "duration_sec": 1.22501,
+    "tts_text": "That's why.",
+    "caption_text": "That's why.",
+    "visual_cue": "Right speaker addresses the listener across the desk",
+    "buffer_sec": 0.31099
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "nobody-checks-05.mp3",
+    "at": 8.382,
+    "dur": 2.97501,
+    "text": "That's not fair. I check on everybody.",
+    "words": [
+      [
+        "That's",
+        0.15,
+        0.425
+      ],
+      [
+        "not",
+        0.425,
+        0.688
+      ],
+      [
+        "fair.",
+        0.688,
+        1.2
+      ],
+      [
+        "I",
+        1.3,
+        1.463
+      ],
+      [
+        "check",
+        1.463,
+        1.713
+      ],
+      [
+        "on",
+        1.713,
+        1.912
+      ],
+      [
+        "everybody.",
+        1.912,
+        2.825
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          3
+        ],
+        "size": 60
+      },
+      {
+        "first": 3,
+        "lines": [
+          4
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "05",
+    "start": 8.382,
+    "duration_sec": 2.97501,
+    "tts_text": "That's not fair. I check on everybody.",
+    "caption_text": "That's not fair. I check on everybody.",
+    "visual_cue": "Left speaker addresses the listener across the desk",
+    "buffer_sec": 0.31099
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "nobody-checks-06.mp3",
+    "at": 11.668,
+    "dur": 2.47501,
+    "text": "I know. Who called you last week?",
+    "words": [
+      [
+        "I",
+        0.15,
+        0.3
+      ],
+      [
+        "know.",
+        0.3,
+        0.65
+      ],
+      [
+        "Who",
+        0.725,
+        0.875
+      ],
+      [
+        "called",
+        0.875,
+        1.175
+      ],
+      [
+        "you",
+        1.175,
+        1.3
+      ],
+      [
+        "last",
+        1.3,
+        1.688
+      ],
+      [
+        "week?",
+        1.688,
+        2.325
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          2
+        ],
+        "size": 60
+      },
+      {
+        "first": 2,
+        "lines": [
+          2,
+          3
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "06",
+    "start": 11.668,
+    "duration_sec": 2.47501,
+    "tts_text": "I know. Who called you last week?",
+    "caption_text": "I know. Who called you last week?",
+    "visual_cue": "Right speaker addresses the listener across the desk",
+    "buffer_sec": 0.31099
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "nobody-checks-07.mp3",
+    "at": 14.454,
+    "dur": 2.45,
+    "text": "My sister. She was breaking down.",
+    "words": [
+      [
+        "My",
+        0.15,
+        0.338
+      ],
+      [
+        "sister.",
+        0.338,
+        0.825
+      ],
+      [
+        "She",
+        0.925,
+        1.038
+      ],
+      [
+        "was",
+        1.038,
+        1.175
+      ],
+      [
+        "breaking",
+        1.175,
+        1.575
+      ],
+      [
+        "down.",
+        1.575,
+        2.3
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          2
+        ],
+        "size": 60
+      },
+      {
+        "first": 2,
+        "lines": [
+          4
+        ],
+        "size": 59
+      }
+    ],
+    "scene_id": "07",
+    "start": 14.454,
+    "duration_sec": 2.45,
+    "tts_text": "My sister. She was breaking down.",
+    "caption_text": "My sister. She was breaking down.",
+    "visual_cue": "Left speaker addresses the listener across the desk",
+    "buffer_sec": 0.31
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "nobody-checks-08.mp3",
+    "at": 17.214,
+    "dur": 1.75,
+    "text": "And what did you do?",
+    "words": [
+      [
+        "And",
+        0.15,
+        0.3
+      ],
+      [
+        "what",
+        0.3,
+        0.5
+      ],
+      [
+        "did",
+        0.5,
+        0.7
+      ],
+      [
+        "you",
+        0.7,
+        0.912
+      ],
+      [
+        "do?",
+        0.912,
+        1.6
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          5
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "08",
+    "start": 17.214,
+    "duration_sec": 1.75,
+    "tts_text": "And what did you do?",
+    "caption_text": "And what did you do?",
+    "visual_cue": "Right speaker addresses the listener across the desk",
+    "buffer_sec": 0.31
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "nobody-checks-09.mp3",
+    "at": 19.274,
+    "dur": 3.52501,
+    "text": "I stayed on the line with her until two in the morning.",
+    "words": [
+      [
+        "I",
+        0.15,
+        0.312
+      ],
+      [
+        "stayed",
+        0.312,
+        0.638
+      ],
+      [
+        "on",
+        0.638,
+        0.738
+      ],
+      [
+        "the",
+        0.738,
+        0.825
+      ],
+      [
+        "line",
+        0.825,
+        1.175
+      ],
+      [
+        "with",
+        1.175,
+        1.312
+      ],
+      [
+        "her",
+        1.312,
+        1.762
+      ],
+      [
+        "until",
+        1.762,
+        2.125
+      ],
+      [
+        "two",
+        2.125,
+        2.4
+      ],
+      [
+        "in",
+        2.4,
+        2.487
+      ],
+      [
+        "the",
+        2.487,
+        2.575
+      ],
+      [
+        "morning.",
+        2.575,
+        3.375
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          4,
+          3
+        ],
+        "size": 60
+      },
+      {
+        "first": 7,
+        "lines": [
+          5
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "09",
+    "start": 19.274,
+    "duration_sec": 3.52501,
+    "tts_text": "I stayed on the line with her until two in the morning.",
+    "caption_text": "I stayed on the line with her until two in the morning.",
+    "visual_cue": "Left speaker addresses the listener across the desk while B lifts a plain mug, takes one sip and sets it down",
+    "buffer_sec": 0.31099,
+    "sip": {
+      "listener": "B",
+      "start": 19.72,
+      "sound": 20.7,
+      "return": 22.01
+    }
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "nobody-checks-10.mp3",
+    "at": 23.11,
+    "dur": 2.77501,
+    "text": "Did you tell her how your week went?",
+    "words": [
+      [
+        "Did",
+        0.15,
+        0.275
+      ],
+      [
+        "you",
+        0.275,
+        0.412
+      ],
+      [
+        "tell",
+        0.412,
+        0.675
+      ],
+      [
+        "her",
+        0.675,
+        1.125
+      ],
+      [
+        "how",
+        1.125,
+        1.45
+      ],
+      [
+        "your",
+        1.45,
+        1.663
+      ],
+      [
+        "week",
+        1.663,
+        1.938
+      ],
+      [
+        "went?",
+        1.938,
+        2.625
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          4
+        ],
+        "size": 60
+      },
+      {
+        "first": 4,
+        "lines": [
+          4
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "10",
+    "start": 23.11,
+    "duration_sec": 2.77501,
+    "tts_text": "Did you tell her how your week went?",
+    "caption_text": "Did you tell her how your week went?",
+    "visual_cue": "Right speaker addresses the listener across the desk",
+    "buffer_sec": 0.31099
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "nobody-checks-11.mp3",
+    "at": 26.196,
+    "dur": 2.82501,
+    "text": "No. She already had too much on her plate.",
+    "words": [
+      [
+        "No.",
+        0.15,
+        0.5
+      ],
+      [
+        "She",
+        0.588,
+        0.725
+      ],
+      [
+        "already",
+        0.725,
+        1.1
+      ],
+      [
+        "had",
+        1.1,
+        1.312
+      ],
+      [
+        "too",
+        1.312,
+        1.5
+      ],
+      [
+        "much",
+        1.5,
+        1.712
+      ],
+      [
+        "on",
+        1.712,
+        1.812
+      ],
+      [
+        "her",
+        1.812,
+        1.962
+      ],
+      [
+        "plate.",
+        1.962,
+        2.675
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          1
+        ],
+        "size": 60
+      },
+      {
+        "first": 1,
+        "lines": [
+          4,
+          4
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "11",
+    "start": 26.196,
+    "duration_sec": 2.82501,
+    "tts_text": "No. She already had too much on her plate.",
+    "caption_text": "No. She already had too much on her plate.",
+    "visual_cue": "Left speaker addresses the listener across the desk",
+    "buffer_sec": 0.31099
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "nobody-checks-12.mp3",
+    "at": 29.332,
+    "dur": 2.67501,
+    "text": "What actually happened in your week?",
+    "words": [
+      [
+        "What",
+        0.15,
+        0.287
+      ],
+      [
+        "actually",
+        0.287,
+        0.775
+      ],
+      [
+        "happened",
+        0.775,
+        1.488
+      ],
+      [
+        "in",
+        1.488,
+        1.65
+      ],
+      [
+        "your",
+        1.65,
+        1.863
+      ],
+      [
+        "week?",
+        1.863,
+        2.525
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          3,
+          3
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "12",
+    "start": 29.332,
+    "duration_sec": 2.67501,
+    "tts_text": "What actually happened in your week?",
+    "caption_text": "What actually happened in your week?",
+    "visual_cue": "Right speaker addresses the listener across the desk",
+    "buffer_sec": 0.41099
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "nobody-checks-a1-13.mp3",
+    "at": 32.418,
+    "dur": 4.1,
+    "text": "I sat in my car for an hour... I couldn't even walk inside.",
+    "words": [
+      [
+        "I",
+        0.15,
+        0.287
+      ],
+      [
+        "sat",
+        0.287,
+        0.513
+      ],
+      [
+        "in",
+        0.513,
+        0.588
+      ],
+      [
+        "my",
+        0.588,
+        0.763
+      ],
+      [
+        "car",
+        0.763,
+        1.075
+      ],
+      [
+        "for",
+        1.075,
+        1.188
+      ],
+      [
+        "an",
+        1.188,
+        1.312
+      ],
+      [
+        "hour...",
+        1.312,
+        1.9
+      ],
+      [
+        "I",
+        2.05,
+        2.2
+      ],
+      [
+        "couldn't",
+        2.2,
+        2.412
+      ],
+      [
+        "even",
+        2.412,
+        2.712
+      ],
+      [
+        "walk",
+        2.712,
+        3.05
+      ],
+      [
+        "inside.",
+        3.05,
+        3.95
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          5
+        ],
+        "size": 60
+      },
+      {
+        "first": 5,
+        "lines": [
+          3
+        ],
+        "size": 60
+      },
+      {
+        "first": 8,
+        "lines": [
+          3,
+          2
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "13",
+    "start": 32.418,
+    "duration_sec": 4.1,
+    "tts_text": "I sat in my car for an hour... I couldn't even walk inside.",
+    "caption_text": "I sat in my car for an hour... I couldn't even walk inside.",
+    "visual_cue": "Left speaker addresses the listener across the desk and sheds a tear",
+    "buffer_sec": 0.46
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "nobody-checks-14.mp3",
+    "at": 36.978,
+    "dur": 1.82501,
+    "text": "Who knows about that?",
+    "words": [
+      [
+        "Who",
+        0.15,
+        0.3
+      ],
+      [
+        "knows",
+        0.3,
+        0.7
+      ],
+      [
+        "about",
+        0.7,
+        1.025
+      ],
+      [
+        "that?",
+        1.025,
+        1.675
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          4
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "14",
+    "start": 36.978,
+    "duration_sec": 1.82501,
+    "tts_text": "Who knows about that?",
+    "caption_text": "Who knows about that?",
+    "visual_cue": "Right speaker addresses the listener across the desk",
+    "buffer_sec": 0.31099
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "nobody-checks-15.mp3",
+    "at": 39.114,
+    "dur": 1.35,
+    "text": "You. Only you.",
+    "words": [
+      [
+        "You.",
+        0.15,
+        0.3
+      ],
+      [
+        "Only",
+        0.35,
+        0.688
+      ],
+      [
+        "you.",
+        0.688,
+        1.2
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          3
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "15",
+    "start": 39.114,
+    "duration_sec": 1.35,
+    "tts_text": "You. Only you.",
+    "caption_text": "You. Only you.",
+    "visual_cue": "Left speaker addresses the listener across the desk",
+    "buffer_sec": 0.401
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "nobody-checks-16.mp3",
+    "at": 40.865,
+    "dur": 4.02501,
+    "text": "So they aren't ignoring your pain. They've just never seen it.",
+    "words": [
+      [
+        "So",
+        0.15,
+        0.3
+      ],
+      [
+        "they",
+        0.3,
+        0.45
+      ],
+      [
+        "aren't",
+        0.45,
+        0.65
+      ],
+      [
+        "ignoring",
+        0.65,
+        1.275
+      ],
+      [
+        "your",
+        1.275,
+        1.487
+      ],
+      [
+        "pain.",
+        1.487,
+        2.15
+      ],
+      [
+        "They've",
+        2.25,
+        2.475
+      ],
+      [
+        "just",
+        2.475,
+        2.788
+      ],
+      [
+        "never",
+        2.788,
+        3.1
+      ],
+      [
+        "seen",
+        3.1,
+        3.425
+      ],
+      [
+        "it.",
+        3.425,
+        3.875
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          3,
+          3
+        ],
+        "size": 60
+      },
+      {
+        "first": 6,
+        "lines": [
+          2,
+          3
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "16",
+    "start": 40.865,
+    "duration_sec": 4.02501,
+    "tts_text": "So they aren't ignoring your pain. They've just never seen it.",
+    "caption_text": "So they aren't ignoring your pain. They've just never seen it.",
+    "visual_cue": "Right speaker addresses the listener across the desk",
+    "buffer_sec": 0.31099
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "nobody-checks-17.mp3",
+    "at": 45.201,
+    "dur": 2.05,
+    "text": "Shouldn't they be able to tell?",
+    "words": [
+      [
+        "Shouldn't",
+        0.15,
+        0.4
+      ],
+      [
+        "they",
+        0.4,
+        0.575
+      ],
+      [
+        "be",
+        0.575,
+        0.762
+      ],
+      [
+        "able",
+        0.762,
+        1.075
+      ],
+      [
+        "to",
+        1.075,
+        1.212
+      ],
+      [
+        "tell?",
+        1.212,
+        1.9
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          2,
+          4
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "17",
+    "start": 45.201,
+    "duration_sec": 2.05,
+    "tts_text": "Shouldn't they be able to tell?",
+    "caption_text": "Shouldn't they be able to tell?",
+    "visual_cue": "Left speaker addresses the listener across the desk",
+    "buffer_sec": 0.31
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "nobody-checks-18.mp3",
+    "at": 47.561,
+    "dur": 3.82501,
+    "text": "You hide it too well. Then you ache when nobody finds it.",
+    "words": [
+      [
+        "You",
+        0.15,
+        0.275
+      ],
+      [
+        "hide",
+        0.275,
+        0.487
+      ],
+      [
+        "it",
+        0.487,
+        0.637
+      ],
+      [
+        "too",
+        0.637,
+        0.9
+      ],
+      [
+        "well.",
+        0.9,
+        1.45
+      ],
+      [
+        "Then",
+        1.55,
+        1.725
+      ],
+      [
+        "you",
+        1.725,
+        1.85
+      ],
+      [
+        "ache",
+        1.85,
+        2.1
+      ],
+      [
+        "when",
+        2.1,
+        2.3
+      ],
+      [
+        "nobody",
+        2.3,
+        2.762
+      ],
+      [
+        "finds",
+        2.762,
+        3.212
+      ],
+      [
+        "it.",
+        3.212,
+        3.675
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          5
+        ],
+        "size": 60
+      },
+      {
+        "first": 5,
+        "lines": [
+          4,
+          3
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "18",
+    "start": 47.561,
+    "duration_sec": 3.82501,
+    "tts_text": "You hide it too well. Then you ache when nobody finds it.",
+    "caption_text": "You hide it too well. Then you ache when nobody finds it.",
+    "visual_cue": "Right speaker addresses the listener across the desk",
+    "buffer_sec": 0.31099
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "nobody-checks-19.mp3",
+    "at": 51.697,
+    "dur": 2.2,
+    "text": "I don't want to feel like a burden.",
+    "words": [
+      [
+        "I",
+        0.15,
+        0.238
+      ],
+      [
+        "don't",
+        0.238,
+        0.388
+      ],
+      [
+        "want",
+        0.388,
+        0.538
+      ],
+      [
+        "to",
+        0.538,
+        0.65
+      ],
+      [
+        "feel",
+        0.65,
+        1
+      ],
+      [
+        "like",
+        1,
+        1.188
+      ],
+      [
+        "a",
+        1.188,
+        1.288
+      ],
+      [
+        "burden.",
+        1.288,
+        2.05
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          3
+        ],
+        "size": 60
+      },
+      {
+        "first": 3,
+        "lines": [
+          5
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "19",
+    "start": 51.697,
+    "duration_sec": 2.2,
+    "tts_text": "I don't want to feel like a burden.",
+    "caption_text": "I don't want to feel like a burden.",
+    "visual_cue": "Left speaker addresses the listener across the desk",
+    "buffer_sec": 0.391
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "nobody-checks-20.mp3",
+    "at": 54.288,
+    "dur": 2.95,
+    "text": "Did your sister feel like a burden?",
+    "words": [
+      [
+        "Did",
+        0.15,
+        0.3
+      ],
+      [
+        "your",
+        0.3,
+        0.525
+      ],
+      [
+        "sister",
+        0.525,
+        1.012
+      ],
+      [
+        "feel",
+        1.012,
+        1.675
+      ],
+      [
+        "like",
+        1.675,
+        1.887
+      ],
+      [
+        "a",
+        1.887,
+        1.988
+      ],
+      [
+        "burden?",
+        1.988,
+        2.8
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          3,
+          4
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "20",
+    "start": 54.288,
+    "duration_sec": 2.95,
+    "tts_text": "Did your sister feel like a burden?",
+    "caption_text": "Did your sister feel like a burden?",
+    "visual_cue": "Right speaker addresses the listener across the desk",
+    "buffer_sec": 0.31
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "nobody-checks-21.mp3",
+    "at": 57.548,
+    "dur": 2.7,
+    "text": "No. Never. I was glad she reached out.",
+    "words": [
+      [
+        "No.",
+        0.15,
+        0.325
+      ],
+      [
+        "Never.",
+        0.375,
+        0.8
+      ],
+      [
+        "I",
+        0.9,
+        1.012
+      ],
+      [
+        "was",
+        1.012,
+        1.15
+      ],
+      [
+        "glad",
+        1.15,
+        1.5
+      ],
+      [
+        "she",
+        1.5,
+        1.65
+      ],
+      [
+        "reached",
+        1.65,
+        1.975
+      ],
+      [
+        "out.",
+        1.975,
+        2.55
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          2
+        ],
+        "size": 60
+      },
+      {
+        "first": 2,
+        "lines": [
+          4,
+          2
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "21",
+    "start": 57.548,
+    "duration_sec": 2.7,
+    "tts_text": "No. Never. I was glad she reached out.",
+    "caption_text": "No. Never. I was glad she reached out.",
+    "visual_cue": "Left speaker addresses the listener across the desk",
+    "buffer_sec": 0.411
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "nobody-checks-22.mp3",
+    "at": 60.659,
+    "dur": 2.7,
+    "text": "Then why take that away from her?",
+    "words": [
+      [
+        "Then",
+        0.15,
+        0.375
+      ],
+      [
+        "why",
+        0.375,
+        0.562
+      ],
+      [
+        "take",
+        0.562,
+        1.088
+      ],
+      [
+        "that",
+        1.088,
+        1.35
+      ],
+      [
+        "away",
+        1.35,
+        1.762
+      ],
+      [
+        "from",
+        1.762,
+        2
+      ],
+      [
+        "her?",
+        2,
+        2.55
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          3
+        ],
+        "size": 60
+      },
+      {
+        "first": 3,
+        "lines": [
+          4
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "22",
+    "start": 60.659,
+    "duration_sec": 2.7,
+    "tts_text": "Then why take that away from her?",
+    "caption_text": "Then why take that away from her?",
+    "visual_cue": "Right speaker addresses the listener across the desk",
+    "buffer_sec": 0.311
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "nobody-checks-23.mp3",
+    "at": 63.67,
+    "dur": 1.45,
+    "text": "Take what away?",
+    "words": [
+      [
+        "Take",
+        0.15,
+        0.425
+      ],
+      [
+        "what",
+        0.425,
+        0.575
+      ],
+      [
+        "away?",
+        0.575,
+        1.3
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          3
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "23",
+    "start": 63.67,
+    "duration_sec": 1.45,
+    "tts_text": "Take what away?",
+    "caption_text": "Take what away?",
+    "visual_cue": "Left speaker addresses the listener across the desk",
+    "buffer_sec": 0.311
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "nobody-checks-a1-24.mp3",
+    "at": 65.431,
+    "dur": 6.5,
+    "text": "The chance to be there for you. You trained everyone to see you as the strong one. They just think you're okay.",
+    "words": [
+      [
+        "The",
+        0.15,
+        0.263
+      ],
+      [
+        "chance",
+        0.263,
+        0.65
+      ],
+      [
+        "to",
+        0.65,
+        0.75
+      ],
+      [
+        "be",
+        0.75,
+        0.925
+      ],
+      [
+        "there",
+        0.925,
+        1.163
+      ],
+      [
+        "for",
+        1.163,
+        1.338
+      ],
+      [
+        "you.",
+        1.338,
+        1.85
+      ],
+      [
+        "You",
+        1.95,
+        2.1
+      ],
+      [
+        "trained",
+        2.1,
+        2.512
+      ],
+      [
+        "everyone",
+        2.512,
+        3.025
+      ],
+      [
+        "to",
+        3.025,
+        3.162
+      ],
+      [
+        "see",
+        3.162,
+        3.375
+      ],
+      [
+        "you",
+        3.375,
+        3.575
+      ],
+      [
+        "as",
+        3.575,
+        3.725
+      ],
+      [
+        "the",
+        3.725,
+        3.862
+      ],
+      [
+        "strong",
+        3.862,
+        4.3
+      ],
+      [
+        "one.",
+        4.3,
+        4.7
+      ],
+      [
+        "They",
+        4.78,
+        4.9
+      ],
+      [
+        "just",
+        4.9,
+        5.15
+      ],
+      [
+        "think",
+        5.15,
+        5.375
+      ],
+      [
+        "you're",
+        5.375,
+        5.55
+      ],
+      [
+        "okay.",
+        5.55,
+        6.35
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          3,
+          4
+        ],
+        "size": 60
+      },
+      {
+        "first": 7,
+        "lines": [
+          2,
+          3
+        ],
+        "size": 60
+      },
+      {
+        "first": 12,
+        "lines": [
+          5
+        ],
+        "size": 60
+      },
+      {
+        "first": 17,
+        "lines": [
+          3,
+          2
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "24",
+    "start": 65.431,
+    "duration_sec": 6.5,
+    "tts_text": "The chance to be there for you. You trained everyone to see you as the strong one. They just think you're okay.",
+    "caption_text": "The chance to be there for you. You trained everyone to see you as the strong one. They just think you're okay.",
+    "visual_cue": "Right speaker addresses the listener across the desk",
+    "buffer_sec": 0.71
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "nobody-checks-25.mp3",
+    "at": 72.641,
+    "dur": 1.75,
+    "text": "So what do I do now?",
+    "words": [
+      [
+        "So",
+        0.15,
+        0.325
+      ],
+      [
+        "what",
+        0.325,
+        0.488
+      ],
+      [
+        "do",
+        0.488,
+        0.65
+      ],
+      [
+        "I",
+        0.65,
+        0.8
+      ],
+      [
+        "do",
+        0.8,
+        1
+      ],
+      [
+        "now?",
+        1,
+        1.6
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          6
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "25",
+    "start": 72.641,
+    "duration_sec": 1.75,
+    "tts_text": "So what do I do now?",
+    "caption_text": "So what do I do now?",
+    "visual_cue": "Left speaker addresses the listener across the desk",
+    "buffer_sec": 0.311
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "nobody-checks-26.mp3",
+    "at": 74.702,
+    "dur": 3,
+    "text": "Tell one person one honest thing.",
+    "words": [
+      [
+        "Tell",
+        0.15,
+        0.375
+      ],
+      [
+        "one",
+        0.375,
+        0.625
+      ],
+      [
+        "person",
+        0.625,
+        1.338
+      ],
+      [
+        "one",
+        1.338,
+        1.775
+      ],
+      [
+        "honest",
+        1.775,
+        2.175
+      ],
+      [
+        "thing.",
+        2.175,
+        2.85
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          3,
+          3
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "26",
+    "start": 74.702,
+    "duration_sec": 3,
+    "tts_text": "Tell one person one honest thing.",
+    "caption_text": "Tell one person one honest thing.",
+    "visual_cue": "Right speaker addresses the listener across the desk",
+    "buffer_sec": 0.31
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "nobody-checks-27.mp3",
+    "at": 78.012,
+    "dur": 1.57501,
+    "text": "That feels small.",
+    "words": [
+      [
+        "That",
+        0.15,
+        0.4
+      ],
+      [
+        "feels",
+        0.4,
+        0.688
+      ],
+      [
+        "small.",
+        0.688,
+        1.425
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          3
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "27",
+    "start": 78.012,
+    "duration_sec": 1.57501,
+    "tts_text": "That feels small.",
+    "caption_text": "That feels small.",
+    "visual_cue": "Left speaker addresses the listener across the desk",
+    "buffer_sec": 0.31099
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "nobody-checks-28.mp3",
+    "at": 79.898,
+    "dur": 4.02501,
+    "text": "It's the hardest sentence you'll ever say. Let's practice.",
+    "words": [
+      [
+        "It's",
+        0.15,
+        0.375
+      ],
+      [
+        "the",
+        0.375,
+        0.512
+      ],
+      [
+        "hardest",
+        0.512,
+        1.012
+      ],
+      [
+        "sentence",
+        1.012,
+        1.575
+      ],
+      [
+        "you'll",
+        1.575,
+        1.775
+      ],
+      [
+        "ever",
+        1.775,
+        2.05
+      ],
+      [
+        "say.",
+        2.05,
+        2.575
+      ],
+      [
+        "Let's",
+        2.725,
+        3
+      ],
+      [
+        "practice.",
+        3,
+        3.875
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          3,
+          1
+        ],
+        "size": 60
+      },
+      {
+        "first": 4,
+        "lines": [
+          3
+        ],
+        "size": 60
+      },
+      {
+        "first": 7,
+        "lines": [
+          2
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "28",
+    "start": 79.898,
+    "duration_sec": 4.02501,
+    "tts_text": "It's the hardest sentence you'll ever say. Let's practice.",
+    "caption_text": "It's the hardest sentence you'll ever say. Let's practice.",
+    "visual_cue": "Right speaker addresses the listener across the desk",
+    "buffer_sec": 0.31099
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "nobody-checks-29.mp3",
+    "at": 84.234,
+    "dur": 1.15045,
+    "text": "Right now?",
+    "words": [
+      [
+        "Right",
+        0.15,
+        0.425
+      ],
+      [
+        "now?",
+        0.425,
+        1
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          2
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "29",
+    "start": 84.234,
+    "duration_sec": 1.15045,
+    "tts_text": "Right now?",
+    "caption_text": "Right now?",
+    "visual_cue": "Left speaker addresses the listener across the desk",
+    "buffer_sec": 0.31055
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "nobody-checks-30.mp3",
+    "at": 85.695,
+    "dur": 2.22501,
+    "text": "Right now. How are you doing?",
+    "words": [
+      [
+        "Right",
+        0.15,
+        0.4
+      ],
+      [
+        "now.",
+        0.4,
+        0.775
+      ],
+      [
+        "How",
+        0.85,
+        1.075
+      ],
+      [
+        "are",
+        1.075,
+        1.175
+      ],
+      [
+        "you",
+        1.175,
+        1.3
+      ],
+      [
+        "doing?",
+        1.3,
+        2.075
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          2
+        ],
+        "size": 60
+      },
+      {
+        "first": 2,
+        "lines": [
+          4
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "30",
+    "start": 85.695,
+    "duration_sec": 2.22501,
+    "tts_text": "Right now. How are you doing?",
+    "caption_text": "Right now. How are you doing?",
+    "visual_cue": "Right speaker addresses the listener across the desk",
+    "buffer_sec": 0.86099
+  },
+  {
+    "speaker": "A",
+    "voice": "am_michael",
+    "file": "nobody-checks-31.mp3",
+    "at": 88.781,
+    "dur": 3.8,
+    "text": "I'm... I'm exhausted. I just wished somebody would notice.",
+    "words": [
+      [
+        "I'm...",
+        0.15,
+        0.45
+      ],
+      [
+        "I'm",
+        0.537,
+        0.7
+      ],
+      [
+        "exhausted.",
+        0.7,
+        1.575
+      ],
+      [
+        "I",
+        1.675,
+        1.8
+      ],
+      [
+        "just",
+        1.8,
+        2.025
+      ],
+      [
+        "wished",
+        2.025,
+        2.312
+      ],
+      [
+        "somebody",
+        2.312,
+        2.675
+      ],
+      [
+        "would",
+        2.675,
+        2.85
+      ],
+      [
+        "notice.",
+        2.85,
+        3.65
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          3
+        ],
+        "size": 60
+      },
+      {
+        "first": 3,
+        "lines": [
+          4,
+          2
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "31",
+    "start": 88.781,
+    "duration_sec": 3.8,
+    "tts_text": "I'm... I'm exhausted. I just wished somebody would notice.",
+    "caption_text": "I'm... I'm exhausted. I just wished somebody would notice.",
+    "visual_cue": "Left speaker addresses the listener across the desk and sheds a tear",
+    "buffer_sec": 0.91
+  },
+  {
+    "speaker": "B",
+    "voice": "bm_george",
+    "file": "nobody-checks-32.mp3",
+    "at": 93.491,
+    "dur": 2.90066,
+    "text": "There you are. I've been waiting to meet you.",
+    "words": [
+      [
+        "There",
+        0.15,
+        0.337
+      ],
+      [
+        "you",
+        0.337,
+        0.613
+      ],
+      [
+        "are.",
+        0.613,
+        1.025
+      ],
+      [
+        "I've",
+        1.125,
+        1.288
+      ],
+      [
+        "been",
+        1.288,
+        1.45
+      ],
+      [
+        "waiting",
+        1.45,
+        1.8
+      ],
+      [
+        "to",
+        1.8,
+        1.925
+      ],
+      [
+        "meet",
+        1.925,
+        2.2
+      ],
+      [
+        "you.",
+        2.2,
+        2.75
+      ]
+    ],
+    "pages": [
+      {
+        "first": 0,
+        "lines": [
+          3
+        ],
+        "size": 60
+      },
+      {
+        "first": 3,
+        "lines": [
+          3,
+          3
+        ],
+        "size": 60
+      }
+    ],
+    "scene_id": "32",
+    "start": 93.491,
+    "duration_sec": 2.90066,
+    "tts_text": "There you are. I've been waiting to meet you.",
+    "caption_text": "There you are. I've been waiting to meet you.",
+    "visual_cue": "Right speaker addresses the listener across the desk",
+    "buffer_sec": 1.60834
+  }
+]
