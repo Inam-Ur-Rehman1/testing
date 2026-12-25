@@ -1,0 +1,117 @@
+{
+  "id": "cg-same-river-claude",
+  "source": "per-clip",
+  "model": "faster-whisper small.en int8",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "text": "Do you ever miss the person you used to be?"
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "text": "Which part of them?"
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "text": "the one who laughed out loud, who sang in the car."
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "text": "And now..."
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "text": "Now I just get through the day."
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "text": "What happened?"
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "text": "Nothing big. Life just took a little at a time."
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "text": "See the water down there."
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "text": "Yeah, what about it?"
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "text": "Is it the same water that was here when we got here?"
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "text": "No, it's moved on."
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "text": "A thinker said it thousands of years ago. You can't step into the same river twice."
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "text": "So the old me is gone."
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "text": "Could he have made it through these years?"
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "text": "No, he would have given up."
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "text": "And you."
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "text": "I'm still here, still showing up, even when I'm tired."
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "text": "He never had to carry what you carry. You're not a broken copy of him. You're the one who made it."
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "text": "then why does it still hurt?"
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "text": "Same river, this pain can't stay the same either."
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "text": "Will I ever laugh like that again?"
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "text": "Not like before, louder, so do you miss who you were or are you proud of who you became?"
+    }
+  ]
+}

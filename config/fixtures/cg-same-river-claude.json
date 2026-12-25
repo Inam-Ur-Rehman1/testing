@@ -1,0 +1,1418 @@
+{
+  "id": "cg-same-river-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-same-river-claude.mp3",
+  "title": "THE SAME RIVER",
+  "reference": {
+    "id": "DhIoX08zDbq",
+    "seconds": 77.44
+  },
+  "race": {
+    "layout": "cg-same-river-claude",
+    "seconds": 78.0,
+    "header": "",
+    "finish": 73.0,
+    "prompt_at": 73.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2224,
+      "track": "score-cg-same-river-claude.mp3",
+      "official": true
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.2,
+    "accent": [
+      "miss",
+      "laughed",
+      "sang",
+      "day",
+      "water",
+      "river",
+      "gone",
+      "given",
+      "showing",
+      "carry",
+      "hurt",
+      "louder",
+      "proud"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "A",
+        "text": "Do you ever miss the person you used to be?",
+        "file": "same-river-01.mp3",
+        "voice": "am_michael",
+        "speed": 0.98,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 3.08,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "53d7cde60b23",
+        "words": [
+          [
+            "Do",
+            0.15,
+            0.25
+          ],
+          [
+            "you",
+            0.25,
+            0.475
+          ],
+          [
+            "ever",
+            0.475,
+            0.8
+          ],
+          [
+            "miss",
+            0.8,
+            1.05
+          ],
+          [
+            "the",
+            1.05,
+            1.188
+          ],
+          [
+            "person",
+            1.188,
+            1.738
+          ],
+          [
+            "you",
+            1.738,
+            1.912
+          ],
+          [
+            "used",
+            1.912,
+            2.188
+          ],
+          [
+            "to",
+            2.188,
+            2.3
+          ],
+          [
+            "be",
+            2.3,
+            2.9
+          ]
+        ]
+      },
+      {
+        "at": 3.97,
+        "speaker": "B",
+        "text": "Which part of them?",
+        "file": "same-river-02.mp3",
+        "voice": "bm_george",
+        "speed": 0.96,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 1.8,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "80d168edfacc",
+        "words": [
+          [
+            "Which",
+            0.15,
+            0.463
+          ],
+          [
+            "part",
+            0.463,
+            0.85
+          ],
+          [
+            "of",
+            0.85,
+            1.0
+          ],
+          [
+            "them",
+            1.0,
+            1.625
+          ]
+        ]
+      },
+      {
+        "at": 6.27,
+        "speaker": "A",
+        "text": "The one who laughed out loud. Who sang in the car.",
+        "file": "same-river-03.mp3",
+        "voice": "am_michael",
+        "speed": 0.98,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 3.55,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "1bf144b0f77c",
+        "words": [
+          [
+            "The",
+            0.15,
+            0.225
+          ],
+          [
+            "one",
+            0.225,
+            0.413
+          ],
+          [
+            "who",
+            0.413,
+            0.55
+          ],
+          [
+            "laughed",
+            0.55,
+            0.875
+          ],
+          [
+            "out",
+            0.875,
+            1.1
+          ],
+          [
+            "loud",
+            1.1,
+            1.725
+          ],
+          [
+            "Who",
+            1.85,
+            2.025
+          ],
+          [
+            "sang",
+            2.025,
+            2.362
+          ],
+          [
+            "in",
+            2.362,
+            2.438
+          ],
+          [
+            "the",
+            2.438,
+            2.562
+          ],
+          [
+            "car",
+            2.562,
+            3.375
+          ]
+        ]
+      },
+      {
+        "at": 10.31,
+        "speaker": "B",
+        "text": "And now?",
+        "file": "same-river-04.mp3",
+        "voice": "bm_george",
+        "speed": 0.96,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 1.2,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "6f96781816ef",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.35
+          ],
+          [
+            "now",
+            0.35,
+            1.0
+          ]
+        ]
+      },
+      {
+        "at": 12.18,
+        "speaker": "A",
+        "text": "Now I just get through the day.",
+        "file": "same-river-05.mp3",
+        "voice": "am_michael",
+        "speed": 0.98,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sad"
+        ],
+        "dur": 2.17,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "4c9a445a9e17",
+        "words": [
+          [
+            "Now",
+            0.15,
+            0.4
+          ],
+          [
+            "I",
+            0.4,
+            0.55
+          ],
+          [
+            "just",
+            0.55,
+            0.75
+          ],
+          [
+            "get",
+            0.75,
+            0.95
+          ],
+          [
+            "through",
+            0.95,
+            1.15
+          ],
+          [
+            "the",
+            1.15,
+            1.275
+          ],
+          [
+            "day",
+            1.275,
+            1.975
+          ]
+        ]
+      },
+      {
+        "at": 14.85,
+        "speaker": "B",
+        "text": "What happened?",
+        "file": "same-river-06.mp3",
+        "voice": "bm_george",
+        "speed": 0.96,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 1.52,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "fc8b2917a587",
+        "words": [
+          [
+            "What",
+            0.15,
+            0.388
+          ],
+          [
+            "happened",
+            0.388,
+            1.325
+          ]
+        ]
+      },
+      {
+        "at": 17.04,
+        "speaker": "A",
+        "text": "Nothing big. Life just took a little at a time.",
+        "file": "same-river-07.mp3",
+        "voice": "am_michael",
+        "speed": 0.98,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sigh"
+        ],
+        "dur": 3.53,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "2c48762ad803",
+        "words": [
+          [
+            "Nothing",
+            0.15,
+            0.537
+          ],
+          [
+            "big",
+            0.537,
+            1.125
+          ],
+          [
+            "Life",
+            1.3,
+            1.625
+          ],
+          [
+            "just",
+            1.625,
+            1.825
+          ],
+          [
+            "took",
+            1.825,
+            1.988
+          ],
+          [
+            "a",
+            1.988,
+            2.05
+          ],
+          [
+            "little",
+            2.05,
+            2.325
+          ],
+          [
+            "at",
+            2.325,
+            2.413
+          ],
+          [
+            "a",
+            2.413,
+            2.513
+          ],
+          [
+            "time",
+            2.513,
+            3.325
+          ]
+        ]
+      },
+      {
+        "at": 21.35,
+        "speaker": "B",
+        "text": "See the water down there?",
+        "file": "same-river-08.mp3",
+        "voice": "bm_george",
+        "speed": 0.96,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 2.38,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ca51f154093c",
+        "words": [
+          [
+            "See",
+            0.15,
+            0.312
+          ],
+          [
+            "the",
+            0.312,
+            0.438
+          ],
+          [
+            "water",
+            0.438,
+            1.137
+          ],
+          [
+            "down",
+            1.137,
+            1.512
+          ],
+          [
+            "there",
+            1.512,
+            2.2
+          ]
+        ]
+      },
+      {
+        "at": 24.23,
+        "speaker": "A",
+        "text": "Yeah. What about it?",
+        "file": "same-river-09.mp3",
+        "voice": "am_michael",
+        "speed": 0.98,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 1.67,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "34a4ce89b6ba",
+        "words": [
+          [
+            "Yeah",
+            0.15,
+            0.45
+          ],
+          [
+            "What",
+            0.5,
+            0.65
+          ],
+          [
+            "about",
+            0.65,
+            0.963
+          ],
+          [
+            "it",
+            0.963,
+            1.475
+          ]
+        ]
+      },
+      {
+        "at": 26.39,
+        "speaker": "B",
+        "text": "Is it the same water that was here when we got here?",
+        "file": "same-river-10.mp3",
+        "voice": "bm_george",
+        "speed": 0.96,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 3.68,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a74f800c71e3",
+        "words": [
+          [
+            "Is",
+            0.15,
+            0.325
+          ],
+          [
+            "it",
+            0.325,
+            0.45
+          ],
+          [
+            "the",
+            0.45,
+            0.6
+          ],
+          [
+            "same",
+            0.6,
+            0.963
+          ],
+          [
+            "water",
+            0.963,
+            1.475
+          ],
+          [
+            "that",
+            1.475,
+            1.625
+          ],
+          [
+            "was",
+            1.625,
+            1.825
+          ],
+          [
+            "here",
+            1.825,
+            2.35
+          ],
+          [
+            "when",
+            2.35,
+            2.5
+          ],
+          [
+            "we",
+            2.5,
+            2.625
+          ],
+          [
+            "got",
+            2.625,
+            2.875
+          ],
+          [
+            "here",
+            2.875,
+            3.5
+          ]
+        ]
+      },
+      {
+        "at": 30.74,
+        "speaker": "A",
+        "text": "No. It's moved on.",
+        "file": "same-river-11.mp3",
+        "voice": "am_michael",
+        "speed": 0.98,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 1.78,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "9ce84b418c73",
+        "words": [
+          [
+            "No",
+            0.15,
+            0.35
+          ],
+          [
+            "It's",
+            0.387,
+            0.6
+          ],
+          [
+            "moved",
+            0.6,
+            0.95
+          ],
+          [
+            "on",
+            0.95,
+            1.575
+          ]
+        ]
+      },
+      {
+        "at": 33.02,
+        "speaker": "B",
+        "text": "A thinker said it thousands of years ago. You can't step into the same river twice.",
+        "file": "same-river-12.mp3",
+        "voice": "bm_george",
+        "speed": 0.96,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 5.64,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "754b70ca8024",
+        "words": [
+          [
+            "A",
+            0.15,
+            0.238
+          ],
+          [
+            "thinker",
+            0.238,
+            0.588
+          ],
+          [
+            "said",
+            0.588,
+            0.825
+          ],
+          [
+            "it",
+            0.825,
+            1.0
+          ],
+          [
+            "thousands",
+            1.0,
+            1.625
+          ],
+          [
+            "of",
+            1.625,
+            1.787
+          ],
+          [
+            "years",
+            1.787,
+            2.175
+          ],
+          [
+            "ago",
+            2.175,
+            2.825
+          ],
+          [
+            "You",
+            2.95,
+            3.1
+          ],
+          [
+            "can't",
+            3.1,
+            3.35
+          ],
+          [
+            "step",
+            3.35,
+            3.637
+          ],
+          [
+            "into",
+            3.637,
+            3.837
+          ],
+          [
+            "the",
+            3.837,
+            3.962
+          ],
+          [
+            "same",
+            3.962,
+            4.3
+          ],
+          [
+            "river",
+            4.3,
+            4.613
+          ],
+          [
+            "twice",
+            4.613,
+            5.45
+          ]
+        ]
+      },
+      {
+        "at": 39.33,
+        "speaker": "A",
+        "text": "So the old me is gone.",
+        "file": "same-river-13.mp3",
+        "voice": "am_michael",
+        "speed": 0.98,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sad"
+        ],
+        "dur": 2.01,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "12c43329837c",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.262
+          ],
+          [
+            "the",
+            0.262,
+            0.412
+          ],
+          [
+            "old",
+            0.412,
+            0.725
+          ],
+          [
+            "me",
+            0.725,
+            0.9
+          ],
+          [
+            "is",
+            0.9,
+            1.062
+          ],
+          [
+            "gone",
+            1.062,
+            1.825
+          ]
+        ]
+      },
+      {
+        "at": 41.84,
+        "speaker": "B",
+        "text": "Could he have made it through these years?",
+        "file": "same-river-14.mp3",
+        "voice": "bm_george",
+        "speed": 0.96,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 2.85,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a53604248c55",
+        "words": [
+          [
+            "Could",
+            0.15,
+            0.275
+          ],
+          [
+            "he",
+            0.275,
+            0.437
+          ],
+          [
+            "have",
+            0.437,
+            0.6
+          ],
+          [
+            "made",
+            0.6,
+            0.85
+          ],
+          [
+            "it",
+            0.85,
+            1.025
+          ],
+          [
+            "through",
+            1.025,
+            1.488
+          ],
+          [
+            "these",
+            1.488,
+            1.812
+          ],
+          [
+            "years",
+            1.812,
+            2.65
+          ]
+        ]
+      },
+      {
+        "at": 45.36,
+        "speaker": "A",
+        "text": "No. He would have given up.",
+        "file": "same-river-15.mp3",
+        "voice": "am_michael",
+        "speed": 0.98,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 1.85,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "20ca1b32e66b",
+        "words": [
+          [
+            "No",
+            0.15,
+            0.475
+          ],
+          [
+            "He",
+            0.525,
+            0.662
+          ],
+          [
+            "would",
+            0.662,
+            0.763
+          ],
+          [
+            "have",
+            0.763,
+            0.875
+          ],
+          [
+            "given",
+            0.875,
+            1.15
+          ],
+          [
+            "up",
+            1.15,
+            1.675
+          ]
+        ]
+      },
+      {
+        "at": 47.7,
+        "speaker": "B",
+        "text": "And you?",
+        "file": "same-river-16.mp3",
+        "voice": "bm_george",
+        "speed": 0.96,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 1.33,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b1c7d02aafac",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.425
+          ],
+          [
+            "you",
+            0.425,
+            1.15
+          ]
+        ]
+      },
+      {
+        "at": 49.53,
+        "speaker": "A",
+        "text": "I'm still here. Still showing up. Even when I'm tired.",
+        "file": "same-river-17.mp3",
+        "voice": "am_michael",
+        "speed": 0.98,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 3.81,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "1bef9f3d0fa1",
+        "words": [
+          [
+            "I'm",
+            0.15,
+            0.325
+          ],
+          [
+            "still",
+            0.325,
+            0.6
+          ],
+          [
+            "here",
+            0.6,
+            0.875
+          ],
+          [
+            "Still",
+            0.95,
+            1.237
+          ],
+          [
+            "showing",
+            1.237,
+            1.625
+          ],
+          [
+            "up",
+            1.625,
+            2.025
+          ],
+          [
+            "Even",
+            2.163,
+            2.438
+          ],
+          [
+            "when",
+            2.438,
+            2.562
+          ],
+          [
+            "I'm",
+            2.562,
+            2.762
+          ],
+          [
+            "tired",
+            2.762,
+            3.625
+          ]
+        ]
+      },
+      {
+        "at": 53.83,
+        "speaker": "B",
+        "text": "He never had to carry what you carry. You're not a broken copy of him. You're the one who made it.",
+        "file": "same-river-18.mp3",
+        "voice": "bm_george",
+        "speed": 0.96,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 5.98,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ab9105de1898",
+        "words": [
+          [
+            "He",
+            0.15,
+            0.275
+          ],
+          [
+            "never",
+            0.275,
+            0.55
+          ],
+          [
+            "had",
+            0.55,
+            0.75
+          ],
+          [
+            "to",
+            0.75,
+            0.887
+          ],
+          [
+            "carry",
+            0.887,
+            1.3
+          ],
+          [
+            "what",
+            1.3,
+            1.45
+          ],
+          [
+            "you",
+            1.45,
+            1.588
+          ],
+          [
+            "carry",
+            1.588,
+            2.225
+          ],
+          [
+            "You're",
+            2.325,
+            2.475
+          ],
+          [
+            "not",
+            2.475,
+            2.662
+          ],
+          [
+            "a",
+            2.662,
+            2.762
+          ],
+          [
+            "broken",
+            2.762,
+            3.262
+          ],
+          [
+            "copy",
+            3.262,
+            3.625
+          ],
+          [
+            "of",
+            3.625,
+            3.75
+          ],
+          [
+            "him",
+            3.75,
+            4.225
+          ],
+          [
+            "You're",
+            4.325,
+            4.5
+          ],
+          [
+            "the",
+            4.5,
+            4.6
+          ],
+          [
+            "one",
+            4.6,
+            4.825
+          ],
+          [
+            "who",
+            4.825,
+            4.975
+          ],
+          [
+            "made",
+            4.975,
+            5.3
+          ],
+          [
+            "it",
+            5.3,
+            5.8
+          ]
+        ]
+      },
+      {
+        "at": 60.48,
+        "speaker": "A",
+        "text": "Then why does it still hurt?",
+        "file": "same-river-19.mp3",
+        "voice": "am_michael",
+        "speed": 0.98,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "tear"
+        ],
+        "dur": 1.99,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "2d923f43586c",
+        "words": [
+          [
+            "Then",
+            0.15,
+            0.375
+          ],
+          [
+            "why",
+            0.375,
+            0.537
+          ],
+          [
+            "does",
+            0.537,
+            0.7
+          ],
+          [
+            "it",
+            0.7,
+            0.825
+          ],
+          [
+            "still",
+            0.825,
+            1.137
+          ],
+          [
+            "hurt",
+            1.137,
+            1.8
+          ]
+        ]
+      },
+      {
+        "at": 63.08,
+        "speaker": "B",
+        "text": "Same river. This pain can't stay the same either.",
+        "file": "same-river-20.mp3",
+        "voice": "bm_george",
+        "speed": 0.96,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 3.53,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "6ca2ce320bac",
+        "words": [
+          [
+            "Same",
+            0.15,
+            0.45
+          ],
+          [
+            "river",
+            0.45,
+            0.95
+          ],
+          [
+            "This",
+            1.05,
+            1.262
+          ],
+          [
+            "pain",
+            1.262,
+            1.6
+          ],
+          [
+            "can't",
+            1.6,
+            1.85
+          ],
+          [
+            "stay",
+            1.85,
+            2.175
+          ],
+          [
+            "the",
+            2.175,
+            2.312
+          ],
+          [
+            "same",
+            2.312,
+            2.65
+          ],
+          [
+            "either",
+            2.65,
+            3.35
+          ]
+        ]
+      },
+      {
+        "at": 67.11,
+        "speaker": "A",
+        "text": "Will I ever laugh like that again?",
+        "file": "same-river-21.mp3",
+        "voice": "am_michael",
+        "speed": 0.98,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 2.56,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "15cf88893bab",
+        "words": [
+          [
+            "Will",
+            0.15,
+            0.275
+          ],
+          [
+            "I",
+            0.275,
+            0.475
+          ],
+          [
+            "ever",
+            0.475,
+            0.813
+          ],
+          [
+            "laugh",
+            0.813,
+            1.175
+          ],
+          [
+            "like",
+            1.175,
+            1.4
+          ],
+          [
+            "that",
+            1.4,
+            1.625
+          ],
+          [
+            "again",
+            1.625,
+            2.375
+          ]
+        ]
+      },
+      {
+        "at": 70.16,
+        "speaker": "B",
+        "text": "Not like before. Louder. So, do you miss who you were? Or are you proud of who you became?",
+        "file": "same-river-22.mp3",
+        "voice": "bm_george",
+        "speed": 0.96,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 5.83,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "650604638d88",
+        "words": [
+          [
+            "Not",
+            0.15,
+            0.312
+          ],
+          [
+            "like",
+            0.312,
+            0.525
+          ],
+          [
+            "before",
+            0.525,
+            1.2
+          ],
+          [
+            "Louder",
+            1.312,
+            1.875
+          ],
+          [
+            "So",
+            2.012,
+            2.25
+          ],
+          [
+            "do",
+            2.288,
+            2.413
+          ],
+          [
+            "you",
+            2.413,
+            2.525
+          ],
+          [
+            "miss",
+            2.525,
+            2.737
+          ],
+          [
+            "who",
+            2.737,
+            2.875
+          ],
+          [
+            "you",
+            2.875,
+            3.025
+          ],
+          [
+            "were",
+            3.025,
+            3.5
+          ],
+          [
+            "Or",
+            3.625,
+            3.775
+          ],
+          [
+            "are",
+            3.775,
+            3.875
+          ],
+          [
+            "you",
+            3.875,
+            4.013
+          ],
+          [
+            "proud",
+            4.013,
+            4.388
+          ],
+          [
+            "of",
+            4.388,
+            4.463
+          ],
+          [
+            "who",
+            4.463,
+            4.6
+          ],
+          [
+            "you",
+            4.6,
+            4.725
+          ],
+          [
+            "became",
+            4.725,
+            5.625
+          ]
+        ]
+      }
+    ],
+    "set": "convo",
+    "scene": "fog-boat",
+    "cup": "B",
+    "sip_lines": [
+      17
+    ],
+    "sips": [
+      49.88
+    ]
+  },
+  "seo_title": "Do You Miss Who You Used to Be?",
+  "pinned_comment": "Do you miss who you were, or are you proud of who you became?",
+  "scenes": [],
+  "hashtags": [
+    "#selfgrowth",
+    "#relatable",
+    "#life"
+  ],
+  "upload_meta": {
+    "title": "Do You Miss Who You Used to Be?",
+    "description": "A friend asks if you miss the person you used to be. The honest answer: life took a little at a time, but the one who made it this far is you. #selfgrowth #relatable #life",
+    "tags": [
+      "self growth",
+      "relatable",
+      "life",
+      "friendship"
+    ],
+    "pinned_comment": "Do you miss who you were, or are you proud of who you became?"
+  },
+  "description": "A friend asks if you miss the person you used to be. The honest answer: life took a little at a time, but the one who made it this far is you. #selfgrowth #relatable #life"
+}

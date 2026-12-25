@@ -366,7 +366,9 @@ spoken, amber on the script's `accent` words, dim grey upcoming; balanced phrase
   the praying beat reworded as talking out loud (`VideoTwentyEmptyPageTests`). #21 `cg-moon-light-claude` (@heart41369 DhN_kzSRz0C,
   "the sun is alone too"): 1-to-1 at 82 s on `snow-lamp`, which now has a full moon over the pines for the reference's "look up" beat
   (`VideoTwentyOneMoonLightTests`). #22 `cg-never-left-claude` (@heart41369 DhTicOczd3E, "I always notice who shows up"): 1-to-1 at
-  85 s on `lighthouse`, the stranger's coffee reworded as a sandwich (`VideoTwentyTwoNeverLeftTests`). Claude Code self-merges and delivers its
+  85 s on `lighthouse`, the stranger's coffee reworded as a sandwich (`VideoTwentyTwoNeverLeftTests`). #23 `cg-pretend-you-hate-me-claude` (Meta Muse's Dec 25 6:13 AM PKT
+  @davi87dp upload DhVxOjaSwr5, one person): Peak 120 s standard on `unfinished-bridge`, `"cup": "A"` (`VideoTwentyThreePretendTests`). #24 `cg-same-river-claude` (@heart41369 DhIoX08zDbq, "you can't step into the same river twice"):
+  1-to-1 at 78 s on `fog-boat`, the named philosopher reworded as "a thinker" (`VideoTwentyFourSameRiverTests`). Claude Code self-merges and delivers its
   own QC-passed PRs (owner override, Dec 24 3:29 PM PKT).
 - **Option 7 set (owner, Dec 21 2026, 2:46–2:50 PM PKT) — deep confessions (was: every dialogue):** script
   `"set": "option7"` + `"cup": "A" | "B"` → `Basement.tsx` (seated side-on across a worn desk, green metal pendant, legible brass

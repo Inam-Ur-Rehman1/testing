@@ -1,0 +1,209 @@
+{
+ "id": "cg-same-river-claude",
+ "short": "same-river",
+ "reference": {
+  "id": "DhIoX08zDbq",
+  "seconds": 77.44
+ },
+ "seconds": 78.0,
+ "title": "THE SAME RIVER",
+ "seo_title": "Do You Miss Who You Used to Be?",
+ "description": "A friend asks if you miss the person you used to be. The honest answer: life took a little at a time, but the one who made it this far is you. #selfgrowth #relatable #life",
+ "hashtags": [
+  "#selfgrowth",
+  "#relatable",
+  "#life"
+ ],
+ "tags": [
+  "self growth",
+  "relatable",
+  "life",
+  "friendship"
+ ],
+ "pinned_comment": "Do you miss who you were, or are you proud of who you became?",
+ "music": {
+  "official": true,
+  "seed": 2224
+ },
+ "set": "convo",
+ "scene": "fog-boat",
+ "cup": "B",
+ "speed": {
+  "A": 0.98,
+  "B": 0.96
+ },
+ "sip_lines": [
+  17
+ ],
+ "accent": [
+  "miss",
+  "laughed",
+  "sang",
+  "day",
+  "water",
+  "river",
+  "gone",
+  "given",
+  "showing",
+  "carry",
+  "hurt",
+  "louder",
+  "proud"
+ ],
+ "lines": [
+  [
+   "A",
+   "Do you ever miss the person you used to be?",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "B",
+   "Which part of them?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "The one who laughed out loud. Who sang in the car.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "And now?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "Now I just get through the day.",
+   [
+    "sad"
+   ]
+  ],
+  [
+   "B",
+   "What happened?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "Nothing big. Life just took a little at a time.",
+   [
+    "sigh"
+   ]
+  ],
+  [
+   "B",
+   "See the water down there?",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "A",
+   "Yeah. What about it?",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "B",
+   "Is it the same water that was here when we got here?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "No. It's moved on.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "B",
+   "A thinker said it thousands of years ago. You can't step into the same river twice.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "So the old me is gone.",
+   [
+    "sad"
+   ]
+  ],
+  [
+   "B",
+   "Could he have made it through these years?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "No. He would have given up.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "B",
+   "And you?",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "A",
+   "I'm still here. Still showing up. Even when I'm tired.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "He never had to carry what you carry. You're not a broken copy of him. You're the one who made it.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "A",
+   "Then why does it still hurt?",
+   [
+    "tear"
+   ]
+  ],
+  [
+   "B",
+   "Same river. This pain can't stay the same either.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "A",
+   "Will I ever laugh like that again?",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "B",
+   "Not like before. Louder. So, do you miss who you were? Or are you proud of who you became?",
+   [
+    "smile"
+   ]
+  ]
+ ]
+}

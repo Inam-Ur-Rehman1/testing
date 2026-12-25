@@ -1,0 +1,226 @@
+{
+ "id": "cg-pretend-you-hate-me-claude",
+ "short": "pretend-hate",
+ "original": {
+  "assigned_by": "meta muse FOR CLAUDE CODE upload Dec 25 6:13 AM PKT; Gemini 9:41 AM PKT sync Priority 1; owner NON-STOP delivery Dec 24 3:33 PM PKT",
+  "at": "2026-12-25T06:13+05:00",
+  "seconds": [
+   118,
+   122
+  ],
+  "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+  "adapted_from": {
+   "id": "DhVxOjaSwr5",
+   "platform": "instagram",
+   "creator": "@davi87dp",
+   "seconds": 77.97,
+   "note": "a one-person talking-head monologue; its beats (promise me, if someone talks bad about me, pretend you hate me so you get the details; don't waste the chance by defending my honor; put our friendship aside for about fifteen minutes and give the performance of your life; a practice line, I never really liked him either, beautiful, you're doing great; nod, look mildly disgusted, ask follow-up questions, bring up something irritating I actually do for credibility, I'll forgive you, we have a bigger objective; no vague summary: what exactly did they say, who started it, who agreed, who stayed suspiciously quiet; was my name brought up naturally or were they waiting for the chance; I need the whole transcript with facial expressions and pauses; especially the things I've allegedly done that I don't remember; a version of me out there far more active than I am, running conflicts across three friend groups, while I'm home eating pasta watching TV: where am I finding the time) are kept in order and rewritten as a two-person dialogue in our own words; the reference's speaker becomes the hero A and the friend who goes undercover answers as B"
+  }
+ },
+ "seconds": 120.0,
+ "title": "UNDERCOVER",
+ "seo_title": "Why I Need My Best Friend to Pretend They Hate Me",
+ "description": "A friend gets the strangest request: if anyone talks bad about you, play along and bring back every detail. #friendship #funny #relatable",
+ "hashtags": [
+  "#friendship",
+  "#funny",
+  "#relatable"
+ ],
+ "tags": [
+  "friendship",
+  "funny",
+  "relatable",
+  "gossip"
+ ],
+ "pinned_comment": "Would you go undercover for your best friend?",
+ "music": {
+  "official": true,
+  "seed": 2223
+ },
+ "set": "convo",
+ "scene": "unfinished-bridge",
+ "cup": "A",
+ "sip_lines": [
+  16
+ ],
+ "accent": [
+  "promise",
+  "details",
+  "honor",
+  "performance",
+  "disgusted",
+  "forgive",
+  "vague",
+  "quiet",
+  "transcript",
+  "version",
+  "pasta",
+  "time"
+ ],
+ "lines": [
+  [
+   "A",
+   "Promise me something. If anyone starts talking bad about me, pretend you hate me too.",
+   [
+    "raise"
+   ]
+  ],
+  [
+   "B",
+   "Pretend I can't stand you? Why would I do that?",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "So you get all the details. Please don't waste a perfect chance by defending my honor.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "You want me to just sit there and let them say it?",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "For fifteen minutes, put our friendship aside and give the performance of your life.",
+   [
+    "raise"
+   ]
+  ],
+  [
+   "B",
+   "Fine. Let me try. Honestly, I've never really liked him either.",
+   [
+    "lookdown"
+   ]
+  ],
+  [
+   "A",
+   "Beautiful. You're doing great. Now we're getting somewhere.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "What do I do while they talk? Just stand there?",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "A",
+   "Nod now and then. Look a little disgusted. Ask follow-up questions, like you really care.",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "And if they start to get suspicious of me?",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "A",
+   "Bring up something annoying I actually do. It builds trust. I'll forgive you later.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "Something annoying you actually do. That list is long.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "A",
+   "Pick one. We have a bigger goal here. And don't come back with some vague summary.",
+   [
+    "raise"
+   ]
+  ],
+  [
+   "B",
+   "What's wrong with, they were talking about you?",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "Everything. What did they say, exactly? Who started it? Who agreed? Who stayed suspiciously quiet?",
+   [
+    "calm"
+   ]
+  ],
+  [
+   "B",
+   "You want me to take notes on who stayed quiet?",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "A",
+   "Yes. Was my name brought up naturally, or were they waiting for a chance? I need the whole transcript.",
+   [
+    "raise"
+   ],
+   {
+    "pause_after": 0.8
+   }
+  ],
+  [
+   "B",
+   "Even their facial expressions?",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "A",
+   "Facial expressions. Every unnecessary pause. And the things I've supposedly done that I don't remember doing.",
+   [
+    "smile"
+   ]
+  ],
+  [
+   "B",
+   "Wait. What have you supposedly done?",
+   [
+    "protest"
+   ]
+  ],
+  [
+   "A",
+   "Apparently there's a version of me out there who's way busier than I am. Running drama across three friend groups.",
+   [
+    "sigh"
+   ]
+  ],
+  [
+   "B",
+   "And where's the real you while all that happens?",
+   [
+    "lookup"
+   ]
+  ],
+  [
+   "A",
+   "At home, eating pasta, watching TV. Where am I finding the time?",
+   [
+    "smile"
+   ]
+  ]
+ ]
+}

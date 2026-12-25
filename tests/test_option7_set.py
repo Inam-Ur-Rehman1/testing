@@ -899,6 +899,72 @@ class VideoTwentyTwoNeverLeftTests(unittest.TestCase):
             self.assertIn(head, social)
 
 
+class VideoTwentyThreePretendTests(unittest.TestCase):
+    """#23 cg-pretend-you-hate-me-claude (Meta Muse FOR CLAUDE CODE upload Dec 25 2026, 6:13 AM PKT): the one-person
+    @davi87dp reference DhVxOjaSwr5 on the owner's Peak 120 s two-person standard, convo set (unfinished-bridge)."""
+    ID = "cg-pretend-you-hate-me-claude"
+
+    def test_peak_standard_from_the_reference(self):
+        v = fixture(self.ID)
+        self.assertEqual(race_studio.runtime_failures(v), [])
+        r = v["race"]
+        self.assertEqual((r["set"], r["scene"], r["cup"]), ("convo", "unfinished-bridge", "A"))
+        lines = r["voiceover"]
+        self.assertTrue(20 <= len(lines) <= 24)
+        self.assertTrue(all(a["speaker"] != b["speaker"] for a, b in zip(lines, lines[1:])))
+        words = sum(len(l["text"].split()) for l in lines)
+        self.assertTrue(260 <= words <= 310, words)
+        self.assertLessEqual(max(len(l["text"].split()) for l in lines), 28)
+        self.assertIn("pretend you hate me", lines[0]["text"].lower())
+        self.assertIn("pasta", lines[-1]["text"].lower())
+        self.assertGreaterEqual(r["seconds"] - (lines[-1]["at"] + lines[-1]["dur"]), 2.0)
+        self.assertTrue(r["music"]["official"])
+        self.assertEqual(race_studio.sip_failures(v), [])
+        sip_line = next(i for i, l in enumerate(lines, 1) if l["at"] <= r["sips"][0] <= l["at"] + l["dur"])
+        self.assertEqual(sip_line, 16)
+
+    def test_clean_social(self):
+        v = fixture(self.ID)
+        social = (ROOT / "config" / "social" / f"{self.ID}.txt").read_text(encoding="utf-8")
+        blob = " ".join(l["text"].lower() for l in v["race"]["voiceover"]) + " " + social.lower()
+        for word in ("coffee", "beer", "wine", "pray", "god", "church", "christmas", "#shorts", "episode"):
+            self.assertNotIn(f" {word} ", f" {blob} ")
+        for head in ("TITLE", "CAPTION", "DESCRIPTION", "HASHTAGS", "PINNED COMMENT"):
+            self.assertIn(head, social)
+
+
+class VideoTwentyFourSameRiverTests(unittest.TestCase):
+    """#24 cg-same-river-claude (Meta Muse general reference upload Dec 25 2026): the two-person @heart41369 reference
+    DhIoX08zDbq adapted 1-to-1 at a reference-matched 78 s, convo set (fog-boat, on the water of the river beat)."""
+    ID = "cg-same-river-claude"
+
+    def test_reference_matched_one_to_one(self):
+        v = fixture(self.ID)
+        self.assertEqual(race_studio.runtime_failures(v), [])
+        r = v["race"]
+        self.assertEqual((r["set"], r["scene"], r["cup"]), ("convo", "fog-boat", "B"))
+        self.assertLessEqual(abs(r["seconds"] - v["reference"]["seconds"]), 3.0)
+        lines = r["voiceover"]
+        self.assertEqual(len(lines), 22)
+        self.assertTrue(all(a["speaker"] != b["speaker"] for a, b in zip(lines, lines[1:])))
+        self.assertLessEqual(max(len(l["text"].split()) for l in lines), 28)
+        self.assertIn("used to be", lines[0]["text"])
+        self.assertTrue(any("same river twice" in l["text"] for l in lines))
+        self.assertIn("proud of who you became", lines[-1]["text"])
+        self.assertGreaterEqual(r["seconds"] - (lines[-1]["at"] + lines[-1]["dur"]), 2.0)
+        self.assertTrue(r["music"]["official"])
+        self.assertEqual(race_studio.sip_failures(v), [])
+
+    def test_clean_social(self):
+        v = fixture(self.ID)
+        social = (ROOT / "config" / "social" / f"{self.ID}.txt").read_text(encoding="utf-8")
+        blob = " ".join(l["text"].lower() for l in v["race"]["voiceover"]) + " " + social.lower()
+        for word in ("coffee", "beer", "wine", "pray", "god", "church", "christmas", "healing", "#shorts", "episode"):
+            self.assertNotIn(f" {word} ", f" {blob} ")
+        for head in ("TITLE", "CAPTION", "DESCRIPTION", "HASHTAGS", "PINNED COMMENT"):
+            self.assertIn(head, social)
+
+
 class ConvoSceneSetTests(unittest.TestCase):
     """The "convo" set (#18+, owner VISUAL SPLIT, Dec 23 2026, 12:35 PM PKT): the 8 "Two Person Convo Scenes" backgrounds
     redrawn without silhouettes (Outdoor.tsx), the same seated stickman rig, CoachFlow in every scene, sips kept."""

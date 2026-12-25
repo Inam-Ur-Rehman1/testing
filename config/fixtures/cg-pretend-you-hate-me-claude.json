@@ -1,0 +1,1934 @@
+{
+  "id": "cg-pretend-you-hate-me-claude",
+  "template": "race",
+  "format": "race",
+  "voice": "kokoro",
+  "palette": "warm-amber",
+  "audio": "score-cg-pretend-you-hate-me-claude.mp3",
+  "title": "UNDERCOVER",
+  "original": {
+    "assigned_by": "meta muse FOR CLAUDE CODE upload Dec 25 6:13 AM PKT; Gemini 9:41 AM PKT sync Priority 1; owner NON-STOP delivery Dec 24 3:33 PM PKT",
+    "at": "2026-12-25T06:13+05:00",
+    "seconds": [
+      118,
+      122
+    ],
+    "standard": "owner Dec 22 2026 5:27 PM PKT: Peak 120 s two-person 6-act script, 20-24 alternating turns",
+    "adapted_from": {
+      "id": "DhVxOjaSwr5",
+      "platform": "instagram",
+      "creator": "@davi87dp",
+      "seconds": 77.97,
+      "note": "a one-person talking-head monologue; its beats (promise me, if someone talks bad about me, pretend you hate me so you get the details; don't waste the chance by defending my honor; put our friendship aside for about fifteen minutes and give the performance of your life; a practice line, I never really liked him either, beautiful, you're doing great; nod, look mildly disgusted, ask follow-up questions, bring up something irritating I actually do for credibility, I'll forgive you, we have a bigger objective; no vague summary: what exactly did they say, who started it, who agreed, who stayed suspiciously quiet; was my name brought up naturally or were they waiting for the chance; I need the whole transcript with facial expressions and pauses; especially the things I've allegedly done that I don't remember; a version of me out there far more active than I am, running conflicts across three friend groups, while I'm home eating pasta watching TV: where am I finding the time) are kept in order and rewritten as a two-person dialogue in our own words; the reference's speaker becomes the hero A and the friend who goes undercover answers as B"
+    }
+  },
+  "race": {
+    "layout": "cg-pretend-you-hate-me-claude",
+    "seconds": 120.0,
+    "header": "",
+    "finish": 115.0,
+    "prompt_at": 115.0,
+    "end_prompt": "",
+    "resets": [],
+    "racers": [
+      {
+        "name": "YOU",
+        "role": "steady",
+        "color": "150,150,155",
+        "winner": true
+      },
+      {
+        "name": "INNER VOICE",
+        "role": "steady",
+        "color": "20,20,24"
+      }
+    ],
+    "music": {
+      "seed": 2223,
+      "track": "score-cg-pretend-you-hate-me-claude.mp3",
+      "official": true
+    },
+    "sfx_pack": {
+      "swap": [
+        "soft-pop",
+        "chime",
+        "air-whoosh"
+      ]
+    },
+    "open_hit": 0,
+    "master_trim_db": 0.4,
+    "accent": [
+      "promise",
+      "details",
+      "honor",
+      "performance",
+      "disgusted",
+      "forgive",
+      "vague",
+      "quiet",
+      "transcript",
+      "version",
+      "pasta",
+      "time"
+    ],
+    "voiceover": [
+      {
+        "at": 0.4,
+        "speaker": "A",
+        "text": "Promise me something. If anyone starts talking bad about me, pretend you hate me too.",
+        "file": "pretend-hate-01.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "raise"
+        ],
+        "dur": 5.88,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "d6290b0da7b6",
+        "words": [
+          [
+            "Promise",
+            0.15,
+            0.525
+          ],
+          [
+            "me",
+            0.525,
+            0.688
+          ],
+          [
+            "something",
+            0.688,
+            1.55
+          ],
+          [
+            "If",
+            1.675,
+            1.887
+          ],
+          [
+            "anyone",
+            1.887,
+            2.25
+          ],
+          [
+            "starts",
+            2.25,
+            2.625
+          ],
+          [
+            "talking",
+            2.625,
+            3.05
+          ],
+          [
+            "bad",
+            3.05,
+            3.312
+          ],
+          [
+            "about",
+            3.312,
+            3.625
+          ],
+          [
+            "me",
+            3.625,
+            3.925
+          ],
+          [
+            "pretend",
+            4.025,
+            4.475
+          ],
+          [
+            "you",
+            4.475,
+            4.625
+          ],
+          [
+            "hate",
+            4.625,
+            4.862
+          ],
+          [
+            "me",
+            4.862,
+            5.05
+          ],
+          [
+            "too",
+            5.05,
+            5.7
+          ]
+        ]
+      },
+      {
+        "at": 6.75,
+        "speaker": "B",
+        "text": "Pretend I can't stand you? Why would I do that?",
+        "file": "pretend-hate-02.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 3.58,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "934ada986a9a",
+        "words": [
+          [
+            "Pretend",
+            0.15,
+            0.725
+          ],
+          [
+            "I",
+            0.725,
+            0.875
+          ],
+          [
+            "can't",
+            0.875,
+            1.125
+          ],
+          [
+            "stand",
+            1.125,
+            1.525
+          ],
+          [
+            "you",
+            1.525,
+            1.925
+          ],
+          [
+            "Why",
+            2.025,
+            2.25
+          ],
+          [
+            "would",
+            2.25,
+            2.388
+          ],
+          [
+            "I",
+            2.388,
+            2.538
+          ],
+          [
+            "do",
+            2.538,
+            2.75
+          ],
+          [
+            "that",
+            2.75,
+            3.4
+          ]
+        ]
+      },
+      {
+        "at": 10.81,
+        "speaker": "A",
+        "text": "So you get all the details. Please don't waste a perfect chance by defending my honor.",
+        "file": "pretend-hate-03.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 5.56,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ed19f5bd56b3",
+        "words": [
+          [
+            "So",
+            0.15,
+            0.25
+          ],
+          [
+            "you",
+            0.25,
+            0.375
+          ],
+          [
+            "get",
+            0.375,
+            0.575
+          ],
+          [
+            "all",
+            0.575,
+            0.825
+          ],
+          [
+            "the",
+            0.825,
+            0.925
+          ],
+          [
+            "details",
+            0.925,
+            1.9
+          ],
+          [
+            "Please",
+            2.037,
+            2.4
+          ],
+          [
+            "don't",
+            2.4,
+            2.6
+          ],
+          [
+            "waste",
+            2.6,
+            2.887
+          ],
+          [
+            "a",
+            2.887,
+            2.95
+          ],
+          [
+            "perfect",
+            2.95,
+            3.412
+          ],
+          [
+            "chance",
+            3.412,
+            3.8
+          ],
+          [
+            "by",
+            3.8,
+            3.975
+          ],
+          [
+            "defending",
+            3.975,
+            4.45
+          ],
+          [
+            "my",
+            4.45,
+            4.675
+          ],
+          [
+            "honor",
+            4.675,
+            5.375
+          ]
+        ]
+      },
+      {
+        "at": 16.85,
+        "speaker": "B",
+        "text": "You want me to just sit there and let them say it?",
+        "file": "pretend-hate-04.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 3.32,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "a01a8a408161",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.275
+          ],
+          [
+            "want",
+            0.275,
+            0.462
+          ],
+          [
+            "me",
+            0.462,
+            0.587
+          ],
+          [
+            "to",
+            0.587,
+            0.675
+          ],
+          [
+            "just",
+            0.675,
+            0.95
+          ],
+          [
+            "sit",
+            0.95,
+            1.225
+          ],
+          [
+            "there",
+            1.225,
+            1.75
+          ],
+          [
+            "and",
+            1.75,
+            1.9
+          ],
+          [
+            "let",
+            1.9,
+            2.1
+          ],
+          [
+            "them",
+            2.1,
+            2.325
+          ],
+          [
+            "say",
+            2.325,
+            2.637
+          ],
+          [
+            "it",
+            2.637,
+            3.125
+          ]
+        ]
+      },
+      {
+        "at": 20.65,
+        "speaker": "A",
+        "text": "For fifteen minutes, put our friendship aside and give the performance of your life.",
+        "file": "pretend-hate-05.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "raise"
+        ],
+        "dur": 5.04,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ef784304afe0",
+        "words": [
+          [
+            "For",
+            0.15,
+            0.287
+          ],
+          [
+            "fifteen",
+            0.287,
+            0.775
+          ],
+          [
+            "minutes",
+            0.775,
+            1.4
+          ],
+          [
+            "put",
+            1.5,
+            1.637
+          ],
+          [
+            "our",
+            1.637,
+            1.788
+          ],
+          [
+            "friendship",
+            1.788,
+            2.275
+          ],
+          [
+            "aside",
+            2.275,
+            2.8
+          ],
+          [
+            "and",
+            2.8,
+            2.925
+          ],
+          [
+            "give",
+            2.925,
+            3.137
+          ],
+          [
+            "the",
+            3.137,
+            3.225
+          ],
+          [
+            "performance",
+            3.225,
+            3.862
+          ],
+          [
+            "of",
+            3.862,
+            3.95
+          ],
+          [
+            "your",
+            3.95,
+            4.125
+          ],
+          [
+            "life",
+            4.125,
+            4.85
+          ]
+        ]
+      },
+      {
+        "at": 26.32,
+        "speaker": "B",
+        "text": "Fine. Let me try. Honestly, I've never really liked him either.",
+        "file": "pretend-hate-06.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookdown"
+        ],
+        "dur": 4.41,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "1f566e1fda10",
+        "words": [
+          [
+            "Fine",
+            0.15,
+            0.5
+          ],
+          [
+            "Let",
+            0.55,
+            0.688
+          ],
+          [
+            "me",
+            0.688,
+            0.838
+          ],
+          [
+            "try",
+            0.838,
+            1.45
+          ],
+          [
+            "Honestly",
+            1.612,
+            2.275
+          ],
+          [
+            "I've",
+            2.375,
+            2.575
+          ],
+          [
+            "never",
+            2.575,
+            2.85
+          ],
+          [
+            "really",
+            2.85,
+            3.175
+          ],
+          [
+            "liked",
+            3.175,
+            3.413
+          ],
+          [
+            "him",
+            3.413,
+            3.575
+          ],
+          [
+            "either",
+            3.575,
+            4.225
+          ]
+        ]
+      },
+      {
+        "at": 31.21,
+        "speaker": "A",
+        "text": "Beautiful. You're doing great. Now we're getting somewhere.",
+        "file": "pretend-hate-07.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 3.66,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b95792826969",
+        "words": [
+          [
+            "Beautiful",
+            0.15,
+            0.65
+          ],
+          [
+            "You're",
+            0.7,
+            0.875
+          ],
+          [
+            "doing",
+            0.875,
+            1.188
+          ],
+          [
+            "great",
+            1.188,
+            1.75
+          ],
+          [
+            "Now",
+            1.887,
+            2.15
+          ],
+          [
+            "we're",
+            2.15,
+            2.3
+          ],
+          [
+            "getting",
+            2.3,
+            2.663
+          ],
+          [
+            "somewhere",
+            2.663,
+            3.475
+          ]
+        ]
+      },
+      {
+        "at": 35.35,
+        "speaker": "B",
+        "text": "What do I do while they talk? Just stand there?",
+        "file": "pretend-hate-08.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 3.29,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "eb68924b0af5",
+        "words": [
+          [
+            "What",
+            0.15,
+            0.263
+          ],
+          [
+            "do",
+            0.263,
+            0.388
+          ],
+          [
+            "I",
+            0.388,
+            0.5
+          ],
+          [
+            "do",
+            0.5,
+            0.675
+          ],
+          [
+            "while",
+            0.675,
+            0.925
+          ],
+          [
+            "they",
+            0.925,
+            1.137
+          ],
+          [
+            "talk",
+            1.137,
+            1.7
+          ],
+          [
+            "Just",
+            1.8,
+            2.012
+          ],
+          [
+            "stand",
+            2.012,
+            2.425
+          ],
+          [
+            "there",
+            2.425,
+            3.1
+          ]
+        ]
+      },
+      {
+        "at": 39.12,
+        "speaker": "A",
+        "text": "Nod now and then. Look a little disgusted. Ask follow-up questions, like you really care.",
+        "file": "pretend-hate-09.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 5.96,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "f77a3537695e",
+        "words": [
+          [
+            "Nod",
+            0.15,
+            0.45
+          ],
+          [
+            "now",
+            0.45,
+            0.75
+          ],
+          [
+            "and",
+            0.75,
+            0.875
+          ],
+          [
+            "then",
+            0.875,
+            1.45
+          ],
+          [
+            "Look",
+            1.55,
+            1.712
+          ],
+          [
+            "a",
+            1.712,
+            1.775
+          ],
+          [
+            "little",
+            1.775,
+            2.025
+          ],
+          [
+            "disgusted",
+            2.025,
+            2.9
+          ],
+          [
+            "Ask",
+            3.038,
+            3.337
+          ],
+          [
+            "follow-up",
+            3.337,
+            3.875
+          ],
+          [
+            "questions",
+            3.875,
+            4.4
+          ],
+          [
+            "like",
+            4.438,
+            4.625
+          ],
+          [
+            "you",
+            4.625,
+            4.75
+          ],
+          [
+            "really",
+            4.75,
+            5.037
+          ],
+          [
+            "care",
+            5.037,
+            5.775
+          ]
+        ]
+      },
+      {
+        "at": 45.56,
+        "speaker": "B",
+        "text": "And if they start to get suspicious of me?",
+        "file": "pretend-hate-10.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 3.24,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "cd1e0fcc1bab",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.3
+          ],
+          [
+            "if",
+            0.3,
+            0.45
+          ],
+          [
+            "they",
+            0.45,
+            0.637
+          ],
+          [
+            "start",
+            0.637,
+            1.262
+          ],
+          [
+            "to",
+            1.262,
+            1.4
+          ],
+          [
+            "get",
+            1.4,
+            1.6
+          ],
+          [
+            "suspicious",
+            1.6,
+            2.3
+          ],
+          [
+            "of",
+            2.3,
+            2.45
+          ],
+          [
+            "me",
+            2.45,
+            3.05
+          ]
+        ]
+      },
+      {
+        "at": 49.28,
+        "speaker": "A",
+        "text": "Bring up something annoying I actually do. It builds trust. I'll forgive you later.",
+        "file": "pretend-hate-11.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 5.51,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c7dc6024e9ff",
+        "words": [
+          [
+            "Bring",
+            0.15,
+            0.312
+          ],
+          [
+            "up",
+            0.312,
+            0.475
+          ],
+          [
+            "something",
+            0.475,
+            0.825
+          ],
+          [
+            "annoying",
+            0.825,
+            1.275
+          ],
+          [
+            "I",
+            1.275,
+            1.438
+          ],
+          [
+            "actually",
+            1.438,
+            1.912
+          ],
+          [
+            "do",
+            1.912,
+            2.375
+          ],
+          [
+            "It",
+            2.5,
+            2.675
+          ],
+          [
+            "builds",
+            2.675,
+            3.062
+          ],
+          [
+            "trust",
+            3.062,
+            3.725
+          ],
+          [
+            "I'll",
+            3.85,
+            4.05
+          ],
+          [
+            "forgive",
+            4.05,
+            4.425
+          ],
+          [
+            "you",
+            4.425,
+            4.587
+          ],
+          [
+            "later",
+            4.587,
+            5.325
+          ]
+        ]
+      },
+      {
+        "at": 55.27,
+        "speaker": "B",
+        "text": "Something annoying you actually do. That list is long.",
+        "file": "pretend-hate-12.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.08,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "4d6f517de96b",
+        "words": [
+          [
+            "Something",
+            0.15,
+            0.575
+          ],
+          [
+            "annoying",
+            0.575,
+            1.025
+          ],
+          [
+            "you",
+            1.025,
+            1.262
+          ],
+          [
+            "actually",
+            1.262,
+            1.787
+          ],
+          [
+            "do",
+            1.787,
+            2.275
+          ],
+          [
+            "That",
+            2.375,
+            2.65
+          ],
+          [
+            "list",
+            2.65,
+            2.962
+          ],
+          [
+            "is",
+            2.962,
+            3.137
+          ],
+          [
+            "long",
+            3.137,
+            3.875
+          ]
+        ]
+      },
+      {
+        "at": 59.83,
+        "speaker": "A",
+        "text": "Pick one. We have a bigger goal here. And don't come back with some vague summary.",
+        "file": "pretend-hate-13.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "raise"
+        ],
+        "dur": 5.09,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7fb2f1d21f92",
+        "words": [
+          [
+            "Pick",
+            0.15,
+            0.412
+          ],
+          [
+            "one",
+            0.412,
+            0.85
+          ],
+          [
+            "We",
+            0.925,
+            1.05
+          ],
+          [
+            "have",
+            1.05,
+            1.212
+          ],
+          [
+            "a",
+            1.212,
+            1.312
+          ],
+          [
+            "bigger",
+            1.312,
+            1.65
+          ],
+          [
+            "goal",
+            1.65,
+            1.925
+          ],
+          [
+            "here",
+            1.925,
+            2.425
+          ],
+          [
+            "And",
+            2.525,
+            2.663
+          ],
+          [
+            "don't",
+            2.663,
+            2.875
+          ],
+          [
+            "come",
+            2.875,
+            3.1
+          ],
+          [
+            "back",
+            3.1,
+            3.363
+          ],
+          [
+            "with",
+            3.363,
+            3.525
+          ],
+          [
+            "some",
+            3.525,
+            3.738
+          ],
+          [
+            "vague",
+            3.738,
+            4.112
+          ],
+          [
+            "summary",
+            4.112,
+            4.9
+          ]
+        ]
+      },
+      {
+        "at": 65.4,
+        "speaker": "B",
+        "text": "What's wrong with, they were talking about you?",
+        "file": "pretend-hate-14.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 3.08,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "7d8a28e55b41",
+        "words": [
+          [
+            "What's",
+            0.15,
+            0.437
+          ],
+          [
+            "wrong",
+            0.437,
+            0.775
+          ],
+          [
+            "with",
+            0.775,
+            1.225
+          ],
+          [
+            "they",
+            1.325,
+            1.463
+          ],
+          [
+            "were",
+            1.463,
+            1.575
+          ],
+          [
+            "talking",
+            1.575,
+            1.975
+          ],
+          [
+            "about",
+            1.975,
+            2.312
+          ],
+          [
+            "you",
+            2.312,
+            2.9
+          ]
+        ]
+      },
+      {
+        "at": 68.96,
+        "speaker": "A",
+        "text": "Everything. What did they say, exactly? Who started it? Who agreed? Who stayed suspiciously quiet?",
+        "file": "pretend-hate-15.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "calm"
+        ],
+        "dur": 6.61,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "b7b2a9accb46",
+        "words": [
+          [
+            "Everything",
+            0.15,
+            0.65
+          ],
+          [
+            "What",
+            0.7,
+            0.838
+          ],
+          [
+            "did",
+            0.838,
+            0.963
+          ],
+          [
+            "they",
+            0.963,
+            1.15
+          ],
+          [
+            "say",
+            1.15,
+            1.425
+          ],
+          [
+            "exactly",
+            1.475,
+            2.3
+          ],
+          [
+            "Who",
+            2.4,
+            2.562
+          ],
+          [
+            "started",
+            2.562,
+            3.0
+          ],
+          [
+            "it",
+            3.0,
+            3.15
+          ],
+          [
+            "Who",
+            3.225,
+            3.4
+          ],
+          [
+            "agreed",
+            3.4,
+            4.175
+          ],
+          [
+            "Who",
+            4.3,
+            4.487
+          ],
+          [
+            "stayed",
+            4.487,
+            4.9
+          ],
+          [
+            "suspiciously",
+            4.9,
+            5.612
+          ],
+          [
+            "quiet",
+            5.612,
+            6.425
+          ]
+        ]
+      },
+      {
+        "at": 76.04,
+        "speaker": "B",
+        "text": "You want me to take notes on who stayed quiet?",
+        "file": "pretend-hate-16.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 3.34,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "c3d0d2c99c5d",
+        "words": [
+          [
+            "You",
+            0.15,
+            0.263
+          ],
+          [
+            "want",
+            0.263,
+            0.412
+          ],
+          [
+            "me",
+            0.412,
+            0.538
+          ],
+          [
+            "to",
+            0.538,
+            0.625
+          ],
+          [
+            "take",
+            0.625,
+            0.875
+          ],
+          [
+            "notes",
+            0.875,
+            1.538
+          ],
+          [
+            "on",
+            1.538,
+            1.725
+          ],
+          [
+            "who",
+            1.725,
+            1.913
+          ],
+          [
+            "stayed",
+            1.913,
+            2.312
+          ],
+          [
+            "quiet",
+            2.312,
+            3.15
+          ]
+        ]
+      },
+      {
+        "at": 79.86,
+        "speaker": "A",
+        "text": "Yes. Was my name brought up naturally, or were they waiting for a chance? I need the whole transcript.",
+        "file": "pretend-hate-17.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "raise"
+        ],
+        "pause_after": 0.8,
+        "dur": 6.4,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "6cf302e83a65",
+        "words": [
+          [
+            "Yes",
+            0.15,
+            0.6
+          ],
+          [
+            "Was",
+            0.675,
+            0.825
+          ],
+          [
+            "my",
+            0.825,
+            1.0
+          ],
+          [
+            "name",
+            1.0,
+            1.35
+          ],
+          [
+            "brought",
+            1.35,
+            1.562
+          ],
+          [
+            "up",
+            1.562,
+            1.75
+          ],
+          [
+            "naturally",
+            1.75,
+            2.35
+          ],
+          [
+            "or",
+            2.425,
+            2.538
+          ],
+          [
+            "were",
+            2.538,
+            2.65
+          ],
+          [
+            "they",
+            2.65,
+            2.837
+          ],
+          [
+            "waiting",
+            2.837,
+            3.25
+          ],
+          [
+            "for",
+            3.25,
+            3.362
+          ],
+          [
+            "a",
+            3.362,
+            3.462
+          ],
+          [
+            "chance",
+            3.462,
+            4.25
+          ],
+          [
+            "I",
+            4.4,
+            4.55
+          ],
+          [
+            "need",
+            4.55,
+            4.737
+          ],
+          [
+            "the",
+            4.737,
+            4.825
+          ],
+          [
+            "whole",
+            4.825,
+            5.088
+          ],
+          [
+            "transcript",
+            5.088,
+            6.2
+          ]
+        ]
+      },
+      {
+        "at": 87.54,
+        "speaker": "B",
+        "text": "Even their facial expressions?",
+        "file": "pretend-hate-18.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 2.64,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "dffca576916a",
+        "words": [
+          [
+            "Even",
+            0.15,
+            0.45
+          ],
+          [
+            "their",
+            0.45,
+            0.688
+          ],
+          [
+            "facial",
+            0.688,
+            1.288
+          ],
+          [
+            "expressions",
+            1.288,
+            2.45
+          ]
+        ]
+      },
+      {
+        "at": 90.66,
+        "speaker": "A",
+        "text": "Facial expressions. Every unnecessary pause. And the things I've supposedly done that I don't remember doing.",
+        "file": "pretend-hate-19.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 7.52,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "77b4d002b4a7",
+        "words": [
+          [
+            "Facial",
+            0.15,
+            0.575
+          ],
+          [
+            "expressions",
+            0.575,
+            1.625
+          ],
+          [
+            "Every",
+            1.762,
+            2.163
+          ],
+          [
+            "unnecessary",
+            2.163,
+            3.038
+          ],
+          [
+            "pause",
+            3.038,
+            3.775
+          ],
+          [
+            "And",
+            3.875,
+            4.013
+          ],
+          [
+            "the",
+            4.013,
+            4.113
+          ],
+          [
+            "things",
+            4.113,
+            4.388
+          ],
+          [
+            "I've",
+            4.388,
+            4.575
+          ],
+          [
+            "supposedly",
+            4.575,
+            5.263
+          ],
+          [
+            "done",
+            5.263,
+            5.6
+          ],
+          [
+            "that",
+            5.6,
+            5.738
+          ],
+          [
+            "I",
+            5.738,
+            5.875
+          ],
+          [
+            "don't",
+            5.875,
+            6.1
+          ],
+          [
+            "remember",
+            6.1,
+            6.588
+          ],
+          [
+            "doing",
+            6.588,
+            7.325
+          ]
+        ]
+      },
+      {
+        "at": 98.66,
+        "speaker": "B",
+        "text": "Wait. What have you supposedly done?",
+        "file": "pretend-hate-20.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "protest"
+        ],
+        "dur": 2.59,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "580147200067",
+        "words": [
+          [
+            "Wait",
+            0.15,
+            0.525
+          ],
+          [
+            "What",
+            0.575,
+            0.713
+          ],
+          [
+            "have",
+            0.713,
+            0.85
+          ],
+          [
+            "you",
+            0.85,
+            0.975
+          ],
+          [
+            "supposedly",
+            0.975,
+            1.712
+          ],
+          [
+            "done",
+            1.712,
+            2.4
+          ]
+        ]
+      },
+      {
+        "at": 101.88,
+        "speaker": "A",
+        "text": "Apparently there's a version of me out there who's way busier than I am. Running drama across three friend groups.",
+        "file": "pretend-hate-21.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "sigh"
+        ],
+        "dur": 7.16,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "f301f34bb29c",
+        "words": [
+          [
+            "Apparently",
+            0.15,
+            0.725
+          ],
+          [
+            "there's",
+            0.725,
+            0.938
+          ],
+          [
+            "a",
+            0.938,
+            1.038
+          ],
+          [
+            "version",
+            1.038,
+            1.413
+          ],
+          [
+            "of",
+            1.413,
+            1.5
+          ],
+          [
+            "me",
+            1.5,
+            1.675
+          ],
+          [
+            "out",
+            1.675,
+            1.9
+          ],
+          [
+            "there",
+            1.9,
+            2.175
+          ],
+          [
+            "who's",
+            2.175,
+            2.375
+          ],
+          [
+            "way",
+            2.375,
+            2.612
+          ],
+          [
+            "busier",
+            2.612,
+            3.1
+          ],
+          [
+            "than",
+            3.1,
+            3.225
+          ],
+          [
+            "I",
+            3.225,
+            3.5
+          ],
+          [
+            "am",
+            3.5,
+            4.075
+          ],
+          [
+            "Running",
+            4.212,
+            4.587
+          ],
+          [
+            "drama",
+            4.587,
+            5.1
+          ],
+          [
+            "across",
+            5.1,
+            5.525
+          ],
+          [
+            "three",
+            5.525,
+            5.862
+          ],
+          [
+            "friend",
+            5.862,
+            6.212
+          ],
+          [
+            "groups",
+            6.212,
+            6.975
+          ]
+        ]
+      },
+      {
+        "at": 109.63,
+        "speaker": "B",
+        "text": "And where's the real you while all that happens?",
+        "file": "pretend-hate-22.mp3",
+        "voice": "bm_george",
+        "speed": 1.0,
+        "voice_name": "Kokoro George",
+        "gain": 3.0,
+        "acts": [
+          "lookup"
+        ],
+        "dur": 3.11,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "ff0090783eda",
+        "words": [
+          [
+            "And",
+            0.15,
+            0.3
+          ],
+          [
+            "where's",
+            0.3,
+            0.575
+          ],
+          [
+            "the",
+            0.575,
+            0.712
+          ],
+          [
+            "real",
+            0.712,
+            1.062
+          ],
+          [
+            "you",
+            1.062,
+            1.425
+          ],
+          [
+            "while",
+            1.425,
+            1.65
+          ],
+          [
+            "all",
+            1.65,
+            1.875
+          ],
+          [
+            "that",
+            1.875,
+            2.075
+          ],
+          [
+            "happens",
+            2.075,
+            2.925
+          ]
+        ]
+      },
+      {
+        "at": 113.22,
+        "speaker": "A",
+        "text": "At home, eating pasta, watching TV. Where am I finding the time?",
+        "file": "pretend-hate-23.mp3",
+        "voice": "am_michael",
+        "speed": 1.04,
+        "voice_name": "Kokoro Michael",
+        "gain": 3.0,
+        "acts": [
+          "smile"
+        ],
+        "dur": 4.78,
+        "model": "kokoro-82m",
+        "licence": "commercial:apache-2.0",
+        "hash": "791c9321aa96",
+        "words": [
+          [
+            "At",
+            0.15,
+            0.287
+          ],
+          [
+            "home",
+            0.287,
+            0.675
+          ],
+          [
+            "eating",
+            0.725,
+            1.025
+          ],
+          [
+            "pasta",
+            1.025,
+            1.5
+          ],
+          [
+            "watching",
+            1.575,
+            2.012
+          ],
+          [
+            "TV",
+            2.012,
+            2.75
+          ],
+          [
+            "Where",
+            2.912,
+            3.112
+          ],
+          [
+            "am",
+            3.112,
+            3.212
+          ],
+          [
+            "I",
+            3.212,
+            3.362
+          ],
+          [
+            "finding",
+            3.362,
+            3.762
+          ],
+          [
+            "the",
+            3.762,
+            3.862
+          ],
+          [
+            "time",
+            3.862,
+            4.6
+          ]
+        ]
+      }
+    ],
+    "set": "convo",
+    "scene": "unfinished-bridge",
+    "cup": "A",
+    "sip_lines": [
+      16
+    ],
+    "sips": [
+      76.39
+    ]
+  },
+  "seo_title": "Why I Need My Best Friend to Pretend They Hate Me",
+  "pinned_comment": "Would you go undercover for your best friend?",
+  "scenes": [],
+  "hashtags": [
+    "#friendship",
+    "#funny",
+    "#relatable"
+  ],
+  "upload_meta": {
+    "title": "Why I Need My Best Friend to Pretend They Hate Me",
+    "description": "A friend gets the strangest request: if anyone talks bad about you, play along and bring back every detail. #friendship #funny #relatable",
+    "tags": [
+      "friendship",
+      "funny",
+      "relatable",
+      "gossip"
+    ],
+    "pinned_comment": "Would you go undercover for your best friend?"
+  },
+  "description": "A friend gets the strangest request: if anyone talks bad about you, play along and bring back every detail. #friendship #funny #relatable"
+}

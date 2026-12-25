@@ -675,6 +675,30 @@
       "attribution_required": false,
       "sha256": "353702b29bf9387cd71647529e5b9bd039fa28edcb739fa482652236bc374669",
       "arrangement": "CoachFlow Official.mp3 (113.18 s) x1 with 1 s equal-power cross-fades, trimmed to 85.0 s, 1 s fade-in, 1.5 s fade-out; locked shared bed (owner, Dec 22 2026, 6:23 PM PKT)"
+    },
+    {
+      "file": "score-cg-same-river-claude.mp3",
+      "source": "owner:coachflow-official",
+      "licence": "owner:coachflow-official",
+      "official_sha256": "436b3bed4173cb373cba2fe07624cbda9b2b1a64c8a0cd35a6b3a543567bb730",
+      "seconds": 78.0,
+      "music_length_ms": 78000,
+      "instrumental": true,
+      "attribution_required": false,
+      "sha256": "c0a65b3d45b28be795292228ab303ff7ff15d6136d9fbcfe06d061c7d626793d",
+      "arrangement": "CoachFlow Official.mp3 (113.18 s) x1 with 1 s equal-power cross-fades, trimmed to 78.0 s, 1 s fade-in, 1.5 s fade-out; locked shared bed (owner, Dec 22 2026, 6:23 PM PKT)"
+    },
+    {
+      "file": "score-cg-pretend-you-hate-me-claude.mp3",
+      "source": "owner:coachflow-official",
+      "licence": "owner:coachflow-official",
+      "official_sha256": "436b3bed4173cb373cba2fe07624cbda9b2b1a64c8a0cd35a6b3a543567bb730",
+      "seconds": 120.0,
+      "music_length_ms": 120000,
+      "instrumental": true,
+      "attribution_required": false,
+      "sha256": "b756da81ea591d4a650b1e24afe6710a90fefefec1d81ff25614836fd2b7b3ee",
+      "arrangement": "CoachFlow Official.mp3 (113.18 s) x2 with 1 s equal-power cross-fades, trimmed to 120.0 s, 1 s fade-in, 1.5 s fade-out; locked shared bed (owner, Dec 22 2026, 6:23 PM PKT)"
     }
   ],
   "sfx": [

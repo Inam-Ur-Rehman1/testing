@@ -1,0 +1,122 @@
+{
+  "id": "cg-pretend-you-hate-me-claude",
+  "source": "per-clip",
+  "model": "faster-whisper small.en int8",
+  "scenes": [
+    {
+      "scene_id": "01",
+      "speaker": "A",
+      "text": "Promise me something if anyone starts talking bad about me pretend you hate me, too"
+    },
+    {
+      "scene_id": "02",
+      "speaker": "B",
+      "text": "Pretend I can't stand you, why would I do that?"
+    },
+    {
+      "scene_id": "03",
+      "speaker": "A",
+      "text": "So you get all the details. Please don't waste a perfect chance by defending my honor."
+    },
+    {
+      "scene_id": "04",
+      "speaker": "B",
+      "text": "You want me to just sit there and let them say it."
+    },
+    {
+      "scene_id": "05",
+      "speaker": "A",
+      "text": "For 15 minutes, put our friendship aside and give the performance of your life."
+    },
+    {
+      "scene_id": "06",
+      "speaker": "B",
+      "text": "Fine, let me try. Honestly, I've never really liked him either."
+    },
+    {
+      "scene_id": "07",
+      "speaker": "A",
+      "text": "Beautiful, you're doing great. Now we're getting somewhere."
+    },
+    {
+      "scene_id": "08",
+      "speaker": "B",
+      "text": "What do I do while they talk? Just stand there."
+    },
+    {
+      "scene_id": "09",
+      "speaker": "A",
+      "text": "Nod now and then. Look a little disgusted. Ask follow-up questions like you really care."
+    },
+    {
+      "scene_id": "10",
+      "speaker": "B",
+      "text": "and if they start to get suspicious of me."
+    },
+    {
+      "scene_id": "11",
+      "speaker": "A",
+      "text": "Bring up something annoying I actually do. It builds trust. I'll forgive you later."
+    },
+    {
+      "scene_id": "12",
+      "speaker": "B",
+      "text": "Something annoying you actually do. That list is long."
+    },
+    {
+      "scene_id": "13",
+      "speaker": "A",
+      "text": "Pick one, we have a bigger goal here, and don't come back with some vague summary."
+    },
+    {
+      "scene_id": "14",
+      "speaker": "B",
+      "text": "What's wrong with they were talking about you?"
+    },
+    {
+      "scene_id": "15",
+      "speaker": "A",
+      "text": "Everything what did they say exactly who started it who agreed who stayed suspiciously quiet"
+    },
+    {
+      "scene_id": "16",
+      "speaker": "B",
+      "text": "You want me to take notes on who stayed quiet."
+    },
+    {
+      "scene_id": "17",
+      "speaker": "A",
+      "text": "Yes, was my name brought up naturally or were they waiting for a chance? I need the whole transcript."
+    },
+    {
+      "scene_id": "18",
+      "speaker": "B",
+      "text": "even their facial expressions."
+    },
+    {
+      "scene_id": "19",
+      "speaker": "A",
+      "text": "facial expressions, every unnecessary pause, and the things I've supposedly done that I don't remember doing."
+    },
+    {
+      "scene_id": "20",
+      "speaker": "B",
+      "text": "Wait, what have you supposedly done?"
+    },
+    {
+      "scene_id": "21",
+      "speaker": "A",
+      "text": "Apparently, there's a version of me out there who's way busier than I am, running drama across three friend groups."
+    },
+    {
+      "scene_id": "22",
+      "speaker": "B",
+      "text": "And where's the real you while all that happens?"
+    },
+    {
+      "scene_id": "23",
+      "speaker": "A",
+      "text": "At home eating pasta, watching TV, where am I finding the time?"
+    }
+  ]
+}
