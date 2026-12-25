@@ -2034,6 +2034,25 @@
       "slot": "20270108-22",
       "source": "daily",
       "pinned_fixture": "config/fixtures/cg-hour-away-claude.json"
+    },
+    {
+      "key": "cg-pretend-you-hate-me-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-pretend-you-hate-me-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-pretend-you-hate-me-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-pretend-you-hate-me-claude",
+      "date": "2027-01-12",
+      "slot": "20270112-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-pretend-you-hate-me-claude.json"
     }
   ]
 }
