@@ -1901,6 +1901,139 @@
       "slot": "20270104-22",
       "source": "daily",
       "pinned_fixture": "config/fixtures/cg-one-clear-sentence-claude.json"
+    },
+    {
+      "key": "cg-four-hours-left-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-four-hours-left-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-four-hours-left-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-four-hours-left-claude",
+      "date": "2027-01-05",
+      "slot": "20270105-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-four-hours-left-claude.json"
+    },
+    {
+      "key": "cg-empty-page-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-empty-page-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-empty-page-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-empty-page-claude",
+      "date": "2027-01-09",
+      "slot": "20270109-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-empty-page-claude.json"
+    },
+    {
+      "key": "cg-six-times-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-six-times-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-six-times-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-six-times-claude",
+      "date": "2027-01-06",
+      "slot": "20270106-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-six-times-claude.json"
+    },
+    {
+      "key": "cg-moon-light-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-moon-light-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-moon-light-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-moon-light-claude",
+      "date": "2027-01-10",
+      "slot": "20270110-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-moon-light-claude.json"
+    },
+    {
+      "key": "cg-long-story-short-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-long-story-short-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-long-story-short-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-long-story-short-claude",
+      "date": "2027-01-07",
+      "slot": "20270107-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-long-story-short-claude.json"
+    },
+    {
+      "key": "cg-never-left-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-never-left-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-never-left-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-never-left-claude",
+      "date": "2027-01-11",
+      "slot": "20270111-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-never-left-claude.json"
+    },
+    {
+      "key": "cg-hour-away-claude:YOU|INNER VOICE",
+      "format": "race",
+      "layout": "cg-hour-away-claude",
+      "racers": [
+        "YOU",
+        "INNER VOICE"
+      ],
+      "winner": "YOU",
+      "spotlight_palette": "warm-amber",
+      "music": "score-cg-hour-away-claude.mp3",
+      "extra": 0,
+      "variety": "fixture",
+      "video_id": "cg-hour-away-claude",
+      "date": "2027-01-08",
+      "slot": "20270108-22",
+      "source": "daily",
+      "pinned_fixture": "config/fixtures/cg-hour-away-claude.json"
     }
   ]
 }
