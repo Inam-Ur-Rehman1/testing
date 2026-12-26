@@ -1,0 +1,146 @@
+{
+  "slug": "cg-shape-of-red-a3",
+  "title": "The Shape of Red",
+  "description": "A photographer tells his friend what the judges missed in a prizewinning photograph. #Photography #Friendship #ShortFilm",
+  "brand_watermark": "",
+  "dialogue": [
+    {
+      "turn": 1,
+      "speaker": "A",
+      "text": "I won a prize for a red coat I thought was brown.",
+      "sfx": ""
+    },
+    {
+      "turn": 2,
+      "speaker": "B",
+      "text": "Wait, that picture of your mother crossing the street in the rain?",
+      "sfx": ""
+    },
+    {
+      "turn": 3,
+      "speaker": "A",
+      "text": "The judge spent five minutes talking about my brilliant use of red.",
+      "sfx": ""
+    },
+    {
+      "turn": 4,
+      "speaker": "B",
+      "text": "And you stood up there smiling like you planned the whole thing.",
+      "sfx": ""
+    },
+    {
+      "turn": 5,
+      "speaker": "A",
+      "text": "I even wrote down what he said in case somebody asked me later.",
+      "sfx": ""
+    },
+    {
+      "turn": 6,
+      "speaker": "B",
+      "text": "How long have you known you see colors differently from the rest of us?",
+      "sfx": ""
+    },
+    {
+      "turn": 7,
+      "speaker": "A",
+      "text": "Since kindergarten. I painted the leaves brown and the teacher asked why.",
+      "sfx": ""
+    },
+    {
+      "turn": 8,
+      "speaker": "B",
+      "text": "Let me guess. You told her it was a picture of October.",
+      "sfx": ""
+    },
+    {
+      "turn": 9,
+      "speaker": "A",
+      "text": "I painted October for six years. Even the birthday cards had falling leaves.",
+      "sfx": ""
+    },
+    {
+      "turn": 10,
+      "speaker": "B",
+      "text": "Is that why you turned down the job at the local paper?",
+      "sfx": ""
+    },
+    {
+      "turn": 11,
+      "speaker": "A",
+      "text": "They wanted somebody who could spot a good picture in a crowd.",
+      "sfx": ""
+    },
+    {
+      "turn": 12,
+      "speaker": "B",
+      "text": "You found your mother in a crowd of people carrying identical black umbrellas.",
+      "sfx": ""
+    },
+    {
+      "turn": 13,
+      "speaker": "A",
+      "text": "I had no idea she was there until I saw her hand.",
+      "sfx": ""
+    },
+    {
+      "turn": 14,
+      "speaker": "B",
+      "text": "What could you possibly see from the other side of that street?",
+      "sfx": ""
+    },
+    {
+      "turn": 15,
+      "speaker": "A",
+      "text": "She always holds an umbrella with her little finger sticking straight out.",
+      "sfx": "Water sip 75.35\u201375.75"
+    },
+    {
+      "turn": 16,
+      "speaker": "B",
+      "text": "I remember that. She used to drink her coffee the same way.",
+      "sfx": ""
+    },
+    {
+      "turn": 17,
+      "speaker": "A",
+      "text": "I took the picture because that little finger made me feel like I was home.",
+      "sfx": ""
+    },
+    {
+      "turn": 18,
+      "speaker": "B",
+      "text": "Did you ever show her the version you printed in black and white?",
+      "sfx": ""
+    },
+    {
+      "turn": 19,
+      "speaker": "A",
+      "text": "I put it in a drawer the night I won the prize.",
+      "sfx": ""
+    },
+    {
+      "turn": 20,
+      "speaker": "B",
+      "text": "Turn on the light under that print. Look at the people behind her.",
+      "sfx": "Light switch 101.40"
+    },
+    {
+      "turn": 21,
+      "speaker": "A",
+      "text": "Every single person has both hands wrapped around the handle except my mother.",
+      "sfx": "Brightness switch 104.24"
+    },
+    {
+      "turn": 22,
+      "speaker": "B",
+      "text": "Now tell me what you would write about that picture for the paper.",
+      "sfx": ""
+    },
+    {
+      "turn": 23,
+      "speaker": "A",
+      "text": "I could pick my mother out of a crowd with one finger.",
+      "sfx": ""
+    }
+  ]
+}
