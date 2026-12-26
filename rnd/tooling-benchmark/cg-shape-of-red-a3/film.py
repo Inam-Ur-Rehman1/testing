@@ -72,20 +72,40 @@ def photo(x,y,s):
     for i in range(50):
         u=(i*59)%124-60;v=(i*21)%52+5
         line(u,v,u-3,v+9,.6,'fff5de',.7)
-    for u,v,k in [(-49,30,.55),(47,27,.59),(-29,39,.62),(30,37,.65),(0,28,1)]:
+    # Outer pairs recede behind the central figure. Palms wrap the shaft,
+    # knuckles cross it, and a sliver of background separates the two wrists.
+    for u,v,k in [(-50,26,.55),(49,25,.56),(-32,39,.69),(34,38,.70),(0,24,1.28)]:
         c.save();c.translate(u,v);c.scale(k,k)
-        c.arc(0,0,28,pi,2*pi);color('19151e');c.fill()
-        line(1,-3,1,40,1.6,'0d1018')
-        dot(-9,8,7,'25202a')
-        line(-10,19,-10,(55-v+28)/k-9,17,'39313a' if u else 'f6e7d8')
-        line(-13,20,-10,36,7,'27202c');line(-10,36,1,23,6,'27202c')
-        dot(1,22,4,'16141c')
-        if u==0:
-            line(2,25,11,29,2.1,"16141c");dot(11,29,1.05,"16141c")
-            for k in range(3):line(-1,19+k*2,5,19+k*2,1.6,"16141c")
-            line(-14,15,-9,22,2,"685e60");line(-9,22,-5,15,2,"685e60")
-        else:
-            dot(1,15,4,"16141c");line(-6,28,1,15,5,"27202c")
+        ink='221e28'
+        c.set_line_cap(ca.LINE_CAP_ROUND)
+        c.save();c.scale(1,.63);c.arc(0,0,23,pi,2*pi);c.restore();color('19151e');c.fill()
+        line(3,-3,3,36,1.25,'0d1018')
+        c.arc(5.5,36,2.5,0,pi);c.stroke()
+        dot(-10,8,6,ink)
+        line(-10,12,-10,17,4,ink)
+        coat='655b62' if u else 'f6e7d8'
+        box(-17,16,14,(83-v)/k-16,coat)
+        c.arc(-10,19,7,pi,2*pi);color(coat);c.fill()
+        line(-14,14,-10,20,1.6,'94878a');line(-10,20,-6,14,1.6,'94878a')
+        def grip(y,pinky=False):
+            # Three flexed fingers, visible thumb and a separate tapered little finger.
+            dot(1,y,3.1,ink)
+            line(-1,y-.6,1.6,y-3.5,1.65,ink)
+            for j,w in enumerate([4.6,5.1,4.7] if pinky else [4.6,5.1,4.7,4.1]):
+                h=y-2.4+j*1.55
+                line(1.2,h,w,h+.2,1.32,ink)
+                if j:line(2,h-.73,w-.1,h-.53,.28,'b5a7a0')
+            if pinky:
+                c.move_to(.2,y+1.5)
+                c.curve_to(2,y+1,3,y+3.3,5,y+3.6)
+                c.curve_to(6,y+3.9,7.4,y+3.2,7.6,y+4)
+                c.curve_to(7.9,y+5.2,5.4,y+5.1,4.4,y+5)
+                c.line_to(0,y+3);c.close_path();color(ink);c.fill()
+        if u:
+            line(-6,18,-4,22,4,ink);line(-4,22,1,14,3.7,ink)
+            grip(14)
+        line(-13,19,-9,34,5,ink);line(-9,34,0,24,4.3,ink)
+        grip(24,not u)
         c.restore()
     c.restore()
 def frame(t):

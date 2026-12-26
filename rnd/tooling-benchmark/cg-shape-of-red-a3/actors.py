@@ -79,7 +79,7 @@ def layer(c,t,side,x,y,scale,shadow):
         upper=.76+.35*gest+.05*sin(1.3*t)
         fore=-1.49+1.07*gest+.032*sin(t*2)
     def ease(a,b):return .5-.5*cos(pi*max(0,min(1,(t-a)/(b-a))))
-    sip=ease(74.55,75.34)-ease(75.76,76.5)
+    sip=ease(72.45,73.24)-ease(73.66,74.4)
     press=ease(100.04,101.4)-ease(104.24,105.35)
     transfer=ease(101.7,104.24)
     # Clear the chin on approach and withdrawal. The straw ends at (-8,-16).
@@ -87,7 +87,7 @@ def layer(c,t,side,x,y,scale,shadow):
     cy=-10+(lip[1]+16+10)*sip
     if side=='B':
         # Solve a two-link arm to keep the wrist on the cup or light switch.
-        reach=ease(73.78,74.55)-ease(76.5,77.25)
+        reach=ease(71.68,72.45)-ease(74.4,75.15)
         for a,u,v in [(reach,cx-5,cy),(press,29+14.8*transfer,-12-9*sin(pi*transfer))]:
             dx,dy=u+6-lean*43,v+43+lift
             r=min(51.99,hypot(dx,dy))

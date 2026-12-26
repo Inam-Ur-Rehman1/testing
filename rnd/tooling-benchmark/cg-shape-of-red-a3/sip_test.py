@@ -22,16 +22,16 @@ c.translate(180,320)
 c.scale(1.3,1.3)
 c.translate(-180,-320)
 gaps=[]
-for frame in range(4473,4591):
+for frame in range(4347,4465):
     t=frame/60
     c.lip=c.tip=c.wrist=c.grip=None
     layer(c,t,'B',249,378,1.35,True)
     assert dist(c.wrist,c.grip)<.01, (frame,c.wrist,c.grip)
     gap=dist(c.tip,c.lip)
-    if 75.35<=t<=75.75:
+    if 73.25<=t<=73.65:
         gaps.append(gap)
-    if t>=76.1:
+    if t>=74.0:
         assert gap>40
-assert 71.01<75.35<75.75<76.1<takes[15]['start']
+assert takes[14]["start"]<71.68<73.25<73.65<75.15<takes[14]["end"]<takes[15]['start']
 assert len(gaps)==25 and max(gaps)<.01
 print('25 contact frames, maximum gap %.5f px. Grip attached across 118 frames.' % max(gaps))

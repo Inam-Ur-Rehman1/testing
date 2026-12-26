@@ -63,7 +63,7 @@ rain=signal.sosfilt(signal.butter(2,[200,2200],fs=R,btype='bandpass',output='sos
 bed+=rain[:,None]*.0007
 bed*=np.minimum(1,(120-t)/.43)[:,None]
 # Water sip between turns 15 and 16, light table controls.
-for at,seconds in [(75.35,.4),(101.4,.1),(104.24,.1)]:
+for at,seconds in [(73.25,.4),(101.4,.1),(104.24,.1)]:
     p=round(at*R); u=np.arange(round(seconds*R))/R
     hiss=signal.sosfilt(signal.butter(2,[730,3300],fs=R,btype="bandpass",output="sos"),rng.normal(size=len(u)))
     if at<80:
