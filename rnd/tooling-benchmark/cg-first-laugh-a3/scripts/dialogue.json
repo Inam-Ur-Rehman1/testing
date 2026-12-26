@@ -1,0 +1,146 @@
+{
+  "slug": "cg-first-laugh-a3",
+  "title": "The First Laugh",
+  "description": "Two friends reopen a drive-in for one guest. A dog and a runaway hat get the first screening. #Friendship #HearingLoss #ShortFilm",
+  "brand_watermark": "",
+  "dialogue": [
+    {
+      "turn": 1,
+      "speaker": "A",
+      "text": "My dad has been laughing at the back of my head for years.",
+      "sfx": ""
+    },
+    {
+      "turn": 2,
+      "speaker": "B",
+      "text": "You brought me all the way out here to tell me that?",
+      "sfx": ""
+    },
+    {
+      "turn": 3,
+      "speaker": "A",
+      "text": "Watch him next time we sit together and put on a comedy.",
+      "sfx": ""
+    },
+    {
+      "turn": 4,
+      "speaker": "B",
+      "text": "He always takes the chair behind you so he can stretch his legs.",
+      "sfx": ""
+    },
+    {
+      "turn": 5,
+      "speaker": "A",
+      "text": "Last Sunday I caught his reflection in the window during the movie.",
+      "sfx": ""
+    },
+    {
+      "turn": 6,
+      "speaker": "B",
+      "text": "Was he watching you instead of looking at the television?",
+      "sfx": ""
+    },
+    {
+      "turn": 7,
+      "speaker": "A",
+      "text": "Every time my shoulders moved he started laughing about a second later.",
+      "sfx": ""
+    },
+    {
+      "turn": 8,
+      "speaker": "B",
+      "text": "How much of the dialogue can he actually hear these days?",
+      "sfx": ""
+    },
+    {
+      "turn": 9,
+      "speaker": "A",
+      "text": "He hears the music fine but the voices all run together.",
+      "sfx": ""
+    },
+    {
+      "turn": 10,
+      "speaker": "B",
+      "text": "Did you ask him if he wanted the words on the screen?",
+      "sfx": ""
+    },
+    {
+      "turn": 11,
+      "speaker": "A",
+      "text": "He said he could read the joke or watch the face.",
+      "sfx": ""
+    },
+    {
+      "turn": 12,
+      "speaker": "B",
+      "text": "Your dad always did have a thing for a good double take.",
+      "sfx": ""
+    },
+    {
+      "turn": 13,
+      "speaker": "A",
+      "text": "He used to laugh so hard the dog would leave the room.",
+      "sfx": ""
+    },
+    {
+      "turn": 14,
+      "speaker": "B",
+      "text": "So what exactly are we showing him on that big screen tomorrow?",
+      "sfx": ""
+    },
+    {
+      "turn": 15,
+      "speaker": "A",
+      "text": "Remember that windy afternoon when we took your dog to the beach with my father?",
+      "sfx": "Water sip 72.55\u201372.95"
+    },
+    {
+      "turn": 16,
+      "speaker": "B",
+      "text": "I remember spending an hour trying to get my hat back.",
+      "sfx": ""
+    },
+    {
+      "turn": 17,
+      "speaker": "A",
+      "text": "I found the whole thing on that little camera we tied to the cooler.",
+      "sfx": ""
+    },
+    {
+      "turn": 18,
+      "speaker": "B",
+      "text": "Please tell me you got the part where I finally caught him.",
+      "sfx": ""
+    },
+    {
+      "turn": 19,
+      "speaker": "A",
+      "text": "You can see him drop the hat right at your feet.",
+      "sfx": ""
+    },
+    {
+      "turn": 20,
+      "speaker": "B",
+      "text": "Start the projector. I want to see what happened to my hat.",
+      "sfx": "Lamp switch 101.40"
+    },
+    {
+      "turn": 21,
+      "speaker": "A",
+      "text": "Watch the dog when the wind blows it back into the air.",
+      "sfx": "Motor switch 104.24"
+    },
+    {
+      "turn": 22,
+      "speaker": "B",
+      "text": "He let me run all that way just to catch it again.",
+      "sfx": ""
+    },
+    {
+      "turn": 23,
+      "speaker": "A",
+      "text": "Tomorrow I want to sit behind my dad and watch his shoulders.",
+      "sfx": ""
+    }
+  ]
+}

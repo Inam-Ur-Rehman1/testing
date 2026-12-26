@@ -1,0 +1,46 @@
+1 mix True My dad has been laughing at the back of my head for years.
+1 dry True My dad has been laughing at the back of my head for years.
+2 mix True You brought me all the way out here to tell me that.
+2 dry True You brought me all the way out here to tell me that.
+3 mix True Watch him next time we sit together and put on a comedy.
+3 dry True Watch him next time we sit together and put on a comedy.
+4 mix True He always takes the chair behind you, so he can stretch his legs.
+4 dry True He always takes the chair behind you so he can stretch his legs.
+5 mix True Last Sunday, I caught his reflection in the window during the movie.
+5 dry True Last Sunday, I caught his reflection in the window during the movie.
+6 mix True Was he watching you, instead of looking at the television?
+6 dry True Was he watching you, instead of looking at the television?
+7 mix True Every time my shoulders moved, he started laughing about a second later.
+7 dry True Every time my shoulders moved, he started laughing about a second later.
+8 mix True How much of the dialogue can he actually hear these days?
+8 dry True How much of the dialogue can he actually hear these days?
+9 mix True He hears the music fine, but the voices all run together.
+9 dry True He hears the music fine, but the voices all run together.
+10 mix True Did you ask him if he wanted the words on the screen?
+10 dry True Did you ask him if he wanted the words on the screen?
+11 mix True He said he could read the joke or watch the face.
+11 dry True He said he could read the joke or watch the face.
+12 mix True Your dad always did have a thing for a good double take.
+12 dry True Your dad always did have a thing for a good double take.
+13 mix True He used to laugh so hard the dog would leave the room.
+13 dry True He used to laugh so hard the dog would leave the room.
+14 mix True So what exactly are we showing him on that big screen tomorrow?
+14 dry True So what exactly are we showing him on that big screen tomorrow?
+15 mix True Remember that windy afternoon when we took your dog to the beach with my father.
+15 dry True Remember that windy afternoon when we took your dog to the beach with my father.
+16 mix True I remember spending an hour trying to get my hat back.
+16 dry True I remember spending an hour trying to get my hat back.
+17 mix True I found the whole thing on that little camera we tied to the cooler.
+17 dry True I found the whole thing on that little camera we tied to the cooler.
+18 mix True Please tell me, you got the part where I finally caught him.
+18 dry True Please tell me, you got the part where I finally caught him.
+19 mix True You can see him drop the hat right at your feet.
+19 dry True You can see him drop the hat right at your feet.
+20 mix True Start the projector. I want to see what happened to my hat.
+20 dry True Start the projector. I want to see what happened to my hat.
+21 mix True Watch the dog when the wind blows it back into the air.
+21 dry True Watch the dog when the wind blows it back into the air.
+22 mix True He let me run all that way, just to catch it again.
+22 dry True He let me run all that way just to catch it again.
+23 mix True Tomorrow I want to sit behind my dad and watch his shoulders.
+23 dry True Tomorrow I want to sit behind my dad and watch his shoulders.

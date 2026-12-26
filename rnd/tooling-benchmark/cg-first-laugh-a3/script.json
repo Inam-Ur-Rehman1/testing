@@ -1,0 +1,186 @@
+[
+  {
+    "scene_id": 1,
+    "speaker": "A",
+    "duration_sec": 5.52,
+    "tts_text": "My dad has been laughing at the back of my head for years.",
+    "caption_text": "My dad has been laughing at the back of my head for years.",
+    "visual_cue": "Dusk"
+  },
+  {
+    "scene_id": 2,
+    "speaker": "B",
+    "duration_sec": 5.13,
+    "tts_text": "You brought me all the way out here to tell me that?",
+    "caption_text": "You brought me all the way out here to tell me that?",
+    "visual_cue": "Booth"
+  },
+  {
+    "scene_id": 3,
+    "speaker": "A",
+    "duration_sec": 5.13,
+    "tts_text": "Watch him next time we sit together and put on a comedy.",
+    "caption_text": "Watch him next time we sit together and put on a comedy.",
+    "visual_cue": "Lean in"
+  },
+  {
+    "scene_id": 4,
+    "speaker": "B",
+    "duration_sec": 5.52,
+    "tts_text": "He always takes the chair behind you so he can stretch his legs.",
+    "caption_text": "He always takes the chair behind you so he can stretch his legs.",
+    "visual_cue": "Nod"
+  },
+  {
+    "scene_id": 5,
+    "speaker": "A",
+    "duration_sec": 5.13,
+    "tts_text": "Last Sunday I caught his reflection in the window during the movie.",
+    "caption_text": "Last Sunday I caught his reflection in the window during the movie.",
+    "visual_cue": "Window glow"
+  },
+  {
+    "scene_id": 6,
+    "speaker": "B",
+    "duration_sec": 4.36,
+    "tts_text": "Was he watching you instead of looking at the television?",
+    "caption_text": "Was he watching you instead of looking at the television?",
+    "visual_cue": "Question"
+  },
+  {
+    "scene_id": 7,
+    "speaker": "A",
+    "duration_sec": 5.13,
+    "tts_text": "Every time my shoulders moved he started laughing about a second later.",
+    "caption_text": "Every time my shoulders moved he started laughing about a second later.",
+    "visual_cue": "Shoulders"
+  },
+  {
+    "scene_id": 8,
+    "speaker": "B",
+    "duration_sec": 4.74,
+    "tts_text": "How much of the dialogue can he actually hear these days?",
+    "caption_text": "How much of the dialogue can he actually hear these days?",
+    "visual_cue": "Silence"
+  },
+  {
+    "scene_id": 9,
+    "speaker": "A",
+    "duration_sec": 4.74,
+    "tts_text": "He hears the music fine but the voices all run together.",
+    "caption_text": "He hears the music fine but the voices all run together.",
+    "visual_cue": "Listening"
+  },
+  {
+    "scene_id": 10,
+    "speaker": "B",
+    "duration_sec": 5.13,
+    "tts_text": "Did you ask him if he wanted the words on the screen?",
+    "caption_text": "Did you ask him if he wanted the words on the screen?",
+    "visual_cue": "Open palm"
+  },
+  {
+    "scene_id": 11,
+    "speaker": "A",
+    "duration_sec": 4.74,
+    "tts_text": "He said he could read the joke or watch the face.",
+    "caption_text": "He said he could read the joke or watch the face.",
+    "visual_cue": "Glance"
+  },
+  {
+    "scene_id": 12,
+    "speaker": "B",
+    "duration_sec": 5.13,
+    "tts_text": "Your dad always did have a thing for a good double take.",
+    "caption_text": "Your dad always did have a thing for a good double take.",
+    "visual_cue": "Smile"
+  },
+  {
+    "scene_id": 13,
+    "speaker": "A",
+    "duration_sec": 5.13,
+    "tts_text": "He used to laugh so hard the dog would leave the room.",
+    "caption_text": "He used to laugh so hard the dog would leave the room.",
+    "visual_cue": "Dog memory"
+  },
+  {
+    "scene_id": 14,
+    "speaker": "B",
+    "duration_sec": 5.13,
+    "tts_text": "So what exactly are we showing him on that big screen tomorrow?",
+    "caption_text": "So what exactly are we showing him on that big screen tomorrow?",
+    "visual_cue": "Distant screen"
+  },
+  {
+    "scene_id": 15,
+    "speaker": "A",
+    "duration_sec": 6.99,
+    "tts_text": "Remember that windy afternoon when we took your dog to the beach with my father?",
+    "caption_text": "Remember that windy afternoon when we took your dog to the beach with my father?",
+    "visual_cue": "Sip during beach memory"
+  },
+  {
+    "scene_id": 16,
+    "speaker": "B",
+    "duration_sec": 4.74,
+    "tts_text": "I remember spending an hour trying to get my hat back.",
+    "caption_text": "I remember spending an hour trying to get my hat back.",
+    "visual_cue": "Hat"
+  },
+  {
+    "scene_id": 17,
+    "speaker": "A",
+    "duration_sec": 5.9,
+    "tts_text": "I found the whole thing on that little camera we tied to the cooler.",
+    "caption_text": "I found the whole thing on that little camera we tied to the cooler.",
+    "visual_cue": "Camera"
+  },
+  {
+    "scene_id": 18,
+    "speaker": "B",
+    "duration_sec": 5.13,
+    "tts_text": "Please tell me you got the part where I finally caught him.",
+    "caption_text": "Please tell me you got the part where I finally caught him.",
+    "visual_cue": "Nod"
+  },
+  {
+    "scene_id": 19,
+    "speaker": "A",
+    "duration_sec": 4.74,
+    "tts_text": "You can see him drop the hat right at your feet.",
+    "caption_text": "You can see him drop the hat right at your feet.",
+    "visual_cue": "Hat on sand"
+  },
+  {
+    "scene_id": 20,
+    "speaker": "B",
+    "duration_sec": 5.13,
+    "tts_text": "Start the projector. I want to see what happened to my hat.",
+    "caption_text": "Start the projector. I want to see what happened to my hat.",
+    "visual_cue": "Lamp"
+  },
+  {
+    "scene_id": 21,
+    "speaker": "A",
+    "duration_sec": 5.13,
+    "tts_text": "Watch the dog when the wind blows it back into the air.",
+    "caption_text": "Watch the dog when the wind blows it back into the air.",
+    "visual_cue": "Wind"
+  },
+  {
+    "scene_id": 22,
+    "speaker": "B",
+    "duration_sec": 5.13,
+    "tts_text": "He let me run all that way just to catch it again.",
+    "caption_text": "He let me run all that way just to catch it again.",
+    "visual_cue": "Catch"
+  },
+  {
+    "scene_id": 23,
+    "speaker": "A",
+    "duration_sec": 6.45,
+    "tts_text": "Tomorrow I want to sit behind my dad and watch his shoulders.",
+    "caption_text": "Tomorrow I want to sit behind my dad and watch his shoulders.",
+    "visual_cue": "Shoulders"
+  }
+]
